@@ -79,7 +79,7 @@ export const openapiSpec = {
       get: {
         tags: ['Search'],
         summary: 'Match free text to a perfume',
-        description: 'For noisy text such as a label read from a photo: sizes, packaging words, extra words and small typos are tolerated. Returns the best match with a confidence score and alternatives.',
+        description: 'For noisy text such as a label read from a photo: sizes, packaging words, extra words and small typos are tolerated, and so is a missing or misread house. Returns the best match with a confidence score and alternatives. A house alone gives no match, only alternatives.',
         parameters: [
           { name: 'text', in: 'query', required: true, schema: { type: 'string', maxLength: 500, example: 'CREED AVENTUS eau de parfum 100ml vaporisateur' } },
           { name: 'limit', in: 'query', schema: { type: 'integer', minimum: 1, maximum: 10, default: 5 } },

@@ -1,5 +1,5 @@
 import { normalizeText, tokenize, identityTokens, searchPhrase } from '../../src/catalog/normalize';
-import { scoreCandidate, editDistance } from '../../src/catalog/matcher';
+import { scoreCandidate, editDistance, rank } from '../../src/catalog/matcher';
 
 const aventus = { brand: 'Creed', name: 'Aventus', votes: 8900 };
 const aventusCologne = { brand: 'Creed', name: 'Aventus Cologne', votes: 1609 };
@@ -86,3 +86,135 @@ describe('scoreCandidate', () => {
     expect(scoreCandidate('asdkjh qwerty', aventus, 'match')).toBeLessThan(0.3);
   });
 });
+
+describe('labels without a readable house', () => {
+  const loren = { brand: 'Al Ambra', name: 'Loren', votes: 48 };
+  const oudRoses = { brand: 'Ahmed Al Maghribi', name: 'Oud & Roses', variant: 'Eau de Parfum', votes: 69 };
+  const rosesOud = { brand: 'Roses are Roses', name: 'Roses & Oud' };
+  const match = (text: string, c: Parameters<typeof scoreCandidate>[1]) => scoreCandidate(text, c, 'match');
+
+  it('matches on the name alone, below the level of a label read in full', () => {
+    expect(match('Loren', loren)).toBeGreaterThan(0.7);
+    expect(match('Loren', loren)).toBeLessThan(0.85);
+    expect(match('Al Ambra Loren', loren)).toBeGreaterThan(0.95);
+  });
+
+  it('does not count the words of a missing house against the perfume', () => {
+    // "Oud & Roses" used to lose to "Roses & Oud": three unread house words against one
+    expect(match('Oud & Roses', oudRoses)).toBeGreaterThan(match('Oud & Roses', rosesOud));
+    expect(match('OUD & ROSES EXTRAIT DE PARFUM 60 ml', oudRoses)).toBeGreaterThan(match('OUD & ROSES EXTRAIT DE PARFUM 60 ml', rosesOud));
+  });
+
+  it('prefers the name in the label\'s word order', () => {
+    const text = "Bade'e Al Oud Honor & Glory";
+    expect(match(text, { brand: 'Lattafa', name: 'Honor & Glory', votes: 1211 }))
+      .toBeGreaterThan(match(text, { brand: 'Lattafa', name: 'Oud for Glory', votes: 2782 }));
+  });
+
+  it('finds the perfume behind a misread or wrong house', () => {
+    expect(match('Al Anbar Loren', loren)).toBeGreaterThan(0.9);
+    expect(match('Al Anbar Loren', loren)).toBeGreaterThan(match('Al Anbar Loren', { brand: 'Al-Muhib', name: 'Anbar' }) + 0.2);
+    const malachite = { brand: 'Al-Jazeera', name: 'Malachite', votes: 16 };
+    expect(match('Al Jazeera Perfumes Loren', loren)).toBeGreaterThan(0.55);
+    expect(match('Al Jazeera Perfumes Loren', malachite)).toBeLessThan(0.45);
+  });
+
+  it('reads initials as the house', () => {
+    expect(match('YSL Y', { brand: 'Yves Saint Laurent', name: 'Y', variant: 'Eau de Parfum' })).toBeGreaterThan(0.9);
+  });
+});
+
+describe('a house alone is no match', () => {
+  const match = (text: string, c: Parameters<typeof scoreCandidate>[1]) => scoreCandidate(text, c, 'match');
+
+  it('stays under the match level when no word of the name was read', () => {
+    expect(match('Rayhaan Reef', { brand: 'rayhaan', name: 'Rayhaan Elixir', votes: 105 })).toBeLessThan(0.55);
+    expect(match('Rayhaan', { brand: 'rayhaan', name: 'Aquatica', votes: 1007 })).toBeLessThan(0.55);
+    expect(match('Al Jazeera Perfumes Zzyzx', { brand: 'Al-Jazeera', name: 'Sidra' })).toBeLessThan(0.55);
+  });
+
+  it('does not take a name that only resembles the house for the name', () => {
+    expect(match('Valentino', { brand: 'Valentino', name: 'Valentina (2011)', votes: 900 })).toBeLessThan(0.55);
+    expect(match('Jean Paul Gaultier', { brand: 'Jean Paul Gaultier', name: 'Gaultier² (2005)' })).toBeLessThan(0.55);
+    expect(match('Escentric Molecules', { brand: 'Escentric Molecules', name: 'Molecule 01' })).toBeLessThan(0.55);
+  });
+
+  it('does not find a house through one shared word', () => {
+    // "Dubai" is half of the house "Sense Dubai", and all of the label's own name
+    expect(match('Dubai Musk', { brand: 'Al Ambra', name: 'Dubai Musk', votes: 696 }))
+      .toBeGreaterThan(match('Dubai Musk', { brand: 'Sense Dubai', name: 'Musk', votes: 10 }));
+  });
+
+  it('still matches a perfume named after its house, unless the label names something else', () => {
+    const divine = { brand: 'Divine', name: 'Divine', variant: 'Eau de Parfum', votes: 300 };
+    expect(match('Divine', divine)).toBeGreaterThan(0.9);
+    expect(match('Divine Cherry', { brand: 'Hamidi Oud & Perfumes', name: 'Divine Cherry' })).toBeGreaterThan(match('Divine Cherry', divine));
+    expect(match('Reef 33', { brand: 'Reef', name: 'Reef 33', variant: 'Eau de Parfum' })).toBeGreaterThan(0.95);
+    expect(match('Bleu de Chanel', { brand: 'Chanel', name: 'Bleu de Chanel', variant: 'Eau de Parfum' })).toBeGreaterThan(0.95);
+  });
+});
+
+describe('versions of one name', () => {
+  const match = (text: string, c: Parameters<typeof scoreCandidate>[1]) => scoreCandidate(text, c, 'match');
+  const sauvage = { brand: 'Dior', name: 'Sauvage', variant: 'Eau de Toilette', votes: 9000 };
+  const eauSauvage = { brand: 'Dior', name: 'Eau Sauvage', variant: 'Eau de Toilette', votes: 3000 };
+
+  it('does not ask for the year the source adds to a name', () => {
+    expect(match('Dior Homme Intense', { brand: 'Dior', name: 'Dior Homme Intense (2011)' })).toBeGreaterThan(0.95);
+  });
+
+  it('lets a word explain one word of the label', () => {
+    expect(match('Dior Eau Sauvage Eau de Toilette', eauSauvage)).toBeGreaterThan(match('Dior Eau Sauvage Eau de Toilette', sauvage));
+    expect(match('Dior Sauvage Eau de Toilette', sauvage)).toBeGreaterThan(match('Dior Sauvage Eau de Toilette', eauSauvage));
+  });
+
+  it('takes a concentration word inside a name as part of the name', () => {
+    expect(match('Eau Sauvage', eauSauvage)).toBeGreaterThan(match('Eau Sauvage', sauvage));
+    expect(match('Sauvage Parfum', { brand: 'Dior', name: 'Sauvage Parfum' }))
+      .toBeGreaterThan(match('Sauvage Parfum', { brand: 'Dior', name: 'Sauvage', variant: 'Eau de Parfum', votes: 9000 }));
+  });
+
+  it('keeps a typo in a longer name ahead of the shorter name', () => {
+    expect(match('Tom Ford noir exrteme', { brand: 'Tom Ford', name: 'Noir Extreme', variant: 'Eau de Parfum' }))
+      .toBeGreaterThan(match('Tom Ford noir exrteme', { brand: 'Tom Ford', name: 'Noir', variant: 'Eau de Parfum' }));
+  });
+});
+
+describe('suggestions while typing', () => {
+  const typed = (text: string, c: Parameters<typeof scoreCandidate>[1]) => scoreCandidate(text, c, 'autocomplete');
+
+  it('puts a perfume with exactly the typed name before more popular ones that only start with it', () => {
+    expect(typed('loren', { brand: 'Al Ambra', name: 'Loren', votes: 48 }))
+      .toBeGreaterThan(typed('loren', { brand: 'Lorenzo Villoresi', name: 'Teint de Neige', variant: 'Eau de Toilette', votes: 817 }));
+  });
+
+  it('orders a house\'s perfumes by popularity, not by how short their names are', () => {
+    expect(typed('lorenzo villoresi', { brand: 'Lorenzo Villoresi', name: 'Teint de Neige', variant: 'Eau de Toilette', votes: 817 }))
+      .toBeGreaterThan(typed('lorenzo villoresi', { brand: 'Lorenzo Villoresi', name: 'Yerbamate', votes: 401 }));
+  });
+});
+
+describe('rank', () => {
+  const reefs = [33, 21, 29, 19, 31, 11].map((n, i) => ({ brand: 'Reef', name: `Reef ${n}`, votes: 80 - i }));
+  const rareReef = { brand: 'Afnan Perfumes', name: 'Rare Reef', votes: 420 };
+
+  it('offers a perfume with the word in its name next to a house of that name', () => {
+    const top = rank('Reef', [...reefs, rareReef], 'match', 5);
+    expect(top.map((r) => r.row.name)).toContain('Rare Reef');
+    expect(top[0].score).toBeLessThan(0.55);
+  });
+
+  it('lets one house fill only three places when nothing but its name was read', () => {
+    const others = [{ brand: 'Coral', name: 'Blue Reef Lagoon Water' }, { brand: 'Atoll', name: 'Night Reef Garden Mist' }];
+    const top = rank('Reef', [...reefs, ...others], 'match', 5);
+    expect(top.filter((r) => r.row.brand === 'Reef')).toHaveLength(3);
+    expect(top.slice(3).map((r) => r.row.brand).sort()).toEqual(['Atoll', 'Coral']);
+  });
+
+  it('sorts by score, then popularity, and cuts at the limit', () => {
+    const top = rank('Reef 33', [...reefs, rareReef], 'match', 2);
+    expect(top).toHaveLength(2);
+    expect(top[0].row.name).toBe('Reef 33');
+  });
+});
+

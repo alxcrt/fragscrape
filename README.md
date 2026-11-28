@@ -397,7 +397,7 @@ Server-specific settings:
 | `LEGACY_API` | Keep the original endpoints (search, saved queries, tags, account sync). `false` serves only the simple API | `true` (`false` in `compose.yaml`) |
 | `PUBLIC_URL` | Base URL used for image links in responses | request host |
 | `BG_MODEL` | Background removal model: `bria` (BRIA RMBG-2.0 quantized to INT8 in the Docker build, CC BY-NC 4.0, ~8 GB RAM, ~8-15 s per image on CPU, best on clear glass), `isnet` (ISNet general-use, Apache-2.0, ~1.5 GB, ~2 s) or `birefnet` | `bria` |
-| `SECOND_SOURCE` | `false` turns off the background cross-check with the second data source (links, details, photo upgrades); stored data keeps being served | on |
+| `SECOND_SOURCE` | `false` turns off the second data source: the background cross-check (links, details, photo upgrades) and the lookup of new perfumes by name; stored data keeps being served | on |
 | `BG_MODEL_DIR` / `BG_MODEL_THREADS` | Model folder and CPU threads for background removal | `/app/models` / `3` |
 
 ### Simple API
@@ -468,6 +468,16 @@ results to the browser. Never ship the API key in client-side code. Images under
 - Use `confidence`: **≥ 0.9** pick automatically, **0.6–0.9** ask the user to
   confirm (show `alternatives`), **below 0.6 / no match** open autocomplete with the
   text prefilled.
+- Send what the label says and nothing else. A label with no house still matches by
+  its name, with a `confidence` under 0.85 because other houses may use the same
+  name: ask the user to confirm. A house read with a wrong letter or two, a wrong house,
+  or initials ("YSL") do not hide the perfume.
+- A house alone is never a `match`: `match` is null and `alternatives` lists that
+  house's best-known perfumes (at most three of one house) next to perfumes with the
+  word in their name. `alternatives` are candidates to choose from and can have a
+  low `confidence` (down to 0.3).
+- A perfume the catalog does not hold yet is looked up while you wait, by the text and
+  by its name, so an unknown label can take a few seconds once; after that it is instant.
 - Several bottles (a shelf photo): send `{ "texts": [...] }` (up to 20) in one call;
   results come back in the same order, each with its `text`.
 
@@ -517,6 +527,13 @@ Changes only **add** fields or endpoints; existing ones keep working, so apps do
 need updating for each release. A breaking change would bump the major version
 (`info.version` here, `apiVersion` in `/health`) and be announced.
 
+- **2.4.0**: matching reads labels with no house, a misread or wrong house, or
+  initials; a house alone no longer returns a `match`, only `alternatives`, which
+  are more varied and can have a lower `confidence`; a name that is the same in the
+  label's word order wins over the same words in another order; suggestions put a
+  perfume with exactly the typed name first and order a house's perfumes by
+  popularity; new perfumes are also found by name alone (typing "loren" finds a
+  perfume called Loren, not only houses starting with it). No fields changed.
 - **2.3.0**: details are cross-checked between two data sources (notes, accords and
   perfumers combined; one `rating` weighted by `votes` from both); the sharper product
   photo of the two is used, with affected cut-outs re-rendered; images for the whole

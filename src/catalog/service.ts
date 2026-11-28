@@ -12,8 +12,9 @@ import { sealGlass } from './glassSeal';
 import { maskNeedsRefine, modelId } from './imageAi';
 import { matteInWorker } from './imageWorkerClient';
 import type { CatalogRow } from './catalog';
-import { scoreCandidate, MatchMode } from './matcher';
-import { identityTokens, normalizeText, searchPhrase } from './normalize';
+import { rank, scoreCandidate, MatchMode } from './matcher';
+import * as nameSearch from './nameSearch';
+import { identityTokens, normalizeText, searchPhrase, tokenize, tokenWeight } from './normalize';
 import {
   ListingItem, searchSource, rankingSource, brandSource, parseSimilar, parseDetailExtras, fetchHtml,
   perfumeUrl, imagePathFromSrc, imageUrl, mediaKeyFromSrc, upstream as firstSource,
@@ -86,12 +87,7 @@ export function toItem(row: CatalogRow, baseUrl: string): Item {
 interface Ranked { row: CatalogRow; score: number }
 
 function rankLocal(query: string, mode: MatchMode, limit: number): Ranked[] {
-  const threshold = mode === 'autocomplete' ? 0.4 : 0.45;
-  return catalog.candidates(query)
-    .map((row) => ({ row, score: scoreCandidate(query, row, mode) }))
-    .filter((r) => r.score >= threshold)
-    .sort((a, b) => b.score - a.score || (b.row.votes ?? 0) - (a.row.votes ?? 0))
-    .slice(0, limit);
+  return rank(query, catalog.candidates(query), mode, limit);
 }
 
 const inflight = new Map<string, Promise<number>>();
@@ -122,15 +118,57 @@ async function liveLookup(phrase: string, urgency: Urgency = 'waiting'): Promise
   return task;
 }
 
+/** A score from which the catalog is taken to hold the perfume a text names in full. */
+const HELD = 0.9;
+/** Name-search answers this close to the best one are looked up as well. */
+const NEAR_BEST = 0.15;
+
+/**
+ * Find perfumes by name through the second source's search, then fetch each one from the
+ * first source so that it enters the catalog. This is what finds a perfume the first
+ * source's own search does not show: a name buried under a popular house ("Loren"), or a
+ * label whose house was misread ("Al Anbar Loren").
+ * Returns how many lookups at the first source it made (at most `max`).
+ */
+async function resolveByName(text: string, mode: MatchMode, urgency: Urgency, max: number): Promise<number> {
+  // Pointless while the first source cannot be asked: an answer could not be fetched
+  if (!firstSource.budgetLeft(urgency)) return 0;
+  const hits = await nameSearch.search(text, urgency);
+  if (!hits || hits.length === 0) return 0;
+  const scored = hits
+    .map((hit) => ({ hit, score: scoreCandidate(text, hit, mode) }))
+    .sort((a, b) => b.score - a.score);
+  // Only answers that could be what the text means; far-fetched ones cost a request each
+  const floor = Math.max(mode === 'match' ? 0.55 : 0.6, (scored[0]?.score ?? 0) - NEAR_BEST);
+  let lookups = 0;
+  for (const { hit, score } of scored) {
+    if (score < floor || lookups >= max) break;
+    const full = `${hit.brand} ${hit.name}`;
+    if ((rankLocal(full, 'match', 1)[0]?.score ?? 0) >= HELD) continue;
+    if (!firstSource.budgetLeft(urgency)) break;
+    // The sources may write a house differently ("Lattafa Perfumes", "Lattafa"): its distinctive words only
+    const house = tokenize(hit.brand).filter((t) => tokenWeight(t) === 1).join(' ');
+    const name = normalizeText(hit.name);
+    lookups++;
+    const found = await liveLookup(`${house} ${name}`.trim(), urgency);
+    // Still a different house name: a name of several words usually finds its perfume alone
+    if (found === 0 && lookups < max && identityTokens(name).length >= 2 && firstSource.budgetLeft(urgency)) {
+      lookups++;
+      await liveLookup(name, urgency);
+    }
+  }
+  return lookups;
+}
+
 /** Suggestions while typing. Answers from the local catalog; goes live only when it has too little. */
 export async function autocomplete(q: string, limit: number, brand?: string): Promise<Ranked[]> {
   const brandKey = brand ? normalizeText(brand) : '';
   // With a brand filter, rank a wider pool and keep that brand's perfumes
-  const rank = () => {
+  const rankNow = () => {
     const pool = rankLocal(brand ? `${q} ${brand}` : q, 'autocomplete', brand ? limit * 6 : limit);
     return (brandKey ? pool.filter((r) => normalizeText(r.row.brand).includes(brandKey)) : pool).slice(0, limit);
   };
-  let ranked = rank();
+  let ranked = rankNow();
   const words = identityTokens(brand ? `${brand} ${q}` : q);
   const phrase = searchPhrase(brand ? `${brand} ${q}` : q);
   if (phrase.length < 3 || words.length === 0) return ranked;
@@ -143,27 +181,37 @@ export async function autocomplete(q: string, limit: number, brand?: string): Pr
       if (longest.length >= 4) await liveLookup(longest, urgency);
     }
   };
+  // A name the first source's search does not show: one more lookup per typed text at most
+  const byName = async () => {
+    if (phrase.length >= 4) await resolveByName(brand ? `${brand} ${q}` : q, 'autocomplete', 'background', 1);
+  };
+  const later = (work: Promise<unknown>) => void work.catch((err) => logger.warn(`Background lookup failed: ${(err as Error).message}`));
 
   if (ranked.length >= limit && ranked[0].score >= 0.75) {
     // Good enough now: enrich the catalog in the background for the next keystroke
-    void lookup('background');
+    later(lookup('background').then(byName));
     return ranked;
   }
   // Typing sends many requests: they use the smaller share, so opening a perfume is never starved
   await lookup('background');
-  ranked = rank();
+  ranked = rankNow();
+  // Worth the wait only when there is nothing to show yet
+  if (ranked.length === 0) {
+    await byName();
+    ranked = rankNow();
+  } else later(byName());
   return ranked;
 }
 
-/** Most live lookups for one text in match(). */
+/** Most live lookups at the first source for one text in match(). */
 const MATCH_LOOKUPS = 4;
 
 /** Best match for noisy text such as a label read from a photo. */
 export async function match(text: string, limit: number): Promise<Ranked[]> {
-  // Below this, look the text up live too: quality first, the extra lookups take ~0.2 s each
-  const good = 0.9;
+  // Below a confident match, look the text up live too: quality first, the extra lookups take ~0.2 s each
   let ranked = rankLocal(text, 'match', limit);
-  if (ranked[0]?.score >= good) {
+  const held = () => (ranked[0]?.score ?? 0) >= HELD;
+  if (held()) {
     warm(ranked[0].row.id);
     return ranked;
   }
@@ -177,14 +225,23 @@ export async function match(text: string, limit: number): Promise<Ranked[]> {
   for (const w of [...words].sort((a, b) => b.length - a.length)) {
     if (w.length >= 4 && attempts.length < MATCH_LOOKUPS) attempts.push(w);
   }
+  const queue = [...new Set(attempts)].slice(0, MATCH_LOOKUPS);
 
-  // A scanned shelf sends many texts at once: a few lookups each, and none once the pace limit is reached
-  for (const phrase of [...new Set(attempts)].slice(0, MATCH_LOOKUPS)) {
-    if (!firstSource.budgetLeft('waiting')) break;
-    await liveLookup(phrase);
+  // A scanned shelf sends many texts at once: a few lookups each, and none once the pace limit is reached.
+  // First the text as read; if that is not enough, the perfumes it could mean by name; then its parts
+  let lookups = 0;
+  const lookUp = async (attempt: string) => {
+    if (!firstSource.budgetLeft('waiting')) return;
+    lookups++;
+    await liveLookup(attempt);
     ranked = rankLocal(text, 'match', limit);
-    if (ranked[0]?.score >= good) break;
+  };
+  if (queue.length > 0) await lookUp(queue.shift()!);
+  if (!held() && phrase.length >= 3) {
+    lookups += await resolveByName(text, 'match', 'waiting', MATCH_LOOKUPS - 1);
+    ranked = rankLocal(text, 'match', limit);
   }
+  while (!held() && queue.length > 0 && lookups < MATCH_LOOKUPS) await lookUp(queue.shift()!);
   warm(ranked[0]?.row.id);
   return ranked;
 }

@@ -86,6 +86,11 @@ export function initCatalog(): void {
       result_count INTEGER NOT NULL,
       fetched_at DATETIME NOT NULL DEFAULT (datetime('now'))
     );
+    CREATE TABLE IF NOT EXISTS name_search (
+      query TEXT PRIMARY KEY,
+      hits TEXT NOT NULL,
+      fetched_at DATETIME NOT NULL DEFAULT (datetime('now'))
+    );
   `);
   // Images from earlier pipelines are rebuilt
   db.exec('DROP TABLE IF EXISTS image_cache; DROP TABLE IF EXISTS image_cache_v2; DROP TABLE IF EXISTS image_cache_v3');
@@ -179,7 +184,8 @@ export function count(): number {
 
 /** Candidate rows for free text: trigram overlap first, prefix fallback for 1-2 letter words. */
 export function candidates(query: string, limit = 300): CatalogRow[] {
-  const tokens = tokenize(query).filter((t) => tokenWeight(t) > 0);
+  // Both spellings of a number word: the index holds "one", the matcher compares "1"
+  const tokens = [...new Set([...tokenize(query), ...normalizeText(query).split(' ')])].filter((t) => t && tokenWeight(t) > 0);
   const grams = new Set<string>();
   for (const t of [...tokens].sort((a, b) => b.length - a.length)) {
     for (let i = 0; i + 3 <= t.length && grams.size < 40; i++) grams.add(t.slice(i, i + 3));

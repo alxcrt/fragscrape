@@ -21,6 +21,8 @@ import { rawDb } from './catalog';
 
 export type Urgency = 'waiting' | 'background';
 export interface PageResponse { status: number; body: string; redirect: string }
+/** What to send instead of a plain page request: other headers, or a body (which makes it a POST). */
+export interface PageRequest { headers?: Record<string, string>; body?: string }
 
 /** The source cannot be asked right now (budget used up, or it refused us recently). */
 export class SourceBusyError extends AppError {
@@ -34,11 +36,11 @@ export class SourceBusyError extends AppError {
 const MAX_PAGE_BYTES = 6 * 1024 * 1024;
 
 /**
- * One GET with the system's curl. No shell is involved; redirects are not followed.
+ * One request with the system's curl. No shell is involved; redirects are not followed.
  * --disable: ignore any curlrc. --globoff: brackets in a URL are never expanded into
  * several requests.
  */
-function curlGet(url: string): Promise<PageResponse> {
+function curlGet(url: string, request: PageRequest = {}): Promise<PageResponse> {
   return new Promise((resolve, reject) => {
     execFile('curl', [
       '--disable', '--globoff', '--silent', '--show-error', '--compressed', '--proto', '=https', '--max-time', '25',
@@ -46,7 +48,8 @@ function curlGet(url: string): Promise<PageResponse> {
       // has flagged in one family must not answer by winning a connection race
       '--happy-eyeballs-timeout-ms', '2000',
       '--max-filesize', String(MAX_PAGE_BYTES), '--user-agent', DEFAULT_USER_AGENT,
-      ...Object.entries(DEFAULT_HEADERS).flatMap(([k, v]) => ['--header', `${k}: ${v}`]),
+      ...Object.entries(request.headers ?? DEFAULT_HEADERS).flatMap(([k, v]) => ['--header', `${k}: ${v}`]),
+      ...(request.body === undefined ? [] : ['--data-raw', request.body]),
       '--write-out', '\n%{http_code} %{redirect_url}', url,
     ], { maxBuffer: MAX_PAGE_BYTES + 4096, timeout: 30000, encoding: 'utf8' }, (err, stdout, stderr) => {
       // curl's own message ("curl: (28) Operation timed out...") says why; the exec error only repeats the command
@@ -78,7 +81,11 @@ export interface UpstreamOptions {
   /** First pause after a refusal; doubles with each repeat up to `maxPauseMs` */
   pauseMs: number;
   maxPauseMs: number;
+  /** Which answers mean "stop asking". Default: 429, 403, or the bot-check page */
+  refused?: (res: PageResponse) => boolean;
 }
+
+const refusedByDefault = (res: PageResponse) => res.status === 429 || res.status === 403 || (res.status === 200 && isBotCheck(res.body));
 
 export class Upstream {
   private chain: Promise<unknown> = Promise.resolve();
@@ -113,7 +120,7 @@ export class Upstream {
    * Fetch one page of this source. Throws SourceBusyError when the budget is used up or
    * the source refuses; other failures (timeouts, server errors) throw a plain Error.
    */
-  get(url: string, urgency: Urgency): Promise<PageResponse> {
+  get(url: string, urgency: Urgency, request?: PageRequest): Promise<PageResponse> {
     const run = async (): Promise<PageResponse> => {
       if (new URL(url).origin !== this.origin) throw new Error('request outside the source');
       if (!this.budgetLeft(urgency)) throw new SourceBusyError();
@@ -123,8 +130,8 @@ export class Upstream {
       db.prepare('INSERT INTO upstream_requests (source, at) VALUES (?, ?)').run(this.name, nowSeconds());
       db.prepare('DELETE FROM upstream_requests WHERE at < ?').run(nowSeconds() - 2 * 24 * 60 * 60);
       this.lastRequest = Date.now();
-      const res = await transport.get(url);
-      if (res.status === 429 || res.status === 403 || (res.status === 200 && isBotCheck(res.body))) {
+      const res = await transport.get(url, request);
+      if ((this.options.refused ?? refusedByDefault)(res)) {
         const refusals = this.state('refusals') + 1;
         const pause = Math.min(this.options.pauseMs * 2 ** (refusals - 1), this.options.maxPauseMs);
         this.setState('refusals', refusals);
