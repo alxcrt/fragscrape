@@ -10,8 +10,8 @@ const STOPWORDS = new Set([
 
 /** Common on labels but also part of real names ("Mon Paris", "Not a Perfume"): low weight, still searched. */
 const WEAK_WORDS = new Set([
-  'paris', 'london', 'new', 'york', 'perfume', 'perfumes', 'fragrance', 'parfums', 'homme', 'femme', 'men', 'women',
-  'man', 'woman', 'him', 'her',
+  'paris', 'london', 'new', 'york', 'perfume', 'perfumes', 'fragrance', 'fragrances', 'parfums', 'homme', 'femme',
+  'men', 'women', 'man', 'woman', 'him', 'her',
 ]);
 
 /** Number words as digits, so "One Million" matches "1 Million". */
@@ -59,6 +59,17 @@ export function tokenize(input: string): string[] {
   }
   return tokens;
 }
+
+/** Concentration or product-form word ("parfum", "elixir", "mist"). */
+export const isVariantWord = (token: string): boolean => VARIANT_WORDS.has(token);
+
+const CONCENTRATION_WORDS = new Set(['eau', 'parfum', 'toilette', 'cologne', 'extrait', 'edp', 'edt', 'edc']);
+
+/**
+ * A variant word that names another product ("elixir", "intense", "hair mist"), unlike a plain
+ * concentration, which a label prints and a catalog entry often leaves out.
+ */
+export const isFlankerWord = (token: string): boolean => VARIANT_WORDS.has(token) && !CONCENTRATION_WORDS.has(token);
 
 export function tokenWeight(token: string): number {
   if (STOPWORDS.has(token)) return 0;

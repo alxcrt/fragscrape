@@ -130,3 +130,20 @@ describe('Upstream requests', () => {
     expect(peak).toBe(1);
   });
 });
+
+describe('requests that are not plain page fetches', () => {
+  it('passes headers and a body on, and applies the source\'s own refusal rule', async () => {
+    const source = new Upstream('k', ORIGIN, { budget: [[60, 9, 9]], gapMs: 0, pauseMs: 60000, maxPauseMs: 60000, refused: (res) => res.status === 429 });
+    const seen: unknown[] = [];
+    transport.get = async (_url, request) => { seen.push(request); return { status: 403, body: 'key refused', redirect: '' }; };
+    const request = { headers: { 'X-Key': 'k' }, body: '{"q":1}' };
+    // 403 is this source's own business: it is handed back, and nothing is paused
+    expect(await source.get(`${ORIGIN}/q`, 'waiting', request)).toMatchObject({ status: 403 });
+    expect(seen).toEqual([request]);
+    expect(source.paused()).toBe(false);
+    transport.get = async () => ({ status: 429, body: '', redirect: '' });
+    await expect(source.get(`${ORIGIN}/q`, 'waiting', request)).rejects.toThrow(SourceBusyError);
+    expect(source.paused()).toBe(true);
+  });
+});
+
