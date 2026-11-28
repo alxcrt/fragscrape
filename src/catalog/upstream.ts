@@ -21,8 +21,8 @@ import { rawDb } from './catalog';
 
 export type Urgency = 'waiting' | 'background';
 export interface PageResponse { status: number; body: string; redirect: string }
-/** What to send instead of a plain page request: other headers, or a body (which makes it a POST). */
-export interface PageRequest { headers?: Record<string, string>; body?: string }
+/** What to send instead of a plain page request: other headers, a body (which makes it a POST), a shorter time limit. */
+export interface PageRequest { headers?: Record<string, string>; body?: string; timeoutSeconds?: number }
 
 /** The source cannot be asked right now (budget used up, or it refused us recently). */
 export class SourceBusyError extends AppError {
@@ -41,9 +41,10 @@ const MAX_PAGE_BYTES = 6 * 1024 * 1024;
  * several requests.
  */
 function curlGet(url: string, request: PageRequest = {}): Promise<PageResponse> {
+  const seconds = request.timeoutSeconds ?? 25;
   return new Promise((resolve, reject) => {
     execFile('curl', [
-      '--disable', '--globoff', '--silent', '--show-error', '--compressed', '--proto', '=https', '--max-time', '25',
+      '--disable', '--globoff', '--silent', '--show-error', '--compressed', '--proto', '=https', '--max-time', String(seconds),
       // IPv6 first, with IPv4 only if it cannot connect within 2 s: an address the source
       // has flagged in one family must not answer by winning a connection race
       '--happy-eyeballs-timeout-ms', '2000',
@@ -51,7 +52,7 @@ function curlGet(url: string, request: PageRequest = {}): Promise<PageResponse> 
       ...Object.entries(request.headers ?? DEFAULT_HEADERS).flatMap(([k, v]) => ['--header', `${k}: ${v}`]),
       ...(request.body === undefined ? [] : ['--data-raw', request.body]),
       '--write-out', '\n%{http_code} %{redirect_url}', url,
-    ], { maxBuffer: MAX_PAGE_BYTES + 4096, timeout: 30000, encoding: 'utf8' }, (err, stdout, stderr) => {
+    ], { maxBuffer: MAX_PAGE_BYTES + 4096, timeout: (seconds + 5) * 1000, encoding: 'utf8' }, (err, stdout, stderr) => {
       // curl's own message ("curl: (28) Operation timed out...") says why; the exec error only repeats the command
       if (err) return reject(new Error(`request failed: ${(stderr.trim().split('\n').pop() || `exit ${err.code ?? 'unknown'}`).slice(0, 160)}`));
       const cut = stdout.lastIndexOf('\n');

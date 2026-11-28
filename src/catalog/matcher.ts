@@ -1,4 +1,4 @@
-import { tokenize, tokenWeight, isVariantWord } from './normalize';
+import { tokenize, tokenWeight, isVariantWord, isFlankerWord } from './normalize';
 
 export type MatchMode = 'autocomplete' | 'match';
 
@@ -51,6 +51,9 @@ const TRAILING_YEAR = /\s*\((?:18|19|20)\d{2}\)\s*$/;
 /** Similarity given to a house read with this many wrong letters ("Al Anbar" for "Al Ambra"). */
 const MISREAD_HOUSE = [0.95, 0.85, 0.75];
 
+/** The most a perfume can score when the label states a version it is not. */
+const OTHER_VERSION = 0.89;
+
 /** A score, and whether nothing but the house supports it (no word of the perfume's own name was found). */
 export interface Score { score: number; houseOnly: boolean }
 
@@ -66,6 +69,8 @@ export interface Score { score: number; houseOnly: boolean }
  *   with up to two wrong letters). One shared word ("Dubai" in "Sense Dubai") is no house.
  * - A house alone identifies no perfume: such a candidate stays far below the level of a match.
  * - The name in the label's own word order beats the same words in another order.
+ * - A label that states another version ("Elixir", or "Eau de Parfum" for an entry that is the
+ *   Eau de Toilette) is not a confident match for this one, however well the rest fits.
  */
 export function scoreDetail(query: string, candidate: Candidate, mode: MatchMode): Score {
   const qTokens = tokenize(query);
@@ -133,10 +138,12 @@ export function scoreDetail(query: string, candidate: Candidate, mode: MatchMode
       otherForm = 0.9;
       asHouse.add(at);
     } else if (mode === 'match' && houseJoined.length >= 5) {
-      const tolerance = houseJoined.length >= 7 ? 2 : 1;
       for (const size of new Set([brandTokens.length, 1])) {
         for (let i = 0; i + size <= qTokens.length && asHouse.size === 0; i++) {
-          const d = editDistance(qTokens.slice(i, i + size).join(''), houseJoined, tolerance);
+          const read = qTokens.slice(i, i + size).join('');
+          // The same allowance as for one word: two wrong letters only from seven letters up
+          const tolerance = Math.min(read.length, houseJoined.length) >= 7 ? 2 : 1;
+          const d = editDistance(read, houseJoined, tolerance);
           if (d > tolerance) continue;
           otherForm = MISREAD_HOUSE[d];
           for (let k = i; k < i + size; k++) asHouse.add(k);
@@ -152,7 +159,8 @@ export function scoreDetail(query: string, candidate: Candidate, mode: MatchMode
   // does not explain both "eau" of "Eau Sauvage Eau de Toilette"
   const left = new Map<string, number>();
   for (const c of cTokens) left.set(c, (left.get(c) ?? 0) + 1);
-  let qWeight = 0, qScore = 0, named = 0, explained = 0;
+  const hasVariant = variantTokens.some((t) => tokenWeight(t) > 0);
+  let qWeight = 0, qScore = 0, named = 0, explained = 0, otherVersion = false;
   qTokens.forEach((q, i) => {
     const w = tokenWeight(q);
     if (w === 0) return;
@@ -170,6 +178,9 @@ export function scoreDetail(query: string, candidate: Candidate, mode: MatchMode
       named++;
       if (s >= 0.75) explained++;
     }
+    // A version word this entry does not have. A plain concentration counts only against an
+    // entry that states its own: most entries state none, and most labels print one
+    if (s < 0.75 && (isFlankerWord(q) || (hasVariant && isVariantWord(q)))) otherVersion = true;
   });
   const queryCoverage = qWeight > 0 ? qScore / qWeight : 0;
 
@@ -208,7 +219,8 @@ export function scoreDetail(query: string, candidate: Candidate, mode: MatchMode
   const base = 0.7 * candidateCoverage + 0.3 * queryCoverage;
   const brand = houseFound && name >= 0.6 ? 1 : 0;
   // Popularity is only a tie-breaker here
-  return { score: round(0.9 * base + 0.08 * brand + 0.02 * popularity), houseOnly };
+  const score = round(0.9 * base + 0.08 * brand + 0.02 * popularity);
+  return { score: otherVersion ? Math.min(score, OTHER_VERSION) : score, houseOnly };
 }
 
 export function scoreCandidate(query: string, candidate: Candidate, mode: MatchMode): number {
@@ -223,13 +235,13 @@ const HOUSE_ONLY_SHARE = 3;
  * For label text, a house with many perfumes cannot fill the whole list with entries that
  * only its name supports: after three of them the other candidates get their turn.
  */
-export function rank<T extends Candidate>(query: string, rows: T[], mode: MatchMode, limit: number): Array<{ row: T; score: number }> {
+export function rank<T extends Candidate>(query: string, rows: T[], mode: MatchMode, limit: number): Array<{ row: T } & Score> {
   const threshold = mode === 'autocomplete' ? 0.4 : 0.3;
   const scored = rows
     .map((row) => ({ row, ...scoreDetail(query, row, mode) }))
     .filter((r) => r.score >= threshold)
     .sort((a, b) => b.score - a.score || (b.row.votes ?? 0) - (a.row.votes ?? 0));
-  if (mode === 'autocomplete') return scored.slice(0, limit).map(({ row, score }) => ({ row, score }));
+  if (mode === 'autocomplete') return scored.slice(0, limit);
   const first: typeof scored = [], later: typeof scored = [];
   const perHouse = new Map<string, number>();
   for (const r of scored) {
@@ -241,5 +253,5 @@ export function rank<T extends Candidate>(query: string, rows: T[], mode: MatchM
       if (r.houseOnly) perHouse.set(house, seen + 1);
     }
   }
-  return [...first, ...later].slice(0, limit).map(({ row, score }) => ({ row, score }));
+  return [...first, ...later].slice(0, limit);
 }

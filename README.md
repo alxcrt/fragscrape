@@ -398,6 +398,7 @@ Server-specific settings:
 | `PUBLIC_URL` | Base URL used for image links in responses | request host |
 | `BG_MODEL` | Background removal model: `bria` (BRIA RMBG-2.0 quantized to INT8 in the Docker build, CC BY-NC 4.0, ~8 GB RAM, ~8-15 s per image on CPU, best on clear glass), `isnet` (ISNet general-use, Apache-2.0, ~1.5 GB, ~2 s) or `birefnet` | `bria` |
 | `SECOND_SOURCE` | `false` turns off the second data source: the background cross-check (links, details, photo upgrades) and the lookup of new perfumes by name; stored data keeps being served | on |
+| `NAME_SEARCH` | `false` turns off only the lookup of new perfumes by name at the second source | on |
 | `BG_MODEL_DIR` / `BG_MODEL_THREADS` | Model folder and CPU threads for background removal | `/app/models` / `3` |
 
 ### Simple API

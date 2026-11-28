@@ -84,7 +84,8 @@ export function toItem(row: CatalogRow, baseUrl: string): Item {
   return item;
 }
 
-interface Ranked { row: CatalogRow; score: number }
+/** `houseOnly`: nothing but the house supports this entry (no word of its own name was found). */
+interface Ranked { row: CatalogRow; score: number; houseOnly: boolean }
 
 function rankLocal(query: string, mode: MatchMode, limit: number): Ranked[] {
   return rank(query, catalog.candidates(query), mode, limit);
@@ -132,7 +133,7 @@ const NEAR_BEST = 0.15;
  */
 async function resolveByName(text: string, mode: MatchMode, urgency: Urgency, max: number): Promise<number> {
   // Pointless while the first source cannot be asked: an answer could not be fetched
-  if (!firstSource.budgetLeft(urgency)) return 0;
+  if (max <= 0 || !firstSource.budgetLeft(urgency)) return 0;
   const hits = await nameSearch.search(text, urgency);
   if (!hits || hits.length === 0) return 0;
   const scored = hits
@@ -141,21 +142,22 @@ async function resolveByName(text: string, mode: MatchMode, urgency: Urgency, ma
   // Only answers that could be what the text means; far-fetched ones cost a request each
   const floor = Math.max(mode === 'match' ? 0.55 : 0.6, (scored[0]?.score ?? 0) - NEAR_BEST);
   let lookups = 0;
-  for (const { hit, score } of scored) {
-    if (score < floor || lookups >= max) break;
-    const full = `${hit.brand} ${hit.name}`;
-    if ((rankLocal(full, 'match', 1)[0]?.score ?? 0) >= HELD) continue;
-    if (!firstSource.budgetLeft(urgency)) break;
-    // The sources may write a house differently ("Lattafa Perfumes", "Lattafa"): its distinctive words only
-    const house = tokenize(hit.brand).filter((t) => tokenWeight(t) === 1).join(' ');
-    const name = normalizeText(hit.name);
+  /** One lookup at the first source; null when that phrase was asked not long ago (no request, not counted). */
+  const ask = async (phrase: string): Promise<number | null> => {
+    if (lookups >= max || catalog.recentlyQueried(phrase) || !firstSource.budgetLeft(urgency)) return null;
     lookups++;
-    const found = await liveLookup(`${house} ${name}`.trim(), urgency);
+    return liveLookup(phrase, urgency);
+  };
+  for (const { hit, score } of scored.slice(0, max + 2)) {
+    if (score < floor || lookups >= max) break;
+    if ((rankLocal(`${hit.brand} ${hit.name}`, 'match', 1)[0]?.score ?? 0) >= HELD) continue;
+    // The sources may write a house differently ("Lattafa Perfumes", "Lattafa"): its distinctive words only.
+    // The name without its concentration, which the first source keeps apart from the name
+    const house = tokenize(hit.brand).filter((t) => tokenWeight(t) === 1).join(' ');
+    const name = searchPhrase(hit.name) || normalizeText(hit.name);
+    const found = await ask(`${house} ${name}`.trim());
     // Still a different house name: a name of several words usually finds its perfume alone
-    if (found === 0 && lookups < max && identityTokens(name).length >= 2 && firstSource.budgetLeft(urgency)) {
-      lookups++;
-      await liveLookup(name, urgency);
-    }
+    if (!found && identityTokens(name).length >= 2) await ask(name);
   }
   return lookups;
 }
@@ -181,7 +183,9 @@ export async function autocomplete(q: string, limit: number, brand?: string): Pr
       if (longest.length >= 4) await liveLookup(longest, urgency);
     }
   };
-  // A name the first source's search does not show: one more lookup per typed text at most
+  // A name the first source's search does not show ("loren" lists only houses starting with it):
+  // asked by name only while no suggestion has the typed words in its own name, and one lookup at most
+  const unnamed = () => ranked.every((r) => r.houseOnly);
   const byName = async () => {
     if (phrase.length >= 4) await resolveByName(brand ? `${brand} ${q}` : q, 'autocomplete', 'background', 1);
   };
@@ -189,7 +193,8 @@ export async function autocomplete(q: string, limit: number, brand?: string): Pr
 
   if (ranked.length >= limit && ranked[0].score >= 0.75) {
     // Good enough now: enrich the catalog in the background for the next keystroke
-    later(lookup('background').then(byName));
+    const alsoByName = unnamed();
+    later(lookup('background').then(() => (alsoByName ? byName() : undefined)));
     return ranked;
   }
   // Typing sends many requests: they use the smaller share, so opening a perfume is never starved
@@ -199,7 +204,7 @@ export async function autocomplete(q: string, limit: number, brand?: string): Pr
   if (ranked.length === 0) {
     await byName();
     ranked = rankNow();
-  } else later(byName());
+  } else if (unnamed()) later(byName());
   return ranked;
 }
 
@@ -231,14 +236,15 @@ export async function match(text: string, limit: number): Promise<Ranked[]> {
   // First the text as read; if that is not enough, the perfumes it could mean by name; then its parts
   let lookups = 0;
   const lookUp = async (attempt: string) => {
-    if (!firstSource.budgetLeft('waiting')) return;
+    // A phrase asked not long ago costs no request and no turn
+    if (catalog.recentlyQueried(attempt) || !firstSource.budgetLeft('waiting')) return;
     lookups++;
     await liveLookup(attempt);
     ranked = rankLocal(text, 'match', limit);
   };
   if (queue.length > 0) await lookUp(queue.shift()!);
   if (!held() && phrase.length >= 3) {
-    lookups += await resolveByName(text, 'match', 'waiting', MATCH_LOOKUPS - 1);
+    lookups += await resolveByName(text, 'match', 'waiting', MATCH_LOOKUPS - lookups);
     ranked = rankLocal(text, 'match', limit);
   }
   while (!held() && queue.length > 0 && lookups < MATCH_LOOKUPS) await lookUp(queue.shift()!);

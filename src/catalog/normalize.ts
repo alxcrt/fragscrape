@@ -63,6 +63,14 @@ export function tokenize(input: string): string[] {
 /** Concentration or product-form word ("parfum", "elixir", "mist"). */
 export const isVariantWord = (token: string): boolean => VARIANT_WORDS.has(token);
 
+const CONCENTRATION_WORDS = new Set(['eau', 'parfum', 'toilette', 'cologne', 'extrait', 'edp', 'edt', 'edc']);
+
+/**
+ * A variant word that names another product ("elixir", "intense", "hair mist"), unlike a plain
+ * concentration, which a label prints and a catalog entry often leaves out.
+ */
+export const isFlankerWord = (token: string): boolean => VARIANT_WORDS.has(token) && !CONCENTRATION_WORDS.has(token);
+
 export function tokenWeight(token: string): number {
   if (STOPWORDS.has(token)) return 0;
   if (VARIANT_WORDS.has(token) || WEAK_WORDS.has(token)) return 0.3;

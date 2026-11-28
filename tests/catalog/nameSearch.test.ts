@@ -55,8 +55,13 @@ describe('answers', () => {
   it('reads house, name and year, and skips incomplete or broken ones', () => {
     const body = answer([loren, { naslov: 'No House' }, { naslov: 5, dizajner: 'X' }, { naslov: ' Lorena ', dizajner: 'Amzan', godina: '2025' }]);
     expect(parseHits(body)).toEqual([{ brand: 'Al Ambra', name: 'Loren', year: 2024 }, { brand: 'Amzan', name: 'Lorena', year: null }]);
-    expect(parseHits('<html>error</html>')).toEqual([]);
-    expect(parseHits('{"results":[]}')).toEqual([]);
+    expect(parseHits(answer([null, 7, loren]))).toHaveLength(1);
+    expect(parseHits(answer([]))).toEqual([]);
+  });
+  it('tells an answer without perfumes from something that is not an answer', () => {
+    expect(parseHits('<html>error</html>')).toBeNull();
+    expect(parseHits('{"results":[]}')).toBeNull();
+    expect(parseHits('{"message":"indexName is not valid"}')).toBeNull();
   });
 });
 
@@ -100,6 +105,7 @@ describe('search', () => {
   it('replaces a refused key at the next search, when it was read over an hour ago', async () => {
     await search('first text', 'waiting');
     setState('key_read_at', now() - 2 * HOUR);
+    setState('key_retry_at', now() - HOUR);
     index = () => ({ status: 403, body: '{"message":"Invalid Application-ID or API key"}' });
     expect(await search('second text', 'waiting')).toBeNull();
     page = pageWith(keyFor(now() + 20 * 24 * HOUR, 'b'));
@@ -124,12 +130,98 @@ describe('search', () => {
     expect(calls).toHaveLength(1);
   });
 
-  it('gives up quietly when the page or the index cannot be asked', async () => {
-    index = () => ({ status: 500, body: 'error' });
-    expect(await search('one', 'waiting')).toBeNull();
-    // Not stored: the same text is asked again
-    index = () => ({ status: 200, body: answer([loren]) });
+  it('stops asking for five minutes after the index fails, and stores nothing', async () => {
+    for (const failure of [{ status: 500, body: 'error' }, { status: 200, body: '<html>maintenance</html>' }]) {
+      setState('off_until', 0);
+      calls = [];
+      index = () => failure;
+      expect(await search('one', 'waiting')).toBeNull();
+      index = () => ({ status: 200, body: answer([loren]) });
+      // Thirty more labels in the same scan: none of them waits on the index
+      for (let i = 0; i < 30; i++) expect(await search(`label ${i}`, 'waiting')).toBeNull();
+      expect(calls.filter((c) => c.url.includes('algolia')).length).toBe(1);
+    }
+    // Later: the same text is asked again, as nothing was stored for it
+    setState('off_until', now() - 1);
     expect(await search('one', 'waiting')).toHaveLength(1);
+  });
+
+  it('gives the index a short time limit, and carries on when the request itself fails', async () => {
+    await search('one', 'waiting');
+    expect(calls[1].request!.timeoutSeconds).toBeLessThanOrEqual(10);
+    const working = transport.get;
+    transport.get = async (url) => {
+      if (url.includes('algolia')) throw new Error('request failed: curl: (28) Operation timed out');
+      return { status: 200, body: page, redirect: '' };
+    };
+    try {
+      expect(await search('two', 'waiting')).toBeNull();
+      expect(await search('three', 'waiting')).toBeNull();
+    } finally {
+      transport.get = working;
+    }
+  });
+
+  it('reads the key on the share kept for waiting requests, whoever asks first', async () => {
+    // Background work has used up its share of the second source, as the enrichment job does all day
+    const used = mem.prepare('INSERT INTO upstream_requests (source, at) VALUES (?, ?)');
+    for (let i = 0; i < 4; i++) used.run('second', now());
+    expect(await search('typed text', 'background')).toHaveLength(1);
+    expect(calls.map((c) => new URL(c.url).host)).toEqual(['www.fragrantica.com', 'fgvi612dfz-dsn.algolia.net']);
+  });
+
+  it('does not start the hour of waiting when no request for the page could be sent', async () => {
+    const used = mem.prepare('INSERT INTO upstream_requests (source, at) VALUES (?, ?)');
+    for (let i = 0; i < 8; i++) used.run('second', now());
+    expect(await search('one', 'waiting')).toBeNull();
+    expect(calls).toHaveLength(0);
+    mem.prepare("DELETE FROM upstream_requests WHERE source = 'second'").run();
+    expect(await search('one', 'waiting')).toHaveLength(1);
+  });
+
+  it('waits twelve hours after the search page is refused: every refusal pauses the whole source', async () => {
+    const working = transport.get;
+    transport.get = async (url, request) => {
+      calls.push({ url, request });
+      return { status: 403, body: 'refused', redirect: '' };
+    };
+    try {
+      expect(await search('one', 'waiting')).toBeNull();
+    } finally {
+      transport.get = working;
+    }
+    // The pause of the source ends after an hour; the page is still left alone
+    mem.prepare("UPDATE upstream_state SET value = '0' WHERE key = 'second:paused_until'").run();
+    expect(await search('two', 'waiting')).toBeNull();
+    expect(calls).toHaveLength(1);
+    const retry = Number((mem.prepare("SELECT value FROM upstream_state WHERE key = 'search:key_retry_at'").get() as { value: string }).value);
+    expect(retry - now()).toBeGreaterThan(11 * HOUR);
+  });
+
+  it('ignores the refusal of a key that has been replaced meanwhile', async () => {
+    await search('first text', 'waiting');
+    const oldKey = keyFor(now() + 20 * 24 * HOUR);
+    const newKey = keyFor(now() + 20 * 24 * HOUR, 'b');
+    // A request with the old key is still under way when another search has already stored a new key
+    index = () => {
+      mem.prepare("INSERT OR REPLACE INTO upstream_state (key, value) VALUES ('search:key', ?)").run(newKey);
+      setState('key_read_at', now());
+      return { status: 403, body: '' };
+    };
+    expect(await search('second text', 'waiting')).toBeNull();
+    expect(calls[calls.length - 1].request!.headers!['X-Algolia-API-Key']).toBe(oldKey);
+    // The search is not switched off, and the new key is used
+    index = () => ({ status: 200, body: answer([loren]) });
+    expect(await search('third text', 'waiting')).toHaveLength(1);
+    expect(calls[calls.length - 1].request!.headers!['X-Algolia-API-Key']).toBe(newKey);
+  });
+
+  it('asks with at most 200 characters, cut between words', async () => {
+    await search(Array.from({ length: 80 }, (_, i) => `word${i}`).join(' '), 'waiting');
+    const query = JSON.parse(calls[1].request!.body!).requests[0].query as string;
+    expect(query.length).toBeLessThanOrEqual(200);
+    expect(query.endsWith(' ')).toBe(false);
+    expect(query.split(' ').every((word) => /^word\d+$/.test(word))).toBe(true);
   });
 
   it('pauses after "too many requests"', async () => {
@@ -140,10 +232,12 @@ describe('search', () => {
     expect(calls).toHaveLength(2);
   });
 
-  it('is off together with the second source, and ignores texts too short to mean anything', async () => {
-    process.env.SECOND_SOURCE = 'false';
-    const off = await search('loren', 'waiting').finally(() => { delete process.env.SECOND_SOURCE; });
-    expect(off).toBeNull();
+  it('is off together with the second source or on its own, and ignores texts too short to mean anything', async () => {
+    for (const name of ['SECOND_SOURCE', 'NAME_SEARCH']) {
+      process.env[name] = 'false';
+      const off = await search('loren', 'waiting').finally(() => { delete process.env[name]; });
+      expect(off).toBeNull();
+    }
     expect(await search('lo', 'waiting')).toBeNull();
     expect(calls).toHaveLength(0);
   });

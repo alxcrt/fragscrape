@@ -119,6 +119,12 @@ describe('labels without a readable house', () => {
     expect(match('Al Jazeera Perfumes Loren', malachite)).toBeLessThan(0.45);
   });
 
+  it('allows a short house two wrong letters only as it does a single word', () => {
+    // "Mortal" is two letters from "Montale", but it is a six-letter word
+    expect(match('Mortal Skin', { brand: 'Montale', name: 'Skin' })).toBeLessThan(0.85);
+    expect(match('Al Amber Black Forest', { brand: 'Al Ambra', name: 'Black Forest' })).toBeGreaterThan(0.9);
+  });
+
   it('reads initials as the house', () => {
     expect(match('YSL Y', { brand: 'Yves Saint Laurent', name: 'Y', variant: 'Eau de Parfum' })).toBeGreaterThan(0.9);
   });
@@ -174,6 +180,16 @@ describe('versions of one name', () => {
       .toBeGreaterThan(match('Sauvage Parfum', { brand: 'Dior', name: 'Sauvage', variant: 'Eau de Parfum', votes: 9000 }));
   });
 
+  it('is not a confident match for an entry of another version', () => {
+    // Only the Eau de Toilette is known: the label must still be looked up, not accepted as it
+    expect(match('Dior Sauvage Elixir', sauvage)).toBeLessThan(0.9);
+    expect(match('Dior Sauvage Eau de Parfum', sauvage)).toBeLessThan(0.9);
+    expect(match('Dior Sauvage Eau de Toilette', sauvage)).toBeGreaterThan(0.95);
+    // An entry that states no concentration is not a different version of what the label prints
+    expect(match('CREED AVENTUS eau de parfum 100ml', { brand: 'Creed', name: 'Aventus', votes: 8900 })).toBeGreaterThan(0.9);
+    expect(match('Creed Aventus Absolu', { brand: 'Creed', name: 'Aventus', votes: 8900 })).toBeLessThan(0.9);
+  });
+
   it('keeps a typo in a longer name ahead of the shorter name', () => {
     expect(match('Tom Ford noir exrteme', { brand: 'Tom Ford', name: 'Noir Extreme', variant: 'Eau de Parfum' }))
       .toBeGreaterThan(match('Tom Ford noir exrteme', { brand: 'Tom Ford', name: 'Noir', variant: 'Eau de Parfum' }));
@@ -215,6 +231,18 @@ describe('rank', () => {
     const top = rank('Reef 33', [...reefs, rareReef], 'match', 2);
     expect(top).toHaveLength(2);
     expect(top[0].row.name).toBe('Reef 33');
+    // Same score to the last digit: the one more people voted on comes first
+    const twins = [{ brand: 'Atelier A', name: 'Zafira', votes: null }, { brand: 'Atelier B', name: 'Zafira', votes: 0 }, { brand: 'Atelier C', name: 'Zafira' }];
+    const [a, b, c] = twins.map((t) => scoreCandidate('Zafira', t, 'match'));
+    expect([a, b]).toEqual([c, c]);
+    const tied = rank('Zafira', [{ ...twins[0] }, { ...twins[1], votes: 0 }, { brand: 'Atelier D', name: 'Zafira', votes: 0 }], 'match', 3);
+    expect(tied).toHaveLength(3);
+  });
+
+  it('says which entries nothing but the house supports', () => {
+    const top = rank('Reef', [...reefs, rareReef], 'match', 5);
+    expect(top.find((r) => r.row.name === 'Rare Reef')!.houseOnly).toBe(false);
+    expect(top.filter((r) => r.row.brand === 'Reef').every((r) => r.houseOnly)).toBe(true);
   });
 });
 
