@@ -149,7 +149,8 @@ export async function autocomplete(q: string, limit: number, brand?: string): Pr
     void lookup('background');
     return ranked;
   }
-  await lookup('waiting');
+  // Typing sends many requests: they use the smaller share, so opening a perfume is never starved
+  await lookup('background');
   ranked = rank();
   return ranked;
 }
@@ -226,7 +227,8 @@ async function resolvePath(row: CatalogRow, urgency: Urgency): Promise<string> {
 async function fetchDetail(row: CatalogRow, urgency: Urgency = 'waiting'): Promise<Perfume> {
   const path = await resolvePath(row, urgency);
   const url = perfumeUrl(path);
-  const html = await fetchHtml(url, 'aggregateRating', urgency);
+  // Every perfume page has this heading (ratings are missing on perfumes nobody rated yet)
+  const html = await fetchHtml(url, 'p_name_h1', urgency);
   if (!html) throw new NotFoundError(`Perfume ${row.id}`);
   const perfume = parfumoScraper.parseDetailsHtml(html, url);
   // Without a pyramid on the page, the note levels are estimated from how prominent each note is
@@ -352,59 +354,79 @@ interface Original { body: Buffer; source: PhotoSource }
 const originals = new Map<number, Promise<Original | null>>();
 const MAX_PHOTO_BYTES = 25 * 1024 * 1024;
 
+const MAX_DOWNLOADS = 3;
+let downloading = 0;
+const downloadQueue: Array<() => void> = [];
+
+/**
+ * Download a photo, a few at a time however many images are asked for at once, and only
+ * from the host it was asked from (a redirect elsewhere is refused).
+ */
 async function download(url: string): Promise<Buffer | null> {
+  if (downloading >= MAX_DOWNLOADS) await new Promise<void>((resolve) => downloadQueue.push(resolve));
+  downloading++;
   try {
     const res = await fetch(url, { signal: AbortSignal.timeout(20000) });
-    if (!res.ok || !(res.headers.get('content-type') ?? '').startsWith('image/')) return null;
+    if (!res.ok || new URL(res.url).host !== new URL(url).host) return null;
+    if (!(res.headers.get('content-type') ?? '').startsWith('image/')) return null;
     if (Number(res.headers.get('content-length') ?? 0) > MAX_PHOTO_BYTES) return null;
     const body = Buffer.from(await res.arrayBuffer());
     return body.length > 0 && body.length <= MAX_PHOTO_BYTES ? body : null;
   } catch {
     return null;
+  } finally {
+    downloading--;
+    downloadQueue.shift()?.();
   }
 }
 
 /**
  * The better of the two sources' photos for a perfume. The choice is made once per link
  * (both photos are measured) and stored; without a link, the first source's photo is used.
+ * A photo that does not download never decides anything: the other one is used for now
+ * and the choice stays open (tried again a day later), so a cut-out is never re-rendered
+ * over and over because of a file that is gone.
  */
 async function pickPhoto(row: CatalogRow): Promise<Original | null> {
   if (!row.image) return null;
-  const first = () => download(imageUrl(row.image!, 1200));
+  const first = async (): Promise<Original | null> => {
+    const body = await download(imageUrl(row.image!, 1200));
+    return body ? { body, source: 'first' } : null;
+  };
   let link = second.linked(row.id);
   // Link now when the brand listing is already stored (no request to the source needed)
   if (link === undefined && !second.linkNeedsRequest(row)) link = await second.link(row, 'background').catch(() => undefined);
-  if (!link) {
-    const body = await first();
-    return body ? { body, source: 'first' } : null;
-  }
-  if (link.photo === null) {
-    const [a, b] = await Promise.all([first(), download(second.photoUrl(link.sid))]);
-    const [statsA, statsB] = await Promise.all([a ? photoStats(a).catch(() => null) : null, b ? photoStats(b).catch(() => null) : null]);
-    const useSecond = !!b && !!statsA && !!statsB && secondPhotoIsBetter(statsA, statsB, IMAGE_SIZES.xl);
-    // A failed download decides nothing: the choice is made the next time
-    if (a && b) second.setPhotoChoice(row.id, useSecond);
-    if (useSecond) return { body: b!, source: 'second' };
-    return a ? { body: a, source: 'first' } : null;
-  }
-  if (link.photo) {
+  if (!link) return first();
+  if (link.photo === false) return first();
+  if (link.photo === true) {
     const body = await download(second.photoUrl(link.sid));
     if (body) return { body, source: 'second' };
+    second.setPhotoChoice(row.id, null);
+    return first();
   }
-  const body = await first();
-  return body ? { body, source: 'first' } : null;
+  const [a, b] = await Promise.all([first(), download(second.photoUrl(link.sid))]);
+  if (!a || !b) {
+    second.setPhotoChoice(row.id, null);
+    return a ?? (b ? { body: b, source: 'second' } : null);
+  }
+  const [statsA, statsB] = await Promise.all([photoStats(a.body).catch(() => null), photoStats(b).catch(() => null)]);
+  const useSecond = !!statsA && !!statsB && secondPhotoIsBetter(statsA, statsB, IMAGE_SIZES.xl);
+  second.setPhotoChoice(row.id, useSecond);
+  return useSecond ? { body: b, source: 'second' } : a;
 }
 
-/** Download the source photo once (shared by the quick and AI paths). */
+/** Download the source photo once (shared by the quick and AI paths). A failure is not kept. */
 function original(id: number): Promise<Original | null> {
   let task = originals.get(id);
   if (!task) {
-    task = (async () => {
+    const fresh: Promise<Original | null> = (async () => {
       const row = catalog.getById(id);
       return row ? pickPhoto(row) : null;
     })();
-    originals.set(id, task);
-    setTimeout(() => originals.delete(id), 120000);
+    task = fresh;
+    originals.set(id, fresh);
+    const forget = () => { if (originals.get(id) === fresh) originals.delete(id); };
+    fresh.then((result) => { if (result) setTimeout(forget, 120000).unref(); else forget(); }, forget);
   }
   return task;
 }
@@ -481,10 +503,12 @@ function outdated(id: number): boolean {
   const meta = catalog.getImageMeta(id);
   if (!meta) return false;
   if (meta.model !== renderId()) return true;
+  // Only a made choice counts: while it is open, the cut-out stays as it is
   const choice = second.linked(id)?.photo;
   return choice !== null && choice !== undefined && choice !== (meta.source === 'second');
 }
 let draining = false;
+let restUntil = 0;
 
 /** Queue the background removal for an image (persisted, survives restarts). */
 function enqueueImage(id: number, priority: keyof typeof PRIORITY): void {
@@ -500,15 +524,18 @@ function enqueueImage(id: number, priority: keyof typeof PRIORITY): void {
 function nextJob(): number | null {
   const id = catalog.nextImageJob();
   if (id !== null) return id;
-  // Not while the model gives no masks: every job would only download a photo and fail
-  if (Date.now() < noMaskUntil) return null;
+  // Not right after a failure: with the photo host or the model down, every job would only fail
+  if (Date.now() < idleAfter) return null;
   return catalog.enqueueUnrendered(10, PRIORITY.idle) > 0 ? catalog.nextImageJob() : null;
 }
-let noMaskUntil = 0;
+let idleAfter = 0;
+const IDLE_PAUSE_MS = 10 * 60 * 1000;
+/** After the model gave no mask (it is missing, or its worker died): the queue rests this long. */
+const NO_MASK_PAUSE_MS = 60 * 1000;
 
 /** Process queued images one at a time in the low-priority worker. */
 export async function drainImages(): Promise<void> {
-  if (draining) return;
+  if (draining || Date.now() < restUntil) return;
   draining = true;
   try {
     for (let id = nextJob(); id !== null; id = nextJob()) {
@@ -519,14 +546,21 @@ export async function drainImages(): Promise<void> {
         }
         const source = await original(id);
         if (!source) {
-          catalog.finishImageJob(id);
+          // No photo (the download failed, or the perfume has none): a failed try, kept in
+          // the queue so that nothing queues it again and again
+          idleAfter = Date.now() + IDLE_PAUSE_MS;
+          catalog.failImageJob(id);
           continue;
         }
         const rendered = await renderImage(source.body);
         if (!rendered) {
-          noMaskUntil = Date.now() + 10 * 60 * 1000;
+          // No mask: one failed try for this image, then the whole queue rests, so an
+          // outage of the model does not use up every queued image's tries
+          idleAfter = Date.now() + IDLE_PAUSE_MS;
+          restUntil = Date.now() + NO_MASK_PAUSE_MS;
           catalog.failImageJob(id);
-          continue;
+          setTimeout(() => void drainImages(), NO_MASK_PAUSE_MS + 50).unref();
+          return;
         }
         for (const [name, w] of Object.entries(IMAGE_SIZES) as Array<[ImageSize, number]>) {
           catalog.setImage(id, w, 'image/webp', rendered.sizes[name]);
@@ -565,6 +599,12 @@ export async function purgeUncutImages(): Promise<number> {
 /** Queue images for items about to be shown, behind images people are viewing. */
 export function prefetchImages(ids: number[]): void {
   for (const id of ids) enqueueImage(id, 'prefetch');
+}
+
+/** Whether an image request for this id is answered from storage (no download, nothing queued). */
+export function imageStored(id: number): boolean {
+  if (catalog.hasFinalImage(id, IMAGE_SIZES.small)) return !outdated(id);
+  return catalog.getPlainImage(id, IMAGE_SIZES.small) !== null && catalog.imageJobQueued(id);
 }
 
 /**
@@ -705,7 +745,8 @@ function startEnrichment(): void {
       logger.warn(`Enrichment step failed: ${(err as Error).message}`);
       return 'waiting' as const;
     });
-    const delay = state === 'worked' ? 3000 : state === 'waiting' ? 2 * 60 * 1000 : 30 * 60 * 1000;
+    // A photo choice downloads two photos: those are spaced out more than plain steps
+    const delay = state === 'worked' ? 3000 : state === 'chose' ? 30 * 1000 : state === 'waiting' ? 2 * 60 * 1000 : 30 * 60 * 1000;
     setTimeout(() => void tick(), delay).unref();
   };
   setTimeout(() => void tick(), 20000).unref();

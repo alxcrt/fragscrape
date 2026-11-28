@@ -501,7 +501,16 @@ results to the browser. Never ship the API key in client-side code. Images under
 ### 6. Limits and errors
 - Errors are `{ success: false, code, error }` with a stable `code`:
   `invalid_request` (400), `unauthorized` (401), `not_found` (404),
-  `rate_limited` (429: back off and retry), `upstream_error` / `internal_error`.
+  `rate_limited` (429: back off and retry), `unavailable` (503),
+  `upstream_error` / `internal_error`.
+- `unavailable` (503) on `GET /api/perfumes/{id}` means this perfume's details are not
+  stored yet and cannot be fetched right now; perfumes opened before keep answering.
+  Retry after a few minutes and show what you have meanwhile. Searching and matching
+  never fail for this reason: they answer from the stored catalog.
+- Looking up new perfumes is paced. A large scan (20 texts) can come back with some
+  bottles unmatched that a later, smaller request finds: offer a retry for those.
+- An image request that starts new work is limited per visitor (300 a minute, far
+  above a real page); stored images are never limited.
 
 ### 7. Compatibility and changelog
 Changes only **add** fields or endpoints; existing ones keep working, so apps don't
@@ -512,8 +521,10 @@ need updating for each release. A breaking change would bump the major version
   perfumers combined; one `rating` weighted by `votes` from both); the sharper product
   photo of the two is used, with affected cut-outs re-rendered; images for the whole
   catalog are prepared ahead of time; images can be embedded on any site
-  (`Cross-Origin-Resource-Policy: cross-origin`); `/health` reports less. No fields
-  were removed or renamed.
+  (`Cross-Origin-Resource-Policy: cross-origin`); `notes.other` lists notes known
+  without a level (only when no pyramid is known); looking up new perfumes is paced, and
+  uncached details can answer `unavailable` (503). No perfume fields were removed or
+  renamed; `/health` now reports only status, uptime, database, queue length and version.
 - **2.2.1**: clear-glass bottles no longer show bites in their walls (affected
   cut-outs re-rendered); final images are no longer cached "forever", so saved links
   pick up re-renders.

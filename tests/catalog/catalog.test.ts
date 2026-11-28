@@ -80,15 +80,22 @@ describe('catalog', () => {
 
 describe('image jobs that gave up', () => {
   const { rawDb, enqueueImageJob, failImageJob, nextImageJob, finishImageJob } = require('../../src/catalog/catalog');
-  it('get new tries when asked for again an hour later, not before', () => {
+  it('get new tries an hour after giving up, however often the image is asked for meanwhile', () => {
     const db = rawDb();
     db.prepare('DELETE FROM image_jobs').run();
     enqueueImageJob(900001, 2);
+    db.prepare("UPDATE image_jobs SET added_at = datetime('now', '-3 hours') WHERE id = 900001").run();
     for (let i = 0; i < 3; i++) failImageJob(900001);
-    expect(nextImageJob()).toBeNull();
+    // Giving up starts the hour (not the first request, three hours ago)
     enqueueImageJob(900001, 2);
     expect(nextImageJob()).toBeNull();
-    db.prepare("UPDATE image_jobs SET added_at = datetime('now', '-2 hours') WHERE id = 900001").run();
+    // 50 minutes later, asked for again and again at the same priority: still waiting, and the clock was not reset
+    db.prepare("UPDATE image_jobs SET added_at = datetime('now', '-50 minutes') WHERE id = 900001").run();
+    enqueueImageJob(900001, 2);
+    enqueueImageJob(900001, 2);
+    expect(nextImageJob()).toBeNull();
+    expect(db.prepare("SELECT added_at < datetime('now', '-49 minutes') AS kept FROM image_jobs WHERE id = 900001").get()).toEqual({ kept: 1 });
+    db.prepare("UPDATE image_jobs SET added_at = datetime('now', '-61 minutes') WHERE id = 900001").run();
     enqueueImageJob(900001, 1);
     expect(nextImageJob()).toBe(900001);
     expect(db.prepare('SELECT attempts, priority FROM image_jobs WHERE id = 900001').get()).toEqual({ attempts: 0, priority: 2 });

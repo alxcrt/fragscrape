@@ -103,7 +103,18 @@ export function nameKey(text: string, loose = false): NameKey {
   return { key: s.replace(/ /g, ''), conc, year };
 }
 
-const brandKey = (brand: string) => normalizeText(brand).split(' ').filter((w) => w !== 'and').join('');
+const brandWords = (brand: string) => normalizeText(brand).split(' ').filter((w) => w && w !== 'and');
+const brandKey = (brand: string) => brandWords(brand).join('');
+
+/**
+ * Whether two spellings name the same brand: every word of the shorter one is a word of
+ * the longer one ("Kilian" and "By Kilian", "Rabanne" and "Paco Rabanne"). Parts of
+ * words do not count: "Lab" is not "Le Labo".
+ */
+export function sameBrand(a: string, b: string): boolean {
+  const [short, long] = [brandWords(a), brandWords(b)].sort((x, y) => x.length - y.length);
+  return short.length > 0 && short.every((w) => long.includes(w));
+}
 
 /** Brand page address: the source redirects close spellings ("Kilian" to "By Kilian") itself. */
 function brandUrl(brand: string): string {
@@ -111,14 +122,17 @@ function brandUrl(brand: string): string {
   return `${HOST}/designers/${slug}.html`;
 }
 
-/** Perfumes on a brand page. */
-export function parseBrandPage(html: string): Entry[] {
+/**
+ * Perfumes on a brand page. With `slug` (the brand's name in the page address), links to
+ * other brands' perfumes on the same page (side bars, "popular" strips) are left out.
+ */
+export function parseBrandPage(html: string, slug?: string): Entry[] {
   const $ = cheerio.load(html);
   const entries = new Map<number, Entry>();
   $('a[href^="/perfume/"][title]').each((_, el) => {
     const href = $(el).attr('href') ?? '';
     const m = href.match(/^\/perfume\/([A-Za-z0-9%_.~-]+)\/([A-Za-z0-9%_.~-]+)-(\d{1,9})\.html$/);
-    if (!m) return;
+    if (!m || (slug && m[1].toLowerCase() !== slug.toLowerCase())) return;
     const sid = parseInt(m[3], 10);
     if (entries.has(sid)) return;
     // Title: "<brand> <name> <unisex|female|male> <year>"
@@ -145,40 +159,75 @@ export function parseBrandPage(html: string): Entry[] {
 const ageDays = (at: string) => (Date.now() - Date.parse(at.replace(' ', 'T') + 'Z')) / 86400000;
 const brandLoads = new Map<string, Promise<Entry[]>>();
 
-function storedBrand(key: string): { entries: Entry[]; fresh: boolean } | null {
-  const hit = rawDb().prepare('SELECT entries, fetched_at FROM second_brand WHERE key = ?').get(key) as { entries: string; fetched_at: string } | undefined;
-  return hit ? { entries: JSON.parse(hit.entries), fresh: ageDays(hit.fetched_at) < BRAND_FRESH_DAYS } : null;
+const BRAND_RETRY_DAYS = 1; // a listing that could not be fetched is tried again after this
+
+function storedBrand(key: string): { entries: Entry[]; fresh: boolean; failed: boolean } | null {
+  const hit = rawDb().prepare('SELECT entries, failed, fetched_at FROM second_brand WHERE key = ?').get(key) as
+    { entries: string; failed: number; fetched_at: string } | undefined;
+  if (!hit) return null;
+  const failed = hit.failed === 1;
+  return { entries: JSON.parse(hit.entries), failed, fresh: ageDays(hit.fetched_at) < (failed ? BRAND_RETRY_DAYS : BRAND_FRESH_DAYS) };
 }
 
-/** A brand's perfumes on the second source (stored; an unknown brand is stored as empty). */
+/** The brand's listing could not be fetched recently: do not ask for it again yet. */
+function brandBackedOff(brand: string): boolean {
+  const hit = storedBrand(brandKey(brand));
+  return !!hit && hit.failed && hit.fresh;
+}
+
+/**
+ * A brand's perfumes on the second source (stored; an unknown brand is stored as empty).
+ * A listing that cannot be fetched (timeout, server error) is remembered for a day, so
+ * the brand's other perfumes do not ask for the same page again; until then this throws
+ * SourceBusyError and those perfumes stay unlinked.
+ */
 async function brandEntries(brand: string, urgency: Urgency): Promise<Entry[]> {
   const key = brandKey(brand);
   if (!key) return [];
   const hit = storedBrand(key);
-  if (hit?.fresh) return hit.entries;
+  if (hit?.fresh) {
+    if (hit.failed) throw new SourceBusyError();
+    return hit.entries;
+  }
   let load = brandLoads.get(key);
   if (!load) {
     load = (async () => {
-      const page = await fetchPage(brandUrl(brand), urgency);
+      const db = rawDb();
+      let page: { html: string; url: string } | null;
+      try {
+        page = await fetchPage(brandUrl(brand), urgency);
+      } catch (err) {
+        if (!(err instanceof SourceBusyError)) {
+          logger.warn(`Second source listing for "${brand}" failed: ${(err as Error).message}`);
+          // Keep a stored list in use; only the time and the failure are recorded
+          db.prepare(`
+            INSERT INTO second_brand (key, entries, failed, fetched_at) VALUES (?, '[]', 1, datetime('now'))
+            ON CONFLICT(key) DO UPDATE SET failed = 1, fetched_at = excluded.fetched_at
+          `).run(key);
+          throw new SourceBusyError();
+        }
+        throw err;
+      }
       let entries: Entry[] = [];
       const resolved = page?.url.match(/\/designers\/([^/]+)\.html$/)?.[1];
-      if (page && resolved) {
-        // A redirect must still land on this brand ("Rabanne" for "Paco Rabanne"), not a lookalike
-        const b = brandKey(decodeURIComponent(resolved).replace(/-/g, ' '));
-        if (b && (key.includes(b) || b.includes(key))) entries = parseBrandPage(page.html);
-      }
-      rawDb().prepare("INSERT OR REPLACE INTO second_brand (key, entries, fetched_at) VALUES (?, ?, datetime('now'))").run(key, JSON.stringify(entries));
+      // A redirect must still land on this brand ("Rabanne" for "Paco Rabanne"), not a lookalike
+      if (page && resolved && sameBrand(brand, safeDecode(resolved).replace(/-/g, ' '))) entries = parseBrandPage(page.html, resolved);
+      db.prepare("INSERT OR REPLACE INTO second_brand (key, entries, failed, fetched_at) VALUES (?, ?, 0, datetime('now'))").run(key, JSON.stringify(entries));
       return entries;
     })();
     brandLoads.set(key, load);
-    load.catch(() => undefined).finally(() => brandLoads.delete(key));
+    void load.then(() => brandLoads.delete(key), () => brandLoads.delete(key));
   }
   try {
     return await load;
   } catch (err) {
-    if (hit) return hit.entries; // keep using the stored list
+    if (hit && !hit.failed) return hit.entries; // an older stored list is still better than none
     throw err;
   }
+}
+
+function safeDecode(text: string): string {
+  try { return decodeURIComponent(text); } catch { return text; }
 }
 
 /**
@@ -188,10 +237,14 @@ async function brandEntries(brand: string, urgency: Urgency): Promise<Entry[]> {
  * (year within one) wins, preferring the same concentration, then one that leaves the
  * concentration unstated. Without a year match, only an entry with the same
  * concentration is accepted (an "Eau de Parfum" is never linked to the original
- * "Eau de Toilette"). A tie means no link.
+ * "Eau de Toilette"), and only when the years are unknown or at most five apart: the
+ * sources often disagree by a few years on one perfume (1986 and 1990 for one Eau de
+ * Parfum), while a relaunch decades later is another perfume. A tie means no link.
  * If nothing has the exact name, wearer words are set aside ("Reflection 45" and
  * "Reflection 45 Man") but then the release year and the gender must agree.
  */
+const SAME_NAME_YEAR_SLACK = 5;
+
 export function matchEntry(row: Pick<CatalogRow, 'name' | 'variant' | 'year' | 'gender'>, entries: Entry[]): Entry | null {
   const text = `${row.name} ${row.variant ?? ''}`;
   const attempt = (loose: boolean): Entry | null => {
@@ -221,7 +274,7 @@ export function matchEntry(row: Pick<CatalogRow, 'name' | 'variant' | 'year' | '
       const unstated = near.filter(({ k }) => k.conc === '' || want.conc === '');
       if (unstated.length > 0) return one(unstated);
     }
-    return one(same.filter(({ k }) => k.conc === want.conc));
+    return one(same.filter((c) => c.k.conc === want.conc && (gap(c) ?? 0) <= SAME_NAME_YEAR_SLACK));
   };
   return attempt(false) ?? attempt(true);
 }
@@ -251,12 +304,18 @@ export async function link(row: CatalogRow, urgency: Urgency): Promise<Link | nu
 
 /** Whether linking this perfume now needs a page request (its brand listing is not stored). */
 export function linkNeedsRequest(row: CatalogRow): boolean {
-  return linked(row.id) === undefined && !storedBrand(brandKey(row.brand))?.fresh;
+  if (linked(row.id) !== undefined) return false;
+  const brand = storedBrand(brandKey(row.brand));
+  return !brand?.fresh || brand.failed;
 }
 
-/** Record which photo to use for a linked perfume. */
-export function setPhotoChoice(id: number, useSecond: boolean): void {
-  rawDb().prepare('UPDATE second_link SET photo = ? WHERE id = ?').run(useSecond ? 1 : 0, id);
+/**
+ * Record which photo to use for a linked perfume, or (null) that it could not be decided
+ * now because a photo did not download: it stays undecided and is tried again in a day.
+ */
+export function setPhotoChoice(id: number, useSecond: boolean | null): void {
+  rawDb().prepare("UPDATE second_link SET photo = ?, photo_tried_at = datetime('now') WHERE id = ?")
+    .run(useSecond === null ? null : useSecond ? 1 : 0, id);
 }
 
 export function photoUrl(sid: number): string {
@@ -326,33 +385,54 @@ function storeDetail(id: number, detail: SecondDetail): void {
   rawDb().prepare("INSERT OR REPLACE INTO second_detail (id, data, fetched_at) VALUES (?, ?, datetime('now'))").run(id, JSON.stringify(detail));
 }
 
+/**
+ * The page could not be read. Good stored details are kept (only their time is renewed);
+ * otherwise an empty record is stored. Either way the page is not asked for again until
+ * the record is due, so it can never be fetched in a loop.
+ */
+function storeUnreadable(id: number): void {
+  const stored = storedDetail(id);
+  if (stored && !stored.detail.empty) rawDb().prepare("UPDATE second_detail SET fetched_at = datetime('now') WHERE id = ?").run(id);
+  else storeDetail(id, { accords: [], perfumers: [], empty: true });
+}
+
 const detailLoads = new Map<number, Promise<SecondDetail | null>>();
 
-/** Link the perfume and fetch its details from the second source (stored for a month). */
+/** Link the perfume and fetch its details from the second source (stored for a month). One load per perfume at a time. */
 export function fetchDetail(row: CatalogRow, urgency: Urgency): Promise<SecondDetail | null> {
   let load = detailLoads.get(row.id);
   if (!load) {
     load = (async () => {
-      const target = await link(row, urgency);
-      if (!target) return null;
-      let page: { html: string } | null;
+      await Promise.resolve(); // let the load be registered (below) before any work
       try {
-        page = await fetchPage(`${HOST}${target.path}`, urgency);
-      } catch (err) {
-        // Not a budget problem (a timeout, a server error): remember it so this page is not retried in a loop
-        if (!(err instanceof SourceBusyError) && !storedDetail(row.id)) storeDetail(row.id, { accords: [], perfumers: [], empty: true });
-        throw err;
+        return await loadDetail(row, urgency);
+      } finally {
+        detailLoads.delete(row.id);
       }
-      const readable = !!page && (page.html.includes('itemprop="ratingValue"') || page.html.includes('pyramid-note-label'));
-      const detail: SecondDetail = readable ? parseDetailPage(page!.html) : { accords: [], perfumers: [], empty: true };
-      // Keep good stored details when a refresh could not be read
-      if (readable || !storedDetail(row.id)) storeDetail(row.id, detail);
-      return readable ? detail : null;
     })();
     detailLoads.set(row.id, load);
-    load.catch(() => undefined).finally(() => detailLoads.delete(row.id));
   }
   return load;
+}
+
+async function loadDetail(row: CatalogRow, urgency: Urgency): Promise<SecondDetail | null> {
+  const target = await link(row, urgency);
+  if (!target) return null;
+  let page: { html: string } | null;
+  try {
+    page = await fetchPage(`${HOST}${target.path}`, urgency);
+  } catch (err) {
+    // Not a budget problem (a timeout, a server error)
+    if (!(err instanceof SourceBusyError)) storeUnreadable(row.id);
+    throw err;
+  }
+  if (!page || !(page.html.includes('itemprop="ratingValue"') || page.html.includes('pyramid-note-label'))) {
+    storeUnreadable(row.id);
+    return null;
+  }
+  const detail = parseDetailPage(page.html);
+  storeDetail(row.id, detail);
+  return detail;
 }
 
 /**
@@ -363,14 +443,17 @@ export async function detailFor(row: CatalogRow, waitMs: number): Promise<Second
   const stored = storedDetail(row.id);
   const usable = stored && !stored.detail.empty ? stored.detail : null;
   if (stored?.fresh) return usable;
-  if (linked(row.id) === null || !upstream.budgetLeft('waiting')) return usable;
-  // Two requests (brand listing, then the page) never fit in the wait: do them in the background
-  const oneRequest = !linkNeedsRequest(row);
-  const load = fetchDetail(row, 'waiting').catch((err) => {
+  // The response waits only when it has nothing yet and one request is enough: two (brand
+  // listing, then the page) never fit in the wait. Everything else is background work
+  // and must not use the share of the budget kept for someone waiting.
+  const awaited = !usable && waitMs > 0 && !linkNeedsRequest(row);
+  const urgency: Urgency = awaited ? 'waiting' : 'background';
+  if (linked(row.id) === null || !upstream.budgetLeft(urgency)) return usable;
+  const load = fetchDetail(row, urgency).catch((err) => {
     if (!(err instanceof SourceBusyError)) logger.warn(`Second source for ${row.id} failed: ${(err as Error).message}`);
     return null;
   });
-  if (usable || !oneRequest || waitMs <= 0) return usable;
+  if (!awaited) return usable;
   return Promise.race([load, new Promise<null>((r) => setTimeout(() => r(null), waitMs))]);
 }
 
@@ -384,16 +467,18 @@ export function knownDetail(id: number): SecondDetail | null {
 
 let enriching = false;
 
+const PHOTO_RETRY_DAYS = 1;
+
 /**
  * One small step of background enrichment, most popular perfumes first:
  * 1. choose the photo for a linked perfume that already has a cut-out (`choosePhoto`
- *    must store a choice; it downloads the two photos, not a page);
+ *    downloads the two photos, not a page): 'chose';
  * 2. link a perfume whose brand listing is stored (no request);
  * 3. fetch a brand listing, then 4. a perfume's details, inside the request budget.
- * Returns 'worked' (call again soon), 'waiting' (budget used up or the source is paused)
- * or 'idle' (nothing left to do).
+ * Returns 'chose' or 'worked' (call again soon), 'waiting' (budget used up or the source
+ * is paused) or 'idle' (nothing left to do).
  */
-export async function enrichStep(choosePhoto: (row: CatalogRow) => Promise<void>): Promise<'worked' | 'idle' | 'waiting'> {
+export async function enrichStep(choosePhoto: (row: CatalogRow) => Promise<void>): Promise<'chose' | 'worked' | 'idle' | 'waiting'> {
   if (enriching) return 'waiting';
   enriching = true;
   try {
@@ -401,14 +486,15 @@ export async function enrichStep(choosePhoto: (row: CatalogRow) => Promise<void>
     const undecided = db.prepare(`
       SELECT c.* FROM catalog c
       JOIN second_link l ON l.id = c.id AND l.sid IS NOT NULL AND l.photo IS NULL
+        AND (l.photo_tried_at IS NULL OR l.photo_tried_at < datetime('now', '-${PHOTO_RETRY_DAYS} days'))
       WHERE c.image IS NOT NULL AND c.id IN (SELECT id FROM image_meta)
       ORDER BY c.votes DESC LIMIT 1
     `).get() as CatalogRow | undefined;
     if (undecided) {
       await choosePhoto(undecided).catch((err) => logger.warn(`Photo choice for ${undecided.id} failed: ${(err as Error).message}`));
-      // Whatever happened, this perfume must not come up again: keep its current photo
-      if (linked(undecided.id)?.photo === null) setPhotoChoice(undecided.id, false);
-      return 'worked';
+      // Still undecided (a photo did not download): note the try, so it comes up again tomorrow, not now
+      if (linked(undecided.id)?.photo === null) setPhotoChoice(undecided.id, null);
+      return 'chose';
     }
     const unlinked = db.prepare(`
       SELECT c.* FROM catalog c
@@ -422,19 +508,13 @@ export async function enrichStep(choosePhoto: (row: CatalogRow) => Promise<void>
       return 'worked';
     }
     if (!upstream.budgetLeft('background')) return 'waiting';
-    if (unlinked.length > 0) {
-      const row = unlinked[0];
-      try {
-        await link(row, 'background');
-      } catch (err) {
-        if (err instanceof SourceBusyError) throw err;
-        // The listing could not be fetched: skip this perfume for now, so one bad brand never blocks the rest
-        logger.warn(`Second source listing for "${row.brand}" failed: ${(err as Error).message}`);
-        db.prepare("INSERT OR REPLACE INTO second_link (id, sid, path, photo, checked_at) VALUES (?, NULL, NULL, NULL, datetime('now'))").run(row.id);
-      }
+    // A brand whose listing could not be fetched is left alone for a day; its perfumes stay unlinked
+    const next = unlinked.find((row) => !brandBackedOff(row.brand));
+    if (next) {
+      await link(next, 'background');
       return 'worked';
     }
-    const next = db.prepare(`
+    const due = db.prepare(`
       SELECT c.* FROM catalog c
       JOIN second_link l ON l.id = c.id AND l.sid IS NOT NULL
       LEFT JOIN second_detail d ON d.id = c.id
@@ -442,10 +522,10 @@ export async function enrichStep(choosePhoto: (row: CatalogRow) => Promise<void>
         OR (d.data LIKE '%"empty":true%' AND d.fetched_at < datetime('now', '-${EMPTY_DETAIL_DAYS} days'))
       ORDER BY (d.id IS NULL) DESC, c.votes DESC LIMIT 1
     `).get() as CatalogRow | undefined;
-    if (!next) return 'idle';
-    await fetchDetail(next, 'background').catch((err) => {
+    if (!due) return 'idle';
+    await fetchDetail(due, 'background').catch((err) => {
       if (err instanceof SourceBusyError) throw err;
-      logger.warn(`Second source details for ${next.id} failed: ${(err as Error).message}`);
+      logger.warn(`Second source details for ${due.id} failed: ${(err as Error).message}`);
     });
     return 'worked';
   } catch (err) {

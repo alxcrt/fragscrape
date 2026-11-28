@@ -78,6 +78,15 @@ describe('Upstream circuit breaker', () => {
   });
 });
 
+describe('a bot-check page served with status 200', () => {
+  it('counts as a refusal, not as an answer or a recovery', async () => {
+    const source = make('i');
+    transport.get = async () => ({ status: 200, body: '<html><head><title>Just a moment...</title></head><script src="/cdn-cgi/challenge-platform/h/b/orchestrate.js"></script></html>', redirect: '' });
+    await expect(source.get(`${ORIGIN}/1`, 'waiting')).rejects.toThrow(SourceBusyError);
+    expect(source.paused()).toBe(true);
+  });
+});
+
 describe('Upstream requests', () => {
   it('refuses URLs outside the source', async () => {
     let calls = 0;

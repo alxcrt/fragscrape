@@ -33,6 +33,16 @@ describe('mergeNotes', () => {
   });
 });
 
+describe('mergeNotes with notes the second source lists without a pyramid', () => {
+  it('returns them as "other" only when no pyramid is known, and never gives them a level', () => {
+    expect(mergeNotes(undefined, detail({ flatNotes: ['Vetiver', 'Cedar'] }))).toEqual({ top: [], heart: [], base: [], other: ['Vetiver', 'Cedar'] });
+  });
+  it('uses them to put confirmed notes first', () => {
+    const first = { top: ['Bergamot', 'Pear'], heart: ['Jasmine'], base: ['Musk', 'Moss'] };
+    expect(mergeNotes(first, detail({ flatNotes: ['Moss', 'Pear', 'Vetiver'] }))).toEqual({ top: ['Pear', 'Bergamot'], heart: ['Jasmine'], base: ['Moss', 'Musk'] });
+  });
+});
+
 describe('mergeAccords', () => {
   it('lists agreed accords first, then each source in turn, without weak ones', () => {
     const second = [{ name: 'Musky', strength: 100 }, { name: 'Amber', strength: 74 }, { name: 'Woody', strength: 51 }, { name: 'Fruity', strength: 24 }, { name: 'Powdery', strength: 21 }];

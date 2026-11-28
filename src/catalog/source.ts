@@ -1,8 +1,6 @@
 import * as cheerio from 'cheerio';
 import config from '../config/config';
-import logger from '../utils/logger';
 import httpClient from '../proxy/httpClient';
-import browserClient from '../proxy/browserClient';
 import { isProxyConfigured } from '../proxy/proxyConfig';
 import { Upstream, Urgency } from './upstream';
 
@@ -25,20 +23,24 @@ const MEDIA_HOST = 'https://media.parfumo.com/';
 
 /**
  * Requests to the first source. 61 lookups within one minute (one scanned shelf) got the
- * server's address challenged on every request, while about 120 an hour spread out was
- * fine. So: a steady pace, with part of the budget kept for requests someone waits on.
+ * server's address challenged on every request, while 117 in an hour, spread out, was
+ * fine. So the hourly cap stays near that known-good rate, no minute carries more than a
+ * fifth of the burst that failed, and requests are at least 1.5 s apart. The smaller
+ * share is for work nobody waits on, and for lookups while typing (frequent, and the
+ * catalog usually answers anyway), so opening a perfume is never starved.
  */
 export const upstream = new Upstream('first', new URL(config.scraper.baseUrl).origin, {
-  budget: [[60, 20, 8], [10 * 60, 80, 40], [60 * 60, 240, 120]],
-  gapMs: 400,
+  budget: [[60, 12, 6], [10 * 60, 45, 20], [60 * 60, 140, 70]],
+  gapMs: 1500,
   pauseMs: 30 * 60 * 1000,
   maxPauseMs: 6 * 60 * 60 * 1000,
 });
 
 /**
  * Fetch a page as HTML ('' when it does not exist). Throws SourceBusyError when the
- * source cannot be asked now. The headless browser is used only when the page arrives
- * without the content we need (`needs`), never to get around a refusal.
+ * source cannot be asked now, and an Error when the page is not what was asked for
+ * (`needs` is text every such page contains). No headless browser: it was a request
+ * outside the pace limit, and it never got past a refusal anyway.
  */
 export async function fetchHtml(url: string, needs?: string, urgency: Urgency = 'waiting'): Promise<string> {
   let html: string;
@@ -50,10 +52,7 @@ export async function fetchHtml(url: string, needs?: string, urgency: Urgency = 
     if (res.status !== 200) throw new Error(`HTTP ${res.status}`);
     html = res.body;
   }
-  if (needs && !html.includes(needs)) {
-    logger.warn(`Page lacks ${needs}: ${url}; using browser`);
-    return browserClient.getPageContent(url);
-  }
+  if (needs && !html.includes(needs)) throw new Error(`unexpected page (no ${needs}) at ${url}`);
   return html;
 }
 

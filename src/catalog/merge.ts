@@ -8,7 +8,13 @@
 import { normalizeText } from './normalize';
 import type { Accord, SecondDetail } from './second';
 
-export interface Notes { top: string[]; heart: string[]; base: string[] }
+export interface Notes {
+  top: string[];
+  heart: string[];
+  base: string[];
+  /** Notes known without a level; only when no source gives a pyramid */
+  other?: string[];
+}
 const LEVELS = ['top', 'heart', 'base'] as const;
 
 /** Words that describe the form of an ingredient, not the ingredient. */
@@ -27,12 +33,21 @@ const hasPyramid = (n: Notes | undefined): n is Notes => !!n && LEVELS.filter((l
  * - When the sources put a note on different levels, the source with a real pyramid
  *   decides; with two pyramids, the first source does.
  * - Notes only one source lists follow, on the level that source gave them.
+ * - Notes the second source lists without a pyramid have no level and are never given
+ *   one: they confirm the first source's notes (those come first), and when there is no
+ *   pyramid at all they are returned as `other`.
  * `firstIsGuess`: the first source had no pyramid and its levels were only estimated.
  */
 export function mergeNotes(first: Notes | undefined, second: SecondDetail | null, firstIsGuess = false): Notes | undefined {
   const a = first && LEVELS.some((l) => first[l].length > 0) ? first : undefined;
   const b = second?.notes && LEVELS.some((l) => second.notes![l].length > 0) ? second.notes : undefined;
-  if (!a && !b) return undefined;
+  const flat = second?.flatNotes ?? [];
+  if (!a && !b) return flat.length ? { top: [], heart: [], base: [], other: flat } : undefined;
+  if (!b && a && flat.length) {
+    const confirmed = new Set(flat.map(noteKey));
+    const order = (list: string[]) => [...list.filter((n) => confirmed.has(noteKey(n))), ...list.filter((n) => !confirmed.has(noteKey(n)))];
+    return { top: order(a.top), heart: order(a.heart), base: order(a.base) };
+  }
   if (!b) return a;
   if (!a) return b;
 

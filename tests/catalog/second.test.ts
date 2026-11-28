@@ -50,8 +50,13 @@ describe('matchEntry', () => {
     const blue = [entry(1, 'Light Blue', 2001), entry(2, 'Light Blue Eau de Toilette', 2025)];
     expect(second.matchEntry(row('Light Blue', 'Eau de Toilette', 2001), blue)?.sid).toBe(1);
   });
-  it('accepts the same concentration when the years differ', () => {
+  it('accepts the same concentration when the sources disagree on the year by a little', () => {
     expect(second.matchEntry(row('Shalimar', 'Eau de Parfum', 1986), [entry(1, 'Shalimar', 1925), entry(2, 'Shalimar Eau de Parfum', 1990)])?.sid).toBe(2);
+    expect(second.matchEntry(row('Solo', null, null), [entry(1, 'Solo', 2003)])?.sid).toBe(1);
+  });
+  it('never links an original to a relaunch from years later', () => {
+    expect(second.matchEntry(row('Light Blue', 'Eau de Toilette', 2001), [entry(2, 'Light Blue Eau de Toilette', 2025)])).toBeNull();
+    expect(second.matchEntry(row('Classic', null, 1976), [entry(1, 'Classic', 2003)])).toBeNull();
   });
   it('keeps other variants apart', () => {
     const list = [entry(1, 'Another 13', 2010), entry(2, 'Another 13 Perfume Oil', 2012)];
@@ -67,6 +72,19 @@ describe('matchEntry', () => {
   });
   it('gives no link on a tie', () => {
     expect(second.matchEntry(row('Twin', null, null), [entry(1, 'Twin', 2001), entry(2, 'Twin', 2010)])).toBeNull();
+  });
+});
+
+describe('sameBrand', () => {
+  it('compares whole words, not parts of them', () => {
+    expect(second.sameBrand('Kilian', 'By Kilian')).toBe(true);
+    expect(second.sameBrand('Paco Rabanne', 'Rabanne')).toBe(true);
+    expect(second.sameBrand('Dolce & Gabbana', 'Dolce Gabbana')).toBe(true);
+    expect(second.sameBrand('Hermès', 'Hermes')).toBe(true);
+    expect(second.sameBrand('Lab', 'Le Labo')).toBe(false);
+    expect(second.sameBrand('Ali', 'Kayali')).toBe(false);
+    expect(second.sameBrand('Mona', 'Montana')).toBe(false);
+    expect(second.sameBrand('', 'Anything')).toBe(false);
   });
 });
 
@@ -86,6 +104,12 @@ describe('parseBrandPage', () => {
       { sid: 6340, path: '/perfume/Le-Labo/Fleur-d-Oranger-27-6340.html', name: "Fleur d'Oranger 27", year: 2006, gender: 'unisex' },
       { sid: 17277, path: '/perfume/Le-Labo/Lys-41-Perfume-Oil-17277.html', name: 'Lys 41 Perfume Oil', year: null, gender: 'unisex' },
     ]);
+  });
+  it('leaves out links to other brands when the page brand is given', () => {
+    const html = '<a href="/perfume/Le-Labo/Santal-33-12201.html" title="Le Labo Santal 33 unisex 2011">x</a>'
+      + '<a href="/perfume/Other-House/Santal-33-5.html" title="Other House Santal 33 unisex 2011">popular</a>';
+    expect(second.parseBrandPage(html, 'Le-Labo').map((e) => e.sid)).toEqual([12201]);
+    expect(second.parseBrandPage(html).map((e) => e.sid)).toEqual([12201, 5]);
   });
   it('strips a brand written differently in the title', () => {
     const html = '<a href="/perfume/Dolce-Gabbana/Light-Blue-485.html" title="Dolce&amp;Gabbana Light Blue female 2001">x</a>';
@@ -140,7 +164,8 @@ describe('links and the request budget', () => {
 });
 
 describe('fetching through the budgeted queue', () => {
-  const brandHtml = '<a href="/perfume/Kilian/Angels-Share-62615.html" title="By Kilian Angels\' Share unisex 2020">x</a>';
+  const brandHtml = '<a href="/perfume/By-Kilian/Angels-Share-62615.html" title="By Kilian Angels\' Share unisex 2020">x</a>'
+    + '<a href="/perfume/Other-House/Angels-Share-999.html" title="Other House Angels\' Share unisex 2020">from a side bar</a>';
   const detailHtml = '<h1>Angels\' Share <span>for women and men</span></h1><span itemprop="ratingValue">4.3</span><span itemprop="ratingCount" content="1000">1,000</span>';
   const item = (path: string, name: string, brand: string) =>
     catalog.upsertItem({ path, mediaKey: null, image: null, name, brand, variant: null, year: 2020, gender: 'unisex', rating: 8, votes: 100 });
@@ -164,7 +189,7 @@ describe('fetching through the budgeted queue', () => {
     const id = item('Kilian/angels-share', "Angels' Share", 'Kilian');
     const detail = await second.fetchDetail(catalog.getById(id)!, 'waiting');
     expect(detail).toMatchObject({ rating: 4.3, votes: 1000, gender: 'unisex' });
-    expect(calls.map((u) => new URL(u).pathname)).toEqual(['/designers/Kilian.html', '/designers/By-Kilian.html', '/perfume/Kilian/Angels-Share-62615.html']);
+    expect(calls.map((u) => new URL(u).pathname)).toEqual(['/designers/Kilian.html', '/designers/By-Kilian.html', '/perfume/By-Kilian/Angels-Share-62615.html']);
     expect(second.linked(id)).toMatchObject({ sid: 62615 });
     expect(second.storedDetail(id)).toMatchObject({ fresh: true, detail: { rating: 4.3 } });
     // Stored: asking again makes no request
@@ -237,16 +262,75 @@ describe('a page that cannot be read', () => {
 });
 
 describe('photo choice for perfumes that already have a cut-out', () => {
-  it('asks once per linked perfume and never leaves it undecided', async () => {
+  it('asks once, and when it cannot be decided leaves it open until the next day', async () => {
     const id = catalog.upsertItem({ path: 'Le_Labo/decide', mediaKey: 'cccccc', image: 'perfumes/cc/cccccc_x.jpg', name: 'Decide', brand: 'Le Labo', variant: null, year: 2015, gender: null, rating: 8, votes: 999999 });
     mem.prepare('INSERT INTO second_link (id, sid, path) VALUES (?, 7, ?)').run(id, '/perfume/Le-Labo/Decide-7.html');
     mem.prepare("INSERT INTO image_meta (id, bounds, model) VALUES (?, NULL, 'bria+glass')").run(id);
     const asked: number[] = [];
-    // The chooser fails to decide (e.g. a download failed): the current photo is kept
-    expect(await second.enrichStep(async (row) => { asked.push(row.id); })).toBe('worked');
+    // The chooser cannot decide (a photo did not download)
+    expect(await second.enrichStep(async (row) => { asked.push(row.id); })).toBe('chose');
     expect(asked).toEqual([id]);
-    expect(second.linked(id)).toMatchObject({ photo: false });
-    await second.enrichStep(async (row) => { asked.push(row.id); });
+    expect(second.linked(id)).toMatchObject({ photo: null });
+    expect(await second.enrichStep(async (row) => { asked.push(row.id); })).not.toBe('chose');
     expect(asked).toEqual([id]);
+    mem.prepare("UPDATE second_link SET photo_tried_at = datetime('now', '-2 days') WHERE id = ?").run(id);
+    expect(await second.enrichStep(async (row) => { asked.push(row.id); second.setPhotoChoice(row.id, true); })).toBe('chose');
+    expect(second.linked(id)).toMatchObject({ photo: true });
+  });
+});
+
+describe('budget shares and failures', () => {
+  const original = transport.get;
+  let calls: string[];
+  const item = (path: string, name: string, brand: string) =>
+    catalog.upsertItem({ path, mediaKey: null, image: null, name, brand, variant: null, year: 2020, gender: 'unisex', rating: 8, votes: 100 });
+  beforeAll(() => { transport.noGap = true; });
+  beforeEach(() => {
+    calls = [];
+    mem.prepare('DELETE FROM upstream_requests').run();
+    mem.prepare('DELETE FROM upstream_state').run();
+  });
+  afterAll(() => { transport.get = original; transport.noGap = false; });
+
+  it('uses the background share when nothing waits for the answer', async () => {
+    transport.get = async (url) => { calls.push(url); return { status: 200, body: '<a href="/perfume/Share/One-11.html" title="Share One unisex 2020">x</a>', redirect: '' }; };
+    const id = item('Share/one', 'One', 'Share');
+    const now = Math.floor(Date.now() / 1000);
+    // The background share of the ten-minute window (4) is used up; the waiting share (8) is not
+    for (let i = 0; i < 4; i++) mem.prepare("INSERT INTO upstream_requests (source, at) VALUES ('second', ?)").run(now);
+    expect(await second.detailFor(catalog.getById(id)!, 0)).toBeNull();
+    // A wait does not help either while two requests (listing, then page) are needed
+    expect(await second.detailFor(catalog.getById(id)!, 50)).toBeNull();
+    await new Promise((r) => setTimeout(r, 20));
+    expect(calls).toHaveLength(0);
+  });
+
+  it('remembers a brand listing that failed, instead of asking again for each of its perfumes', async () => {
+    transport.get = async (url) => { calls.push(url); return { status: 500, body: '', redirect: '' }; };
+    const a = item('Broken/a', 'A', 'Broken');
+    const b = item('Broken/b', 'B', 'Broken');
+    await expect(second.link(catalog.getById(a)!, 'background')).rejects.toThrow(SourceBusyError);
+    await expect(second.link(catalog.getById(b)!, 'background')).rejects.toThrow(SourceBusyError);
+    expect(calls).toHaveLength(1);
+    // The perfumes stay unlinked (not "no counterpart"), and the listing is tried again a day later
+    expect(second.linked(a)).toBeUndefined();
+    mem.prepare("UPDATE second_brand SET fetched_at = datetime('now', '-2 days') WHERE key = 'broken'").run();
+    transport.get = async (url) => { calls.push(url); return { status: 200, body: '<a href="/perfume/Broken/A-21.html" title="Broken A unisex 2020">x</a>', redirect: '' }; };
+    expect(await second.link(catalog.getById(a)!, 'background')).toMatchObject({ sid: 21 });
+  });
+
+  it('renews an unreadable page record, so the background pass does not ask for it again and again', async () => {
+    const id = item('Stale/x', 'X', 'Stale');
+    mem.prepare("INSERT INTO second_brand (key, entries) VALUES ('stale', ?)").run(JSON.stringify([entry(31, 'X', 2020)]));
+    mem.prepare("INSERT INTO second_detail (id, data, fetched_at) VALUES (?, ?, datetime('now', '-10 days'))").run(id, JSON.stringify({ accords: [], perfumers: [], empty: true }));
+    transport.get = async (url) => { calls.push(url); return { status: 404, body: '', redirect: '' }; };
+    expect(second.storedDetail(id)).toMatchObject({ fresh: false });
+    expect(await second.fetchDetail(catalog.getById(id)!, 'background')).toBeNull();
+    expect(second.storedDetail(id)).toMatchObject({ fresh: true, detail: { empty: true } });
+    // Good details survive a refresh that cannot be read, and are not asked for again either
+    mem.prepare("UPDATE second_detail SET data = ?, fetched_at = datetime('now', '-40 days') WHERE id = ?").run(JSON.stringify({ accords: [], perfumers: [], rating: 4.5, votes: 10 }), id);
+    expect(await second.fetchDetail(catalog.getById(id)!, 'background')).toBeNull();
+    expect(second.storedDetail(id)).toMatchObject({ fresh: true, detail: { rating: 4.5 } });
+    expect(calls).toHaveLength(2);
   });
 });

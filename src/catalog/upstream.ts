@@ -45,8 +45,9 @@ function curlGet(url: string): Promise<PageResponse> {
       '--max-filesize', String(MAX_PAGE_BYTES), '--user-agent', DEFAULT_USER_AGENT,
       ...Object.entries(DEFAULT_HEADERS).flatMap(([k, v]) => ['--header', `${k}: ${v}`]),
       '--write-out', '\n%{http_code} %{redirect_url}', url,
-    ], { maxBuffer: MAX_PAGE_BYTES + 4096, timeout: 30000, encoding: 'utf8' }, (err, stdout) => {
-      if (err) return reject(new Error(`request failed: ${err.message.split('\n')[0].slice(0, 120)}`));
+    ], { maxBuffer: MAX_PAGE_BYTES + 4096, timeout: 30000, encoding: 'utf8' }, (err, stdout, stderr) => {
+      // curl's own message ("curl: (28) Operation timed out...") says why; the exec error only repeats the command
+      if (err) return reject(new Error(`request failed: ${(stderr.trim().split('\n').pop() || `exit ${err.code ?? 'unknown'}`).slice(0, 160)}`));
       const cut = stdout.lastIndexOf('\n');
       const [status, redirect = ''] = stdout.slice(cut + 1).split(' ');
       resolve({ status: parseInt(status, 10), body: stdout.slice(0, cut), redirect });
@@ -56,6 +57,9 @@ function curlGet(url: string): Promise<PageResponse> {
 
 /** Replaceable in tests; `noGap` skips the pause between requests. */
 export const transport = { get: curlGet, noGap: false };
+
+/** A bot-check page served in place of the content (it can arrive with status 200). */
+const isBotCheck = (body: string) => body.includes('/cdn-cgi/challenge-platform/') || /<title>\s*Just a moment/i.test(body);
 
 const nowSeconds = () => Math.floor(Date.now() / 1000);
 const MINUTE = 60 * 1000;
@@ -113,7 +117,7 @@ export class Upstream {
       db.prepare('DELETE FROM upstream_requests WHERE at < ?').run(nowSeconds() - 2 * 24 * 60 * 60);
       this.lastRequest = Date.now();
       const res = await transport.get(url);
-      if (res.status === 429 || res.status === 403) {
+      if (res.status === 429 || res.status === 403 || (res.status === 200 && isBotCheck(res.body))) {
         const refusals = this.state('refusals') + 1;
         const pause = Math.min(this.options.pauseMs * 2 ** (refusals - 1), this.options.maxPauseMs);
         this.setState('refusals', refusals);

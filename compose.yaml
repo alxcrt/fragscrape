@@ -43,5 +43,13 @@ services:
       XDG_CACHE_HOME: /tmp/.cache
     volumes:
       - fragscrape-data:/app/data
+    # Outgoing IPv6 as well as IPv4, like the host itself. One data source challenged
+    # this server's IPv4 address on 28 Nov after a burst of lookups, while IPv6 kept
+    # working; with both, one flagged address no longer cuts the catalog off.
+    networks:
+      - egress
 volumes:
   fragscrape-data:
+networks:
+  egress:
+    enable_ipv6: true

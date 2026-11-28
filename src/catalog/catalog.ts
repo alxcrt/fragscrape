@@ -102,6 +102,7 @@ export function initCatalog(): void {
     CREATE TABLE IF NOT EXISTS second_brand (
       key TEXT PRIMARY KEY,
       entries TEXT NOT NULL,
+      failed INTEGER NOT NULL DEFAULT 0,
       fetched_at DATETIME NOT NULL DEFAULT (datetime('now'))
     );
     CREATE TABLE IF NOT EXISTS second_link (
@@ -109,6 +110,7 @@ export function initCatalog(): void {
       sid INTEGER,
       path TEXT,
       photo INTEGER,
+      photo_tried_at DATETIME,
       checked_at DATETIME NOT NULL DEFAULT (datetime('now'))
     );
     CREATE TABLE IF NOT EXISTS second_detail (
@@ -261,15 +263,20 @@ export function setPlainImage(id: number, width: number, data: Buffer): void {
 
 /**
  * Queue an image job; a higher priority wins when it is already queued. A job that gave
- * up after 3 failures gets another 3 tries when it is asked for again an hour later, so
- * a passing problem (the photo host was down) never leaves an image pending for good.
+ * up after 3 failures gets another 3 tries when it is asked for again an hour after it
+ * gave up, so a passing problem (the photo host was down) never leaves an image pending
+ * for good. While it waits out that hour its time stamp (when it gave up) is kept,
+ * however often the image is asked for.
  */
 export function enqueueImageJob(id: number, priority: number): void {
   db.prepare(`
     INSERT INTO image_jobs (id, priority) VALUES (?, ?)
     ON CONFLICT(id) DO UPDATE SET
       attempts = CASE WHEN attempts >= 3 AND added_at < datetime('now', '-1 hour') THEN 0 ELSE attempts END,
-      added_at = CASE WHEN excluded.priority >= priority OR (attempts >= 3 AND added_at < datetime('now', '-1 hour')) THEN datetime('now') ELSE added_at END,
+      added_at = CASE
+        WHEN attempts >= 3 AND added_at >= datetime('now', '-1 hour') THEN added_at
+        WHEN attempts >= 3 OR excluded.priority >= priority THEN datetime('now')
+        ELSE added_at END,
       priority = MAX(priority, excluded.priority)
   `).run(id, priority);
 }
@@ -283,12 +290,21 @@ export function nextImageJob(): number | null {
   return row?.id ?? null;
 }
 
+export function imageJobQueued(id: number): boolean {
+  return !!db.prepare('SELECT 1 FROM image_jobs WHERE id = ?').get(id);
+}
+
 export function finishImageJob(id: number): void {
   db.prepare('DELETE FROM image_jobs WHERE id = ?').run(id);
 }
 
+/** Count a failed try. On the third the job gives up, and its time stamp becomes "gave up at". */
 export function failImageJob(id: number): void {
-  db.prepare('UPDATE image_jobs SET attempts = attempts + 1 WHERE id = ?').run(id);
+  db.prepare(`
+    UPDATE image_jobs SET attempts = attempts + 1,
+      added_at = CASE WHEN attempts + 1 >= 3 THEN datetime('now') ELSE added_at END
+    WHERE id = ?
+  `).run(id);
 }
 
 export function imageQueueLength(): number {
