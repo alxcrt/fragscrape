@@ -224,8 +224,8 @@ export const openapiSpec = {
             properties: { x: { type: 'number', example: 0.21 }, y: { type: 'number', example: 0.04 }, w: { type: 'number', example: 0.58 }, h: { type: 'number', example: 0.93 } },
           },
           imageUpdatedAt: { type: 'string', format: 'date-time', description: 'When the final image was rendered (ready only)' },
-          rating: { type: 'number', description: 'Average rating, 0-10', example: 8.2 },
-          votes: { type: 'integer', description: 'Number of ratings', example: 3408 },
+          rating: { type: 'number', description: 'Average rating, 0-10, over the votes of both data sources', example: 8.2 },
+          votes: { type: 'integer', description: 'Number of ratings (both data sources together)', example: 3408 },
         },
       },
       PerfumeDetail: {
@@ -244,6 +244,7 @@ export const openapiSpec = {
                   top: { type: 'array', items: { type: 'string' }, example: ['Saffron', 'Bitter almond'] },
                   heart: { type: 'array', items: { type: 'string' }, example: ['Jasmine'] },
                   base: { type: 'array', items: { type: 'string' }, example: ['Ambergris', 'Cedarwood', 'Musk'] },
+                  other: { type: 'array', items: { type: 'string' }, description: 'Notes known without a level; present only when no pyramid is known' },
                 },
               },
               accords: { type: 'array', items: { type: 'string' }, example: ['Sweet', 'Woody', 'Spicy'] },

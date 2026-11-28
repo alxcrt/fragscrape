@@ -1,6 +1,6 @@
 # syntax=docker/dockerfile:1
 
-FROM node:22-bookworm-slim AS build
+FROM node:22-trixie-slim AS build
 WORKDIR /app
 ENV PUPPETEER_SKIP_DOWNLOAD=1
 RUN apt-get update \
@@ -18,7 +18,9 @@ FROM node:22-bookworm-slim AS model
 ADD --chmod=644 --checksum=sha256:5b486f08200f513f460da46dd701db5fbb47d79b4be4b708a19444bcd4e79958 \
   https://github.com/danielgatis/rembg/releases/download/v0.0.0/bria-rmbg-2.0.onnx /models/bria-rmbg-2.0.onnx
 
-FROM node:22-bookworm-slim
+# Debian 13 on purpose: its curl (8.x with OpenSSL 3.5) is what the second data source
+# accepts; the older curl of Debian 12 and Node's own HTTP client get a bot-check page.
+FROM node:22-trixie-slim
 WORKDIR /app
 # System Chromium for headless scraping; dumb-init reaps Chrome child processes
 RUN apt-get update \

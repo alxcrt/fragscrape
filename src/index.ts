@@ -64,8 +64,8 @@ app.use('/api', apiKeyAuth);
 
 app.get('/health', (_req, res) => {
   try {
+    // Public: only what a monitor or a client needs, nothing about the server's setup
     const dbOk = database.healthCheck();
-    const memUsage = process.memoryUsage();
     const uptimeSeconds = process.uptime();
     const uptimeHours = Math.floor(uptimeSeconds / 3600);
     const uptimeMinutes = Math.floor((uptimeSeconds % 3600) / 60);
@@ -73,22 +73,14 @@ app.get('/health', (_req, res) => {
     res.json({
       status: dbOk ? 'healthy' : 'degraded',
       timestamp: new Date(),
-      environment: config.api.nodeEnv,
       uptime: {
         seconds: Math.floor(uptimeSeconds),
         readable: `${uptimeHours}h ${uptimeMinutes}m`,
       },
       database: { status: dbOk ? 'ok' : 'error' },
-      parfumoAuth: { enabled: config.parfumo.authEnabled },
       apiKeyRequired: config.api.apiKeys.length > 0,
       imageQueue: imageQueueLength(),
       apiVersion: API_VERSION,
-      proxy: { configured: isProxyConfigured() },
-      memory: {
-        heapUsedMB: Math.round(memUsage.heapUsed / 1024 / 1024),
-        heapTotalMB: Math.round(memUsage.heapTotal / 1024 / 1024),
-        rssMB: Math.round(memUsage.rss / 1024 / 1024),
-      },
     });
   } catch (error) {
     logger.error('Health check error:', error);

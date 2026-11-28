@@ -1,4 +1,5 @@
 import { Router, Request, Response } from 'express';
+import rateLimit from 'express-rate-limit';
 import { z } from 'zod';
 import config from '../../config/config';
 import { asyncHandler } from '../middleware/errorHandler';
@@ -137,15 +138,39 @@ router.get('/rankings', validate({ query: rankingsQuery }), asyncHandler(async (
 
 export default router;
 
-/** Public image route: GET /images/:id.webp?size=small|large (no API key, for <img> tags). */
+/** Public image route: GET /images/:id.webp?size=small|large|xl (no API key, for <img> tags). */
 export const imagesRouter = Router();
-imagesRouter.get('/:id.:ext(webp|jpg)', asyncHandler(async (req: Request, res: Response) => {
+
+const imageSize = (req: Request): service.ImageSize => (req.query.size === 'xl' ? 'xl' : req.query.size === 'large' ? 'large' : 'small');
+
+/**
+ * Stored images are served without limit. A request that starts work (a photo download
+ * and a place in the cut-out queue) is limited per visitor, so one client cannot walk
+ * every id at once. The limit is far above a real page: a shelf of 300 new bottles fits.
+ * Behind Cloudflare the visitor's address is in CF-Connecting-IP; `req.ip` is the edge.
+ */
+const imageWorkLimiter = rateLimit({
+  windowMs: 60 * 1000,
+  max: 300,
+  standardHeaders: true,
+  legacyHeaders: false,
+  keyGenerator: (req) => req.get('cf-connecting-ip') || req.ip || 'unknown',
+  skip: (req) => {
+    const id = parseInt(req.params.id, 10);
+    return !Number.isFinite(id) || service.imageStored(id, imageSize(req));
+  },
+  handler: (_req, res) => sendError(res, 'Too many new images requested at once; retry shortly', 429),
+});
+
+imagesRouter.get('/:id.:ext(webp|jpg)', imageWorkLimiter, asyncHandler(async (req: Request, res: Response) => {
   const id = parseInt(req.params.id, 10);
   if (!Number.isFinite(id) || id < 1) return sendError(res, 'Invalid image id', 400);
-  const size = req.query.size === 'xl' ? 'xl' : req.query.size === 'large' ? 'large' : 'small';
+  const size = imageSize(req);
   const img = await service.image(id, size);
   if (!img) return sendError(res, 'Image not found', 404);
   res.setHeader('Content-Type', img.type);
+  // Images are meant for <img> tags on other sites; the default policy would block them there
+  res.setHeader('Cross-Origin-Resource-Policy', 'cross-origin');
   // - Plain photo while the cut-out is queued: revalidate every time, so the same URL
   //   shows the cut-out as soon as it is ready.
   // - Cut-out requested with its current render time (`t`): cache for a day. Not

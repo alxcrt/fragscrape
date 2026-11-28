@@ -397,6 +397,7 @@ Server-specific settings:
 | `LEGACY_API` | Keep the original endpoints (search, saved queries, tags, account sync). `false` serves only the simple API | `true` (`false` in `compose.yaml`) |
 | `PUBLIC_URL` | Base URL used for image links in responses | request host |
 | `BG_MODEL` | Background removal model: `bria` (BRIA RMBG-2.0 quantized to INT8 in the Docker build, CC BY-NC 4.0, ~8 GB RAM, ~8-15 s per image on CPU, best on clear glass), `isnet` (ISNet general-use, Apache-2.0, ~1.5 GB, ~2 s) or `birefnet` | `bria` |
+| `SECOND_SOURCE` | `false` turns off the background cross-check with the second data source (links, details, photo upgrades); stored data keeps being served | on |
 | `BG_MODEL_DIR` / `BG_MODEL_THREADS` | Model folder and CPU threads for background removal | `/app/models` / `3` |
 
 ### Simple API
@@ -444,6 +445,9 @@ results to the browser. Never ship the API key in client-side code. Images under
 - Show `name`, `variant` (e.g. *Extrait de Parfum*, important when names repeat),
   `brand` and `year`, plus the small `image`. Results are ranked: the first is the
   best guess, popular perfumes first. `name` never contains the year; use `year`.
+- Build one label the same way everywhere (suggestions, pickers, saved items):
+  `name`, then `variant` if present, then `(year)` if present. Either can be missing,
+  so never show the year or the variant on its own.
 - Narrow to one brand with `brand=`; `limit` goes up to 50.
 - Keyboard: arrow keys move, Enter picks the highlighted (default: first) result.
 
@@ -452,6 +456,11 @@ results to the browser. Never ship the API key in client-side code. Images under
   ever returns 404 (catalog reset), re-find it with `/api/match` using the snapshot.
 - Load full details with `GET /api/perfumes/{id}` when the user opens or selects it
   (notes, accords, ratings, perfumer, similar perfumes). Repeat calls are instant.
+- Details are cross-checked between two independent data sources: what both agree on
+  comes first, gaps in one are filled from the other, and `rating` is one average over
+  everyone who voted (`votes` is the total). The second check is added in the
+  background, so a perfume opened for the first time can gain notes, accords or votes
+  on a later call. Refresh details you store from time to time (e.g. weekly).
 
 ### 4. Matching text from a photo or label
 - Send the raw text you have (OCR output, a pasted name) to `POST /api/match`;
@@ -467,6 +476,13 @@ results to the browser. Never ship the API key in client-side code. Images under
   product photo until processed), **none**. Use the URLs exactly as returned.
 - Background removal runs once per image in a queue. Pending images are revalidated
   on every load, so the same URL switches to the cut-out by itself.
+- Popular perfumes are processed ahead of time, so most images are **ready** at once.
+  A new one takes about 15 seconds, and several added together (a scanned shelf) are
+  done one after another: 20 new bottles can take a few minutes. While pending, show
+  the plain photo as it is (a clean studio shot, same framing); do not blur it or
+  promise "a few seconds". Poll `GET /api/perfumes?ids=…` to swap each one in.
+- The sharper of the two sources' photos is used. When a better photo is found for a
+  perfume later, its cut-out is rendered again and its URL changes (`&t=`).
 - **Mirroring images?** Store the image URL (or `imageUpdatedAt`) with your copy.
   Poll with `GET /api/perfumes?ids=…` (up to 50 per call, e.g. every 1–2 minutes)
   and re-download whenever the URL changes: it changes when an image turns `ready`
@@ -485,13 +501,30 @@ results to the browser. Never ship the API key in client-side code. Images under
 ### 6. Limits and errors
 - Errors are `{ success: false, code, error }` with a stable `code`:
   `invalid_request` (400), `unauthorized` (401), `not_found` (404),
-  `rate_limited` (429: back off and retry), `upstream_error` / `internal_error`.
+  `rate_limited` (429: back off and retry), `unavailable` (503),
+  `upstream_error` / `internal_error`.
+- `unavailable` (503) on `GET /api/perfumes/{id}` means this perfume's details are not
+  stored yet and cannot be fetched right now; perfumes opened before keep answering.
+  Retry after a few minutes and show what you have meanwhile. Searching and matching
+  never fail for this reason: they answer from the stored catalog.
+- Looking up new perfumes is paced. A large scan (20 texts) can come back with some
+  bottles unmatched that a later, smaller request finds: offer a retry for those.
+- An image request that starts new work is limited per visitor (300 a minute, far
+  above a real page); stored images are never limited.
 
 ### 7. Compatibility and changelog
 Changes only **add** fields or endpoints; existing ones keep working, so apps don't
 need updating for each release. A breaking change would bump the major version
 (`info.version` here, `apiVersion` in `/health`) and be announced.
 
+- **2.3.0**: details are cross-checked between two data sources (notes, accords and
+  perfumers combined; one `rating` weighted by `votes` from both); the sharper product
+  photo of the two is used, with affected cut-outs re-rendered; images for the whole
+  catalog are prepared ahead of time; images can be embedded on any site
+  (`Cross-Origin-Resource-Policy: cross-origin`); `notes.other` lists notes known
+  without a level (only when no pyramid is known); looking up new perfumes is paced, and
+  uncached details can answer `unavailable` (503). No perfume fields were removed or
+  renamed; `/health` now reports only status, uptime, database, queue length and version.
 - **2.2.1**: clear-glass bottles no longer show bites in their walls (affected
   cut-outs re-rendered); final images are no longer cached "forever", so saved links
   pick up re-renders.

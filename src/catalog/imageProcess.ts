@@ -2,6 +2,7 @@
  * Helpers for cutting products out of white studio photos. The cut-out mask
  * itself comes from the AI model (imageAi.ts).
  */
+import sharp from 'sharp';
 
 const HARD = 18; // whiteness distance treated as background white
 
@@ -221,4 +222,79 @@ export function withAlpha(rgba: Buffer, mask: Buffer): Buffer {
   const out = Buffer.from(rgba);
   for (let p = 0; p < mask.length; p++) out[p * 4 + 3] = mask[p];
   return out;
+}
+
+export interface PhotoStats {
+  /** Longest side of the product, in pixels of the original photo */
+  product: number;
+  /** Share of the product's bounding box covered by its silhouette (outline and everything inside it) */
+  solid: number;
+}
+
+const STATS_SIZE = 256;
+const STATS_TOLERANCE = 10;
+
+/**
+ * How large and how readable the product is in a studio photo.
+ * The silhouette is everything the background (the border colour) cannot reach from the
+ * edge of the photo. Overexposed clear glass has no outline, so the background floods
+ * into the bottle and its silhouette shrinks to the cap and label: a low `solid`.
+ */
+export async function photoStats(image: Buffer): Promise<PhotoStats | null> {
+  const meta = await sharp(image).metadata();
+  if (!meta.width || !meta.height) return null;
+  const { data, info } = await sharp(image).flatten({ background: '#ffffff' }).removeAlpha()
+    .resize(STATS_SIZE, STATS_SIZE, { fit: 'inside' }).raw().toBuffer({ resolveWithObject: true });
+  const { width: w, height: h } = info, n = w * h;
+  const border: number[][] = [[], [], []];
+  const add = (p: number) => { for (let c = 0; c < 3; c++) border[c].push(data[p * 3 + c]); };
+  for (let x = 0; x < w; x++) { add(x); add((h - 1) * w + x); }
+  for (let y = 1; y < h - 1; y++) { add(y * w); add(y * w + w - 1); }
+  const bg = border.map((v) => v.sort((a, b) => a - b)[v.length >> 1]);
+  const isBackground = (p: number) => Math.max(
+    Math.abs(data[p * 3] - bg[0]), Math.abs(data[p * 3 + 1] - bg[1]), Math.abs(data[p * 3 + 2] - bg[2]),
+  ) <= STATS_TOLERANCE;
+  const reached = new Uint8Array(n);
+  const queue = new Int32Array(n);
+  let head = 0, tail = 0;
+  const push = (p: number) => { if (!reached[p] && isBackground(p)) { reached[p] = 1; queue[tail++] = p; } };
+  for (let x = 0; x < w; x++) { push(x); push((h - 1) * w + x); }
+  for (let y = 0; y < h; y++) { push(y * w); push(y * w + w - 1); }
+  while (head < tail) {
+    const p = queue[head++], x = p % w;
+    if (x > 0) push(p - 1);
+    if (x < w - 1) push(p + 1);
+    if (p >= w) push(p - w);
+    if (p < n - w) push(p + w);
+  }
+  let minX = w, minY = h, maxX = -1, maxY = -1, area = 0;
+  for (let p = 0; p < n; p++) {
+    if (reached[p]) continue;
+    area++;
+    const x = p % w, y = (p / w) | 0;
+    if (x < minX) minX = x;
+    if (x > maxX) maxX = x;
+    if (y < minY) minY = y;
+    if (y > maxY) maxY = y;
+  }
+  if (maxX < 0) return null;
+  const boxW = maxX - minX + 1, boxH = maxY - minY + 1;
+  const scale = Math.max(meta.width, meta.height) / Math.max(w, h);
+  return { product: Math.round(Math.max(boxW, boxH) * scale), solid: area / (boxW * boxH) };
+}
+
+/**
+ * Whether the second source's photo should replace the first one's.
+ * Most pairs are the same manufacturer photo at different sizes, so the first photo
+ * stays unless the second is clearly better:
+ * - much sharper (the product is at least 1.5x larger, counting only pixels the largest
+ *   output size can show) and not washed out compared with the first; or
+ * - the first is washed out (its silhouette is under 3/4 of the second's) and the second
+ *   is not noticeably smaller.
+ */
+export function secondPhotoIsBetter(first: PhotoStats, second: PhotoStats, maxOutput: number): boolean {
+  const shown = (s: PhotoStats) => Math.min(s.product, maxOutput);
+  const sharper = shown(second) / Math.max(1, shown(first));
+  if (sharper >= 1.5 && second.solid >= 0.8 * first.solid) return true;
+  return first.solid < 0.75 * second.solid && sharper >= 0.85;
 }

@@ -93,6 +93,41 @@ export function initCatalog(): void {
   try { db.exec('ALTER TABLE image_meta ADD COLUMN model TEXT'); } catch { /* exists */ }
   // Similar perfumes for a detail page, as [{ id, similarity }]
   try { db.exec('ALTER TABLE catalog ADD COLUMN similar TEXT'); } catch { /* exists */ }
+  // Which photo a cut-out was made from: 'second' for the second source's photo
+  try { db.exec('ALTER TABLE image_meta ADD COLUMN source TEXT'); } catch { /* exists */ }
+  // 1 when the first source lists notes without a pyramid and their levels are only estimated
+  try { db.exec('ALTER TABLE catalog ADD COLUMN notes_estimated INTEGER'); } catch { /* exists */ }
+  // Second source (second.ts): brand listings, links to its pages and its details
+  db.exec(`
+    CREATE TABLE IF NOT EXISTS second_brand (
+      key TEXT PRIMARY KEY,
+      entries TEXT NOT NULL,
+      failed INTEGER NOT NULL DEFAULT 0,
+      fetched_at DATETIME NOT NULL DEFAULT (datetime('now'))
+    );
+    CREATE TABLE IF NOT EXISTS second_link (
+      id INTEGER PRIMARY KEY,
+      sid INTEGER,
+      path TEXT,
+      photo INTEGER,
+      photo_tried_at DATETIME,
+      checked_at DATETIME NOT NULL DEFAULT (datetime('now'))
+    );
+    CREATE TABLE IF NOT EXISTS second_detail (
+      id INTEGER PRIMARY KEY,
+      data TEXT NOT NULL,
+      fetched_at DATETIME NOT NULL DEFAULT (datetime('now'))
+    );
+  `);
+  // Columns added while this was in development (a database from then keeps the older shape)
+  try { db.exec('ALTER TABLE second_brand ADD COLUMN failed INTEGER NOT NULL DEFAULT 0'); } catch { /* exists */ }
+  try { db.exec('ALTER TABLE second_link ADD COLUMN photo_tried_at DATETIME'); } catch { /* exists */ }
+  // Request log and circuit-breaker state per data source (upstream.ts)
+  db.exec(`
+    CREATE TABLE IF NOT EXISTS upstream_requests (source TEXT NOT NULL, at INTEGER NOT NULL);
+    CREATE INDEX IF NOT EXISTS upstream_requests_at ON upstream_requests (source, at);
+    CREATE TABLE IF NOT EXISTS upstream_state (key TEXT PRIMARY KEY, value TEXT NOT NULL);
+  `);
 }
 
 const searchText = (item: Pick<ListingItem, 'brand' | 'name' | 'variant'>) =>
@@ -229,12 +264,23 @@ export function setPlainImage(id: number, width: number, data: Buffer): void {
   db.prepare('INSERT OR REPLACE INTO image_plain (id, width, data) VALUES (?, ?, ?)').run(id, width, data);
 }
 
-/** Queue an image job; a higher priority wins when it is already queued. */
+/**
+ * Queue an image job; a higher priority wins when it is already queued. A job that gave
+ * up after 3 failures gets another 3 tries when it is asked for again an hour after it
+ * gave up, so a passing problem (the photo host was down) never leaves an image pending
+ * for good. While it waits out that hour its time stamp (when it gave up) is kept,
+ * however often the image is asked for.
+ */
 export function enqueueImageJob(id: number, priority: number): void {
   db.prepare(`
     INSERT INTO image_jobs (id, priority) VALUES (?, ?)
-    ON CONFLICT(id) DO UPDATE SET priority = MAX(priority, excluded.priority),
-      added_at = CASE WHEN excluded.priority >= priority THEN datetime('now') ELSE added_at END
+    ON CONFLICT(id) DO UPDATE SET
+      attempts = CASE WHEN attempts >= 3 AND added_at < datetime('now', '-1 hour') THEN 0 ELSE attempts END,
+      added_at = CASE
+        WHEN attempts >= 3 AND added_at >= datetime('now', '-1 hour') THEN added_at
+        WHEN attempts >= 3 OR excluded.priority >= priority THEN datetime('now')
+        ELSE added_at END,
+      priority = MAX(priority, excluded.priority)
   `).run(id, priority);
 }
 
@@ -247,12 +293,24 @@ export function nextImageJob(): number | null {
   return row?.id ?? null;
 }
 
+export function imageJobQueued(id: number): boolean {
+  return !!db.prepare('SELECT 1 FROM image_jobs WHERE id = ?').get(id);
+}
+
 export function finishImageJob(id: number): void {
   db.prepare('DELETE FROM image_jobs WHERE id = ?').run(id);
 }
 
-export function failImageJob(id: number): void {
-  db.prepare('UPDATE image_jobs SET attempts = attempts + 1 WHERE id = ?').run(id);
+/**
+ * Count a failed try. On the third the job gives up, and its time stamp becomes "gave up
+ * at". With `giveUp` it gives up at once (trying again right away would change nothing).
+ */
+export function failImageJob(id: number, giveUp = false): void {
+  db.prepare(`
+    UPDATE image_jobs SET attempts = CASE WHEN ? THEN MAX(attempts + 1, 3) ELSE attempts + 1 END,
+      added_at = CASE WHEN ? OR attempts + 1 >= 3 THEN datetime('now') ELSE added_at END
+    WHERE id = ?
+  `).run(giveUp ? 1 : 0, giveUp ? 1 : 0, id);
 }
 
 export function imageQueueLength(): number {
@@ -270,11 +328,12 @@ export function deleteFinalImages(id: number): void {
 
 export interface ImageBounds { x: number; y: number; w: number; h: number }
 
-export function setImageMeta(id: number, bounds: ImageBounds | null, model?: string): void {
+export function setImageMeta(id: number, bounds: ImageBounds | null, model?: string, source?: string): void {
   db.prepare(`
-    INSERT INTO image_meta (id, bounds, rendered_at, model) VALUES (?, ?, datetime('now'), ?)
-    ON CONFLICT(id) DO UPDATE SET bounds = excluded.bounds, rendered_at = excluded.rendered_at, model = COALESCE(excluded.model, model)
-  `).run(id, bounds ? JSON.stringify(bounds) : null, model ?? null);
+    INSERT INTO image_meta (id, bounds, rendered_at, model, source) VALUES (?, ?, datetime('now'), ?, ?)
+    ON CONFLICT(id) DO UPDATE SET bounds = excluded.bounds, rendered_at = excluded.rendered_at,
+      model = COALESCE(excluded.model, model), source = excluded.source
+  `).run(id, bounds ? JSON.stringify(bounds) : null, model ?? null, source ?? null);
 }
 
 /** Bounds only (backfill): keeps rendered_at and model. */
@@ -285,9 +344,34 @@ export function setImageBounds(id: number, bounds: ImageBounds | null, renderedA
   `).run(id, bounds ? JSON.stringify(bounds) : null, renderedAt);
 }
 
-export function getImageMeta(id: number): { bounds: ImageBounds | null; renderedAt: string; model: string | null } | null {
-  const row = db.prepare('SELECT bounds, rendered_at, model FROM image_meta WHERE id = ?').get(id) as { bounds: string | null; rendered_at: string; model: string | null } | undefined;
-  return row ? { bounds: row.bounds ? JSON.parse(row.bounds) : null, renderedAt: row.rendered_at, model: row.model } : null;
+export function getImageMeta(id: number): { bounds: ImageBounds | null; renderedAt: string; model: string | null; source: string | null } | null {
+  const row = db.prepare('SELECT bounds, rendered_at, model, source FROM image_meta WHERE id = ?').get(id) as
+    { bounds: string | null; rendered_at: string; model: string | null; source: string | null } | undefined;
+  return row ? { bounds: row.bounds ? JSON.parse(row.bounds) : null, renderedAt: row.rendered_at, model: row.model, source: row.source } : null;
+}
+
+/** Whether the first source's note levels for this perfume are only estimated. */
+export function notesEstimated(id: number): boolean {
+  return (db.prepare('SELECT notes_estimated AS n FROM catalog WHERE id = ?').get(id) as { n: number | null } | undefined)?.n === 1;
+}
+
+export function setNotesEstimated(id: number, estimated: boolean): void {
+  db.prepare('UPDATE catalog SET notes_estimated = ? WHERE id = ?').run(estimated ? 1 : 0, id);
+}
+
+/**
+ * Queue cut-outs for the most popular perfumes that have none yet, at a priority below
+ * everything requested. Returns how many were queued.
+ */
+export function enqueueUnrendered(limit: number, priority: number): number {
+  return db.prepare(`
+    INSERT OR IGNORE INTO image_jobs (id, priority)
+    SELECT c.id, ? FROM catalog c
+    WHERE c.image IS NOT NULL
+      AND c.id NOT IN (SELECT id FROM image_cache_v4 WHERE width = 240)
+      AND c.id NOT IN (SELECT id FROM image_jobs)
+    ORDER BY c.votes DESC, c.id LIMIT ?
+  `).run(priority, limit).changes;
 }
 
 /** Run a one-time data migration (remembered in the migrations table). */

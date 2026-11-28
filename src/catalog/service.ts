@@ -5,7 +5,9 @@ import parfumoScraper from '../scrapers/parfumoScraper';
 import { NotFoundError } from '../api/middleware/errorHandler';
 import type { Perfume } from '../types';
 import * as catalog from './catalog';
-import { whiteBorderRatio, refineMatte, withAlpha } from './imageProcess';
+import { whiteBorderRatio, refineMatte, withAlpha, photoStats, secondPhotoIsBetter } from './imageProcess';
+import * as second from './second';
+import { mergeAccords, mergeNotes, mergePerfumers, mergeRating } from './merge';
 import { sealGlass } from './glassSeal';
 import { maskNeedsRefine, modelId } from './imageAi';
 import { matteInWorker } from './imageWorkerClient';
@@ -14,8 +16,9 @@ import { scoreCandidate, MatchMode } from './matcher';
 import { identityTokens, normalizeText, searchPhrase } from './normalize';
 import {
   ListingItem, searchSource, rankingSource, brandSource, parseSimilar, parseDetailExtras, fetchHtml,
-  perfumeUrl, imagePathFromSrc, imageUrl, mediaKeyFromSrc,
+  perfumeUrl, imagePathFromSrc, imageUrl, mediaKeyFromSrc, upstream as firstSource,
 } from './source';
+import { SourceBusyError, Urgency } from './upstream';
 
 export type ImageStatus = 'ready' | 'pending' | 'none';
 
@@ -73,8 +76,10 @@ export function toItem(row: CatalogRow, baseUrl: string): Item {
   if (status !== 'none') item.image = imageLink(row, baseUrl, 'small', status, meta?.renderedAt);
   if (meta?.bounds) item.imageBounds = meta.bounds;
   if (meta?.renderedAt) item.imageUpdatedAt = new Date(meta.renderedAt.replace(' ', 'T') + 'Z').toISOString();
-  if (row.rating) item.rating = row.rating;
-  if (row.votes) item.votes = row.votes;
+  // One rating from both sources, weighted by votes
+  const rated = mergeRating(row.rating, row.votes, second.knownDetail(row.id));
+  if (rated.rating) item.rating = rated.rating;
+  if (rated.votes) item.votes = rated.votes;
   return item;
 }
 
@@ -91,20 +96,23 @@ function rankLocal(query: string, mode: MatchMode, limit: number): Ranked[] {
 
 const inflight = new Map<string, Promise<number>>();
 
-/** Look a phrase up at the source once, add every result to the catalog. */
-async function liveLookup(phrase: string): Promise<number> {
+/**
+ * Look a phrase up at the source once, add every result to the catalog.
+ * When the source cannot be asked now, nothing happens (the phrase is tried again later).
+ */
+async function liveLookup(phrase: string, urgency: Urgency = 'waiting'): Promise<number> {
   const key = normalizeText(phrase);
-  if (key.length < 2 || catalog.recentlyQueried(key)) return 0;
+  if (key.length < 2 || catalog.recentlyQueried(key) || !firstSource.budgetLeft(urgency)) return 0;
   const running = inflight.get(key);
   if (running) return running;
   const task = (async () => {
     try {
-      const items = await searchSource(key);
+      const items = await searchSource(key, urgency);
       catalog.upsertItems(items);
       catalog.markQueried(key, items.length);
       return items.length;
     } catch (err) {
-      logger.warn(`Live lookup failed for "${key}": ${(err as Error).message}`);
+      if (!(err instanceof SourceBusyError)) logger.warn(`Live lookup failed for "${key}": ${(err as Error).message}`);
       return 0;
     } finally {
       inflight.delete(key);
@@ -127,24 +135,28 @@ export async function autocomplete(q: string, limit: number, brand?: string): Pr
   const phrase = searchPhrase(brand ? `${brand} ${q}` : q);
   if (phrase.length < 3 || words.length === 0) return ranked;
 
-  const lookup = async () => {
-    const found = await liveLookup(phrase);
+  const lookup = async (urgency: Urgency) => {
+    const found = await liveLookup(phrase, urgency);
     // The source matches whole phrases only; retry with the longest word
     if (found === 0 && words.length > 1) {
       const longest = [...words].sort((a, b) => b.length - a.length)[0];
-      if (longest.length >= 4) await liveLookup(longest);
+      if (longest.length >= 4) await liveLookup(longest, urgency);
     }
   };
 
   if (ranked.length >= limit && ranked[0].score >= 0.75) {
     // Good enough now: enrich the catalog in the background for the next keystroke
-    void lookup();
+    void lookup('background');
     return ranked;
   }
-  await lookup();
+  // Typing sends many requests: they use the smaller share, so opening a perfume is never starved
+  await lookup('background');
   ranked = rank();
   return ranked;
 }
+
+/** Most live lookups for one text in match(). */
+const MATCH_LOOKUPS = 4;
 
 /** Best match for noisy text such as a label read from a photo. */
 export async function match(text: string, limit: number): Promise<Ranked[]> {
@@ -161,12 +173,14 @@ export async function match(text: string, limit: number): Promise<Ranked[]> {
   const phrase = searchPhrase(text);
   if (phrase) attempts.push(phrase);
   if (words.length > 0) attempts.push(words.join(' '));
-  for (let i = 0; i + 1 < words.length && attempts.length < 5; i++) attempts.push(`${words[i]} ${words[i + 1]}`);
+  for (let i = 0; i + 1 < words.length && attempts.length < 3; i++) attempts.push(`${words[i]} ${words[i + 1]}`);
   for (const w of [...words].sort((a, b) => b.length - a.length)) {
-    if (w.length >= 4 && attempts.length < 7) attempts.push(w);
+    if (w.length >= 4 && attempts.length < MATCH_LOOKUPS) attempts.push(w);
   }
 
-  for (const phrase of [...new Set(attempts)]) {
+  // A scanned shelf sends many texts at once: a few lookups each, and none once the pace limit is reached
+  for (const phrase of [...new Set(attempts)].slice(0, MATCH_LOOKUPS)) {
+    if (!firstSource.budgetLeft('waiting')) break;
     await liveLookup(phrase);
     ranked = rankLocal(text, 'match', limit);
     if (ranked[0]?.score >= good) break;
@@ -193,12 +207,14 @@ export interface Detail extends Item {
 }
 
 const DETAIL_FRESH_SECONDS = 24 * 60 * 60;
+/** Longest a response waits for the second source the first time a perfume is opened. */
+const SECOND_WAIT_MS = 2500;
 const refreshing = new Set<number>();
 
 /** Resolve the source path of a catalog row (rows from "similar" strips have none yet). */
-async function resolvePath(row: CatalogRow): Promise<string> {
+async function resolvePath(row: CatalogRow, urgency: Urgency): Promise<string> {
   if (row.path) return row.path;
-  const items = await searchSource(`${row.name} ${row.brand}`);
+  const items = await searchSource(`${row.name} ${row.brand}`, urgency);
   catalog.upsertItems(items);
   const hit = items.find((i) => (row.media_key && i.mediaKey === row.media_key)
     || (normalizeText(i.name) === normalizeText(row.name) && normalizeText(i.brand) === normalizeText(row.brand)
@@ -208,12 +224,15 @@ async function resolvePath(row: CatalogRow): Promise<string> {
 }
 
 /** Fetch and store a detail page: perfume data, similar list, refreshed catalog row. */
-async function fetchDetail(row: CatalogRow): Promise<Perfume> {
-  const path = await resolvePath(row);
+async function fetchDetail(row: CatalogRow, urgency: Urgency = 'waiting'): Promise<Perfume> {
+  const path = await resolvePath(row, urgency);
   const url = perfumeUrl(path);
-  const html = await fetchHtml(url, 'aggregateRating');
+  // Every perfume page has this heading (ratings are missing on perfumes nobody rated yet)
+  const html = await fetchHtml(url, 'p_name_h1', urgency);
   if (!html) throw new NotFoundError(`Perfume ${row.id}`);
   const perfume = parfumoScraper.parseDetailsHtml(html, url);
+  // Without a pyramid on the page, the note levels are estimated from how prominent each note is
+  catalog.setNotesEstimated(row.id, !/data-nt="[tmhb]"/.test(html) && /data-nt="n"/.test(html));
   const extras = parseDetailExtras(html);
   perfume.perfumer = perfume.perfumer || extras.perfumer;
   perfume.description = perfume.description || extras.description;
@@ -232,8 +251,8 @@ async function fetchDetail(row: CatalogRow): Promise<Perfume> {
 function refreshInBackground(row: CatalogRow): void {
   if (refreshing.has(row.id)) return;
   refreshing.add(row.id);
-  fetchDetail(row)
-    .catch((err) => logger.warn(`Background refresh of ${row.id} failed: ${(err as Error).message}`))
+  fetchDetail(row, 'background')
+    .catch((err) => { if (!(err instanceof SourceBusyError)) logger.warn(`Background refresh of ${row.id} failed: ${(err as Error).message}`); })
     .finally(() => refreshing.delete(row.id));
 }
 
@@ -244,6 +263,7 @@ function warm(id: number | undefined): void {
   if (!row) return;
   const cached = row.path ? database.getPerfumeByUrlAnyAge(perfumeUrl(row.path)) : null;
   if (!cached || cached.ageSeconds > DETAIL_FRESH_SECONDS || !catalog.getSimilar(id)) refreshInBackground(row);
+  void second.detailFor(row, 0);
 }
 
 /** Full details for a catalog id: served from storage, refreshed in the background when old. */
@@ -261,18 +281,26 @@ export async function detail(id: number, baseUrl: string): Promise<Detail> {
     row = catalog.getById(id)!;
   }
 
+  // Second source: stored data at once; a first lookup may wait briefly, then arrives on a later call
+  const extra = await second.detailFor(row, SECOND_WAIT_MS);
+
   const out: Detail = { ...toItem(row, baseUrl), similar: [] };
+  if (!out.gender && extra?.gender) out.gender = extra.gender;
   if (row.image) {
     out.imageLarge = imageLink(row, baseUrl, 'large', out.imageStatus);
     out.imageXl = imageLink(row, baseUrl, 'xl', out.imageStatus);
   }
   if (perfume.concentration) out.concentration = perfume.concentration;
   if (perfume.description) out.description = perfume.description;
-  if (perfume.perfumer) out.perfumer = perfume.perfumer;
-  if (perfume.notes && (perfume.notes.top?.length || perfume.notes.heart?.length || perfume.notes.base?.length)) {
-    out.notes = { top: perfume.notes.top ?? [], heart: perfume.notes.heart ?? [], base: perfume.notes.base ?? [] };
-  }
-  if (perfume.accords?.length) out.accords = perfume.accords;
+  const perfumer = mergePerfumers(perfume.perfumer, extra?.perfumers);
+  if (perfumer) out.perfumer = perfumer;
+  const notes = mergeNotes(
+    perfume.notes ? { top: perfume.notes.top ?? [], heart: perfume.notes.heart ?? [], base: perfume.notes.base ?? [] } : undefined,
+    extra, catalog.notesEstimated(id),
+  );
+  if (notes) out.notes = notes;
+  const accords = mergeAccords(perfume.accords, extra?.accords);
+  if (accords.length) out.accords = accords;
   if (perfume.longevity) out.longevity = perfume.longevity;
   if (perfume.sillage) out.sillage = perfume.sillage;
   if (perfume.bottleRating) out.bottle = perfume.bottleRating;
@@ -290,9 +318,9 @@ const LIST_FRESH_SECONDS = 12 * 60 * 60;
 const listRefreshing = new Set<string>();
 
 /** Lists (brands, rankings): stored permanently, refreshed in the background when old. */
-async function cachedList(key: string, load: () => Promise<ListingItem[]>): Promise<CatalogRow[]> {
-  const refresh = async () => {
-    const rows = catalog.upsertItems(await load());
+async function cachedList(key: string, load: (urgency: Urgency) => Promise<ListingItem[]>, urgency: Urgency = 'waiting'): Promise<CatalogRow[]> {
+  const refresh = async (how: Urgency) => {
+    const rows = catalog.upsertItems(await load(how));
     if (rows.length > 0) catalog.setList(key, rows.map((r) => r.id));
     return rows;
   };
@@ -300,20 +328,20 @@ async function cachedList(key: string, load: () => Promise<ListingItem[]>): Prom
   if (hit && hit.ids.length > 0) {
     if (hit.ageSeconds > LIST_FRESH_SECONDS && !listRefreshing.has(key)) {
       listRefreshing.add(key);
-      refresh().catch((err) => logger.warn(`List refresh ${key} failed: ${(err as Error).message}`))
+      refresh('background').catch((err) => { if (!(err instanceof SourceBusyError)) logger.warn(`List refresh ${key} failed: ${(err as Error).message}`); })
         .finally(() => listRefreshing.delete(key));
     }
     return hit.ids.map((i) => catalog.getById(i)!).filter(Boolean);
   }
-  return refresh();
+  return refresh(urgency);
 }
 
 export function brand(name: string, page: number): Promise<CatalogRow[]> {
-  return cachedList(`brand:${normalizeText(name)}:${page}`, () => brandSource(name, page));
+  return cachedList(`brand:${normalizeText(name)}:${page}`, (urgency) => brandSource(name, page, urgency));
 }
 
-export function rankings(category: string, page: number, production: string, edition: string): Promise<CatalogRow[]> {
-  return cachedList(`rank:${category}:${page}:${production}:${edition}`, () => rankingSource(category, page, production, edition));
+export function rankings(category: string, page: number, production: string, edition: string, urgency: Urgency = 'waiting'): Promise<CatalogRow[]> {
+  return cachedList(`rank:${category}:${page}:${production}:${edition}`, (how) => rankingSource(category, page, production, edition, how), urgency);
 }
 
 export const IMAGE_SIZES = { small: 240, large: 720, xl: 1440 } as const;
@@ -321,24 +349,91 @@ export type ImageSize = keyof typeof IMAGE_SIZES;
 /** `version` is the cut-out's render time (the `t` in its URL); a re-render changes it. */
 export interface ImageResult { body: Buffer; type: string; final: boolean; version?: number }
 
-const originals = new Map<number, Promise<Buffer | null>>();
+type PhotoSource = 'first' | 'second';
+interface Original { body: Buffer; source: PhotoSource }
+const originals = new Map<number, Promise<Original | null>>();
+const MAX_PHOTO_BYTES = 25 * 1024 * 1024;
 
-/** Download the full-size source image once (shared by the quick and AI paths). */
-function original(id: number): Promise<Buffer | null> {
+const MAX_DOWNLOADS = 3;
+let downloading = 0;
+const downloadQueue: Array<() => void> = [];
+
+/**
+ * Download a photo, a few at a time however many images are asked for at once, and only
+ * from the host it was asked from (a redirect elsewhere is refused).
+ */
+async function download(url: string): Promise<Buffer | null> {
+  if (downloading >= MAX_DOWNLOADS) await new Promise<void>((resolve) => downloadQueue.push(resolve));
+  downloading++;
+  try {
+    const res = await fetch(url, { signal: AbortSignal.timeout(20000) });
+    if (!res.ok || new URL(res.url).host !== new URL(url).host) return null;
+    if (!(res.headers.get('content-type') ?? '').startsWith('image/')) return null;
+    if (Number(res.headers.get('content-length') ?? 0) > MAX_PHOTO_BYTES) return null;
+    const body = Buffer.from(await res.arrayBuffer());
+    return body.length > 0 && body.length <= MAX_PHOTO_BYTES ? body : null;
+  } catch {
+    return null;
+  } finally {
+    downloading--;
+    downloadQueue.shift()?.();
+  }
+}
+
+/**
+ * The better of the two sources' photos for a perfume. The choice is made once per link
+ * (both photos are measured) and stored; without a link, the first source's photo is used.
+ * A photo that does not download never decides anything: the other one is used for now
+ * and the choice stays open (tried again a day later), so a cut-out is never re-rendered
+ * over and over because of a file that is gone.
+ */
+async function pickPhoto(row: CatalogRow): Promise<Original | null> {
+  if (!row.image) return null;
+  const first = async (): Promise<Original | null> => {
+    const body = await download(imageUrl(row.image!, 1200));
+    return body ? { body, source: 'first' } : null;
+  };
+  let link = second.linked(row.id);
+  // Link now when the brand listing is already stored (no request to the source needed)
+  if (link === undefined && !second.linkNeedsRequest(row)) link = await second.link(row, 'background').catch(() => undefined);
+  if (!link) return first();
+  if (link.photo === false) return first();
+  if (link.photo === true) {
+    const body = await download(second.photoUrl(link.sid));
+    if (body) return { body, source: 'second' };
+    second.setPhotoChoice(row.id, null);
+    return first();
+  }
+  const [a, b] = await Promise.all([first(), download(second.photoUrl(link.sid))]);
+  if (!a || !b) {
+    second.setPhotoChoice(row.id, null);
+    return a ?? (b ? { body: b, source: 'second' } : null);
+  }
+  const [statsA, statsB] = await Promise.all([photoStats(a.body).catch(() => null), photoStats(b).catch(() => null)]);
+  const useSecond = !!statsA && !!statsB && secondPhotoIsBetter(statsA, statsB, IMAGE_SIZES.xl);
+  second.setPhotoChoice(row.id, useSecond);
+  return useSecond ? { body: b, source: 'second' } : a;
+}
+
+/**
+ * Download the source photo once (shared by the quick and AI paths). A failure is kept
+ * too, for a while: a photo that is gone must not be asked for again on every view.
+ */
+function original(id: number): Promise<Original | null> {
   let task = originals.get(id);
   if (!task) {
-    task = (async () => {
+    const fresh: Promise<Original | null> = (async () => {
       const row = catalog.getById(id);
-      if (!row?.image) return null;
-      const res = await fetch(imageUrl(row.image, 1200), { signal: AbortSignal.timeout(15000) });
-      if (!res.ok || !(res.headers.get('content-type') ?? '').startsWith('image/')) return null;
-      return Buffer.from(await res.arrayBuffer());
+      return row ? pickPhoto(row) : null;
     })();
-    originals.set(id, task);
-    setTimeout(() => originals.delete(id), 120000);
+    task = fresh;
+    originals.set(id, fresh);
+    const forget = () => { if (originals.get(id) === fresh) originals.delete(id); };
+    fresh.then((result) => { setTimeout(forget, result ? 120000 : IDLE_PAUSE_MS).unref(); }, forget);
   }
   return task;
 }
+
 
 /** Bump to make clients and caches fetch freshly rendered images. */
 export const IMAGE_VERSION = 7;
@@ -393,7 +488,7 @@ async function encode(rgba: Buffer, width: number, height: number): Promise<Reco
   return out;
 }
 
-const PRIORITY = { viewed: 2, prefetch: 1, upgrade: 0 } as const;
+const PRIORITY = { viewed: 2, prefetch: 1, upgrade: 0, idle: -1 } as const;
 
 /**
  * Identifies how a cut-out was made: the model plus the post-processing applied to its mask.
@@ -403,12 +498,20 @@ function renderId(): string {
   return maskNeedsRefine() ? modelId() : `${modelId()}+glass`;
 }
 
-/** A stored cut-out made by a different model or recipe (e.g. the retired INT8 build): re-render it. */
+/**
+ * A stored cut-out that should be made again: by a different model or recipe (e.g. the
+ * retired INT8 build), or from the other source's photo now that it was chosen.
+ */
 function outdated(id: number): boolean {
   const meta = catalog.getImageMeta(id);
-  return !!meta && meta.model !== renderId();
+  if (!meta) return false;
+  if (meta.model !== renderId()) return true;
+  // Only a made choice counts: while it is open, the cut-out stays as it is
+  const choice = second.linked(id)?.photo;
+  return choice !== null && choice !== undefined && choice !== (meta.source === 'second');
 }
 let draining = false;
+let restUntil = 0;
 
 /** Queue the background removal for an image (persisted, survives restarts). */
 function enqueueImage(id: number, priority: keyof typeof PRIORITY): void {
@@ -417,12 +520,28 @@ function enqueueImage(id: number, priority: keyof typeof PRIORITY): void {
   void drainImages();
 }
 
+/**
+ * Next image to cut out. When nothing is requested, the most popular perfumes without a
+ * cut-out are queued, so a perfume someone adds later usually has its image ready.
+ */
+function nextJob(): number | null {
+  const id = catalog.nextImageJob();
+  if (id !== null) return id;
+  // Not right after a failure: with the photo host or the model down, every job would only fail
+  if (Date.now() < idleAfter) return null;
+  return catalog.enqueueUnrendered(10, PRIORITY.idle) > 0 ? catalog.nextImageJob() : null;
+}
+let idleAfter = 0;
+const IDLE_PAUSE_MS = 10 * 60 * 1000;
+/** After the model gave no mask (it is missing, or its worker died): the queue rests this long. */
+const NO_MASK_PAUSE_MS = 60 * 1000;
+
 /** Process queued images one at a time in the low-priority worker. */
 export async function drainImages(): Promise<void> {
-  if (draining) return;
+  if (draining || Date.now() < restUntil) return;
   draining = true;
   try {
-    for (let id = catalog.nextImageJob(); id !== null; id = catalog.nextImageJob()) {
+    for (let id = nextJob(); id !== null; id = nextJob()) {
       try {
         if (catalog.hasFinalImage(id, IMAGE_SIZES.small) && !outdated(id)) {
           catalog.finishImageJob(id);
@@ -430,18 +549,27 @@ export async function drainImages(): Promise<void> {
         }
         const source = await original(id);
         if (!source) {
-          catalog.finishImageJob(id);
+          // No photo (the download failed, or the perfume has none). The job gives up at
+          // once, since another try right away would get the same answer, and stays in the
+          // queue so nothing queues it again; it gets new tries when asked for an hour later
+          idleAfter = Date.now() + IDLE_PAUSE_MS;
+          catalog.failImageJob(id, true);
           continue;
         }
-        const rendered = await renderImage(source);
+        const rendered = await renderImage(source.body);
         if (!rendered) {
+          // No mask: one failed try for this image, then the whole queue rests, so an
+          // outage of the model does not use up every queued image's tries
+          idleAfter = Date.now() + IDLE_PAUSE_MS;
+          restUntil = Date.now() + NO_MASK_PAUSE_MS;
           catalog.failImageJob(id);
-          continue;
+          setTimeout(() => void drainImages(), NO_MASK_PAUSE_MS + 50).unref();
+          return;
         }
         for (const [name, w] of Object.entries(IMAGE_SIZES) as Array<[ImageSize, number]>) {
           catalog.setImage(id, w, 'image/webp', rendered.sizes[name]);
         }
-        catalog.setImageMeta(id, rendered.bounds, renderId());
+        catalog.setImageMeta(id, rendered.bounds, renderId(), source.source);
         catalog.finishImageJob(id);
       } catch (err) {
         logger.warn(`Image ${id} failed: ${(err as Error).message}`);
@@ -477,6 +605,13 @@ export function prefetchImages(ids: number[]): void {
   for (const id of ids) enqueueImage(id, 'prefetch');
 }
 
+/** Whether an image request for this id and size is answered from storage (no download, nothing queued). */
+export function imageStored(id: number, size: ImageSize): boolean {
+  const width = IMAGE_SIZES[size];
+  if (catalog.hasFinalImage(id, width)) return !outdated(id);
+  return catalog.getPlainImage(id, width) !== null && catalog.imageJobQueued(id);
+}
+
 /**
  * Image for a catalog id, never waiting for the model: the final cut-out when it
  * is stored, otherwise the plain product photo (and the cut-out is queued).
@@ -493,7 +628,7 @@ export async function image(id: number, size: ImageSize): Promise<ImageResult | 
   if (!row?.image) return null;
 
   // Rendered before the xl size existed: build it from the original and the stored cut-out's mask
-  if (size === 'xl' && catalog.hasFinalImage(id, IMAGE_SIZES.large)) {
+  if (size === 'xl' && catalog.hasFinalImage(id, IMAGE_SIZES.large) && !outdated(id)) {
     const xl = await xlFromStoredMask(id);
     if (xl) return { body: xl, type: 'image/webp', final: true };
   }
@@ -503,7 +638,7 @@ export async function image(id: number, size: ImageSize): Promise<ImageResult | 
   if (plain) return { body: plain, type: 'image/webp', final: false };
   const source = await original(id);
   if (!source) return null;
-  const { data, info } = await sharp(source)
+  const { data, info } = await sharp(source.body)
     .resize(IMAGE_SIZES.xl, IMAGE_SIZES.xl, { fit: 'inside', withoutEnlargement: true })
     .ensureAlpha().raw().toBuffer({ resolveWithObject: true });
   const encoded = await encode(data, info.width, info.height);
@@ -514,8 +649,9 @@ export async function image(id: number, size: ImageSize): Promise<ImageResult | 
 async function xlFromStoredMask(id: number): Promise<Buffer | null> {
   const large = catalog.getImage(id, IMAGE_SIZES.large);
   const source = await original(id);
-  if (!large || !source) return null;
-  const { data, info } = await sharp(source)
+  // The stored mask only fits the photo it was made from
+  if (!large || !source || (source.source === 'second') !== (catalog.getImageMeta(id)?.source === 'second')) return null;
+  const { data, info } = await sharp(source.body)
     .resize(IMAGE_SIZES.xl, IMAGE_SIZES.xl, { fit: 'inside', withoutEnlargement: true })
     .ensureAlpha().raw().toBuffer({ resolveWithObject: true });
   const alpha = await sharp(large.data).ensureAlpha().extractChannel(3)
@@ -593,6 +729,34 @@ async function migrateGlassSeal(): Promise<void> {
   if (rows.length) logger.info(`Clear-glass repair: checked ${rows.length} cut-outs, queued ${queued} for a re-render`);
 }
 
+/**
+ * For a linked perfume that already has a cut-out: choose between the two photos and
+ * queue a new cut-out when the second photo wins. (Without a cut-out yet, the choice
+ * is made when the image is first needed.)
+ */
+async function choosePhoto(row: CatalogRow): Promise<void> {
+  originals.delete(row.id);
+  await original(row.id);
+  if (outdated(row.id)) enqueueImage(row.id, 'upgrade');
+}
+
+/**
+ * Background enrichment from the second source, one small step at a time: links first
+ * (free once a brand's listing is stored), then details, inside the request budget.
+ */
+function startEnrichment(): void {
+  const tick = async () => {
+    const state = await second.enrichStep(choosePhoto).catch((err) => {
+      logger.warn(`Enrichment step failed: ${(err as Error).message}`);
+      return 'waiting' as const;
+    });
+    // A photo choice downloads two photos: those are spaced out more than plain steps
+    const delay = state === 'worked' ? 3000 : state === 'chose' ? 30 * 1000 : state === 'waiting' ? 2 * 60 * 1000 : 30 * 60 * 1000;
+    setTimeout(() => void tick(), delay).unref();
+  };
+  setTimeout(() => void tick(), 20000).unref();
+}
+
 /** Basic records for several ids (in the order given; unknown ids are left out). */
 export function byIds(ids: number[]): CatalogRow[] {
   return catalog.getByIds(ids);
@@ -605,15 +769,18 @@ export async function seed(): Promise<void> {
   await migrateGlassSeal().catch((err) => logger.warn(`Clear-glass check failed: ${(err as Error).message}`));
   if (!maskNeedsRefine()) await purgeUncutImages().catch((err) => logger.warn(`Image cleanup failed: ${(err as Error).message}`));
   void drainImages();
+  if (process.env.SECOND_SOURCE !== 'false') startEnrichment();
   if (catalog.count() >= 300) return;
   for (const category of ['unisex', 'mens', 'womens']) {
     for (let page = 1; page <= 5; page++) {
       try {
-        await rankings(category, page, 'all', 'all');
+        await rankings(category, page, 'all', 'all', 'background');
       } catch (err) {
         logger.warn(`Seeding ${category} page ${page} failed: ${(err as Error).message}`);
+        // The source cannot be asked now: the catalog fills up through searches instead
+        if (err instanceof SourceBusyError) return;
       }
-      await new Promise((r) => setTimeout(r, 1500));
+      await new Promise((r) => setTimeout(r, 8000));
     }
   }
   logger.info(`Catalog seeded: ${catalog.count()} perfumes`);
