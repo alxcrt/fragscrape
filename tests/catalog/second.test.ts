@@ -230,8 +230,23 @@ describe('a page that cannot be read', () => {
     expect(pageCalls).toBe(1);
     // The background pass works through everything else and never asks for this page again
     mem.prepare('DELETE FROM upstream_requests').run();
-    for (let i = 0; i < 30 && (await second.enrichStep(async () => undefined)) === 'worked'; i++) mem.prepare('DELETE FROM upstream_requests').run();
+    for (let i = 0; i < 40 && (await second.enrichStep(async () => undefined)) === 'worked'; i++) mem.prepare('DELETE FROM upstream_requests').run();
     expect(pageCalls).toBe(1);
     expect(await second.enrichStep(async () => undefined)).toBe('idle');
+  });
+});
+
+describe('photo choice for perfumes that already have a cut-out', () => {
+  it('asks once per linked perfume and never leaves it undecided', async () => {
+    const id = catalog.upsertItem({ path: 'Le_Labo/decide', mediaKey: 'cccccc', image: 'perfumes/cc/cccccc_x.jpg', name: 'Decide', brand: 'Le Labo', variant: null, year: 2015, gender: null, rating: 8, votes: 999999 });
+    mem.prepare('INSERT INTO second_link (id, sid, path) VALUES (?, 7, ?)').run(id, '/perfume/Le-Labo/Decide-7.html');
+    mem.prepare("INSERT INTO image_meta (id, bounds, model) VALUES (?, NULL, 'bria+glass')").run(id);
+    const asked: number[] = [];
+    // The chooser fails to decide (e.g. a download failed): the current photo is kept
+    expect(await second.enrichStep(async (row) => { asked.push(row.id); })).toBe('worked');
+    expect(asked).toEqual([id]);
+    expect(second.linked(id)).toMatchObject({ photo: false });
+    await second.enrichStep(async (row) => { asked.push(row.id); });
+    expect(asked).toEqual([id]);
   });
 });

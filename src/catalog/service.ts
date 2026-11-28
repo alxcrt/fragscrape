@@ -500,8 +500,11 @@ function enqueueImage(id: number, priority: keyof typeof PRIORITY): void {
 function nextJob(): number | null {
   const id = catalog.nextImageJob();
   if (id !== null) return id;
+  // Not while the model gives no masks: every job would only download a photo and fail
+  if (Date.now() < noMaskUntil) return null;
   return catalog.enqueueUnrendered(10, PRIORITY.idle) > 0 ? catalog.nextImageJob() : null;
 }
+let noMaskUntil = 0;
 
 /** Process queued images one at a time in the low-priority worker. */
 export async function drainImages(): Promise<void> {
@@ -521,6 +524,7 @@ export async function drainImages(): Promise<void> {
         }
         const rendered = await renderImage(source.body);
         if (!rendered) {
+          noMaskUntil = Date.now() + 10 * 60 * 1000;
           catalog.failImageJob(id);
           continue;
         }
@@ -681,12 +685,11 @@ async function migrateGlassSeal(): Promise<void> {
 }
 
 /**
- * A perfume was just linked to the second source. If it already has a cut-out, choose
- * between the two photos now and queue a new cut-out when the second photo wins;
- * otherwise the choice is made when its image is first needed.
+ * For a linked perfume that already has a cut-out: choose between the two photos and
+ * queue a new cut-out when the second photo wins. (Without a cut-out yet, the choice
+ * is made when the image is first needed.)
  */
-async function onLinked(row: CatalogRow): Promise<void> {
-  if (!catalog.hasFinalImage(row.id, IMAGE_SIZES.small)) return;
+async function choosePhoto(row: CatalogRow): Promise<void> {
   originals.delete(row.id);
   await original(row.id);
   if (outdated(row.id)) enqueueImage(row.id, 'upgrade');
@@ -698,7 +701,7 @@ async function onLinked(row: CatalogRow): Promise<void> {
  */
 function startEnrichment(): void {
   const tick = async () => {
-    const state = await second.enrichStep(onLinked).catch((err) => {
+    const state = await second.enrichStep(choosePhoto).catch((err) => {
       logger.warn(`Enrichment step failed: ${(err as Error).message}`);
       return 'waiting' as const;
     });

@@ -385,33 +385,47 @@ export function knownDetail(id: number): SecondDetail | null {
 let enriching = false;
 
 /**
- * Slowly link every catalog perfume and fetch its second-source details, most popular
- * first. `onLinked` is called for each new link (to pick the better photo).
- * One step per call of the timer; stops by itself when the budget is used up.
+ * One small step of background enrichment, most popular perfumes first:
+ * 1. choose the photo for a linked perfume that already has a cut-out (`choosePhoto`
+ *    must store a choice; it downloads the two photos, not a page);
+ * 2. link a perfume whose brand listing is stored (no request);
+ * 3. fetch a brand listing, then 4. a perfume's details, inside the request budget.
+ * Returns 'worked' (call again soon), 'waiting' (budget used up or the source is paused)
+ * or 'idle' (nothing left to do).
  */
-export async function enrichStep(onLinked: (row: CatalogRow) => Promise<void>): Promise<'worked' | 'idle' | 'waiting'> {
+export async function enrichStep(choosePhoto: (row: CatalogRow) => Promise<void>): Promise<'worked' | 'idle' | 'waiting'> {
   if (enriching) return 'waiting';
   enriching = true;
   try {
     const db = rawDb();
-    // 1. Perfumes not linked yet whose brand listing is already stored: no request needed
-    const free = db.prepare(`
+    const undecided = db.prepare(`
+      SELECT c.* FROM catalog c
+      JOIN second_link l ON l.id = c.id AND l.sid IS NOT NULL AND l.photo IS NULL
+      WHERE c.image IS NOT NULL AND c.id IN (SELECT id FROM image_meta)
+      ORDER BY c.votes DESC LIMIT 1
+    `).get() as CatalogRow | undefined;
+    if (undecided) {
+      await choosePhoto(undecided).catch((err) => logger.warn(`Photo choice for ${undecided.id} failed: ${(err as Error).message}`));
+      // Whatever happened, this perfume must not come up again: keep its current photo
+      if (linked(undecided.id)?.photo === null) setPhotoChoice(undecided.id, false);
+      return 'worked';
+    }
+    const unlinked = db.prepare(`
       SELECT c.* FROM catalog c
       LEFT JOIN second_link l ON l.id = c.id
       WHERE l.id IS NULL OR (l.sid IS NULL AND l.checked_at < datetime('now', '-${RECHECK_DAYS} days'))
       ORDER BY (c.id IN (SELECT id FROM image_meta)) DESC, c.votes DESC LIMIT 200
     `).all() as CatalogRow[];
-    for (const row of free) {
-      if (linkNeedsRequest(row)) continue;
-      if (await link(row, 'background')) await onLinked(row);
+    const free = unlinked.find((row) => !linkNeedsRequest(row));
+    if (free) {
+      await link(free, 'background');
       return 'worked';
     }
     if (!upstream.budgetLeft('background')) return 'waiting';
-    // 2. A brand listing for the most popular unlinked perfume
-    if (free.length > 0) {
-      const row = free[0];
+    if (unlinked.length > 0) {
+      const row = unlinked[0];
       try {
-        if (await link(row, 'background')) await onLinked(row);
+        await link(row, 'background');
       } catch (err) {
         if (err instanceof SourceBusyError) throw err;
         // The listing could not be fetched: skip this perfume for now, so one bad brand never blocks the rest
@@ -420,7 +434,6 @@ export async function enrichStep(onLinked: (row: CatalogRow) => Promise<void>): 
       }
       return 'worked';
     }
-    // 3. Details for linked perfumes that have none, or old ones
     const next = db.prepare(`
       SELECT c.* FROM catalog c
       JOIN second_link l ON l.id = c.id AND l.sid IS NOT NULL
