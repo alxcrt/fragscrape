@@ -93,6 +93,32 @@ export function initCatalog(): void {
   try { db.exec('ALTER TABLE image_meta ADD COLUMN model TEXT'); } catch { /* exists */ }
   // Similar perfumes for a detail page, as [{ id, similarity }]
   try { db.exec('ALTER TABLE catalog ADD COLUMN similar TEXT'); } catch { /* exists */ }
+  // Which photo a cut-out was made from: 'second' for the second source's photo
+  try { db.exec('ALTER TABLE image_meta ADD COLUMN source TEXT'); } catch { /* exists */ }
+  // 1 when the first source lists notes without a pyramid and their levels are only estimated
+  try { db.exec('ALTER TABLE catalog ADD COLUMN notes_estimated INTEGER'); } catch { /* exists */ }
+  // Second source (second.ts): brand listings, links to its pages, its details, and the request budget
+  db.exec(`
+    CREATE TABLE IF NOT EXISTS second_brand (
+      key TEXT PRIMARY KEY,
+      entries TEXT NOT NULL,
+      fetched_at DATETIME NOT NULL DEFAULT (datetime('now'))
+    );
+    CREATE TABLE IF NOT EXISTS second_link (
+      id INTEGER PRIMARY KEY,
+      sid INTEGER,
+      path TEXT,
+      photo INTEGER,
+      checked_at DATETIME NOT NULL DEFAULT (datetime('now'))
+    );
+    CREATE TABLE IF NOT EXISTS second_detail (
+      id INTEGER PRIMARY KEY,
+      data TEXT NOT NULL,
+      fetched_at DATETIME NOT NULL DEFAULT (datetime('now'))
+    );
+    CREATE TABLE IF NOT EXISTS second_requests (at INTEGER NOT NULL);
+    CREATE TABLE IF NOT EXISTS second_state (key TEXT PRIMARY KEY, value TEXT NOT NULL);
+  `);
 }
 
 const searchText = (item: Pick<ListingItem, 'brand' | 'name' | 'variant'>) =>
@@ -270,11 +296,12 @@ export function deleteFinalImages(id: number): void {
 
 export interface ImageBounds { x: number; y: number; w: number; h: number }
 
-export function setImageMeta(id: number, bounds: ImageBounds | null, model?: string): void {
+export function setImageMeta(id: number, bounds: ImageBounds | null, model?: string, source?: string): void {
   db.prepare(`
-    INSERT INTO image_meta (id, bounds, rendered_at, model) VALUES (?, ?, datetime('now'), ?)
-    ON CONFLICT(id) DO UPDATE SET bounds = excluded.bounds, rendered_at = excluded.rendered_at, model = COALESCE(excluded.model, model)
-  `).run(id, bounds ? JSON.stringify(bounds) : null, model ?? null);
+    INSERT INTO image_meta (id, bounds, rendered_at, model, source) VALUES (?, ?, datetime('now'), ?, ?)
+    ON CONFLICT(id) DO UPDATE SET bounds = excluded.bounds, rendered_at = excluded.rendered_at,
+      model = COALESCE(excluded.model, model), source = excluded.source
+  `).run(id, bounds ? JSON.stringify(bounds) : null, model ?? null, source ?? null);
 }
 
 /** Bounds only (backfill): keeps rendered_at and model. */
@@ -285,9 +312,34 @@ export function setImageBounds(id: number, bounds: ImageBounds | null, renderedA
   `).run(id, bounds ? JSON.stringify(bounds) : null, renderedAt);
 }
 
-export function getImageMeta(id: number): { bounds: ImageBounds | null; renderedAt: string; model: string | null } | null {
-  const row = db.prepare('SELECT bounds, rendered_at, model FROM image_meta WHERE id = ?').get(id) as { bounds: string | null; rendered_at: string; model: string | null } | undefined;
-  return row ? { bounds: row.bounds ? JSON.parse(row.bounds) : null, renderedAt: row.rendered_at, model: row.model } : null;
+export function getImageMeta(id: number): { bounds: ImageBounds | null; renderedAt: string; model: string | null; source: string | null } | null {
+  const row = db.prepare('SELECT bounds, rendered_at, model, source FROM image_meta WHERE id = ?').get(id) as
+    { bounds: string | null; rendered_at: string; model: string | null; source: string | null } | undefined;
+  return row ? { bounds: row.bounds ? JSON.parse(row.bounds) : null, renderedAt: row.rendered_at, model: row.model, source: row.source } : null;
+}
+
+/** Whether the first source's note levels for this perfume are only estimated. */
+export function notesEstimated(id: number): boolean {
+  return (db.prepare('SELECT notes_estimated AS n FROM catalog WHERE id = ?').get(id) as { n: number | null } | undefined)?.n === 1;
+}
+
+export function setNotesEstimated(id: number, estimated: boolean): void {
+  db.prepare('UPDATE catalog SET notes_estimated = ? WHERE id = ?').run(estimated ? 1 : 0, id);
+}
+
+/**
+ * Queue cut-outs for the most popular perfumes that have none yet, at a priority below
+ * everything requested. Returns how many were queued.
+ */
+export function enqueueUnrendered(limit: number, priority: number): number {
+  return db.prepare(`
+    INSERT OR IGNORE INTO image_jobs (id, priority)
+    SELECT c.id, ? FROM catalog c
+    WHERE c.image IS NOT NULL
+      AND c.id NOT IN (SELECT id FROM image_cache_v4 WHERE width = 240)
+      AND c.id NOT IN (SELECT id FROM image_jobs)
+    ORDER BY c.votes DESC, c.id LIMIT ?
+  `).run(priority, limit).changes;
 }
 
 /** Run a one-time data migration (remembered in the migrations table). */

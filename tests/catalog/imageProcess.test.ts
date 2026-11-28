@@ -96,3 +96,42 @@ describe('refineMatte', () => {
     expect([...withAlpha(rgba, Buffer.from([0, 128]))]).toEqual([10, 20, 30, 0, 40, 50, 60, 128]);
   });
 });
+
+describe('photoStats and secondPhotoIsBetter', () => {
+  const sharp = require('sharp');
+  const { photoStats, secondPhotoIsBetter } = require('../../src/catalog/imageProcess');
+  /** White square photo with a bottle: dark cap and label; the glass has an outline or none. */
+  async function bottle(size: number, outline: boolean): Promise<Buffer> {
+    const s = size / 100;
+    const body = outline
+      ? `<rect x="${30 * s}" y="${25 * s}" width="${40 * s}" height="${65 * s}" fill="#ffffff" stroke="#9a9a9a" stroke-width="${1.5 * s}"/>`
+      : '';
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}"><rect width="100%" height="100%" fill="#ffffff"/>
+      ${body}<rect x="${42 * s}" y="${10 * s}" width="${16 * s}" height="${15 * s}" fill="#222"/>
+      <rect x="${34 * s}" y="${50 * s}" width="${32 * s}" height="${20 * s}" fill="#444"/></svg>`;
+    return sharp(Buffer.from(svg)).jpeg({ quality: 90 }).toBuffer();
+  }
+  it('measures the product size and how complete its silhouette is', async () => {
+    const clear = await photoStats(await bottle(800, true));
+    const washed = await photoStats(await bottle(800, false));
+    expect(clear.product).toBeGreaterThan(600);
+    expect(clear.solid).toBeGreaterThan(0.8);
+    // Without an outline only the cap and label remain
+    expect(washed.solid).toBeLessThan(0.6);
+  });
+  it('replaces a washed-out photo but keeps a fine one', async () => {
+    const clear = await photoStats(await bottle(800, true));
+    const washed = await photoStats(await bottle(800, false));
+    expect(secondPhotoIsBetter(washed, clear, 1440)).toBe(true);
+    expect(secondPhotoIsBetter(clear, washed, 1440)).toBe(false);
+    expect(secondPhotoIsBetter(clear, clear, 1440)).toBe(false);
+  });
+  it('takes a much sharper copy of the same photo, up to what the largest size shows', async () => {
+    const small = await photoStats(await bottle(500, true));
+    const large = await photoStats(await bottle(1600, true));
+    expect(secondPhotoIsBetter(small, large, 1440)).toBe(true);
+    expect(secondPhotoIsBetter(large, small, 1440)).toBe(false);
+    // Both already exceed the largest output: nothing to gain
+    expect(secondPhotoIsBetter({ product: 2000, solid: 0.8 }, { product: 6000, solid: 0.8 }, 1440)).toBe(false);
+  });
+});

@@ -146,6 +146,8 @@ imagesRouter.get('/:id.:ext(webp|jpg)', asyncHandler(async (req: Request, res: R
   const img = await service.image(id, size);
   if (!img) return sendError(res, 'Image not found', 404);
   res.setHeader('Content-Type', img.type);
+  // Images are meant for <img> tags on other sites; the default policy would block them there
+  res.setHeader('Cross-Origin-Resource-Policy', 'cross-origin');
   // - Plain photo while the cut-out is queued: revalidate every time, so the same URL
   //   shows the cut-out as soon as it is ready.
   // - Cut-out requested with its current render time (`t`): cache for a day. Not
