@@ -113,16 +113,20 @@ describe('photos that do not download', () => {
     ? { ok: true, url, headers: new Headers({ 'content-type': 'image/jpeg' }), arrayBuffer: async () => body }
     : { ok: false, url, headers: new Headers() });
 
-  it('end the queue run instead of spinning: the job gives up after 3 tries and is not queued again', async () => {
+  it('end the queue run instead of spinning: the job gives up and is not queued again', async () => {
     global.fetch = (async (url: string) => { requested.push(String(url)); throw new Error('network down'); }) as unknown as typeof fetch;
     const id = catalog.upsertItem({ path: 'Gone/photo', mediaKey: 'dddddd', image: 'perfumes/dd/dddddd_x.jpg', name: 'No Photo', brand: 'Gone', variant: null, year: 2020, gender: null, rating: 9, votes: 5000000 });
     // With nothing requested, the idle pass picks the most popular perfumes without a cut-out: this one first
     await service.drainImages();
     expect(mem.prepare('SELECT attempts FROM image_jobs WHERE id = ?').get(id)).toEqual({ attempts: 3 });
-    expect(requested.filter((u) => u.includes('dddddd'))).toHaveLength(3);
+    expect(requested.filter((u) => u.includes('dddddd'))).toHaveLength(1);
     // A later run has nothing to do for it, and the idle pass rests after the failures
     const before = requested.length;
     await service.drainImages();
+    expect(requested.length).toBe(before);
+    // Viewing it does not ask the photo host again either: "gone" is remembered for a while
+    expect(await service.image(id, 'small')).toBeNull();
+    expect(await service.image(id, 'large')).toBeNull();
     expect(requested.length).toBe(before);
   }, 20000);
 
@@ -139,8 +143,18 @@ describe('photos that do not download', () => {
     // A cut-out made from the first photo is then current, not "outdated"
     mem.prepare("INSERT INTO image_cache_v4 (id, width, type, data) VALUES (?, 240, 'image/webp', x'00')").run(id);
     mem.prepare("INSERT INTO image_meta (id, bounds, model, source) VALUES (?, NULL, 'bria+glass', 'first')").run(id);
-    expect(service.imageStored(id)).toBe(true);
+    expect(service.imageStored(id, 'small')).toBe(true);
   }, 20000);
+
+  it('count as work for the limiter when the asked size is not stored, even if another size is', () => {
+    const id = catalog.upsertItem({ path: 'Le_Labo/sizes', mediaKey: 'abab12', image: 'perfumes/ab/abab12_x.jpg', name: 'Sizes', brand: 'Le Labo', variant: null, year: 2019, gender: null, rating: 8, votes: 10 });
+    expect(service.imageStored(id, 'small')).toBe(false);
+    mem.prepare("INSERT INTO image_cache_v4 (id, width, type, data) VALUES (?, 240, 'image/webp', x'00')").run(id);
+    mem.prepare("INSERT INTO image_meta (id, bounds, model, source) VALUES (?, NULL, 'bria+glass', 'first')").run(id);
+    expect(service.imageStored(id, 'small')).toBe(true);
+    // Rendered before the largest size existed: asking for it downloads the photo again
+    expect(service.imageStored(id, 'xl')).toBe(false);
+  });
 
   it('are refused when the photo host redirects to another host', async () => {
     const jpeg = await photo();

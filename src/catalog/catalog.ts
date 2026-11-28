@@ -119,6 +119,9 @@ export function initCatalog(): void {
       fetched_at DATETIME NOT NULL DEFAULT (datetime('now'))
     );
   `);
+  // Columns added while this was in development (a database from then keeps the older shape)
+  try { db.exec('ALTER TABLE second_brand ADD COLUMN failed INTEGER NOT NULL DEFAULT 0'); } catch { /* exists */ }
+  try { db.exec('ALTER TABLE second_link ADD COLUMN photo_tried_at DATETIME'); } catch { /* exists */ }
   // Request log and circuit-breaker state per data source (upstream.ts)
   db.exec(`
     CREATE TABLE IF NOT EXISTS upstream_requests (source TEXT NOT NULL, at INTEGER NOT NULL);
@@ -298,13 +301,16 @@ export function finishImageJob(id: number): void {
   db.prepare('DELETE FROM image_jobs WHERE id = ?').run(id);
 }
 
-/** Count a failed try. On the third the job gives up, and its time stamp becomes "gave up at". */
-export function failImageJob(id: number): void {
+/**
+ * Count a failed try. On the third the job gives up, and its time stamp becomes "gave up
+ * at". With `giveUp` it gives up at once (trying again right away would change nothing).
+ */
+export function failImageJob(id: number, giveUp = false): void {
   db.prepare(`
-    UPDATE image_jobs SET attempts = attempts + 1,
-      added_at = CASE WHEN attempts + 1 >= 3 THEN datetime('now') ELSE added_at END
+    UPDATE image_jobs SET attempts = CASE WHEN ? THEN MAX(attempts + 1, 3) ELSE attempts + 1 END,
+      added_at = CASE WHEN ? OR attempts + 1 >= 3 THEN datetime('now') ELSE added_at END
     WHERE id = ?
-  `).run(id);
+  `).run(giveUp ? 1 : 0, giveUp ? 1 : 0, id);
 }
 
 export function imageQueueLength(): number {

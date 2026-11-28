@@ -102,3 +102,20 @@ describe('image jobs that gave up', () => {
     finishImageJob(900001);
   });
 });
+
+describe('upgrading a database from an earlier build of the second source', () => {
+  it('adds the columns that build did not have', () => {
+    const { rawDb, initCatalog } = require('../../src/catalog/catalog');
+    const db = rawDb();
+    db.exec(`
+      DROP TABLE second_brand;
+      DROP TABLE second_link;
+      CREATE TABLE second_brand (key TEXT PRIMARY KEY, entries TEXT NOT NULL, fetched_at DATETIME NOT NULL DEFAULT (datetime('now')));
+      CREATE TABLE second_link (id INTEGER PRIMARY KEY, sid INTEGER, path TEXT, photo INTEGER, checked_at DATETIME NOT NULL DEFAULT (datetime('now')));
+    `);
+    initCatalog();
+    const columns = (table: string) => (db.prepare(`SELECT name FROM pragma_table_info('${table}')`).all() as Array<{ name: string }>).map((c) => c.name);
+    expect(columns('second_brand')).toContain('failed');
+    expect(columns('second_link')).toContain('photo_tried_at');
+  });
+});

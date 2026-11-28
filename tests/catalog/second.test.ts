@@ -334,3 +334,47 @@ describe('budget shares and failures', () => {
     expect(calls).toHaveLength(2);
   });
 });
+
+describe('brands that cannot be asked now', () => {
+  const original = transport.get;
+  beforeAll(() => { transport.noGap = true; });
+  beforeEach(() => {
+    mem.prepare('DELETE FROM upstream_requests').run();
+    mem.prepare('DELETE FROM upstream_state').run();
+  });
+  afterAll(() => { transport.get = original; transport.noGap = false; });
+
+  it('never hide the brands behind them, however many of their perfumes come first', async () => {
+    // Everything linkable so far is linked; then 250 very popular perfumes of a brand whose listing failed
+    for (const { id } of mem.prepare('SELECT id FROM catalog').all() as Array<{ id: number }>) {
+      mem.prepare("INSERT OR IGNORE INTO second_link (id, sid, path, photo) VALUES (?, NULL, NULL, NULL)").run(id);
+    }
+    mem.prepare("INSERT OR REPLACE INTO second_brand (key, entries, failed) VALUES ('downbrand', '[]', 1)").run();
+    const insert = mem.transaction(() => {
+      for (let i = 0; i < 250; i++) {
+        catalog.upsertItem({ path: `Downbrand/p${i}`, mediaKey: null, image: null, name: `Perfume ${i}`, brand: 'Downbrand', variant: null, year: 2020, gender: null, rating: 9, votes: 9000000 - i });
+      }
+    });
+    insert();
+    const healthy = catalog.upsertItem({ path: 'Upbrand/one', mediaKey: null, image: null, name: 'One', brand: 'Upbrand', variant: null, year: 2020, gender: null, rating: 7, votes: 3 });
+    const calls: string[] = [];
+    transport.get = async (url) => { calls.push(url); return { status: 200, body: '<a href="/perfume/Upbrand/One-41.html" title="Upbrand One unisex 2020">x</a>', redirect: '' }; };
+    expect(await second.enrichStep(async () => undefined)).toBe('worked');
+    expect(calls.map((u) => new URL(u).pathname)).toEqual(['/designers/Upbrand.html']);
+    expect(second.linked(healthy)).toMatchObject({ sid: 41 });
+  });
+
+  it('keep using a stored listing when its refresh fails', async () => {
+    mem.prepare("INSERT OR REPLACE INTO second_brand (key, entries, failed, fetched_at) VALUES ('oldlist', ?, 0, datetime('now', '-20 days'))")
+      .run(JSON.stringify([entry(51, 'First', 2020), entry(52, 'Second', 2021)]));
+    const a = catalog.upsertItem({ path: 'Oldlist/first', mediaKey: null, image: null, name: 'First', brand: 'Oldlist', variant: null, year: 2020, gender: null, rating: 7, votes: 3 });
+    const b = catalog.upsertItem({ path: 'Oldlist/second', mediaKey: null, image: null, name: 'Second', brand: 'Oldlist', variant: null, year: 2021, gender: null, rating: 7, votes: 3 });
+    let calls = 0;
+    transport.get = async () => { calls++; return { status: 500, body: '', redirect: '' }; };
+    // The refresh fails: the stored entries stay in use, for this perfume and for the brand's others
+    expect(await second.link(catalog.getById(a)!, 'background')).toMatchObject({ sid: 51 });
+    expect(second.linkNeedsRequest(catalog.getById(b)!)).toBe(false);
+    expect(await second.link(catalog.getById(b)!, 'background')).toMatchObject({ sid: 52 });
+    expect(calls).toBe(1);
+  });
+});

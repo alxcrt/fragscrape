@@ -415,7 +415,10 @@ async function pickPhoto(row: CatalogRow): Promise<Original | null> {
   return useSecond ? { body: b, source: 'second' } : a;
 }
 
-/** Download the source photo once (shared by the quick and AI paths). A failure is not kept. */
+/**
+ * Download the source photo once (shared by the quick and AI paths). A failure is kept
+ * too, for a while: a photo that is gone must not be asked for again on every view.
+ */
 function original(id: number): Promise<Original | null> {
   let task = originals.get(id);
   if (!task) {
@@ -426,7 +429,7 @@ function original(id: number): Promise<Original | null> {
     task = fresh;
     originals.set(id, fresh);
     const forget = () => { if (originals.get(id) === fresh) originals.delete(id); };
-    fresh.then((result) => { if (result) setTimeout(forget, 120000).unref(); else forget(); }, forget);
+    fresh.then((result) => { setTimeout(forget, result ? 120000 : IDLE_PAUSE_MS).unref(); }, forget);
   }
   return task;
 }
@@ -546,10 +549,11 @@ export async function drainImages(): Promise<void> {
         }
         const source = await original(id);
         if (!source) {
-          // No photo (the download failed, or the perfume has none): a failed try, kept in
-          // the queue so that nothing queues it again and again
+          // No photo (the download failed, or the perfume has none). The job gives up at
+          // once, since another try right away would get the same answer, and stays in the
+          // queue so nothing queues it again; it gets new tries when asked for an hour later
           idleAfter = Date.now() + IDLE_PAUSE_MS;
-          catalog.failImageJob(id);
+          catalog.failImageJob(id, true);
           continue;
         }
         const rendered = await renderImage(source.body);
@@ -601,10 +605,11 @@ export function prefetchImages(ids: number[]): void {
   for (const id of ids) enqueueImage(id, 'prefetch');
 }
 
-/** Whether an image request for this id is answered from storage (no download, nothing queued). */
-export function imageStored(id: number): boolean {
-  if (catalog.hasFinalImage(id, IMAGE_SIZES.small)) return !outdated(id);
-  return catalog.getPlainImage(id, IMAGE_SIZES.small) !== null && catalog.imageJobQueued(id);
+/** Whether an image request for this id and size is answered from storage (no download, nothing queued). */
+export function imageStored(id: number, size: ImageSize): boolean {
+  const width = IMAGE_SIZES[size];
+  if (catalog.hasFinalImage(id, width)) return !outdated(id);
+  return catalog.getPlainImage(id, width) !== null && catalog.imageJobQueued(id);
 }
 
 /**

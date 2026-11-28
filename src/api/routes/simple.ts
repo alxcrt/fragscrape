@@ -138,8 +138,10 @@ router.get('/rankings', validate({ query: rankingsQuery }), asyncHandler(async (
 
 export default router;
 
-/** Public image route: GET /images/:id.webp?size=small|large (no API key, for <img> tags). */
+/** Public image route: GET /images/:id.webp?size=small|large|xl (no API key, for <img> tags). */
 export const imagesRouter = Router();
+
+const imageSize = (req: Request): service.ImageSize => (req.query.size === 'xl' ? 'xl' : req.query.size === 'large' ? 'large' : 'small');
 
 /**
  * Stored images are served without limit. A request that starts work (a photo download
@@ -155,7 +157,7 @@ const imageWorkLimiter = rateLimit({
   keyGenerator: (req) => req.get('cf-connecting-ip') || req.ip || 'unknown',
   skip: (req) => {
     const id = parseInt(req.params.id, 10);
-    return !Number.isFinite(id) || service.imageStored(id);
+    return !Number.isFinite(id) || service.imageStored(id, imageSize(req));
   },
   handler: (_req, res) => sendError(res, 'Too many new images requested at once; retry shortly', 429),
 });
@@ -163,7 +165,7 @@ const imageWorkLimiter = rateLimit({
 imagesRouter.get('/:id.:ext(webp|jpg)', imageWorkLimiter, asyncHandler(async (req: Request, res: Response) => {
   const id = parseInt(req.params.id, 10);
   if (!Number.isFinite(id) || id < 1) return sendError(res, 'Invalid image id', 400);
-  const size = req.query.size === 'xl' ? 'xl' : req.query.size === 'large' ? 'large' : 'small';
+  const size = imageSize(req);
   const img = await service.image(id, size);
   if (!img) return sendError(res, 'Image not found', 404);
   res.setHeader('Content-Type', img.type);

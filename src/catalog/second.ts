@@ -161,18 +161,30 @@ const brandLoads = new Map<string, Promise<Entry[]>>();
 
 const BRAND_RETRY_DAYS = 1; // a listing that could not be fetched is tried again after this
 
-function storedBrand(key: string): { entries: Entry[]; fresh: boolean; failed: boolean } | null {
-  const hit = rawDb().prepare('SELECT entries, failed, fetched_at FROM second_brand WHERE key = ?').get(key) as
-    { entries: string; failed: number; fetched_at: string } | undefined;
-  if (!hit) return null;
-  const failed = hit.failed === 1;
-  return { entries: JSON.parse(hit.entries), failed, fresh: ageDays(hit.fetched_at) < (failed ? BRAND_RETRY_DAYS : BRAND_FRESH_DAYS) };
+interface StoredBrand {
+  entries: Entry[];
+  /** Not due for a request yet */
+  fresh: boolean;
+  /** The last request for it failed and nothing usable is stored: wait before asking again */
+  backedOff: boolean;
 }
 
-/** The brand's listing could not be fetched recently: do not ask for it again yet. */
-function brandBackedOff(brand: string): boolean {
-  const hit = storedBrand(brandKey(brand));
-  return !!hit && hit.failed && hit.fresh;
+interface BrandRow { key: string; entries: string; failed: number; fetched_at: string }
+
+/**
+ * A listing whose refresh failed keeps its stored entries in use and is tried again a
+ * day later; with nothing stored, the brand is "backed off" for that day.
+ */
+function brandState(row: BrandRow): StoredBrand {
+  const failed = row.failed === 1;
+  const entries = JSON.parse(row.entries) as Entry[];
+  const fresh = ageDays(row.fetched_at) < (failed ? BRAND_RETRY_DAYS : BRAND_FRESH_DAYS);
+  return { entries, fresh, backedOff: failed && fresh && entries.length === 0 };
+}
+
+function storedBrand(key: string): StoredBrand | null {
+  const row = rawDb().prepare('SELECT key, entries, failed, fetched_at FROM second_brand WHERE key = ?').get(key) as BrandRow | undefined;
+  return row ? brandState(row) : null;
 }
 
 /**
@@ -186,7 +198,7 @@ async function brandEntries(brand: string, urgency: Urgency): Promise<Entry[]> {
   if (!key) return [];
   const hit = storedBrand(key);
   if (hit?.fresh) {
-    if (hit.failed) throw new SourceBusyError();
+    if (hit.backedOff) throw new SourceBusyError();
     return hit.entries;
   }
   let load = brandLoads.get(key);
@@ -221,7 +233,7 @@ async function brandEntries(brand: string, urgency: Urgency): Promise<Entry[]> {
   try {
     return await load;
   } catch (err) {
-    if (hit && !hit.failed) return hit.entries; // an older stored list is still better than none
+    if (hit && hit.entries.length > 0) return hit.entries; // an older stored list is still better than none
     throw err;
   }
 }
@@ -306,7 +318,7 @@ export async function link(row: CatalogRow, urgency: Urgency): Promise<Link | nu
 export function linkNeedsRequest(row: CatalogRow): boolean {
   if (linked(row.id) !== undefined) return false;
   const brand = storedBrand(brandKey(row.brand));
-  return !brand?.fresh || brand.failed;
+  return !brand?.fresh || brand.backedOff;
 }
 
 /**
@@ -496,20 +508,32 @@ export async function enrichStep(choosePhoto: (row: CatalogRow) => Promise<void>
       if (linked(undecided.id)?.photo === null) setPhotoChoice(undecided.id, null);
       return 'chose';
     }
+    // Every unlinked perfume is looked at, most popular first, so brands that cannot be
+    // asked now never hide the ones behind them. Brand states are read once, up front
+    // (no query may run while the rows are being stepped through).
+    const brands = new Map((db.prepare('SELECT key, entries, failed, fetched_at FROM second_brand').all() as BrandRow[])
+      .map((row) => [row.key, brandState(row)]));
+    let free: CatalogRow | undefined; // its brand listing is stored: no request
+    let next: CatalogRow | undefined; // needs its brand listing, and the brand may be asked
     const unlinked = db.prepare(`
       SELECT c.* FROM catalog c
       LEFT JOIN second_link l ON l.id = c.id
       WHERE l.id IS NULL OR (l.sid IS NULL AND l.checked_at < datetime('now', '-${RECHECK_DAYS} days'))
-      ORDER BY (c.id IN (SELECT id FROM image_meta)) DESC, c.votes DESC LIMIT 200
-    `).all() as CatalogRow[];
-    const free = unlinked.find((row) => !linkNeedsRequest(row));
+      ORDER BY (c.id IN (SELECT id FROM image_meta)) DESC, c.votes DESC
+    `).iterate() as IterableIterator<CatalogRow>;
+    for (const row of unlinked) {
+      const brand = brands.get(brandKey(row.brand));
+      if (brand?.fresh && !brand.backedOff) {
+        free = row;
+        break;
+      }
+      if (!next && !brand?.backedOff) next = row;
+    }
     if (free) {
       await link(free, 'background');
       return 'worked';
     }
     if (!upstream.budgetLeft('background')) return 'waiting';
-    // A brand whose listing could not be fetched is left alone for a day; its perfumes stay unlinked
-    const next = unlinked.find((row) => !brandBackedOff(row.brand));
     if (next) {
       await link(next, 'background');
       return 'worked';

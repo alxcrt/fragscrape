@@ -42,6 +42,9 @@ function curlGet(url: string): Promise<PageResponse> {
   return new Promise((resolve, reject) => {
     execFile('curl', [
       '--disable', '--globoff', '--silent', '--show-error', '--compressed', '--proto', '=https', '--max-time', '25',
+      // IPv6 first, with IPv4 only if it cannot connect within 2 s: an address the source
+      // has flagged in one family must not answer by winning a connection race
+      '--happy-eyeballs-timeout-ms', '2000',
       '--max-filesize', String(MAX_PAGE_BYTES), '--user-agent', DEFAULT_USER_AGENT,
       ...Object.entries(DEFAULT_HEADERS).flatMap(([k, v]) => ['--header', `${k}: ${v}`]),
       '--write-out', '\n%{http_code} %{redirect_url}', url,
