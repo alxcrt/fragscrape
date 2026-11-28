@@ -6,19 +6,15 @@
  * equal once concentration and punctuation are set aside, so a wrong link is unlikely;
  * perfumes without an exact counterpart simply stay single-source.
  *
- * The source refuses clients that ask too often (about 60 pages in ten minutes got a
- * 12-minute block), so every page request goes through one budgeted queue: a few per ten
- * minutes, a few dozen per hour, and a pause after a refusal. The budget and the pause are
- * stored, so restarts do not reset them. Requests made for someone waiting on a response
- * go before background enrichment. Everything fetched is stored: the API never depends
- * on this source being reachable.
+ * Every page request goes through a paced, budgeted queue (upstream.ts), with a share of
+ * the budget kept for requests someone is waiting on. Everything fetched is stored: the
+ * API never depends on this source being reachable.
  */
-import { execFile } from 'child_process';
 import * as cheerio from 'cheerio';
 import logger from '../utils/logger';
-import { DEFAULT_USER_AGENT, DEFAULT_HEADERS } from '../proxy/headers';
 import { normalizeText } from './normalize';
 import { rawDb } from './catalog';
+import { Upstream, SourceBusyError, Urgency } from './upstream';
 import type { CatalogRow } from './catalog';
 
 const HOST = 'https://www.fragrantica.com';
@@ -26,17 +22,9 @@ const PHOTO_HOST = 'https://fimgs.net/mdimg/perfume';
 
 const BRAND_FRESH_DAYS = 14;
 const DETAIL_FRESH_DAYS = 30;
+const EMPTY_DETAIL_DAYS = 3; // a page that could not be read is tried again after this
+const MAX_BRAND_ENTRIES = 5000;
 const RECHECK_DAYS = 14; // perfumes without a counterpart are looked up again after this
-
-/** Page requests allowed per rolling window: [window in seconds, for someone waiting, for background work]. */
-const BUDGET: Array<[number, number, number]> = [
-  [10 * 60, 8, 4],
-  [60 * 60, 40, 28],
-  [24 * 60 * 60, 400, 320],
-];
-const GAP_MS = 3000; // between two requests
-const PAUSE_MS = 60 * 60 * 1000; // after the source says we ask too often (its own block lifted within 12 minutes)
-const MAX_PAGE_BYTES = 6 * 1024 * 1024;
 
 export interface Entry { sid: number; path: string; name: string; year: number | null; gender: string | null }
 export interface Accord { name: string; strength: number }
@@ -49,110 +37,32 @@ export interface SecondDetail {
   flatNotes?: string[];
   perfumers: string[];
   gender?: 'male' | 'female' | 'unisex';
+  /** Nothing could be read (page missing or unreadable): looked up again sooner */
+  empty?: true;
 }
 
-// ---------- request budget ----------
-
-export type Urgency = 'waiting' | 'background';
-
-const nowSeconds = () => Math.floor(Date.now() / 1000);
-
-function pausedUntil(): number {
-  const row = rawDb().prepare("SELECT value FROM second_state WHERE key = 'paused_until'").get() as { value: string } | undefined;
-  return row ? parseInt(row.value, 10) : 0;
-}
-
-/** The source refused us recently: no requests until the pause ends. */
-export function paused(): boolean {
-  return Date.now() < pausedUntil();
-}
-
-/** Whether a page request may be made now without exceeding any window. */
-export function budgetLeft(urgency: Urgency): boolean {
-  if (paused()) return false;
-  const db = rawDb();
-  const now = nowSeconds();
-  for (const [window, waiting, background] of BUDGET) {
-    const used = (db.prepare('SELECT COUNT(*) AS n FROM second_requests WHERE at > ?').get(now - window) as { n: number }).n;
-    if (used >= (urgency === 'waiting' ? waiting : background)) return false;
-  }
-  return true;
-}
-
-let chain: Promise<unknown> = Promise.resolve();
-let lastRequest = 0;
-
-class BudgetError extends Error {}
-
-interface Response { status: number; body: string; redirect: string }
+// ---------- requests ----------
 
 /**
- * One GET with the system's curl. The source only answers clients with a current TLS
- * stack: Node's own HTTP client and older curl builds get a bot-check page instead
- * (the image's curl, from Debian 13, is recent enough). No shell is involved and the
- * URL is always on the source's host; redirects are not followed here.
+ * About 60 pages in ten minutes got a 12-minute block, so stay far below: a few per ten
+ * minutes, a few dozen per hour.
  */
-function curlGet(url: string): Promise<Response> {
-  return new Promise((resolve, reject) => {
-    execFile('curl', [
-      '--silent', '--show-error', '--compressed', '--proto', '=https', '--max-time', '25',
-      '--max-filesize', String(MAX_PAGE_BYTES), '--user-agent', DEFAULT_USER_AGENT,
-      ...Object.entries(DEFAULT_HEADERS).flatMap(([k, v]) => ['--header', `${k}: ${v}`]),
-      '--write-out', '\n%{http_code} %{redirect_url}', url,
-    ], { maxBuffer: MAX_PAGE_BYTES + 4096, timeout: 30000, encoding: 'utf8' }, (err, stdout) => {
-      if (err) return reject(new Error(`second source: ${err.message.split('\n')[0].slice(0, 120)}`));
-      const cut = stdout.lastIndexOf('\n');
-      const [status, redirect = ''] = stdout.slice(cut + 1).split(' ');
-      resolve({ status: parseInt(status, 10), body: stdout.slice(0, cut), redirect });
-    });
-  });
-}
-
-/** Replaceable in tests. */
-export const transport = { get: curlGet, gapMs: GAP_MS };
+export const upstream = new Upstream('second', HOST, {
+  budget: [[10 * 60, 8, 4], [60 * 60, 40, 28], [24 * 60 * 60, 400, 320]],
+  gapMs: 3000,
+  pauseMs: 60 * 60 * 1000,
+  maxPauseMs: 12 * 60 * 60 * 1000,
+});
 
 /**
- * Fetch one page: one request at a time, spaced out, inside the budget. A redirect is
- * followed once, and only to another page on the source's own host (it redirects brand
- * names). Returns the final URL too; null for a missing page.
+ * Fetch one page; null when it does not exist. The source redirects brand names to their
+ * current spelling, and unknown names to its front page (which is "not found").
  */
-function fetchPage(url: string, urgency: Urgency): Promise<{ html: string; url: string } | null> {
-  const request = async (target: string): Promise<Response> => {
-    if (!budgetLeft(urgency)) throw new BudgetError('second source: request budget used up');
-    const wait = lastRequest + transport.gapMs - Date.now();
-    if (wait > 0) await new Promise((r) => setTimeout(r, wait));
-    const db = rawDb();
-    db.prepare('INSERT INTO second_requests (at) VALUES (?)').run(nowSeconds());
-    db.prepare('DELETE FROM second_requests WHERE at < ?').run(nowSeconds() - 2 * 24 * 60 * 60);
-    lastRequest = Date.now();
-    const res = await transport.get(target);
-    if (res.status === 429 || res.status === 403) {
-      // 429: asked too often (lifts within minutes). 403: the bot check, which a retry does not pass.
-      const pause = res.status === 429 ? PAUSE_MS : 6 * PAUSE_MS;
-      db.prepare("INSERT OR REPLACE INTO second_state (key, value) VALUES ('paused_until', ?)").run(String(Date.now() + pause));
-      logger.warn(`Second source refused a request (${res.status}); paused for ${pause / 3600000} h`);
-      throw new BudgetError(`second source HTTP ${res.status}`);
-    }
-    return res;
-  };
-  const run = async () => {
-    let target = url;
-    let res = await request(target);
-    if (res.status >= 300 && res.status < 400) {
-      let next: URL;
-      try { next = new URL(res.redirect, target); } catch { return null; }
-      // The source sends unknown names to its front page: that is "not found"
-      if (next.origin !== HOST || next.pathname === '/') return null;
-      target = next.href;
-      res = await request(target);
-    }
-    if (res.status === 404 || (res.status >= 300 && res.status < 400)) return null;
-    if (res.status !== 200) throw new Error(`second source HTTP ${res.status}`);
-    return { html: res.body, url: target };
-  };
-  const task = chain.then(run, run);
-  chain = task.catch(() => undefined);
-  return task;
+async function fetchPage(url: string, urgency: Urgency): Promise<{ html: string; url: string } | null> {
+  const res = await upstream.page(url, urgency, (next) => next.pathname !== '/');
+  if (res.status === 404) return null;
+  if (res.status !== 200) throw new Error(`second source HTTP ${res.status}`);
+  return { html: res.body, url: res.url };
 }
 
 // ---------- names ----------
@@ -229,7 +139,7 @@ export function parseBrandPage(html: string): Entry[] {
       year: t?.[3] ? parseInt(t[3], 10) : null, gender: t?.[2] ?? null,
     });
   });
-  return [...entries.values()];
+  return [...entries.values()].slice(0, MAX_BRAND_ENTRIES);
 }
 
 const ageDays = (at: string) => (Date.now() - Date.parse(at.replace(' ', 'T') + 'Z')) / 86400000;
@@ -407,7 +317,13 @@ export function parseDetailPage(html: string): SecondDetail {
 /** Stored details from the second source, with their age. */
 export function storedDetail(id: number): { detail: SecondDetail; fresh: boolean } | null {
   const row = rawDb().prepare('SELECT data, fetched_at FROM second_detail WHERE id = ?').get(id) as { data: string; fetched_at: string } | undefined;
-  return row ? { detail: JSON.parse(row.data), fresh: ageDays(row.fetched_at) < DETAIL_FRESH_DAYS } : null;
+  if (!row) return null;
+  const detail = JSON.parse(row.data) as SecondDetail;
+  return { detail, fresh: ageDays(row.fetched_at) < (detail.empty ? EMPTY_DETAIL_DAYS : DETAIL_FRESH_DAYS) };
+}
+
+function storeDetail(id: number, detail: SecondDetail): void {
+  rawDb().prepare("INSERT OR REPLACE INTO second_detail (id, data, fetched_at) VALUES (?, ?, datetime('now'))").run(id, JSON.stringify(detail));
 }
 
 const detailLoads = new Map<number, Promise<SecondDetail | null>>();
@@ -419,11 +335,19 @@ export function fetchDetail(row: CatalogRow, urgency: Urgency): Promise<SecondDe
     load = (async () => {
       const target = await link(row, urgency);
       if (!target) return null;
-      const page = await fetchPage(`${HOST}${target.path}`, urgency);
-      if (!page || !page.html.includes('itemprop="ratingValue"') && !page.html.includes('pyramid-note-label')) return null;
-      const detail = parseDetailPage(page.html);
-      rawDb().prepare("INSERT OR REPLACE INTO second_detail (id, data, fetched_at) VALUES (?, ?, datetime('now'))").run(row.id, JSON.stringify(detail));
-      return detail;
+      let page: { html: string } | null;
+      try {
+        page = await fetchPage(`${HOST}${target.path}`, urgency);
+      } catch (err) {
+        // Not a budget problem (a timeout, a server error): remember it so this page is not retried in a loop
+        if (!(err instanceof SourceBusyError) && !storedDetail(row.id)) storeDetail(row.id, { accords: [], perfumers: [], empty: true });
+        throw err;
+      }
+      const readable = !!page && (page.html.includes('itemprop="ratingValue"') || page.html.includes('pyramid-note-label'));
+      const detail: SecondDetail = readable ? parseDetailPage(page!.html) : { accords: [], perfumers: [], empty: true };
+      // Keep good stored details when a refresh could not be read
+      if (readable || !storedDetail(row.id)) storeDetail(row.id, detail);
+      return readable ? detail : null;
     })();
     detailLoads.set(row.id, load);
     load.catch(() => undefined).finally(() => detailLoads.delete(row.id));
@@ -437,14 +361,23 @@ export function fetchDetail(row: CatalogRow, urgency: Urgency): Promise<SecondDe
  */
 export async function detailFor(row: CatalogRow, waitMs: number): Promise<SecondDetail | null> {
   const stored = storedDetail(row.id);
-  if (stored?.fresh) return stored.detail;
-  if (linked(row.id) === null || !budgetLeft('waiting')) return stored?.detail ?? null;
+  const usable = stored && !stored.detail.empty ? stored.detail : null;
+  if (stored?.fresh) return usable;
+  if (linked(row.id) === null || !upstream.budgetLeft('waiting')) return usable;
+  // Two requests (brand listing, then the page) never fit in the wait: do them in the background
+  const oneRequest = !linkNeedsRequest(row);
   const load = fetchDetail(row, 'waiting').catch((err) => {
-    if (!(err instanceof BudgetError)) logger.warn(`Second source for ${row.id} failed: ${(err as Error).message}`);
+    if (!(err instanceof SourceBusyError)) logger.warn(`Second source for ${row.id} failed: ${(err as Error).message}`);
     return null;
   });
-  if (stored) return stored.detail;
+  if (usable || !oneRequest || waitMs <= 0) return usable;
   return Promise.race([load, new Promise<null>((r) => setTimeout(() => r(null), waitMs))]);
+}
+
+/** Stored, readable details only (no request). */
+export function knownDetail(id: number): SecondDetail | null {
+  const stored = storedDetail(id);
+  return stored && !stored.detail.empty ? stored.detail : null;
 }
 
 // ---------- background enrichment ----------
@@ -473,11 +406,18 @@ export async function enrichStep(onLinked: (row: CatalogRow) => Promise<void>): 
       if (await link(row, 'background')) await onLinked(row);
       return 'worked';
     }
-    if (!budgetLeft('background')) return 'waiting';
+    if (!upstream.budgetLeft('background')) return 'waiting';
     // 2. A brand listing for the most popular unlinked perfume
     if (free.length > 0) {
       const row = free[0];
-      if (await link(row, 'background')) await onLinked(row);
+      try {
+        if (await link(row, 'background')) await onLinked(row);
+      } catch (err) {
+        if (err instanceof SourceBusyError) throw err;
+        // The listing could not be fetched: skip this perfume for now, so one bad brand never blocks the rest
+        logger.warn(`Second source listing for "${row.brand}" failed: ${(err as Error).message}`);
+        db.prepare("INSERT OR REPLACE INTO second_link (id, sid, path, photo, checked_at) VALUES (?, NULL, NULL, NULL, datetime('now'))").run(row.id);
+      }
       return 'worked';
     }
     // 3. Details for linked perfumes that have none, or old ones
@@ -486,13 +426,17 @@ export async function enrichStep(onLinked: (row: CatalogRow) => Promise<void>): 
       JOIN second_link l ON l.id = c.id AND l.sid IS NOT NULL
       LEFT JOIN second_detail d ON d.id = c.id
       WHERE d.id IS NULL OR d.fetched_at < datetime('now', '-${DETAIL_FRESH_DAYS} days')
+        OR (d.data LIKE '%"empty":true%' AND d.fetched_at < datetime('now', '-${EMPTY_DETAIL_DAYS} days'))
       ORDER BY (d.id IS NULL) DESC, c.votes DESC LIMIT 1
     `).get() as CatalogRow | undefined;
     if (!next) return 'idle';
-    await fetchDetail(next, 'background');
+    await fetchDetail(next, 'background').catch((err) => {
+      if (err instanceof SourceBusyError) throw err;
+      logger.warn(`Second source details for ${next.id} failed: ${(err as Error).message}`);
+    });
     return 'worked';
   } catch (err) {
-    if (!(err instanceof BudgetError)) logger.warn(`Second source enrichment failed: ${(err as Error).message}`);
+    if (!(err instanceof SourceBusyError)) logger.warn(`Second source enrichment failed: ${(err as Error).message}`);
     return 'waiting';
   } finally {
     enriching = false;

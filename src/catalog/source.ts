@@ -4,7 +4,7 @@ import logger from '../utils/logger';
 import httpClient from '../proxy/httpClient';
 import browserClient from '../proxy/browserClient';
 import { isProxyConfigured } from '../proxy/proxyConfig';
-import { DEFAULT_USER_AGENT, DEFAULT_HEADERS } from '../proxy/headers';
+import { Upstream, Urgency } from './upstream';
 
 /** A perfume as listed on search, brand, ranking or "similar" cards. */
 export interface ListingItem {
@@ -22,48 +22,39 @@ export interface ListingItem {
 }
 
 const MEDIA_HOST = 'https://media.parfumo.com/';
-const MAX_CONCURRENT = 3;
-let active = 0;
-const waiting: Array<() => void> = [];
-
-async function limited<T>(fn: () => Promise<T>): Promise<T> {
-  if (active >= MAX_CONCURRENT) await new Promise<void>((resolve) => waiting.push(resolve));
-  active++;
-  try {
-    return await fn();
-  } finally {
-    active--;
-    waiting.shift()?.();
-  }
-}
 
 /**
- * Fetch a page as HTML. Plain HTTP is ~10x faster than a headless browser and
- * returns the full page; the browser is used only if HTTP fails.
+ * Requests to the first source. 61 lookups within one minute (one scanned shelf) got the
+ * server's address challenged on every request, while about 120 an hour spread out was
+ * fine. So: a steady pace, with part of the budget kept for requests someone waits on.
  */
-export async function fetchHtml(url: string, needs?: string): Promise<string> {
-  return limited(async () => {
-    try {
-      let html: string;
-      if (isProxyConfigured()) {
-        html = String(await httpClient.get(url));
-      } else {
-        const res = await fetch(url, {
-          headers: { 'User-Agent': DEFAULT_USER_AGENT, ...DEFAULT_HEADERS },
-          signal: AbortSignal.timeout(15000),
-          redirect: 'follow',
-        });
-        if (res.status === 404) return '';
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        html = await res.text();
-      }
-      if (needs && !html.includes(needs)) throw new Error(`page lacks ${needs}`);
-      return html;
-    } catch (err) {
-      logger.warn(`HTTP fetch failed for ${url} (${(err as Error).message}); using browser`);
-      return browserClient.getPageContent(url);
-    }
-  });
+export const upstream = new Upstream('first', new URL(config.scraper.baseUrl).origin, {
+  budget: [[60, 20, 8], [10 * 60, 80, 40], [60 * 60, 240, 120]],
+  gapMs: 400,
+  pauseMs: 30 * 60 * 1000,
+  maxPauseMs: 6 * 60 * 60 * 1000,
+});
+
+/**
+ * Fetch a page as HTML ('' when it does not exist). Throws SourceBusyError when the
+ * source cannot be asked now. The headless browser is used only when the page arrives
+ * without the content we need (`needs`), never to get around a refusal.
+ */
+export async function fetchHtml(url: string, needs?: string, urgency: Urgency = 'waiting'): Promise<string> {
+  let html: string;
+  if (isProxyConfigured()) {
+    html = String(await httpClient.get(url));
+  } else {
+    const res = await upstream.page(url, urgency);
+    if (res.status === 404) return '';
+    if (res.status !== 200) throw new Error(`HTTP ${res.status}`);
+    html = res.body;
+  }
+  if (needs && !html.includes(needs)) {
+    logger.warn(`Page lacks ${needs}: ${url}; using browser`);
+    return browserClient.getPageContent(url);
+  }
+  return html;
 }
 
 /** Stable identity of a perfume from its image file name, e.g. "66dd48". */
@@ -177,14 +168,14 @@ export function parseSimilar(html: string): ListingItem[] {
   return items;
 }
 
-export async function searchSource(query: string): Promise<ListingItem[]> {
+export async function searchSource(query: string, urgency: Urgency = 'waiting'): Promise<ListingItem[]> {
   const url = `${config.scraper.baseUrl}/s_perfumes_x.php?in=1&order=&filter=${encodeURIComponent(query)}`;
-  return parseListing(await fetchHtml(url));
+  return parseListing(await fetchHtml(url, undefined, urgency));
 }
 
 const GENDER_PARAMS: Record<string, string> = { mens: 'g_m', womens: 'g_f', unisex: 'g_u' };
 
-export async function rankingSource(category: string, page: number, production = 'all', edition = 'all'): Promise<ListingItem[]> {
+export async function rankingSource(category: string, page: number, production = 'all', edition = 'all', urgency: Urgency = 'waiting'): Promise<ListingItem[]> {
   const params = new URLSearchParams({ in: '1' });
   params.set(GENDER_PARAMS[category], '1');
   if (production === 'in-production') params.set('s_0', '1');
@@ -194,12 +185,12 @@ export async function rankingSource(category: string, page: number, production =
   else if (edition === 'collectors') params.set('e_2', '1');
   params.set('o', 'nr_desc');
   if (page > 1) params.set('current_page', String(page));
-  return parseListing(await fetchHtml(`${config.scraper.baseUrl}/s_perfumes_x.php?${params}`));
+  return parseListing(await fetchHtml(`${config.scraper.baseUrl}/s_perfumes_x.php?${params}`, undefined, urgency));
 }
 
-export async function brandSource(brand: string, page: number): Promise<ListingItem[]> {
+export async function brandSource(brand: string, page: number, urgency: Urgency = 'waiting'): Promise<ListingItem[]> {
   const slug = encodeURIComponent(brand.trim().replace(/\s+/g, '_'));
-  return parseListing(await fetchHtml(`${config.scraper.baseUrl}/Perfumes/${slug}?page=${page}`));
+  return parseListing(await fetchHtml(`${config.scraper.baseUrl}/Perfumes/${slug}?page=${page}`, undefined, urgency));
 }
 
 /** Perfumer names and the short description from a detail page. */

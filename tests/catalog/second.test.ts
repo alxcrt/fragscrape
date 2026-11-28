@@ -5,6 +5,7 @@ jest.mock('../../src/database/database', () => ({ __esModule: true, default: { g
 
 import * as catalog from '../../src/catalog/catalog';
 import * as second from '../../src/catalog/second';
+import { transport, SourceBusyError } from '../../src/catalog/upstream';
 import type { Entry } from '../../src/catalog/second';
 
 beforeAll(() => catalog.initCatalog());
@@ -136,23 +137,6 @@ describe('links and the request budget', () => {
     expect(await second.link(catalog.getById(id)!, 'background')).toBeNull();
     expect(second.linked(id)).toBeNull();
   });
-  it('keeps background work inside a smaller budget than waiting requests', () => {
-    expect(second.budgetLeft('background')).toBe(true);
-    const now = Math.floor(Date.now() / 1000);
-    for (let i = 0; i < 4; i++) mem.prepare('INSERT INTO second_requests (at) VALUES (?)').run(now - i);
-    expect(second.budgetLeft('background')).toBe(false);
-    expect(second.budgetLeft('waiting')).toBe(true);
-    for (let i = 0; i < 4; i++) mem.prepare('INSERT INTO second_requests (at) VALUES (?)').run(now - i);
-    expect(second.budgetLeft('waiting')).toBe(false);
-    mem.prepare('DELETE FROM second_requests').run();
-  });
-  it('stops all requests while paused after a refusal', () => {
-    mem.prepare("INSERT OR REPLACE INTO second_state (key, value) VALUES ('paused_until', ?)").run(String(Date.now() + 60000));
-    expect(second.paused()).toBe(true);
-    expect(second.budgetLeft('waiting')).toBe(false);
-    mem.prepare('DELETE FROM second_state').run();
-    expect(second.budgetLeft('waiting')).toBe(true);
-  });
 });
 
 describe('fetching through the budgeted queue', () => {
@@ -161,17 +145,17 @@ describe('fetching through the budgeted queue', () => {
   const item = (path: string, name: string, brand: string) =>
     catalog.upsertItem({ path, mediaKey: null, image: null, name, brand, variant: null, year: 2020, gender: 'unisex', rating: 8, votes: 100 });
   let calls: string[];
-  const original = second.transport.get;
-  beforeAll(() => { second.transport.gapMs = 0; });
+  const original = transport.get;
+  beforeAll(() => { transport.noGap = true; });
   beforeEach(() => {
     calls = [];
-    mem.prepare('DELETE FROM second_requests').run();
-    mem.prepare('DELETE FROM second_state').run();
+    mem.prepare('DELETE FROM upstream_requests').run();
+    mem.prepare('DELETE FROM upstream_state').run();
   });
-  afterAll(() => { second.transport.get = original; });
+  afterAll(() => { transport.get = original; transport.noGap = false; });
 
   it('follows a brand redirect on the same host, links the perfume and stores its details', async () => {
-    second.transport.get = async (url) => {
+    transport.get = async (url) => {
       calls.push(url);
       if (url.endsWith('/designers/Kilian.html')) return { status: 301, body: '', redirect: 'https://www.fragrantica.com/designers/By-Kilian.html' };
       if (url.endsWith('/designers/By-Kilian.html')) return { status: 200, body: brandHtml, redirect: '' };
@@ -186,10 +170,10 @@ describe('fetching through the budgeted queue', () => {
     // Stored: asking again makes no request
     expect(await second.detailFor(catalog.getById(id)!, 10)).toMatchObject({ rating: 4.3 });
     expect(calls).toHaveLength(3);
-  }, 20000);
+  });
 
   it('never follows a redirect to another host, and treats the front page as "no such brand"', async () => {
-    second.transport.get = async (url) => {
+    transport.get = async (url) => {
       calls.push(url);
       return url.includes('Evil') ? { status: 302, body: '', redirect: 'https://example.com/designers/Evil.html' } : { status: 301, body: '', redirect: 'https://www.fragrantica.com/' };
     };
@@ -199,25 +183,55 @@ describe('fetching through the budgeted queue', () => {
     expect(await second.link(catalog.getById(b)!, 'waiting')).toBeNull();
     expect(calls).toHaveLength(2);
     expect(second.linked(a)).toBeNull();
-  }, 20000);
+  });
 
   it('rejects a brand page that belongs to a different brand', async () => {
-    second.transport.get = async (url) => (url.endsWith('/Mona.html')
+    transport.get = async (url) => (url.endsWith('/Mona.html')
       ? { status: 301, body: '', redirect: '/designers/Montana.html' }
       : { status: 200, body: '<a href="/perfume/Montana/Solo-1.html" title="Montana Solo unisex 2020">x</a>', redirect: '' });
     const id = item('Mona/solo', 'Solo', 'Mona');
     expect(await second.link(catalog.getById(id)!, 'waiting')).toBeNull();
-  }, 20000);
+  });
 
   it('pauses after a refusal and makes no further requests', async () => {
-    second.transport.get = async (url) => { calls.push(url); return { status: 429, body: '', redirect: '' }; };
+    transport.get = async (url) => { calls.push(url); return { status: 429, body: '', redirect: '' }; };
     const id = item('Paused/x', 'X', 'Paused');
-    await expect(second.link(catalog.getById(id)!, 'waiting')).rejects.toThrow(/429/);
-    expect(second.paused()).toBe(true);
-    await expect(second.link(catalog.getById(id)!, 'waiting')).rejects.toThrow(/budget/);
+    await expect(second.link(catalog.getById(id)!, 'waiting')).rejects.toThrow(SourceBusyError);
+    expect(second.upstream.paused()).toBe(true);
+    await expect(second.link(catalog.getById(id)!, 'waiting')).rejects.toThrow(SourceBusyError);
     expect(calls).toHaveLength(1);
     // A response is never held up or failed by this: it simply has no second-source data
     expect(await second.detailFor(catalog.getById(id)!, 10)).toBeNull();
     expect(second.linked(id)).toBeUndefined();
-  }, 20000);
+  });
+});
+
+describe('a page that cannot be read', () => {
+  const original = transport.get;
+  beforeAll(() => {
+    transport.noGap = true;
+    mem.prepare('DELETE FROM upstream_requests').run();
+    mem.prepare('DELETE FROM upstream_state').run();
+  });
+  afterAll(() => { transport.get = original; transport.noGap = false; });
+
+  it('is remembered, so it is not fetched again in a loop', async () => {
+    let pageCalls = 0;
+    transport.get = async (url) => {
+      if (url.includes('/perfume/Gone/')) pageCalls++;
+      if (url.includes('/designers/Gone')) return { status: 200, body: '<a href="/perfume/Gone/Gone-5.html" title="Gone Gone unisex 2020">x</a>', redirect: '' };
+      return { status: 404, body: '', redirect: '' };
+    };
+    const id = catalog.upsertItem({ path: 'Gone/gone', mediaKey: null, image: null, name: 'Gone', brand: 'Gone', variant: null, year: 2020, gender: null, rating: null, votes: null });
+    expect(await second.fetchDetail(catalog.getById(id)!, 'background')).toBeNull();
+    expect(second.storedDetail(id)).toMatchObject({ fresh: true, detail: { empty: true } });
+    expect(second.knownDetail(id)).toBeNull();
+    expect(await second.detailFor(catalog.getById(id)!, 10)).toBeNull();
+    expect(pageCalls).toBe(1);
+    // The background pass works through everything else and never asks for this page again
+    mem.prepare('DELETE FROM upstream_requests').run();
+    for (let i = 0; i < 30 && (await second.enrichStep(async () => undefined)) === 'worked'; i++) mem.prepare('DELETE FROM upstream_requests').run();
+    expect(pageCalls).toBe(1);
+    expect(await second.enrichStep(async () => undefined)).toBe('idle');
+  });
 });

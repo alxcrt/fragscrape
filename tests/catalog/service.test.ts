@@ -60,3 +60,37 @@ describe('errorCode', () => {
     expect([400, 401, 404, 429, 502, 500].map(errorCode)).toEqual(['invalid_request', 'unauthorized', 'not_found', 'rate_limited', 'upstream_error', 'internal_error']);
   });
 });
+
+describe('pacing of live lookups', () => {
+  const { transport } = require('../../src/catalog/upstream');
+  const { match, autocomplete } = require('../../src/catalog/service');
+  const original = transport.get;
+  let calls: string[];
+  beforeAll(() => { transport.noGap = true; });
+  beforeEach(() => {
+    calls = [];
+    mem.prepare('DELETE FROM upstream_requests').run();
+    mem.prepare('DELETE FROM upstream_state').run();
+    mem.prepare('DELETE FROM live_queries').run();
+  });
+  afterAll(() => { transport.get = original; transport.noGap = false; });
+
+  it('keeps a scanned shelf inside the per-minute budget (it used to send over 60 lookups at once)', async () => {
+    transport.get = async (url: string) => { calls.push(url); return { status: 200, body: '<html></html>', redirect: '' }; };
+    const texts = Array.from({ length: 20 }, (_, i) => `Maison Inconnue Flacon Mystere${i} Extrait Rare${i} eau de parfum 100ml`);
+    const results = await Promise.all(texts.map((text) => match(text, 5)));
+    expect(results).toHaveLength(20);
+    expect(calls.length).toBeGreaterThan(0);
+    expect(calls.length).toBeLessThanOrEqual(20);
+  });
+
+  it('answers from the catalog at once while the source refuses, without asking again', async () => {
+    transport.get = async (url: string) => { calls.push(url); return { status: 403, body: 'bot check', redirect: '' }; };
+    const started = Date.now();
+    expect(await match('Completely Unknown Thing eau de toilette', 5)).toEqual([]);
+    expect(await autocomplete('unknownthing', 8)).toEqual([]);
+    expect(await match('Another Unknown Bottle', 5)).toEqual([]);
+    expect(calls).toHaveLength(1);
+    expect(Date.now() - started).toBeLessThan(1000);
+  });
+});

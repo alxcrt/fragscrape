@@ -97,7 +97,7 @@ export function initCatalog(): void {
   try { db.exec('ALTER TABLE image_meta ADD COLUMN source TEXT'); } catch { /* exists */ }
   // 1 when the first source lists notes without a pyramid and their levels are only estimated
   try { db.exec('ALTER TABLE catalog ADD COLUMN notes_estimated INTEGER'); } catch { /* exists */ }
-  // Second source (second.ts): brand listings, links to its pages, its details, and the request budget
+  // Second source (second.ts): brand listings, links to its pages and its details
   db.exec(`
     CREATE TABLE IF NOT EXISTS second_brand (
       key TEXT PRIMARY KEY,
@@ -116,8 +116,12 @@ export function initCatalog(): void {
       data TEXT NOT NULL,
       fetched_at DATETIME NOT NULL DEFAULT (datetime('now'))
     );
-    CREATE TABLE IF NOT EXISTS second_requests (at INTEGER NOT NULL);
-    CREATE TABLE IF NOT EXISTS second_state (key TEXT PRIMARY KEY, value TEXT NOT NULL);
+  `);
+  // Request log and circuit-breaker state per data source (upstream.ts)
+  db.exec(`
+    CREATE TABLE IF NOT EXISTS upstream_requests (source TEXT NOT NULL, at INTEGER NOT NULL);
+    CREATE INDEX IF NOT EXISTS upstream_requests_at ON upstream_requests (source, at);
+    CREATE TABLE IF NOT EXISTS upstream_state (key TEXT PRIMARY KEY, value TEXT NOT NULL);
   `);
 }
 
