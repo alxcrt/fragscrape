@@ -85,6 +85,12 @@ describe('a bot-check page served with status 200', () => {
     await expect(source.get(`${ORIGIN}/1`, 'waiting')).rejects.toThrow(SourceBusyError);
     expect(source.paused()).toBe(true);
   });
+  it('is not confused with a normal page, which carries the same protection script', async () => {
+    const source = make('j');
+    transport.get = async () => ({ status: 200, body: '<html><head><title>Aventus by Creed</title></head><body>page<script src="/cdn-cgi/challenge-platform/scripts/jsd/main.js"></script></body></html>', redirect: '' });
+    expect(await source.get(`${ORIGIN}/1`, 'waiting')).toMatchObject({ status: 200 });
+    expect(source.paused()).toBe(false);
+  });
 });
 
 describe('Upstream requests', () => {

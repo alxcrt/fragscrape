@@ -58,8 +58,12 @@ function curlGet(url: string): Promise<PageResponse> {
 /** Replaceable in tests; `noGap` skips the pause between requests. */
 export const transport = { get: curlGet, noGap: false };
 
-/** A bot-check page served in place of the content (it can arrive with status 200). */
-const isBotCheck = (body: string) => body.includes('/cdn-cgi/challenge-platform/') || /<title>\s*Just a moment/i.test(body);
+/**
+ * The bot-check page served in place of the content, should it arrive with status 200.
+ * Only its title identifies it: normal pages of these sites carry the same protection
+ * script, so the script says nothing.
+ */
+const isBotCheck = (body: string) => /<title>\s*Just a moment/i.test(body.slice(0, 2000));
 
 const nowSeconds = () => Math.floor(Date.now() / 1000);
 const MINUTE = 60 * 1000;
