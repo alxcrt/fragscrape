@@ -190,8 +190,9 @@ function storedBrand(key: string): StoredBrand | null {
 /**
  * A brand's perfumes on the second source (stored; an unknown brand is stored as empty).
  * A listing that cannot be fetched (timeout, server error) is remembered for a day, so
- * the brand's other perfumes do not ask for the same page again; until then this throws
- * SourceBusyError and those perfumes stay unlinked.
+ * the brand's other perfumes do not ask for the same page again. Until then an older
+ * stored list stays in use; with nothing stored this throws SourceBusyError and those
+ * perfumes stay unlinked.
  */
 async function brandEntries(brand: string, urgency: Urgency): Promise<Entry[]> {
   const key = brandKey(brand);
@@ -247,7 +248,8 @@ function safeDecode(text: string): string {
  *
  * Names must be equal. Among entries with the same name, the one from the same release
  * (year within one) wins, preferring the same concentration, then one that leaves the
- * concentration unstated. Without a year match, only an entry with the same
+ * concentration unstated (from the very same year, if the source lists the wanted
+ * concentration under another year). Without a year match, only an entry with the same
  * concentration is accepted (an "Eau de Parfum" is never linked to the original
  * "Eau de Toilette"), and only when the years are unknown or at most five apart: the
  * sources often disagree by a few years on one perfume (1986 and 1990 for one Eau de
@@ -259,12 +261,13 @@ const SAME_NAME_YEAR_SLACK = 5;
 
 export function matchEntry(row: Pick<CatalogRow, 'name' | 'variant' | 'year' | 'gender'>, entries: Entry[]): Entry | null {
   const text = `${row.name} ${row.variant ?? ''}`;
-  const attempt = (loose: boolean): Entry | null => {
+  // undefined: no entry has this name. null: some do, but none is this perfume.
+  const attempt = (loose: boolean): Entry | null | undefined => {
     const want = nameKey(text, loose);
-    if (!want.key) return null;
+    if (!want.key) return undefined;
     const year = row.year ?? want.year;
     const same = entries.map((e) => ({ e, k: nameKey(e.name, loose) })).filter(({ k }) => k.key === want.key);
-    if (same.length === 0) return null;
+    if (same.length === 0) return undefined;
     const gap = ({ e, k }: { e: Entry; k: NameKey }) => {
       const other = e.year ?? k.year;
       return year && other ? Math.abs(year - other) : null;
@@ -283,12 +286,19 @@ export function matchEntry(row: Pick<CatalogRow, 'name' | 'variant' | 'year' | '
     if (near.length > 0) {
       const exact = near.filter(({ k }) => k.conc === want.conc);
       if (exact.length > 0) return one(exact);
-      const unstated = near.filter(({ k }) => k.conc === '' || want.conc === '');
+      // When the source also lists this concentration by name (for another year), an
+      // entry that leaves it unstated is the other concentration, unless it is from the
+      // very same year: an Eau de Parfum of 2005 is not the unlabelled original of 2004
+      const listedByName = want.conc !== '' && same.some(({ k }) => k.conc === want.conc);
+      const unstated = near.filter((c) => (c.k.conc === '' || want.conc === '') && (!listedByName || gap(c) === 0));
       if (unstated.length > 0) return one(unstated);
     }
     return one(same.filter((c) => c.k.conc === want.conc && (gap(c) ?? 0) <= SAME_NAME_YEAR_SLACK));
   };
-  return attempt(false) ?? attempt(true);
+  // Wearer words are set aside only when nothing has the exact name: entries with the
+  // exact name that were turned down must not come back through the looser comparison
+  const exact = attempt(false);
+  return exact !== undefined ? exact : attempt(true) ?? null;
 }
 
 // ---------- links ----------

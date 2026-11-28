@@ -58,6 +58,14 @@ describe('matchEntry', () => {
     expect(second.matchEntry(row('Light Blue', 'Eau de Toilette', 2001), [entry(2, 'Light Blue Eau de Toilette', 2025)])).toBeNull();
     expect(second.matchEntry(row('Classic', null, 1976), [entry(1, 'Classic', 2003)])).toBeNull();
   });
+  it('does not take an unlabelled entry for a concentration the source lists separately', () => {
+    // The source has the original (2004, no concentration in its name) and the Eau de Parfum under 2015
+    const list = [entry(52, 'Instant pour Homme', 2004), entry(44763, 'Instant pour Homme EDP', 2015)];
+    expect(second.matchEntry(row('Instant pour Homme', 'Eau de Parfum', 2005), list)).toBeNull();
+    expect(second.matchEntry(row('Instant pour Homme', 'Eau de Toilette', 2004), list)?.sid).toBe(52);
+    // Without a separate entry for the concentration, a year apart is still the same perfume
+    expect(second.matchEntry(row('Rouge 540', 'Eau de Parfum', 2016), [entry(1, 'Rouge 540', 2015), entry(2, 'Rouge 540 Extrait de Parfum', 2017)])?.sid).toBe(1);
+  });
   it('keeps other variants apart', () => {
     const list = [entry(1, 'Another 13', 2010), entry(2, 'Another 13 Perfume Oil', 2012)];
     expect(second.matchEntry(row('AnOther 13', 'Eau de Parfum', 2010), list)?.sid).toBe(1);
