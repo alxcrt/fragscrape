@@ -259,12 +259,18 @@ export function setPlainImage(id: number, width: number, data: Buffer): void {
   db.prepare('INSERT OR REPLACE INTO image_plain (id, width, data) VALUES (?, ?, ?)').run(id, width, data);
 }
 
-/** Queue an image job; a higher priority wins when it is already queued. */
+/**
+ * Queue an image job; a higher priority wins when it is already queued. A job that gave
+ * up after 3 failures gets another 3 tries when it is asked for again an hour later, so
+ * a passing problem (the photo host was down) never leaves an image pending for good.
+ */
 export function enqueueImageJob(id: number, priority: number): void {
   db.prepare(`
     INSERT INTO image_jobs (id, priority) VALUES (?, ?)
-    ON CONFLICT(id) DO UPDATE SET priority = MAX(priority, excluded.priority),
-      added_at = CASE WHEN excluded.priority >= priority THEN datetime('now') ELSE added_at END
+    ON CONFLICT(id) DO UPDATE SET
+      attempts = CASE WHEN attempts >= 3 AND added_at < datetime('now', '-1 hour') THEN 0 ELSE attempts END,
+      added_at = CASE WHEN excluded.priority >= priority OR (attempts >= 3 AND added_at < datetime('now', '-1 hour')) THEN datetime('now') ELSE added_at END,
+      priority = MAX(priority, excluded.priority)
   `).run(id, priority);
 }
 

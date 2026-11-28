@@ -77,3 +77,21 @@ describe('catalog', () => {
     expect(catalog.getImage(1, 240)?.data.toString()).toBe('x');
   });
 });
+
+describe('image jobs that gave up', () => {
+  const { rawDb, enqueueImageJob, failImageJob, nextImageJob, finishImageJob } = require('../../src/catalog/catalog');
+  it('get new tries when asked for again an hour later, not before', () => {
+    const db = rawDb();
+    db.prepare('DELETE FROM image_jobs').run();
+    enqueueImageJob(900001, 2);
+    for (let i = 0; i < 3; i++) failImageJob(900001);
+    expect(nextImageJob()).toBeNull();
+    enqueueImageJob(900001, 2);
+    expect(nextImageJob()).toBeNull();
+    db.prepare("UPDATE image_jobs SET added_at = datetime('now', '-2 hours') WHERE id = 900001").run();
+    enqueueImageJob(900001, 1);
+    expect(nextImageJob()).toBe(900001);
+    expect(db.prepare('SELECT attempts, priority FROM image_jobs WHERE id = 900001').get()).toEqual({ attempts: 0, priority: 2 });
+    finishImageJob(900001);
+  });
+});
