@@ -810,8 +810,9 @@ async function recheckOne(id: number): Promise<'same' | 'changed' | 'unknown'> {
     opaque++;
     off += Math.abs(data[p * 4] - photo[p * 4]) + Math.abs(data[p * 4 + 1] - photo[p * 4 + 1]) + Math.abs(data[p * 4 + 2] - photo[p * 4 + 2]);
   }
-  // The source has another photo under this address by now: a new cut-out is due either way
-  if (!opaque || off / opaque / 3 > SAME_PHOTO) return 'changed';
+  // Not the photo this cut-out shows. Whatever the reason (the catalog entry may point at
+  // the wrong photo), the cut-out that is stored is not replaced on that evidence
+  if (!opaque || off / opaque / 3 > SAME_PHOTO) return 'unknown';
   const repaired = await sealInWorker(alpha, width, height, photo);
   if (!repaired) return 'unknown';
   for (let p = 0; p < n; p++) if (Math.abs(repaired[p] - alpha[p]) > MASK_DIFFERENCE) return 'changed';

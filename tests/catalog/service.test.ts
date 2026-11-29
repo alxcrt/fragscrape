@@ -482,19 +482,18 @@ describe('cut-outs made before the glass repair restored missing pieces', () => 
     expect(requested).toHaveLength(12);
   }, 30000);
 
-  it('are rendered again when the source has another photo under the same address', async () => {
+  it('are kept when the photo under their address is not the one they show', async () => {
     const jpeg = await photo();
     const recoloured = await store('recoloured', jpeg, false);
     serve(await sharp({ create: { width: SIZE, height: SIZE, channels: 3, background: '#203040' } }).jpeg().toBuffer());
     await service.recheckGlass(0);
-    expect(model(recoloured)).toBe('stale');
-    expect(catalog.imageJobQueued(recoloured)).toBe(true);
+    expect(model(recoloured)).toBe('bria+glass');
+    expect(catalog.imageJobQueued(recoloured)).toBe(false);
     // ...or one of another shape
-    mem.prepare('DELETE FROM image_jobs').run();
     const reshaped = await store('reshaped', jpeg, false);
     serve(await photo(SIZE * 2));
     await service.recheckGlass(0);
-    expect(model(reshaped)).toBe('stale');
-    expect(catalog.imageJobQueued(reshaped)).toBe(true);
+    expect(model(reshaped)).toBe('bria+glass');
+    expect(catalog.imageJobQueued(reshaped)).toBe(false);
   }, 30000);
 });
