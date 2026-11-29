@@ -27,6 +27,16 @@ describe('listing parser', () => {
     expect(item).toMatchObject({ name: 'Oud Wood', brand: 'Tom Ford', variant: 'Eau de Parfum', gender: 'unisex' });
   });
 
+  it('names the house of a brand page as the page does, not as its address is written', () => {
+    const page = (title: string, cards: string) => `<html><head><title>${title}</title></head><body><div class="pgrid">${cards}</div></body></html>`;
+    const cards = card('maison-tahite/vanexstasy', 'VaneXstasy', '') + card('maison-tahite/sel-vanille', 'Sel_Vanille', '');
+    expect(parseListing(page('Maison Tahité » Fragrances, Reviews and Information', cards)).map((i) => i.brand)).toEqual(['Maison Tahité', 'Maison Tahité']);
+    // A page titled otherwise, or a card of another house on it: the house is read from the card's own link
+    expect(parseListing(page('Search results » Parfumo', cards)).map((i) => i.brand)).toEqual(['maison-tahite', 'maison-tahite']);
+    expect(parseListing(page('Maison Tahité » Fragrances', card('Paco_Rabanne/1-million', '1 Million', '')))[0].brand).toBe('Paco Rabanne');
+    expect(parseListing(`<div class="pgrid">${card('Dolce_Gabbana/the-one', 'The One', '')}</div>`)[0].brand).toBe('Dolce Gabbana');
+  });
+
   it('parses similar strips from image alt text', () => {
     const html = `<div class="sim_item"><img src="https://media.parfumo.com/perfumes/f7/f7f71f-club-de-nuit-intense-man-eau-de-toilette-armaf_1200.jpg?width=120" alt="Club de Nuit Intense Man (Eau de Toilette) by Armaf">
       <span class="fill" data-percentage="81.1"></span>
