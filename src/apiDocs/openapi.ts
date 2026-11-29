@@ -59,6 +59,7 @@ export const openapiSpec = {
   tags: [
     { name: 'Search', description: 'Autocomplete and matching' },
     { name: 'Perfumes', description: 'Details, brands and rankings' },
+    { name: 'Stats', description: 'How many perfumes there are' },
     { name: 'Images', description: 'Optimised WebP images' },
     { name: 'System', description: 'Service health' },
   ],
@@ -170,6 +171,14 @@ export const openapiSpec = {
         },
       },
     },
+    '/api/stats': {
+      get: {
+        tags: ['Stats'],
+        summary: 'How many perfumes there are',
+        description: 'The number of perfumes and brands listed, how many come out per year and per day, the perfumes of every release year, and the shares of wearers, notes and countries. Answered at once from counts read once a day; every figure is a lower bound. `catalog` is what this service holds itself.',
+        responses: { 200: ok({ $ref: '#/components/schemas/Stats' }), 401: errors[401], 429: errors[429] },
+      },
+    },
     '/images/{id}.webp': {
       get: {
         tags: ['Images'],
@@ -252,6 +261,57 @@ export const openapiSpec = {
           imageUpdatedAt: { type: 'string', format: 'date-time', description: 'When the final image was rendered (ready only)' },
           rating: { type: 'number', description: 'Average rating, 0-10, over the votes of both data sources', example: 8.2 },
           votes: { type: 'integer', description: 'Number of ratings (both data sources together)', example: 3408 },
+        },
+      },
+      Stats: {
+        type: 'object',
+        required: ['world', 'catalog'],
+        properties: {
+          world: {
+            type: 'object', nullable: true, description: 'Null only before the first reading on a new installation',
+            required: ['asOf', 'perfumes', 'brands', 'growth', 'years', 'gender', 'notes', 'perfumers', 'countries'],
+            properties: {
+              asOf: { type: 'string', format: 'date', example: '2026-11-29', description: 'The day the number of perfumes was read' },
+              perfumes: { type: 'integer', example: 240056, description: 'Perfumes listed; every concentration and flanker counts once' },
+              brands: { type: 'integer', nullable: true, example: 15071 },
+              growth: {
+                type: 'object', nullable: true, description: 'The last complete year',
+                properties: {
+                  year: { type: 'integer', example: 2025 },
+                  perfumes: { type: 'integer', example: 13409, description: 'Perfumes released in that year' },
+                  perDay: { type: 'number', example: 36.7 },
+                },
+              },
+              years: {
+                type: 'array', description: 'Perfumes per release year, newest first',
+                items: { type: 'object', properties: { year: { type: 'integer', example: 2026 }, perfumes: { type: 'integer', example: 10337 } } },
+              },
+              gender: {
+                type: 'object', nullable: true, description: 'Who perfumes are made for, as shares between 0 and 1',
+                properties: { female: { type: 'number', example: 0.3252 }, male: { type: 'number', example: 0.1491 }, unisex: { type: 'number', example: 0.5257 } },
+              },
+              notes: {
+                type: 'array', description: 'The 100 most frequent notes, most frequent first',
+                items: { type: 'object', properties: { name: { type: 'string', example: 'Musk' }, share: { type: 'number', example: 0.3317, description: 'Share of perfumes that list the note' } } },
+              },
+              perfumers: {
+                type: 'array', description: 'The 100 perfumers with the most perfumes',
+                items: { type: 'object', properties: { name: { type: 'string', example: 'Alberto Morillas' }, perfumes: { type: 'integer', example: 562 } } },
+              },
+              countries: {
+                type: 'array', description: 'Where the brands are from, largest share first',
+                items: { type: 'object', properties: { name: { type: 'string', example: 'France' }, share: { type: 'number', example: 0.1743, description: 'Share of perfumes from brands of that country' } } },
+              },
+            },
+          },
+          catalog: {
+            type: 'object', description: 'What this service holds itself; grows with every search',
+            properties: {
+              perfumes: { type: 'integer', example: 4861 },
+              brands: { type: 'integer', example: 1240 },
+              images: { type: 'integer', example: 4815, description: 'Perfumes with a finished image' },
+            },
+          },
         },
       },
       PerfumeDetail: {

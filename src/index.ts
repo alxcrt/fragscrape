@@ -28,6 +28,7 @@ import simpleRoutes, { imagesRouter } from './api/routes/simple';
 import { initCatalog, imageQueueLength } from './catalog/catalog';
 import { stopImageWorker } from './catalog/imageWorkerClient';
 import { seed as seedCatalog } from './catalog/service';
+import { start as startWorldCounts } from './catalog/stats';
 import { openapiSpec } from './apiDocs/openapi';
 import { API_VERSION } from './apiDocs/guide';
 
@@ -165,6 +166,7 @@ const startServer = async () => {
     await database.initialize();
     initCatalog();
     void seedCatalog();
+    startWorldCounts();
 
     if (!isProxyConfigured()) {
       logger.warn('DECODO_PROXY_URL is not set - scraping will use direct connections (no proxy)');

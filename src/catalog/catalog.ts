@@ -134,6 +134,16 @@ export function initCatalog(): void {
   db.exec('CREATE INDEX IF NOT EXISTS second_link_sid ON second_link (sid)');
   // Entries the first source was searched for and does not have: not asked again on every view
   db.exec("CREATE TABLE IF NOT EXISTS first_missing (id INTEGER PRIMARY KEY, checked_at DATETIME NOT NULL DEFAULT (datetime('now')))");
+  // How many perfumes each source lists (stats.ts): its last counts, when they were read,
+  // and when a reading last failed
+  db.exec(`
+    CREATE TABLE IF NOT EXISTS source_counts (
+      source TEXT PRIMARY KEY,
+      data TEXT,
+      fetched_at INTEGER,
+      tried_at INTEGER NOT NULL DEFAULT 0
+    );
+  `);
   // Request log and circuit-breaker state per data source (upstream.ts)
   db.exec(`
     CREATE TABLE IF NOT EXISTS upstream_requests (source TEXT NOT NULL, at INTEGER NOT NULL);

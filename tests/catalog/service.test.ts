@@ -318,6 +318,13 @@ describe('perfumes found through the second source\'s search', () => {
       expect(mem.prepare("SELECT name FROM catalog WHERE brand = 'Maison F' ORDER BY id").all()).toEqual([{ name: 'Formula' }, { name: 'Formula Intense' }]);
     });
 
+    it('for a new perfume of a house the catalog holds is filed under that house\'s name as held', async () => {
+      held('ds-durga/held-one', 'Held One', 'D.S. & Durga');
+      hits['durga newcomer'] = [hit(571, 'Newcomer', 'DS&Durga', 2024)];
+      const [found] = await autocomplete('durga newcomer', 8);
+      expect(found.row).toMatchObject({ name: 'Newcomer', brand: 'D.S. & Durga', year: 2024, path: null });
+    });
+
     it('is not taken without the perfume\'s number and page (an answer of an unexpected shape)', async () => {
       hits.shapeless = [{ ...hit(531, 'Shapeless', 'Maison S'), slug: 'not a page' }];
       listings.shapeless = '<html></html>';
@@ -394,11 +401,11 @@ describe('perfumes found through the second source\'s search', () => {
   });
 
   describe('when opened', () => {
-    /** A perfume the catalog knows from the search alone */
+    /** A perfume the catalog knows from the search alone (filed under its house as the catalog has it, if it does) */
     const found = async (id: number, name: string, brand: string, year?: number) => {
       hits[name.toLowerCase()] = [hit(id, name, brand, year)];
       const [first] = await autocomplete(name.toLowerCase(), 8);
-      expect(first.row).toMatchObject({ name, brand, path: null });
+      expect(first.row).toMatchObject({ name, path: null });
       asked = { first: [], search: [] };
       return first.row.id;
     };

@@ -162,7 +162,9 @@ function adopt(hit: nameSearch.Hit): number | null {
   }
   // Another form of a perfume the catalog holds (its hair mist, its solid perfume) is no entry of its own
   if (unsure || house.some((row) => formOf(hit.name, row.name))) return null;
-  const id = catalog.insertFromSearch({ name: hit.name, brand: hit.brand, year: hit.year, gender: hit.gender });
+  // Under the house's name as the catalog has it ("D.S. & Durga", not "DS&Durga"): one house is one house in lists
+  const brand = catalog.houseAtFirst(hit.brand)?.name ?? hit.brand;
+  const id = catalog.insertFromSearch({ name: hit.name, brand, year: hit.year, gender: hit.gender });
   second.setLink(id, hit.sid, page);
   return id;
 }
