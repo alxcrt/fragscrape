@@ -537,10 +537,27 @@ describe('a page that is another perfume\'s under this perfume\'s name', () => {
     expect(catalog.getSimilar(id)).toBeNull();
   });
 
+  it('is asked for once more, and the perfume\'s own page from the second answer is stored', async () => {
+    const id = entry('secondtry', 'aa11b7');
+    const answers = [page('0d/0d9e6c-ippi-patchouli-essence-de-parfum-carrement-belle_1200.jpg'), page('aa/aa11b7_secondtry-creed_1200.jpg')];
+    transport.get = async (url: string) => { asked.push(url); return { status: 200, body: answers.shift() ?? '', redirect: '' }; };
+    await service.detail(id, 'https://h');
+    expect(asked.filter((u) => u.includes('Creed/secondtry'))).toHaveLength(2);
+    expect(saved).toHaveLength(1);
+    expect(catalog.getById(id)).toMatchObject({ media_key: 'aa11b7' });
+    // ...and nothing is paused: the next perfume is asked for as usual
+    const next = entry('aftersecondtry', 'aa11b8');
+    answer(page('aa/aa11b8_aftersecondtry-creed_1200.jpg'));
+    await service.detail(next, 'https://h');
+    expect(saved).toHaveLength(2);
+  });
+
   it('stops perfume pages being asked for, for a while', async () => {
     const first = entry('fakefirst', 'aa11b2'), next = entry('fakenext', 'aa11b3');
     answer(page('0d/0d9e6c-ippi-patchouli-essence-de-parfum-carrement-belle_1200.jpg'));
     await expect(service.detail(first, 'https://h')).rejects.toMatchObject({ statusCode: 503 });
+    // asked twice: the second request would usually leave from another address
+    expect(asked.filter((u) => u.includes('Creed/fakefirst'))).toHaveLength(2);
     const before = asked.length;
     await expect(service.detail(next, 'https://h')).rejects.toMatchObject({ statusCode: 503 });
     expect(asked.length).toBe(before);

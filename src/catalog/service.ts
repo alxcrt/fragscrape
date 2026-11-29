@@ -280,7 +280,13 @@ export interface Detail extends Item {
   similar: Array<Item & { similarity?: number }>;
 }
 
-const DETAIL_FRESH_SECONDS = 24 * 60 * 60;
+/**
+ * How long stored details count as fresh. A perfume's notes, perfumer and description do
+ * not change, and its rating moves slowly (the catalog entry's rating also comes with every
+ * listing), so a month. Every refresh is a perfume page asked from the first source, and
+ * the fewer of those, the longer the source keeps answering.
+ */
+const DETAIL_FRESH_SECONDS = 30 * 24 * 60 * 60;
 /** Longest a response waits for the second source the first time a perfume is opened. */
 const SECOND_WAIT_MS = 2500;
 /** ...and when the first source cannot be asked, so the second source's data is the whole answer. */
@@ -300,15 +306,19 @@ async function resolvePath(row: CatalogRow, urgency: Urgency): Promise<string> {
 }
 
 /**
- * Since 28 November 2026 the first source answers a reader it takes for a robot with
- * another perfume's page under the requested perfume's name: that perfume's photo,
- * notes, perfumer and description, and no ratings. Such a page is told by its main photo,
- * whose file name is the other perfume's (photoBelongs). After one, perfume pages are left
- * alone for a while: asking again brings more of the same, and shows the source a reader
- * that does not notice.
+ * Since 28 November 2026 the first source answers an address it has marked with another
+ * perfume's page under the requested perfume's name: that perfume's photo, notes,
+ * perfumer and description, and no ratings. Such a page is told by its main photo, whose
+ * file name is the other perfume's (photoBelongs).
+ *
+ * The mark is on a single address. On the server, requests leave from a pool of
+ * addresses, one picked per connection and the pool replaced every few hours, so a
+ * second request usually leaves from another address: a foreign page is asked for once
+ * more. Two in a row mean more than one address is marked; then perfume pages are left
+ * alone for a while (two minutes, doubling up to an hour) and the second source answers.
  */
-const FAKE_PAGE_PAUSE_MS = 30 * 60 * 1000;
-const FAKE_PAGE_PAUSE_MAX_MS = 12 * 60 * 60 * 1000;
+const FAKE_PAGE_PAUSE_MS = 2 * 60 * 1000;
+const FAKE_PAGE_PAUSE_MAX_MS = 60 * 60 * 1000;
 let fakePages = 0;
 let pagesOffUntil = 0;
 
@@ -333,16 +343,23 @@ async function fetchDetail(row: CatalogRow, urgency: Urgency = 'waiting'): Promi
   const path = await resolvePath(row, urgency);
   const url = perfumeUrl(path);
   // Every perfume page has this heading (ratings are missing on perfumes nobody rated yet)
-  const html = await fetchHtml(url, 'p_name_h1', urgency);
+  let html = await fetchHtml(url, 'p_name_h1', urgency);
   if (!html) throw new NotFoundError(`Perfume ${row.id}`);
-  const perfume = parfumoScraper.parseDetailsHtml(html, url);
+  let perfume = parfumoScraper.parseDetailsHtml(html, url);
   if (!ownPage(perfume, path, row)) {
-    // Nothing of it is kept: what is stored for this perfume stays as it is
-    fakePages++;
-    const pause = Math.min(FAKE_PAGE_PAUSE_MS * 2 ** (fakePages - 1), FAKE_PAGE_PAUSE_MAX_MS);
-    pagesOffUntil = Date.now() + pause;
-    logger.warn(`Perfume ${row.id} (${path}): the source answered with another perfume's page (${perfume.imageUrl?.split('/').pop()?.split('?')[0]}); nothing kept, perfume pages are left alone for ${Math.round(pause / 60000)} min`);
-    throw new SourceBusyError();
+    const foreign = perfume.imageUrl?.split('/').pop()?.split('?')[0];
+    // Once more: the next request most likely leaves from an address that is not marked
+    html = await fetchHtml(url, 'p_name_h1', urgency);
+    perfume = html ? parfumoScraper.parseDetailsHtml(html, url) : perfume;
+    if (!html || !ownPage(perfume, path, row)) {
+      // Nothing of it is kept: what is stored for this perfume stays as it is
+      fakePages++;
+      const pause = Math.min(FAKE_PAGE_PAUSE_MS * 2 ** (fakePages - 1), FAKE_PAGE_PAUSE_MAX_MS);
+      pagesOffUntil = Date.now() + pause;
+      logger.warn(`Perfume ${row.id} (${path}): the source answered twice with another perfume's page (${foreign}); nothing kept, perfume pages are left alone for ${Math.round(pause / 60000)} min`);
+      throw new SourceBusyError();
+    }
+    logger.info(`Perfume ${row.id} (${path}): another perfume's page (${foreign}) at first, its own page at the second request`);
   }
   fakePages = 0;
   // Without a pyramid on the page, the note levels are estimated from how prominent each note is
