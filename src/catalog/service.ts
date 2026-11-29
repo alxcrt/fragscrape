@@ -271,6 +271,8 @@ export interface Detail extends Item {
 const DETAIL_FRESH_SECONDS = 24 * 60 * 60;
 /** Longest a response waits for the second source the first time a perfume is opened. */
 const SECOND_WAIT_MS = 2500;
+/** ...and when the first source cannot be asked, so the second source's data is the whole answer. */
+const SECOND_ALONE_WAIT_MS = 8000;
 const refreshing = new Set<number>();
 
 /** Resolve the source path of a catalog row (rows from "similar" strips have none yet). */
@@ -372,17 +374,27 @@ export async function detail(id: number, baseUrl: string): Promise<Detail> {
   if (!row) throw new NotFoundError(`Perfume ${id}`);
 
   const cached = row.path ? database.getPerfumeByUrlAnyAge(perfumeUrl(row.path)) : null;
-  let perfume: Perfume;
+  let perfume: Perfume | null = null;
   if (cached && catalog.getSimilar(id)) {
     perfume = cached.perfume;
     if (cached.ageSeconds > DETAIL_FRESH_SECONDS) refreshInBackground(row);
   } else {
-    perfume = await fetchDetail(row);
-    row = catalog.getById(id)!;
+    try {
+      perfume = await fetchDetail(row);
+      row = catalog.getById(id)!;
+    } catch (err) {
+      // The first source cannot be asked now: the second may still have this perfume
+      if (!(err instanceof SourceBusyError)) throw err;
+    }
   }
 
-  // Second source: stored data at once; a first lookup may wait briefly, then arrives on a later call
-  const extra = await second.detailFor(row, SECOND_WAIT_MS);
+  // Second source: stored data at once; a first lookup may wait briefly, then arrives on a later call.
+  // With nothing from the first source it is all there is, and worth a longer wait
+  const extra = await second.detailFor(row, perfume ? SECOND_WAIT_MS : SECOND_ALONE_WAIT_MS);
+  if (!perfume) {
+    if (!extra) throw new SourceBusyError();
+    perfume = { name: row.name, brand: row.brand, url: row.path ? perfumeUrl(row.path) : '' } as Perfume;
+  }
 
   const out: Detail = { ...toItem(row, baseUrl), similar: [] };
   if (!out.gender && extra?.gender) out.gender = extra.gender;
