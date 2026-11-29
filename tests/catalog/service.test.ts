@@ -7,7 +7,12 @@ jest.mock('../../src/database/database', () => ({
   default: { getDb: () => mem, getPerfumeByUrlAnyAge: () => ({ ageSeconds: 0, perfume: {} }) },
 }));
 // No model in tests: the worker gives no mask
-jest.mock('../../src/catalog/imageWorkerClient', () => ({ matteInWorker: async () => null, stopImageWorker: () => undefined }));
+jest.mock('../../src/catalog/imageWorkerClient', () => ({
+  matteInWorker: async () => null,
+  // ...but the glass repair of a stored mask runs as it does there
+  sealInWorker: async (mask: Buffer, width: number, height: number, rgba: Buffer) => jest.requireActual('../../src/catalog/glassSeal').sealGlass(mask, width, height, rgba),
+  stopImageWorker: () => undefined,
+}));
 
 import * as catalog from '../../src/catalog/catalog';
 import { cleanName, opaqueBounds, toItem, IMAGE_VERSION, match as matchLabel, autocomplete as suggest } from '../../src/catalog/service';
@@ -313,7 +318,7 @@ describe('photos that do not download', () => {
     expect(second.linked(id)).toMatchObject({ sid: 77, photo: null });
     // A cut-out made from the first photo is then current, not "outdated"
     mem.prepare("INSERT INTO image_cache_v4 (id, width, type, data) VALUES (?, 240, 'image/webp', x'00')").run(id);
-    mem.prepare("INSERT INTO image_meta (id, bounds, model, source) VALUES (?, NULL, 'bria+glass', 'first')").run(id);
+    mem.prepare("INSERT INTO image_meta (id, bounds, model, source) VALUES (?, NULL, 'bria+glass2', 'first')").run(id);
     expect(service.imageStored(id, 'small')).toBe(true);
   }, 20000);
 
@@ -321,7 +326,7 @@ describe('photos that do not download', () => {
     const id = catalog.upsertItem({ path: 'Le_Labo/sizes', mediaKey: 'abab12', image: 'perfumes/ab/abab12_x.jpg', name: 'Sizes', brand: 'Le Labo', variant: null, year: 2019, gender: null, rating: 8, votes: 10 });
     expect(service.imageStored(id, 'small')).toBe(false);
     mem.prepare("INSERT INTO image_cache_v4 (id, width, type, data) VALUES (?, 240, 'image/webp', x'00')").run(id);
-    mem.prepare("INSERT INTO image_meta (id, bounds, model, source) VALUES (?, NULL, 'bria+glass', 'first')").run(id);
+    mem.prepare("INSERT INTO image_meta (id, bounds, model, source) VALUES (?, NULL, 'bria+glass2', 'first')").run(id);
     expect(service.imageStored(id, 'small')).toBe(true);
     // Rendered before the largest size existed: asking for it downloads the photo again
     expect(service.imageStored(id, 'xl')).toBe(false);
@@ -333,4 +338,87 @@ describe('photos that do not download', () => {
     const id = catalog.upsertItem({ path: 'Le_Labo/redirected', mediaKey: 'ffffff', image: 'perfumes/ff/ffffff_x.jpg', name: 'Redirected', brand: 'Le Labo', variant: null, year: 2019, gender: null, rating: 8, votes: 10 });
     expect(await service.image(id, 'small')).toBeNull();
   }, 20000);
+});
+
+describe('cut-outs made before the glass repair restored missing pieces', () => {
+  const sharp = require('sharp');
+  const service = require('../../src/catalog/service');
+  const realFetch = global.fetch;
+  afterEach(() => { global.fetch = realFetch; });
+  beforeEach(() => { mem.prepare('DELETE FROM image_jobs').run(); });
+  const SIZE = 240;
+  const model = (id: number) => (mem.prepare('SELECT model FROM image_meta WHERE id = ?').get(id) as { model: string }).model;
+
+  /** A studio photo of a bottle with a gold label over a heavy base of slightly grey glass, as a JPEG. */
+  async function photo(): Promise<Buffer> {
+    const rgb = Buffer.alloc(SIZE * SIZE * 3, 255);
+    const paint = (x0: number, y0: number, x1: number, y1: number, c: (y: number) => number[]) => {
+      for (let y = y0; y < y1; y++) for (let x = x0; x < x1; x++) rgb.set(c(y), (y * SIZE + x) * 3);
+    };
+    paint(80, 20, 160, 140, () => [190, 150, 100]);
+    paint(80, 140, 160, 240, (y) => { const v = y < 230 ? 244 : 244 - (y - 229) * 4; return [v, v, v]; });
+    return sharp(rgb, { raw: { width: SIZE, height: SIZE, channels: 3 } }).jpeg({ quality: 100, chromaSubsampling: '4:4:4' }).toBuffer();
+  }
+
+  /** The cut-out of that photo as it is stored; `bite` leaves a piece of the base out, as the model did. */
+  async function store(name: string, jpeg: Buffer, bite: boolean): Promise<number> {
+    const id = catalog.upsertItem({ path: `Glass/${name}`, mediaKey: name, image: `perfumes/gl/${name}_x.jpg`, name, brand: 'Glass', variant: null, year: 2026, gender: null, rating: 8, votes: 10 });
+    const rgba = await sharp(jpeg).ensureAlpha().raw().toBuffer();
+    for (let y = 0; y < SIZE; y++) {
+      for (let x = 0; x < SIZE; x++) {
+        const product = x >= 80 && x < 160 && y >= 20 && !(bite && x >= 105 && x < 135 && y >= 200);
+        rgba[(y * SIZE + x) * 4 + 3] = product ? 255 : 0;
+      }
+    }
+    const webp = await sharp(rgba, { raw: { width: SIZE, height: SIZE, channels: 4 } }).webp({ quality: 85, alphaQuality: 95 }).toBuffer();
+    for (const width of [240, 720, 1440]) catalog.setImage(id, width, 'image/webp', webp);
+    catalog.setImageMeta(id, null, 'bria+glass', 'first');
+    return id;
+  }
+  const serve = (body: Buffer | null) => {
+    global.fetch = (async (url: string) => (body
+      ? { ok: true, url: String(url), headers: new Headers({ 'content-type': 'image/jpeg' }), arrayBuffer: async () => body }
+      : { ok: false, url: String(url), headers: new Headers() })) as unknown as typeof fetch;
+  };
+
+  it('stay current until they are checked against their photo', async () => {
+    const id = await store('unchecked', await photo(), true);
+    expect(service.imageStored(id, 'large')).toBe(true);
+    expect(catalog.imageJobQueued(id)).toBe(false);
+  });
+
+  it('are marked current when the repair changes nothing, and rendered again when it restores glass', async () => {
+    const jpeg = await photo();
+    serve(jpeg);
+    const whole = await store('whole', jpeg, false);
+    const bitten = await store('bitten', jpeg, true);
+    await service.recheckGlass(0);
+    expect(model(whole)).toBe('bria+glass2');
+    expect(catalog.imageJobQueued(whole)).toBe(false);
+    expect(service.imageStored(whole, 'large')).toBe(true);
+    // The old cut-out is still served, and its new one is queued
+    expect(model(bitten)).toBe('stale');
+    expect(catalog.imageJobQueued(bitten)).toBe(true);
+    expect(catalog.hasFinalImage(bitten, 720)).toBe(true);
+    expect(service.imageStored(bitten, 'large')).toBe(false);
+  }, 30000);
+
+  it('are left as they are while their photo cannot be downloaded, and checked at the next start', async () => {
+    const jpeg = await photo();
+    serve(null);
+    const id = await store('nophoto', jpeg, true);
+    await service.recheckGlass(0);
+    expect(model(id)).toBe('bria+glass');
+    expect(catalog.imageJobQueued(id)).toBe(false);
+    expect(service.imageStored(id, 'large')).toBe(true);
+  }, 30000);
+
+  it('are rendered again when the source has another photo under the same address', async () => {
+    const jpeg = await photo();
+    const id = await store('replaced', jpeg, false);
+    serve(await sharp({ create: { width: SIZE, height: SIZE, channels: 3, background: '#203040' } }).jpeg().toBuffer());
+    await service.recheckGlass(0);
+    expect(model(id)).toBe('stale');
+    expect(catalog.imageJobQueued(id)).toBe(true);
+  }, 30000);
 });

@@ -8,9 +8,8 @@ import * as catalog from './catalog';
 import { whiteBorderRatio, refineMatte, withAlpha, photoStats, secondPhotoIsBetter } from './imageProcess';
 import * as second from './second';
 import { mergeAccords, mergeNotes, mergePerfumers, mergeRating } from './merge';
-import { sealGlass } from './glassSeal';
 import { maskNeedsRefine, modelId } from './imageAi';
-import { matteInWorker } from './imageWorkerClient';
+import { matteInWorker, sealInWorker } from './imageWorkerClient';
 import type { CatalogRow } from './catalog';
 import { rank, scoreCandidate, MatchMode } from './matcher';
 import * as nameSearch from './nameSearch';
@@ -517,7 +516,10 @@ async function renderImage(source: Buffer): Promise<{ sizes: Record<ImageSize, B
   if (!maskNeedsRefine() || whiteBorderRatio(data, info.width, info.height) >= 0.5) {
     const alpha = await matteInWorker(source, info.width, info.height);
     if (!alpha) return null;
-    rgba = withAlpha(data, maskNeedsRefine() ? refineMatte(alpha, info.width, info.height, data) : sealGlass(alpha, info.width, info.height, data));
+    // BRIA's mask is used as it is, apart from the repair of clear glass (glassSeal.ts)
+    const mask = maskNeedsRefine() ? refineMatte(alpha, info.width, info.height, data) : await sealInWorker(alpha, info.width, info.height, data);
+    if (!mask) return null;
+    rgba = withAlpha(data, mask);
   }
   return { sizes: await encode(rgba, info.width, info.height), bounds: opaqueBounds(rgba, info.width, info.height) };
 }
@@ -558,8 +560,16 @@ const PRIORITY = { viewed: 2, prefetch: 1, upgrade: 0, idle: -1 } as const;
  * Stored cut-outs made another way get re-rendered.
  */
 function renderId(): string {
-  return maskNeedsRefine() ? modelId() : `${modelId()}+glass`;
+  return maskNeedsRefine() ? modelId() : `${modelId()}+glass2`;
 }
+
+/**
+ * The recipe before this one. Nearly all of its cut-outs come out the same today, so they
+ * stay current until each has been checked against its photo (recheckGlass).
+ */
+const EARLIER_RECIPE = `${modelId()}+glass`;
+/** A cut-out that the check found would come out differently: rendered again when its turn comes. */
+const STALE = 'stale';
 
 /**
  * A stored cut-out that should be made again: by a different model or recipe (e.g. the
@@ -568,7 +578,7 @@ function renderId(): string {
 function outdated(id: number): boolean {
   const meta = catalog.getImageMeta(id);
   if (!meta) return false;
-  if (meta.model !== renderId()) return true;
+  if (meta.model !== renderId() && meta.model !== EARLIER_RECIPE) return true;
   // Only a made choice counts: while it is open, the cut-out stays as it is
   const choice = second.linked(id)?.photo;
   return choice !== null && choice !== undefined && choice !== (meta.source === 'second');
@@ -757,39 +767,90 @@ function migrateInt8Renders(): void {
   if (done) logger.info('Queued INT8 cut-outs for a full-precision re-render');
 }
 
+const RECHECK_GAP_MS = 400;
+/** Mask values this far apart are a real difference, not the stored image's compression */
+const MASK_DIFFERENCE = 40;
+/** Mean colour difference per channel up to which a stored cut-out shows the photo it is compared with */
+const SAME_PHOTO = 8;
+
 /**
- * Cut-outs made before the clear-glass repair (sealGlass): check each one's stored mask and
- * queue a re-render only where the repair would change it; mark the rest as current.
- * Resumable: rows keep the old id until checked.
+ * What the current glass repair makes of a stored cut-out: 'same', 'changed', or 'unknown'
+ * when its photo cannot be had right now. The stored mask already carries the earlier
+ * repair, so only what is new shows as a change.
  */
-async function migrateGlassSeal(): Promise<void> {
-  if (maskNeedsRefine()) return;
-  const db = catalog.rawDb();
-  const rows = db.prepare('SELECT id FROM image_meta WHERE model = ?').all(modelId()) as Array<{ id: number }>;
-  const mark = db.prepare('UPDATE image_meta SET model = ? WHERE id = ?');
-  let queued = 0;
-  for (const { id } of rows) {
-    const img = catalog.getImage(id, IMAGE_SIZES.large);
-    if (!img) continue;
-    const { data, info } = await sharp(img.data).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
-    const n = info.width * info.height;
-    const alpha = Buffer.alloc(n);
-    const photo = Buffer.from(data);
-    for (let p = 0; p < n; p++) {
-      const a = data[p * 4 + 3];
-      alpha[p] = a;
-      // The stored WebP drops colour under transparent pixels: put the white backdrop back
-      for (let c = 0; c < 3; c++) photo[p * 4 + c] = Math.round((data[p * 4 + c] * a + 255 * (255 - a)) / 255);
-    }
-    if (sealGlass(alpha, info.width, info.height, photo).equals(alpha)) {
-      mark.run(renderId(), id);
-    } else {
-      catalog.enqueueImageJob(id, PRIORITY.upgrade);
-      queued++;
-    }
-    await new Promise((r) => setImmediate(r));
+async function recheckOne(id: number): Promise<'same' | 'changed' | 'unknown'> {
+  const meta = catalog.getImageMeta(id);
+  const stored = catalog.getImage(id, IMAGE_SIZES.xl) ?? catalog.getImage(id, IMAGE_SIZES.large);
+  // Nothing stored to compare: the next view renders it afresh anyway
+  if (!meta || !stored) return 'same';
+  const source = await original(id);
+  if (!source) return 'unknown';
+  // The other source's photo: chosen since (a new cut-out is due anyway), or only standing
+  // in while this cut-out's own photo does not download
+  if ((source.source === 'second') !== (meta.source === 'second')) return outdated(id) ? 'changed' : 'unknown';
+  const { data, info } = await sharp(stored.data).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
+  const { width, height } = info, n = width * height;
+  const shape = await sharp(source.body).metadata();
+  if (!shape.width || !shape.height || Math.abs(shape.width / shape.height - width / height) > 0.01) return 'changed';
+  const photo = await sharp(source.body).resize(width, height, { fit: 'fill' }).ensureAlpha().raw().toBuffer();
+  const alpha = Buffer.alloc(n);
+  let opaque = 0, off = 0;
+  for (let p = 0; p < n; p++) {
+    alpha[p] = data[p * 4 + 3];
+    if (alpha[p] !== 255) continue;
+    opaque++;
+    off += Math.abs(data[p * 4] - photo[p * 4]) + Math.abs(data[p * 4 + 1] - photo[p * 4 + 1]) + Math.abs(data[p * 4 + 2] - photo[p * 4 + 2]);
   }
-  if (rows.length) logger.info(`Clear-glass repair: checked ${rows.length} cut-outs, queued ${queued} for a re-render`);
+  // The source has another photo under this address by now: a new cut-out is due either way
+  if (!opaque || off / opaque / 3 > SAME_PHOTO) return 'changed';
+  const repaired = await sealInWorker(alpha, width, height, photo);
+  if (!repaired) return 'unknown';
+  for (let p = 0; p < n; p++) if (Math.abs(repaired[p] - alpha[p]) > MASK_DIFFERENCE) return 'changed';
+  return 'same';
+}
+
+let rechecking = false;
+
+/**
+ * Cut-outs made before the glass repair learned to restore missing pieces of glass and
+ * the inside of heavy bases: check each one's stored mask against its photo, and render
+ * again only those the repair now changes (61 of 4,416 when it was written). The rest
+ * are marked as current. One photo download per cut-out, the most popular perfumes
+ * first, spaced out; a cut-out whose photo cannot be had stays as it is and is tried
+ * again after the next start.
+ */
+export async function recheckGlass(gapMs = RECHECK_GAP_MS): Promise<void> {
+  if (maskNeedsRefine() || rechecking) return;
+  rechecking = true;
+  try {
+    const db = catalog.rawDb();
+    const rows = db.prepare(`
+      SELECT m.id FROM image_meta m LEFT JOIN catalog c ON c.id = m.id
+      WHERE m.model = ? ORDER BY c.votes DESC
+    `).all(EARLIER_RECIPE) as Array<{ id: number }>;
+    if (!rows.length) return;
+    const mark = db.prepare('UPDATE image_meta SET model = ? WHERE id = ? AND model = ?');
+    let changed = 0, unknown = 0;
+    for (const { id } of rows) {
+      const verdict = await recheckOne(id).catch((err) => {
+        logger.warn(`Glass check of image ${id} failed: ${(err as Error).message}`);
+        return 'unknown' as const;
+      });
+      if (verdict === 'same') {
+        mark.run(renderId(), id, EARLIER_RECIPE);
+      } else if (verdict === 'changed') {
+        mark.run(STALE, id, EARLIER_RECIPE);
+        enqueueImage(id, 'upgrade');
+        changed++;
+      } else {
+        unknown++;
+      }
+      if (gapMs > 0) await new Promise((r) => setTimeout(r, gapMs).unref());
+    }
+    logger.info(`Glass repair: checked ${rows.length} cut-outs, ${changed} queued for a re-render, ${unknown} could not be checked`);
+  } finally {
+    rechecking = false;
+  }
 }
 
 /**
@@ -829,9 +890,10 @@ export function byIds(ids: number[]): CatalogRow[] {
 export async function seed(): Promise<void> {
   if (modelId() === 'bria') migrateInt8Renders();
   await backfillImageMeta().catch((err) => logger.warn(`Image bounds backfill failed: ${(err as Error).message}`));
-  await migrateGlassSeal().catch((err) => logger.warn(`Clear-glass check failed: ${(err as Error).message}`));
   if (!maskNeedsRefine()) await purgeUncutImages().catch((err) => logger.warn(`Image cleanup failed: ${(err as Error).message}`));
   void drainImages();
+  // Takes an hour or two for a full catalog: beside everything else, not before it
+  void recheckGlass().catch((err) => logger.warn(`Glass check failed: ${(err as Error).message}`));
   if (process.env.SECOND_SOURCE !== 'false') startEnrichment();
   if (catalog.count() >= 300) return;
   for (const category of ['unisex', 'mens', 'womens']) {
