@@ -7,6 +7,8 @@ const GOLD: Colour = [190, 150, 100];
 const LIQUID: Colour = [240, 225, 150];
 const GLASS: Colour = [247, 247, 247];
 const grey = (v: number): Colour => [v, v, v];
+/** Clear glass as a photo shows it: light plays in it, so its grey is uneven. */
+const glassy = (x: number) => grey(249 - (x % 40) * 0.6);
 
 /** A white studio photo and the model's mask for it, drawn with rectangles (x1 and y1 are exclusive). */
 function scene() {
@@ -31,6 +33,15 @@ function scene() {
       each(x0, y0, x1, y1, (p) => { matte[p] = alpha; });
       return api;
     },
+    /** JPEG noise all over the background, as in a photo that is not a clean studio shot. */
+    noisy() {
+      for (let p = 0; p < SIZE * SIZE; p++) {
+        if (matte[p] || rgba[p * 4] !== 255 || rgba[p * 4 + 1] !== 255) continue;
+        const v = 255 - ((p * 7 + ((p / SIZE) | 0) * 13) % 5);
+        rgba[p * 4] = v; rgba[p * 4 + 1] = v; rgba[p * 4 + 2] = v;
+      }
+      return api;
+    },
     run: () => sealGlass(matte, SIZE, SIZE, rgba),
   };
   return api;
@@ -50,6 +61,14 @@ function bottleWithGlassBase() {
     .paint(158, 140, 160, 240, grey(215), 255);
 }
 
+/** A body of clear glass under a gold cap, with a window in it that the model left out. */
+const clearBody = () => scene().paint(100, 10, 140, 40, GOLD, 255).paint(60, 40, 180, 220, grey(240), 255);
+/** Two pillars of clear glass joined by a bar at the top: what lies between them is inside the product. */
+const gate = () => scene()
+  .paint(60, 40, 180, 50, grey(240), 255)
+  .paint(60, 50, 70, 220, grey(240), 255)
+  .paint(170, 50, 180, 220, grey(240), 255);
+
 describe('sealGlass', () => {
   describe('pieces of glass the photo shows', () => {
     it('restores a piece of the base the model left out, up to the edge of the photo', () => {
@@ -62,59 +81,90 @@ describe('sealGlass', () => {
       expect(at(out, 120, 100)).toBe(255);
     });
 
-    it('makes the haze the model left around the piece opaque, but not the soft outer edge', () => {
-      const out = bottleWithGlassBase()
-        .mask(90, 180, 150, 240, 200) // the model fading out over the base...
-        .mask(105, 200, 135, 240, 0) // ...before it gives up
-        .mask(100, 10, 140, 11, 200) // the top edge of the cap, soft as every outer edge is
-        .run();
-      expect(at(out, 120, 220)).toBe(255);
-      expect(at(out, 95, 190)).toBe(255);
-      expect(at(out, 145, 235)).toBe(255);
-      expect(at(out, 120, 10)).toBe(200);
-    });
-
     it('needs a clean background to read a few grey levels as glass', () => {
-      const s = bottleWithGlassBase().mask(105, 200, 135, 240, 0);
-      // JPEG noise all over the background
-      for (let p = 0; p < SIZE * SIZE; p++) {
-        if (s.matte[p] || s.rgba[p * 4] !== 255) continue;
-        const v = 255 - ((p * 7 + ((p / SIZE) | 0) * 13) % 5);
-        s.rgba[p * 4] = v; s.rgba[p * 4 + 1] = v; s.rgba[p * 4 + 2] = v;
-      }
-      expect(at(s.run(), 120, 220)).toBe(0);
+      const out = bottleWithGlassBase().mask(105, 200, 135, 240, 0).noisy().run();
+      expect(at(out, 120, 220)).toBe(0);
     });
 
     it('restores glass seen inside the product, and leaves a drop shadow seen through a gap', () => {
-      const body = () => scene().paint(100, 10, 140, 40, GOLD, 255).paint(60, 40, 180, 220, grey(240), 255);
-      // light plays in glass: its grey is uneven
-      const glass = body().paint(100, 100, 140, 140, (x) => grey(249 - Math.floor((x - 100) * 0.6)), 0).run();
+      const glass = clearBody().paint(100, 100, 140, 140, glassy, 0).run();
       expect(at(glass, 120, 120)).toBe(255);
       // a shadow drawn into the photo is one even grey
-      const shadow = body().paint(100, 100, 140, 140, grey(232), 0).run();
+      const shadow = clearBody().paint(100, 100, 140, 140, grey(232), 0).run();
       expect(at(shadow, 120, 120)).toBe(0);
     });
 
-    it('leaves shadows alone: in a hollow next to the neck, and on the floor', () => {
+    it('leaves a speck alone: too small to judge', () => {
+      const out = clearBody().paint(100, 100, 106, 106, (x) => grey(x % 3 === 0 ? 225 : 245), 0).run();
+      expect(at(out, 103, 103)).toBe(0);
+    });
+
+    it('wants clear glass around the piece: the same piece in a gold body stays out', () => {
+      const out = scene().paint(60, 40, 180, 220, GOLD, 255).paint(100, 100, 140, 140, glassy, 0).run();
+      expect(at(out, 120, 120)).toBe(0);
+    });
+
+    it('leaves alone what does not touch the product, even between its parts', () => {
+      // glass with its own outline, standing free between the pillars
+      const out = gate().paint(100, 100, 140, 140, grey(200), 0).paint(102, 102, 138, 138, glassy, 0).run();
+      expect(at(out, 120, 120)).toBe(0);
+    });
+
+    it('leaves a shadow that fades into the background', () => {
+      // under the bar, between the pillars: darkest at the bar, gone 40 px further down
+      const out = gate().paint(70, 50, 170, 90, (_x, y) => grey(225 + Math.floor((y - 50) * 0.65)), 0).run();
+      expect(at(out, 120, 60)).toBe(0);
+      expect(at(out, 120, 85)).toBe(0);
+    });
+
+    it('leaves alone what lies in a hollow of the side or below the product, whatever it looks like', () => {
       const out = scene()
-        .paint(60, 20, 180, 40, GOLD, 255) // wide cap
-        .paint(110, 40, 130, 60, grey(240), 255) // neck
-        .paint(60, 60, 180, 220, grey(240), 255) // body
-        .paint(70, 42, 108, 58, (x) => grey(250 - Math.floor((x - 70) * 0.5)), 0) // shadow under the cap
-        .paint(70, 221, 170, 232, (_x, y) => grey(228 + (y - 221) * 2), 0) // shadow on the floor
+        .paint(60, 20, 180, 40, grey(240), 255) // wide cap
+        .paint(110, 40, 130, 70, grey(240), 255) // neck
+        .paint(60, 70, 180, 220, grey(240), 255) // body
+        // next to the neck, under the cap: as glassy and as sharply outlined as glass, but
+        // the product is on one side of it only
+        .paint(80, 40, 110, 70, glassy, 0).paint(80, 40, 82, 70, grey(200), 0)
+        // on the floor
+        .paint(70, 220, 170, 232, glassy, 0).paint(70, 230, 170, 232, grey(200), 0)
         .run();
-      expect(at(out, 90, 50)).toBe(0);
-      expect(at(out, 120, 226)).toBe(0);
+      expect(at(out, 95, 55)).toBe(0);
+      expect(at(out, 120, 225)).toBe(0);
+    });
+
+    it('restores nothing where only a part of the missing glass is inside the product', () => {
+      // glass runs on below the walls the model kept, too light to show a line where they
+      // end: restoring the part between the walls would end in a straight cut
+      const out = scene()
+        .paint(60, 40, 180, 160, grey(240), 255)
+        .paint(60, 160, 180, 220, (x) => grey(250 - (x % 6)), 0)
+        .mask(60, 160, 66, 190, 255).mask(174, 160, 180, 190, 255)
+        .run();
+      expect(at(out, 120, 175)).toBe(0);
+      expect(at(out, 120, 205)).toBe(0);
+    });
+
+    it('takes darker glass for glass only in the base, between the walls', () => {
+      // a thick base bends the light into dark lines: a third of this glass is dark
+      const lined = (x: number) => (x % 6 < 2 ? grey(150) : glassy(x));
+      const base = scene()
+        .paint(70, 60, 170, 180, LIQUID, 255)
+        .paint(70, 180, 170, 220, grey(245), 255)
+        .paint(76, 180, 164, 216, lined, 0)
+        .run();
+      expect(at(base, 120, 200)).toBe(255);
+      const higher = clearBody().paint(100, 60, 140, 100, lined, 0).run();
+      expect(at(higher, 120, 80)).toBe(0);
     });
   });
 
   describe('the inside of a base as white as the background', () => {
-    /** Liquid above; below it a base with glass walls, a white inside, a grey floor and a dark outline. */
-    const base = () => scene()
+    /** Liquid above; below it a base with glass walls and a white inside that the model left out. */
+    const base = (wallsTo = 220) => scene()
       .paint(70, 60, 170, 180, LIQUID, 255)
       .paint(70, 180, 170, 220, WHITE, 0)
-      .paint(70, 180, 76, 220, grey(245), 255)
-      .paint(164, 180, 170, 220, grey(245), 255);
+      .paint(70, 180, 76, wallsTo, grey(245), 255)
+      .paint(164, 180, 170, wallsTo, grey(245), 255);
 
     it('is restored with its floor when the photo closes it with an outline', () => {
       const out = base()
@@ -127,8 +177,13 @@ describe('sealGlass', () => {
       expect(at(out, 120, 225)).toBe(0);
     });
 
-    it('is restored when the model kept the outline around it', () => {
-      const out = base().paint(76, 216, 164, 220, grey(200), 255).run();
+    it('is restored when the outline lies just below the walls the model kept', () => {
+      const out = base(214).paint(70, 214, 170, 216, grey(160), 0).run();
+      expect(at(out, 120, 200)).toBe(255);
+    });
+
+    it('is restored when the model kept the outline around it, on any background', () => {
+      const out = base().paint(76, 216, 164, 220, grey(200), 255).noisy().run();
       expect(at(out, 120, 200)).toBe(255);
     });
 
@@ -148,6 +203,13 @@ describe('sealGlass', () => {
       expect(at(out, 120, 30)).toBe(0);
     });
 
+    it('keeps the opening of a clear-glass frame, though it ends in the base', () => {
+      const frame = () => scene().paint(60, 20, 180, 230, grey(245), 255).paint(80, 40, 160, 215, WHITE, 0);
+      expect(at(frame().run(), 120, 120)).toBe(0);
+      expect(at(frame().run(), 120, 210)).toBe(0);
+      expect(at(frame().noisy().run(), 120, 120)).toBe(0);
+    });
+
     it('still fills a sliver between the glass outline and the body', () => {
       const out = scene()
         .paint(60, 40, 180, 220, grey(240), 255)
@@ -163,6 +225,39 @@ describe('sealGlass', () => {
         .run();
       expect(at(out, 67, 130)).toBe(0);
     });
+  });
+
+  describe('the haze the model leaves around what it gave up on', () => {
+    const hazy = () => bottleWithGlassBase()
+      .mask(80, 130, 160, 240, 200) // the model fading out over the base and the label's last rows...
+      .mask(105, 200, 135, 240, 0); // ...before it gives up
+
+    it('is made opaque around a restored piece', () => {
+      const out = hazy().run();
+      expect(at(out, 120, 220)).toBe(255);
+      expect(at(out, 95, 190)).toBe(255);
+      expect(at(out, 145, 235)).toBe(255);
+    });
+
+    it('stays where it is the soft outer edge of the product, and where it is not clear glass', () => {
+      const out = hazy().run();
+      expect(at(out, 80, 190)).toBe(200);
+      expect(at(out, 159, 190)).toBe(200);
+      expect(at(out, 120, 135)).toBe(200);
+    });
+
+    it('stays when nothing was restored', () => {
+      const out = bottleWithGlassBase().mask(80, 180, 160, 240, 200).run();
+      expect(at(out, 120, 220)).toBe(200);
+    });
+  });
+
+  it('never makes a pixel more transparent', () => {
+    const s = bottleWithGlassBase().mask(90, 180, 150, 240, 200).mask(105, 200, 135, 240, 0);
+    const before = Buffer.from(s.matte);
+    const out = s.run();
+    for (let p = 0; p < out.length; p++) expect(out[p]).toBeGreaterThanOrEqual(before[p]);
+    expect(s.matte.equals(before)).toBe(true);
   });
 
   it('returns the mask untouched for a photo that is not a white studio shot', () => {

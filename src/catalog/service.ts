@@ -768,31 +768,40 @@ function migrateInt8Renders(): void {
 }
 
 const RECHECK_GAP_MS = 400;
-/** Mask values this far apart are a real difference, not the stored image's compression */
+/** After this many cut-outs in a row that could not be checked, the photo host or the worker is down... */
+const RECHECK_FAILURES = 5;
+/** ...and the check waits this long, this many times, before it leaves the rest for the next start */
+const RECHECK_PAUSE_MS = 10 * 60 * 1000;
+const RECHECK_PAUSES = 12;
+/** A change of the mask by more than this is one to render again for (a new fill moves a pixel by 128 or more) */
 const MASK_DIFFERENCE = 40;
 /** Mean colour difference per channel up to which a stored cut-out shows the photo it is compared with */
 const SAME_PHOTO = 8;
 
 /**
  * What the current glass repair makes of a stored cut-out: 'same', 'changed', or 'unknown'
- * when its photo cannot be had right now. The stored mask already carries the earlier
- * repair, so only what is new shows as a change.
+ * when its photo or the worker cannot be had right now. The stored mask already carries
+ * the earlier repair, so only what the repair newly restores shows as a change (the haze
+ * it clears around a restored part comes with it; haze around a part the earlier repair
+ * had already filled is cleared only when the cut-out is rendered again for another
+ * reason).
  */
 async function recheckOne(id: number): Promise<'same' | 'changed' | 'unknown'> {
   const meta = catalog.getImageMeta(id);
   const stored = catalog.getImage(id, IMAGE_SIZES.xl) ?? catalog.getImage(id, IMAGE_SIZES.large);
   // Nothing stored to compare: the next view renders it afresh anyway
   if (!meta || !stored) return 'same';
-  const source = await original(id);
-  if (!source) return 'unknown';
-  // The other source's photo: chosen since (a new cut-out is due anyway), or only standing
-  // in while this cut-out's own photo does not download
-  if ((source.source === 'second') !== (meta.source === 'second')) return outdated(id) ? 'changed' : 'unknown';
+  // Rendered again anyway, from the other source's photo
+  if (outdated(id)) return 'changed';
+  // The photo this cut-out was made from, and only that one: no photo is chosen here
+  const row = catalog.getById(id);
+  const sid = second.linked(id)?.sid;
+  const url = meta.source === 'second' ? (sid ? second.photoUrl(sid) : null) : row?.image ? imageUrl(row.image, 1200) : null;
+  const body = url ? await download(url) : null;
+  if (!body) return 'unknown';
   const { data, info } = await sharp(stored.data).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
   const { width, height } = info, n = width * height;
-  const shape = await sharp(source.body).metadata();
-  if (!shape.width || !shape.height || Math.abs(shape.width / shape.height - width / height) > 0.01) return 'changed';
-  const photo = await sharp(source.body).resize(width, height, { fit: 'fill' }).ensureAlpha().raw().toBuffer();
+  const photo = await sharp(body).resize(width, height, { fit: 'fill' }).ensureAlpha().raw().toBuffer();
   const alpha = Buffer.alloc(n);
   let opaque = 0, off = 0;
   for (let p = 0; p < n; p++) {
@@ -814,12 +823,13 @@ let rechecking = false;
 /**
  * Cut-outs made before the glass repair learned to restore missing pieces of glass and
  * the inside of heavy bases: check each one's stored mask against its photo, and render
- * again only those the repair now changes (61 of 4,416 when it was written). The rest
+ * again only those the repair now changes (68 of 4,416 when it was written). The rest
  * are marked as current. One photo download per cut-out, the most popular perfumes
- * first, spaced out; a cut-out whose photo cannot be had stays as it is and is tried
- * again after the next start.
+ * first, spaced out. A cut-out whose photo cannot be had stays as it is and is tried
+ * again after the next start; when nothing can be checked (the photo host or the worker
+ * is down) the check waits instead of running through the catalog.
  */
-export async function recheckGlass(gapMs = RECHECK_GAP_MS): Promise<void> {
+export async function recheckGlass(gapMs = RECHECK_GAP_MS, pauseMs = RECHECK_PAUSE_MS): Promise<void> {
   if (maskNeedsRefine() || rechecking) return;
   rechecking = true;
   try {
@@ -830,24 +840,36 @@ export async function recheckGlass(gapMs = RECHECK_GAP_MS): Promise<void> {
     `).all(EARLIER_RECIPE) as Array<{ id: number }>;
     if (!rows.length) return;
     const mark = db.prepare('UPDATE image_meta SET model = ? WHERE id = ? AND model = ?');
-    let changed = 0, unknown = 0;
+    const wait = (ms: number) => new Promise((r) => setTimeout(r, ms).unref());
+    let same = 0, changed = 0, unknown = 0, failures = 0, pauses = 0;
     for (const { id } of rows) {
       const verdict = await recheckOne(id).catch((err) => {
         logger.warn(`Glass check of image ${id} failed: ${(err as Error).message}`);
         return 'unknown' as const;
       });
-      if (verdict === 'same') {
-        mark.run(renderId(), id, EARLIER_RECIPE);
-      } else if (verdict === 'changed') {
-        mark.run(STALE, id, EARLIER_RECIPE);
-        enqueueImage(id, 'upgrade');
-        changed++;
-      } else {
+      if (verdict === 'unknown') {
         unknown++;
+        if (++failures >= RECHECK_FAILURES) {
+          if (++pauses > RECHECK_PAUSES) {
+            logger.warn('Glass repair: the stored cut-outs still cannot be checked; the rest waits for the next start');
+            break;
+          }
+          failures = 0;
+          await wait(pauseMs);
+        }
+      } else {
+        failures = 0;
+        // Marked only if it still has the earlier recipe: it may have been rendered anew meanwhile
+        const marked = mark.run(verdict === 'same' ? renderId() : STALE, id, EARLIER_RECIPE).changes > 0;
+        if (verdict === 'same') same++;
+        else if (marked) {
+          enqueueImage(id, 'upgrade');
+          changed++;
+        }
       }
-      if (gapMs > 0) await new Promise((r) => setTimeout(r, gapMs).unref());
+      if (gapMs > 0) await wait(gapMs);
     }
-    logger.info(`Glass repair: checked ${rows.length} cut-outs, ${changed} queued for a re-render, ${unknown} could not be checked`);
+    logger.info(`Glass repair: of ${rows.length} stored cut-outs, ${same} are unchanged, ${changed} are queued for a re-render, ${unknown} could not be checked`);
   } finally {
     rechecking = false;
   }

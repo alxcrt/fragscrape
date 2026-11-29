@@ -9,7 +9,8 @@ import logger from '../utils/logger';
  */
 let child: ChildProcess | null = null;
 let nextId = 1;
-const pending = new Map<number, (mask: Buffer | null) => void>();
+/** Requests waiting for an answer, with the worker each was sent to */
+const pending = new Map<number, { proc: ChildProcess; resolve: (mask: Buffer | null) => void }>();
 
 function worker(): ChildProcess {
   if (child && child.connected) return child;
@@ -21,14 +22,26 @@ function worker(): ChildProcess {
   }
   proc.on('message', (msg: { rid: number; mask: Uint8Array | null; error?: string }) => {
     if (msg.error) logger.warn(`Image worker: ${msg.error}`);
-    pending.get(msg.rid)?.(msg.mask ? Buffer.from(msg.mask) : null);
+    pending.get(msg.rid)?.resolve(msg.mask ? Buffer.from(msg.mask) : null);
     pending.delete(msg.rid);
+  });
+  // Whatever this worker still owed is answered with "no mask"; requests already sent to
+  // its successor are not touched
+  const giveUp = () => {
+    for (const [rid, request] of pending) {
+      if (request.proc !== proc) continue;
+      request.resolve(null);
+      pending.delete(rid);
+    }
+    if (child === proc) child = null;
+  };
+  proc.on('error', (err) => {
+    logger.warn(`Image worker failed: ${err.message}`);
+    giveUp();
   });
   proc.on('exit', (code, signal) => {
     logger.warn(`Image worker exited (${signal ?? code}); it restarts on the next job`);
-    for (const resolve of pending.values()) resolve(null);
-    pending.clear();
-    if (child === proc) child = null;
+    giveUp();
   });
   child = proc;
   return proc;
@@ -37,8 +50,12 @@ function worker(): ChildProcess {
 function ask(request: { width: number; height: number; image?: Buffer; mask?: Buffer; rgba?: Buffer }): Promise<Buffer | null> {
   return new Promise((resolve) => {
     const rid = nextId++;
-    pending.set(rid, resolve);
-    worker().send({ rid, ...request });
+    const proc = worker();
+    pending.set(rid, { proc, resolve });
+    proc.send({ rid, ...request }, (err) => {
+      // Not sent (the worker is gone): no answer will come
+      if (err && pending.delete(rid)) resolve(null);
+    });
   });
 }
 

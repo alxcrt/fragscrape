@@ -21,7 +21,9 @@
  *    on a clean studio background the photo itself says it is not background: no pixel in
  *    it has the background's colour. It is put back when it also sits inside the product,
  *    is clear glass framed by clear glass, and ends at an outline. A shadow, the other
- *    thing that is "not background", fades out instead, or is one even grey.
+ *    thing that is "not background", fades out instead, or is one even grey. In the base,
+ *    between the product's walls, the piece may also be darker than clear glass: a thick
+ *    base bends the light into dark lines.
  *
  * 3. Base interiors: the inside of a heavy base can be as white as the background, and
  *    the model then leaves a wide hole in it. Nothing in its pixels says glass, but where
@@ -34,9 +36,9 @@
  * too, so the restored glass does not sit in a halo.
  *
  * Thresholds scale with the product's size. Every cut-out of the catalog (4,416) was run
- * against its photo: 61 changed, each one looked at. Known to stay as the model drew
- * them: a clear outer block missing along a whole side, and a white gap higher up that
- * only the photo's outline closes.
+ * against its photo: 68 changed, each one looked at. Known to stay as the model drew
+ * them: a clear outer block missing along a whole side, missing glass framed by coloured
+ * glass, and a white gap higher up that only the photo's outline closes.
  */
 
 // 1. Slivers
@@ -53,13 +55,13 @@ const TINT = 4; // min channel difference from the background colour of a pixel 
 const CLEAN = 1; // a studio background is clean when nearly all of it is within this of its colour...
 const NOISE_SHARE = 0.1; // ...and at most this share of it is not
 const MIN_AREA = 80; // px: smaller regions are too small to judge
-const GLASS_SHARE = 0.9; // share of light, colourless pixels for a region to be clear glass
+const GLASS_SHARE = 0.9; // share of light, colourless pixels for a region to be clear glass all through
 const CONTACT_SHARE = 0.3; // share of a region's edge that must be the product
 const FRAME_MIN = 0.2; // share of light pixels in the product next to a region, whatever its outline adds
 const TINTED_SHARE = 0.5; // share of pixels that are surely not background for a region to be judged by them
 const BASE = 0.88; // share of the product's height: a region reaching below this is in its base
 const OUTLINE = 12; // channel difference from the background colour of a glass outline
-const OUTLINE_SHARE = 0.7; // share of a region's edge towards the background that must be an outline
+const FADING_SHARE = 0.3; // share of a region's edge away from the product that may fade into the background
 const CUT_SHARE = 0.1; // share of a region's edge that may end without an outline inside what the photo closes off...
 const CUT_OPEN_SHARE = 0.3; // ...and of the part of its edge that is not the product
 const EVEN_SHARE = 0.9; // share of pixels that are surely not background for a region to be tested for a shadow's even grey...
@@ -285,6 +287,10 @@ interface Region {
   /** Its first and last row */
   top: number;
   bottom: number;
+  /** Pixels of it that are light and colourless in the photo */
+  glass: number;
+  /** Whether the product continues to the left and to the right of every pixel of it */
+  between: boolean;
   edge: Edge;
   /** The product pixels next to it */
   frame: { all: number; light: number };
@@ -308,11 +314,16 @@ function isMissingGlass(r: Region, lim: Limits): boolean {
   // higher up are filled only when the product itself encloses them, see sealGlass.)
   const mostlyWhite = r.tinted < r.size * TINTED_SHARE;
   const inBase = r.bottom >= lim.base;
+  const lowerHalf = r.top >= lim.top + 0.5 * lim.span;
   const wide = r.thick > lim.maxThick;
-  if (mostlyWhite && !(inBase && r.top >= (wide ? lim.top + 0.5 * lim.span : lim.base))) return false;
+  if (mostlyWhite && !(inBase && (wide ? lowerHalf : r.top >= lim.base))) return false;
+  // Clear glass is light and colourless. Darker glass (the lines a thick base bends the
+  // light into) counts only in the base, between the product's walls: a dark region has
+  // no outline to be judged by, so its place has to say it all
+  if (r.glass < r.size * GLASS_SHARE && !(inBase && lowerHalf && r.between)) return false;
   // A fading edge is a shadow's (a few stray pixels do not make one). Only the floor
   // under the inside of a base may be that faint
-  if (edge.fading > Math.max(lim.minThick, edge.open * (1 - OUTLINE_SHARE)) && !(mostlyWhite && inBase && wide)) return false;
+  if (edge.fading > Math.max(lim.minThick, edge.open * FADING_SHARE) && !(mostlyWhite && inBase && wide)) return false;
   // Ending in the middle of what the photo closes off, with no outline: only a part of
   // something larger was found to be inside the product. Restoring a part of it would
   // leave a straight cut, so it stays as the model drew it
@@ -367,14 +378,18 @@ function restorePieces(
     if (x < rowMin[y]) rowMin[y] = x; if (x > rowMax[y]) rowMax[y] = x;
     if (y < colMin[x]) colMin[x] = y; if (y > colMax[x]) colMax[x] = y;
   }
-  const candidates = new Uint8Array(n);
+  const candidates = new Uint8Array(n); // 1: between the product's sides, 2: only by the base's rule
   let any = false;
   for (let p = 0; p < n; p++) {
     if (product[p] || outside[p]) continue;
     const x = p % width, y = (p / width) | 0;
     const left = x > rowMin[y], right = x < rowMax[y], up = y > colMin[x], down = y < colMax[x];
     const sides = (left ? 1 : 0) + (right ? 1 : 0) + (up ? 1 : 0) + (down ? 1 : 0);
-    if ((left && right && sides >= 3) || (y >= lim.base && sides >= 3)) { candidates[p] = 1; any = true; }
+    if (sides < 3) continue;
+    if (left && right) candidates[p] = 1;
+    else if (y >= lim.base) candidates[p] = 2;
+    else continue;
+    any = true;
   }
   if (!any) return null;
 
@@ -387,22 +402,22 @@ function restorePieces(
     if (comp.length < Math.max(MIN_AREA, lim.minThick * lim.minThick)) continue;
     const thick = thickness(comp, width, height);
     if (thick < lim.minThick) continue;
-    let glass = 0, lowest = 0, highest = height;
+    let glass = 0, lowest = 0, highest = height, between = true;
     const tints: number[] = [];
     for (const p of comp) {
       if (isGlass(rgba, p)) glass++;
       if (tint[p] >= TINT) tints.push(tint[p]);
       if (p > lowest) lowest = p;
       if (p < highest * width) highest = (p / width) | 0;
+      if (candidates[p] === 2) between = false;
     }
-    if (glass < comp.length * GLASS_SHARE) continue;
     for (const p of comp) inComp[p] = 1;
     const edge = edgeOf(comp, inComp, product, outside, tint, width, height, lim.around);
     for (const p of comp) inComp[p] = 0;
     const frame = frameAround(comp, product, rgba, width, height, lim.around);
     tints.sort((a, b) => a - b);
     const region: Region = {
-      size: comp.length, thick, top: highest, bottom: (lowest / width) | 0, edge, frame,
+      size: comp.length, thick, top: highest, bottom: (lowest / width) | 0, glass, between, edge, frame,
       tinted: tints.length, tintMiddle: tints[tints.length >> 1] ?? 0, tintDark: tints[Math.floor(tints.length * 0.9)] ?? 0,
     };
     if (!isMissingGlass(region, lim)) continue;
@@ -446,10 +461,11 @@ export function sealGlass(matte: Buffer, width: number, height: number, rgba: Bu
   const queue = new Int32Array(n);
   const filled = new Uint8Array(n);
   const seal = Math.max(1, Math.round(SEAL * size));
-  const base = minY + BASE * (maxY - minY);
+  const span = Math.max(1, maxY - minY);
+  const base = minY + BASE * span;
 
   // What the photo shows to be glass first: a restored piece can be what closes a hole
-  const pieces = restorePieces(product, width, height, rgba, bg, { minThick, maxThick, seal, around, base, top: minY, span: Math.max(1, maxY - minY) }, queue);
+  const pieces = restorePieces(product, width, height, rgba, bg, { minThick, maxThick, seal, around, base, top: minY, span }, queue);
   if (pieces) for (let p = 0; p < n; p++) if (pieces[p]) { filled[p] = 1; product[p] = 1; }
 
   // Holes: parts the model left out that are surrounded by the product. A small closing
@@ -463,15 +479,19 @@ export function sealGlass(matte: Buffer, width: number, height: number, rgba: Bu
   for (const hole of regions(holes, width, queue)) {
     // A gap you can see through shows the photo's background colour; a hole without any
     // is just a dark or coloured detail the model was unsure about, and stays as it is
-    let white = 0, lowest = 0;
+    let white = 0, first = n, last = 0;
     for (const p of hole) {
       if (bgLike(p)) white++;
-      if (p > lowest) lowest = p;
+      if (p < first) first = p;
+      if (p > last) last = p;
     }
     if (white < hole.length * WHITE_SHARE) continue;
     const t = thickness(hole, width, height);
-    // A sliver anywhere, or a wide hole in the base
-    if (t < minThick || (t > maxThick && (lowest / width | 0) < base)) continue;
+    if (t < minThick) continue;
+    // A sliver anywhere; a wide hole only as the inside of a base (it reaches down into
+    // the base from the product's lower half). A tall opening that happens to end low,
+    // like the inside of a frame, is a real gap
+    if (t > maxThick && !(((last / width) | 0) >= base && ((first / width) | 0) >= minY + 0.5 * span)) continue;
     if (lightShareAround(hole, product, rgba, width, height, around) >= LIGHT_SHARE) for (const p of hole) filled[p] = 1;
   }
 
@@ -488,13 +508,14 @@ export function sealGlass(matte: Buffer, width: number, height: number, rgba: Bu
 
   // ...and the haze around it: the model fades out over a wide band before it gives up on
   // glass, so a restored part would sit in a half-transparent halo. Followed from the
-  // filled part through half-transparent product, staying clear of anything still
-  // transparent (the product's own soft outer edge is not haze)
+  // filled part through half-transparent product that is clear glass in the photo,
+  // staying clear of anything still transparent (the product's own soft outer edge is
+  // not haze)
   const clear = new Uint8Array(n);
   for (let p = 0; p < n; p++) clear[p] = out[p] < 128 ? 1 : 0;
   const nearClear = dilate(clear, width, height, around);
   const visit = (q: number) => {
-    if (seen[q] || nearClear[q] || out[q] < 128 || out[q] >= HAZE) return;
+    if (seen[q] || nearClear[q] || out[q] < 128 || out[q] >= HAZE || !isGlass(rgba, q)) return;
     seen[q] = 1;
     out[q] = 255;
     queue[tail++] = q;
