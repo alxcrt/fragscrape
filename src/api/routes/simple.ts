@@ -8,6 +8,7 @@ import { sendSuccess, sendError } from '../../utils/apiResponse';
 import { positiveIntParam } from '../validation/zodHelpers';
 import * as service from '../../catalog/service';
 import { parseVariant, variantKey } from '../../catalog/imageVariant';
+import * as stats from '../../catalog/stats';
 
 export function baseUrl(req: Request): string {
   return config.api.publicUrl || `${req.protocol}://${req.get('host')}`;
@@ -136,6 +137,13 @@ router.get('/rankings', validate({ query: rankingsQuery }), asyncHandler(async (
   const base = baseUrl(req);
   return sendSuccess(res, rows.slice(0, limit).map((r, i) => ({ rank: (page - 1) * rows.length + i + 1, ...service.toItem(r, base) })));
 }));
+
+/** GET /api/stats: how many perfumes there are, and how many this service holds */
+router.get('/stats', (_req: Request, res: Response) => {
+  // The counts are read once a day
+  res.setHeader('Cache-Control', 'private, max-age=3600');
+  return sendSuccess(res, stats.summary());
+});
 
 export default router;
 
