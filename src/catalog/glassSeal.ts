@@ -5,7 +5,7 @@
  * model sometimes leaves part of a bottle out and the page background shows through.
  * Pixel colour alone cannot tell missing glass from a real see-through gap (the inside of
  * a ring cap, a heart-shaped stopper, a stiletto arch): both can be pure white in the
- * photo. Three kinds of gap are repaired, each on its own evidence.
+ * photo. Four kinds of gap are repaired, each on its own evidence.
  *
  * 1. Slivers: a "bite" between a faint outer glass outline and the bottle body. A hole is
  *    filled when it is
@@ -32,13 +32,26 @@
  *    the base. Real gaps framed by clear glass (hollow stoppers, rings, handles) sit
  *    higher up.
  *
+ * 4. Plain surfaces: anywhere on the product, the model can give up in the middle of a
+ *    surface as white as the background (pale liquid, a clear cap, a white lining), and
+ *    leave a bite that reaches the bottle's outline or lies inside it. Its pixels say
+ *    nothing, and neither does its place: a hollow stopper is white, framed by clear
+ *    glass and high up too. But where a real gap meets the product, the photo shows an
+ *    edge; where the model gave up, its mask ends for no reason the photo gives: the same
+ *    colour on both sides and no line between them. A region with such a seam along a
+ *    good part of its edge, closed towards the background by the product or its outline,
+ *    is put back. (Of every region judged in the catalog, those restored have a seam
+ *    along 38 to 90 percent of their edge; every real gap has one along 8 percent or
+ *    less.)
+ *
  * After a repair, the half-transparent haze the model left around the gap is made opaque
  * too, so the restored glass does not sit in a halo.
  *
- * Thresholds scale with the product's size. Every cut-out of the catalog (4,416) was run
- * against its photo: 68 changed, each one looked at. Known to stay as the model drew
- * them: a clear outer block missing along a whole side, missing glass framed by coloured
- * glass, and a white gap higher up that only the photo's outline closes.
+ * Thresholds scale with the product's size. Every cut-out of the catalog was run against
+ * its photo, each change looked at: 68 of 4,416 changed for kinds 2 and 3, and 6 of 4,816
+ * for kind 4. Known to stay as the model drew them: a clear outer block missing along a
+ * whole side, missing glass framed by coloured glass, and glass that ends in a soft edge
+ * without an outline.
  */
 
 // 1. Slivers
@@ -66,6 +79,9 @@ const CUT_SHARE = 0.1; // share of a region's edge that may end without an outli
 const CUT_OPEN_SHARE = 0.3; // ...and of the part of its edge that is not the product
 const EVEN_SHARE = 0.9; // share of pixels that are surely not background for a region to be tested for a shadow's even grey...
 const EVEN = 1.2; // ...where the darkest tenth is at most this much darker than the middle
+// 4. Plain surfaces
+const SEAM = 8; // max change of the photo's colour across an edge of the mask for the photo to show nothing there
+const SEAM_SHARE = 0.25; // share of a region's edge towards the product that must be such a seam
 // Haze
 const HAZE = 250; // the model's mask below this is not fully opaque
 
@@ -266,6 +282,49 @@ function edgeOf(
   return edge;
 }
 
+/**
+ * A region's edges towards the product, and how many of them are seams: the photo has the
+ * same colour on both sides, `reach` px each way, and no line between them. The mask ends
+ * there for no reason the photo gives.
+ */
+function seamOf(
+  comp: number[], inComp: Uint8Array, product: Uint8Array, rgba: Buffer, width: number, height: number, reach: number,
+): { edges: number; seams: number } {
+  let edges = 0, seams = 0;
+  for (const p of comp) {
+    const x = p % width, y = (p / width) | 0;
+    for (const [dx, dy] of STEPS) {
+      const qx = x + dx, qy = y + dy;
+      if (qx < 0 || qy < 0 || qx >= width || qy >= height) continue;
+      const q = qy * width + qx;
+      if (inComp[q] || !product[q]) continue;
+      edges++;
+      let range = 0;
+      const lo = [255, 255, 255], hi = [0, 0, 0];
+      const take = (k: number) => {
+        for (let c = 0; c < 3; c++) {
+          const v = rgba[k * 4 + c];
+          if (v < lo[c]) lo[c] = v;
+          if (v > hi[c]) hi[c] = v;
+          if (hi[c] - lo[c] > range) range = hi[c] - lo[c];
+        }
+      };
+      for (let i = 0, px = x, py = y; i < reach && range <= SEAM && px >= 0 && py >= 0 && px < width && py < height; i++, px -= dx, py -= dy) {
+        const k = py * width + px;
+        if (!inComp[k]) break;
+        take(k);
+      }
+      for (let i = 0, px = qx, py = qy; i < reach && range <= SEAM && px >= 0 && py >= 0 && px < width && py < height; i++, px += dx, py += dy) {
+        const k = py * width + px;
+        if (!product[k]) break;
+        take(k);
+      }
+      if (range <= SEAM) seams++;
+    }
+  }
+  return { edges, seams };
+}
+
 /** Sizes in pixels for one product: thresholds, and where it stands in the photo. */
 interface Limits {
   minThick: number;
@@ -292,6 +351,10 @@ interface Region {
   /** Whether the product continues to the left and to the right of every pixel of it */
   between: boolean;
   edge: Edge;
+  /** The same, looking twice as far for an outline: a small photo draws a soft line */
+  edgeFar: Edge;
+  /** Its edges towards the product, and how many of them the photo shows nothing at */
+  seam: { edges: number; seams: number };
   /** The product pixels next to it */
   frame: { all: number; light: number };
   /** Pixels that are surely not background, and how far from the background's colour: the middle one, and the darkest tenth */
@@ -302,21 +365,27 @@ interface Region {
 
 /** Whether a light, colourless region inside the product is glass the model left out. */
 function isMissingGlass(r: Region, lim: Limits): boolean {
-  const { edge, frame } = r;
+  // The model gave up in the middle of a plain surface: a good part of where its mask ends
+  // has nothing in the photo to end at. A real gap meets the product at an edge the photo
+  // shows. What closes such a region towards the background is looked for twice as far out
+  const plain = r.seam.seams >= r.seam.edges * SEAM_SHARE;
+  const edge = plain ? r.edgeFar : r.edge;
+  const { frame } = r;
   // It is a part of the product: a good share of its edge is the product
   if (edge.contact < (edge.contact + edge.open) * CONTACT_SHARE) return false;
   // What surrounds it must be clear glass: the product next to it, and its own outline
   // where it faces the background (as wide a band as is looked at on the product's side)
   const framed = (frame.light + edge.outlined * lim.around) / Math.max(1, frame.all + edge.open * lim.around);
   if (framed < LIGHT_SHARE || frame.light < frame.all * FRAME_MIN) return false;
-  // Mostly background-coloured: only its place says glass. The base's inside reaches down
-  // to the floor from the lower half; a thin strip must be the floor itself. (Slivers
-  // higher up are filled only when the product itself encloses them, see sealGlass.)
+  // Mostly background-coloured: its pixels do not say glass. Either its place does: the
+  // base's inside reaches down to the floor from the lower half, and a thin strip must be
+  // the floor itself. Or its edge does: a plain surface. (Slivers higher up are filled
+  // only when the product itself encloses them, see sealGlass.)
   const mostlyWhite = r.tinted < r.size * TINTED_SHARE;
   const inBase = r.bottom >= lim.base;
   const lowerHalf = r.top >= lim.top + 0.5 * lim.span;
   const wide = r.thick > lim.maxThick;
-  if (mostlyWhite && !(inBase && (wide ? lowerHalf : r.top >= lim.base))) return false;
+  if (mostlyWhite && !plain && !(inBase && (wide ? lowerHalf : r.top >= lim.base))) return false;
   // Clear glass is light and colourless. Darker glass (the lines a thick base bends the
   // light into) counts only in the base, between the product's walls: a dark region has
   // no outline to be judged by, so its place has to say it all
@@ -413,11 +482,13 @@ function restorePieces(
     }
     for (const p of comp) inComp[p] = 1;
     const edge = edgeOf(comp, inComp, product, outside, tint, width, height, lim.around);
+    const edgeFar = edgeOf(comp, inComp, product, outside, tint, width, height, lim.around * 2);
+    const seam = seamOf(comp, inComp, product, rgba, width, height, lim.around * 2);
     for (const p of comp) inComp[p] = 0;
     const frame = frameAround(comp, product, rgba, width, height, lim.around);
     tints.sort((a, b) => a - b);
     const region: Region = {
-      size: comp.length, thick, top: highest, bottom: (lowest / width) | 0, glass, between, edge, frame,
+      size: comp.length, thick, top: highest, bottom: (lowest / width) | 0, glass, between, edge, edgeFar, seam, frame,
       tinted: tints.length, tintMiddle: tints[tints.length >> 1] ?? 0, tintDark: tints[Math.floor(tints.length * 0.9)] ?? 0,
     };
     if (!isMissingGlass(region, lim)) continue;

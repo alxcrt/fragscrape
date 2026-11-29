@@ -193,6 +193,72 @@ describe('sealGlass', () => {
     });
   });
 
+  describe('a plain surface the model gave up in the middle of', () => {
+    const PALE = grey(253);
+    /**
+     * A bottle of pale liquid, outlined all round, with a bite out of its upper half that
+     * reaches the top: the model's mask ends in the middle of the liquid, and where the
+     * bite meets the background the photo still draws the bottle's outline.
+     */
+    const bitten = (outline: (y: number) => Colour = () => grey(200)) => scene()
+      .paint(100, 10, 140, 40, GOLD, 255)
+      .paint(60, 40, 180, 220, PALE, 255)
+      .paint(60, 40, 64, 220, grey(200), 255).paint(176, 40, 180, 220, grey(200), 255)
+      .paint(60, 216, 180, 220, grey(200), 255)
+      .paint(60, 40, 180, 44, (_x, y) => outline(y), 255)
+      .paint(140, 40, 174, 110, (_x, y) => (y < 44 ? outline(y) : PALE), 0);
+
+    it('is restored up to the outline the photo closes it with', () => {
+      const out = bitten().run();
+      expect(at(out, 157, 75)).toBe(255);
+      expect(at(out, 157, 41)).toBe(255);
+      // nothing else moves
+      expect(at(out, 157, 30)).toBe(0);
+      expect(at(out, 30, 75)).toBe(0);
+    });
+
+    it('is told from a real gap by the edge the photo shows where the gap meets the product', () => {
+      // the same bite, but the photo draws a line around it: an opening in the bottle
+      const out = bitten()
+        .paint(140, 44, 142, 110, grey(215), 255).paint(172, 44, 174, 110, grey(215), 255).paint(140, 108, 174, 110, grey(215), 255)
+        .mask(142, 44, 172, 108, 0)
+        .run();
+      expect(at(out, 157, 75)).toBe(0);
+    });
+
+    it('needs most of nothing: a seam along a small part of its edge is not enough', () => {
+      // a line on three of its four sides; only the wall side is plain
+      const out = bitten()
+        .paint(140, 44, 142, 110, grey(215), 255).paint(140, 108, 174, 110, grey(215), 255)
+        .mask(142, 44, 174, 108, 0)
+        .run();
+      expect(at(out, 157, 75)).toBe(0);
+    });
+
+    it('is restored when a small photo draws the outline softly, a few pixels in', () => {
+      const soft = (y: number) => (y < 42 ? grey(249) : grey(215));
+      expect(at(bitten(soft).run(), 157, 75)).toBe(255);
+    });
+
+    it('stays open when nothing closes it towards the background', () => {
+      const out = bitten(() => WHITE).run();
+      expect(at(out, 157, 75)).toBe(0);
+    });
+
+    it('does not make the repair look further for an outline anywhere else', () => {
+      // glass between two pillars, darker than it is, so the photo shows an edge all round;
+      // it ends below in a line: judged as before, by the outline at its very edge
+      const piece = (line: (y: number) => Colour) => scene()
+        .paint(60, 40, 180, 50, grey(215), 255)
+        .paint(60, 50, 70, 220, grey(215), 255)
+        .paint(170, 50, 180, 220, grey(215), 255)
+        .paint(70, 50, 170, 100, glassy, 0)
+        .paint(70, 96, 170, 100, (_x, y) => line(y), 0);
+      expect(at(piece(() => grey(215)).run(), 120, 70)).toBe(255);
+      expect(at(piece((y) => (y < 98 ? grey(215) : grey(249))).run(), 120, 70)).toBe(0);
+    });
+  });
+
   describe('real gaps', () => {
     it('keeps a hollow stopper framed by clear glass: a wide hole high up', () => {
       const out = scene()

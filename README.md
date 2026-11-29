@@ -585,6 +585,9 @@ Changes only **add** fields or endpoints; existing ones keep working, so apps do
 need updating for each release. A breaking change would bump the major version
 (`info.version` here, `apiVersion` in `/health`) and be announced.
 
+- **2.7.1**: a few bottles that showed a bite out of a pale or clear part (the liquid, a
+  clear cap) are whole again; their cut-outs are rendered again and their URLs change
+  (`&t=`). No fields changed.
 - **2.7.0**: search finds what is typed. Autocomplete forgives typos and knows
   half-typed names for perfumes the catalog did not hold yet, answers them in a fraction
   of a second, and no longer runs out of look-ups after a few searches (it used to
