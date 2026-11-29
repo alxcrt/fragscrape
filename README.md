@@ -442,8 +442,15 @@ results to the browser. Never ship the API key in client-side code. Images under
 ### 2. Autocomplete
 - Start at **2 characters**, debounce **150–200 ms**, request `limit=8`.
 - **Cancel stale requests** (e.g. `AbortController`) so an older, slower answer
-  never replaces a newer one. Results are usually ~0.1–0.3 s; a first-time search
-  for something new can take a few seconds while it is looked up and stored.
+  never replaces a newer one. Results are usually ~0.1–0.3 s.
+- Typos and half-typed names are fine, also for perfumes nobody has searched for
+  before: "vantextasy" finds *Vanextasy*. A perfume found this way is a full result
+  (it has an `id`, an image and details); see "Picking a result" for what it may lack
+  at first.
+- **`incomplete: true`** beside `data` means part of the search could not be made just
+  now (searches for new perfumes are paced). An empty or short list is then **not**
+  "no such perfume": show "still searching" instead of "no match", and send the same
+  request again after `retryAfter` seconds. Without `incomplete`, the list is the answer.
 - Show `name`, `variant` (e.g. *Extrait de Parfum*, important when names repeat),
   `brand` and `year`, plus the small `image`. Results are ranked: the first is the
   best guess, popular perfumes first. `name` never contains the year; use `year`.
@@ -463,6 +470,10 @@ results to the browser. Never ship the API key in client-side code. Images under
   everyone who voted (`votes` is the total). The second check is added in the
   background, so a perfume opened for the first time can gain notes, accords or votes
   on a later call. Refresh details you store from time to time (e.g. weekly).
+- A perfume only one source knows is a result like any other, with fewer fields: no
+  `rating` in lists until it has been opened, and its details can lack `description`,
+  `similar` and the detailed ratings. Treat every field except `id`, `name`, `brand`
+  and `imageStatus` as optional, as the schema says.
 
 ### 4. Matching text from a photo or label
 - Send the raw text you have (OCR output, a pasted name) to `POST /api/match`;
@@ -565,6 +576,7 @@ results to the browser. Never ship the API key in client-side code. Images under
   never fail for this reason: they answer from the stored catalog.
 - Looking up new perfumes is paced. A large scan (20 texts) can come back with some
   bottles unmatched that a later, smaller request finds: offer a retry for those.
+  Autocomplete says so itself: `incomplete: true` with `retryAfter` (see "Autocomplete").
 - An image request that starts new work is limited per visitor (300 a minute, far
   above a real page); stored images are never limited.
 
@@ -573,6 +585,13 @@ Changes only **add** fields or endpoints; existing ones keep working, so apps do
 need updating for each release. A breaking change would bump the major version
 (`info.version` here, `apiVersion` in `/health`) and be announced.
 
+- **2.7.0**: search finds what is typed. Autocomplete forgives typos and knows
+  half-typed names for perfumes the catalog did not hold yet, answers them in a fraction
+  of a second, and no longer runs out of look-ups after a few searches (it used to
+  answer with an empty list then). New: `incomplete` and `retryAfter` beside `data`
+  when part of a search could not be made. Perfumes that only one data source knows
+  are results too, with that source's photo and details. `GET /api/brands/{name}` finds
+  houses whose page address differs from their name. Nothing was removed.
 - **2.6.0**: `GET /api/stats`: how many perfumes and brands there are, how many come
   out per year and per day, the perfumes of every release year, and the shares of
   wearers, notes and countries, with the most prolific perfumers; plus what this
@@ -624,9 +643,12 @@ const BASE = 'https://fragrance.alexcretu.com';
 const headers = { 'X-API-Key': process.env.FRAGRANCE_API_KEY! };
 
 export async function suggest(q: string, signal?: AbortSignal) {
-  if (q.trim().length < 2) return [];
+  if (q.trim().length < 2) return { items: [], incomplete: false };
   const res = await fetch(`${BASE}/api/autocomplete?q=${encodeURIComponent(q)}&limit=8`, { headers, signal });
-  return (await res.json()).data as Array<{ id: number; name: string; brand: string; variant?: string; year?: number; imageTrimmed?: string; imageAspect?: number }>;
+  const { data, incomplete, retryAfter } = await res.json();
+  // `incomplete`: not everything could be searched just now. Ask again after `retryAfter` s
+  // before telling the user there is no match
+  return { items: data as Array<{ id: number; name: string; brand: string; variant?: string; year?: number; imageTrimmed?: string; imageAspect?: number }>, incomplete: incomplete === true, retryAfter: retryAfter as number | undefined };
 }
 
 export async function matchLabel(text: string) {

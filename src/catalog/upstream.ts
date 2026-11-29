@@ -14,6 +14,7 @@
  * breaker are stored, so restarts and deploys do not reset them.
  */
 import { execFile } from 'child_process';
+import https from 'https';
 import logger from '../utils/logger';
 import { AppError } from '../api/middleware/errorHandler';
 import { DEFAULT_USER_AGENT, DEFAULT_HEADERS } from '../proxy/headers';
@@ -22,7 +23,13 @@ import { rawDb } from './catalog';
 export type Urgency = 'waiting' | 'background';
 export interface PageResponse { status: number; body: string; redirect: string }
 /** What to send instead of a plain page request: other headers, a body (which makes it a POST), a shorter time limit. */
-export interface PageRequest { headers?: Record<string, string>; body?: string; timeoutSeconds?: number }
+export interface PageRequest {
+  headers?: Record<string, string>;
+  body?: string;
+  timeoutSeconds?: number;
+  /** Send over a connection that stays open between requests (an API asked many times in a row) */
+  keptOpen?: boolean;
+}
 
 /** The source cannot be asked right now (budget used up, or it refused us recently). */
 export class SourceBusyError extends AppError {
@@ -62,8 +69,51 @@ function curlGet(url: string, request: PageRequest = {}): Promise<PageResponse> 
   });
 }
 
+const kept = new https.Agent({ keepAlive: true, maxSockets: 4 });
+
+/**
+ * One request over a connection kept open between requests: for an API that is asked
+ * several times while someone types, where a new process and a new TLS handshake for
+ * every question tripled the wait (about 450 ms against 140 ms from the server). Not for
+ * the sources' pages: those tell clients apart by how they connect, and curl is the one
+ * they accept. Redirects are not followed. A connection the other side has closed
+ * meanwhile fails at once; the request is then sent once more on a new one.
+ */
+function keptOpenGet(url: string, request: PageRequest, again = true): Promise<PageResponse> {
+  const seconds = request.timeoutSeconds ?? 25;
+  return new Promise((resolve, reject) => {
+    const at = new URL(url);
+    if (at.protocol !== 'https:') return reject(new Error('request failed: not https'));
+    const body = request.body;
+    const req = https.request({
+      host: at.hostname, port: at.port || 443, path: at.pathname + at.search, method: body === undefined ? 'GET' : 'POST', agent: kept,
+      headers: { 'User-Agent': DEFAULT_USER_AGENT, ...(request.headers ?? DEFAULT_HEADERS), ...(body === undefined ? {} : { 'Content-Length': Buffer.byteLength(body) }) },
+    }, (res) => {
+      const chunks: Buffer[] = [];
+      let size = 0;
+      res.on('data', (chunk: Buffer) => {
+        size += chunk.length;
+        if (size > MAX_PAGE_BYTES) req.destroy(new Error('answer too large'));
+        else chunks.push(chunk);
+      });
+      res.on('end', () => resolve({ status: res.statusCode ?? 0, body: Buffer.concat(chunks).toString('utf8'), redirect: String(res.headers.location ?? '') }));
+      res.on('error', (err) => reject(new Error(`request failed: ${err.message}`)));
+    });
+    req.setTimeout(seconds * 1000, () => req.destroy(new Error(`timed out after ${seconds} s`)));
+    req.on('error', (err: NodeJS.ErrnoException) => {
+      const stale = req.reusedSocket && (err.code === 'ECONNRESET' || err.code === 'EPIPE');
+      if (stale && again) keptOpenGet(url, request, false).then(resolve, reject);
+      else reject(new Error(`request failed: ${err.message}`.slice(0, 180)));
+    });
+    req.end(body);
+  });
+}
+
 /** Replaceable in tests; `noGap` skips the pause between requests. */
-export const transport = { get: curlGet, noGap: false };
+export const transport = {
+  get: (url: string, request: PageRequest = {}): Promise<PageResponse> => (request.keptOpen ? keptOpenGet(url, request) : curlGet(url, request)),
+  noGap: false,
+};
 
 /**
  * The bot-check page served in place of the content, should it arrive with status 200.

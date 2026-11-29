@@ -12,6 +12,30 @@ const base: ListingItem = {
 
 beforeAll(() => catalog.initCatalog());
 
+describe('a house as the first source has it', () => {
+  it('is read from the perfumes of that house the catalog holds: its name there and its page address', () => {
+    catalog.upsertItem({ ...base, path: 'maison-tahite/i-ristretto', name: 'I_Ristretto', brand: 'Maison Tahité' });
+    catalog.upsertItem({ ...base, path: 'maison-tahite/sel-vanille', name: 'Sel_Vanille', brand: 'Maison Tahité' });
+    expect(catalog.houseAtFirst('Maison Tahité')).toEqual({ name: 'Maison Tahité', slug: 'maison-tahite' });
+    // The same house written longer, as the other source does
+    expect(catalog.houseAtFirst('Maison Tahité – Officine Creative Profumi')).toEqual({ name: 'Maison Tahité', slug: 'maison-tahite' });
+    expect(catalog.houseAtFirst('Maison Tahité – Officine Creative Profumi', true)).toBeNull();
+    expect(catalog.houseAtFirst('Maison Inconnue')).toBeNull();
+  });
+
+  it('is the house of that very name when another house shares a word with it', () => {
+    for (const [i, name] of ['Code', 'Si', 'Acqua'].entries()) catalog.upsertItem({ ...base, path: `Giorgio_Armani/${name}`, name, brand: 'Giorgio Armani', votes: i });
+    catalog.upsertItem({ ...base, path: 'Emporio_Armani/Diamonds', name: 'Diamonds', brand: 'Emporio Armani' });
+    expect(catalog.houseAtFirst('Emporio Armani')).toEqual({ name: 'Emporio Armani', slug: 'Emporio_Armani' });
+    expect(catalog.houseAtFirst('Giorgio Armani', true)).toEqual({ name: 'Giorgio Armani', slug: 'Giorgio_Armani' });
+    // "Armani" alone could be either; the catalog's best-known house with the word is taken...
+    expect(catalog.houseAtFirst('Armani')).toEqual({ name: 'Giorgio Armani', slug: 'Giorgio_Armani' });
+    // ...unless a house is written exactly so, however few of its perfumes are held
+    catalog.upsertItem({ ...base, path: 'Armani/Prive', name: 'Privé', brand: 'Armani' });
+    expect(catalog.houseAtFirst('Armani')).toEqual({ name: 'Armani', slug: 'Armani' });
+  });
+});
+
 describe('catalog', () => {
   it('upserts by path and keeps ids stable', () => {
     const id = catalog.upsertItem({ ...base, path: 'Creed/aventus', mediaKey: '66dd48', name: 'Aventus', brand: 'Creed', votes: 1 });

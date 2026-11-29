@@ -15,7 +15,8 @@ const pageWith = (key: string, app = 'FGVI612DFZ') => `<html><script>
   let toAbby = "${key}"; window.fragranticaRuntime = {"algoliaAppId":"${app}","tinyApiKey":"7hgk"};
 </script></html>`;
 const answer = (hits: unknown[]) => JSON.stringify({ results: [{ hits }] });
-const loren = { naslov: 'Loren', dizajner: 'Al Ambra', godina: 2024, id: 91360 };
+const loren = { naslov: 'Loren', dizajner: 'Al Ambra', godina: 2024, id: 91360, slug: 'Al-Ambra/Loren', spol: 'unisex' };
+const lorenHit = { brand: 'Al Ambra', name: 'Loren', year: 2024, sid: 91360, slug: 'Al-Ambra/Loren', gender: 'unisex' };
 
 const original = transport.get;
 let calls: Array<{ url: string; request?: PageRequest }>;
@@ -52,9 +53,12 @@ describe('search page', () => {
 });
 
 describe('answers', () => {
-  it('reads house, name and year, and skips incomplete or broken ones', () => {
+  it('reads house, name, year, wearer and the perfume\'s page, and skips incomplete or broken ones', () => {
     const body = answer([loren, { naslov: 'No House' }, { naslov: 5, dizajner: 'X' }, { naslov: ' Lorena ', dizajner: 'Amzan', godina: '2025' }]);
-    expect(parseHits(body)).toEqual([{ brand: 'Al Ambra', name: 'Loren', year: 2024 }, { brand: 'Amzan', name: 'Lorena', year: null }]);
+    expect(parseHits(body)).toEqual([lorenHit, { brand: 'Amzan', name: 'Lorena', year: null, sid: null, slug: null, gender: null }]);
+    // A page address is taken only in the shape the source writes it; a number only as a whole one
+    const odd = answer([{ ...loren, slug: '../../etc/passwd', id: 12.5, spol: 'robots' }, { ...loren, slug: 'Al-Ambra/Loren?x=1', id: '91360' }]);
+    expect(parseHits(odd)).toEqual([{ ...lorenHit, sid: null, slug: null, gender: null }, { ...lorenHit, sid: null, slug: null }]);
     expect(parseHits(answer([null, 7, loren]))).toHaveLength(1);
     expect(parseHits(answer([]))).toEqual([]);
   });
@@ -67,11 +71,14 @@ describe('answers', () => {
 
 describe('search', () => {
   it('reads the key once, asks the index with it, and stores the answer', async () => {
-    expect(await search('Loren', 'waiting')).toEqual([{ brand: 'Al Ambra', name: 'Loren', year: 2024 }]);
+    expect(await search('Loren', 'waiting')).toEqual([lorenHit]);
     expect(calls.map((c) => new URL(c.url).host)).toEqual(['www.fragrantica.com', 'fgvi612dfz-dsn.algolia.net']);
     const sent = calls[1].request!;
     expect(sent.headers!['X-Algolia-API-Key']).toBe(keyFor(now() + 20 * 24 * HOUR));
-    expect(JSON.parse(sent.body!).requests[0]).toMatchObject({ indexName: 'fragrantica_perfumes', query: 'loren', removeWordsIfNoResults: 'allOptional' });
+    expect(JSON.parse(sent.body!).requests[0]).toMatchObject({
+      indexName: 'fragrantica_perfumes', query: 'loren', removeWordsIfNoResults: 'allOptional',
+      attributesToRetrieve: ['naslov', 'dizajner', 'godina', 'id', 'slug', 'spol'],
+    });
     // Asked again, in any spelling: no request
     expect(await search('  LOREN ', 'background')).toHaveLength(1);
     expect(calls).toHaveLength(2);
@@ -82,6 +89,15 @@ describe('search', () => {
     expect(JSON.parse(calls[2].request!.body!).requests[0].query).toBe('oud roses');
     await search('oud and roses', 'waiting');
     expect(calls).toHaveLength(3);
+  });
+
+  it('asks once more for a text whose stored answer lacks the perfumes\' pages (stored before they were kept)', async () => {
+    mem.prepare("INSERT INTO name_search (query, hits) VALUES ('oldformat', ?)").run(JSON.stringify([{ brand: 'Al Ambra', name: 'Loren', year: 2024 }]));
+    const toIndex = () => calls.filter((c) => c.url.includes('algolia.net')).length;
+    expect(await search('oldformat', 'waiting')).toEqual([lorenHit]);
+    expect(toIndex()).toBe(1);
+    expect(await search('oldformat', 'waiting')).toEqual([lorenHit]);
+    expect(toIndex()).toBe(1);
   });
 
   it('remembers that nothing was found, for a day', async () => {

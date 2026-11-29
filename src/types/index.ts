@@ -63,6 +63,9 @@ export interface ApiResponse<T> {
   /** Stable machine-readable error code, e.g. "not_found" */
   code?: string;
   error?: string;
+  /** The answer may lack entries that could not be looked up just now: ask again after `retryAfter` seconds */
+  incomplete?: true;
+  retryAfter?: number;
   timestamp: Date;
 }
 

@@ -4,10 +4,11 @@ import { ApiResponse } from '../types';
 /**
  * Send a successful API response
  */
-export function sendSuccess<T>(res: Response, data: T, statusCode: number = 200): Response {
+export function sendSuccess<T>(res: Response, data: T, statusCode: number = 200, extra: Pick<ApiResponse<T>, 'incomplete' | 'retryAfter'> = {}): Response {
   const response: ApiResponse<T> = {
     success: true,
     data,
+    ...extra,
     timestamp: new Date(),
   };
   return res.status(statusCode).json(response);
