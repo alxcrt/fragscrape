@@ -597,6 +597,14 @@ export class HtmlExtractor {
    * Extract main image URL
    */
   extractMainImage($: cheerio.CheerioAPI, baseUrl: string): string | undefined {
+    // The page's own picture decides. A perfume without a photo shows a placeholder there,
+    // and the first perfume photo further down then belongs to another perfume of the house
+    const main = $('img.p-main-img').first();
+    if (main.length) {
+      const src = main.attr('src') || main.attr('data-src');
+      return src && src.includes('media.parfumo.com/perfumes') ? this.normalizeImageUrl(src, baseUrl) : undefined;
+    }
+
     let imageUrl: string | undefined;
 
     $('img').each((_, elem) => {
