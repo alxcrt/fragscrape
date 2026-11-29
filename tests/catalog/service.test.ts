@@ -554,6 +554,16 @@ describe('a page that is another perfume\'s under this perfume\'s name', () => {
     expect(asked.filter((u) => u.includes('Creed/ownpage'))).toHaveLength(1);
   });
 
+  it('is answered from the second source alone when that has the perfume', async () => {
+    const id = entry('secondonly', 'aa11b6');
+    answer(page('0d/0d9e6c-ippi-patchouli-essence-de-parfum-carrement-belle_1200.jpg'));
+    second.detailFor = async () => ({ notes: { top: ['Pineapple'], heart: ['Birch'], base: ['Musk'] }, accords: [{ name: 'Fruity', strength: 100 }], perfumers: ['Erwin Creed'], gender: 'male' });
+    const detail = await service.detail(id, 'https://h');
+    expect(detail).toMatchObject({ name: 'secondonly', brand: 'Creed', perfumer: 'Erwin Creed', accords: ['Fruity'] });
+    expect(JSON.stringify(detail.notes)).toContain('Pineapple');
+    expect(saved).toHaveLength(0);
+  });
+
   it('is suspected when the photo is of the same house only and the page has no ratings', async () => {
     const id = entry('samehouse', 'aa11b5');
     answer(page('49/49a8e0-foxcroft-creed_1200.jpg'));

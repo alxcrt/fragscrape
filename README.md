@@ -515,8 +515,10 @@ results to the browser. Never ship the API key in client-side code. Images under
   `rate_limited` (429: back off and retry), `unavailable` (503),
   `upstream_error` / `internal_error`.
 - `unavailable` (503) on `GET /api/perfumes/{id}` means this perfume's details are not
-  stored yet and cannot be fetched right now; perfumes opened before keep answering.
-  Retry after a few minutes and show what you have meanwhile. Searching and matching
+  stored yet and neither data source can be asked right now; perfumes opened before keep
+  answering. Retry after a few minutes and show what you have meanwhile. When only one
+  source can be asked, the answer comes from that one and can lack `description`,
+  `similar` or the detailed ratings until the other is back. Searching and matching
   never fail for this reason: they answer from the stored catalog.
 - Looking up new perfumes is paced. A large scan (20 texts) can come back with some
   bottles unmatched that a later, smaller request finds: offer a retry for those.
@@ -528,6 +530,11 @@ Changes only **add** fields or endpoints; existing ones keep working, so apps do
 need updating for each release. A breaking change would bump the major version
 (`info.version` here, `apiVersion` in `/health`) and be announced.
 
+- **2.4.2**: details and photos are taken only from a page that is verifiably the
+  perfume's own (a data source had begun to answer with other perfumes' data, which
+  was stored for 35 perfumes between 28 and 29 November and has been removed); when
+  one source cannot be asked, details come from the other alone instead of
+  `unavailable`. No fields changed.
 - **2.4.1**: bottles with a heavy clear-glass base no longer show a hole in it, and
   pieces of clear glass missing from a cut-out are restored (affected cut-outs are
   rendered again within a few hours of the release; their URLs change, `&t=`). No
