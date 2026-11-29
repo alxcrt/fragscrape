@@ -226,6 +226,21 @@ describe('perfumes found through the second source\'s search', () => {
       expect(asked).toEqual({ first: [], search: ['vantextasy'] });
     });
 
+    it('offers what the search answers for a typo in a half-typed word, which the scoring here does not see', async () => {
+      hits.zantex = [hit(311, 'Zanextasy', 'Maison Demi', 2020), hit(312, 'Zanthe', 'Other'), hit(313, 'Zany', 'Third'), hit(314, 'Zanzibar Nights', 'Fourth'), hit(315, 'Zan', 'Fifth')];
+      const ranked = await autocomplete('zantex', 8);
+      // The search's best answers, in its order; its fourth and fifth are not taken on its word alone
+      expect(ranked.map((r) => r.row.name)).toEqual(['Zanextasy', 'Zanthe', 'Zany']);
+      expect(named('Zanzibar Nights')).toHaveLength(0);
+      expect(asked).toEqual({ first: [], search: ['zantex'] });
+      // Typed again, from what is stored: the same list
+      expect((await autocomplete('zantex', 8)).map((r) => r.row.name)).toEqual(['Zanextasy', 'Zanthe', 'Zany']);
+      // ...and they fill the end of a list, behind what the scoring here does see
+      held('maison-demi/zantex-noir', 'Zantex Noir', 'Maison Demi');
+      expect((await autocomplete('zantex', 8)).map((r) => r.row.name)).toEqual(['Zantex Noir', 'Zanextasy', 'Zanthe', 'Zany']);
+      expect((await autocomplete('zantex', 2)).map((r) => r.row.name)).toEqual(['Zantex Noir', 'Zanextasy']);
+    });
+
     it('shows the perfume named like the typed text before the houses that start with it', async () => {
       // "solen" shows perfumes of the house Solenne, none named like it
       for (const [i, name] of ['Rive', 'Brise', 'Dune'].entries()) held(`solenne/${name}`, name, 'Solenne', { votes: 50 - i });
