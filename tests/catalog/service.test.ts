@@ -542,7 +542,7 @@ describe('photos that do not download', () => {
     expect(second.linked(id)).toMatchObject({ sid: 77, photo: null });
     // A cut-out made from the first photo is then current, not "outdated"
     mem.prepare("INSERT INTO image_cache_v4 (id, width, type, data) VALUES (?, 240, 'image/webp', x'00')").run(id);
-    mem.prepare("INSERT INTO image_meta (id, bounds, model, source) VALUES (?, NULL, 'bria+glass2', 'first')").run(id);
+    mem.prepare("INSERT INTO image_meta (id, bounds, model, source) VALUES (?, NULL, 'bria+glass3', 'first')").run(id);
     expect(service.imageStored(id, 'small')).toBe(true);
   }, 20000);
 
@@ -550,7 +550,7 @@ describe('photos that do not download', () => {
     const id = catalog.upsertItem({ path: 'Le_Labo/sizes', mediaKey: 'abab12', image: 'perfumes/ab/abab12_sizes-le-labo_1200.jpg', name: 'Sizes', brand: 'Le Labo', variant: null, year: 2019, gender: null, rating: 8, votes: 10 });
     expect(service.imageStored(id, 'small')).toBe(false);
     mem.prepare("INSERT INTO image_cache_v4 (id, width, type, data) VALUES (?, 240, 'image/webp', x'00')").run(id);
-    mem.prepare("INSERT INTO image_meta (id, bounds, model, source) VALUES (?, NULL, 'bria+glass2', 'first')").run(id);
+    mem.prepare("INSERT INTO image_meta (id, bounds, model, source) VALUES (?, NULL, 'bria+glass3', 'first')").run(id);
     expect(service.imageStored(id, 'small')).toBe(true);
     // Rendered before the largest size existed: asking for it downloads the photo again
     expect(service.imageStored(id, 'xl')).toBe(false);
@@ -597,7 +597,7 @@ describe('cut-outs made before the glass repair restored missing pieces', () => 
     requested = [];
     mem.prepare('DELETE FROM image_jobs').run();
     // Each case starts with no cut-out waiting for its check
-    mem.prepare("UPDATE image_meta SET model = 'bria+glass2' WHERE model = 'bria+glass'").run();
+    mem.prepare("UPDATE image_meta SET model = 'bria+glass3' WHERE model = 'bria+glass2'").run();
   });
   const SIZE = 240;
   const model = (id: number) => (mem.prepare('SELECT model FROM image_meta WHERE id = ?').get(id) as { model: string }).model;
@@ -625,7 +625,7 @@ describe('cut-outs made before the glass repair restored missing pieces', () => 
     }
     const webp = await sharp(rgba, { raw: { width: SIZE, height: SIZE, channels: 4 } }).webp({ quality: 85, alphaQuality: 95 }).toBuffer();
     for (const width of [240, 720, 1440]) catalog.setImage(id, width, 'image/webp', webp);
-    catalog.setImageMeta(id, null, 'bria+glass', source);
+    catalog.setImageMeta(id, null, 'bria+glass2', source);
     return id;
   }
   const serve = (body: Buffer | null) => {
@@ -649,7 +649,7 @@ describe('cut-outs made before the glass repair restored missing pieces', () => 
     const whole = await store('whole', jpeg, false);
     const bitten = await store('bitten', jpeg, true);
     await service.recheckGlass(0);
-    expect(model(whole)).toBe('bria+glass2');
+    expect(model(whole)).toBe('bria+glass3');
     expect(catalog.imageJobQueued(whole)).toBe(false);
     expect(service.imageStored(whole, 'large')).toBe(true);
     // The old cut-out is still served, and its new one is queued
@@ -673,7 +673,7 @@ describe('cut-outs made before the glass repair restored missing pieces', () => 
     expect(requested.filter((u) => u.includes('ownfirst_x.jpg'))).toHaveLength(1);
     expect(requested.filter((u) => u.includes('/o.502.jpg'))).toHaveLength(1);
     expect(secondSource.linked(first)).toMatchObject({ photo: null });
-    expect([model(first), model(second)]).toEqual(['bria+glass2', 'bria+glass2']);
+    expect([model(first), model(second)]).toEqual(['bria+glass3', 'bria+glass3']);
   }, 30000);
 
   it('are queued without a look when the other source\'s photo was chosen since', async () => {
@@ -693,9 +693,52 @@ describe('cut-outs made before the glass repair restored missing pieces', () => 
     serve(null);
     const id = await store('nophoto', jpeg, true);
     await service.recheckGlass(0);
-    expect(model(id)).toBe('bria+glass');
+    expect(model(id)).toBe('bria+glass2');
     expect(catalog.imageJobQueued(id)).toBe(false);
     expect(service.imageStored(id, 'large')).toBe(true);
+  }, 30000);
+
+  it('are tried once more at the end of the pass when something failed in passing', async () => {
+    const jpeg = await photo();
+    const steady = await store('steady', jpeg, false);
+    const flaky = await store('flaky', jpeg, false);
+    let refused = 0;
+    global.fetch = (async (url: string) => {
+      requested.push(String(url));
+      // The photo host refuses this one once
+      if (String(url).includes('flaky_x.jpg') && refused++ === 0) return { ok: false, url: String(url), headers: new Headers() };
+      return { ok: true, url: String(url), headers: new Headers({ 'content-type': 'image/jpeg' }), arrayBuffer: async () => jpeg };
+    }) as unknown as typeof fetch;
+    await service.recheckGlass(0);
+    expect(requested.filter((u) => u.includes('flaky_x.jpg'))).toHaveLength(2);
+    expect([model(steady), model(flaky)]).toEqual(['bria+glass3', 'bria+glass3']);
+  }, 30000);
+
+  it('are not waited for again in that second try, when the same ones still fail', async () => {
+    const jpeg = await photo();
+    const steady = await store('steadier', jpeg, false);
+    // checked first: the most popular
+    mem.prepare('UPDATE catalog SET votes = 99 WHERE id = ?').run(steady);
+    for (let i = 0; i < 10; i++) await store(`gone${i}`, jpeg, false);
+    global.fetch = (async (url: string) => {
+      requested.push(String(url));
+      return String(url).includes('gone')
+        ? { ok: false, url: String(url), headers: new Headers() }
+        : { ok: true, url: String(url), headers: new Headers({ 'content-type': 'image/jpeg' }), arrayBuffer: async () => jpeg };
+    }) as unknown as typeof fetch;
+    let pauses = 0;
+    const realTimeout = global.setTimeout;
+    global.setTimeout = ((fn: () => void, ms?: number) => { if (ms === 60000) pauses++; return realTimeout(fn, 0); }) as unknown as typeof setTimeout;
+    try {
+      await service.recheckGlass(0, 60000);
+    } finally {
+      global.setTimeout = realTimeout;
+    }
+    // One that works, then ten that do not: a pause after the fifth and after the tenth.
+    // Then the ten once more, straight through
+    expect(pauses).toBe(2);
+    expect(requested).toHaveLength(21);
+    expect(model(steady)).toBe('bria+glass3');
   }, 30000);
 
   it('are left as they are while the worker gives no answer: nothing is marked unchanged unseen', async () => {
@@ -704,7 +747,7 @@ describe('cut-outs made before the glass repair restored missing pieces', () => 
     worker.down = true;
     const id = await store('noworker', jpeg, true);
     await service.recheckGlass(0);
-    expect(model(id)).toBe('bria+glass');
+    expect(model(id)).toBe('bria+glass2');
     expect(catalog.imageJobQueued(id)).toBe(false);
   }, 30000);
 
@@ -731,13 +774,13 @@ describe('cut-outs made before the glass repair restored missing pieces', () => 
     const recoloured = await store('recoloured', jpeg, false);
     serve(await sharp({ create: { width: SIZE, height: SIZE, channels: 3, background: '#203040' } }).jpeg().toBuffer());
     await service.recheckGlass(0);
-    expect(model(recoloured)).toBe('bria+glass');
+    expect(model(recoloured)).toBe('bria+glass2');
     expect(catalog.imageJobQueued(recoloured)).toBe(false);
     // ...or one of another shape
     const reshaped = await store('reshaped', jpeg, false);
     serve(await photo(SIZE * 2));
     await service.recheckGlass(0);
-    expect(model(reshaped)).toBe('bria+glass');
+    expect(model(reshaped)).toBe('bria+glass2');
     expect(catalog.imageJobQueued(reshaped)).toBe(false);
   }, 30000);
 });
@@ -884,7 +927,7 @@ describe('images made to order', () => {
     for (let y = 40; y < 360; y++) for (let x = 100; x < 200; x++) rgba.set([200, 30, 30, 255], (y * 400 + x) * 4);
     const webp = await sharp(rgba, { raw: { width: 400, height: 400, channels: 4 } }).webp({ lossless: true }).toBuffer();
     for (const width of [240, 720, 1440]) catalog.setImage(id, width, 'image/webp', webp);
-    catalog.setImageMeta(id, { x: 0.25, y: 0.1, w: 0.25, h: 0.8 }, 'bria+glass2', 'first', 0.313);
+    catalog.setImageMeta(id, { x: 0.25, y: 0.1, w: 0.25, h: 0.8 }, 'bria+glass3', 'first', 0.313);
 
     const variant = { width: 240, trim: true, pad: 0, bg: null, format: 'webp' as const };
     const first = await service.imageVariant(id, variant);
@@ -909,7 +952,7 @@ describe('images made to order', () => {
     const id = catalog.upsertItem({ path: 'Creed/no-aspect', mediaKey: 'bb22c2', image: 'perfumes/bb/bb22c2_no-aspect-creed_1200.jpg', name: 'No Aspect', brand: 'Creed', variant: null, year: 2020, gender: null, rating: 8, votes: 10 });
     const webp = await sharp({ create: { width: 300, height: 400, channels: 4, background: { r: 0, g: 0, b: 0, alpha: 1 } } }).webp().toBuffer();
     catalog.setImage(id, 240, 'image/webp', webp);
-    catalog.setImageMeta(id, { x: 0.25, y: 0, w: 0.5, h: 1 }, 'bria+glass2', 'first');
+    catalog.setImageMeta(id, { x: 0.25, y: 0, w: 0.5, h: 1 }, 'bria+glass3', 'first');
     expect(catalog.getImageMeta(id)?.aspect).toBeNull();
     await service.backfillImageAspect();
     // half of 300 wide, all of 400 tall

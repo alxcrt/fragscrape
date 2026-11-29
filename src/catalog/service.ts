@@ -729,14 +729,14 @@ const PRIORITY = { viewed: 2, prefetch: 1, upgrade: 0, idle: -1 } as const;
  * Stored cut-outs made another way get re-rendered.
  */
 function renderId(): string {
-  return maskNeedsRefine() ? modelId() : `${modelId()}+glass2`;
+  return maskNeedsRefine() ? modelId() : `${modelId()}+glass3`;
 }
 
 /**
  * The recipe before this one. Nearly all of its cut-outs come out the same today, so they
  * stay current until each has been checked against its photo (recheckGlass).
  */
-const EARLIER_RECIPE = `${modelId()}+glass`;
+const EARLIER_RECIPE = `${modelId()}+glass2`;
 /** A cut-out that the check found would come out differently: rendered again when its turn comes. */
 const STALE = 'stale';
 
@@ -1003,7 +1003,9 @@ function migrateInt8Renders(): void {
   if (done) logger.info('Queued INT8 cut-outs for a full-precision re-render');
 }
 
-const RECHECK_GAP_MS = 400;
+const RECHECK_GAP_MS = 700;
+/** Before what could not be checked is tried once more at the end of a pass */
+const RECHECK_RETRY_MS = 60 * 1000;
 /** After this many cut-outs in a row that could not be checked, the photo host or the worker is down... */
 const RECHECK_FAILURES = 5;
 /** ...and the check waits this long, this many times, before it leaves the rest for the next start */
@@ -1058,13 +1060,14 @@ async function recheckOne(id: number): Promise<'same' | 'changed' | 'unknown'> {
 let rechecking = false;
 
 /**
- * Cut-outs made before the glass repair learned to restore missing pieces of glass and
- * the inside of heavy bases: check each one's stored mask against its photo, and render
- * again only those the repair now changes (68 of 4,416 when it was written). The rest
- * are marked as current. One photo download per cut-out, the most popular perfumes
- * first, spaced out. A cut-out whose photo cannot be had stays as it is and is tried
- * again after the next start; when nothing can be checked (the photo host or the worker
- * is down) the check waits instead of running through the catalog.
+ * Cut-outs made by the glass repair as it was before its last change: check each one's
+ * stored mask against its photo, and render again only those the repair now changes (a
+ * few dozen of some 4,800 each time so far). The rest are marked as current. One photo
+ * download per cut-out, the most popular perfumes first, spaced out. What could not be
+ * checked in passing (a download refused, the worker busy) is tried once more at the end;
+ * a cut-out whose photo cannot be had stays as it is and is tried again after the next
+ * start. When nothing can be checked (the photo host or the worker is down) the check
+ * waits instead of running through the catalog.
  */
 export async function recheckGlass(gapMs = RECHECK_GAP_MS, pauseMs = RECHECK_PAUSE_MS): Promise<void> {
   if (maskNeedsRefine() || rechecking) return;
@@ -1078,35 +1081,49 @@ export async function recheckGlass(gapMs = RECHECK_GAP_MS, pauseMs = RECHECK_PAU
     if (!rows.length) return;
     const mark = db.prepare('UPDATE image_meta SET model = ? WHERE id = ? AND model = ?');
     const wait = (ms: number) => new Promise((r) => setTimeout(r, ms).unref());
-    let same = 0, changed = 0, unknown = 0, failures = 0, pauses = 0;
-    for (const { id } of rows) {
-      const verdict = await recheckOne(id).catch((err) => {
-        logger.warn(`Glass check of image ${id} failed: ${(err as Error).message}`);
-        return 'unknown' as const;
-      });
-      if (verdict === 'unknown') {
-        unknown++;
-        if (++failures >= RECHECK_FAILURES) {
-          if (++pauses > RECHECK_PAUSES) {
-            logger.warn('Glass repair: the stored cut-outs still cannot be checked; the rest waits for the next start');
-            break;
+    let same = 0, changed = 0;
+    /** One round over `ids`: those that could not be checked, or null when the round was given up. */
+    const round = async (ids: number[], patient: boolean): Promise<number[] | null> => {
+      const unknown: number[] = [];
+      let failures = 0, pauses = 0;
+      for (const id of ids) {
+        const verdict = await recheckOne(id).catch((err) => {
+          logger.warn(`Glass check of image ${id} failed: ${(err as Error).message}`);
+          return 'unknown' as const;
+        });
+        if (verdict === 'unknown') {
+          unknown.push(id);
+          if (patient && ++failures >= RECHECK_FAILURES) {
+            if (++pauses > RECHECK_PAUSES) {
+              logger.warn('Glass repair: the stored cut-outs still cannot be checked; the rest waits for the next start');
+              return null;
+            }
+            failures = 0;
+            await wait(pauseMs);
           }
+        } else {
           failures = 0;
-          await wait(pauseMs);
+          // Marked only if it still has the earlier recipe: it may have been rendered anew meanwhile
+          const marked = mark.run(verdict === 'same' ? renderId() : STALE, id, EARLIER_RECIPE).changes > 0;
+          if (verdict === 'same') same++;
+          else if (marked) {
+            enqueueImage(id, 'upgrade');
+            changed++;
+          }
         }
-      } else {
-        failures = 0;
-        // Marked only if it still has the earlier recipe: it may have been rendered anew meanwhile
-        const marked = mark.run(verdict === 'same' ? renderId() : STALE, id, EARLIER_RECIPE).changes > 0;
-        if (verdict === 'same') same++;
-        else if (marked) {
-          enqueueImage(id, 'upgrade');
-          changed++;
-        }
+        if (gapMs > 0) await wait(gapMs);
       }
-      if (gapMs > 0) await wait(gapMs);
+      return unknown;
+    };
+    let unknown = await round(rows.map((r) => r.id), true);
+    // Once more for what failed in passing. Not when nothing at all could be checked: then
+    // the photo host or the worker is down, and asking again changes nothing
+    if (unknown?.length && same + changed > 0) {
+      if (gapMs > 0) await wait(RECHECK_RETRY_MS);
+      unknown = await round(unknown, false);
     }
-    logger.info(`Glass repair: of ${rows.length} stored cut-outs, ${same} are unchanged, ${changed} are queued for a re-render, ${unknown} could not be checked`);
+    const left = unknown ? `${unknown.length} could not be checked${unknown.length ? ` (${unknown.slice(0, 20).join(', ')}${unknown.length > 20 ? ', ...' : ''})` : ''}` : 'the rest could not be checked';
+    logger.info(`Glass repair: of ${rows.length} stored cut-outs, ${same} are unchanged, ${changed} are queued for a re-render, ${left}`);
   } finally {
     rechecking = false;
   }
