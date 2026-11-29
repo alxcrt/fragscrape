@@ -413,6 +413,7 @@ A fast, source-neutral API backed by a local SQLite catalog that grows with ever
 | `GET /api/brands/{name}` | Perfumes by brand |
 | `GET /api/rankings?category=` | Top-rated perfumes |
 | `GET /api/perfumes?ids=` | Up to 50 perfumes at once, with image state |
+| `GET /api/stats` | How many perfumes and brands there are, per year, with shares of notes, wearers and countries |
 | `GET /images/{id}.webp?size=small\|large\|xl` | Optimised WebP images (public, cached) |
 
 Answers come from the local catalog first; only missing data is fetched live (plain HTTP, browser fallback),
@@ -526,7 +527,32 @@ results to the browser. Never ship the API key in client-side code. Images under
 - While an image is pending, the trimmed URL serves the plain photo cropped to the
   product, so the frame changes little when the cut-out arrives.
 
-### 6. Limits and errors
+### 6. How many perfumes there are
+- `GET /api/stats` answers at once from counts that are read once a day. `world.perfumes`
+  is the number of perfumes listed (every concentration and flanker counts once),
+  `world.brands` the number of brands, and `world.asOf` the day they were read. Every
+  figure is a lower bound: at least that many are listed. Show them rounded and dated
+  ("about 240,000 perfumes, November 2026").
+- `world.growth` is the last complete year: the `perfumes` released in it and the same
+  `perDay`. `world.years` gives the perfumes of every release year, newest first (a
+  decade is a sum of ten of them).
+- The sums apps usually want:
+  - a collection of *n* perfumes is 1 in `world.perfumes / n` (reads better than a
+    tiny percentage);
+  - one new perfume a day takes `world.perfumes / 365` years to smell them all;
+  - at fewer than `world.growth.perDay` a day, nobody ever catches up.
+- `world.gender`, `world.notes` and `world.countries` are shares between 0 and 1: who
+  perfumes are made for, how many list a note (the 100 most frequent), and where
+  their brand is from. `world.perfumers` counts the perfumes of the 100 perfumers with
+  the most. Set them beside the same share in a user's collection ("vanilla is in 25%
+  of all perfumes and 60% of yours"); compare names ignoring case.
+- `catalog` is what this service holds itself: it grows with every search and is not
+  the number of perfumes that exist.
+- `world` is `null` only on a new installation, before the first reading; `brands`,
+  `growth` and `gender` can be `null`, and the lists empty, while a part of the counts
+  could not be read yet.
+
+### 7. Limits and errors
 - Errors are `{ success: false, code, error }` with a stable `code`:
   `invalid_request` (400), `unauthorized` (401), `not_found` (404),
   `rate_limited` (429: back off and retry), `unavailable` (503),
@@ -542,11 +568,15 @@ results to the browser. Never ship the API key in client-side code. Images under
 - An image request that starts new work is limited per visitor (300 a minute, far
   above a real page); stored images are never limited.
 
-### 7. Compatibility and changelog
+### 8. Compatibility and changelog
 Changes only **add** fields or endpoints; existing ones keep working, so apps don't
 need updating for each release. A breaking change would bump the major version
 (`info.version` here, `apiVersion` in `/health`) and be announced.
 
+- **2.6.0**: `GET /api/stats`: how many perfumes and brands there are, how many come
+  out per year and per day, the perfumes of every release year, and the shares of
+  wearers, notes and countries, with the most prolific perfumers; plus what this
+  service holds itself.
 - **2.5.1**: perfumes that nobody has rated, described or photographed yet have
   details too (they answered with an error before), and a perfume without a photo of
   its own never gets one of another perfume of the same house.

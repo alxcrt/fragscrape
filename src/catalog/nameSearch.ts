@@ -207,14 +207,7 @@ async function ask(query: string, urgency: Urgency): Promise<Hit[] | null> {
   try {
     res = await upstream.get(`${ORIGIN}/1/indexes/*/queries`, urgency, {
       timeoutSeconds: INDEX_TIMEOUT_SECONDS,
-      headers: {
-        'X-Algolia-Application-Id': APP,
-        'X-Algolia-API-Key': key,
-        'Content-Type': 'application/json',
-        Accept: 'application/json',
-        Origin: 'https://www.fragrantica.com',
-        Referer: 'https://www.fragrantica.com/',
-      },
+      headers: indexHeaders(key),
       body: JSON.stringify({
         requests: [{
           indexName: INDEX, query, hitsPerPage: HITS,
@@ -254,4 +247,33 @@ async function ask(query: string, urgency: Urgency): Promise<Hit[] | null> {
   `).run(query, JSON.stringify(hits));
   rawDb().prepare("DELETE FROM name_search WHERE fetched_at < datetime('now', '-30 days')").run();
   return hits;
+}
+
+function indexHeaders(key: string): Record<string, string> {
+  return {
+    'X-Algolia-Application-Id': APP,
+    'X-Algolia-API-Key': key,
+    'Content-Type': 'application/json',
+    Accept: 'application/json',
+    Origin: 'https://www.fragrantica.com',
+    Referer: 'https://www.fragrantica.com/',
+  };
+}
+
+/**
+ * Questions to the index other than a name search (stats.ts counts the perfumes with it).
+ * The answer as text; null when the index was not asked (switched off, resting, pace limit
+ * reached, or no key). An answer other than "OK" is an error.
+ */
+export async function askIndex(questions: Array<Record<string, unknown>>, urgency: Urgency): Promise<string | null> {
+  if (switchedOff() || now() < stateNumber('off_until') || !upstream.budgetLeft(urgency)) return null;
+  const key = await searchKey();
+  if (!key) return null;
+  const res = await upstream.get(`${ORIGIN}/1/indexes/*/queries`, urgency, {
+    timeoutSeconds: INDEX_TIMEOUT_SECONDS,
+    headers: indexHeaders(key),
+    body: JSON.stringify({ requests: questions.map((question) => ({ indexName: INDEX, attributesToHighlight: [], ...question })) }),
+  });
+  if (res.status !== 200) throw new Error(`the index answered ${res.status}`);
+  return res.body;
 }

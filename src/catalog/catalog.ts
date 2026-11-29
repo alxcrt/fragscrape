@@ -129,6 +129,16 @@ export function initCatalog(): void {
   // Columns added while this was in development (a database from then keeps the older shape)
   try { db.exec('ALTER TABLE second_brand ADD COLUMN failed INTEGER NOT NULL DEFAULT 0'); } catch { /* exists */ }
   try { db.exec('ALTER TABLE second_link ADD COLUMN photo_tried_at DATETIME'); } catch { /* exists */ }
+  // How many perfumes each source lists (stats.ts): its last counts, when they were read,
+  // and when a reading last failed
+  db.exec(`
+    CREATE TABLE IF NOT EXISTS source_counts (
+      source TEXT PRIMARY KEY,
+      data TEXT,
+      fetched_at INTEGER,
+      tried_at INTEGER NOT NULL DEFAULT 0
+    );
+  `);
   // Request log and circuit-breaker state per data source (upstream.ts)
   db.exec(`
     CREATE TABLE IF NOT EXISTS upstream_requests (source TEXT NOT NULL, at INTEGER NOT NULL);
