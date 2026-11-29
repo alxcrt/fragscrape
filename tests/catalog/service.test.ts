@@ -510,6 +510,56 @@ describe('cut-outs made before the glass repair restored missing pieces', () => 
   }, 30000);
 });
 
+describe('a perfume without a photo of its own', () => {
+  const { transport } = require('../../src/catalog/upstream');
+  const service = require('../../src/catalog/service');
+  const second = require('../../src/catalog/second');
+  const realGet = transport.get, realDetailFor = second.detailFor;
+  let asked: string[];
+  // As the first source serves it: a placeholder where the photo would be, and further down
+  // the photos of other perfumes of the house
+  const page = (name: string, more = '') => `<html><head><title>${name} by Rimmel » Reviews & Perfume Facts</title></head><body>
+    <div class="p_image_wrapper"><div id="p_image_holder_no_imagery" class="text-center">
+      <img src="https://www.parfumo.com/assets/images/perfume_bottle/480.png" alt="${name} by Rimmel" class="p-main-img" fetchpriority="high" itemprop="image">
+    </div></div>
+    <h1 class="p_name_h1" itemprop="name">${name} <span itemprop="brand" itemscope itemtype="https://schema.org/Brand"><span class="p_brand_name nobold"><a href="https://www.parfumo.com/Perfumes/Rimmel_Eugene_Rimmel" itemprop="url"><span itemprop="name">Rimmel</span></a> <a href="https://www.parfumo.com/Release_Years/1866"><span class="label_a">1866</span></a></span></span></h1>
+    <div class="p_details_desc"><span itemprop="description">A perfume by Rimmel for women, released in 1866. It appears to have been discontinued.</span></div>
+    ${more}
+    <h2>Popular by Rimmel</h2>
+    <div class="pgrid pgrid-tiny"><a href="https://www.parfumo.com/Perfumes/Rimmel_Eugene_Rimmel/Eau_de_Tabac" class="col"><img src="https://media.parfumo.com/perfumes/fc/fcfea1-eau-de-tabac-rimmel_1200.jpg?width=140&aspect_ratio=1:1" alt="Eau de Tabac by Rimmel" loading="lazy"></a></div>
+    </body></html>`;
+  const rated = '<div itemprop="aggregateRating" itemscope itemtype="https://schema.org/AggregateRating"><span itemprop="ratingValue">7.4</span> <span itemprop="ratingCount">12 Ratings</span></div>';
+  const entry = (name: string) => catalog.upsertItem({
+    path: `Rimmel_Eugene_Rimmel/${name}`, mediaKey: null, image: null, name, brand: 'Rimmel', variant: null, year: 1866, gender: 'female', rating: null, votes: null,
+  });
+  beforeEach(() => {
+    asked = []; saved.length = 0; service.forgetFakePages(); second.detailFor = async () => null;
+    // The request budget is shared: no test here depends on what the tests before it used up
+    for (const table of ['upstream_requests', 'upstream_state']) mem.prepare(`DELETE FROM ${table}`).run();
+    transport.get = async (url: string) => { asked.push(url); return { status: 200, body: page(url.split('/').pop()!, url.endsWith('Rated') ? rated : ''), redirect: '' }; };
+  });
+  afterEach(() => { transport.get = realGet; second.detailFor = realDetailFor; service.forgetFakePages(); });
+
+  it('has its page stored even when nobody rated or described it yet', async () => {
+    const id = entry('Tilia');
+    const detail = await service.detail(id, 'https://h');
+    expect(saved).toHaveLength(1);
+    expect(saved[0]).toMatchObject({ name: 'Tilia', brand: 'Rimmel', imageUrl: undefined });
+    expect(detail).toMatchObject({ name: 'Tilia', brand: 'Rimmel', imageStatus: 'none', description: expect.stringContaining('released in 1866') });
+    // ...and it is not taken for another perfume's page: asked once, nothing paused
+    expect(asked.filter((u) => u.endsWith('/Tilia'))).toHaveLength(1);
+    await service.detail(entry('Malvetta'), 'https://h');
+    expect(saved).toHaveLength(2);
+  });
+
+  it('never gets the photo of another perfume of the house from further down its page', async () => {
+    const id = entry('Rated');
+    await service.detail(id, 'https://h');
+    expect(saved[0]).toMatchObject({ name: 'Rated', rating: 7.4, imageUrl: undefined });
+    expect(catalog.getById(id)).toMatchObject({ image: null, media_key: null });
+  });
+});
+
 describe('a page that is another perfume\'s under this perfume\'s name', () => {
   const { transport } = require('../../src/catalog/upstream');
   const service = require('../../src/catalog/service');
@@ -521,7 +571,10 @@ describe('a page that is another perfume\'s under this perfume\'s name', () => {
     <a class="p_img"><img class="p-main-img" itemprop="image" src="https://media.parfumo.com/perfumes/${photo}?width=720&aspect_ratio=1:1"></a>
     </div></body></html>`;
   const answer = (html: string) => { transport.get = async (url: string) => { asked.push(url); return { status: 200, body: html, redirect: '' }; }; };
-  beforeEach(() => { asked = []; saved.length = 0; service.forgetFakePages(); second.detailFor = async () => null; });
+  beforeEach(() => {
+    asked = []; saved.length = 0; service.forgetFakePages(); second.detailFor = async () => null;
+    for (const table of ['upstream_requests', 'upstream_state']) mem.prepare(`DELETE FROM ${table}`).run();
+  });
   afterEach(() => { transport.get = realGet; second.detailFor = realDetailFor; service.forgetFakePages(); });
   /** Each with a photo of its own: entries are found again by the key in the photo's file name. */
   const entry = (name: string, key: string) => catalog.upsertItem({

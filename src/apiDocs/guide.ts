@@ -2,7 +2,7 @@
  * Integration guide shown at the top of /docs (Markdown) and mirrored in the README.
  */
 /** Bumped on every API change; the major number only for breaking changes. */
-export const API_VERSION = '2.5.0';
+export const API_VERSION = '2.5.1';
 
 export const integrationGuide = `
 ## Integration guide
@@ -121,6 +121,9 @@ Changes only **add** fields or endpoints; existing ones keep working, so apps do
 need updating for each release. A breaking change would bump the major version
 (\`info.version\` here, \`apiVersion\` in \`/health\`) and be announced.
 
+- **2.5.1**: perfumes that nobody has rated, described or photographed yet have
+  details too (they answered with an error before), and a perfume without a photo of
+  its own never gets one of another perfume of the same house.
 - **2.5.0**: images without the empty space: \`imageTrimmed\`, \`imageTrimmedLarge\`,
   \`imageTrimmedXl\` and \`imageAspect\`; any image URL takes \`w\`, \`fit=trim\`,
   \`pad\` and \`bg\`, and the extensions \`.avif\`, \`.png\` and \`.jpg\` beside

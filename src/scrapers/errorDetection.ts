@@ -45,9 +45,11 @@ export function detectErrorPage($: cheerio.CheerioAPI, url: string): void {
   const hasRating = $('[itemtype="https://schema.org/AggregateRating"]').length > 0;
   const hasNotes = $('.notes_list').length > 0;
   const hasAccords = $('.s-circle-container').length > 0;
+  // A perfume nobody rated or described yet has none of the above, only its heading
+  const hasName = $('h1.p_name_h1').length > 0;
 
-  if (!hasProduct && !hasRating && !hasNotes && !hasAccords) {
+  if (!hasProduct && !hasRating && !hasNotes && !hasAccords && !hasName) {
     logger.warn(`No Parfumo content markers found at ${url} — likely an error or empty page`);
-    throw new ErrorPageError('No Parfumo content markers found (no product, rating, notes, or accords)', url);
+    throw new ErrorPageError('No Parfumo content markers found (no product, rating, notes, accords, or perfume heading)', url);
   }
 }
