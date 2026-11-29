@@ -13,7 +13,7 @@ import { matteInWorker, sealInWorker } from './imageWorkerClient';
 import type { CatalogRow } from './catalog';
 import { rank, scoreCandidate, MatchMode } from './matcher';
 import * as nameSearch from './nameSearch';
-import { identityTokens, normalizeText, searchPhrase, tokenize, tokenWeight } from './normalize';
+import { identityTokens, normalizeText, searchPhrase, tokenize, tokenWeight, photoBelongs } from './normalize';
 import {
   ListingItem, searchSource, rankingSource, brandSource, parseSimilar, parseDetailExtras, fetchHtml,
   perfumeUrl, imagePathFromSrc, imageUrl, mediaKeyFromSrc, upstream as firstSource,
@@ -293,6 +293,13 @@ async function fetchDetail(row: CatalogRow, urgency: Urgency = 'waiting'): Promi
   const html = await fetchHtml(url, 'p_name_h1', urgency);
   if (!html) throw new NotFoundError(`Perfume ${row.id}`);
   const perfume = parfumoScraper.parseDetailsHtml(html, url);
+  // The page's main photo is taken only when its file name says it is this perfume's: the
+  // source sometimes shows another perfume's photo there (photoBelongs)
+  const own = photoBelongs(imagePathFromSrc(perfume.imageUrl), { path, name: row.name, brand: row.brand }) === 'yes';
+  if (!own) {
+    if (perfume.imageUrl) logger.warn(`Perfume ${row.id} (${path}): the page's main photo is another perfume's (${perfume.imageUrl.split('/').pop()?.split('?')[0]}); not taken`);
+    perfume.imageUrl = undefined;
+  }
   // Without a pyramid on the page, the note levels are estimated from how prominent each note is
   catalog.setNotesEstimated(row.id, !/data-nt="[tmhb]"/.test(html) && /data-nt="n"/.test(html));
   const extras = parseDetailExtras(html);
@@ -303,7 +310,7 @@ async function fetchDetail(row: CatalogRow, urgency: Urgency = 'waiting'): Promi
   const simRows = catalog.upsertItems(sims);
   catalog.setSimilar(row.id, simRows.map((r, i) => ({ id: r.id, ...(sims[i]?.similarity !== undefined ? { similarity: sims[i].similarity } : {}) })));
   catalog.upsertItem({
-    path, mediaKey: row.path ? mediaKeyFromSrc(perfume.imageUrl) : row.media_key, image: imagePathFromSrc(perfume.imageUrl),
+    path, mediaKey: !own ? null : row.path ? mediaKeyFromSrc(perfume.imageUrl) : row.media_key, image: own ? imagePathFromSrc(perfume.imageUrl) : null,
     name: row.name, brand: row.brand, variant: row.variant, year: perfume.year ?? row.year,
     gender: perfume.gender ?? row.gender, rating: perfume.rating ?? row.rating, votes: perfume.totalRatings ?? row.votes,
   } as ListingItem);
@@ -452,6 +459,8 @@ async function download(url: string): Promise<Buffer | null> {
 async function pickPhoto(row: CatalogRow): Promise<Original | null> {
   if (!row.image) return null;
   const first = async (): Promise<Original | null> => {
+    // Never another perfume's bottle: an address stored before photos were checked may be one
+    if (photoBelongs(row.image, row) === 'no') return null;
     const body = await download(imageUrl(row.image!, 1200));
     return body ? { body, source: 'first' } : null;
   };
@@ -796,7 +805,7 @@ async function recheckOne(id: number): Promise<'same' | 'changed' | 'unknown'> {
   // The photo this cut-out was made from, and only that one: no photo is chosen here
   const row = catalog.getById(id);
   const sid = second.linked(id)?.sid;
-  const url = meta.source === 'second' ? (sid ? second.photoUrl(sid) : null) : row?.image ? imageUrl(row.image, 1200) : null;
+  const url = meta.source === 'second' ? (sid ? second.photoUrl(sid) : null) : row?.image && photoBelongs(row.image, row) !== 'no' ? imageUrl(row.image, 1200) : null;
   const body = url ? await download(url) : null;
   if (!body) return 'unknown';
   const { data, info } = await sharp(stored.data).ensureAlpha().raw().toBuffer({ resolveWithObject: true });

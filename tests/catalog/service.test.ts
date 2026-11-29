@@ -50,7 +50,7 @@ describe('opaqueBounds', () => {
 describe('toItem image state', () => {
   const base = { path: null, mediaKey: null, name: 'Aventus', brand: 'Creed', variant: null, year: 2010, gender: null, rating: null, votes: null };
   it('reports pending, ready and none', () => {
-    const withImage = catalog.upsertItem({ ...base, path: 'Creed/aventus', image: 'perfumes/66/66dd48_x.jpg' });
+    const withImage = catalog.upsertItem({ ...base, path: 'Creed/aventus', image: 'perfumes/66/66dd48_aventus-creed_1200.jpg' });
     const noImage = catalog.upsertItem({ ...base, path: 'Creed/none', name: 'Ghost', image: null });
     expect(toItem(catalog.getById(withImage)!, 'https://h')).toMatchObject({ imageStatus: 'pending', imageVersion: IMAGE_VERSION, image: expect.stringContaining('&pending=1') });
     expect(toItem(catalog.getById(noImage)!, 'https://h')).toMatchObject({ imageStatus: 'none' });
@@ -294,7 +294,7 @@ describe('photos that do not download', () => {
 
   it('end the queue run instead of spinning: the job gives up and is not queued again', async () => {
     global.fetch = (async (url: string) => { requested.push(String(url)); throw new Error('network down'); }) as unknown as typeof fetch;
-    const id = catalog.upsertItem({ path: 'Gone/photo', mediaKey: 'dddddd', image: 'perfumes/dd/dddddd_x.jpg', name: 'No Photo', brand: 'Gone', variant: null, year: 2020, gender: null, rating: 9, votes: 5000000 });
+    const id = catalog.upsertItem({ path: 'Gone/photo', mediaKey: 'dddddd', image: 'perfumes/dd/dddddd_no-photo-gone_1200.jpg', name: 'No Photo', brand: 'Gone', variant: null, year: 2020, gender: null, rating: 9, votes: 5000000 });
     // With nothing requested, the idle pass picks the most popular perfumes without a cut-out: this one first
     await service.drainImages();
     expect(mem.prepare('SELECT attempts FROM image_jobs WHERE id = ?').get(id)).toEqual({ attempts: 3 });
@@ -312,7 +312,7 @@ describe('photos that do not download', () => {
   it('fall back to the other photo and reopen the choice, so the cut-out is not rendered over and over', async () => {
     const jpeg = await photo();
     global.fetch = (async (url: string) => { requested.push(String(url)); return respond(String(url).includes('/o.77.jpg') ? null : jpeg, String(url)); }) as unknown as typeof fetch;
-    const id = catalog.upsertItem({ path: 'Le_Labo/fallback', mediaKey: 'eeeeee', image: 'perfumes/ee/eeeeee_x.jpg', name: 'Fallback', brand: 'Le Labo', variant: null, year: 2019, gender: null, rating: 8, votes: 10 });
+    const id = catalog.upsertItem({ path: 'Le_Labo/fallback', mediaKey: 'eeeeee', image: 'perfumes/ee/eeeeee_fallback-le-labo_1200.jpg', name: 'Fallback', brand: 'Le Labo', variant: null, year: 2019, gender: null, rating: 8, votes: 10 });
     mem.prepare('INSERT INTO second_link (id, sid, path, photo) VALUES (?, 77, ?, 1)').run(id, '/perfume/Le-Labo/Fallback-77.html');
     const img = await service.image(id, 'small');
     expect(img).toMatchObject({ final: false, type: 'image/webp' });
@@ -326,7 +326,7 @@ describe('photos that do not download', () => {
   }, 20000);
 
   it('count as work for the limiter when the asked size is not stored, even if another size is', () => {
-    const id = catalog.upsertItem({ path: 'Le_Labo/sizes', mediaKey: 'abab12', image: 'perfumes/ab/abab12_x.jpg', name: 'Sizes', brand: 'Le Labo', variant: null, year: 2019, gender: null, rating: 8, votes: 10 });
+    const id = catalog.upsertItem({ path: 'Le_Labo/sizes', mediaKey: 'abab12', image: 'perfumes/ab/abab12_sizes-le-labo_1200.jpg', name: 'Sizes', brand: 'Le Labo', variant: null, year: 2019, gender: null, rating: 8, votes: 10 });
     expect(service.imageStored(id, 'small')).toBe(false);
     mem.prepare("INSERT INTO image_cache_v4 (id, width, type, data) VALUES (?, 240, 'image/webp', x'00')").run(id);
     mem.prepare("INSERT INTO image_meta (id, bounds, model, source) VALUES (?, NULL, 'bria+glass2', 'first')").run(id);
@@ -335,10 +335,20 @@ describe('photos that do not download', () => {
     expect(service.imageStored(id, 'xl')).toBe(false);
   });
 
+  it('are not even asked for when the stored address is another perfume\'s photo', async () => {
+    const jpeg = await photo();
+    global.fetch = (async (url: string) => { requested.push(String(url)); return respond(jpeg, String(url)); }) as unknown as typeof fetch;
+    const id = catalog.upsertItem({ path: 'Creed/wrong-address', mediaKey: null, image: null, name: 'Wrong Address', brand: 'Creed', variant: null, year: 2010, gender: null, rating: 8, votes: 10 });
+    // stored before photos were checked against the perfume
+    mem.prepare("UPDATE catalog SET media_key = '0d9e6c', image = 'perfumes/0d/0d9e6c-ippi-patchouli-essence-de-parfum-carrement-belle_1200.jpg' WHERE id = ?").run(id);
+    expect(await service.image(id, 'small')).toBeNull();
+    expect(requested).toHaveLength(0);
+  }, 20000);
+
   it('are refused when the photo host redirects to another host', async () => {
     const jpeg = await photo();
     global.fetch = (async (url: string) => { requested.push(String(url)); return respond(jpeg, 'https://elsewhere.example/x.jpg'); }) as unknown as typeof fetch;
-    const id = catalog.upsertItem({ path: 'Le_Labo/redirected', mediaKey: 'ffffff', image: 'perfumes/ff/ffffff_x.jpg', name: 'Redirected', brand: 'Le Labo', variant: null, year: 2019, gender: null, rating: 8, votes: 10 });
+    const id = catalog.upsertItem({ path: 'Le_Labo/redirected', mediaKey: 'ffffff', image: 'perfumes/ff/ffffff_redirected-le-labo_1200.jpg', name: 'Redirected', brand: 'Le Labo', variant: null, year: 2019, gender: null, rating: 8, votes: 10 });
     expect(await service.image(id, 'small')).toBeNull();
   }, 20000);
 });

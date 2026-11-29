@@ -119,3 +119,47 @@ describe('upgrading a database from an earlier build of the second source', () =
     expect(columns('second_link')).toContain('photo_tried_at');
   });
 });
+
+describe('photos that are not the perfume\'s own', () => {
+  // The first source sometimes shows another perfume's photo as the main image of a page
+  const aventus = { ...base, path: 'Creed/own-photo', mediaKey: '66dd48', image: 'perfumes/66/66dd48_own-photo-creed_1200.jpg', name: 'Own Photo', brand: 'Creed' };
+  const decoy = { mediaKey: '0d9e6c', image: 'perfumes/0d/0d9e6c-ippi-patchouli-essence-de-parfum-carrement-belle_1200.jpg' };
+
+  it('do not replace an entry\'s photo or the key it is found by', () => {
+    const id = catalog.upsertItem(aventus);
+    expect(catalog.upsertItem({ ...aventus, ...decoy, votes: 9000 })).toBe(id);
+    expect(catalog.getById(id)).toMatchObject({ media_key: '66dd48', image: aventus.image, votes: 9000 });
+  });
+
+  it('are not stored with a new entry', () => {
+    const id = catalog.upsertItem({ ...base, path: 'Tom_Ford/No_Photo_Yet', name: 'No Photo Yet', brand: 'Tom Ford', ...decoy });
+    expect(catalog.getById(id)).toMatchObject({ media_key: null, image: null });
+    // ...and its own photo is taken when a listing brings it
+    catalog.upsertItem({ ...base, path: 'Tom_Ford/No_Photo_Yet', name: 'No Photo Yet', brand: 'Tom Ford', mediaKey: 'abc123', image: 'perfumes/ab/abc123-no-photo-yet-tom-ford_1200.jpg' });
+    expect(catalog.getById(id)).toMatchObject({ media_key: 'abc123', image: 'perfumes/ab/abc123-no-photo-yet-tom-ford_1200.jpg' });
+  });
+
+  it('do not turn the perfume they really show into another one', () => {
+    const real = catalog.upsertItem({ ...base, path: 'Carrement_Belle/ippi-patchouli', name: 'ippi patchouli', brand: 'Carrement Belle', ...decoy });
+    expect(catalog.getById(real)).toMatchObject({ media_key: '0d9e6c' });
+    // An entry without a path (from a strip of similar perfumes) is found by its photo's key:
+    // not when the photo is someone else's
+    const other = catalog.upsertItem({ ...base, name: 'Delina', brand: 'Parfums de Marly', ...decoy });
+    expect(other).not.toBe(real);
+    expect(catalog.getById(real)).toMatchObject({ name: 'ippi patchouli', brand: 'Carrement Belle', path: 'Carrement_Belle/ippi-patchouli' });
+    expect(catalog.getById(other)).toMatchObject({ name: 'Delina', media_key: null, image: null });
+  });
+
+  it('replace a photo that is someone else\'s, and a photo that only partly fits replaces none', () => {
+    // stored before photos were checked: another perfume's
+    const id = catalog.upsertItem({ ...base, path: 'Byredo/Fix_Me', name: 'Fix Me', brand: 'Byredo' });
+    mem.prepare("UPDATE catalog SET media_key = '48b07c', image = 'perfumes/48/48b07c-embrace-leighton-denny_1200.jpg' WHERE id = ?").run(id);
+    // the house is spelt differently in the file name: fits partly, and is better than a stranger's
+    catalog.upsertItem({ ...base, path: 'Byredo/Fix_Me', name: 'Fix Me', brand: 'Byredo', mediaKey: '111aaa', image: 'perfumes/11/111aaa-fix-me-old-house-name_1200.jpg' });
+    expect(catalog.getById(id)).toMatchObject({ media_key: '111aaa' });
+    // ...but it does not replace a photo that fits
+    catalog.upsertItem({ ...base, path: 'Byredo/Fix_Me', name: 'Fix Me', brand: 'Byredo', mediaKey: '222bbb', image: 'perfumes/22/222bbb-fix-me-byredo_1200.jpg' });
+    catalog.upsertItem({ ...base, path: 'Byredo/Fix_Me', name: 'Fix Me', brand: 'Byredo', mediaKey: '333ccc', image: 'perfumes/33/333ccc-something-else-byredo_1200.jpg' });
+    expect(catalog.getById(id)).toMatchObject({ media_key: '222bbb', image: 'perfumes/22/222bbb-fix-me-byredo_1200.jpg' });
+  });
+});

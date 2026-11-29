@@ -1,6 +1,6 @@
 import type Database from 'better-sqlite3';
 import database from '../database/database';
-import { normalizeText, tokenize, tokenWeight } from './normalize';
+import { normalizeText, photoBelongs, tokenize, tokenWeight } from './normalize';
 import type { ListingItem } from './source';
 
 export interface CatalogRow {
@@ -142,10 +142,30 @@ const searchText = (item: Pick<ListingItem, 'brand' | 'name' | 'variant'>) =>
  * Insert or update a perfume, matched by source path first, then image key.
  * Returns its id. Ids never change once handed out.
  */
-export function upsertItem(item: ListingItem): number {
-  const byPath = item.path ? db.prepare('SELECT id FROM catalog WHERE path = ?').get(item.path) as { id: number } | undefined : undefined;
-  const byMedia = item.mediaKey ? db.prepare('SELECT id FROM catalog WHERE media_key = ?').get(item.mediaKey) as { id: number } | undefined : undefined;
+/**
+ * The photo an entry may take from a listing or a page: only one whose file name belongs to
+ * the perfume (photoBelongs), and one that only partly fits never replaces another photo.
+ * A photo of another perfume would also bring that perfume's media key, by which entries
+ * are found again.
+ */
+function ownPhoto(item: ListingItem, held: { path: string | null; media_key: string | null; image: string | null } | undefined): Pick<ListingItem, 'image' | 'mediaKey'> {
+  const none = { image: null, mediaKey: null };
+  if (!item.image) return { image: null, mediaKey: item.mediaKey };
+  const perfume = { path: item.path ?? held?.path, name: item.name, brand: item.brand };
+  const fits = photoBelongs(item.image, perfume);
+  if (fits === 'no') return none;
+  if (fits === 'partly' && held?.image && held.media_key !== item.mediaKey && photoBelongs(held.image, perfume) !== 'no') return none;
+  return { image: item.image, mediaKey: item.mediaKey };
+}
+
+export function upsertItem(listed: ListingItem): number {
+  type Held = { id: number; path: string | null; media_key: string | null; image: string | null };
+  const byPath = listed.path ? db.prepare('SELECT id, path, media_key, image FROM catalog WHERE path = ?').get(listed.path) as Held | undefined : undefined;
+  // An entry is found by its photo only when that photo is the listed perfume's own
+  const key = listed.mediaKey && photoBelongs(listed.image, listed) !== 'no' ? listed.mediaKey : null;
+  const byMedia = key ? db.prepare('SELECT id, path, media_key, image FROM catalog WHERE media_key = ?').get(key) as Held | undefined : undefined;
   const target = byPath ?? byMedia;
+  const item = { ...listed, ...ownPhoto(listed, target) };
   if (target) {
     // Two rows can describe one perfume (one found by link, one by image); never merge ids
     const mediaKey = byMedia && byMedia.id !== target.id ? null : item.mediaKey;
