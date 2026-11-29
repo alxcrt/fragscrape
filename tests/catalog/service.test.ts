@@ -571,3 +571,46 @@ describe('a page that is another perfume\'s under this perfume\'s name', () => {
     expect(saved).toHaveLength(0);
   });
 });
+
+describe('images made to order', () => {
+  const sharp = require('sharp');
+  const service = require('../../src/catalog/service');
+
+  it('are cut from the stored cut-out by its recorded box, and listed with every perfume', async () => {
+    const id = catalog.upsertItem({ path: 'Creed/made-to-order', mediaKey: 'bb22c1', image: 'perfumes/bb/bb22c1_made-to-order-creed_1200.jpg', name: 'Made To Order', brand: 'Creed', variant: null, year: 2020, gender: null, rating: 8, votes: 10 });
+    const rgba = Buffer.alloc(400 * 400 * 4);
+    for (let y = 40; y < 360; y++) for (let x = 100; x < 200; x++) rgba.set([200, 30, 30, 255], (y * 400 + x) * 4);
+    const webp = await sharp(rgba, { raw: { width: 400, height: 400, channels: 4 } }).webp({ lossless: true }).toBuffer();
+    for (const width of [240, 720, 1440]) catalog.setImage(id, width, 'image/webp', webp);
+    catalog.setImageMeta(id, { x: 0.25, y: 0.1, w: 0.25, h: 0.8 }, 'bria+glass2', 'first', 0.313);
+
+    const variant = { width: 240, trim: true, pad: 0, bg: null, format: 'webp' as const };
+    const first = await service.imageVariant(id, variant);
+    expect(first).toMatchObject({ type: 'image/webp', final: true });
+    expect(await sharp(first.body).metadata()).toMatchObject({ width: 75, height: 240 });
+    // made once: kept in memory, and two requests at the same moment share the work
+    expect(service.imageVariantReady(id, variant)).toBe(true);
+    expect((await service.imageVariant(id, variant)).body).toBe(first.body);
+    const other = { ...variant, width: 96 };
+    expect(service.imageVariantReady(id, other)).toBe(false);
+    const [a, b] = await Promise.all([service.imageVariant(id, other), service.imageVariant(id, other)]);
+    expect(a.body).toBe(b.body);
+    expect(await service.imageVariant(999999, variant)).toBeNull();
+
+    const item = toItem(catalog.getById(id)!, 'https://h');
+    expect(item).toMatchObject({ imageStatus: 'ready', imageAspect: 0.313 });
+    expect(item.imageTrimmed).toMatch(/^https:\/\/h\/images\/\d+\.webp\?fit=trim&v=\d+&t=\d+$/);
+    expect(item.image).not.toContain('fit=trim');
+  });
+
+  it('record the trimmed proportions of cut-outs rendered before they were', async () => {
+    const id = catalog.upsertItem({ path: 'Creed/no-aspect', mediaKey: 'bb22c2', image: 'perfumes/bb/bb22c2_no-aspect-creed_1200.jpg', name: 'No Aspect', brand: 'Creed', variant: null, year: 2020, gender: null, rating: 8, votes: 10 });
+    const webp = await sharp({ create: { width: 300, height: 400, channels: 4, background: { r: 0, g: 0, b: 0, alpha: 1 } } }).webp().toBuffer();
+    catalog.setImage(id, 240, 'image/webp', webp);
+    catalog.setImageMeta(id, { x: 0.25, y: 0, w: 0.5, h: 1 }, 'bria+glass2', 'first');
+    expect(catalog.getImageMeta(id)?.aspect).toBeNull();
+    await service.backfillImageAspect();
+    // half of 300 wide, all of 400 tall
+    expect(catalog.getImageMeta(id)?.aspect).toBe(0.375);
+  });
+});

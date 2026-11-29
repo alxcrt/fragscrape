@@ -100,6 +100,8 @@ export function initCatalog(): void {
   try { db.exec('ALTER TABLE catalog ADD COLUMN similar TEXT'); } catch { /* exists */ }
   // Which photo a cut-out was made from: 'second' for the second source's photo
   try { db.exec('ALTER TABLE image_meta ADD COLUMN source TEXT'); } catch { /* exists */ }
+  // Width / height of the bottle's box in pixels: what a trimmed image's proportions are
+  try { db.exec('ALTER TABLE image_meta ADD COLUMN aspect REAL'); } catch { /* exists */ }
   // 1 when the first source lists notes without a pyramid and their levels are only estimated
   try { db.exec('ALTER TABLE catalog ADD COLUMN notes_estimated INTEGER'); } catch { /* exists */ }
   // Second source (second.ts): brand listings, links to its pages and its details
@@ -354,12 +356,21 @@ export function deleteFinalImages(id: number): void {
 
 export interface ImageBounds { x: number; y: number; w: number; h: number }
 
-export function setImageMeta(id: number, bounds: ImageBounds | null, model?: string, source?: string): void {
+export function setImageMeta(id: number, bounds: ImageBounds | null, model?: string, source?: string, aspect?: number | null): void {
   db.prepare(`
-    INSERT INTO image_meta (id, bounds, rendered_at, model, source) VALUES (?, ?, datetime('now'), ?, ?)
+    INSERT INTO image_meta (id, bounds, rendered_at, model, source, aspect) VALUES (?, ?, datetime('now'), ?, ?, ?)
     ON CONFLICT(id) DO UPDATE SET bounds = excluded.bounds, rendered_at = excluded.rendered_at,
-      model = COALESCE(excluded.model, model), source = excluded.source
-  `).run(id, bounds ? JSON.stringify(bounds) : null, model ?? null, source ?? null);
+      model = COALESCE(excluded.model, model), source = excluded.source, aspect = excluded.aspect
+  `).run(id, bounds ? JSON.stringify(bounds) : null, model ?? null, source ?? null, aspect ?? null);
+}
+
+export function setImageAspect(id: number, aspect: number): void {
+  db.prepare('UPDATE image_meta SET aspect = ? WHERE id = ?').run(aspect, id);
+}
+
+/** Cut-outs with a known box whose proportions were not recorded yet. */
+export function imagesWithoutAspect(): number[] {
+  return (db.prepare('SELECT id FROM image_meta WHERE aspect IS NULL AND bounds IS NOT NULL').all() as Array<{ id: number }>).map((r) => r.id);
 }
 
 /** Bounds only (backfill): keeps rendered_at and model. */
@@ -370,10 +381,10 @@ export function setImageBounds(id: number, bounds: ImageBounds | null, renderedA
   `).run(id, bounds ? JSON.stringify(bounds) : null, renderedAt);
 }
 
-export function getImageMeta(id: number): { bounds: ImageBounds | null; renderedAt: string; model: string | null; source: string | null } | null {
-  const row = db.prepare('SELECT bounds, rendered_at, model, source FROM image_meta WHERE id = ?').get(id) as
-    { bounds: string | null; rendered_at: string; model: string | null; source: string | null } | undefined;
-  return row ? { bounds: row.bounds ? JSON.parse(row.bounds) : null, renderedAt: row.rendered_at, model: row.model, source: row.source } : null;
+export function getImageMeta(id: number): { bounds: ImageBounds | null; renderedAt: string; model: string | null; source: string | null; aspect: number | null } | null {
+  const row = db.prepare('SELECT bounds, rendered_at, model, source, aspect FROM image_meta WHERE id = ?').get(id) as
+    { bounds: string | null; rendered_at: string; model: string | null; source: string | null; aspect: number | null } | undefined;
+  return row ? { bounds: row.bounds ? JSON.parse(row.bounds) : null, renderedAt: row.rendered_at, model: row.model, source: row.source, aspect: row.aspect } : null;
 }
 
 /** Whether the first source's note levels for this perfume are only estimated. */

@@ -10,6 +10,7 @@ import * as second from './second';
 import { mergeAccords, mergeNotes, mergePerfumers, mergeRating } from './merge';
 import { maskNeedsRefine, modelId } from './imageAi';
 import { matteInWorker, sealInWorker } from './imageWorkerClient';
+import { Variant, photoBox, remember, remembered, renderVariant, variantKey, CONTENT_TYPES } from './imageVariant';
 import type { CatalogRow } from './catalog';
 import { rank, scoreCandidate, MatchMode } from './matcher';
 import * as nameSearch from './nameSearch';
@@ -33,6 +34,10 @@ export interface Item {
   image?: string;
   imageStatus: ImageStatus;
   imageVersion: number;
+  /** The bottle alone, no empty space around it: fits a 240 px square */
+  imageTrimmed?: string;
+  /** Width / height of the trimmed image (ready images only) */
+  imageAspect?: number;
   /** Opaque area of the cut-out as fractions of the image (ready images only) */
   imageBounds?: catalog.ImageBounds;
   /** When the final image was rendered (ready images only) */
@@ -57,8 +62,8 @@ function renderEpoch(renderedAt: string | undefined): number | null {
   return renderedAt ? Math.floor(Date.parse(renderedAt.replace(' ', 'T') + 'Z') / 1000) : null;
 }
 
-export function imageLink(row: CatalogRow, baseUrl: string, size: ImageSize, status = imageStatus(row), renderedAt?: string): string {
-  const sizeParam = size === 'small' ? '' : `size=${size}&`;
+export function imageLink(row: CatalogRow, baseUrl: string, size: ImageSize, status = imageStatus(row), renderedAt?: string, trim = false): string {
+  const sizeParam = `${trim ? 'fit=trim&' : ''}${size === 'small' ? '' : `size=${size}&`}`;
   // Pending images get their own URL, so clients fetch the cut-out once it is ready.
   // Final URLs carry the render time: a re-render always gets a new URL, so no cache keeps an old copy.
   const t = status === 'ready' ? renderEpoch(renderedAt ?? catalog.getImageMeta(row.id)?.renderedAt) : null;
@@ -73,7 +78,11 @@ export function toItem(row: CatalogRow, baseUrl: string): Item {
   if (year) item.year = year;
   if (row.gender) item.gender = row.gender;
   const meta = status === 'ready' ? catalog.getImageMeta(row.id) : null;
-  if (status !== 'none') item.image = imageLink(row, baseUrl, 'small', status, meta?.renderedAt);
+  if (status !== 'none') {
+    item.image = imageLink(row, baseUrl, 'small', status, meta?.renderedAt);
+    item.imageTrimmed = imageLink(row, baseUrl, 'small', status, meta?.renderedAt, true);
+  }
+  if (meta?.aspect) item.imageAspect = meta.aspect;
   if (meta?.bounds) item.imageBounds = meta.bounds;
   if (meta?.renderedAt) item.imageUpdatedAt = new Date(meta.renderedAt.replace(' ', 'T') + 'Z').toISOString();
   // One rating from both sources, weighted by votes
@@ -254,6 +263,9 @@ export async function match(text: string, limit: number): Promise<Ranked[]> {
 export interface Detail extends Item {
   imageLarge?: string;
   imageXl?: string;
+  /** The bottle alone, to fit 720 px and up to 1440 px */
+  imageTrimmedLarge?: string;
+  imageTrimmedXl?: string;
   concentration?: string;
   description?: string;
   perfumer?: string;
@@ -401,6 +413,8 @@ export async function detail(id: number, baseUrl: string): Promise<Detail> {
   if (row.image) {
     out.imageLarge = imageLink(row, baseUrl, 'large', out.imageStatus);
     out.imageXl = imageLink(row, baseUrl, 'xl', out.imageStatus);
+    out.imageTrimmedLarge = imageLink(row, baseUrl, 'large', out.imageStatus, undefined, true);
+    out.imageTrimmedXl = imageLink(row, baseUrl, 'xl', out.imageStatus, undefined, true);
   }
   if (perfume.concentration) out.concentration = perfume.concentration;
   if (perfume.description) out.description = perfume.description;
@@ -556,7 +570,7 @@ export const IMAGE_VERSION = 7;
  * Cut out the product with the AI model and encode both sizes as WebP.
  * Returns null when a white-background image could not be cut out (no model).
  */
-async function renderImage(source: Buffer): Promise<{ sizes: Record<ImageSize, Buffer>; bounds: catalog.ImageBounds | null } | null> {
+async function renderImage(source: Buffer): Promise<{ sizes: Record<ImageSize, Buffer>; bounds: catalog.ImageBounds | null; aspect: number | null } | null> {
   const max = IMAGE_SIZES.xl;
   const { data, info } = await sharp(source)
     .resize(max, max, { fit: 'inside', withoutEnlargement: true })
@@ -573,7 +587,14 @@ async function renderImage(source: Buffer): Promise<{ sizes: Record<ImageSize, B
     if (!mask) return null;
     rgba = withAlpha(data, mask);
   }
-  return { sizes: await encode(rgba, info.width, info.height), bounds: opaqueBounds(rgba, info.width, info.height) };
+  const bounds = opaqueBounds(rgba, info.width, info.height);
+  return { sizes: await encode(rgba, info.width, info.height), bounds, aspect: aspectOf(bounds, info.width, info.height) };
+}
+
+/** Width / height of the bottle's box in pixels, for an image of the given size. */
+function aspectOf(bounds: catalog.ImageBounds | null, width: number, height: number): number | null {
+  if (!bounds || bounds.w <= 0 || bounds.h <= 0) return null;
+  return Math.round((bounds.w * width) / (bounds.h * height) * 1000) / 1000;
 }
 
 /** Bounding box of pixels with alpha >= 32, as fractions of the image. */
@@ -694,7 +715,7 @@ export async function drainImages(): Promise<void> {
         for (const [name, w] of Object.entries(IMAGE_SIZES) as Array<[ImageSize, number]>) {
           catalog.setImage(id, w, 'image/webp', rendered.sizes[name]);
         }
-        catalog.setImageMeta(id, rendered.bounds, renderId(), source.source);
+        catalog.setImageMeta(id, rendered.bounds, renderId(), source.source, rendered.aspect);
         catalog.finishImageJob(id);
       } catch (err) {
         logger.warn(`Image ${id} failed: ${(err as Error).message}`);
@@ -771,6 +792,60 @@ export async function image(id: number, size: ImageSize): Promise<ImageResult | 
   return { body: encoded[size], type: 'image/webp', final: false };
 }
 
+/**
+ * An image in the size, crop and format the URL asks for (imageVariant.ts), made from the
+ * largest stored cut-out; while that is not ready, from the plain photo. Never waits for
+ * the model, and starts nothing a plain image request would not start.
+ */
+export async function imageVariant(id: number, variant: Variant): Promise<ImageResult | null> {
+  const source = await variantSource(id);
+  if (!source) return null;
+  const type = CONTENT_TYPES[variant.format];
+  const key = variantCacheKey(id, source, variant);
+  const known = remembered(key);
+  if (known) return { body: known, type, final: source.final, version: source.version };
+  // The same image asked for twice at once is made once
+  let making = variantsInTheMaking.get(key);
+  if (!making) {
+    making = (async () => {
+      let box: catalog.ImageBounds | null = null;
+      if (variant.trim) {
+        box = source.final ? catalog.getImageMeta(id)?.bounds ?? null : await photoBox(source.body);
+        if (!box && source.final) {
+          // Rendered before boxes were recorded: measure it
+          const { data, info } = await sharp(source.body).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
+          box = opaqueBounds(data, info.width, info.height);
+        }
+      }
+      const body = await renderVariant(source.body, variant, box);
+      // A plain photo is replaced by the cut-out within seconds to minutes: not worth keeping
+      if (source.final) remember(key, body);
+      return body;
+    })().finally(() => variantsInTheMaking.delete(key));
+    variantsInTheMaking.set(key, making);
+  }
+  return { body: await making, type, final: source.final, version: source.version };
+}
+
+const variantsInTheMaking = new Map<string, Promise<Buffer>>();
+
+/** The largest stored cut-out; while there is none, the plain photo (which starts what any image request starts). */
+async function variantSource(id: number): Promise<ImageResult | null> {
+  const stored = catalog.getImage(id, IMAGE_SIZES.xl) ?? catalog.getImage(id, IMAGE_SIZES.large) ?? catalog.getImage(id, IMAGE_SIZES.small);
+  if (!stored) return image(id, 'xl');
+  if (outdated(id)) enqueueImage(id, 'viewed');
+  return { body: stored.data, type: stored.type, final: true, version: renderEpoch(catalog.getImageMeta(id)?.renderedAt) ?? undefined };
+}
+
+const variantCacheKey = (id: number, source: ImageResult, variant: Variant) => `${id}:${source.final ? source.version ?? 'final' : 'plain'}:${variantKey(variant)}`;
+
+/** Whether this variant is answered from memory: nothing to compute. */
+export function imageVariantReady(id: number, variant: Variant): boolean {
+  if (!catalog.hasFinalImage(id, IMAGE_SIZES.small)) return false;
+  const version = renderEpoch(catalog.getImageMeta(id)?.renderedAt) ?? 'final';
+  return remembered(`${id}:${version}:${variantKey(variant)}`) !== null;
+}
+
 async function xlFromStoredMask(id: number): Promise<Buffer | null> {
   const large = catalog.getImage(id, IMAGE_SIZES.large);
   const source = await original(id);
@@ -785,6 +860,19 @@ async function xlFromStoredMask(id: number): Promise<Buffer | null> {
     .webp({ quality: 85, alphaQuality: 95, effort: 5 }).toBuffer();
   catalog.setImage(id, IMAGE_SIZES.xl, 'image/webp', body);
   return body;
+}
+
+/** Record the trimmed image's proportions for cut-outs rendered before they were. */
+export async function backfillImageAspect(): Promise<void> {
+  for (const id of catalog.imagesWithoutAspect()) {
+    const img = catalog.getImage(id, IMAGE_SIZES.small) ?? catalog.getImage(id, IMAGE_SIZES.large);
+    const bounds = catalog.getImageMeta(id)?.bounds;
+    if (!img || !bounds) continue;
+    // One unreadable image must not stop the rest
+    const size = await sharp(img.data).metadata().catch(() => null);
+    const aspect = size?.width && size.height ? aspectOf(bounds, size.width, size.height) : null;
+    if (aspect) catalog.setImageAspect(id, aspect);
+  }
 }
 
 /** Measure opaque bounds for images rendered before bounds were recorded. */
@@ -965,6 +1053,7 @@ export function byIds(ids: number[]): CatalogRow[] {
 export async function seed(): Promise<void> {
   if (modelId() === 'bria') migrateInt8Renders();
   await backfillImageMeta().catch((err) => logger.warn(`Image bounds backfill failed: ${(err as Error).message}`));
+  await backfillImageAspect().catch((err) => logger.warn(`Image proportions backfill failed: ${(err as Error).message}`));
   if (!maskNeedsRefine()) await purgeUncutImages().catch((err) => logger.warn(`Image cleanup failed: ${(err as Error).message}`));
   void drainImages();
   // Takes an hour or two for a full catalog: beside everything else, not before it
