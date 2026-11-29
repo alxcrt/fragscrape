@@ -166,14 +166,31 @@ export const openapiSpec = {
     '/images/{id}.webp': {
       get: {
         tags: ['Images'],
-        summary: 'Perfume image (WebP)',
-        description: 'No API key needed. Use the URLs returned by the API. Background removal runs in a queue: until it is done the URL ends in `&pending=1` and serves the plain product photo, revalidated on every load so the cut-out appears at the same URL as soon as it is ready; once done, the API returns the URL without it, cached for a year.',
+        summary: 'Perfume image, in the size, crop and format you need',
+        description: [
+          'No API key needed. Start from the URLs the API returns and keep their `v` and `t` parameters.',
+          '',
+          '`imageTrimmed` is the bottle alone with no empty space; `image` keeps the product photo\'s square framing. Any returned URL also takes `w`, `fit`, `pad` and `bg`, and the extension chooses the format, so one perfume image serves a list, a retina card, an email (`.jpg` on a colour) or a share picture.',
+          '',
+          'Formats: replace `.webp` (transparent, supported everywhere) by `.avif` (smallest), `.png` (lossless) or `.jpg` (no transparency: on `bg`, white by default).',
+          '',
+          'Background removal runs in a queue: until it is done the URL ends in `&pending=1` and serves the plain product photo, revalidated on every load so the cut-out appears at the same URL as soon as it is ready. Final images are cached for a day and revalidated cheaply.',
+        ].join('\n'),
         security: [],
         parameters: [
           { name: 'id', in: 'path', required: true, schema: { type: 'integer', minimum: 1 } },
           { name: 'size', in: 'query', schema: { type: 'string', enum: ['small', 'large', 'xl'], default: 'small' }, description: 'small = 240 px, large = 720 px, xl = up to 1440 px (never upscaled)' },
+          { name: 'w', in: 'query', schema: { type: 'integer', minimum: 1 }, description: 'Width in pixels instead of `size`, rounded up to 96, 160, 240, 320, 480, 640, 720, 960, 1200 or 1440. The image fits a square of that width and is never enlarged. Use it for `srcset`.' },
+          { name: 'fit', in: 'query', schema: { type: 'string', enum: ['square', 'trim'], default: 'square' }, description: 'trim = cropped to the bottle, no empty space; square = the product photo\'s framing' },
+          { name: 'pad', in: 'query', schema: { type: 'number', minimum: 0, maximum: 25 }, description: 'With fit=trim: a margin around the bottle, in percent of its longer side' },
+          { name: 'bg', in: 'query', schema: { type: 'string', pattern: '^([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$' }, example: 'f5f2ec', description: 'Background colour as hex digits instead of transparency' },
         ],
-        responses: { 200: { description: 'Image', content: { 'image/webp': { schema: { type: 'string', format: 'binary' } } } }, 404: { description: 'No image' } },
+        responses: {
+          200: { description: 'Image', content: { 'image/webp': { schema: { type: 'string', format: 'binary' } }, 'image/avif': { schema: { type: 'string', format: 'binary' } }, 'image/png': { schema: { type: 'string', format: 'binary' } }, 'image/jpeg': { schema: { type: 'string', format: 'binary' } } } },
+          400: { description: 'A parameter is not valid' },
+          404: { description: 'No image' },
+          429: { description: 'Too many different images requested at once' },
+        },
       },
     },
     '/health': {
@@ -217,6 +234,8 @@ export const openapiSpec = {
           year: { type: 'integer', example: 2017 },
           gender: { type: 'string', enum: ['male', 'female', 'unisex'] },
           image: { type: 'string', example: 'https://fragrance.alexcretu.com/images/42.webp?v=7&t=1795830000', description: '240 px image URL; use as returned' },
+          imageTrimmed: { type: 'string', example: 'https://fragrance.alexcretu.com/images/42.webp?fit=trim&v=7&t=1795830000', description: 'The bottle alone, no empty space around it, to fit 240 px. The simplest image to show: `object-fit: contain` in any box' },
+          imageAspect: { type: 'number', example: 0.415, description: 'Width / height of the trimmed image (ready only), to reserve its space in a layout' },
           imageStatus: { type: 'string', enum: ['ready', 'pending', 'none'], description: 'ready = background removed (final); pending = plain photo until processed; none = no image' },
           imageVersion: { type: 'integer', example: 6, description: 'Changes when every image is re-rendered; re-mirror stored copies with an older version' },
           imageBounds: {
@@ -236,6 +255,8 @@ export const openapiSpec = {
             properties: {
               imageLarge: { type: 'string', example: 'https://fragrance.alexcretu.com/images/42.webp?size=large&v=7&t=1795830000', description: '720 px' },
               imageXl: { type: 'string', example: 'https://fragrance.alexcretu.com/images/42.webp?size=xl&v=7&t=1795830000', description: 'Up to 1440 px (never upscaled beyond the source)' },
+              imageTrimmedLarge: { type: 'string', example: 'https://fragrance.alexcretu.com/images/42.webp?fit=trim&size=large&v=7&t=1795830000', description: 'The bottle alone, to fit 720 px' },
+              imageTrimmedXl: { type: 'string', example: 'https://fragrance.alexcretu.com/images/42.webp?fit=trim&size=xl&v=7&t=1795830000', description: 'The bottle alone, up to 1440 px (never upscaled beyond the source)' },
               description: { type: 'string' },
               perfumer: { type: 'string', example: 'Francis Kurkdjian' },
               notes: {

@@ -483,6 +483,22 @@ results to the browser. Never ship the API key in client-side code. Images under
   results come back in the same order, each with its `text`.
 
 ### 5. Images
+- **The short way:** show `imageTrimmed` in an `<img>` with
+  `object-fit: contain`. It is the bottle alone, cropped to its edges, transparent
+  WebP: it fills whatever box you give it, on any background. `imageAspect` is its
+  width / height, so a layout can reserve the space before it loads. Details add
+  `imageTrimmedLarge` (720 px) and `imageTrimmedXl` (up to 1440 px).
+- **Any size, format or framing** from one URL: take a returned image URL and set
+  - `w=` a width in pixels (rounded up to 96, 160, 240, 320, 480, 640, 720, 960, 1200
+    or 1440; never enlarged), for `srcset`;
+  - `fit=trim` for the bottle alone, and `pad=` (0–25) for a margin around it in
+    percent of its longer side;
+  - `bg=` a colour as hex digits (`bg=f5f2ec`) instead of transparency;
+  - the extension for the format: `.webp`, `.avif` (smallest), `.png`, or
+    `.jpg` (always on a background; white unless `bg` is set).
+  Example, a share image: `/images/42.jpg?fit=trim&w=640&pad=8&bg=f5f2ec`. Keep the
+  `v` and `t` parameters of the URL you started from: they make caches pick up a
+  new render.
 - Read `imageStatus`: **ready** (background removed, final), **pending** (plain
   product photo until processed), **none**. Use the URLs exactly as returned.
 - Background removal runs once per image in a queue. Pending images are revalidated
@@ -502,12 +518,13 @@ results to the browser. Never ship the API key in client-side code. Images under
   cached for a day, an older or `t`-less link for 5 minutes (ETag revalidation). For
   the freshest image right after a re-render, re-read URLs from the API when you display
   a saved item (e.g. one `GET /api/perfumes?ids=…` call for a whole list).
-- Sizes: `image` 240 px for lists, `imageLarge` 720 px for detail views,
-  `imageXl` up to 1440 px for large cards (never upscaled beyond the source).
-  Cut-outs are transparent WebP and work on any background colour.
-- Layout: `imageBounds` gives the bottle's opaque box (fractions of the square), so
-  you can scale or align bottles without measuring. Pending photos use the same square
-  framing, so the swap to the cut-out does not move the bottle.
+- The square images: `image` 240 px, `imageLarge` 720 px, `imageXl` up to
+  1440 px (never upscaled beyond the source) keep the product photo's framing, with
+  empty space around the bottle. Use them when a pending photo must be swapped for its
+  cut-out without the bottle moving; `imageBounds` gives the bottle's box in them
+  (fractions of the square). For everything else the trimmed images are simpler.
+- While an image is pending, the trimmed URL serves the plain photo cropped to the
+  product, so the frame changes little when the cut-out arrives.
 
 ### 6. Limits and errors
 - Errors are `{ success: false, code, error }` with a stable `code`:
@@ -530,6 +547,10 @@ Changes only **add** fields or endpoints; existing ones keep working, so apps do
 need updating for each release. A breaking change would bump the major version
 (`info.version` here, `apiVersion` in `/health`) and be announced.
 
+- **2.5.0**: images without the empty space: `imageTrimmed`, `imageTrimmedLarge`,
+  `imageTrimmedXl` and `imageAspect`; any image URL takes `w`, `fit=trim`,
+  `pad` and `bg`, and the extensions `.avif`, `.png` and `.jpg` beside
+  `.webp`. The URLs and fields there were are unchanged.
 - **2.4.2**: details and photos are taken only from a page that is verifiably the
   perfume's own (a data source had begun to answer with other perfumes' data, which
   was stored for 35 perfumes between 28 and 29 November and has been removed); when
@@ -572,7 +593,7 @@ const headers = { 'X-API-Key': process.env.FRAGRANCE_API_KEY! };
 export async function suggest(q: string, signal?: AbortSignal) {
   if (q.trim().length < 2) return [];
   const res = await fetch(`${BASE}/api/autocomplete?q=${encodeURIComponent(q)}&limit=8`, { headers, signal });
-  return (await res.json()).data as Array<{ id: number; name: string; brand: string; variant?: string; year?: number; image?: string }>;
+  return (await res.json()).data as Array<{ id: number; name: string; brand: string; variant?: string; year?: number; imageTrimmed?: string; imageAspect?: number }>;
 }
 
 export async function matchLabel(text: string) {

@@ -7,6 +7,7 @@ import { validate } from '../middleware/validate';
 import { sendSuccess, sendError } from '../../utils/apiResponse';
 import { positiveIntParam } from '../validation/zodHelpers';
 import * as service from '../../catalog/service';
+import { parseVariant, variantKey } from '../../catalog/imageVariant';
 
 export function baseUrl(req: Request): string {
   return config.api.publicUrl || `${req.protocol}://${req.get('host')}`;
@@ -138,7 +139,10 @@ router.get('/rankings', validate({ query: rankingsQuery }), asyncHandler(async (
 
 export default router;
 
-/** Public image route: GET /images/:id.webp?size=small|large|xl (no API key, for <img> tags). */
+/**
+ * Public image route (no API key, for <img> tags): GET /images/:id.webp?size=small|large|xl,
+ * and made to order: .webp|.avif|.png|.jpg with w, fit=trim, pad, bg (imageVariant.ts).
+ */
 export const imagesRouter = Router();
 
 const imageSize = (req: Request): service.ImageSize => (req.query.size === 'xl' ? 'xl' : req.query.size === 'large' ? 'large' : 'small');
@@ -162,11 +166,31 @@ const imageWorkLimiter = rateLimit({
   handler: (_req, res) => sendError(res, 'Too many new images requested at once; retry shortly', 429),
 });
 
-imagesRouter.get('/:id.:ext(webp|jpg)', imageWorkLimiter, asyncHandler(async (req: Request, res: Response) => {
+/**
+ * Made-to-order images (a width, a crop, a format) cost a little computing each the first
+ * time. Far above what a page needs; repeats are answered by the CDN and from memory.
+ */
+const variantLimiter = rateLimit({
+  windowMs: 60 * 1000,
+  max: 600,
+  standardHeaders: true,
+  legacyHeaders: false,
+  keyGenerator: (req) => req.get('cf-connecting-ip') || req.ip || 'unknown',
+  skip: (req) => {
+    const { variant } = parseVariant(req.query as Record<string, unknown>, req.params.ext);
+    const id = parseInt(req.params.id, 10);
+    return variant === null || !Number.isFinite(id) || service.imageVariantReady(id, variant);
+  },
+  handler: (_req, res) => sendError(res, 'Too many different images requested at once; retry shortly', 429),
+});
+
+imagesRouter.get('/:id.:ext(webp|avif|png|jpg|jpeg)', imageWorkLimiter, variantLimiter, asyncHandler(async (req: Request, res: Response) => {
   const id = parseInt(req.params.id, 10);
   if (!Number.isFinite(id) || id < 1) return sendError(res, 'Invalid image id', 400);
   const size = imageSize(req);
-  const img = await service.image(id, size);
+  const { variant, error } = parseVariant(req.query as Record<string, unknown>, req.params.ext);
+  if (error) return sendError(res, error, 400);
+  const img = variant ? await service.imageVariant(id, variant) : await service.image(id, size);
   if (!img) return sendError(res, 'Image not found', 404);
   res.setHeader('Content-Type', img.type);
   // Images are meant for <img> tags on other sites; the default policy would block them there
@@ -180,7 +204,7 @@ imagesRouter.get('/:id.:ext(webp|jpg)', imageWorkLimiter, asyncHandler(async (re
   // The ETag carries the real render time, so revalidation is a cheap 304.
   const current = img.final && img.version !== undefined && String(img.version) === String(req.query.t ?? '');
   res.setHeader('Cache-Control', !img.final ? 'no-cache' : current ? 'public, max-age=86400' : 'public, max-age=300');
-  res.setHeader('ETag', `"${id}-${img.final ? 'final' : 'plain'}-${size}-${img.version ?? ''}"`);
+  res.setHeader('ETag', `"${id}-${img.final ? 'final' : 'plain'}-${variant ? variantKey(variant) : size}-${img.version ?? ''}"`);
   if (req.fresh) return res.status(304).end();
   return res.send(img.body);
 }));
