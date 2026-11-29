@@ -3,6 +3,7 @@ import config from '../config/config';
 import httpClient from '../proxy/httpClient';
 import { isProxyConfigured } from '../proxy/proxyConfig';
 import { Upstream, Urgency } from './upstream';
+import { sameBrand } from './names';
 
 /** A perfume as listed on search, brand, ranking or "similar" cards. */
 export interface ListingItem {
@@ -93,6 +94,9 @@ function number(text: string | undefined): number | null {
 /** Parse the result cards on search, brand and ranking pages. */
 export function parseListing(html: string): ListingItem[] {
   const $ = cheerio.load(html);
+  // On a house's own page the cards do not repeat its name; the page's title has it
+  // ("Maison Tahité » Fragrances, Reviews and Information")
+  const titled = $('title').first().text().match(/^\s*(.+?)\s+»/)?.[1] ?? null;
   const items: ListingItem[] = [];
   const seen = new Set<string>();
   $('.pgrid .col, .pgrid-small .col').each((_, el) => {
@@ -105,9 +109,12 @@ export function parseListing(html: string): ListingItem[] {
     const $nameClone = $link.clone();
     $nameClone.find('span').remove();
     const name = $nameClone.text().trim();
-    // Brand pages omit the brand link on each card; take it from the link path instead
+    // Brand pages omit the brand link on each card: the house as the page's title writes it,
+    // if that is the house in the link's path; else read from the path ("Paco_Rabanne").
+    // A path alone does not give the name: "maison-tahite" is the address of Maison Tahité
+    const inPath = decodeURIComponent(path.split('/')[0]);
     const brand = $el.find('.brand a[href*="/Perfumes/"]').first().text().trim()
-      || decodeURIComponent(path.split('/')[0]).replace(/_/g, ' ');
+      || (titled && sameBrand(titled, inPath.replace(/[_-]/g, ' ')) ? titled : inPath.replace(/_/g, ' '));
     if (!name || !brand) return;
     const src = $el.find('.image img').attr('src') ?? null;
     const icons = $el.find('.name i.fa').map((_, i) => $(i).attr('class') ?? '').get().join(' ');

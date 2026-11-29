@@ -585,6 +585,8 @@ Changes only **add** fields or endpoints; existing ones keep working, so apps do
 need updating for each release. A breaking change would bump the major version
 (`info.version` here, `apiVersion` in `/health`) and be announced.
 
+- **2.7.1**: a house keeps its name. Listing a house's perfumes could file them under
+  the house's page address ("maison-tahite") instead of its name ("Maison Tahité").
 - **2.7.0**: search finds what is typed. Autocomplete forgives typos and knows
   half-typed names for perfumes the catalog did not hold yet, answers them in a fraction
   of a second, and no longer runs out of look-ups after a few searches (it used to
