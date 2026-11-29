@@ -1,10 +1,12 @@
 import Database from 'better-sqlite3';
 
 const mem = new Database(':memory:');
+/** Detail records the service stored */
+const saved: unknown[] = [];
 jest.mock('../../src/database/database', () => ({
   __esModule: true,
   // Details count as stored and fresh: a match starts no background refresh in these tests
-  default: { getDb: () => mem, getPerfumeByUrlAnyAge: () => ({ ageSeconds: 0, perfume: {} }) },
+  default: { getDb: () => mem, getPerfumeByUrlAnyAge: () => ({ ageSeconds: 0, perfume: {} }), savePerfume: (perfume: unknown) => { saved.push(perfume); } },
 }));
 // No model in tests: the worker gives no mask
 const worker = { down: false };
@@ -506,4 +508,56 @@ describe('cut-outs made before the glass repair restored missing pieces', () => 
     expect(model(reshaped)).toBe('bria+glass');
     expect(catalog.imageJobQueued(reshaped)).toBe(false);
   }, 30000);
+});
+
+describe('a page that is another perfume\'s under this perfume\'s name', () => {
+  const { transport } = require('../../src/catalog/upstream');
+  const service = require('../../src/catalog/service');
+  const second = require('../../src/catalog/second');
+  const realGet = transport.get, realDetailFor = second.detailFor;
+  let asked: string[];
+  const page = (photo: string) => `<html><head><title>Aventus by Creed</title></head><body><div itemscope itemtype="https://schema.org/Product">
+    <h1 class="p_name_h1" itemprop="name">Aventus <span itemprop="brand"><span itemprop="name">Creed</span></span></h1>
+    <a class="p_img"><img class="p-main-img" itemprop="image" src="https://media.parfumo.com/perfumes/${photo}?width=720&aspect_ratio=1:1"></a>
+    </div></body></html>`;
+  const answer = (html: string) => { transport.get = async (url: string) => { asked.push(url); return { status: 200, body: html, redirect: '' }; }; };
+  beforeEach(() => { asked = []; saved.length = 0; service.forgetFakePages(); second.detailFor = async () => null; });
+  afterEach(() => { transport.get = realGet; second.detailFor = realDetailFor; service.forgetFakePages(); });
+  /** Each with a photo of its own: entries are found again by the key in the photo's file name. */
+  const entry = (name: string, key: string) => catalog.upsertItem({
+    path: `Creed/${name}`, mediaKey: key, image: `perfumes/${key.slice(0, 2)}/${key}_${name}-creed_1200.jpg`, name, brand: 'Creed', variant: null, year: 2010, gender: 'male', rating: 8.4, votes: 8903,
+  });
+
+  it('is not stored: neither its details nor its photo, and the entry stays as it was', async () => {
+    const id = entry('fakepage', 'aa11b1');
+    answer(page('0d/0d9e6c-ippi-patchouli-essence-de-parfum-carrement-belle_1200.jpg'));
+    await expect(service.detail(id, 'https://h')).rejects.toMatchObject({ statusCode: 503 });
+    expect(saved).toHaveLength(0);
+    expect(catalog.getById(id)).toMatchObject({ media_key: 'aa11b1', image: 'perfumes/aa/aa11b1_fakepage-creed_1200.jpg', gender: 'male' });
+    expect(catalog.getSimilar(id)).toBeNull();
+  });
+
+  it('stops perfume pages being asked for, for a while', async () => {
+    const first = entry('fakefirst', 'aa11b2'), next = entry('fakenext', 'aa11b3');
+    answer(page('0d/0d9e6c-ippi-patchouli-essence-de-parfum-carrement-belle_1200.jpg'));
+    await expect(service.detail(first, 'https://h')).rejects.toMatchObject({ statusCode: 503 });
+    const before = asked.length;
+    await expect(service.detail(next, 'https://h')).rejects.toMatchObject({ statusCode: 503 });
+    expect(asked.length).toBe(before);
+  });
+
+  it('is told from the perfume\'s own page, which is stored', async () => {
+    const id = entry('ownpage', 'aa11b4');
+    answer(page('aa/aa11b4_ownpage-creed_1200.jpg'));
+    await service.detail(id, 'https://h');
+    expect(saved).toHaveLength(1);
+    expect(asked.filter((u) => u.includes('Creed/ownpage'))).toHaveLength(1);
+  });
+
+  it('is suspected when the photo is of the same house only and the page has no ratings', async () => {
+    const id = entry('samehouse', 'aa11b5');
+    answer(page('49/49a8e0-foxcroft-creed_1200.jpg'));
+    await expect(service.detail(id, 'https://h')).rejects.toMatchObject({ statusCode: 503 });
+    expect(saved).toHaveLength(0);
+  });
 });
