@@ -273,7 +273,7 @@ describe('photo choice for perfumes that already have a cut-out', () => {
   it('asks once, and when it cannot be decided leaves it open until the next day', async () => {
     const id = catalog.upsertItem({ path: 'Le_Labo/decide', mediaKey: 'cccccc', image: 'perfumes/cc/cccccc_x.jpg', name: 'Decide', brand: 'Le Labo', variant: null, year: 2015, gender: null, rating: 8, votes: 999999 });
     mem.prepare('INSERT INTO second_link (id, sid, path) VALUES (?, 7, ?)').run(id, '/perfume/Le-Labo/Decide-7.html');
-    mem.prepare("INSERT INTO image_meta (id, bounds, model) VALUES (?, NULL, 'bria+glass')").run(id);
+    mem.prepare("INSERT INTO image_meta (id, bounds, model) VALUES (?, NULL, 'bria+glass2')").run(id);
     const asked: number[] = [];
     // The chooser cannot decide (a photo did not download)
     expect(await second.enrichStep(async (row) => { asked.push(row.id); })).toBe('chose');

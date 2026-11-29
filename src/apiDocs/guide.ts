@@ -2,7 +2,7 @@
  * Integration guide shown at the top of /docs (Markdown) and mirrored in the README.
  */
 /** Bumped on every API change; the major number only for breaking changes. */
-export const API_VERSION = '2.4.0';
+export const API_VERSION = '2.4.1';
 
 export const integrationGuide = `
 ## Integration guide
@@ -102,6 +102,10 @@ Changes only **add** fields or endpoints; existing ones keep working, so apps do
 need updating for each release. A breaking change would bump the major version
 (\`info.version\` here, \`apiVersion\` in \`/health\`) and be announced.
 
+- **2.4.1**: bottles with a heavy clear-glass base no longer show a hole in it, and
+  pieces of clear glass missing from a cut-out are restored (affected cut-outs are
+  rendered again within a few hours of the release; their URLs change, \`&t=\`). No
+  fields changed.
 - **2.4.0**: matching reads labels with no house, a misread or wrong house, or
   initials; a house alone no longer returns a \`match\`, only \`alternatives\`, which
   are more varied and can have a lower \`confidence\`; a name that is the same in the
