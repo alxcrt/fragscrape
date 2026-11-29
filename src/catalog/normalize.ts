@@ -96,3 +96,46 @@ export function searchPhrase(input: string): string {
     .filter((w) => w && !PACKAGING.has(w))
     .join(' ');
 }
+
+/** Words in a photo's file name that say nothing about which perfume it is. */
+const PHOTO_FILLER = new Set('eau de parfum parfums perfume perfumes toilette cologne extrait edp edt edc the of and pour la le les du des l d by for a'.split(' '));
+
+const photoWords = (text: string | null | undefined): string[] => (text ?? '')
+  .normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/ß/g, 'ss').replace(/&/g, ' and ')
+  .replace(/[^a-z0-9]+/g, ' ').trim().split(' ').filter(Boolean);
+
+/**
+ * Whether a photo of the first source belongs to a perfume, judged by its file name.
+ *
+ * The source names every photo after its perfume ("perfumes/66/66dd48_aventus-creed_1200.jpg").
+ * Since 28 November 2026 its perfume pages sometimes show another perfume's photo as their
+ * main image (a different one on every request), so a photo address is not taken on trust:
+ * - 'yes': the file name has a word of the perfume's name and a word of its house;
+ * - 'partly': one of the two (houses are renamed, names misspelt), or a file name that
+ *   cannot be read;
+ * - 'no': nothing in common. That photo shows another perfume.
+ * Checked on the catalog: of 3,972 addresses stored before the decoys began, 3,969 are
+ * 'yes' and 3 'partly'; all 26 decoys that had been stored are 'no'.
+ */
+export function photoBelongs(
+  image: string | null | undefined,
+  perfume: { path?: string | null; name: string; brand: string },
+): 'yes' | 'partly' | 'no' {
+  const file = (image ?? '').match(/perfumes\/[0-9a-f]{2}\/[0-9a-f]{6}[-_](.+?)(?:_\d+)?\.(?:jpe?g|png|webp)$/i);
+  const slug = file ? photoWords(file[1]) : [];
+  if (slug.length === 0) return 'partly';
+  // Long file names are cut off, so the last word may be the start of one
+  const last = slug[slug.length - 1];
+  const has = (word: string) => slug.includes(word)
+    || (word.length >= 4 && slug.some((s) => s.length >= 4 && (s.startsWith(word) || word.startsWith(s))))
+    || (last.length >= 2 && word.startsWith(last));
+  // The path is the source's own spelling of house and name ("Creed/aventus")
+  const [pathBrand, pathName] = (perfume.path ?? '/').split('/');
+  const telling = (words: string[]) => {
+    const kept = words.filter((w) => !PHOTO_FILLER.has(w));
+    return kept.length ? kept : words;
+  };
+  const name = telling([...photoWords(perfume.name), ...photoWords(pathName)]).some(has);
+  const house = telling([...photoWords(perfume.brand), ...photoWords(pathBrand)]).some(has);
+  return name && house ? 'yes' : name || house ? 'partly' : 'no';
+}

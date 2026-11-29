@@ -152,7 +152,7 @@ describe('parseDetailPage', () => {
 
 describe('links and the request budget', () => {
   it('stores a link and the photo choice', () => {
-    const id = catalog.upsertItem({ path: 'Le_Labo/another-13', mediaKey: 'aaaaaa', image: 'perfumes/aa/aaaaaa_x.jpg', name: 'AnOther 13', brand: 'Le Labo', variant: 'Eau de Parfum', year: 2010, gender: 'unisex', rating: 7.5, votes: 1266 });
+    const id = catalog.upsertItem({ path: 'Le_Labo/another-13', mediaKey: 'aaaaaa', image: 'perfumes/aa/aaaaaa_another-13-le-labo_1200.jpg', name: 'AnOther 13', brand: 'Le Labo', variant: 'Eau de Parfum', year: 2010, gender: 'unisex', rating: 7.5, votes: 1266 });
     expect(second.linked(id)).toBeUndefined();
     expect(second.linkNeedsRequest(catalog.getById(id)!)).toBe(true);
     mem.prepare("INSERT INTO second_brand (key, entries) VALUES ('lelabo', ?)").run(JSON.stringify([entry(10131, 'Another 13', 2010)]));
@@ -271,7 +271,7 @@ describe('a page that cannot be read', () => {
 
 describe('photo choice for perfumes that already have a cut-out', () => {
   it('asks once, and when it cannot be decided leaves it open until the next day', async () => {
-    const id = catalog.upsertItem({ path: 'Le_Labo/decide', mediaKey: 'cccccc', image: 'perfumes/cc/cccccc_x.jpg', name: 'Decide', brand: 'Le Labo', variant: null, year: 2015, gender: null, rating: 8, votes: 999999 });
+    const id = catalog.upsertItem({ path: 'Le_Labo/decide', mediaKey: 'cccccc', image: 'perfumes/cc/cccccc_decide-le-labo_1200.jpg', name: 'Decide', brand: 'Le Labo', variant: null, year: 2015, gender: null, rating: 8, votes: 999999 });
     mem.prepare('INSERT INTO second_link (id, sid, path) VALUES (?, 7, ?)').run(id, '/perfume/Le-Labo/Decide-7.html');
     mem.prepare("INSERT INTO image_meta (id, bounds, model) VALUES (?, NULL, 'bria+glass2')").run(id);
     const asked: number[] = [];
