@@ -2,7 +2,7 @@
  * Integration guide shown at the top of /docs (Markdown) and mirrored in the README.
  */
 /** Bumped on every API change; the major number only for breaking changes. */
-export const API_VERSION = '2.7.2';
+export const API_VERSION = '2.7.3';
 
 export const integrationGuide = `
 ## Integration guide
@@ -158,6 +158,9 @@ Changes only **add** fields or endpoints; existing ones keep working, so apps do
 need updating for each release. A breaking change would bump the major version
 (\`info.version\` here, \`apiVersion\` in \`/health\`) and be announced.
 
+- **2.7.3**: autocomplete offers what the search finds for a typo in a half-typed word
+  too ("vantex" for *Vanextasy*): it answered with an empty list until the word was
+  typed further.
 - **2.7.2**: a house keeps its name. Listing a house's perfumes could file them under
   the house's page address ("maison-tahite") instead of its name ("Maison Tahité").
 - **2.7.1**: a few bottles that showed a bite out of a pale or clear part (the liquid, a

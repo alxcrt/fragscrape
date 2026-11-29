@@ -12,7 +12,7 @@ import { maskNeedsRefine, modelId } from './imageAi';
 import { matteInWorker, sealInWorker } from './imageWorkerClient';
 import { Variant, photoBox, remember, remembered, renderVariant, variantKey, CONTENT_TYPES } from './imageVariant';
 import type { CatalogRow } from './catalog';
-import { rank, scoreCandidate, MatchMode, SHOWN } from './matcher';
+import { rank, scoreCandidate, scoreDetail, MatchMode, SHOWN } from './matcher';
 import * as nameSearch from './nameSearch';
 import { counterpart, formOf } from './names';
 import { identityTokens, normalizeText, searchPhrase, photoBelongs } from './normalize';
@@ -175,19 +175,31 @@ function adopt(hit: nameSearch.Hit): number | null {
  * finds a perfume behind a misread house ("Al Anbar Loren"); the first source's search
  * does none of that, and lists a perfume called "Loren" under 13 pages of other houses.
  * No request goes to either site: the search is a hosted index.
- * False when it could not be asked just now (switched off, no key, pace limit, failure).
+ *
+ * Returns the catalog entries of its answers, best first; null when it could not be asked
+ * just now (switched off, no key, pace limit, failure).
  */
-async function discover(text: string, mode: MatchMode, urgency: Urgency): Promise<boolean> {
+async function discover(text: string, mode: MatchMode, urgency: Urgency): Promise<number[] | null> {
   const hits = await nameSearch.search(text, urgency);
-  if (!hits) return false;
+  if (!hits) return null;
   const scored = hits.map((hit) => ({ hit, score: scoreCandidate(text, hit, mode) }));
-  // While typing, every answer that would be shown. For a label, only what it could mean:
-  // the search also answers with perfumes that share a single word with a noisy text
+  // For a label, only what it could mean: the search also answers with perfumes that share
+  // a single word with a noisy text. While typing, every answer the catalog's own scoring
+  // would show, and the search's first few whatever that scoring says: it reads a typo in
+  // a half-typed word ("vantex" for Vanextasy) where the scoring here sees nothing
   const best = Math.max(0, ...scored.map((s) => s.score));
   const floor = mode === 'autocomplete' ? SHOWN.autocomplete : Math.max(0.55, best - NEAR_BEST);
-  for (const { hit, score } of scored) if (score >= floor) adopt(hit);
-  return true;
+  const trusted = mode === 'autocomplete' ? TRUSTED_ANSWERS : 0;
+  const ids: number[] = [];
+  scored.forEach(({ hit, score }, place) => {
+    const id = score >= floor || place < trusted ? adopt(hit) : null;
+    if (id !== null && !ids.includes(id)) ids.push(id);
+  });
+  return ids;
 }
+
+/** While typing, this many of the search's best answers are offered on its word alone. */
+const TRUSTED_ANSWERS = 3;
 
 /** What suggest() answers: `complete` is false when something could not be looked up just now. */
 export interface Suggestions { ranked: Ranked[]; complete: boolean }
@@ -197,7 +209,8 @@ export interface Suggestions { ranked: Ranked[]; complete: boolean }
  *
  * 1. The catalog, when it answers the typed text well: nothing is asked anywhere.
  * 2. Otherwise the second source's search (discover): its answers are in the catalog a
- *    moment later, typos and half-typed names included.
+ *    moment later, typos and half-typed names included. They are ranked with everything
+ *    else; its best answers that the scoring here would not show fill the list's end.
  * 3. Only when that gives nothing, or cannot be asked: the first source's own search, for
  *    the phrase as typed. It used to be asked on every keystroke, which used up its pace
  *    limit after two or three names and then left every later search empty.
@@ -206,9 +219,17 @@ export async function suggest(q: string, limit: number, brand?: string): Promise
   const text = brand ? `${brand} ${q}` : q;
   const brandKey = brand ? normalizeText(brand) : '';
   // With a brand filter, rank a wider pool and keep that brand's perfumes
-  const rankNow = () => {
+  const ofBrand = (row: CatalogRow) => !brandKey || normalizeText(row.brand).includes(brandKey);
+  let answers: number[] = [];
+  const rankNow = (): Ranked[] => {
     const pool = rankLocal(text, 'autocomplete', brand ? limit * 6 : limit);
-    return (brandKey ? pool.filter((r) => normalizeText(r.row.brand).includes(brandKey)) : pool).slice(0, limit);
+    const list = pool.filter((r) => ofBrand(r.row)).slice(0, limit);
+    for (const id of answers) {
+      if (list.length >= limit) break;
+      const row = list.some((r) => r.row.id === id) ? undefined : catalog.getById(id);
+      if (row && ofBrand(row)) list.push({ row, ...scoreDetail(text, row, 'autocomplete') });
+    }
+    return list;
   };
   let ranked = rankNow();
   const words = identityTokens(text);
@@ -218,7 +239,9 @@ export async function suggest(q: string, limit: number, brand?: string): Promise
   // ("loren" lists the houses starting with it; the perfume called Loren is not among them)
   if (ranked.length >= limit && ranked[0].score >= 0.75 && !ranked.every((r) => r.houseOnly)) return { ranked, complete: true };
 
-  const asked = await discover(text, 'autocomplete', 'waiting');
+  const found = await discover(text, 'autocomplete', 'waiting');
+  const asked = found !== null;
+  answers = found ?? [];
   ranked = rankNow();
   if (asked && ranked.length > 0) return { ranked, complete: true };
 
