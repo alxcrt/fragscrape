@@ -285,21 +285,52 @@ async function resolvePath(row: CatalogRow, urgency: Urgency): Promise<string> {
   return hit.path;
 }
 
+/**
+ * Since 28 November 2026 the first source answers a reader it takes for a robot with
+ * another perfume's page under the requested perfume's name: that perfume's photo,
+ * notes, perfumer and description, and no ratings. Such a page is told by its main photo,
+ * whose file name is the other perfume's (photoBelongs). After one, perfume pages are left
+ * alone for a while: asking again brings more of the same, and shows the source a reader
+ * that does not notice.
+ */
+const FAKE_PAGE_PAUSE_MS = 30 * 60 * 1000;
+const FAKE_PAGE_PAUSE_MAX_MS = 12 * 60 * 60 * 1000;
+let fakePages = 0;
+let pagesOffUntil = 0;
+
+/** For tests: forget that a fake page was seen. */
+export function forgetFakePages(): void {
+  fakePages = 0;
+  pagesOffUntil = 0;
+}
+
+/** Whether the page is the perfume's own, as far as it can tell. */
+function ownPage(perfume: Perfume, path: string, row: CatalogRow): boolean {
+  const photo = imagePathFromSrc(perfume.imageUrl);
+  if (!photo) return true;
+  const fits = photoBelongs(photo, { path, name: row.name, brand: row.brand });
+  // Another perfume of the same house can share a word: then the missing ratings tell
+  return fits === 'yes' || (fits === 'partly' && perfume.rating !== undefined && perfume.rating !== null);
+}
+
 /** Fetch and store a detail page: perfume data, similar list, refreshed catalog row. */
 async function fetchDetail(row: CatalogRow, urgency: Urgency = 'waiting'): Promise<Perfume> {
+  if (Date.now() < pagesOffUntil) throw new SourceBusyError();
   const path = await resolvePath(row, urgency);
   const url = perfumeUrl(path);
   // Every perfume page has this heading (ratings are missing on perfumes nobody rated yet)
   const html = await fetchHtml(url, 'p_name_h1', urgency);
   if (!html) throw new NotFoundError(`Perfume ${row.id}`);
   const perfume = parfumoScraper.parseDetailsHtml(html, url);
-  // The page's main photo is taken only when its file name says it is this perfume's: the
-  // source sometimes shows another perfume's photo there (photoBelongs)
-  const own = photoBelongs(imagePathFromSrc(perfume.imageUrl), { path, name: row.name, brand: row.brand }) === 'yes';
-  if (!own) {
-    if (perfume.imageUrl) logger.warn(`Perfume ${row.id} (${path}): the page's main photo is another perfume's (${perfume.imageUrl.split('/').pop()?.split('?')[0]}); not taken`);
-    perfume.imageUrl = undefined;
+  if (!ownPage(perfume, path, row)) {
+    // Nothing of it is kept: what is stored for this perfume stays as it is
+    fakePages++;
+    const pause = Math.min(FAKE_PAGE_PAUSE_MS * 2 ** (fakePages - 1), FAKE_PAGE_PAUSE_MAX_MS);
+    pagesOffUntil = Date.now() + pause;
+    logger.warn(`Perfume ${row.id} (${path}): the source answered with another perfume's page (${perfume.imageUrl?.split('/').pop()?.split('?')[0]}); nothing kept, perfume pages are left alone for ${Math.round(pause / 60000)} min`);
+    throw new SourceBusyError();
   }
+  fakePages = 0;
   // Without a pyramid on the page, the note levels are estimated from how prominent each note is
   catalog.setNotesEstimated(row.id, !/data-nt="[tmhb]"/.test(html) && /data-nt="n"/.test(html));
   const extras = parseDetailExtras(html);
@@ -310,7 +341,7 @@ async function fetchDetail(row: CatalogRow, urgency: Urgency = 'waiting'): Promi
   const simRows = catalog.upsertItems(sims);
   catalog.setSimilar(row.id, simRows.map((r, i) => ({ id: r.id, ...(sims[i]?.similarity !== undefined ? { similarity: sims[i].similarity } : {}) })));
   catalog.upsertItem({
-    path, mediaKey: !own ? null : row.path ? mediaKeyFromSrc(perfume.imageUrl) : row.media_key, image: own ? imagePathFromSrc(perfume.imageUrl) : null,
+    path, mediaKey: row.path ? mediaKeyFromSrc(perfume.imageUrl) : row.media_key, image: imagePathFromSrc(perfume.imageUrl),
     name: row.name, brand: row.brand, variant: row.variant, year: perfume.year ?? row.year,
     gender: perfume.gender ?? row.gender, rating: perfume.rating ?? row.rating, votes: perfume.totalRatings ?? row.votes,
   } as ListingItem);
