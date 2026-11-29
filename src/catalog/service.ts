@@ -12,9 +12,10 @@ import { maskNeedsRefine, modelId } from './imageAi';
 import { matteInWorker, sealInWorker } from './imageWorkerClient';
 import { Variant, photoBox, remember, remembered, renderVariant, variantKey, CONTENT_TYPES } from './imageVariant';
 import type { CatalogRow } from './catalog';
-import { rank, scoreCandidate, MatchMode } from './matcher';
+import { rank, scoreCandidate, MatchMode, SHOWN } from './matcher';
 import * as nameSearch from './nameSearch';
-import { identityTokens, normalizeText, searchPhrase, tokenize, tokenWeight, photoBelongs } from './normalize';
+import { counterpart, formOf } from './names';
+import { identityTokens, normalizeText, searchPhrase, photoBelongs } from './normalize';
 import {
   ListingItem, searchSource, rankingSource, brandSource, parseSimilar, parseDetailExtras, fetchHtml,
   perfumeUrl, imagePathFromSrc, imageUrl, mediaKeyFromSrc, upstream as firstSource,
@@ -53,8 +54,13 @@ export function cleanName(name: string, year: number | null): { name: string; ye
   return { name: m[1], year: year ?? parseInt(m[2], 10) };
 }
 
+/** Whether there is a photo of this perfume: the first source's, or the second's for a linked one. */
+function hasPhoto(row: CatalogRow): boolean {
+  return !!row.image || !!second.linked(row.id);
+}
+
 export function imageStatus(row: CatalogRow): ImageStatus {
-  if (!row.image) return 'none';
+  if (!hasPhoto(row)) return 'none';
   return catalog.hasFinalImage(row.id, IMAGE_SIZES.small) ? 'ready' : 'pending';
 }
 
@@ -129,91 +135,109 @@ async function liveLookup(phrase: string, urgency: Urgency = 'waiting'): Promise
 
 /** A score from which the catalog is taken to hold the perfume a text names in full. */
 const HELD = 0.9;
-/** Name-search answers this close to the best one are looked up as well. */
+/** For a label, search answers this close to the best one are taken as what it could mean. */
 const NEAR_BEST = 0.15;
 
 /**
- * Find perfumes by name through the second source's search, then fetch each one from the
- * first source so that it enters the catalog. This is what finds a perfume the first
- * source's own search does not show: a name buried under a popular house ("Loren"), or a
- * label whose house was misread ("Al Anbar Loren").
- * Returns how many lookups at the first source it made (at most `max`).
+ * Make sure the catalog holds the perfume a search answer names, and return its id.
+ *
+ * An answer carries the perfume's page at the second source, so nothing is asked anywhere:
+ * the entry already linked to that page, or the entry of the same house that is the same
+ * perfume by the linking rules (names.ts), or a new entry known from that source alone.
+ * Its page at the first source is looked for when the perfume is opened (resolvePath).
+ * Null when it gets no entry: a namesake of its house is in the catalog and it cannot be
+ * told whether this is that perfume (a second entry for one perfume would be worse than
+ * none), or it is another form of a perfume the catalog holds.
  */
-async function resolveByName(text: string, mode: MatchMode, urgency: Urgency, max: number): Promise<number> {
-  // Pointless while the first source cannot be asked: an answer could not be fetched
-  if (max <= 0 || !firstSource.budgetLeft(urgency)) return 0;
-  const hits = await nameSearch.search(text, urgency);
-  if (!hits || hits.length === 0) return 0;
-  const scored = hits
-    .map((hit) => ({ hit, score: scoreCandidate(text, hit, mode) }))
-    .sort((a, b) => b.score - a.score);
-  // Only answers that could be what the text means; far-fetched ones cost a request each
-  const floor = Math.max(mode === 'match' ? 0.55 : 0.6, (scored[0]?.score ?? 0) - NEAR_BEST);
-  let lookups = 0;
-  /** One lookup at the first source; null when that phrase was asked not long ago (no request, not counted). */
-  const ask = async (phrase: string): Promise<number | null> => {
-    if (lookups >= max || catalog.recentlyQueried(phrase) || !firstSource.budgetLeft(urgency)) return null;
-    lookups++;
-    return liveLookup(phrase, urgency);
-  };
-  for (const { hit, score } of scored.slice(0, max + 2)) {
-    if (score < floor || lookups >= max) break;
-    if ((rankLocal(`${hit.brand} ${hit.name}`, 'match', 1)[0]?.score ?? 0) >= HELD) continue;
-    // The sources may write a house differently ("Lattafa Perfumes", "Lattafa"): its distinctive words only.
-    // The name without its concentration, which the first source keeps apart from the name
-    const house = tokenize(hit.brand).filter((t) => tokenWeight(t) === 1).join(' ');
-    const name = searchPhrase(hit.name) || normalizeText(hit.name);
-    const found = await ask(`${house} ${name}`.trim());
-    // Still a different house name: a name of several words usually finds its perfume alone
-    if (!found && identityTokens(name).length >= 2) await ask(name);
+function adopt(hit: nameSearch.Hit): number | null {
+  if (!hit.sid || !hit.slug) return null;
+  const known = second.bySid(hit.sid);
+  if (known) return known;
+  const page = `/perfume/${hit.slug}-${hit.sid}.html`;
+  const house = catalog.candidates(`${hit.brand} ${hit.name}`, 150).filter((row) => second.sameBrand(row.brand, hit.brand));
+  const { match, unsure } = counterpart({ name: hit.name, year: hit.year, gender: hit.gender }, house);
+  if (match) {
+    if (!second.linked(match.id)) second.setLink(match.id, hit.sid, page);
+    return match.id;
   }
-  return lookups;
+  // Another form of a perfume the catalog holds (its hair mist, its solid perfume) is no entry of its own
+  if (unsure || house.some((row) => formOf(hit.name, row.name))) return null;
+  const id = catalog.insertFromSearch({ name: hit.name, brand: hit.brand, year: hit.year, gender: hit.gender });
+  second.setLink(id, hit.sid, page);
+  return id;
 }
 
-/** Suggestions while typing. Answers from the local catalog; goes live only when it has too little. */
-export async function autocomplete(q: string, limit: number, brand?: string): Promise<Ranked[]> {
+/**
+ * Ask the second source's search what a text could mean and put its answers in the
+ * catalog. That search forgives typos, knows a name while it is still being typed, and
+ * finds a perfume behind a misread house ("Al Anbar Loren"); the first source's search
+ * does none of that, and lists a perfume called "Loren" under 13 pages of other houses.
+ * No request goes to either site: the search is a hosted index.
+ * False when it could not be asked just now (switched off, no key, pace limit, failure).
+ */
+async function discover(text: string, mode: MatchMode, urgency: Urgency): Promise<boolean> {
+  const hits = await nameSearch.search(text, urgency);
+  if (!hits) return false;
+  const scored = hits.map((hit) => ({ hit, score: scoreCandidate(text, hit, mode) }));
+  // While typing, every answer that would be shown. For a label, only what it could mean:
+  // the search also answers with perfumes that share a single word with a noisy text
+  const best = Math.max(0, ...scored.map((s) => s.score));
+  const floor = mode === 'autocomplete' ? SHOWN.autocomplete : Math.max(0.55, best - NEAR_BEST);
+  for (const { hit, score } of scored) if (score >= floor) adopt(hit);
+  return true;
+}
+
+/** What suggest() answers: `complete` is false when something could not be looked up just now. */
+export interface Suggestions { ranked: Ranked[]; complete: boolean }
+
+/**
+ * Suggestions while typing.
+ *
+ * 1. The catalog, when it answers the typed text well: nothing is asked anywhere.
+ * 2. Otherwise the second source's search (discover): its answers are in the catalog a
+ *    moment later, typos and half-typed names included.
+ * 3. Only when that gives nothing, or cannot be asked: the first source's own search, for
+ *    the phrase as typed. It used to be asked on every keystroke, which used up its pace
+ *    limit after two or three names and then left every later search empty.
+ */
+export async function suggest(q: string, limit: number, brand?: string): Promise<Suggestions> {
+  const text = brand ? `${brand} ${q}` : q;
   const brandKey = brand ? normalizeText(brand) : '';
   // With a brand filter, rank a wider pool and keep that brand's perfumes
   const rankNow = () => {
-    const pool = rankLocal(brand ? `${q} ${brand}` : q, 'autocomplete', brand ? limit * 6 : limit);
+    const pool = rankLocal(text, 'autocomplete', brand ? limit * 6 : limit);
     return (brandKey ? pool.filter((r) => normalizeText(r.row.brand).includes(brandKey)) : pool).slice(0, limit);
   };
   let ranked = rankNow();
-  const words = identityTokens(brand ? `${brand} ${q}` : q);
-  const phrase = searchPhrase(brand ? `${brand} ${q}` : q);
-  if (phrase.length < 3 || words.length === 0) return ranked;
+  const words = identityTokens(text);
+  const phrase = searchPhrase(text);
+  if (phrase.length < 3 || words.length === 0) return { ranked, complete: true };
+  // A full list led by a good match, and not one that only a house's name speaks for
+  // ("loren" lists the houses starting with it; the perfume called Loren is not among them)
+  if (ranked.length >= limit && ranked[0].score >= 0.75 && !ranked.every((r) => r.houseOnly)) return { ranked, complete: true };
 
-  const lookup = async (urgency: Urgency) => {
-    const found = await liveLookup(phrase, urgency);
-    // The source matches whole phrases only; retry with the longest word
-    if (found === 0 && words.length > 1) {
-      const longest = [...words].sort((a, b) => b.length - a.length)[0];
-      if (longest.length >= 4) await liveLookup(longest, urgency);
-    }
-  };
-  // A name the first source's search does not show ("loren" lists only houses starting with it):
-  // asked by name only while no suggestion has the typed words in its own name, and one lookup at most
-  const unnamed = () => ranked.every((r) => r.houseOnly);
-  const byName = async () => {
-    if (phrase.length >= 4) await resolveByName(brand ? `${brand} ${q}` : q, 'autocomplete', 'background', 1);
-  };
-  const later = (work: Promise<unknown>) => void work.catch((err) => logger.warn(`Background lookup failed: ${(err as Error).message}`));
-
-  if (ranked.length >= limit && ranked[0].score >= 0.75) {
-    // Good enough now: enrich the catalog in the background for the next keystroke
-    const alsoByName = unnamed();
-    later(lookup('background').then(() => (alsoByName ? byName() : undefined)));
-    return ranked;
-  }
-  // Typing sends many requests: they use the smaller share, so opening a perfume is never starved
-  await lookup('background');
+  const asked = await discover(text, 'autocomplete', 'waiting');
   ranked = rankNow();
-  // Worth the wait only when there is nothing to show yet
-  if (ranked.length === 0) {
-    await byName();
-    ranked = rankNow();
-  } else if (unnamed()) later(byName());
-  return ranked;
+  if (asked && ranked.length > 0) return { ranked, complete: true };
+
+  // Typing sends many requests: they use the smaller share, so opening a perfume is never starved
+  const lookUp = async (attempt: string): Promise<{ could: boolean; found: number }> => {
+    const could = catalog.recentlyQueried(attempt) || firstSource.budgetLeft('background');
+    return { could, found: could ? await liveLookup(attempt, 'background') : 0 };
+  };
+  const whole = await lookUp(phrase);
+  let could = whole.could;
+  // The source matches whole phrases only; retry with the longest word
+  if (could && whole.found === 0 && words.length > 1) {
+    const longest = [...words].sort((a, b) => b.length - a.length)[0];
+    if (longest.length >= 4) could = (await lookUp(longest)).could;
+  }
+  return { ranked: rankNow(), complete: asked || could };
+}
+
+/** Suggestions while typing, best first (see suggest). */
+export async function autocomplete(q: string, limit: number, brand?: string): Promise<Ranked[]> {
+  return (await suggest(q, limit, brand)).ranked;
 }
 
 /** Most live lookups at the first source for one text in match(). */
@@ -240,8 +264,7 @@ export async function match(text: string, limit: number): Promise<Ranked[]> {
   }
   const queue = [...new Set(attempts)].slice(0, MATCH_LOOKUPS);
 
-  // A scanned shelf sends many texts at once: a few lookups each, and none once the pace limit is reached.
-  // First the text as read; if that is not enough, the perfumes it could mean by name; then its parts
+  // A scanned shelf sends many texts at once: a few lookups each, and none once the pace limit is reached
   let lookups = 0;
   const lookUp = async (attempt: string) => {
     // A phrase asked not long ago costs no request and no turn
@@ -250,9 +273,10 @@ export async function match(text: string, limit: number): Promise<Ranked[]> {
     await liveLookup(attempt);
     ranked = rankLocal(text, 'match', limit);
   };
-  if (queue.length > 0) await lookUp(queue.shift()!);
-  if (!held() && phrase.length >= 3) {
-    lookups += await resolveByName(text, 'match', 'waiting', MATCH_LOOKUPS - lookups);
+  // First what the text could mean by name (no request to either site), then the text as
+  // read and its parts at the first source, for as long as the catalog does not hold it
+  if (phrase.length >= 3) {
+    await discover(text, 'match', 'waiting');
     ranked = rankLocal(text, 'match', limit);
   }
   while (!held() && queue.length > 0 && lookups < MATCH_LOOKUPS) await lookUp(queue.shift()!);
@@ -293,16 +317,62 @@ const SECOND_WAIT_MS = 2500;
 const SECOND_ALONE_WAIT_MS = 8000;
 const refreshing = new Set<number>();
 
-/** Resolve the source path of a catalog row (rows from "similar" strips have none yet). */
+/** The first source has no page for this entry (searched for not long ago): its data is the second source's. */
+class NotAtFirstSource extends NotFoundError {
+  constructor(id: number) {
+    super(`Details for perfume ${id}`);
+    this.name = 'NotAtFirstSource';
+    Object.setPrototypeOf(this, NotAtFirstSource.prototype);
+  }
+}
+
+/** A name that finds its perfume when searched for alone: several words, or one long one. */
+const findsAlone = (name: string) => identityTokens(name).length >= 2 || name.length >= 6;
+
+/**
+ * The first-source page of an entry that has none yet: one from a "similar" strip (known
+ * by its photo), or one found through the second source's search (known by name).
+ *
+ * Asked for when the perfume is opened, with at most three requests: its name with its
+ * house, as the first source writes that house if the catalog knows ("Maison Tahité", not
+ * "Maison Tahité – Officine Creative Profumi": the search matches whole phrases); its
+ * name alone; then the house's own listing, where a name spelled a letter differently is
+ * recognised ("Vanextasy" there is "Vanexstasy" here). Each listing goes into the
+ * catalog, and the entry it describes takes the page (catalog.upsertItem). An entry the
+ * first source does not have is remembered, so it is not searched for on every view.
+ */
 async function resolvePath(row: CatalogRow, urgency: Urgency): Promise<string> {
   if (row.path) return row.path;
-  const items = await searchSource(`${row.name} ${row.brand}`, urgency);
-  catalog.upsertItems(items);
-  const hit = items.find((i) => (row.media_key && i.mediaKey === row.media_key)
+  if (catalog.missingAtFirst(row.id)) throw new NotAtFirstSource(row.id);
+  const sameEntry = (i: ListingItem) => (!!row.media_key && i.mediaKey === row.media_key)
     || (normalizeText(i.name) === normalizeText(row.name) && normalizeText(i.brand) === normalizeText(row.brand)
-      && normalizeText(i.variant ?? '') === normalizeText(row.variant ?? '')));
-  if (!hit?.path) throw new NotFoundError(`Details for perfume ${row.id}`);
-  return hit.path;
+      && normalizeText(i.variant ?? '') === normalizeText(row.variant ?? ''));
+  // The page, once a listing has brought it: on the entry itself, or (an entry known by its
+  // photo, when the photo has changed since) on a listed twin of exactly the same name
+  const found = (items: ListingItem[]): string | null => catalog.getById(row.id)?.path
+    ?? (row.media_key ? items.find(sameEntry)?.path ?? null : null);
+  const search = async (phrase: string): Promise<string | null> => {
+    // Asked not long ago: what it lists is in the catalog already
+    if (catalog.recentlyQueried(phrase)) return found([]);
+    const items = await searchSource(normalizeText(phrase), urgency);
+    catalog.upsertItems(items);
+    catalog.markQueried(phrase, items.length);
+    return found(items);
+  };
+  const house = catalog.houseAtFirst(row.brand);
+  const name = searchPhrase(row.name) || normalizeText(row.name);
+  let path = await search(`${name} ${house?.name ?? row.brand}`);
+  if (!path && findsAlone(name)) path = await search(name);
+  if (!path && house) {
+    const items = await brandSource(house.name, 1, urgency, house.slug);
+    catalog.upsertItems(items);
+    path = found(items);
+  }
+  if (!path) {
+    catalog.markMissingAtFirst(row.id);
+    throw new NotAtFirstSource(row.id);
+  }
+  return path;
 }
 
 /**
@@ -338,9 +408,11 @@ function ownPage(perfume: Perfume, path: string, row: CatalogRow): boolean {
 }
 
 /** Fetch and store a detail page: perfume data, similar list, refreshed catalog row. */
-async function fetchDetail(row: CatalogRow, urgency: Urgency = 'waiting'): Promise<Perfume> {
+async function fetchDetail(entry: CatalogRow, urgency: Urgency = 'waiting'): Promise<Perfume> {
   if (Date.now() < pagesOffUntil) throw new SourceBusyError();
-  const path = await resolvePath(row, urgency);
+  const path = await resolvePath(entry, urgency);
+  // Finding its page may have given the entry the first source's name and house for it
+  const row = catalog.getById(entry.id) ?? entry;
   const url = perfumeUrl(path);
   // Every perfume page has this heading (ratings are missing on perfumes nobody rated yet)
   let html = await fetchHtml(url, 'p_name_h1', urgency);
@@ -383,7 +455,7 @@ function refreshInBackground(row: CatalogRow): void {
   if (refreshing.has(row.id)) return;
   refreshing.add(row.id);
   fetchDetail(row, 'background')
-    .catch((err) => { if (!(err instanceof SourceBusyError)) logger.warn(`Background refresh of ${row.id} failed: ${(err as Error).message}`); })
+    .catch((err) => { if (!(err instanceof SourceBusyError) && !(err instanceof NotAtFirstSource)) logger.warn(`Background refresh of ${row.id} failed: ${(err as Error).message}`); })
     .finally(() => refreshing.delete(row.id));
 }
 
@@ -404,6 +476,7 @@ export async function detail(id: number, baseUrl: string): Promise<Detail> {
 
   const cached = row.path ? database.getPerfumeByUrlAnyAge(perfumeUrl(row.path)) : null;
   let perfume: Perfume | null = null;
+  let absent = false;
   if (cached && catalog.getSimilar(id)) {
     perfume = cached.perfume;
     if (cached.ageSeconds > DETAIL_FRESH_SECONDS) refreshInBackground(row);
@@ -412,8 +485,9 @@ export async function detail(id: number, baseUrl: string): Promise<Detail> {
       perfume = await fetchDetail(row);
       row = catalog.getById(id)!;
     } catch (err) {
-      // The first source cannot be asked now: the second may still have this perfume
-      if (!(err instanceof SourceBusyError)) throw err;
+      // The first source cannot be asked now, or does not have this perfume: the second may
+      if (err instanceof NotAtFirstSource) absent = true;
+      else if (!(err instanceof SourceBusyError)) throw err;
     }
   }
 
@@ -421,13 +495,15 @@ export async function detail(id: number, baseUrl: string): Promise<Detail> {
   // With nothing from the first source it is all there is, and worth a longer wait
   const extra = await second.detailFor(row, perfume ? SECOND_WAIT_MS : SECOND_ALONE_WAIT_MS);
   if (!perfume) {
-    if (!extra) throw new SourceBusyError();
+    // Nothing yet: "try again later", unless the first source has no such perfume and the
+    // second has been read or has none either (then what the catalog entry says is all there is)
+    if (!extra && !(absent && (second.storedDetail(id) || second.linked(id) === null))) throw new SourceBusyError();
     perfume = { name: row.name, brand: row.brand, url: row.path ? perfumeUrl(row.path) : '' } as Perfume;
   }
 
   const out: Detail = { ...toItem(row, baseUrl), similar: [] };
   if (!out.gender && extra?.gender) out.gender = extra.gender;
-  if (row.image) {
+  if (out.imageStatus !== 'none') {
     out.imageLarge = imageLink(row, baseUrl, 'large', out.imageStatus);
     out.imageXl = imageLink(row, baseUrl, 'xl', out.imageStatus);
     out.imageTrimmedLarge = imageLink(row, baseUrl, 'large', out.imageStatus, undefined, true);
@@ -480,7 +556,8 @@ async function cachedList(key: string, load: (urgency: Urgency) => Promise<Listi
 }
 
 export function brand(name: string, page: number): Promise<CatalogRow[]> {
-  return cachedList(`brand:${normalizeText(name)}:${page}`, (urgency) => brandSource(name, page, urgency));
+  // The house's page address, when the catalog knows it: it cannot always be told from the name
+  return cachedList(`brand:${normalizeText(name)}:${page}`, (urgency) => brandSource(name, page, urgency, catalog.houseAtFirst(name, true)?.slug));
 }
 
 export function rankings(category: string, page: number, production: string, edition: string, urgency: Urgency = 'waiting'): Promise<CatalogRow[]> {
@@ -525,17 +602,17 @@ async function download(url: string): Promise<Buffer | null> {
 
 /**
  * The better of the two sources' photos for a perfume. The choice is made once per link
- * (both photos are measured) and stored; without a link, the first source's photo is used.
+ * (both photos are measured) and stored; without a link, the first source's photo is used,
+ * and a perfume the first source has no photo of is shown with the second's.
  * A photo that does not download never decides anything: the other one is used for now
  * and the choice stays open (tried again a day later), so a cut-out is never re-rendered
  * over and over because of a file that is gone.
  */
 async function pickPhoto(row: CatalogRow): Promise<Original | null> {
-  if (!row.image) return null;
   const first = async (): Promise<Original | null> => {
     // Never another perfume's bottle: an address stored before photos were checked may be one
-    if (photoBelongs(row.image, row) === 'no') return null;
-    const body = await download(imageUrl(row.image!, 1200));
+    if (!row.image || photoBelongs(row.image, row) === 'no') return null;
+    const body = await download(imageUrl(row.image, 1200));
     return body ? { body, source: 'first' } : null;
   };
   let link = second.linked(row.id);
@@ -788,7 +865,7 @@ export async function image(id: number, size: ImageSize): Promise<ImageResult | 
     return { body: stored.data, type: stored.type, final: true, version: renderEpoch(catalog.getImageMeta(id)?.renderedAt) ?? undefined };
   }
   const row = catalog.getById(id);
-  if (!row?.image) return null;
+  if (!row || !hasPhoto(row)) return null;
 
   // Rendered before the xl size existed: build it from the original and the stored cut-out's mask
   if (size === 'xl' && catalog.hasFinalImage(id, IMAGE_SIZES.large) && !outdated(id)) {

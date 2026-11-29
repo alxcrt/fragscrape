@@ -4,7 +4,7 @@
  */
 import { integrationGuide, API_VERSION } from './guide';
 
-const ok = (schema: object, description = 'Success') => ({
+const ok = (schema: object, description = 'Success', more: object = {}) => ({
   description,
   content: {
     'application/json': {
@@ -13,6 +13,7 @@ const ok = (schema: object, description = 'Success') => ({
         properties: {
           success: { type: 'boolean', example: true },
           data: schema,
+          ...more,
           timestamp: { type: 'string', format: 'date-time' },
         },
       },
@@ -66,13 +67,19 @@ export const openapiSpec = {
       get: {
         tags: ['Search'],
         summary: 'Suggestions while typing',
-        description: 'Prefix and typo tolerant, popular perfumes first. Call it on each keystroke (debounce ~150 ms).',
+        description: 'Prefix and typo tolerant, popular perfumes first, also for perfumes nobody has searched for before. Call it on each keystroke (debounce ~150 ms). When `incomplete` is true, part of the search could not be made just now: an empty list is then not "no such perfume"; send the same request again after `retryAfter` seconds.',
         parameters: [
           { name: 'q', in: 'query', required: true, description: 'Text typed so far', schema: { type: 'string', maxLength: 100, example: 'baccarat ro' } },
           { name: 'limit', in: 'query', schema: { type: 'integer', minimum: 1, maximum: 50, default: 8 } },
           { name: 'brand', in: 'query', description: 'Only perfumes from this brand', schema: { type: 'string', example: 'Creed' } },
         ],
-        responses: { 200: ok({ type: 'array', items: item }), ...errors },
+        responses: {
+          200: ok({ type: 'array', items: item }, 'Success', {
+            incomplete: { type: 'boolean', description: 'Present (true) only when part of the search could not be made just now; the list may lack perfumes that exist' },
+            retryAfter: { type: 'integer', description: 'With `incomplete`: seconds after which the same request is worth sending again', example: 30 },
+          }),
+          ...errors,
+        },
       },
     },
     '/api/match': {

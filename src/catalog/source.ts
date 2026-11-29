@@ -187,8 +187,9 @@ export async function rankingSource(category: string, page: number, production =
   return parseListing(await fetchHtml(`${config.scraper.baseUrl}/s_perfumes_x.php?${params}`, undefined, urgency));
 }
 
-export async function brandSource(brand: string, page: number, urgency: Urgency = 'waiting'): Promise<ListingItem[]> {
-  const slug = encodeURIComponent(brand.trim().replace(/\s+/g, '_'));
+/** A house's perfumes. `slug` is the house's part of its page address, when known; else it is made from the name. */
+export async function brandSource(brand: string, page: number, urgency: Urgency = 'waiting', slug?: string | null): Promise<ListingItem[]> {
+  slug = slug && /^[^/?#\s]+$/.test(slug) ? slug : encodeURIComponent(brand.trim().replace(/\s+/g, '_'));
   return parseListing(await fetchHtml(`${config.scraper.baseUrl}/Perfumes/${slug}?page=${page}`, undefined, urgency));
 }
 

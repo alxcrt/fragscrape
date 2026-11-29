@@ -6,8 +6,9 @@
  * Lorenzo Pazzaglia, and it matches whole phrases only, so one misread word ("Al Anbar
  * Loren") finds nothing. The second source's search ranks names first and forgives typos.
  *
- * Only (house, name) is taken from an answer. Each one is then looked up at the first
- * source, which stays the identity of every catalog entry.
+ * An answer names each perfume in full: house, name, year, who it is for, and its page
+ * on that source. That is enough to put it in the catalog at once, with no request to
+ * either site (service.ts); its page at the first source is looked for when it is opened.
  *
  * The search is a hosted index that the source's own pages query from the browser, with
  * a key published on its search page and valid for a few weeks. The key is read from that
@@ -44,15 +45,24 @@ const INDEX_TIMEOUT_SECONDS = 8;
 const MAX_QUERY = 200;
 const MAX_KEY = 600;
 
-export interface Hit { brand: string; name: string; year: number | null }
+export interface Hit {
+  brand: string;
+  name: string;
+  year: number | null;
+  /** The perfume's number at the source, and the "House/Name" part of its page address */
+  sid: number | null;
+  slug: string | null;
+  gender: 'male' | 'female' | 'unisex' | null;
+}
 
 /**
  * Light JSON requests, a few per search a person would type. A refused key (403) is this
  * module's business; only "too many requests" pauses the queue.
  */
 export const upstream = new Upstream('search', ORIGIN, {
-  budget: [[60, 20, 8], [60 * 60, 150, 60], [DAY, 800, 300]],
-  gapMs: 200,
+  // Someone typing asks a few times per name (answers are stored, so each text is asked once)
+  budget: [[60, 30, 8], [60 * 60, 300, 60], [DAY, 1500, 300]],
+  gapMs: 40,
   pauseMs: 30 * 60 * 1000,
   maxPauseMs: 6 * 60 * 60 * 1000,
   refused: (res) => res.status === 429,
@@ -129,7 +139,11 @@ async function searchKey(): Promise<string | null> {
 }
 
 /** The fields of an answer this module reads (the index names them in Serbian). */
-interface RawHit { naslov?: unknown; dizajner?: unknown; godina?: unknown }
+interface RawHit { naslov?: unknown; dizajner?: unknown; godina?: unknown; id?: unknown; slug?: unknown; spol?: unknown }
+const FIELDS = ['naslov', 'dizajner', 'godina', 'id', 'slug', 'spol'];
+/** "House/Name" as the source writes it in a page address */
+const SLUG = /^[A-Za-z0-9%_.~-]{1,120}\/[A-Za-z0-9%_.~-]{1,160}$/;
+const GENDERS = ['male', 'female', 'unisex'] as const;
 
 /** The perfumes in an answer; null when it is not an answer of the expected shape. */
 export function parseHits(body: string): Hit[] | null {
@@ -146,7 +160,11 @@ export function parseHits(body: string): Hit[] | null {
     const name = typeof hit.naslov === 'string' ? hit.naslov.trim() : '';
     const brand = typeof hit.dizajner === 'string' ? hit.dizajner.trim() : '';
     const year = typeof hit.godina === 'number' && hit.godina > 1700 && hit.godina < 2100 ? hit.godina : null;
-    if (name && brand && name.length <= 120 && brand.length <= 80) out.push({ brand, name, year });
+    if (!name || !brand || name.length > 120 || brand.length > 80) continue;
+    const sid = typeof hit.id === 'number' && Number.isInteger(hit.id) && hit.id > 0 && hit.id < 1e9 ? hit.id : null;
+    const slug = typeof hit.slug === 'string' && SLUG.test(hit.slug) ? hit.slug : null;
+    const gender = GENDERS.find((g) => g === hit.spol) ?? null;
+    out.push({ brand, name, year, sid, slug, gender });
   }
   return out.slice(0, HITS);
 }
@@ -156,7 +174,10 @@ function stored(query: string): Hit[] | null {
     SELECT hits FROM name_search WHERE query = ?
     AND fetched_at > datetime('now', CASE WHEN hits = '[]' THEN '-1 day' ELSE '-7 days' END)
   `).get(query) as { hits: string } | undefined;
-  return row ? JSON.parse(row.hits) as Hit[] : null;
+  if (!row) return null;
+  const hits = JSON.parse(row.hits) as Hit[];
+  // Stored before answers kept the perfume's number and page: asked again, once
+  return hits.every((hit) => 'sid' in hit) ? hits : null;
 }
 
 const running = new Map<string, Promise<Hit[] | null>>();
@@ -207,6 +228,7 @@ async function ask(query: string, urgency: Urgency): Promise<Hit[] | null> {
   try {
     res = await upstream.get(`${ORIGIN}/1/indexes/*/queries`, urgency, {
       timeoutSeconds: INDEX_TIMEOUT_SECONDS,
+      keptOpen: true,
       headers: {
         'X-Algolia-Application-Id': APP,
         'X-Algolia-API-Key': key,
@@ -218,7 +240,7 @@ async function ask(query: string, urgency: Urgency): Promise<Hit[] | null> {
       body: JSON.stringify({
         requests: [{
           indexName: INDEX, query, hitsPerPage: HITS,
-          attributesToRetrieve: ['naslov', 'dizajner', 'godina'], attributesToHighlight: [],
+          attributesToRetrieve: FIELDS, attributesToHighlight: [],
           removeWordsIfNoResults: 'allOptional',
         }],
       }),

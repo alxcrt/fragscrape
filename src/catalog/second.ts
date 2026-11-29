@@ -12,7 +12,8 @@
  */
 import * as cheerio from 'cheerio';
 import logger from '../utils/logger';
-import { normalizeText } from './normalize';
+import { brandKey, sameBrand, matchEntry, nameKey } from './names';
+import type { Entry } from './names';
 import { rawDb } from './catalog';
 import { Upstream, SourceBusyError, Urgency } from './upstream';
 import type { CatalogRow } from './catalog';
@@ -26,7 +27,9 @@ const EMPTY_DETAIL_DAYS = 3; // a page that could not be read is tried again aft
 const MAX_BRAND_ENTRIES = 5000;
 const RECHECK_DAYS = 14; // perfumes without a counterpart are looked up again after this
 
-export interface Entry { sid: number; path: string; name: string; year: number | null; gender: string | null }
+export { nameKey, sameBrand, matchEntry };
+export type { Entry };
+export type { NameKey } from './names';
 export interface Accord { name: string; strength: number }
 export interface SecondDetail {
   rating?: number; // 0-5
@@ -63,57 +66,6 @@ async function fetchPage(url: string, urgency: Urgency): Promise<{ html: string;
   if (res.status === 404) return null;
   if (res.status !== 200) throw new Error(`second source HTTP ${res.status}`);
   return { html: res.body, url: res.url };
-}
-
-// ---------- names ----------
-
-const CONCENTRATIONS: Array<[RegExp, string]> = [
-  [/\bextrait de parfum\b|\bextrait\b/, 'extrait'],
-  [/\beau de parfum\b|\bedp\b/, 'edp'],
-  [/\beau de toilette\b|\bedt\b/, 'edt'],
-  [/\beau de cologne\b|\bedc\b|\bcologne\b/, 'edc'],
-  [/\bparfum\b|\bperfume\b(?! oil)/, 'parfum'],
-];
-const GENDER_WORDS = /\b(?:pour homme|pour femme|for men|for women|for him|for her|homme|femme|man|men|woman|women)\b/g;
-
-export interface NameKey { key: string; conc: string; year: number | null }
-
-/**
- * Identity of a perfume name: letters and digits only, without the concentration
- * ("Eau de Parfum") and a trailing release year, which the sources write differently.
- * With `loose`, words for the wearer ("pour Homme", "Man") are set aside too.
- */
-export function nameKey(text: string, loose = false): NameKey {
-  let s = normalizeText(text);
-  let conc = '';
-  for (const [re, id] of CONCENTRATIONS) {
-    if (re.test(s)) {
-      conc = conc || id;
-      s = s.replace(new RegExp(re.source, 'g'), ' ');
-    }
-  }
-  if (loose) s = s.replace(GENDER_WORDS, ' ');
-  s = s.replace(/\s+/g, ' ').trim();
-  let year: number | null = null;
-  const m = s.match(/^(.+) ((?:19|20)\d{2})$/);
-  if (m) {
-    s = m[1];
-    year = parseInt(m[2], 10);
-  }
-  return { key: s.replace(/ /g, ''), conc, year };
-}
-
-const brandWords = (brand: string) => normalizeText(brand).split(' ').filter((w) => w && w !== 'and');
-const brandKey = (brand: string) => brandWords(brand).join('');
-
-/**
- * Whether two spellings name the same brand: every word of the shorter one is a word of
- * the longer one ("Kilian" and "By Kilian", "Rabanne" and "Paco Rabanne"). Parts of
- * words do not count: "Lab" is not "Le Labo".
- */
-export function sameBrand(a: string, b: string): boolean {
-  const [short, long] = [brandWords(a), brandWords(b)].sort((x, y) => x.length - y.length);
-  return short.length > 0 && short.every((w) => long.includes(w));
 }
 
 /** Brand page address: the source redirects close spellings ("Kilian" to "By Kilian") itself. */
@@ -243,64 +195,6 @@ function safeDecode(text: string): string {
   try { return decodeURIComponent(text); } catch { return text; }
 }
 
-/**
- * The counterpart of a catalog perfume among a brand's entries, or null.
- *
- * Names must be equal. Among entries with the same name, the one from the same release
- * (year within one) wins, preferring the same concentration, then one that leaves the
- * concentration unstated (from the very same year, if the source lists the wanted
- * concentration under another year). Without a year match, only an entry with the same
- * concentration is accepted (an "Eau de Parfum" is never linked to the original
- * "Eau de Toilette"), and only when the years are unknown or at most five apart: the
- * sources often disagree by a few years on one perfume (1986 and 1990 for one Eau de
- * Parfum), while a relaunch decades later is another perfume. A tie means no link.
- * If nothing has the exact name, wearer words are set aside ("Reflection 45" and
- * "Reflection 45 Man") but then the release year and the gender must agree.
- */
-const SAME_NAME_YEAR_SLACK = 5;
-
-export function matchEntry(row: Pick<CatalogRow, 'name' | 'variant' | 'year' | 'gender'>, entries: Entry[]): Entry | null {
-  const text = `${row.name} ${row.variant ?? ''}`;
-  // undefined: no entry has this name. null: some do, but none is this perfume.
-  const attempt = (loose: boolean): Entry | null | undefined => {
-    const want = nameKey(text, loose);
-    if (!want.key) return undefined;
-    const year = row.year ?? want.year;
-    const same = entries.map((e) => ({ e, k: nameKey(e.name, loose) })).filter(({ k }) => k.key === want.key);
-    if (same.length === 0) return undefined;
-    const gap = ({ e, k }: { e: Entry; k: NameKey }) => {
-      const other = e.year ?? k.year;
-      return year && other ? Math.abs(year - other) : null;
-    };
-    const one = (list: typeof same): Entry | null => {
-      if (list.length === 1) return list[0].e;
-      const exactYear = list.filter((c) => gap(c) === 0);
-      return exactYear.length === 1 ? exactYear[0].e : null;
-    };
-    const near = same.filter((c) => (gap(c) ?? 9) <= 1);
-    if (loose) {
-      const gendered = near.filter(({ e }) => !row.gender || !e.gender || e.gender === row.gender);
-      const exact = gendered.filter(({ k }) => k.conc === want.conc);
-      return one(exact.length ? exact : gendered.filter(({ k }) => k.conc === '' || want.conc === ''));
-    }
-    if (near.length > 0) {
-      const exact = near.filter(({ k }) => k.conc === want.conc);
-      if (exact.length > 0) return one(exact);
-      // When the source also lists this concentration by name (for another year), an
-      // entry that leaves it unstated is the other concentration, unless it is from the
-      // very same year: an Eau de Parfum of 2005 is not the unlabelled original of 2004
-      const listedByName = want.conc !== '' && same.some(({ k }) => k.conc === want.conc);
-      const unstated = near.filter((c) => (c.k.conc === '' || want.conc === '') && (!listedByName || gap(c) === 0));
-      if (unstated.length > 0) return one(unstated);
-    }
-    return one(same.filter((c) => c.k.conc === want.conc && (gap(c) ?? 0) <= SAME_NAME_YEAR_SLACK));
-  };
-  // Wearer words are set aside only when nothing has the exact name: entries with the
-  // exact name that were turned down must not come back through the looser comparison
-  const exact = attempt(false);
-  return exact !== undefined ? exact : attempt(true) ?? null;
-}
-
 // ---------- links ----------
 
 export interface Link { sid: number; path: string; photo: boolean | null }
@@ -312,6 +206,27 @@ export function linked(id: number): Link | null | undefined {
   if (!row) return undefined;
   if (row.sid && row.path) return { sid: row.sid, path: row.path, photo: row.photo === null ? null : row.photo === 1 };
   return ageDays(row.checked_at) < RECHECK_DAYS ? null : undefined;
+}
+
+/** The catalog entry linked to this page of the second source, if any (one with a first-source page first). */
+export function bySid(sid: number): number | undefined {
+  const row = rawDb().prepare(`
+    SELECT l.id FROM second_link l JOIN catalog c ON c.id = l.id
+    WHERE l.sid = ? ORDER BY (c.path IS NULL), c.votes DESC, l.id LIMIT 1
+  `).get(sid) as { id: number } | undefined;
+  return row?.id;
+}
+
+/**
+ * Store a link the source's own search gave (it names the perfume's page). An existing
+ * link is kept; "no counterpart" from an earlier look at the brand listing is replaced.
+ */
+export function setLink(id: number, sid: number, path: string): void {
+  rawDb().prepare(`
+    INSERT INTO second_link (id, sid, path, photo, checked_at) VALUES (?, ?, ?, NULL, datetime('now'))
+    ON CONFLICT(id) DO UPDATE SET sid = excluded.sid, path = excluded.path, photo = NULL, checked_at = excluded.checked_at
+    WHERE second_link.sid IS NULL
+  `).run(id, sid, path);
 }
 
 /** Find and store the counterpart of a catalog perfume. Throws when the source cannot be asked now. */
@@ -552,8 +467,8 @@ export async function enrichStep(choosePhoto: (row: CatalogRow) => Promise<void>
       SELECT c.* FROM catalog c
       JOIN second_link l ON l.id = c.id AND l.sid IS NOT NULL
       LEFT JOIN second_detail d ON d.id = c.id
-      WHERE d.id IS NULL OR d.fetched_at < datetime('now', '-${DETAIL_FRESH_DAYS} days')
-        OR (d.data LIKE '%"empty":true%' AND d.fetched_at < datetime('now', '-${EMPTY_DETAIL_DAYS} days'))
+      WHERE (c.path IS NOT NULL OR d.id IS NOT NULL) AND (d.id IS NULL OR d.fetched_at < datetime('now', '-${DETAIL_FRESH_DAYS} days')
+        OR (d.data LIKE '%"empty":true%' AND d.fetched_at < datetime('now', '-${EMPTY_DETAIL_DAYS} days')))
       ORDER BY (d.id IS NULL) DESC, c.votes DESC LIMIT 1
     `).get() as CatalogRow | undefined;
     if (!due) return 'idle';

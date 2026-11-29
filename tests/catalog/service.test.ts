@@ -120,37 +120,61 @@ describe('pacing of live lookups', () => {
     expect(await match('Completely Unknown Thing eau de toilette', 5)).toEqual([]);
     expect(await autocomplete('unknownthing', 8)).toEqual([]);
     expect(await match('Another Unknown Bottle', 5)).toEqual([]);
-    expect(calls).toHaveLength(1);
+    // One refusal from each source (the name search's key page, the first source's search), then neither is asked
+    expect(calls).toHaveLength(2);
     expect(Date.now() - started).toBeLessThan(1000);
   });
 });
 
-describe('perfumes the first source\'s search does not show', () => {
+describe('perfumes found through the second source\'s search', () => {
   const transport = requests;
   const match = matchLabel, autocomplete = suggest;
+  const service = require('../../src/catalog/service');
   const original = transport.get;
   const key = Buffer.from(`${'k'.repeat(64)}validUntil=${Math.floor(Date.now() / 1000) + 20 * 86400}`).toString('base64');
   const searchPage = `<script>let toAbby = "${key}"; window.fragranticaRuntime = {"algoliaAppId":"FGVI612DFZ"};</script>`;
-  const card = (path: string, name: string, brand: string, media: string) => `<div class="pgrid"><div class="col">
-    <div class="image"><a href="https://www.parfumo.com/Perfumes/${path}"><img src="https://media.parfumo.com/perfumes/${media.slice(0, 2)}/${media}_x_1200.jpg" alt=""></a></div>
-    <div class="name"><a href="https://www.parfumo.com/Perfumes/${path}">${name}</a>
-      <span class="brand"> - <a href="https://www.parfumo.com/Perfumes/${path.split('/')[0]}">${brand}</a> <span class="release_year"><a>(2022)</a></span></span></div>
+  const slugOf = (text: string) => text.normalize('NFKD').replace(/[^A-Za-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  /** A result card of the first source, with the photo named as that source names photos */
+  const card = (path: string, name: string, brand: string, media: string, year = 2022, variant = '') => `<div class="pgrid"><div class="col">
+    <div class="image"><a href="https://www.parfumo.com/Perfumes/${path}"><img src="https://media.parfumo.com/perfumes/${media.slice(0, 2)}/${media}_${slugOf(`${name} ${brand}`).toLowerCase()}_1200.jpg" alt=""></a></div>
+    <div class="name"><a href="https://www.parfumo.com/Perfumes/${path}">${name}${variant ? ` <span class="label_a">${variant}</span>` : ''}</a>
+      <span class="brand"> - <a href="https://www.parfumo.com/Perfumes/${path.split('/')[0]}">${brand}</a> <span class="release_year"><a>(${year})</a></span></span></div>
     <div class="av av_scent"> 7.8<span class="tv"><i class="fa fa-user"></i> 48</span></div></div></div>`;
-  /** What the first source's search shows for a phrase, and what the name search answers for a text */
+  const perfumePage = (name: string, brand: string, media: string) => `<html><head><title>${name} by ${brand}</title></head><body><div itemscope itemtype="https://schema.org/Product">
+    <h1 class="p_name_h1" itemprop="name">${name} <span itemprop="brand"><span itemprop="name">${brand}</span></span></h1>
+    <a class="p_img"><img class="p-main-img" itemprop="image" src="https://media.parfumo.com/perfumes/${media.slice(0, 2)}/${media}_${slugOf(`${name} ${brand}`).toLowerCase()}_1200.jpg?width=720&aspect_ratio=1:1"></a>
+    </div></body></html>`;
+  /** An answer of the name search, as the index gives it */
+  const hit = (id: number, naslov: string, dizajner: string, godina?: number) => ({
+    naslov, dizajner, ...(godina ? { godina } : {}), id, slug: `${slugOf(dizajner)}/${slugOf(naslov)}`, spol: 'unisex',
+  });
+  /** What the first source shows: for a searched phrase, on a house's own page, and as a perfume's page */
   let listings: Record<string, string>;
-  let hits: Record<string, Array<{ naslov: string; dizajner: string }>>;
+  let houses: Record<string, string>;
+  let pages: Record<string, string>;
+  /** What the name search answers for a text */
+  let hits: Record<string, Array<ReturnType<typeof hit>>>;
   let asked: { first: string[]; search: string[] };
+  let secondDetail: jest.SpyInstance;
+  const named = (name: string) => (mem.prepare('SELECT * FROM catalog WHERE name = ? ORDER BY id').all(name) as catalog.CatalogRow[]);
+  const held = (path: string, name: string, brand: string, more: { variant?: string; year?: number; votes?: number } = {}) => catalog.upsertItem({
+    path, mediaKey: null, image: null, name, brand, variant: null, year: null, gender: null, rating: null, votes: 10, ...more,
+  });
 
   beforeAll(() => {
     transport.noGap = true;
     // No background work after a match: these tests count requests
     jest.spyOn(catalog, 'getSimilar').mockReturnValue([]);
-    jest.spyOn(secondSource, 'detailFor').mockResolvedValue(null);
+    secondDetail = jest.spyOn(secondSource, 'detailFor');
   });
   beforeEach(() => {
     asked = { first: [], search: [] };
     listings = {};
+    houses = {};
+    pages = {};
     hits = {};
+    saved.length = 0;
+    secondDetail.mockReset().mockResolvedValue(null);
     for (const table of ['upstream_requests', 'upstream_state', 'live_queries', 'name_search']) mem.prepare(`DELETE FROM ${table}`).run();
     transport.get = async (url: string, request?: PageRequest) => {
       const at = new URL(url);
@@ -161,9 +185,21 @@ describe('perfumes the first source\'s search does not show', () => {
       }
       if (at.host === 'www.fragrantica.com') return { status: 200, body: searchPage, redirect: '' };
       const phrase = at.searchParams.get('filter');
-      if (phrase === null) return { status: 404, body: '', redirect: '' };
-      asked.first.push(phrase);
-      return { status: 200, body: listings[phrase] ?? '<html></html>', redirect: '' };
+      if (phrase !== null) {
+        asked.first.push(phrase);
+        return { status: 200, body: listings[phrase] ?? '<html></html>', redirect: '' };
+      }
+      const [, house, perfume] = at.pathname.match(/^\/Perfumes\/([^/]+)(?:\/([^/]+))?$/) ?? [];
+      if (house && !perfume) {
+        asked.first.push(`house:${house}`);
+        return { status: 200, body: houses[house] ?? '<html></html>', redirect: '' };
+      }
+      if (house && perfume) {
+        asked.first.push(`page:${house}/${perfume}`);
+        const body = pages[`${house}/${perfume}`];
+        return body ? { status: 200, body, redirect: '' } : { status: 404, body: '', redirect: '' };
+      }
+      return { status: 404, body: '', redirect: '' };
     };
   });
   afterAll(() => {
@@ -173,108 +209,284 @@ describe('perfumes the first source\'s search does not show', () => {
     jest.restoreAllMocks();
   });
 
-  it('finds the perfume behind a misread house: by name at the second source, then from the first', async () => {
-    listings['al ambra loren'] = card('al-ambra/loren', 'Loren', 'Al Ambra', 'aa1111');
-    hits['al anbar loren'] = [{ naslov: 'Loren', dizajner: 'Al Ambra' }, { naslov: 'Lorena', dizajner: 'Amzan' }];
-    const ranked = await match('Al Anbar Loren', 5);
-    expect(ranked[0].row).toMatchObject({ brand: 'Al Ambra', name: 'Loren' });
-    expect(ranked[0].score).toBeGreaterThan(0.9);
-    // The text as read, then only the answer that fits it; "Lorena" by another house is not chased
-    expect(asked).toEqual({ first: ['al anbar loren', 'al ambra loren'], search: ['al anbar loren'] });
-    // Scanned again: everything comes from the catalog
-    await match('Al Anbar Loren', 5);
-    expect(asked.first).toHaveLength(2);
-    expect(asked.search).toHaveLength(1);
+  describe('while typing', () => {
+    it('a typo still finds the perfume, at once and without a request to the first source', async () => {
+      hits.vantextasy = [hit(63049, 'Vanextasy', 'Maison Tahité – Officine Creative Profumi', 2020)];
+      const { ranked, complete } = await service.suggest('vantextasy', 8);
+      expect(ranked.map((r: { row: catalog.CatalogRow }) => r.row.name)).toEqual(['Vanextasy']);
+      expect(complete).toBe(true);
+      expect(asked).toEqual({ first: [], search: ['vantextasy'] });
+      // A full entry: an id, the year and wearer the search gave, and the second source's photo on its way
+      const item = toItem(ranked[0].row, 'https://h');
+      expect(item).toMatchObject({ name: 'Vanextasy', brand: 'Maison Tahité – Officine Creative Profumi', year: 2020, gender: 'unisex', imageStatus: 'pending' });
+      expect(item.image).toContain(`/images/${item.id}.webp`);
+      expect(secondSource.linked(item.id)).toMatchObject({ sid: 63049, path: '/perfume/Maison-Tahite-Officine-Creative-Profumi/Vanextasy-63049.html' });
+      // Typed again: the catalog answers, nothing is asked anywhere
+      expect((await autocomplete('vantextasy', 8)).map((r) => r.row.id)).toEqual([item.id]);
+      expect(asked).toEqual({ first: [], search: ['vantextasy'] });
+    });
+
+    it('shows the perfume named like the typed text before the houses that start with it', async () => {
+      // "solen" shows perfumes of the house Solenne, none named like it
+      for (const [i, name] of ['Rive', 'Brise', 'Dune'].entries()) held(`solenne/${name}`, name, 'Solenne', { votes: 50 - i });
+      hits.solen = [hit(301, 'Solen', 'Other House')];
+      const ranked = await autocomplete('solen', 8);
+      expect(ranked[0].row).toMatchObject({ brand: 'Other House', name: 'Solen' });
+      expect(ranked.slice(1).map((r) => r.row.brand)).toEqual(['Solenne', 'Solenne', 'Solenne']);
+      expect(asked).toEqual({ first: [], search: ['solen'] });
+    });
+
+    it('never spends the first source\'s pace on what the search answers', async () => {
+      // It used to ask the first source on every keystroke: twenty in ten minutes, and then nothing was found
+      const names = Array.from({ length: 14 }, (_, i) => `Keystroke${String.fromCharCode(97 + i)}x`);
+      names.forEach((name, i) => { hits[name.toLowerCase()] = [hit(400 + i, name, 'Typing House')]; });
+      for (const name of names) expect((await autocomplete(name.toLowerCase(), 8))[0].row.name).toBe(name);
+      expect(asked.first).toEqual([]);
+      expect(asked.search).toHaveLength(14);
+    });
+
+    it('asks nothing at all when the catalog already answers the typed text with a full list', async () => {
+      for (let i = 0; i < 3; i++) held(`fullhouse/fullname-${i}`, `Fullname ${'abc'[i]}`, 'Fullhouse', { votes: 500 });
+      expect((await autocomplete('fullname', 3)).map((r) => r.row.brand)).toEqual(['Fullhouse', 'Fullhouse', 'Fullhouse']);
+      expect(asked).toEqual({ first: [], search: [] });
+    });
+
+    it('asks the first source only when the search has nothing', async () => {
+      listings.qwertine = card('lune-astrale/qwertine', 'Qwertine', 'Lune Astrale', 'ff6666');
+      expect((await autocomplete('qwertine', 8)).map((r) => r.row.name)).toEqual(['Qwertine']);
+      expect(asked).toEqual({ first: ['qwertine'], search: ['qwertine'] });
+    });
+
+    it('says when it could not look, so that an empty list is not taken for "no such perfume"', async () => {
+      // The search is off and the first source's share for typing is used up
+      process.env.SECOND_SOURCE = 'false';
+      const used = mem.prepare('INSERT INTO upstream_requests (source, at) VALUES (?, ?)');
+      for (let i = 0; i < 6; i++) used.run('first', Math.floor(Date.now() / 1000) - 5);
+      try {
+        expect(await service.suggest('nowherium', 8)).toEqual({ ranked: [], complete: false });
+        expect(asked).toEqual({ first: [], search: [] });
+        // Once it can be asked again, "nothing" is an answer
+        mem.prepare('DELETE FROM upstream_requests').run();
+        expect(await service.suggest('nowherium', 8)).toEqual({ ranked: [], complete: true });
+        expect(asked.first).toEqual(['nowherium']);
+      } finally {
+        delete process.env.SECOND_SOURCE;
+      }
+    });
   });
 
-  it('looks up every perfume of that name when the label shows no house', async () => {
-    listings['hamidi zafira'] = card('hamidi/zafira', 'Zafira', 'Hamidi', 'bb2222');
-    listings['other house zafira'] = card('other-house/zafira', 'Zafira', 'Other House', 'cc3333');
-    hits.zafira = [{ naslov: 'Zafira', dizajner: 'Hamidi' }, { naslov: 'Zafira', dizajner: 'Other House' }, { naslov: 'Zafirah Gold', dizajner: 'Third' }];
-    const ranked = await match('Zafira', 5);
-    expect(ranked.map((r) => r.row.brand).sort()).toEqual(['Hamidi', 'Other House']);
-    // A name alone is a match, never one to accept without a look
-    expect(ranked[0].score).toBeGreaterThan(0.55);
-    expect(ranked[0].score).toBeLessThan(0.85);
-    expect(asked.first).toEqual(['zafira', 'hamidi zafira', 'other house zafira']);
+  describe('a search answer', () => {
+    it('for a perfume the catalog holds joins that entry, and gives it its page at the second source', async () => {
+      const id = held('maison-w/held-amber', 'Held Amber', 'Maison W', { year: 2019 });
+      hits['held ambr'] = [hit(501, 'Held Amber', 'Maison W Parfums', 2019)];
+      expect((await autocomplete('held ambr', 8)).map((r) => r.row.id)).toEqual([id]);
+      expect(named('Held Amber')).toHaveLength(1);
+      expect(secondSource.linked(id)).toMatchObject({ sid: 501, path: '/perfume/Maison-W-Parfums/Held-Amber-501.html' });
+    });
+
+    it('is matched by the linking rules: another concentration of the same year is another perfume', async () => {
+      held('maison-t/conc-edt', 'Concentra', 'Maison T', { variant: 'Eau de Toilette', year: 2015 });
+      hits.concentra = [hit(511, 'Concentra Eau de Parfum', 'Maison T', 2018)];
+      await autocomplete('concentra', 8);
+      expect(mem.prepare("SELECT name, variant FROM catalog WHERE brand = 'Maison T' ORDER BY id").all())
+        .toEqual([{ name: 'Concentra', variant: 'Eau de Toilette' }, { name: 'Concentra Eau de Parfum', variant: null }]);
+    });
+
+    it('gets no entry of its own when namesakes are there and none is clearly it', async () => {
+      held('maison-v/twin-edp', 'Twin Note', 'Maison V', { variant: 'Eau de Parfum', year: 2015 });
+      held('maison-v/twin-edt', 'Twin Note', 'Maison V', { variant: 'Eau de Toilette', year: 2015 });
+      hits['twin note'] = [hit(521, 'Twin Note', 'Maison V', 2015)];
+      await autocomplete('twin note', 8);
+      expect(named('Twin Note')).toHaveLength(2);
+      expect(secondSource.bySid(521)).toBeUndefined();
+    });
+
+    it('is the entry already linked to that page, whatever that entry is called by now', async () => {
+      hits['pinned name'] = [hit(551, 'Pinned Name', 'Maison P', 2020)];
+      const [first] = await autocomplete('pinned name', 8);
+      // As after joining the first source's entry, which may write the name quite differently
+      mem.prepare("UPDATE catalog SET name = 'Epingle', search_text = ' maison p epingle ' WHERE id = ?").run(first.row.id);
+      await autocomplete('pinned name', 8);
+      expect(named('Pinned Name')).toHaveLength(0);
+      expect(mem.prepare('SELECT id FROM second_link WHERE sid = 551').all()).toEqual([{ id: first.row.id }]);
+    });
+
+    it('gets no entry when it is another form of a perfume the catalog holds (its hair mist, its solid perfume)', async () => {
+      held('maison-f/formula', 'Formula', 'Maison F', { year: 2019 });
+      hits.formula = [hit(561, 'Formula Scented Hair Mist', 'Maison F', 2022), hit(562, 'Formula Solid Perfume', 'Maison F'), hit(563, 'Formula Intense', 'Maison F', 2021)];
+      await autocomplete('formula', 8);
+      expect(mem.prepare("SELECT name FROM catalog WHERE brand = 'Maison F' ORDER BY id").all()).toEqual([{ name: 'Formula' }, { name: 'Formula Intense' }]);
+    });
+
+    it('is not taken without the perfume\'s number and page (an answer of an unexpected shape)', async () => {
+      hits.shapeless = [{ ...hit(531, 'Shapeless', 'Maison S'), slug: 'not a page' }];
+      listings.shapeless = '<html></html>';
+      expect(await autocomplete('shapeless', 8)).toEqual([]);
+      expect(named('Shapeless')).toHaveLength(0);
+    });
+
+    it('is joined by the first source\'s listing of the same perfume when that arrives later', async () => {
+      hits['brume doree'] = [hit(541, 'Brume Dorée', 'Maison U', 2022)];
+      const [found] = await autocomplete('brume doree', 8);
+      expect(found.row).toMatchObject({ path: null, image: null });
+      const [row] = catalog.upsertItems([{ path: 'maison-u/brume-doree', mediaKey: 'ab5410', image: 'perfumes/ab/ab5410_brume-doree-maison-u_1200.jpg', name: 'Brume Dorée', brand: 'Maison U', variant: null, year: 2022, gender: 'female', rating: 7.9, votes: 120 }]);
+      // The same entry, now with the first source's page, photo and rating; its link to the second source stays
+      expect(row).toMatchObject({ id: found.row.id, path: 'maison-u/brume-doree', media_key: 'ab5410', rating: 7.9, votes: 120 });
+      expect(named('Brume Dorée')).toHaveLength(1);
+      expect(secondSource.linked(row.id)).toMatchObject({ sid: 541 });
+    });
   });
 
-  it('asks for a house by its distinctive words, as the sources may write it differently', async () => {
-    listings['quarzo nerium'] = card('quarzo/nerium', 'Nerium', 'Quarzo', 'dd4444');
-    hits['quarzo perfumes nerium'] = [{ naslov: 'Nerium', dizajner: 'Quarzo Perfumes' }];
-    listings['quarzo perfumes nerium'] = '<html></html>';
-    const ranked = await match('Quarzo Perfumes Nerium', 5);
-    expect(ranked[0].row).toMatchObject({ brand: 'Quarzo', name: 'Nerium' });
-    expect(asked.first).toEqual(['quarzo perfumes nerium', 'quarzo nerium']);
+  describe('on a label', () => {
+    it('the perfume behind a misread house is named by the search, and the first source is not asked', async () => {
+      hits['al anbar loren'] = [hit(601, 'Loren', 'Al Ambra'), hit(602, 'Lorena', 'Amzan')];
+      const ranked = await match('Al Anbar Loren', 5);
+      expect(ranked[0].row).toMatchObject({ brand: 'Al Ambra', name: 'Loren' });
+      expect(ranked[0].score).toBeGreaterThan(0.9);
+      expect(asked.search).toEqual(['al anbar loren']);
+      // Only what the label could mean enters the catalog: "Lorena" by another house does not
+      expect(named('Lorena')).toHaveLength(0);
+      // Behind the answer, for when the match is opened: its page at the first source is looked for, once
+      await new Promise((resolve) => setTimeout(resolve, 20));
+      expect(asked.first).toEqual(['loren al ambra']);
+      // Scanned again: everything comes from the catalog
+      await match('Al Anbar Loren', 5);
+      await new Promise((resolve) => setTimeout(resolve, 20));
+      expect(asked).toEqual({ first: ['loren al ambra'], search: ['al anbar loren'] });
+    });
+
+    it('every perfume of that name is offered when the label shows no house', async () => {
+      hits.zafira = [hit(611, 'Zafira', 'Hamidi'), hit(612, 'Zafira', 'Other House'), hit(613, 'Zafirah Gold', 'Third')];
+      const ranked = await match('Zafira', 5);
+      expect(ranked.map((r) => r.row.brand).sort()).toEqual(['Hamidi', 'Other House']);
+      // A name alone is a match, never one to accept without a look
+      expect(ranked[0].score).toBeGreaterThan(0.55);
+      expect(ranked[0].score).toBeLessThan(0.85);
+      // ...so the first source is still asked for the text as read (and then, behind the answer, for the top match's page)
+      expect(asked.first[0]).toBe('zafira');
+      await new Promise((resolve) => setTimeout(resolve, 20));
+      expect(asked.first).toEqual(['zafira', expect.stringMatching(/^zafira (hamidi|other house)$/)]);
+    });
+
+    it('the name search is not asked for what the catalog already holds', async () => {
+      held('maison-y/held', 'Heldwood', 'Maison Y');
+      await match('Maison Y Heldwood', 5);
+      expect(asked).toEqual({ first: [], search: [] });
+    });
+
+    it('the first source alone still works when the name search is switched off', async () => {
+      process.env.SECOND_SOURCE = 'false';
+      listings['velours noir'] = card('maison-x/velours-noir', 'Velours Noir', 'Maison X', 'ee5555');
+      const ranked = await match('Velours Noir', 5).finally(() => { delete process.env.SECOND_SOURCE; });
+      expect(ranked[0].row.name).toBe('Velours Noir');
+      expect(asked.search).toEqual([]);
+    });
   });
 
-  it('asks for a name of several words alone when the house is written differently', async () => {
-    listings['nuit de velours'] = card('rabanne/nuit-de-velours', 'Nuit de Velours', 'Rabanne', 'ab7777');
-    hits['paco rabanne nuit de velours'] = [{ naslov: 'Nuit de Velours', dizajner: 'Paco Rabanne' }];
-    const ranked = await match('Paco Rabanne Nuit de Velours', 5);
-    expect(ranked[0].row).toMatchObject({ brand: 'Rabanne', name: 'Nuit de Velours' });
-    expect(asked.first).toEqual(['paco rabanne nuit de velours', 'nuit de velours']);
+  it('a house\'s perfumes are asked for under its page address, which its name does not always give', async () => {
+    held('maison-slug/one', 'One', 'Maison Slüg');
+    houses['maison-slug'] = card('maison-slug/two', 'Two', 'Maison Slüg', 'ab8101');
+    expect((await service.brand('Maison Slüg', 1)).map((r: catalog.CatalogRow) => r.name)).toEqual(['Two']);
+    expect(asked.first).toEqual(['house:maison-slug']);
+    // A house the catalog has no perfume of: the address is made from the name, as before
+    await service.brand('Never Seen', 1).catch(() => undefined);
+    expect(asked.first).toEqual(['house:maison-slug', 'house:Never_Seen']);
   });
 
-  it('does not ask the name search for what the catalog already holds', async () => {
-    catalog.upsertItem({ path: 'maison-y/held', mediaKey: null, image: null, name: 'Heldwood', brand: 'Maison Y', variant: null, year: null, gender: null, rating: null, votes: 10 });
-    await match('Maison Y Heldwood', 5);
-    expect(asked).toEqual({ first: [], search: [] });
-  });
+  describe('when opened', () => {
+    /** A perfume the catalog knows from the search alone */
+    const found = async (id: number, name: string, brand: string, year?: number) => {
+      hits[name.toLowerCase()] = [hit(id, name, brand, year)];
+      const [first] = await autocomplete(name.toLowerCase(), 8);
+      expect(first.row).toMatchObject({ name, brand, path: null });
+      asked = { first: [], search: [] };
+      return first.row.id;
+    };
 
-  it('asks the first source for a name without its concentration', async () => {
-    listings['dior sauvage'] = card('Dior/sauvage-test', 'Sauvage', 'Dior', 'ac8888');
-    hits['doir sauvage'] = [{ naslov: 'Sauvage Eau de Parfum', dizajner: 'Dior' }];
-    const ranked = await match('DOIR SAUVAGE eau de parfum 100ml', 5);
-    expect(asked.first.slice(0, 2)).toEqual(['doir sauvage', 'dior sauvage']);
-    expect(asked.first).not.toContain('dior sauvage eau de parfum');
-    expect(ranked[0].row).toMatchObject({ brand: 'Dior', name: 'Sauvage' });
-  });
+    it('finds its page at the first source under the house\'s name as written there', async () => {
+      held('quarzo/another', 'Another One', 'Quarzo');
+      const id = await found(701, 'Nerium', 'Quarzo Perfumes');
+      listings['nerium quarzo'] = card('quarzo/nerium', 'Nerium', 'Quarzo', 'dd4444');
+      pages['quarzo/nerium'] = perfumePage('Nerium', 'Quarzo', 'dd4444');
+      await service.detail(id, 'https://h');
+      // One search (the first source matches whole phrases: the longer house name would find nothing), then the page
+      expect(asked.first).toEqual(['nerium quarzo', 'page:quarzo/nerium']);
+      // The same entry, now the first source's too
+      expect(catalog.getById(id)).toMatchObject({ path: 'quarzo/nerium', name: 'Nerium', brand: 'Quarzo', media_key: 'dd4444' });
+      expect(named('Nerium')).toHaveLength(1);
+      expect(saved).toHaveLength(1);
+    });
 
-  it('spends no turn on a phrase asked a moment ago', async () => {
-    // The name search names exactly what the label said: the phrase is not asked twice,
-    // and the label's parts still get their turns
-    hits['maison q nightfall'] = [{ naslov: 'Nightfall', dizajner: 'Maison Q' }];
-    await match('Maison Q Nightfall', 5);
-    expect(asked.first).toEqual(['maison q nightfall', 'maison q', 'nightfall']);
-  });
+    it('finds it by its name alone when the house is written differently and the catalog has none of its perfumes', async () => {
+      const id = await found(711, 'Nuit de Velours', 'Paco Rabanne');
+      listings['nuit de velours'] = card('rabanne/nuit-de-velours', 'Nuit de Velours', 'Rabanne', 'ab7777');
+      pages['rabanne/nuit-de-velours'] = perfumePage('Nuit de Velours', 'Rabanne', 'ab7777');
+      await service.detail(id, 'https://h');
+      expect(asked.first).toEqual(['nuit de velours paco rabanne', 'nuit de velours', 'page:rabanne/nuit-de-velours']);
+      expect(catalog.getById(id)).toMatchObject({ path: 'rabanne/nuit-de-velours', brand: 'Rabanne' });
+    });
 
-  it('keeps working on the first source alone when the name search is switched off', async () => {
-    process.env.SECOND_SOURCE = 'false';
-    listings['velours noir'] = card('maison-x/velours-noir', 'Velours Noir', 'Maison X', 'ee5555');
-    const ranked = await match('Velours Noir', 5).finally(() => { delete process.env.SECOND_SOURCE; });
-    expect(ranked[0].row.name).toBe('Velours Noir');
-    expect(asked.search).toEqual([]);
-  });
+    it('finds it on the house\'s own page when the first source spells the name a letter differently', async () => {
+      held('maison-lagune/other-one', 'Other One', 'Maison Lagune');
+      const id = await found(721, 'Tonkextasy', 'Maison Lagune – Officine Profumi', 2021);
+      houses['maison-lagune'] = card('maison-lagune/tonkexstasy', 'Tonkexstasy', 'Maison Lagune', 'ac7210', 2021);
+      pages['maison-lagune/tonkexstasy'] = perfumePage('Tonkexstasy', 'Maison Lagune', 'ac7210');
+      await service.detail(id, 'https://h');
+      expect(asked.first).toEqual(['tonkextasy maison lagune', 'tonkextasy', 'house:maison-lagune', 'page:maison-lagune/tonkexstasy']);
+      expect(catalog.getById(id)).toMatchObject({ path: 'maison-lagune/tonkexstasy', name: 'Tonkexstasy', year: 2021 });
+      expect(named('Tonkextasy')).toHaveLength(0);
+    });
 
-  it('while typing, leaves the name search alone when a suggestion already has the typed name', async () => {
-    catalog.upsertItem({ path: 'maison-z/typed-amberline', mediaKey: null, image: null, name: 'Amberline', brand: 'Maison Z', variant: null, year: null, gender: null, rating: null, votes: 10 });
-    expect((await autocomplete('amberline', 8)).map((r) => r.row.name)).toEqual(['Amberline']);
-    await new Promise((resolve) => setTimeout(resolve, 20));
-    expect(asked).toEqual({ first: ['amberline'], search: [] });
-  });
+    it('is not joined with a namesake of another year on that page', async () => {
+      held('maison-relance/other', 'Other', 'Maison Relance');
+      const id = await found(731, 'Relancee', 'Maison Relance', 2021);
+      houses['maison-relance'] = card('maison-relance/relancee-1975', 'Relancée', 'Maison Relance', 'ac7310', 1975);
+      secondDetail.mockResolvedValue({ accords: [], perfumers: ['Someone'] });
+      const detail = await service.detail(id, 'https://h');
+      expect(detail).toMatchObject({ id, name: 'Relancee', perfumer: 'Someone' });
+      expect(catalog.getById(id)).toMatchObject({ path: null });
+      // Searched for, and not there: remembered, so the house's page is not asked for on every view
+      expect(asked.first).toEqual(['relancee maison relance', 'relancee', 'house:maison-relance']);
+      expect(catalog.missingAtFirst(id)).toBe(true);
+      await service.detail(id, 'https://h');
+      expect(asked.first).toHaveLength(3);
+    });
 
-  it('while typing, asks by name in the background when only houses match the typed text', async () => {
-    // "solen" shows perfumes of the house Solenne, none named like it
-    for (const [i, name] of ['Rive', 'Brise', 'Dune'].entries()) {
-      catalog.upsertItem({ path: `solenne/${name}`, mediaKey: null, image: null, name, brand: 'Solenne', variant: null, year: null, gender: null, rating: null, votes: 50 - i });
-    }
-    listings['other house solen'] = card('other-house/solen', 'Solen', 'Other House', 'ad9999');
-    hits.solen = [{ naslov: 'Solen', dizajner: 'Other House' }];
-    const first = await autocomplete('solen', 8);
-    expect(first.map((r) => r.row.brand)).toEqual(['Solenne', 'Solenne', 'Solenne']);
-    await new Promise((resolve) => setTimeout(resolve, 20));
-    expect(asked).toEqual({ first: ['solen', 'other house solen'], search: ['solen'] });
-    // The next keystroke shows it, first
-    expect((await autocomplete('solen', 8))[0].row).toMatchObject({ brand: 'Other House', name: 'Solen' });
-  });
+    it('is answered from the second source when the first source does not have it, and is not searched for again', async () => {
+      const id = await found(741, 'Solitaire Bleu', 'Atelier Unique', 2023);
+      secondDetail.mockResolvedValue({ notes: { top: ['Bergamot'], heart: ['Iris'], base: ['Musk'] }, accords: [{ name: 'Powdery', strength: 100 }], perfumers: ['A Nose'], gender: 'unisex' });
+      const detail = await service.detail(id, 'https://h');
+      expect(detail).toMatchObject({ id, name: 'Solitaire Bleu', brand: 'Atelier Unique', year: 2023, perfumer: 'A Nose', accords: ['Powdery'], imageStatus: 'pending' });
+      expect(JSON.stringify(detail.notes)).toContain('Bergamot');
+      expect(detail.imageLarge).toContain(`/images/${id}.webp`);
+      expect(asked.first).toEqual(['solitaire bleu atelier unique', 'solitaire bleu']);
+      await service.detail(id, 'https://h');
+      expect(asked.first).toHaveLength(2);
+    });
 
-  it('while typing, waits for the name search only when there is nothing to show', async () => {
-    listings['lune astrale zephyrine'] = card('lune-astrale/zephyrine', 'Zephyrine', 'Lune Astrale', 'ff6666');
-    hits.zephyrine = [{ naslov: 'Zephyrine', dizajner: 'Lune Astrale' }];
-    const ranked = await autocomplete('zephyrine', 8);
-    expect(ranked.map((r) => r.row.name)).toEqual(['Zephyrine']);
-    expect(asked).toEqual({ first: ['zephyrine', 'lune astrale zephyrine'], search: ['zephyrine'] });
+    it('says "try again later" while neither source has given anything yet', async () => {
+      const id = await found(751, 'Encore Rien', 'Atelier Unique', 2024);
+      await expect(service.detail(id, 'https://h')).rejects.toMatchObject({ statusCode: 503 });
+      // The second source's page has been read and gave nothing: what the entry says is all there is
+      mem.prepare("INSERT OR REPLACE INTO second_detail (id, data) VALUES (?, ?)").run(id, JSON.stringify({ accords: [], perfumers: [], empty: true }));
+      expect(await service.detail(id, 'https://h')).toMatchObject({ id, name: 'Encore Rien', brand: 'Atelier Unique', year: 2024, similar: [] });
+    });
+
+    it('is answered with what the entry says when neither source has the perfume', async () => {
+      // Known by its photo from a "similar" strip; no page at the first source, no counterpart at the second
+      const id = catalog.upsertItem({ path: null, mediaKey: 'ad7610', image: 'perfumes/ad/ad7610_nulle-part-atelier-unique_1200.jpg', name: 'Nulle Part', brand: 'Atelier Unique', variant: null, year: null, gender: null, rating: null, votes: null });
+      await expect(service.detail(id, 'https://h')).rejects.toMatchObject({ statusCode: 503 });
+      mem.prepare("INSERT OR REPLACE INTO second_link (id, sid, path) VALUES (?, NULL, NULL)").run(id);
+      expect(await service.detail(id, 'https://h')).toMatchObject({ id, name: 'Nulle Part', similar: [] });
+    });
+
+    it('is left as it is while the first source cannot be asked: nothing is concluded from that', async () => {
+      const id = await found(761, 'Patience Noire', 'Atelier Unique', 2024);
+      const used = mem.prepare('INSERT INTO upstream_requests (source, at) VALUES (?, ?)');
+      for (let i = 0; i < 12; i++) used.run('first', Math.floor(Date.now() / 1000) - 5);
+      await expect(service.detail(id, 'https://h')).rejects.toMatchObject({ statusCode: 503 });
+      expect(catalog.missingAtFirst(id)).toBe(false);
+    });
   });
 });
 
@@ -352,6 +564,19 @@ describe('photos that do not download', () => {
     global.fetch = (async (url: string) => { requested.push(String(url)); return respond(jpeg, 'https://elsewhere.example/x.jpg'); }) as unknown as typeof fetch;
     const id = catalog.upsertItem({ path: 'Le_Labo/redirected', mediaKey: 'ffffff', image: 'perfumes/ff/ffffff_redirected-le-labo_1200.jpg', name: 'Redirected', brand: 'Le Labo', variant: null, year: 2019, gender: null, rating: 8, votes: 10 });
     expect(await service.image(id, 'small')).toBeNull();
+  }, 20000);
+
+  it('are the second source\'s for a perfume the first source has no photo of', async () => {
+    const jpeg = await photo();
+    global.fetch = (async (url: string) => { requested.push(String(url)); return respond(jpeg, String(url)); }) as unknown as typeof fetch;
+    const id = catalog.insertFromSearch({ name: 'Only Second Photo', brand: 'Maison Photo', year: 2020, gender: null });
+    // Nothing to show until the perfume's page at the second source is known
+    expect(toItem(catalog.getById(id)!, 'https://h')).toMatchObject({ imageStatus: 'none' });
+    expect(await service.image(id, 'small')).toBeNull();
+    second.setLink(id, 987654, '/perfume/Maison-Photo/Only-Second-Photo-987654.html');
+    expect(toItem(catalog.getById(id)!, 'https://h')).toMatchObject({ imageStatus: 'pending', image: expect.stringContaining(`/images/${id}.webp`) });
+    expect(await service.image(id, 'small')).toMatchObject({ type: 'image/webp', final: false });
+    expect(requested).toEqual(['https://fimgs.net/mdimg/perfume/o.987654.jpg']);
   }, 20000);
 });
 

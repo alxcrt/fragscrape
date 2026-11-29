@@ -15,6 +15,9 @@ export function baseUrl(req: Request): string {
 
 const router = Router();
 
+/** How soon an incomplete search answer is worth asking for again: the shortest pace window. */
+const SEARCH_RETRY_SECONDS = 30;
+
 const autocompleteQuery = z.object({
   q: z.string().trim().min(1, 'q is required').max(100),
   limit: positiveIntParam('limit', { min: 1, max: 50, default: 8 }),
@@ -24,10 +27,12 @@ const autocompleteQuery = z.object({
 /** GET /api/autocomplete?q=cre&limit=8[&brand=Creed] */
 router.get('/autocomplete', validate({ query: autocompleteQuery }), asyncHandler(async (req: Request, res: Response) => {
   const { q, limit, brand } = req.query as unknown as { q: string; limit: number; brand?: string };
-  const ranked = await service.autocomplete(q, limit, brand);
+  const { ranked, complete } = await service.suggest(q, limit, brand);
   // Keystrokes are frequent: prepare only the top suggestions' images ahead of time
   service.prefetchImages(ranked.slice(0, 3).map((r) => r.row.id));
-  return sendSuccess(res, ranked.map((r) => service.toItem(r.row, baseUrl(req))));
+  // Not everything could be looked up (a pace limit was reached): an empty list is then
+  // not "no such perfume", and the same request is worth sending again shortly
+  return sendSuccess(res, ranked.map((r) => service.toItem(r.row, baseUrl(req))), 200, complete ? {} : { incomplete: true, retryAfter: SEARCH_RETRY_SECONDS });
 }));
 
 const matchInput = z.object({

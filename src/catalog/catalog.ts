@@ -1,6 +1,7 @@
 import type Database from 'better-sqlite3';
 import database from '../database/database';
 import { normalizeText, photoBelongs, tokenize, tokenWeight } from './normalize';
+import { counterpart, sameBrand } from './names';
 import type { ListingItem } from './source';
 
 export interface CatalogRow {
@@ -129,6 +130,10 @@ export function initCatalog(): void {
   // Columns added while this was in development (a database from then keeps the older shape)
   try { db.exec('ALTER TABLE second_brand ADD COLUMN failed INTEGER NOT NULL DEFAULT 0'); } catch { /* exists */ }
   try { db.exec('ALTER TABLE second_link ADD COLUMN photo_tried_at DATETIME'); } catch { /* exists */ }
+  // An entry is found by its page number when the second source's search names it
+  db.exec('CREATE INDEX IF NOT EXISTS second_link_sid ON second_link (sid)');
+  // Entries the first source was searched for and does not have: not asked again on every view
+  db.exec("CREATE TABLE IF NOT EXISTS first_missing (id INTEGER PRIMARY KEY, checked_at DATETIME NOT NULL DEFAULT (datetime('now')))");
   // Request log and circuit-breaker state per data source (upstream.ts)
   db.exec(`
     CREATE TABLE IF NOT EXISTS upstream_requests (source TEXT NOT NULL, at INTEGER NOT NULL);
@@ -160,13 +165,34 @@ function ownPhoto(item: ListingItem, held: { path: string | null; media_key: str
   return { image: item.image, mediaKey: item.mediaKey };
 }
 
+/**
+ * Entries of this house that came from the second source's search and have neither a page
+ * nor a photo at the first source yet: the ones a listing of the first source may describe.
+ */
+function awaitingFirst(brand: string): CatalogRow[] {
+  const words = [...new Set(normalizeText(brand).split(' ').filter((w) => w.length > 1))].slice(0, 6);
+  if (words.length === 0) return [];
+  const rows = db.prepare(`
+    SELECT c.* FROM catalog c JOIN second_link l ON l.id = c.id
+    WHERE c.path IS NULL AND c.media_key IS NULL AND l.sid IS NOT NULL
+      AND (${words.map(() => 'c.search_text LIKE ?').join(' OR ')})
+  `).all(...words.map((w) => `% ${w} %`)) as CatalogRow[];
+  return rows.filter((row) => sameBrand(row.brand, brand));
+}
+
 export function upsertItem(listed: ListingItem): number {
   type Held = { id: number; path: string | null; media_key: string | null; image: string | null };
   const byPath = listed.path ? db.prepare('SELECT id, path, media_key, image FROM catalog WHERE path = ?').get(listed.path) as Held | undefined : undefined;
   // An entry is found by its photo only when that photo is the listed perfume's own
   const key = listed.mediaKey && photoBelongs(listed.image, listed) !== 'no' ? listed.mediaKey : null;
   const byMedia = key ? db.prepare('SELECT id, path, media_key, image FROM catalog WHERE media_key = ?').get(key) as Held | undefined : undefined;
-  const target = byPath ?? byMedia;
+  let target = byPath ?? byMedia;
+  if (!target) {
+    // A perfume found through the second source's search before the first source listed it:
+    // this listing is the same perfume (names.ts), so it joins that entry and keeps its id
+    const waiting = counterpart(listed, awaitingFirst(listed.brand)).match;
+    if (waiting) target = { id: waiting.id, path: null, media_key: null, image: null };
+  }
   const item = { ...listed, ...ownPhoto(listed, target) };
   if (target) {
     // Two rows can describe one perfume (one found by link, one by image); never merge ids
@@ -188,6 +214,53 @@ export function upsertItem(listed: ListingItem): number {
   `).run(item.path, item.mediaKey, item.image, item.name, item.brand, item.variant, item.year,
     item.gender, item.rating, item.votes, searchText(item));
   return Number(result.lastInsertRowid);
+}
+
+/**
+ * A perfume known from the second source's search alone: no page or photo at the first
+ * source (yet). Its link to the second source is stored by the caller (second.setLink).
+ */
+export function insertFromSearch(item: { name: string; brand: string; year: number | null; gender: string | null }): number {
+  const result = db.prepare('INSERT INTO catalog (name, brand, year, gender, search_text) VALUES (?, ?, ?, ?, ?)')
+    .run(item.name, item.brand, item.year, item.gender, searchText({ ...item, variant: null }));
+  return Number(result.lastInsertRowid);
+}
+
+const FIRST_RECHECK_DAYS = 14;
+
+/** Whether the first source was searched for this entry not long ago and did not have it. */
+export function missingAtFirst(id: number): boolean {
+  return !!db.prepare(`SELECT 1 FROM first_missing WHERE id = ? AND checked_at > datetime('now', '-${FIRST_RECHECK_DAYS} days')`).get(id);
+}
+
+export function markMissingAtFirst(id: number): void {
+  db.prepare("INSERT OR REPLACE INTO first_missing (id, checked_at) VALUES (?, datetime('now'))").run(id);
+}
+
+/**
+ * A house as the first source has it: its name there and its part of a page address
+ * ("Maison Tahité", "maison-tahite"), taken from the perfumes of that house the catalog
+ * holds. The same spelling first; otherwise the same house written longer or shorter
+ * (names.sameBrand), unless `exact`. Null when the catalog holds none of its perfumes.
+ */
+export function houseAtFirst(brand: string, exact = false): { name: string; slug: string } | null {
+  const key = normalizeText(brand);
+  const words = [...new Set(key.split(' ').filter((w) => w.length > 1))].slice(0, 6);
+  if (words.length === 0) return null;
+  const rows = db.prepare(`
+    SELECT brand, path FROM catalog WHERE path IS NOT NULL AND (${words.map(() => 'search_text LIKE ?').join(' OR ')}) LIMIT 4000
+  `).all(...words.map((w) => `% ${w} %`)) as Array<{ brand: string; path: string }>;
+  const count = new Map<string, { name: string; slug: string; exact: boolean; n: number }>();
+  for (const row of rows) {
+    const same = normalizeText(row.brand) === key;
+    if (!same && (exact || !sameBrand(row.brand, brand))) continue;
+    const slug = row.path.split('/')[0];
+    const seen = count.get(slug) ?? { name: row.brand, slug, exact: same, n: 0 };
+    seen.n++;
+    count.set(slug, seen);
+  }
+  const best = [...count.values()].sort((a, b) => Number(b.exact) - Number(a.exact) || b.n - a.n)[0];
+  return best ? { name: best.name, slug: best.slug } : null;
 }
 
 export function upsertItems(items: ListingItem[]): CatalogRow[] {

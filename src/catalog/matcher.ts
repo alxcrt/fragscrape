@@ -227,6 +227,9 @@ export function scoreCandidate(query: string, candidate: Candidate, mode: MatchM
   return scoreDetail(query, candidate, mode).score;
 }
 
+/** The score from which a candidate is offered at all. */
+export const SHOWN: Record<MatchMode, number> = { autocomplete: 0.4, match: 0.3 };
+
 /** Most entries of one house, among those offered, that only the house speaks for. */
 const HOUSE_ONLY_SHARE = 3;
 
@@ -236,7 +239,7 @@ const HOUSE_ONLY_SHARE = 3;
  * only its name supports: after three of them the other candidates get their turn.
  */
 export function rank<T extends Candidate>(query: string, rows: T[], mode: MatchMode, limit: number): Array<{ row: T } & Score> {
-  const threshold = mode === 'autocomplete' ? 0.4 : 0.3;
+  const threshold = SHOWN[mode];
   const scored = rows
     .map((row) => ({ row, ...scoreDetail(query, row, mode) }))
     .filter((r) => r.score >= threshold)
