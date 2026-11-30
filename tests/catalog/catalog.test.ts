@@ -50,6 +50,39 @@ describe('catalog', () => {
     expect(catalog.getById(id)?.path).toBe('Armaf/club');
   });
 
+  it('a listing with neither a page address nor a photo joins the entry of that name, and adds none', () => {
+    const count = () => catalog.count();
+    const id = catalog.upsertItem({ ...base, path: 'Serge_Lutens/chergui-limited', mediaKey: 'c4e761', name: 'Chergui', brand: 'Serge Lutens', variant: 'Limited Edition', year: 2019, rating: 8.1, votes: 40 });
+    const before = count();
+    // As in a page's "similar perfumes" strip when the perfume has no photo: a name, nothing else
+    const card = { ...base, name: 'Chergui', brand: 'Serge Lutens', variant: 'Limited Edition' };
+    expect(catalog.upsertItem(card)).toBe(id);
+    expect(catalog.upsertItem({ ...card, name: 'CHERGUI', brand: 'Serge  Lutens' })).toBe(id);
+    expect(count()).toBe(before);
+    // The entry is as it was: the card has nothing to add
+    expect(catalog.getById(id)).toMatchObject({ path: 'Serge_Lutens/chergui-limited', media_key: 'c4e761', name: 'Chergui', year: 2019, rating: 8.1, votes: 40 });
+    // Another variant of the name is another perfume
+    const plain = catalog.upsertItem({ ...base, name: 'Chergui', brand: 'Serge Lutens' });
+    expect(plain).not.toBe(id);
+    // ...known by its name alone, and found by it at the next reading
+    expect(catalog.upsertItem({ ...base, name: 'Chergui', brand: 'Serge Lutens' })).toBe(plain);
+    expect(count()).toBe(before + 1);
+  });
+
+  it('of several entries of one name, such a listing joins the one with a page, then the best known', () => {
+    const old = catalog.upsertItem({ ...base, path: 'Tom_Ford/black-orchid-parfum', name: 'Black Orchid', brand: 'Tom Ford', variant: 'Parfum', votes: 30 });
+    const known = catalog.upsertItem({ ...base, path: 'Tom_Ford/black-orchid-parfum-2020', name: 'Black Orchid', brand: 'Tom Ford', variant: 'Parfum', year: 2020, votes: 900 });
+    expect(known).not.toBe(old);
+    expect(catalog.upsertItem({ ...base, name: 'Black Orchid', brand: 'Tom Ford', variant: 'Parfum' })).toBe(known);
+  });
+
+  it('a listing with a photo of its own is still found by that photo, not by its name', () => {
+    const byName = catalog.upsertItem({ ...base, path: 'Le_Labo/tonka-25-oil', name: 'Tonka 25', brand: 'Le Labo', variant: 'Perfume Oil' });
+    const byPhoto = catalog.upsertItem({ ...base, mediaKey: 'aa11bb', image: 'perfumes/aa/aa11bb_tonka-25-perfume-oil-le-labo_1200.jpg', name: 'Tonka 25', brand: 'Le Labo', variant: 'Perfume Oil' });
+    expect(byPhoto).not.toBe(byName);
+    expect(catalog.upsertItem({ ...base, mediaKey: 'aa11bb', image: 'perfumes/aa/aa11bb_tonka-25-perfume-oil-le-labo_1200.jpg', name: 'Tonka 25', brand: 'Le Labo', variant: 'Perfume Oil' })).toBe(byPhoto);
+  });
+
   it('finds candidates by fuzzy trigrams and short prefixes', () => {
     const typo = catalog.candidates('avnetus').map((r) => r.name);
     expect(typo).toContain('Aventus');

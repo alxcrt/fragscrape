@@ -103,6 +103,10 @@ export function initCatalog(): void {
   try { db.exec('ALTER TABLE image_meta ADD COLUMN source TEXT'); } catch { /* exists */ }
   // Width / height of the bottle's box in pixels: what a trimmed image's proportions are
   try { db.exec('ALTER TABLE image_meta ADD COLUMN aspect REAL'); } catch { /* exists */ }
+  // Where a cut-out put in by hand came from (pinned.ts); NULL for the pipeline's own
+  try { db.exec('ALTER TABLE image_meta ADD COLUMN pinned TEXT'); } catch { /* exists */ }
+  // A listing without a page address or a photo is found again by its name (upsertItem)
+  db.exec('CREATE INDEX IF NOT EXISTS catalog_search_text ON catalog (search_text)');
   // 1 when the first source lists notes without a pyramid and their levels are only estimated
   try { db.exec('ALTER TABLE catalog ADD COLUMN notes_estimated INTEGER'); } catch { /* exists */ }
   // Second source (second.ts): brand listings, links to its pages and its details
@@ -190,6 +194,19 @@ function awaitingFirst(brand: string): CatalogRow[] {
   return rows.filter((row) => sameBrand(row.brand, brand));
 }
 
+/**
+ * The entry a listing with neither a page address nor a photo of its own describes: the one
+ * of the same house, name and variant (the best-known one, should there be several). A card
+ * in a page's "similar perfumes" strip is such a listing when the perfume has no photo: it
+ * carries nothing else by which its entry could be found again, and every reading of the
+ * page added another, empty entry for the same perfume.
+ */
+function sameNamed(item: ListingItem): number | null {
+  const row = db.prepare('SELECT id FROM catalog WHERE search_text = ? ORDER BY path IS NULL, votes DESC, id LIMIT 1')
+    .get(searchText(item)) as { id: number } | undefined;
+  return row?.id ?? null;
+}
+
 export function upsertItem(listed: ListingItem): number {
   type Held = { id: number; path: string | null; media_key: string | null; image: string | null };
   const byPath = listed.path ? db.prepare('SELECT id, path, media_key, image FROM catalog WHERE path = ?').get(listed.path) as Held | undefined : undefined;
@@ -197,6 +214,11 @@ export function upsertItem(listed: ListingItem): number {
   const key = listed.mediaKey && photoBelongs(listed.image, listed) !== 'no' ? listed.mediaKey : null;
   const byMedia = key ? db.prepare('SELECT id, path, media_key, image FROM catalog WHERE media_key = ?').get(key) as Held | undefined : undefined;
   let target = byPath ?? byMedia;
+  if (!target && !listed.path && !key) {
+    // Such a listing has nothing to add to the entry it names: the entry stays as it is
+    const known = sameNamed(listed);
+    if (known !== null) return known;
+  }
   if (!target) {
     // A perfume found through the second source's search before the first source listed it:
     // this listing is the same perfume (names.ts), so it joins that entry and keeps its id
@@ -464,10 +486,26 @@ export function setImageBounds(id: number, bounds: ImageBounds | null, renderedA
   `).run(id, bounds ? JSON.stringify(bounds) : null, renderedAt);
 }
 
-export function getImageMeta(id: number): { bounds: ImageBounds | null; renderedAt: string; model: string | null; source: string | null; aspect: number | null } | null {
-  const row = db.prepare('SELECT bounds, rendered_at, model, source, aspect FROM image_meta WHERE id = ?').get(id) as
-    { bounds: string | null; rendered_at: string; model: string | null; source: string | null; aspect: number | null } | undefined;
-  return row ? { bounds: row.bounds ? JSON.parse(row.bounds) : null, renderedAt: row.rendered_at, model: row.model, source: row.source, aspect: row.aspect } : null;
+export function getImageMeta(id: number): { bounds: ImageBounds | null; renderedAt: string; model: string | null; source: string | null; aspect: number | null; pinned: string | null } | null {
+  const row = db.prepare('SELECT bounds, rendered_at, model, source, aspect, pinned FROM image_meta WHERE id = ?').get(id) as
+    { bounds: string | null; rendered_at: string; model: string | null; source: string | null; aspect: number | null; pinned: string | null } | undefined;
+  return row ? { bounds: row.bounds ? JSON.parse(row.bounds) : null, renderedAt: row.rendered_at, model: row.model, source: row.source, aspect: row.aspect, pinned: row.pinned } : null;
+}
+
+/**
+ * Mark a stored cut-out as put in by hand (`origin` says where it came from), or with null
+ * as the pipeline's own again. The pipeline leaves a pinned cut-out alone.
+ */
+export function setImagePinned(id: number, origin: string | null): void {
+  db.prepare('UPDATE image_meta SET pinned = ? WHERE id = ?').run(origin, id);
+}
+
+/** Every pinned cut-out: its perfume and where it came from. */
+export function pinnedImages(): Array<{ id: number; brand: string; name: string; pinned: string; renderedAt: string }> {
+  return db.prepare(`
+    SELECT m.id, c.brand, c.name, m.pinned, m.rendered_at AS renderedAt
+    FROM image_meta m JOIN catalog c ON c.id = m.id WHERE m.pinned IS NOT NULL ORDER BY m.id
+  `).all() as Array<{ id: number; brand: string; name: string; pinned: string; renderedAt: string }>;
 }
 
 /** Whether the first source's note levels for this perfume are only estimated. */
