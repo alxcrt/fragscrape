@@ -6,6 +6,8 @@ import { NotFoundError } from '../api/middleware/errorHandler';
 import type { Perfume } from '../types';
 import * as catalog from './catalog';
 import { whiteBorderRatio, refineMatte, withAlpha, photoStats, secondPhotoIsBetter } from './imageProcess';
+import { IMAGE_SIZES, ImageSize, aspectOf, encode, opaqueBounds } from './cutout';
+import { STALE_MODEL } from './pinned';
 import * as second from './second';
 import { mergeAccords, mergeNotes, mergePerfumers, mergeRating } from './merge';
 import { maskNeedsRefine, modelId } from './imageAi';
@@ -589,8 +591,8 @@ export function rankings(category: string, page: number, production: string, edi
   return cachedList(`rank:${category}:${page}:${production}:${edition}`, (how) => rankingSource(category, page, production, edition, how), urgency);
 }
 
-export const IMAGE_SIZES = { small: 240, large: 720, xl: 1440 } as const;
-export type ImageSize = keyof typeof IMAGE_SIZES;
+export { IMAGE_SIZES, opaqueBounds };
+export type { ImageSize };
 /** `version` is the cut-out's render time (the `t` in its URL); a re-render changes it. */
 export interface ImageResult { body: Buffer; type: string; final: boolean; version?: number }
 
@@ -710,41 +712,6 @@ async function renderImage(source: Buffer): Promise<{ sizes: Record<ImageSize, B
   return { sizes: await encode(rgba, info.width, info.height), bounds, aspect: aspectOf(bounds, info.width, info.height) };
 }
 
-/** Width / height of the bottle's box in pixels, for an image of the given size. */
-function aspectOf(bounds: catalog.ImageBounds | null, width: number, height: number): number | null {
-  if (!bounds || bounds.w <= 0 || bounds.h <= 0) return null;
-  return Math.round((bounds.w * width) / (bounds.h * height) * 1000) / 1000;
-}
-
-/** Bounding box of pixels with alpha >= 32, as fractions of the image. */
-export function opaqueBounds(rgba: Buffer, width: number, height: number): catalog.ImageBounds | null {
-  let minX = width, minY = height, maxX = -1, maxY = -1;
-  for (let y = 0; y < height; y++) {
-    for (let x = 0; x < width; x++) {
-      if (rgba[(y * width + x) * 4 + 3] >= 32) {
-        if (x < minX) minX = x;
-        if (x > maxX) maxX = x;
-        if (y < minY) minY = y;
-        if (y > maxY) maxY = y;
-      }
-    }
-  }
-  if (maxX < 0) return null;
-  const r = (v: number) => Math.round(v * 10000) / 10000;
-  return { x: r(minX / width), y: r(minY / height), w: r((maxX - minX + 1) / width), h: r((maxY - minY + 1) / height) };
-}
-
-async function encode(rgba: Buffer, width: number, height: number): Promise<Record<ImageSize, Buffer>> {
-  const out = {} as Record<ImageSize, Buffer>;
-  for (const [name, w] of Object.entries(IMAGE_SIZES) as Array<[ImageSize, number]>) {
-    out[name] = await sharp(rgba, { raw: { width, height, channels: 4 } })
-      .resize(w, w, { fit: 'inside', withoutEnlargement: true })
-      .webp({ quality: 85, alphaQuality: 95, effort: 5 })
-      .toBuffer();
-  }
-  return out;
-}
-
 const PRIORITY = { viewed: 2, prefetch: 1, upgrade: 0, idle: -1 } as const;
 
 /**
@@ -761,15 +728,16 @@ function renderId(): string {
  */
 const EARLIER_RECIPE = `${modelId()}+glass2`;
 /** A cut-out that the check found would come out differently: rendered again when its turn comes. */
-const STALE = 'stale';
+const STALE = STALE_MODEL;
 
 /**
  * A stored cut-out that should be made again: by a different model or recipe (e.g. the
- * retired INT8 build), or from the other source's photo now that it was chosen.
+ * retired INT8 build), or from the other source's photo now that it was chosen. Never one
+ * that was put in by hand (pinned.ts): that one stays until it is unpinned.
  */
 function outdated(id: number): boolean {
   const meta = catalog.getImageMeta(id);
-  if (!meta) return false;
+  if (!meta || meta.pinned) return false;
   if (meta.model !== renderId() && meta.model !== EARLIER_RECIPE) return true;
   // Only a made choice counts: while it is open, the cut-out stays as it is
   const choice = second.linked(id)?.photo;

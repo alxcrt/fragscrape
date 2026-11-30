@@ -2,7 +2,7 @@
  * Integration guide shown at the top of /docs (Markdown) and mirrored in the README.
  */
 /** Bumped on every API change; the major number only for breaking changes. */
-export const API_VERSION = '2.7.3';
+export const API_VERSION = '2.7.4';
 
 export const integrationGuide = `
 ## Integration guide
@@ -158,6 +158,9 @@ Changes only **add** fields or endpoints; existing ones keep working, so apps do
 need updating for each release. A breaking change would bump the major version
 (\`info.version\` here, \`apiVersion\` in \`/health\`) and be announced.
 
+- **2.7.4**: a perfume that another perfume's page lists without a photo no longer gets
+  a second, empty entry in search. A cut-out that was checked and put in by hand stays
+  as it is when the pictures are next rendered.
 - **2.7.3**: autocomplete offers what the search finds for a typo in a half-typed word
   too ("vantex" for *Vanextasy*): it answered with an empty list until the word was
   typed further.

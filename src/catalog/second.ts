@@ -259,6 +259,17 @@ export function photoUrl(sid: number): string {
   return `${PHOTO_HOST}/o.${sid}.jpg`;
 }
 
+/**
+ * The second source's own cut-out of that photo: the same picture with its background
+ * removed, for most perfumes. Not used by the pipeline: measured against the pipeline's
+ * cut-outs (30 November 2026) it is whole on some bottles the model notches, but leaves
+ * holes in clear glass on more of them, and can show an older bottle than the photo
+ * beside it. It serves as a cut-out put in by hand where it was looked at (pinned.ts).
+ */
+export function cutoutUrl(sid: number): string {
+  return `${PHOTO_HOST}/o.${sid}.png`;
+}
+
 // ---------- details ----------
 
 const titleCase = (s: string) => s.replace(/\s+/g, ' ').trim().replace(/(^|[\s-])([a-z])/g, (_, a, b) => a + b.toUpperCase());

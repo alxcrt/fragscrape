@@ -426,6 +426,17 @@ prefetched for results. Requests never wait: until an image is processed, its UR
 serves the plain product photo; afterwards the API returns the final URL. `/health` reports `imageQueue`.
 Image URLs carry a version (`?v=`) that changes with the pipeline.
 
+A few bottles come out wrong whatever the model does (clear or white glass on a white background). For
+those, a cut-out that someone has looked at can be pinned from inside the container; the pipeline then
+leaves it alone until it is unpinned:
+
+```bash
+node dist/cli/pin.js file <id> [origin] < cutout.png   # any picture with transparency
+node dist/cli/pin.js second <id>...                     # the second data source's own cut-out
+node dist/cli/pin.js list
+node dist/cli/pin.js unpin <id>...                      # back to the pipeline's cut-out
+```
+
 `GET /health` stays unauthenticated for container health checks. Interactive API docs (Swagger UI) are at `/docs`, and the OpenAPI spec at `/openapi.json`; both are public, but requests made from the docs page still need a key (**Authorize**).
 
 ```bash
@@ -585,6 +596,9 @@ Changes only **add** fields or endpoints; existing ones keep working, so apps do
 need updating for each release. A breaking change would bump the major version
 (`info.version` here, `apiVersion` in `/health`) and be announced.
 
+- **2.7.4**: a perfume that another perfume's page lists without a photo no longer gets
+  a second, empty entry in search. A cut-out that was checked and put in by hand stays
+  as it is when the pictures are next rendered.
 - **2.7.3**: autocomplete offers what the search finds for a typo in a half-typed word
   too ("vantex" for *Vanextasy*): it answered with an empty list until the word was
   typed further.
