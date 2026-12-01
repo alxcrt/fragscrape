@@ -60,19 +60,50 @@ const ROUND_WITHIN = 0.04;
 const MAX_ML = 2000;
 const MAX_PRICE = 100000;
 
-/** A size label in millilitres: "100 ml" is 100, "3.4 oz" is 100, "0.27 oz" is 8. Null for anything else. */
-export function sizeInMl(label: string): number | null {
-  const m = label.trim().match(/^(\d+(?:[.,]\d+)?)\s*(ml|oz)$/i);
-  if (!m) return null;
-  const amount = parseFloat(m[1].replace(',', '.'));
-  let ml = amount;
-  if (m[2].toLowerCase() === 'oz') {
+/** An amount as a bottle size in millilitres, or null when it is none. */
+function millilitres(amount: number, unit: 'ml' | 'cl' | 'oz'): number | null {
+  let ml = unit === 'cl' ? amount * 10 : amount;
+  if (unit === 'oz') {
     ml = amount * ML_PER_OZ;
     const round = Math.round(ml / 5) * 5;
     if (ml >= 10 && Math.abs(round - ml) / ml <= ROUND_WITHIN) ml = round;
   }
   ml = ml < 20 ? Math.round(ml * 2) / 2 : Math.round(ml);
   return ml > 0 && ml <= MAX_ML ? ml : null;
+}
+
+/** A size label in millilitres: "100 ml" is 100, "3.4 oz" is 100, "0.27 oz" is 8. Null for anything else. */
+export function sizeInMl(label: string): number | null {
+  const m = label.trim().match(/^(\d+(?:[.,]\d+)?)\s*(ml|oz)$/i);
+  return m ? millilitres(parseFloat(m[1].replace(',', '.')), m[2].toLowerCase() as 'ml' | 'oz') : null;
+}
+
+/**
+ * A number and a unit of volume anywhere in a text: "100ml", "3.4 FL.OZ.", ".5 oz",
+ * "0.068 fl oz", "10 cl", "1.7 US fl oz". Never the tail of a longer number: "1,000 ml"
+ * and "1.014 fl oz" are not read at all, where "000 ml" or "14 fl oz" would be a wrong size.
+ * A full stop before the number is a decimal point only after a space (".25 fl oz"), not
+ * after a word ("PARFUM.50ML" is 50 ml).
+ */
+const SIZE_IN_TEXT = /(?<!\d)(?<!\d[.,])(0[.,]\d{1,3}|(?<!\w)\.\d{1,3}|\d{1,4}[.,]\d{1,2}|\d{1,4})\s*(mls?|cl|(?:u\.?s\.?\s*)?fl\.?\s*oz|oz)(?![a-z])/gi;
+
+/**
+ * The bottle size a text names, in millilitres: what a label or a box says beside the
+ * perfume's name ("CREED AVENTUS eau de parfum 100ml", "50 ml e 1.7 FL.OZ."). A label
+ * prints the size in millilitres and again in ounces, rounded: the millilitres are taken,
+ * the ounces only when there are no millilitres. Null when the text names no size, or
+ * different ones (a set: "100 ml + 10 ml"), where which one is the bottle cannot be said.
+ */
+export function sizeInText(text: string): number | null {
+  const metric = new Set<number>();
+  const ounces = new Set<number>();
+  for (const m of text.matchAll(SIZE_IN_TEXT)) {
+    const unit = m[2].toLowerCase();
+    const ml = millilitres(parseFloat(m[1].replace(',', '.')), unit.endsWith('oz') ? 'oz' : unit === 'cl' ? 'cl' : 'ml');
+    if (ml !== null) (unit.endsWith('oz') ? ounces : metric).add(ml);
+  }
+  const named = metric.size > 0 ? metric : ounces;
+  return named.size === 1 ? [...named][0] : null;
 }
 
 /** The shop's own page inside an affiliate link (its `url` or `murl` parameter). */
