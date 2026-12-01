@@ -1,4 +1,4 @@
-import { parseListing, parseSimilar, parseDetailExtras, mediaKeyFromSrc, imagePathFromSrc, pathFromHref } from '../../src/catalog/source';
+import { parseListing, parseSimilar, parseDetailExtras, parseBarcode, mediaKeyFromSrc, imagePathFromSrc, pathFromHref } from '../../src/catalog/source';
 
 const card = (path: string, name: string, brandLink: string, extra = '') => `
   <div class="col">
@@ -50,6 +50,17 @@ describe('listing parser', () => {
     const html = `<span itemprop="description">A popular perfume. <span class="btn">Play</span></span>
       <h2 class="text-lg bold"> Perfumer </h2><div><a href="https://www.parfumo.com/Perfumers/A">A One</a> <a href="https://www.parfumo.com/Perfumers/B">B Two</a></div>`;
     expect(parseDetailExtras(html)).toEqual({ perfumer: 'A One, B Two', description: 'A popular perfume.' });
+  });
+
+  it('reads the barcode a perfume page gives, when its check digit is right', () => {
+    const page = (code: string) => `<div itemscope itemtype="https://schema.org/Product"><meta itemprop="url" content="https://www.parfumo.com/Perfumes/Dior/Sauvage_Eau_de_Toilette">
+      <meta itemprop="gtin13" content="${code}"></div>`;
+    expect(parseBarcode(page('3348901333030'))).toBe('3348901333030');
+    expect(parseBarcode(page('3348901520195'))).toBe('3348901520195');
+    // One digit off, too short, or not there
+    expect(parseBarcode(page('3348901333031'))).toBeNull();
+    expect(parseBarcode(page('334890133303'))).toBeNull();
+    expect(parseBarcode('<h1 class="p_name_h1">Sauvage</h1>')).toBeNull();
   });
 
   it('derives identities from links and images', () => {

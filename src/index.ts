@@ -29,6 +29,7 @@ import { initCatalog, imageQueueLength } from './catalog/catalog';
 import { stopImageWorker } from './catalog/imageWorkerClient';
 import { seed as seedCatalog } from './catalog/service';
 import { start as startWorldCounts } from './catalog/stats';
+import { startRates } from './catalog/prices';
 import { openapiSpec } from './apiDocs/openapi';
 import { API_VERSION } from './apiDocs/guide';
 
@@ -167,6 +168,7 @@ const startServer = async () => {
     initCatalog();
     void seedCatalog();
     startWorldCounts();
+    startRates();
 
     if (!isProxyConfigured()) {
       logger.warn('DECODO_PROXY_URL is not set - scraping will use direct connections (no proxy)');

@@ -2,7 +2,7 @@
  * Integration guide shown at the top of /docs (Markdown) and mirrored in the README.
  */
 /** Bumped on every API change; the major number only for breaking changes. */
-export const API_VERSION = '2.7.4';
+export const API_VERSION = '2.8.0';
 
 export const integrationGuide = `
 ## Integration guide
@@ -136,7 +136,41 @@ results to the browser. Never ship the API key in client-side code. Images under
   \`growth\` and \`gender\` can be \`null\`, and the lists empty, while a part of the counts
   could not be read yet.
 
-### 7. Limits and errors
+### 7. What a perfume costs
+- \`GET /api/perfumes/{id}/prices\` gives what online shops ask for the perfume, per bottle
+  size. \`estimate\` is the one number to show: the price of the size you name with
+  \`ml=\` (the collector's bottle), or of the bottle most shops sell when \`ml\` is left out.
+- \`estimate.basis\` says where the number comes from. **\`shops\`**: shops sell exactly
+  this size; \`price\` is the middle of their prices, with \`low\`, \`high\` and the number of
+  \`shops\`. **\`scaled\`**: no shop sells this size, and the price is worked out from the
+  sizes they do sell (measured on real offers: half of such estimates were within 16%
+  of the real price, four in five within 35%). Show every price as "about".
+- \`estimate\` is \`null\` when no shop offers the perfume: show no money figure for it. In
+  a check of 30 perfumes, 9 of the 10 best known had prices, 6 of 10 less known ones
+  and 2 of 10 little-known ones (discontinued, rare and very new perfumes are the ones
+  without). A collection total can say "9 of 10 bottles priced".
+- \`sizes\` lists every size shops sell (a ready size picker), \`offers\` each shop's price
+  per size, and \`asOf\` when they were read. Samples and travel sizes are sizes too, so
+  a decant can be priced: name its \`ml\`.
+- The shops are US online shops and ask in US dollars. \`currency=EUR\` (or \`RON\`, \`GBP\`;
+  about 30 currencies) converts every amount at the European Central Bank's reference
+  rate of \`rateDay\`. Shop prices in other countries differ with taxes and discounts:
+  one more reason for "about".
+- **A whole shelf in one call:** \`POST /api/prices\` with
+  \`{ "items": [{ "id": 12, "ml": 100 }, { "id": 5 }], "currency": "EUR" }\` (up to 50).
+  It answers at once from what is stored. A perfume asked about for the first time has
+  \`pending: true\` and no estimate yet; \`incomplete: true\` with \`retryAfter\` beside
+  \`data\` says to send the same request again. A new shelf fills in over some minutes.
+- The single call reads a new perfume's prices while you wait, usually in about a
+  second. When that cannot be done just now it answers \`incomplete: true\` with
+  \`retryAfter\` too: "no price yet", not "no price".
+- Prices are read again when a week old, the next time they are asked for. Store the
+  estimate with the bottle when it is added ("about what it cost"), and ask again
+  whenever you want today's price.
+- With \`currency\`, a request answers \`unavailable\` (503) in the rare case that the
+  exchange rates cannot be read; without it, the answer comes in dollars regardless.
+
+### 8. Limits and errors
 - Errors are \`{ success: false, code, error }\` with a stable \`code\`:
   \`invalid_request\` (400), \`unauthorized\` (401), \`not_found\` (404),
   \`rate_limited\` (429: back off and retry), \`unavailable\` (503),
@@ -153,11 +187,15 @@ results to the browser. Never ship the API key in client-side code. Images under
 - An image request that starts new work is limited per visitor (300 a minute, far
   above a real page); stored images are never limited.
 
-### 8. Compatibility and changelog
+### 9. Compatibility and changelog
 Changes only **add** fields or endpoints; existing ones keep working, so apps don't
 need updating for each release. A breaking change would bump the major version
 (\`info.version\` here, \`apiVersion\` in \`/health\`) and be announced.
 
+- **2.8.0**: prices. \`GET /api/perfumes/{id}/prices\` gives what online shops ask for a
+  perfume per bottle size, with one \`estimate\` for the size you name (worked out from
+  the other sizes when no shop sells that one), in the currency you ask for.
+  \`POST /api/prices\` answers a whole shelf in one call. Nothing else changed.
 - **2.7.4**: a perfume that another perfume's page lists without a photo no longer gets
   a second, empty entry in search. A cut-out that was checked and put in by hand stays
   as it is when the pictures are next rendered.
@@ -243,6 +281,13 @@ export async function matchLabel(text: string) {
   if (match?.confidence >= 0.9) return { pick: match };
   if (match) return { confirm: [match, ...alternatives] };
   return { search: text };
+}
+
+export async function priceOf(id: number, ml?: number, currency = 'EUR') {
+  const res = await fetch(\`\${BASE}/api/perfumes/\${id}/prices?currency=\${currency}\${ml ? \`&ml=\${ml}\` : ''}\`, { headers });
+  const { data, incomplete } = await res.json();
+  // No estimate: no shop offers it. With \`incomplete\`, it has not been read yet: ask again later
+  return { about: data.estimate as { ml: number; price: number; basis: 'shops' | 'scaled' } | null, currency: data.currency as string, pending: incomplete === true };
 }
 \`\`\`
 `;

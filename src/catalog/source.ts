@@ -200,6 +200,17 @@ export async function brandSource(brand: string, page: number, urgency: Urgency 
   return parseListing(await fetchHtml(`${config.scraper.baseUrl}/Perfumes/${slug}?page=${page}`, undefined, urgency));
 }
 
+/**
+ * The barcode a perfume page gives (an EAN-13, the number on the box of one of its sizes);
+ * null when there is none or its check digit is wrong.
+ */
+export function parseBarcode(html: string): string | null {
+  const code = html.match(/itemprop="gtin13"\s+content="(\d{13})"/)?.[1];
+  if (!code) return null;
+  const sum = [...code.slice(0, 12)].reduce((total, digit, i) => total + Number(digit) * (i % 2 ? 3 : 1), 0);
+  return (10 - (sum % 10)) % 10 === Number(code[12]) ? code : null;
+}
+
 /** Perfumer names and the short description from a detail page. */
 export function parseDetailExtras(html: string): { perfumer?: string; description?: string } {
   const $ = cheerio.load(html);

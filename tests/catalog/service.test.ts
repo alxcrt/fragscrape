@@ -842,6 +842,13 @@ describe('a perfume without a photo of its own', () => {
     expect(saved).toHaveLength(2);
   });
 
+  it('keeps the barcode its page gives', async () => {
+    const id = entry('Barcoded');
+    transport.get = async (url: string) => ({ status: 200, body: page(url.split('/').pop()!, '<meta itemprop="gtin13" content="3348901333030">'), redirect: '' });
+    await service.detail(id, 'https://h');
+    expect(mem.prepare('SELECT barcode FROM catalog WHERE id = ?').get(id)).toEqual({ barcode: '3348901333030' });
+  });
+
   it('never gets the photo of another perfume of the house from further down its page', async () => {
     const id = entry('Rated');
     await service.detail(id, 'https://h');
@@ -929,6 +936,229 @@ describe('a page that is another perfume\'s under this perfume\'s name', () => {
     answer(page('49/49a8e0-foxcroft-creed_1200.jpg'));
     await expect(service.detail(id, 'https://h')).rejects.toMatchObject({ statusCode: 503 });
     expect(saved).toHaveLength(0);
+  });
+});
+
+describe('what a perfume costs', () => {
+  const { transport } = require('../../src/catalog/upstream');
+  const service = require('../../src/catalog/service');
+  const priceBook = require('../../src/catalog/prices');
+  const realGet = transport.get;
+  const now = () => Math.floor(Date.now() / 1000);
+  let asked: string[];
+  /** The offers page of each perfume, by its page address; several are served one after another */
+  let pages: Record<string, string | string[]>;
+  let ratesStatus: number;
+  // An offer as the first source's offers page has it; the shop's own page names the product
+  const offer = (shop: string, price: string, size: string, product: string) => `<div class="col">
+    <a href="https://www.dpbolvw.net/click-7518701-14472060?url=${encodeURIComponent(`https://www.${shop}/${product}.html`)}" class="card" target="_blank">
+    <img src="https://img.parfumo.de/programs/20.png" class="prog_img" alt="${shop}">
+    <div class="price pblue bold"><span class="price-split"><span class="price-int">${price.split('.')[0]}</span><span class="price-sup">${price.split('.')[1]}<span class="price-cur">$</span></span></span> <span class="label_a small ml-0-5">${size}</span></div>
+    </a></div>`;
+  const offersPage = (...offers: string[]) => `<html><head><title>Sauvage by Dior Preise</title></head><body><div class="prices-header-actions"></div>
+    ${offers.length ? `<div class="prices-grid mt-0-5 mb-4">${offers.join('')}</div>` : 'No offers found'}
+    <div class="ebay_wrapper"><div class="prices-grid products-grid-ebay mt-0-5 hide"></div></div></body></html>`;
+  /** Three shops' offers for the perfume of that name: 100 ml at 135 and 120.50, 30 ml at 75 */
+  const offered = (name: string) => {
+    const product = `christian-dior-mens-${name.toLowerCase().replace(/ /g, '-')}-edt-spray`;
+    return offersPage(offer('sephora.com', '135.00', '100 ml', product), offer('jomashop.com', '120.50', '3.4 oz', product), offer('macys.com', '75.00', '1 oz', product));
+  };
+  const ratesFile = `<Cube><Cube time='2026-12-01'><Cube currency='USD' rate='1.1600'/><Cube currency='RON' rate='5.0900'/>${
+    'JPY BGN CZK DKK GBP HUF PLN SEK CHF ISK NOK TRY AUD BRL CAD CNY HKD IDR'.split(' ').map((c) => `<Cube currency='${c}' rate='2'/>`).join('')}</Cube></Cube>`;
+  const entry = (name: string) => catalog.upsertItem({
+    path: `Dior/${name}`, mediaKey: null, image: null, name, brand: 'Dior', variant: null, year: 2015, gender: 'male', rating: 8, votes: 100,
+  });
+  const offersAsked = () => asked.filter((url) => url.includes('/prices?'));
+  const until = async (done: () => boolean) => {
+    for (let i = 0; i < 400 && !done(); i++) await new Promise((r) => setTimeout(r, 5));
+    expect(done()).toBe(true);
+  };
+  beforeAll(() => { transport.noGap = true; });
+  beforeEach(() => {
+    asked = []; pages = {}; ratesStatus = 200; service.forgetFakePages();
+    for (const table of ['upstream_requests', 'upstream_state', 'price_offers', 'exchange_rates', 'live_queries']) mem.prepare(`DELETE FROM ${table}`).run();
+    transport.get = async (url: string) => {
+      asked.push(url);
+      if (url.includes('ecb.europa.eu')) return { status: ratesStatus, body: ratesFile, redirect: '' };
+      const path = url.match(/\/Perfumes\/([^?]+)\/prices\?/)?.[1];
+      const held = path ? pages[path] : undefined;
+      const body = Array.isArray(held) ? held.shift() : held;
+      return body === undefined ? { status: 404, body: '', redirect: '' } : { status: 200, body, redirect: '' };
+    };
+  });
+  afterAll(() => { transport.get = realGet; transport.noGap = false; });
+
+  it('is read from the shops\' offers once, and answered from what is stored after that', async () => {
+    const id = entry('Sauvage');
+    pages['Dior/Sauvage'] = offered('Sauvage');
+    const first = await service.prices(id, {});
+    expect(first).toMatchObject({
+      complete: true,
+      prices: { id, currency: 'USD', estimate: { ml: 100, price: 127.75, basis: 'shops', low: 120.5, high: 135, shops: 2 }, sizes: [{ ml: 30 }, { ml: 100 }] },
+    });
+    expect(first.prices.asOf).toMatch(/^\d{4}-\d{2}-\d{2}T/);
+    expect(asked).toEqual([expect.stringMatching(/\/Perfumes\/Dior\/Sauvage\/prices\?provider=&order=prog_name&reset=1$/)]);
+    expect((await service.prices(id, { ml: 30 })).prices.estimate).toMatchObject({ ml: 30, price: 75 });
+    expect((await service.prices(id, { ml: 50 })).prices.estimate).toMatchObject({ ml: 50, basis: 'scaled' });
+    expect(asked).toHaveLength(1);
+  });
+
+  it('is not known when no shop offers the perfume, which is remembered', async () => {
+    const id = entry('Unsold');
+    pages['Dior/Unsold'] = offersPage();
+    expect(await service.prices(id, { ml: 100 })).toEqual({ complete: true, prices: { id, currency: null, estimate: null, sizes: [], offers: [] } });
+    await service.prices(id, {});
+    expect(offersAsked()).toHaveLength(1);
+    // A perfume without an offers page at all is the same
+    const gone = entry('Gone');
+    expect((await service.prices(gone, {})).prices.estimate).toBeNull();
+    await service.prices(gone, {});
+    expect(offersAsked()).toHaveLength(2);
+  });
+
+  it('is still to be read when the source cannot be asked now: nothing is stored', async () => {
+    const id = entry('Busy');
+    pages['Dior/Busy'] = offered('Busy');
+    const fill = mem.prepare('INSERT INTO upstream_requests (source, at) VALUES (?, ?)');
+    for (let i = 0; i < 12; i++) fill.run('first', now());
+    expect(await service.prices(id, {})).toMatchObject({ complete: false, prices: { estimate: null } });
+    expect(asked).toHaveLength(0);
+    expect(priceBook.held(id)).toBeNull();
+    mem.prepare('DELETE FROM upstream_requests').run();
+    expect(await service.prices(id, {})).toMatchObject({ complete: true, prices: { estimate: { ml: 100 } } });
+  });
+
+  it('is not looked for at the first source twice when that has no such perfume', async () => {
+    const id = catalog.insertFromSearch({ name: 'Nowhere Sold', brand: 'Maison Unlisted', year: 2020, gender: null });
+    expect(await service.prices(id, {})).toMatchObject({ complete: true, prices: { estimate: null } });
+    // It was searched for; no offers page was asked for, since it has no page
+    expect(asked.length).toBeGreaterThan(0);
+    expect(offersAsked()).toHaveLength(0);
+    const before = asked.length;
+    await service.prices(id, {});
+    expect(asked).toHaveLength(before);
+    // On a shelf it is "no price", not "still to be read" for ever
+    const other = catalog.insertFromSearch({ name: 'Nowhere Sold Either', brand: 'Maison Unlisted', year: 2021, gender: null });
+    expect(await service.pricesOf([{ id: other }])).toMatchObject([{ id: other, pending: true }]);
+    await until(() => !!priceBook.held(other));
+    const [again] = await service.pricesOf([{ id: other }]);
+    expect(again).toMatchObject({ id: other, estimate: null });
+    expect(again.pending).toBeUndefined();
+  });
+
+  it('is never another perfume\'s: such offers are asked for once more, and then none are kept', async () => {
+    const foreign = () => offersPage(...['sephora.com', 'jomashop.com', 'macys.com', 'fragrancex.com'].map((shop) => offer(shop, '99.00', '100 ml', 'chanel-bleu-de-chanel-edp')));
+    const id = entry('Marked');
+    pages['Dior/Marked'] = [foreign(), foreign()];
+    expect(await service.prices(id, {})).toMatchObject({ complete: true, prices: { estimate: null, sizes: [] } });
+    expect(offersAsked()).toHaveLength(2);
+    expect(priceBook.held(id)).toMatchObject({ offers: null });
+    // ...and the page is left alone for a while
+    await service.prices(id, {});
+    expect(offersAsked()).toHaveLength(2);
+
+    // Its own offers at the second request are kept
+    const next = entry('Sauvage Again');
+    pages['Dior/Sauvage Again'] = [foreign(), offered('Sauvage Again')];
+    expect((await service.prices(next, {})).prices.estimate).toMatchObject({ ml: 100, price: 127.75 });
+    expect(offersAsked()).toHaveLength(4);
+  });
+
+  it('is not asked for again and again when the page is not an offers page', async () => {
+    const id = entry('Changed');
+    pages['Dior/Changed'] = '<html><body>Something else</body></html>';
+    expect(await service.prices(id, {})).toMatchObject({ complete: true, prices: { estimate: null } });
+    await service.prices(id, {});
+    expect(offersAsked()).toHaveLength(1);
+    // Six hours on it is tried again
+    mem.prepare('UPDATE price_offers SET tried_at = ? WHERE id = ?').run(now() - 7 * 3600, id);
+    pages['Dior/Changed'] = offered('Changed');
+    expect((await service.prices(id, {})).prices.estimate).toMatchObject({ price: 127.75 });
+  });
+
+  it('is answered at once from offers a week old, which are read again behind the answer', async () => {
+    const id = entry('Aged');
+    pages['Dior/Aged'] = offered('Aged');
+    await service.prices(id, {});
+    mem.prepare('UPDATE price_offers SET fetched_at = ? WHERE id = ?').run(now() - 8 * 86400, id);
+    pages['Dior/Aged'] = offersPage(offer('sephora.com', '150.00', '100 ml', 'dior-aged-edt'));
+    expect((await service.prices(id, {})).prices.estimate).toMatchObject({ price: 127.75 });
+    await until(() => priceBook.held(id).due === false);
+    expect(offersAsked()).toHaveLength(2);
+    expect(await service.prices(id, {})).toMatchObject({ complete: true, prices: { estimate: { price: 150, shops: 1 } } });
+    expect(offersAsked()).toHaveLength(2);
+  });
+
+  it('is answered for a whole shelf from what is stored, the rest being read in the background', async () => {
+    const known = entry('Shelf Known'), fresh = entry('Shelf New');
+    pages['Dior/Shelf Known'] = offered('Shelf Known');
+    pages['Dior/Shelf New'] = offersPage(offer('sephora.com', '200.00', '50 ml', 'dior-shelf-new'));
+    await service.prices(known, {});
+    const shelf = await service.pricesOf([{ id: known, ml: 30 }, { id: 99999999 }, { id: fresh }]);
+    // In the order given, the unknown id left out; nothing was waited for
+    expect(shelf).toMatchObject([{ id: known, estimate: { ml: 30, price: 75 } }, { id: fresh, estimate: null, pending: true }]);
+    expect(shelf[0].pending).toBeUndefined();
+    await until(() => !!priceBook.held(fresh)?.offers);
+    expect(await service.pricesOf([{ id: fresh }])).toEqual([expect.objectContaining({ id: fresh, estimate: expect.objectContaining({ ml: 50, price: 200 }) })]);
+    expect(offersAsked()).toHaveLength(2);
+  });
+
+  it('is given in another currency at the day\'s exchange rate, read when it never was', async () => {
+    const id = entry('Converted');
+    pages['Dior/Converted'] = offered('Converted');
+    const { prices } = await service.prices(id, { currency: 'EUR' });
+    expect(prices).toMatchObject({ currency: 'EUR', rateDay: '2026-12-01', estimate: { ml: 100, price: 110.13 } });
+    expect(asked.filter((url) => url.includes('ecb.europa.eu'))).toHaveLength(1);
+    expect((await service.prices(id, { currency: 'RON' })).prices.estimate.price).toBe(560.56);
+    expect((await service.prices(id, { currency: 'USD' })).prices).toMatchObject({ currency: 'USD', estimate: { price: 127.75 } });
+    expect(asked.filter((url) => url.includes('ecb.europa.eu'))).toHaveLength(1);
+    // A currency the rates do not list is refused, not answered with nothing
+    await expect(service.prices(id, { currency: 'XXX' })).rejects.toMatchObject({ statusCode: 400, message: expect.stringContaining('RON') });
+  });
+
+  it('refuses a currency that does not exist also when it is the first currency ever asked for', async () => {
+    const id = entry('Unlisted Currency');
+    pages['Dior/Unlisted Currency'] = offered('Unlisted Currency');
+    await expect(service.prices(id, { currency: 'XXX' })).rejects.toMatchObject({ statusCode: 400 });
+    // ...before the perfume's offers were asked for
+    expect(offersAsked()).toHaveLength(0);
+  });
+
+  it('cannot be converted while the exchange rates cannot be read, and says so', async () => {
+    const id = entry('Unconverted');
+    pages['Dior/Unconverted'] = offered('Unconverted');
+    ratesStatus = 500;
+    await expect(service.prices(id, { currency: 'EUR' })).rejects.toMatchObject({ statusCode: 503 });
+    // In the shops' own currency it is answered all the same
+    expect((await service.prices(id, {})).prices).toMatchObject({ currency: 'USD', estimate: { price: 127.75 } });
+    expect((await service.prices(id, { currency: 'USD' })).prices.estimate).toMatchObject({ price: 127.75 });
+  });
+
+  it('is not found for a perfume the catalog does not hold', async () => {
+    await expect(service.prices(99999999, {})).rejects.toMatchObject({ statusCode: 404 });
+  });
+
+  it('is left unread while perfume pages rest after the source answered with another perfume\'s page', async () => {
+    const marked = catalog.upsertItem({
+      path: 'Dior/Resting', mediaKey: 'cc33d1', image: 'perfumes/cc/cc33d1_resting-dior_1200.jpg', name: 'Resting', brand: 'Dior', variant: null, year: 2015, gender: 'male', rating: 8, votes: 100,
+    });
+    const id = entry('Rested');
+    pages['Dior/Rested'] = offered('Rested');
+    const second = require('../../src/catalog/second');
+    const realDetailFor = second.detailFor, plain = transport.get;
+    second.detailFor = async () => null;
+    transport.get = async (url: string) => (url.endsWith('/Dior/Resting')
+      ? { status: 200, body: '<html><h1 class="p_name_h1" itemprop="name">Resting</h1><img class="p-main-img" itemprop="image" src="https://media.parfumo.com/perfumes/0d/0d9e6c-ippi-patchouli-carrement-belle_1200.jpg"></html>', redirect: '' }
+      : plain(url));
+    try {
+      await expect(service.detail(marked, 'https://h')).rejects.toMatchObject({ statusCode: 503 });
+      expect(await service.prices(id, {})).toMatchObject({ complete: false, prices: { estimate: null } });
+      expect(offersAsked()).toHaveLength(0);
+      expect(priceBook.held(id)).toBeNull();
+    } finally {
+      second.detailFor = realDetailFor;
+      service.forgetFakePages();
+    }
   });
 });
 

@@ -118,6 +118,48 @@ router.get('/perfumes/:id', validate({ params: z.object({ id: positiveIntParam('
   return sendSuccess(res, detail);
 }));
 
+/** How soon prices that could not be read yet are worth asking for again: one perfume, and a list */
+const PRICE_RETRY_SECONDS = 30;
+const PRICES_RETRY_SECONDS = 60;
+
+const millilitres = (value: unknown) => (typeof value === 'number' && value >= 0.5 && value <= 2000 ? value : null);
+const currencyCode = z.string().trim().regex(/^[A-Za-z]{3}$/, 'a three-letter currency code, e.g. EUR').transform((v) => v.toUpperCase());
+
+const pricesQuery = z.object({
+  ml: z.string().optional().transform((value) => {
+    if (value === undefined || value === '') return undefined;
+    const ml = millilitres(Number(value));
+    if (ml === null) throw new Error('ml must be between 0.5 and 2000');
+    return ml;
+  }),
+  currency: currencyCode.optional(),
+});
+
+/** GET /api/perfumes/:id/prices?ml=100&currency=EUR: what shops ask for it, per bottle size */
+router.get('/perfumes/:id/prices', validate({ params: z.object({ id: positiveIntParam('id') }), query: pricesQuery }), asyncHandler(async (req: Request, res: Response) => {
+  const { ml, currency } = req.query as unknown as { ml?: number; currency?: string };
+  const { prices, complete } = await service.prices(Number(req.params.id), { ml, currency });
+  return sendSuccess(res, prices, 200, complete ? {} : { incomplete: true, retryAfter: PRICE_RETRY_SECONDS });
+}));
+
+const pricesBody = z.object({
+  items: z.array(z.object({
+    id: z.number().int().positive(),
+    ml: z.number().min(0.5).max(2000).optional(),
+  })).min(1).max(50),
+  currency: currencyCode.optional(),
+});
+
+/**
+ * POST /api/prices { "items": [{ "id": 12, "ml": 100 }, { "id": 5 }], "currency": "EUR" }:
+ * a whole shelf in one call (up to 50), answered from what is stored.
+ */
+router.post('/prices', validate({ body: pricesBody }), asyncHandler(async (req: Request, res: Response) => {
+  const { items, currency } = req.body as z.infer<typeof pricesBody>;
+  const found = await service.pricesOf(items, currency);
+  return sendSuccess(res, found, 200, found.some((p) => p.pending) ? { incomplete: true, retryAfter: PRICES_RETRY_SECONDS } : {});
+}));
+
 /** GET /api/brands/:name?page=1 */
 router.get('/brands/:name', validate({
   params: z.object({ name: z.string().trim().min(1).max(100) }),

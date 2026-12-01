@@ -29,6 +29,11 @@ const errors = {
 };
 
 const item = { $ref: '#/components/schemas/Perfume' };
+/** Beside `data` on a prices answer that is not final yet */
+const notYet = {
+  incomplete: { type: 'boolean', description: 'Present (true) only when prices are still to be read: a missing estimate is then not "no price"' },
+  retryAfter: { type: 'integer', description: 'With `incomplete`: seconds after which the same request is worth sending again', example: 30 },
+};
 const matched = { allOf: [item, { type: 'object', properties: { confidence: { type: 'number', minimum: 0, maximum: 1, example: 0.93 } } }] };
 const matchResult = {
   type: 'object',
@@ -59,6 +64,7 @@ export const openapiSpec = {
   tags: [
     { name: 'Search', description: 'Autocomplete and matching' },
     { name: 'Perfumes', description: 'Details, brands and rankings' },
+    { name: 'Prices', description: 'What online shops ask for a perfume' },
     { name: 'Stats', description: 'How many perfumes there are' },
     { name: 'Images', description: 'Optimised WebP images' },
     { name: 'System', description: 'Service health' },
@@ -141,6 +147,57 @@ export const openapiSpec = {
         summary: 'Perfume details',
         parameters: [{ name: 'id', in: 'path', required: true, schema: { type: 'integer', minimum: 1, example: 1 } }],
         responses: { 200: ok({ $ref: '#/components/schemas/PerfumeDetail' }), ...errors },
+      },
+    },
+    '/api/perfumes/{id}/prices': {
+      get: {
+        tags: ['Prices'],
+        summary: 'What a perfume costs',
+        description: 'What online shops ask for the perfume, per bottle size, and one `estimate` for the size named with `ml` (the usual bottle when left out). A size no shop sells is worked out from the sizes they do sell (`basis: scaled`). The shops are US online shops; `currency` converts every amount at the day\'s reference rate. Stored prices answer at once and are read again when a week old; a perfume asked about for the first time is read while you wait. When `incomplete` is true the prices could not be read just now: "no price yet", not "no price"; send the same request again after `retryAfter` seconds.',
+        parameters: [
+          { name: 'id', in: 'path', required: true, schema: { type: 'integer', minimum: 1, example: 12 } },
+          { name: 'ml', in: 'query', description: 'The bottle size the estimate is for, in millilitres. Default: the bottle most shops sell', schema: { type: 'number', minimum: 0.5, maximum: 2000, example: 100 } },
+          { name: 'currency', in: 'query', description: 'Three-letter currency code for every amount (EUR, RON, GBP, ...). Default: the shops\' own currency, USD', schema: { type: 'string', example: 'EUR' } },
+        ],
+        responses: { 200: ok({ $ref: '#/components/schemas/Prices' }, 'Success', notYet), ...errors, 503: { $ref: '#/components/responses/Unavailable' } },
+      },
+    },
+    '/api/prices': {
+      post: {
+        tags: ['Prices'],
+        summary: 'Prices for a whole shelf',
+        description: 'Up to 50 perfumes in one call, in the order given; unknown ids are left out. Answered at once from what is stored. A perfume asked about for the first time has `pending: true` and no estimate yet: its prices are read in the background, and `incomplete` with `retryAfter` says to send the same request again.',
+        requestBody: {
+          required: true,
+          content: {
+            'application/json': {
+              schema: {
+                type: 'object', required: ['items'],
+                properties: {
+                  items: {
+                    type: 'array', minItems: 1, maxItems: 50,
+                    items: {
+                      type: 'object', required: ['id'],
+                      properties: {
+                        id: { type: 'integer', minimum: 1, example: 12 },
+                        ml: { type: 'number', minimum: 0.5, maximum: 2000, example: 100, description: 'The bottle size the estimate is for. Default: the bottle most shops sell' },
+                      },
+                    },
+                  },
+                  currency: { type: 'string', example: 'EUR', description: 'Three-letter currency code for every amount. Default: USD' },
+                },
+              },
+            },
+          },
+        },
+        responses: {
+          200: ok({
+            type: 'array',
+            items: { allOf: [{ $ref: '#/components/schemas/Prices' }, { type: 'object', properties: { pending: { type: 'boolean', description: 'Present (true) only while this perfume\'s prices are still to be read' } } }] },
+          }, 'Success', notYet),
+          ...errors,
+          503: { $ref: '#/components/responses/Unavailable' },
+        },
       },
     },
     '/api/brands/{name}': {
@@ -228,6 +285,7 @@ export const openapiSpec = {
       Unauthorized: { description: 'Missing or invalid API key', content: { 'application/json': { schema: { $ref: '#/components/schemas/Error' } } } },
       NotFound: { description: 'Not found', content: { 'application/json': { schema: { $ref: '#/components/schemas/Error' } } } },
       TooManyRequests: { description: 'Rate limit exceeded' },
+      Unavailable: { description: 'Cannot be answered right now; try again later', content: { 'application/json': { schema: { $ref: '#/components/schemas/Error' } } } },
     },
     schemas: {
       Error: {
@@ -261,6 +319,48 @@ export const openapiSpec = {
           imageUpdatedAt: { type: 'string', format: 'date-time', description: 'When the final image was rendered (ready only)' },
           rating: { type: 'number', description: 'Average rating, 0-10, over the votes of both data sources', example: 8.2 },
           votes: { type: 'integer', description: 'Number of ratings (both data sources together)', example: 3408 },
+        },
+      },
+      Prices: {
+        type: 'object',
+        required: ['id', 'currency', 'estimate', 'sizes', 'offers'],
+        properties: {
+          id: { type: 'integer', example: 12 },
+          currency: { type: 'string', nullable: true, example: 'EUR', description: 'The currency of every amount; null only when no price is known and none was asked for' },
+          asOf: { type: 'string', format: 'date-time', description: 'When the shops\' prices were read' },
+          rateDay: { type: 'string', format: 'date', example: '2026-12-01', description: 'The day of the exchange rate; present only when amounts were converted' },
+          estimate: {
+            type: 'object', nullable: true, required: ['ml', 'price', 'basis'],
+            description: 'The one number to show: what the size asked for costs. Null when no shop offers the perfume',
+            properties: {
+              ml: { type: 'number', example: 100 },
+              price: { type: 'number', example: 116.38 },
+              basis: { type: 'string', enum: ['shops', 'scaled'], description: 'shops = shops sell this size (price is the middle of theirs); scaled = worked out from the sizes they sell' },
+              low: { type: 'number', example: 103.88, description: 'The cheapest shop (basis shops only)' },
+              high: { type: 'number', example: 122.41, description: 'The dearest shop (basis shops only)' },
+              shops: { type: 'integer', example: 6, description: 'How many shops sell this size (basis shops only)' },
+            },
+          },
+          sizes: {
+            type: 'array', description: 'Every size shops sell, smallest first',
+            items: {
+              type: 'object', required: ['ml', 'price', 'low', 'high', 'shops'],
+              properties: {
+                ml: { type: 'number', example: 100 },
+                price: { type: 'number', example: 116.38, description: 'The middle of the shops\' prices' },
+                low: { type: 'number', example: 103.88 },
+                high: { type: 'number', example: 122.41 },
+                shops: { type: 'integer', example: 6 },
+              },
+            },
+          },
+          offers: {
+            type: 'array', description: 'Each shop\'s price per size (its lowest), smallest size first, cheapest first',
+            items: {
+              type: 'object', required: ['shop', 'ml', 'price'],
+              properties: { shop: { type: 'string', example: 'sephora.com' }, ml: { type: 'number', example: 100 }, price: { type: 'number', example: 116.38 } },
+            },
+          },
         },
       },
       Stats: {
