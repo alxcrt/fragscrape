@@ -40,6 +40,7 @@ const matchResult = {
   properties: {
     match: { ...matched, nullable: true, description: 'Best match, or null when nothing is close enough' },
     alternatives: { type: 'array', items: matched },
+    ml: { type: 'number', nullable: true, example: 100, description: 'The bottle size the text names, in millilitres ("100ml", "3.4 FL.OZ." and "10 cl" are all 100), for the `ml` of the prices call. Null when the text names no size, or different ones.' },
   },
 };
 
@@ -93,7 +94,7 @@ export const openapiSpec = {
       get: {
         tags: ['Search'],
         summary: 'Match free text to a perfume',
-        description: 'For noisy text such as a label read from a photo: sizes, packaging words, extra words and small typos are tolerated, and so is a missing or misread house. Returns the best match with a confidence score and alternatives. A house alone gives no match, only alternatives.',
+        description: 'For noisy text such as a label read from a photo: sizes, packaging words, extra words and small typos are tolerated, and so is a missing or misread house. Returns the best match with a confidence score and alternatives, and the bottle size the text names (`ml`). A house alone gives no match, only alternatives.',
         parameters: [
           { name: 'text', in: 'query', required: true, schema: { type: 'string', maxLength: 500, example: 'CREED AVENTUS eau de parfum 100ml vaporisateur' } },
           { name: 'limit', in: 'query', schema: { type: 'integer', minimum: 1, maximum: 10, default: 5 } },

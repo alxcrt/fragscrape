@@ -408,7 +408,7 @@ A fast, source-neutral API backed by a local SQLite catalog that grows with ever
 | Endpoint | Purpose |
 |---|---|
 | `GET /api/autocomplete?q=` | Suggestions while typing (prefix and typo tolerant, popular first) |
-| `GET/POST /api/match` | Best match for noisy text, e.g. a label read from a photo, with confidence |
+| `GET/POST /api/match` | Best match for noisy text, e.g. a label read from a photo, with confidence, and the bottle size the text names |
 | `GET /api/perfumes/{id}` | Details: notes, accords, ratings, perfumer, similar perfumes |
 | `GET /api/brands/{name}` | Perfumes by brand |
 | `GET /api/rankings?category=` | Top-rated perfumes |
@@ -491,6 +491,12 @@ results to the browser. Never ship the API key in client-side code. Images under
 ### 4. Matching text from a photo or label
 - Send the raw text you have (OCR output, a pasted name) to `POST /api/match`;
   sizes, packaging words, extra words and small typos are fine.
+- `ml` beside the match is the bottle size the text names, in millilitres: "100 ml",
+  "3.4 FL.OZ." (an ounce size comes back as the round size it stands for: 100) or
+  "10 cl". Pass it as `ml=` to the prices call, so that a scanned bottle is priced for
+  its own size. It is `null` when the text names no size, or different ones (a set:
+  "100 ml + 10 ml"). The size is printed on the box and under the bottle, rarely on the
+  front label: send that text along when you have it.
 - Use `confidence`: **≥ 0.9** pick automatically, **0.6–0.9** ask the user to
   confirm (show `alternatives`), **below 0.6 / no match** open autocomplete with the
   text prefilled.
@@ -581,6 +587,10 @@ results to the browser. Never ship the API key in client-side code. Images under
   size. `estimate` is the one number to show: the price of the size you name with
   `ml=` (the collector's bottle). With `ml` left out it is for the usual bottle: of the
   sizes most shops sell, the one nearest 100 ml.
+- Always ask for the bottle's own size instead of scaling a price yourself: a bottle
+  twice the size costs about one and a half times as much, not twice. `/api/match`
+  reads the size from a label's text (`ml` in its answer); `sizes` is the list to choose
+  from when the size is not known.
 - `estimate.basis` says where the number comes from. **`shops`**: shops sell exactly
   this size; `price` is the middle of their prices, with `low`, `high` and the number of
   `shops`. **`scaled`**: no shop sells this size, and the price is worked out from the
@@ -635,6 +645,9 @@ Changes only **add** fields or endpoints; existing ones keep working, so apps do
 need updating for each release. A breaking change would bump the major version
 (`info.version` here, `apiVersion` in `/health`) and be announced.
 
+- **2.9.0**: `/api/match` answers with `ml`, the bottle size the text names
+  (millilitres; ounces and centilitres are converted), ready for the prices call. It is
+  `null` when the text names no size or several. Nothing else changed.
 - **2.8.1**: prices, two corrections. With `ml` left out, the estimate is for the
   commonly sold size nearest 100 ml (it could be for the smallest bottle before). A
   size that a single shop lists at a price out of line with the other sizes is left
@@ -724,9 +737,10 @@ export async function matchLabel(text: string) {
   const res = await fetch(`${BASE}/api/match`, {
     method: 'POST', headers: { ...headers, 'Content-Type': 'application/json' }, body: JSON.stringify({ text }),
   });
-  const { match, alternatives } = (await res.json()).data;
-  if (match?.confidence >= 0.9) return { pick: match };
-  if (match) return { confirm: [match, ...alternatives] };
+  // `ml`: the bottle size the label names, or null. Pass it to priceOf
+  const { match, alternatives, ml } = (await res.json()).data;
+  if (match?.confidence >= 0.9) return { pick: match, ml };
+  if (match) return { confirm: [match, ...alternatives], ml };
   return { search: text };
 }
 

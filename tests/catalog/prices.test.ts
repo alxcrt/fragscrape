@@ -6,7 +6,7 @@ jest.mock('../../src/database/database', () => ({ __esModule: true, default: { g
 import * as catalog from '../../src/catalog/catalog';
 import { transport, PageResponse } from '../../src/catalog/upstream';
 import {
-  sizeInMl, parseOffers, offersBelong, bySize, usualSize, estimate, parseRates, convert, answer,
+  sizeInMl, sizeInText, parseOffers, offersBelong, bySize, usualSize, estimate, parseRates, convert, answer,
   held, store, storeUnread, refreshRates, rates, needsRates, Offer,
 } from '../../src/catalog/prices';
 
@@ -49,6 +49,37 @@ describe('a size label', () => {
   });
   it('is nothing when it is not a size', () => {
     expect(['', '1 piece', 'Popular!', '0 ml', '5000 ml', 'ml'].map(sizeInMl)).toEqual([null, null, null, null, null, null]);
+  });
+});
+
+describe('the size a text names', () => {
+  const read = (...texts: string[]) => texts.map(sizeInText);
+  it('is read beside the name, however the label writes it', () => {
+    expect(read(
+      'CREED AVENTUS eau de parfum 100ml vaporisateur', 'Dior Sauvage EDT 60 ML', 'Baccarat Rouge 540 Extrait de Parfum 70 mL e',
+      'Sauvage,100ml', 'EAU DE PARFUM.50ML', 'Naxos 100 mls', 'Eau de Cologne 10 cl', 'travel spray 7,5 ml', 'sample 1.5ml',
+    )).toEqual([100, 60, 70, 100, 50, 100, 100, 7.5, 1.5]);
+  });
+  it('takes ounces as the round size they stand for, in every spelling', () => {
+    expect(read(
+      'Aventus 3.3 FL.OZ.', 'Layton 4.2 fl oz', 'Sauvage 3.4 oz', 'Oud Wood 1.7 US FL. OZ.', 'Khamrah 3.4 U.S. FL OZ', 'Grand Soir 2.4floz',
+      'mini .25 FL OZ', 'vial 0.068 fl. oz.', 'N°5 3,4 OZ',
+    )).toEqual([100, 125, 100, 50, 100, 70, 7.5, 2, 100]);
+  });
+  it('takes the millilitres when a label prints both', () => {
+    expect(read('Aventus 100 ml 3.3 fl oz', '1.7 FL.OZ / 50 ML', 'e 75ml 2.5 fl.oz', '90 ml 3.4 oz')).toEqual([100, 50, 75, 90]);
+  });
+  it('does not take a number of the name, or a word that only starts like a unit', () => {
+    expect(read('Paco Rabanne 1 Million 100ml', '212 VIP Men 80 ml', 'Santal 33 50ml', 'BR540 70ml')).toEqual([100, 80, 50, 70]);
+    expect(read('Chanel N°5', 'CK One', 'Clive Christian 1872 Clementine', 'Coco 50 Mlle', '5 ozone', '4711 Original', 'Angel 25 g')).toEqual([null, null, null, null, null, null, null]);
+  });
+  it('is nothing when the text names different sizes, or none that a bottle has', () => {
+    expect(read('gift set 100 ml + 10 ml', 'Sauvage 3.4 oz and 2 oz', '0 ml', '5000 ml', '')).toEqual([null, null, null, null, null]);
+    // The same size named twice is one size
+    expect(sizeInText('100ML EAU DE PARFUM 100 ml')).toBe(100);
+  });
+  it('never reads the tail of a longer number', () => {
+    expect(read('1,000 ml', '1.000 ml', '1.014 fl oz', '12345 ml', '0.0345 oz')).toEqual([null, null, null, null, null]);
   });
 });
 

@@ -8,6 +8,7 @@ import { sendSuccess, sendError } from '../../utils/apiResponse';
 import { positiveIntParam } from '../validation/zodHelpers';
 import * as service from '../../catalog/service';
 import { parseVariant, variantKey } from '../../catalog/imageVariant';
+import { sizeInText } from '../../catalog/prices';
 import * as stats from '../../catalog/stats';
 
 export function baseUrl(req: Request): string {
@@ -44,7 +45,7 @@ const matchInput = z.object({
 async function handleMatch(req: Request, res: Response, text: string, limit: number) {
   const ranked = await service.match(text, limit);
   service.prefetchImages(ranked.slice(0, 1).map((r) => r.row.id));
-  return sendSuccess(res, matchResult(req, ranked));
+  return sendSuccess(res, matchResult(req, text, ranked));
 }
 
 /** GET /api/match?text=CREED AVENTUS eau de parfum 100ml */
@@ -53,13 +54,15 @@ router.get('/match', validate({ query: matchInput }), asyncHandler(async (req: R
   return handleMatch(req, res, text, limit);
 }));
 
-function matchResult(req: Request, ranked: Array<{ row: import('../../catalog/catalog').CatalogRow; score: number }>) {
+function matchResult(req: Request, text: string, ranked: Array<{ row: import('../../catalog/catalog').CatalogRow; score: number }>) {
   const base = baseUrl(req);
   const top = ranked[0];
   const ok = !!top && top.score >= 0.55;
   return {
     match: ok ? { ...service.toItem(top.row, base), confidence: top.score } : null,
     alternatives: ranked.slice(ok ? 1 : 0).map((r) => ({ ...service.toItem(r.row, base), confidence: r.score })),
+    // The size the text names: what the bottle's price is asked for (`ml` of the prices call)
+    ml: sizeInText(text),
   };
 }
 
@@ -79,7 +82,7 @@ router.post('/match', validate({ body: matchBody }), asyncHandler(async (req: Re
     const results = await mapLimit(body.texts, 3, async (text) => {
       const ranked = await service.match(text, limit);
       service.prefetchImages(ranked.slice(0, 1).map((r) => r.row.id));
-      return { text, ...matchResult(req, ranked) };
+      return { text, ...matchResult(req, text, ranked) };
     });
     return sendSuccess(res, results);
   }
