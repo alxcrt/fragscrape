@@ -4,7 +4,7 @@ import fs from 'fs/promises';
 import config from '../config/config';
 import logger from '../utils/logger';
 import { Perfume } from '../types';
-import { DatabaseError, NotFoundError } from '../api/middleware/errorHandler';
+import { DatabaseError } from '../api/middleware/errorHandler';
 import { validateGender } from '../utils/validation';
 
 interface DatabaseRow {
@@ -43,10 +43,6 @@ interface PerfumeRow extends DatabaseRow {
   perfumer: string | null;
   similar_fragrances: string;
   scraped_at: string;
-}
-
-interface SearchCacheRow extends DatabaseRow {
-  results: string;
 }
 
 class DatabaseService {
@@ -142,141 +138,23 @@ class DatabaseService {
       }
     }
 
-    // Parfumo user data column migrations
-    const parfumoMigrations = [
-      { column: 'parfumo_scent_rating', type: 'REAL', desc: 'Parfumo scent rating' },
-      { column: 'parfumo_longevity_rating', type: 'REAL', desc: 'Parfumo longevity rating' },
-      { column: 'parfumo_sillage_rating', type: 'REAL', desc: 'Parfumo sillage rating' },
-      { column: 'parfumo_bottle_rating', type: 'REAL', desc: 'Parfumo bottle rating' },
-      { column: 'parfumo_value_rating', type: 'REAL', desc: 'Parfumo value rating' },
-      { column: 'parfumo_review', type: 'TEXT', desc: 'Parfumo review text' },
-      { column: 'parfumo_synced_at', type: 'DATETIME', desc: 'Parfumo last synced' },
-    ];
-
-    for (const migration of parfumoMigrations) {
-      try {
-        this.db.exec(`ALTER TABLE perfume_user_data ADD COLUMN ${migration.column} ${migration.type}`);
-        logger.info(`Added ${migration.column} column to perfume_user_data table`);
-      } catch (error: any) {
-        if (!error.message.includes('duplicate column name')) {
-          logger.debug(`Migration for ${migration.column} failed (may already exist)`);
-        }
-      }
-    }
-
     // Clean up legacy tables
     this.db.exec('DROP TABLE IF EXISTS request_logs');
     this.db.exec('DROP TABLE IF EXISTS subusers');
 
-    // Search cache table
-    this.db.exec(`
-      CREATE TABLE IF NOT EXISTS search_cache (
-        id INTEGER PRIMARY KEY AUTOINCREMENT,
-        query TEXT NOT NULL,
-        results TEXT NOT NULL,
-        cached_at DATETIME NOT NULL
-      )
-    `);
-
-    // Saved queries table
-    this.db.exec(`
-      CREATE TABLE IF NOT EXISTS saved_queries (
-        id INTEGER PRIMARY KEY AUTOINCREMENT,
-        name TEXT,
-        query TEXT NOT NULL,
-        created_at DATETIME NOT NULL DEFAULT (datetime('now')),
-        updated_at DATETIME NOT NULL DEFAULT (datetime('now')),
-        last_refreshed_at DATETIME
-      )
-    `);
-
-    // Query items junction table
-    this.db.exec(`
-      CREATE TABLE IF NOT EXISTS query_items (
-        id INTEGER PRIMARY KEY AUTOINCREMENT,
-        query_id INTEGER NOT NULL REFERENCES saved_queries(id) ON DELETE CASCADE,
-        perfume_id INTEGER NOT NULL REFERENCES perfumes(id) ON DELETE CASCADE,
-        position INTEGER NOT NULL,
-        reviewed INTEGER NOT NULL DEFAULT 0,
-        skipped INTEGER NOT NULL DEFAULT 0,
-        added_at DATETIME NOT NULL DEFAULT (datetime('now')),
-        UNIQUE(query_id, perfume_id)
-      )
-    `);
-
-    // Perfume tags table
-    this.db.exec(`
-      CREATE TABLE IF NOT EXISTS perfume_tags (
-        id INTEGER PRIMARY KEY AUTOINCREMENT,
-        perfume_id INTEGER NOT NULL REFERENCES perfumes(id) ON DELETE CASCADE,
-        tag TEXT NOT NULL,
-        created_at DATETIME NOT NULL DEFAULT (datetime('now')),
-        UNIQUE(perfume_id, tag)
-      )
-    `);
-
-    // Perfume user data table
-    this.db.exec(`
-      CREATE TABLE IF NOT EXISTS perfume_user_data (
-        id INTEGER PRIMARY KEY AUTOINCREMENT,
-        perfume_id INTEGER NOT NULL UNIQUE REFERENCES perfumes(id) ON DELETE CASCADE,
-        notes TEXT,
-        interest INTEGER CHECK(interest IS NULL OR (interest >= 1 AND interest <= 5)),
-        created_at DATETIME NOT NULL DEFAULT (datetime('now')),
-        updated_at DATETIME NOT NULL DEFAULT (datetime('now'))
-      )
-    `);
-
-    // Parfumo session table (single row - id always 1)
-    this.db.exec(`
-      CREATE TABLE IF NOT EXISTS parfumo_session (
-        id INTEGER PRIMARY KEY CHECK (id = 1),
-        cookies TEXT NOT NULL,
-        username TEXT,
-        logged_in_at DATETIME NOT NULL,
-        last_verified_at DATETIME,
-        created_at DATETIME NOT NULL DEFAULT (datetime('now')),
-        updated_at DATETIME NOT NULL DEFAULT (datetime('now'))
-      )
-    `);
-
-    // Parfumo sync log
-    this.db.exec(`
-      CREATE TABLE IF NOT EXISTS parfumo_sync_log (
-        id INTEGER PRIMARY KEY AUTOINCREMENT,
-        direction TEXT NOT NULL CHECK (direction IN ('push', 'pull')),
-        perfume_id INTEGER REFERENCES perfumes(id) ON DELETE SET NULL,
-        action TEXT NOT NULL,
-        category TEXT,
-        status TEXT NOT NULL CHECK (status IN ('success', 'failed', 'skipped')),
-        error_message TEXT,
-        synced_at DATETIME NOT NULL DEFAULT (datetime('now'))
-      )
-    `);
-
-    // Migration: drop cached_until columns (replaced by tag-based cleanup)
-    for (const table of ['perfumes', 'search_cache']) {
-      try {
-        const cols = this.db.pragma(`table_info(${table})`) as Array<{ name: string }>;
-        if (cols.some(c => c.name === 'cached_until')) {
-          this.db.exec(`ALTER TABLE ${table} DROP COLUMN cached_until`);
-          logger.info(`Dropped cached_until column from ${table} table`);
-        }
-      } catch (error: any) {
-        logger.debug(`Migration for ${table}.cached_until removal failed:`, error.message);
+    // Migration: drop the cached_until column (the age of a row is its scraped_at)
+    try {
+      const cols = this.db.pragma('table_info(perfumes)') as Array<{ name: string }>;
+      if (cols.some(c => c.name === 'cached_until')) {
+        this.db.exec('ALTER TABLE perfumes DROP COLUMN cached_until');
+        logger.info('Dropped cached_until column from perfumes table');
       }
+    } catch (error: any) {
+      logger.debug('Migration for perfumes.cached_until removal failed:', error.message);
     }
 
     // Create indexes
     this.db.exec('CREATE INDEX IF NOT EXISTS idx_perfumes_brand ON perfumes(brand)');
-    this.db.exec('CREATE INDEX IF NOT EXISTS idx_search_query ON search_cache(query)');
-    this.db.exec('CREATE INDEX IF NOT EXISTS idx_query_items_query ON query_items(query_id)');
-    this.db.exec('CREATE INDEX IF NOT EXISTS idx_query_items_perfume ON query_items(perfume_id)');
-    this.db.exec('CREATE INDEX IF NOT EXISTS idx_perfume_tags_perfume ON perfume_tags(perfume_id)');
-    this.db.exec('CREATE INDEX IF NOT EXISTS idx_perfume_tags_tag ON perfume_tags(tag)');
-    this.db.exec('CREATE INDEX IF NOT EXISTS idx_perfume_user_data_perfume ON perfume_user_data(perfume_id)');
-    this.db.exec('CREATE INDEX IF NOT EXISTS idx_sync_log_perfume ON parfumo_sync_log(perfume_id)');
-    this.db.exec('CREATE INDEX IF NOT EXISTS idx_sync_log_synced_at ON parfumo_sync_log(synced_at)');
   }
 
   // Perfume methods
@@ -331,39 +209,6 @@ class DatabaseService {
     );
   }
 
-  getPerfume(brand: string, name: string, year?: number): Perfume | null {
-    if (!this.db) throw new DatabaseError('Database not initialized');
-
-    const maxAgeSeconds = config.cache.perfumeDurationSeconds;
-    const stmt = this.db.prepare(`
-      SELECT * FROM perfumes
-      WHERE brand = ? AND name = ? AND (year = ? OR (year IS NULL AND ? IS NULL))
-      AND scraped_at > datetime('now', '-' || ? || ' seconds')
-    `);
-
-    const row = stmt.get(brand, name, year || null, year || null, maxAgeSeconds) as PerfumeRow | undefined;
-
-    if (!row) return null;
-
-    return this.rowToPerfume(row);
-  }
-
-  getPerfumeByUrl(url: string): Perfume | null {
-    if (!this.db) throw new DatabaseError('Database not initialized');
-
-    const maxAgeSeconds = config.cache.perfumeDurationSeconds;
-    const stmt = this.db.prepare(`
-      SELECT * FROM perfumes
-      WHERE url = ? AND scraped_at > datetime('now', '-' || ? || ' seconds')
-    `);
-
-    const row = stmt.get(url, maxAgeSeconds) as PerfumeRow | undefined;
-
-    if (!row) return null;
-
-    return this.rowToPerfume(row);
-  }
-
   /** Cached perfume by URL regardless of age, with its age in seconds (for stale-while-revalidate). */
   getPerfumeByUrlAnyAge(url: string): { perfume: Perfume; ageSeconds: number } | null {
     if (!this.db) throw new DatabaseError('Database not initialized');
@@ -372,23 +217,6 @@ class DatabaseService {
     `).get(url) as (PerfumeRow & { age_seconds: number }) | undefined;
     if (!row) return null;
     return { perfume: this.rowToPerfume(row), ageSeconds: row.age_seconds };
-  }
-
-  getPerfumeById(id: number): Perfume | null {
-    if (!this.db) throw new DatabaseError('Database not initialized');
-
-    const stmt = this.db.prepare('SELECT * FROM perfumes WHERE id = ?');
-    const row = stmt.get(id) as PerfumeRow | undefined;
-
-    if (!row) return null;
-
-    return this.rowToPerfume(row);
-  }
-
-  getPerfumeOrThrow(id: number): Perfume {
-    const perfume = this.getPerfumeById(id);
-    if (!perfume) throw new NotFoundError(`Perfume ${id}`);
-    return perfume;
   }
 
   getDb(): Database.Database {
@@ -438,91 +266,6 @@ class DatabaseService {
       })(),
       scrapedAt: new Date(row.scraped_at),
     };
-  }
-
-  // Search cache methods
-
-  getCachedSearch(query: string): unknown {
-    if (!this.db) throw new DatabaseError('Database not initialized');
-
-    const maxAgeSeconds = config.cache.searchDurationSeconds;
-    const stmt = this.db.prepare(`
-      SELECT results FROM search_cache
-      WHERE query = ? AND cached_at > datetime('now', '-' || ? || ' seconds')
-      ORDER BY cached_at DESC
-      LIMIT 1
-    `);
-
-    const row = stmt.get(query, maxAgeSeconds) as SearchCacheRow | undefined;
-
-    if (!row) return null;
-
-    return JSON.parse(row.results);
-  }
-
-  saveSearchCache(query: string, results: unknown): void {
-    if (!this.db) throw new DatabaseError('Database not initialized');
-
-    const stmt = this.db.prepare(`
-      INSERT INTO search_cache (query, results, cached_at)
-      VALUES (?, ?, datetime('now'))
-    `);
-
-    stmt.run(
-      query,
-      JSON.stringify(results)
-    );
-  }
-
-  clearCache(type: 'all' | 'perfumes' | 'search' | 'expired' = 'all'): { perfumesCleared: number; searchesCleared: number; totalCleared: number } {
-    if (!this.db) throw new DatabaseError('Database not initialized');
-
-    let perfumesCleared = 0;
-    let searchesCleared = 0;
-
-    if (type === 'all' || type === 'perfumes') {
-      const result = this.db.prepare('DELETE FROM perfumes').run();
-      perfumesCleared = result.changes;
-    }
-
-    if (type === 'all' || type === 'search') {
-      const result = this.db.prepare('DELETE FROM search_cache').run();
-      searchesCleared = result.changes;
-    }
-
-    if (type === 'expired') {
-      const perfumeMaxAge = config.cache.perfumeDurationSeconds;
-      const searchMaxAge = config.cache.searchDurationSeconds;
-      const pResult = this.db.prepare("DELETE FROM perfumes WHERE scraped_at < datetime('now', '-' || ? || ' seconds')").run(perfumeMaxAge);
-      perfumesCleared = pResult.changes;
-      const sResult = this.db.prepare(`DELETE FROM search_cache WHERE cached_at < datetime('now', '-' || ? || ' seconds')`).run(searchMaxAge);
-      searchesCleared = sResult.changes;
-    }
-
-    return { perfumesCleared, searchesCleared, totalCleared: perfumesCleared + searchesCleared };
-  }
-
-  purgeErrorPages(): { purged: number } {
-    if (!this.db) throw new DatabaseError('Database not initialized');
-
-    // SQL equivalents of ERROR_TITLE_PATTERNS in src/scrapers/errorDetection.ts
-    const patterns = [
-      "%page isn%t working%",
-      "%page not found%",
-      "%error 4__",
-      "%error 5__",
-      "%HTTP ERROR%",
-      "%access denied%",
-      "%service unavailable%",
-    ];
-
-    let total = 0;
-    for (const pattern of patterns) {
-      const result = this.db.prepare('DELETE FROM perfumes WHERE brand LIKE ?').run(pattern);
-      total += result.changes;
-    }
-
-    return { purged: total };
   }
 
   healthCheck(): boolean {

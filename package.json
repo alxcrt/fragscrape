@@ -1,7 +1,7 @@
 {
   "name": "fragscrape",
   "version": "3.5.8",
-  "description": "API for scraping fragrance data from Parfumo with saved queries, progress tracking, and collection management",
+  "description": "Fragrance API: search, match, details, prices and background-removed bottle images",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
   "files": [
@@ -18,7 +18,7 @@
   },
   "homepage": "https://github.com/HurleySk/fragscrape#readme",
   "engines": {
-    "node": ">=18.0.0"
+    "node": ">=22.0.0"
   },
   "scripts": {
     "dev": "tsx watch src/index.ts",
@@ -32,14 +32,11 @@
   "keywords": [
     "fragrance",
     "perfume",
-    "scraping",
-    "api",
-    "proxy"
+    "api"
   ],
   "author": "",
   "license": "MIT",
   "dependencies": {
-    "axios": "^1.6.5",
     "better-sqlite3": "^12.4.1",
     "cheerio": "^1.0.0-rc.12",
     "dotenv": "^16.3.1",
@@ -47,10 +44,6 @@
     "express-rate-limit": "^7.1.5",
     "helmet": "^7.1.0",
     "onnxruntime-node": "^1.31.1",
-    "playwright": "^1.40.1",
-    "puppeteer": "^24.23.0",
-    "puppeteer-extra": "^3.3.6",
-    "puppeteer-extra-plugin-stealth": "^2.11.2",
     "sharp": "^0.34.5",
     "swagger-ui-express": "^5.0.1",
     "winston": "^3.11.0",

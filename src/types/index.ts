@@ -1,10 +1,3 @@
-export interface ProxyConfig {
-  endpoint: string;
-  port: number;
-  username: string;
-  password: string;
-}
-
 export interface Perfume {
   id?: string;
   brand: string;
@@ -42,21 +35,6 @@ export interface Perfume {
   scrapedAt: Date;
 }
 
-export interface SearchResult {
-  brand: string;
-  name: string;
-  year?: number;
-  url: string;
-  imageUrl?: string;
-  rating?: number;
-}
-
-export interface ScraperOptions {
-  useProxy: boolean;
-  cacheResults: boolean;
-  cacheDuration?: number; // in seconds
-}
-
 export interface ApiResponse<T> {
   success: boolean;
   data?: T;
@@ -68,6 +46,3 @@ export interface ApiResponse<T> {
   retryAfter?: number;
   timestamp: Date;
 }
-
-export * from './queries';
-export * from './parfumo';
