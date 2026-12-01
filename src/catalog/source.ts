@@ -1,7 +1,5 @@
 import * as cheerio from 'cheerio';
 import config from '../config/config';
-import httpClient from '../proxy/httpClient';
-import { isProxyConfigured } from '../proxy/proxyConfig';
 import { Upstream, Urgency } from './upstream';
 import { sameBrand } from './names';
 
@@ -44,15 +42,10 @@ export const upstream = new Upstream('first', new URL(config.scraper.baseUrl).or
  * outside the pace limit, and it never got past a refusal anyway.
  */
 export async function fetchHtml(url: string, needs?: string, urgency: Urgency = 'waiting'): Promise<string> {
-  let html: string;
-  if (isProxyConfigured()) {
-    html = String(await httpClient.get(url));
-  } else {
-    const res = await upstream.page(url, urgency);
-    if (res.status === 404) return '';
-    if (res.status !== 200) throw new Error(`HTTP ${res.status}`);
-    html = res.body;
-  }
+  const res = await upstream.page(url, urgency);
+  if (res.status === 404) return '';
+  if (res.status !== 200) throw new Error(`HTTP ${res.status}`);
+  const html = res.body;
   if (needs && !html.includes(needs)) throw new Error(`unexpected page (no ${needs}) at ${url}`);
   return html;
 }

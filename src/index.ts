@@ -4,25 +4,9 @@ import rateLimit from 'express-rate-limit';
 import config from './config/config';
 import logger from './utils/logger';
 import database from './database/database';
-import { isProxyConfigured } from './proxy/proxyConfig';
-import perfumeRoutes from './api/routes/perfume';
-import proxyRoutes from './api/routes/proxy';
-import queryRoutes from './api/routes/queries';
-import perfumeDataRoutes, { collectionRouter, tagsRouter, cleanupRouter } from './api/routes/perfumeData';
-import authRoutes from './api/routes/auth';
-import parfumoCollectionRoutes from './api/routes/parfumoCollection';
-import parfumoRatingRoutes from './api/routes/parfumoRating';
-import parfumoReviewRoutes from './api/routes/parfumoReview';
-import syncRoutes from './api/routes/sync';
-import rankingsRoutes from './api/routes/rankings';
-import cacheRoutes from './api/routes/cache';
 import { errorHandler, notFoundHandler } from './api/middleware/errorHandler';
-import { displayStartupBanner } from './utils/banner';
-import { TIMEOUT_CONFIG } from './constants/scraping';
 import { sendError } from './utils/apiResponse';
 import { apiKeyAuth } from './api/middleware/apiKeyAuth';
-import { requireParfumoAuthEnabled } from './api/middleware/parfumoAuthGuard';
-import browserClient from './proxy/browserClient';
 import swaggerUi from 'swagger-ui-express';
 import simpleRoutes, { imagesRouter } from './api/routes/simple';
 import { initCatalog, imageQueueLength } from './catalog/catalog';
@@ -32,6 +16,9 @@ import { start as startWorldCounts } from './catalog/stats';
 import { startRates } from './catalog/prices';
 import { openapiSpec } from './apiDocs/openapi';
 import { API_VERSION } from './apiDocs/guide';
+
+/** How long open requests get to finish at shutdown (ms) */
+const GRACEFUL_SHUTDOWN_MS = 10000;
 
 const app = express();
 
@@ -94,32 +81,8 @@ app.get('/health', (_req, res) => {
   }
 });
 
-// Simple API (autocomplete, match, perfume details, brands, rankings)
+// The API (autocomplete, match, perfume details, prices, brands, rankings, stats)
 app.use('/api', simpleRoutes);
-
-// Original endpoints, kept for compatibility unless LEGACY_API=false
-if (config.api.legacyApi) {
-  app.use('/api', perfumeRoutes);
-  app.use('/api/proxy', proxyRoutes);
-  app.use('/api/queries', queryRoutes);
-  app.use('/api/perfumes', perfumeDataRoutes);
-  app.use('/api/collection', collectionRouter);
-  app.use('/api/tags', tagsRouter);
-  app.use('/api/cleanup', cleanupRouter);
-  // Parfumo account features need a visible browser; refuse them cleanly on headless servers
-  app.use('/api/auth/login', requireParfumoAuthEnabled);
-  app.use('/api/auth/status', requireParfumoAuthEnabled);
-  app.use('/api/parfumo', requireParfumoAuthEnabled);
-  app.use('/api/sync/push', requireParfumoAuthEnabled);
-  app.use('/api/sync/pull', requireParfumoAuthEnabled);
-  app.use('/api/auth', authRoutes);
-  app.use('/api/parfumo/collection', parfumoCollectionRoutes);
-  app.use('/api/parfumo/rating', parfumoRatingRoutes);
-  app.use('/api/parfumo/reviews', parfumoReviewRoutes);
-  app.use('/api/sync', syncRoutes);
-  app.use('/api', rankingsRoutes);
-  app.use('/api/cache', cacheRoutes);
-}
 
 // Error handlers
 app.use(notFoundHandler);
@@ -135,7 +98,6 @@ const gracefulShutdown = async (signal: string) => {
   // Stop accepting new requests
   server?.close(async () => {
     try {
-      await browserClient.close().catch((err) => logger.warn('Error closing browser:', err));
       stopImageWorker();
       database.close();
 
@@ -151,7 +113,7 @@ const gracefulShutdown = async (signal: string) => {
   setTimeout(() => {
     logger.error('Could not close connections in time, forcefully shutting down');
     process.exit(1);
-  }, TIMEOUT_CONFIG.GRACEFUL_SHUTDOWN);
+  }, GRACEFUL_SHUTDOWN_MS);
 };
 
 // Start server
@@ -170,18 +132,9 @@ const startServer = async () => {
     startWorldCounts();
     startRates();
 
-    if (!isProxyConfigured()) {
-      logger.warn('DECODO_PROXY_URL is not set - scraping will use direct connections (no proxy)');
-    }
-
-    // Start server
     const port = config.api.port;
     server = app.listen(port, () => {
-      logger.info(`🚀 Fragscrape API server running on port ${port}`);
-
-      // Read version from package.json
-      const packageJson = require('../package.json');
-      displayStartupBanner({ version: packageJson.version, port });
+      logger.info(`Fragrance API ${API_VERSION} listening on port ${port}`);
     });
   } catch (error) {
     logger.error('Failed to start server:', error);

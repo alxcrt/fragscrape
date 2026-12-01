@@ -17,7 +17,7 @@ import { execFile } from 'child_process';
 import https from 'https';
 import logger from '../utils/logger';
 import { AppError } from '../api/middleware/errorHandler';
-import { DEFAULT_USER_AGENT, DEFAULT_HEADERS } from '../proxy/headers';
+import { DEFAULT_USER_AGENT, DEFAULT_HEADERS } from './headers';
 import { rawDb } from './catalog';
 
 export type Urgency = 'waiting' | 'background';

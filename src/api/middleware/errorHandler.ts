@@ -38,51 +38,11 @@ export class DatabaseError extends AppError {
   }
 }
 
-export class ProxyError extends AppError {
-  constructor(message: string, public originalError?: Error) {
-    super(503, `Proxy error: ${message}`);
-    this.name = 'ProxyError';
-    Object.setPrototypeOf(this, ProxyError.prototype);
-  }
-}
-
-export class ScraperError extends AppError {
-  constructor(message: string, public url?: string, public originalError?: Error) {
-    super(500, `Scraping error: ${message}`);
-    this.name = 'ScraperError';
-    Object.setPrototypeOf(this, ScraperError.prototype);
-  }
-}
-
 export class ErrorPageError extends AppError {
   constructor(message: string, public url?: string) {
     super(502, `Error page detected: ${message}`);
     this.name = 'ErrorPageError';
     Object.setPrototypeOf(this, ErrorPageError.prototype);
-  }
-}
-
-export class RateLimitError extends AppError {
-  constructor(message: string = 'Rate limit exceeded') {
-    super(429, message);
-    this.name = 'RateLimitError';
-    Object.setPrototypeOf(this, RateLimitError.prototype);
-  }
-}
-
-export class ParfumoUIError extends AppError {
-  constructor(message: string, public selector?: string, public pageUrl?: string) {
-    super(502, `Parfumo UI error: ${message}`);
-    this.name = 'ParfumoUIError';
-    Object.setPrototypeOf(this, ParfumoUIError.prototype);
-  }
-}
-
-export class SessionExpiredError extends AppError {
-  constructor() {
-    super(401, 'Parfumo session expired - call POST /api/auth/login to re-authenticate');
-    this.name = 'SessionExpiredError';
-    Object.setPrototypeOf(this, SessionExpiredError.prototype);
   }
 }
 
@@ -127,7 +87,7 @@ export const notFoundHandler = (req: Request, res: Response) => {
   res.status(404).json(response);
 };
 
-export const asyncHandler = (fn: Function) => {
+export const asyncHandler = (fn: (req: Request, res: Response, next: NextFunction) => unknown) => {
   return (req: Request, res: Response, next: NextFunction) => {
     Promise.resolve(fn(req, res, next)).catch(next);
   };

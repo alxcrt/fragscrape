@@ -2,7 +2,8 @@
 
 FROM node:22-trixie-slim AS build
 WORKDIR /app
-ENV PUPPETEER_SKIP_DOWNLOAD=1
+# The model runs on the CPU: the GPU libraries of the runtime (285 MB) are not fetched
+ENV ONNXRUNTIME_NODE_INSTALL=skip
 RUN apt-get update \
  && apt-get install -y --no-install-recommends python3 make g++ \
  && rm -rf /var/lib/apt/lists/*
@@ -11,6 +12,13 @@ RUN npm ci --no-audit --no-fund
 COPY tsconfig.json ./
 COPY src ./src
 RUN npm run build && npm prune --omit=dev
+# The runtime's package carries its library for every system (250 MB): keep this one's
+RUN set -eu; bin=node_modules/onnxruntime-node/bin/napi-v6; \
+    case "$(uname -m)" in x86_64) arch=x64 ;; aarch64) arch=arm64 ;; *) echo "unknown machine $(uname -m)" >&2; exit 1 ;; esac; \
+    test -f "$bin/linux/$arch/onnxruntime_binding.node"; \
+    find "$bin" -mindepth 2 -maxdepth 2 -type d ! -path "$bin/linux/$arch" -exec rm -r {} +; \
+    find "$bin" -mindepth 1 -maxdepth 1 -type d -empty -delete; \
+    node -e "require('onnxruntime-node')"
 
 FROM node:22-bookworm-slim AS model
 # BRIA RMBG-2.0 (CC BY-NC 4.0) for background removal, pinned by checksum.
@@ -22,16 +30,13 @@ ADD --chmod=644 --checksum=sha256:5b486f08200f513f460da46dd701db5fbb47d79b4be4b7
 # accepts; the older curl of Debian 12 and Node's own HTTP client get a bot-check page.
 FROM node:22-trixie-slim
 WORKDIR /app
-# System Chromium for headless scraping; dumb-init reaps Chrome child processes
+# curl fetches the sources' pages (see above); dumb-init passes signals on and reaps the image worker
 RUN apt-get update \
- && apt-get install -y --no-install-recommends chromium fonts-liberation dumb-init ca-certificates curl \
+ && apt-get install -y --no-install-recommends dumb-init ca-certificates curl \
  && rm -rf /var/lib/apt/lists/*
 ENV NODE_ENV=production \
     PORT=3000 \
     DATABASE_PATH=/app/data/fragscrape.db \
-    BROWSER_EXECUTABLE_PATH=/usr/bin/chromium \
-    PUPPETEER_SKIP_DOWNLOAD=1 \
-    PARFUMO_AUTH_ENABLED=false \
     TRUST_PROXY=1 \
     REQUIRE_API_KEY=true \
     LOG_CONSOLE_LEVEL=info \
