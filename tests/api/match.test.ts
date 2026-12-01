@@ -58,6 +58,16 @@ describe('the bottle size in a matched text', () => {
     expect(unknown.ml).toBe(50);
   });
 
+  it('is not asked of a request that is refused, which says what is wrong with it', async () => {
+    const refused = async (body: unknown) => await (await fetch(`${base}/api/match`, {
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body),
+    })).json() as Record<string, any>;
+    // One text or several: the fault named is that of the form sent, not "the other form's field is missing"
+    expect(await refused({ text: 'Creed Aventus', limit: 1.5 })).toMatchObject({ success: false, code: 'invalid_request', error: expect.stringMatching(/^limit: /) });
+    expect(await refused({ texts: Array(21).fill('Creed Aventus') })).toMatchObject({ success: false, code: 'invalid_request', error: expect.stringMatching(/^texts: /) });
+    expect(await refused({})).toMatchObject({ success: false, code: 'invalid_request' });
+  });
+
   it('is read for each text of a shelf', async () => {
     const shelf = await post({ texts: ['Creed Aventus 100 ml', 'Creed Aventus', 'Creed Aventus set 100 ml + 10 ml'] });
     expect(shelf.map((r: Record<string, any>) => [r.text, r.match?.name, r.ml])).toEqual([

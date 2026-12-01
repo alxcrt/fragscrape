@@ -291,6 +291,11 @@ Changes only **add** fields or endpoints; existing ones keep working, so apps do
 need updating for each release. A breaking change would bump the major version
 (`info.version` here, `apiVersion` in `/health`) and be announced.
 
+- **2.9.1**: the text of `error` in a refused request (400) is worded differently, and
+  a refused `POST /api/match` now names the field that is wrong where it used to say
+  only "Invalid input". Status codes and `code` are unchanged: branch on those, not on
+  the text. Under the hood, the old endpoints that had been switched off since 2.0 and
+  the libraries only they used were removed.
 - **2.9.0**: `/api/match` answers with `ml`, the bottle size the text names
   (millilitres; ounces and centilitres are converted), ready for the prices call. It is
   `null` when the text names no size or several. Nothing else changed.
