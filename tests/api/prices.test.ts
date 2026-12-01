@@ -1,0 +1,122 @@
+import Database from 'better-sqlite3';
+import http from 'http';
+import type { AddressInfo } from 'net';
+import express from 'express';
+
+const mem = new Database(':memory:');
+jest.mock('../../src/database/database', () => ({ __esModule: true, default: { getDb: () => mem } }));
+jest.mock('../../src/catalog/imageWorkerClient', () => ({ matteInWorker: async () => null, sealInWorker: async () => null, stopImageWorker: () => undefined }));
+
+import * as catalog from '../../src/catalog/catalog';
+import * as priceBook from '../../src/catalog/prices';
+import { transport } from '../../src/catalog/upstream';
+import { errorHandler } from '../../src/api/middleware/errorHandler';
+import router from '../../src/api/routes/simple';
+
+let server: http.Server;
+let base: string;
+let asked: string[];
+const realGet = transport.get;
+const now = () => Math.floor(Date.now() / 1000);
+
+const entry = (name: string) => catalog.upsertItem({ path: `Dior/${name}`, name, brand: 'Dior', mediaKey: null, image: null, variant: null, year: 2015, gender: null, rating: null, votes: null });
+const offers = (...sized: Array<[number, number]>): priceBook.Offer[] => sized.map(([ml, price], i) => ({ shop: `shop${i}.com`, ml, price, currency: 'USD', link: null }));
+const get = async (path: string) => { const res = await fetch(`${base}${path}`); return { status: res.status, body: await res.json() as Record<string, any> }; };
+const post = async (body: unknown) => {
+  const res = await fetch(`${base}/api/prices`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+  return { status: res.status, body: await res.json() as Record<string, any> };
+};
+
+beforeAll(async () => {
+  catalog.initCatalog();
+  server = express().use(express.json()).use('/api', router).use(errorHandler).listen(0);
+  await new Promise((resolve) => server.once('listening', resolve));
+  base = `http://127.0.0.1:${(server.address() as AddressInfo).port}`;
+  transport.noGap = true;
+});
+afterAll(async () => {
+  transport.get = realGet;
+  transport.noGap = false;
+  await new Promise((resolve) => server.close(resolve));
+});
+beforeEach(() => {
+  asked = [];
+  for (const table of ['upstream_requests', 'upstream_state', 'price_offers', 'exchange_rates']) mem.prepare(`DELETE FROM ${table}`).run();
+  // No source answers in these tests: what is stored is all there is
+  transport.get = async (url: string) => { asked.push(url); return { status: 404, body: '', redirect: '' }; };
+});
+
+describe('GET /api/perfumes/{id}/prices', () => {
+  it('answers from the stored offers, for the usual bottle or the size asked for', async () => {
+    const id = entry('Stored');
+    priceBook.store(id, offers([100, 140], [100, 120], [50, 90]));
+    const usual = await get(`/api/perfumes/${id}/prices`);
+    expect(usual.status).toBe(200);
+    expect(usual.body).toMatchObject({ success: true, data: { id, currency: 'USD', estimate: { ml: 100, price: 130, basis: 'shops', shops: 2 }, sizes: [{ ml: 50 }, { ml: 100 }] } });
+    expect(usual.body.incomplete).toBeUndefined();
+    expect((await get(`/api/perfumes/${id}/prices?ml=50`)).body.data.estimate).toMatchObject({ ml: 50, price: 90 });
+    expect((await get(`/api/perfumes/${id}/prices?ml=7.5`)).body.data.estimate).toMatchObject({ ml: 7.5, basis: 'scaled' });
+    expect(asked).toEqual([]);
+  });
+
+  it('takes the currency in either case, and refuses one it cannot convert to', async () => {
+    const id = entry('Converted');
+    priceBook.store(id, offers([100, 116]));
+    mem.prepare("INSERT INTO exchange_rates (base, day, rates, fetched_at) VALUES ('EUR', '2026-12-01', ?, ?)").run(JSON.stringify({ EUR: 1, USD: 1.16, RON: 5.09 }), now());
+    expect((await get(`/api/perfumes/${id}/prices?currency=eur`)).body.data).toMatchObject({ currency: 'EUR', rateDay: '2026-12-01', estimate: { price: 100 } });
+    const refused = await get(`/api/perfumes/${id}/prices?currency=XXX`);
+    expect(refused.status).toBe(400);
+    expect(refused.body).toMatchObject({ success: false, code: 'invalid_request', error: expect.stringContaining('EUR, RON, USD') });
+  });
+
+  it('refuses a size or a currency that is not one', async () => {
+    const id = entry('Checked');
+    for (const query of ['ml=abc', 'ml=0', 'ml=5000', 'ml=-3', 'currency=EURO', 'currency=E1']) {
+      expect((await get(`/api/perfumes/${id}/prices?${query}`)).status).toBe(400);
+    }
+    expect((await get('/api/perfumes/0/prices')).status).toBe(400);
+    expect((await get('/api/perfumes/99999999/prices')).status).toBe(404);
+  });
+
+  it('says when the offers could not be read yet, so that "no price" is not taken for final', async () => {
+    const id = entry('Waiting');
+    const fill = mem.prepare('INSERT INTO upstream_requests (source, at) VALUES (?, ?)');
+    for (let i = 0; i < 12; i++) fill.run('first', now());
+    const res = await get(`/api/perfumes/${id}/prices`);
+    expect(res.status).toBe(200);
+    expect(res.body).toMatchObject({ success: true, data: { id, estimate: null }, incomplete: true, retryAfter: 30 });
+  });
+});
+
+describe('POST /api/prices', () => {
+  it('answers a shelf in one call, in the order given', async () => {
+    const a = entry('Shelf A'), b = entry('Shelf B');
+    priceBook.store(a, offers([100, 140]));
+    priceBook.store(b, offers([50, 80]));
+    const res = await post({ items: [{ id: b, ml: 50 }, { id: a }, { id: 99999999 }] });
+    expect(res.status).toBe(200);
+    expect(res.body.data).toMatchObject([{ id: b, estimate: { ml: 50, price: 80 } }, { id: a, estimate: { ml: 100, price: 140 } }]);
+    expect(res.body.incomplete).toBeUndefined();
+    expect(asked).toEqual([]);
+  });
+
+  it('marks what is still to be read, and when to ask again', async () => {
+    const stored = entry('Shelf C'), fresh = entry('Shelf D');
+    priceBook.store(stored, offers([100, 140]));
+    // The source cannot be asked: the new perfume stays to be read
+    const fill = mem.prepare('INSERT INTO upstream_requests (source, at) VALUES (?, ?)');
+    for (let i = 0; i < 12; i++) fill.run('first', now());
+    const res = await post({ items: [{ id: stored }, { id: fresh }] });
+    expect(res.body).toMatchObject({ incomplete: true, retryAfter: 60, data: [{ id: stored, estimate: { price: 140 } }, { id: fresh, estimate: null, pending: true }] });
+    expect(res.body.data[0].pending).toBeUndefined();
+  });
+
+  it('refuses a list that is empty, too long or misshapen', async () => {
+    expect((await post({})).status).toBe(400);
+    expect((await post({ items: [] })).status).toBe(400);
+    expect((await post({ items: Array.from({ length: 51 }, (_, i) => ({ id: i + 1 })) })).status).toBe(400);
+    expect((await post({ items: [{ id: 'x' }] })).status).toBe(400);
+    expect((await post({ items: [{ id: 1, ml: 0 }] })).status).toBe(400);
+    expect((await post({ items: [{ id: 1 }], currency: 'euros' })).status).toBe(400);
+  });
+});

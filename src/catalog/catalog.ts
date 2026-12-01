@@ -148,6 +148,25 @@ export function initCatalog(): void {
       tried_at INTEGER NOT NULL DEFAULT 0
     );
   `);
+  // What shops ask for a perfume (prices.ts): its offers, when they were read and when a
+  // reading last failed; and the exchange rates that amounts are converted with
+  db.exec(`
+    CREATE TABLE IF NOT EXISTS price_offers (
+      id INTEGER PRIMARY KEY,
+      offers TEXT,
+      fetched_at INTEGER,
+      tried_at INTEGER NOT NULL DEFAULT 0
+    );
+    CREATE TABLE IF NOT EXISTS exchange_rates (
+      base TEXT PRIMARY KEY,
+      day TEXT,
+      rates TEXT,
+      fetched_at INTEGER,
+      tried_at INTEGER NOT NULL DEFAULT 0
+    );
+  `);
+  // The barcode (EAN-13) the first source gives for a perfume: the number on the box of one of its sizes
+  try { db.exec('ALTER TABLE catalog ADD COLUMN barcode TEXT'); } catch { /* exists */ }
   // Request log and circuit-breaker state per data source (upstream.ts)
   db.exec(`
     CREATE TABLE IF NOT EXISTS upstream_requests (source TEXT NOT NULL, at INTEGER NOT NULL);
@@ -515,6 +534,10 @@ export function notesEstimated(id: number): boolean {
 
 export function setNotesEstimated(id: number, estimated: boolean): void {
   db.prepare('UPDATE catalog SET notes_estimated = ? WHERE id = ?').run(estimated ? 1 : 0, id);
+}
+
+export function setBarcode(id: number, barcode: string): void {
+  db.prepare('UPDATE catalog SET barcode = ? WHERE id = ?').run(barcode, id);
 }
 
 /**

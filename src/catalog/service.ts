@@ -2,7 +2,7 @@ import sharp from 'sharp';
 import database from '../database/database';
 import logger from '../utils/logger';
 import parfumoScraper from '../scrapers/parfumoScraper';
-import { NotFoundError } from '../api/middleware/errorHandler';
+import { NotFoundError, ValidationError } from '../api/middleware/errorHandler';
 import type { Perfume } from '../types';
 import * as catalog from './catalog';
 import { whiteBorderRatio, refineMatte, withAlpha, photoStats, secondPhotoIsBetter } from './imageProcess';
@@ -18,8 +18,9 @@ import { rank, scoreCandidate, scoreDetail, MatchMode, SHOWN } from './matcher';
 import * as nameSearch from './nameSearch';
 import { counterpart, formOf } from './names';
 import { identityTokens, normalizeText, searchPhrase, photoBelongs } from './normalize';
+import * as priceBook from './prices';
 import {
-  ListingItem, searchSource, rankingSource, brandSource, parseSimilar, parseDetailExtras, fetchHtml,
+  ListingItem, searchSource, rankingSource, brandSource, parseSimilar, parseDetailExtras, parseBarcode, fetchHtml,
   perfumeUrl, imagePathFromSrc, imageUrl, mediaKeyFromSrc, upstream as firstSource,
 } from './source';
 import { SourceBusyError, Urgency } from './upstream';
@@ -461,6 +462,8 @@ async function fetchDetail(entry: CatalogRow, urgency: Urgency = 'waiting'): Pro
     logger.info(`Perfume ${row.id} (${path}): another perfume's page (${foreign}) at first, its own page at the second request`);
   }
   fakePages = 0;
+  const barcode = parseBarcode(html);
+  if (barcode) catalog.setBarcode(row.id, barcode);
   // Without a pyramid on the page, the note levels are estimated from how prominent each note is
   catalog.setNotesEstimated(row.id, !/data-nt="[tmhb]"/.test(html) && /data-nt="n"/.test(html));
   const extras = parseDetailExtras(html);
@@ -557,6 +560,154 @@ export async function detail(id: number, baseUrl: string): Promise<Detail> {
     const r = catalog.getById(sid);
     return r ? [{ ...toItem(r, baseUrl), ...(similarity !== undefined ? { similarity } : {}) }] : [];
   });
+  return out;
+}
+
+// ---------- prices ----------
+
+const offerLoads = new Map<number, Promise<void>>();
+/** Perfumes whose offers are to be read as background work */
+const offerQueue = new Set<number>();
+const OFFER_QUEUE_MAX = 500;
+/** The queue looks again this long after the source could not be asked */
+const OFFER_QUEUE_RETRY_MS = 60 * 1000;
+let offersDraining = false;
+
+/**
+ * Read a perfume's shop offers from the first source and store them: an empty list when
+ * no shop offers it, or when the first source has no page for it. Offers that are another
+ * perfume's (prices.offersBelong) are asked for once more, as a perfume page is; when they
+ * still are, none are kept.
+ */
+async function readOffers(entry: CatalogRow, urgency: Urgency): Promise<void> {
+  if (Date.now() < pagesOffUntil) throw new SourceBusyError();
+  let path: string;
+  try {
+    path = await resolvePath(entry, urgency);
+  } catch (err) {
+    if (!(err instanceof NotAtFirstSource)) throw err;
+    priceBook.store(entry.id, []);
+    return;
+  }
+  // Finding its page may have given the entry the first source's name for it
+  const row = catalog.getById(entry.id) ?? entry;
+  const url = priceBook.offersUrl(perfumeUrl(path));
+  const read = async () => priceBook.parseOffers(await fetchHtml(url, priceBook.OFFERS_MARK, urgency));
+  let offers = await read();
+  if (!priceBook.offersBelong(offers, row.name)) offers = await read();
+  if (!priceBook.offersBelong(offers, row.name)) {
+    logger.warn(`Perfume ${row.id} (${path}): the offers on its page are another perfume's; none kept`);
+    priceBook.storeUnread(row.id);
+    return;
+  }
+  priceBook.store(row.id, offers);
+}
+
+/**
+ * One reading per perfume at a time. Rejects only when the source cannot be asked now; any
+ * other failure is remembered, so the page is not asked for again on every request.
+ */
+function loadOffers(row: CatalogRow, urgency: Urgency): Promise<void> {
+  let load = offerLoads.get(row.id);
+  if (!load) {
+    load = readOffers(row, urgency)
+      .catch((err) => {
+        if (err instanceof SourceBusyError) throw err;
+        logger.warn(`Offers of perfume ${row.id} could not be read: ${(err as Error).message}`);
+        priceBook.storeUnread(row.id);
+      })
+      .finally(() => offerLoads.delete(row.id));
+    offerLoads.set(row.id, load);
+  }
+  return load;
+}
+
+/** Read the queued perfumes' offers one after another, inside the share of requests kept for background work. */
+async function drainOffers(): Promise<void> {
+  if (offersDraining) return;
+  offersDraining = true;
+  try {
+    for (const id of offerQueue) {
+      const row = catalog.getById(id);
+      const stored = row ? priceBook.held(id) : null;
+      if (row && (!stored || stored.due)) {
+        try {
+          await loadOffers(row, 'background');
+        } catch {
+          // The source cannot be asked now (pace limit reached, or it is resting): the rest waits
+          setTimeout(() => void drainOffers(), OFFER_QUEUE_RETRY_MS).unref();
+          return;
+        }
+      }
+      offerQueue.delete(id);
+    }
+  } catch (err) {
+    logger.warn(`Reading queued offers failed: ${(err as Error).message}`);
+  } finally {
+    offersDraining = false;
+  }
+}
+
+function queueOffers(id: number): void {
+  if (offerQueue.size < OFFER_QUEUE_MAX) offerQueue.add(id);
+  void drainOffers();
+}
+
+export interface PriceOptions {
+  /** The bottle size the estimate is for; the usual bottle when left out */
+  ml?: number;
+  /** Currency of the answer; the one the shops ask in when left out */
+  currency?: string;
+}
+
+/**
+ * What a perfume costs (prices.ts). Stored offers answer at once, and are read again as
+ * background work when they are old. Offers never read are read now when `wait`,
+ * otherwise as background work. `complete` is false while they are still to be read: the
+ * answer is then not "no price known", and worth asking for again shortly.
+ */
+export async function prices(id: number, options: PriceOptions, wait = true): Promise<{ prices: priceBook.Prices; complete: boolean }> {
+  const row = catalog.getById(id);
+  if (!row) throw new NotFoundError(`Perfume ${id}`);
+  // A currency is checked against the exchange rates, which are read now if they never were
+  if (options.currency && !priceBook.rates()) await priceBook.refreshRates();
+  const supported = priceBook.rates()?.perEuro;
+  if (options.currency && supported && !(options.currency in supported)) {
+    throw new ValidationError(`currency: not one of ${Object.keys(supported).sort().join(', ')}`);
+  }
+  let stored = priceBook.held(id);
+  let complete = true;
+  if (stored?.offers) {
+    if (stored.due) queueOffers(id);
+  } else if (!stored || stored.due) {
+    if (wait) {
+      await loadOffers(row, 'waiting').catch(() => { complete = false; });
+      stored = priceBook.held(id);
+    } else {
+      queueOffers(id);
+      complete = false;
+    }
+  }
+  if (priceBook.needsRates(stored, options.currency) && !priceBook.rates()) await priceBook.refreshRates();
+  const table = priceBook.rates();
+  if (options.currency && !table && priceBook.needsRates(stored, options.currency)) {
+    throw new SourceBusyError('Exchange rates cannot be read right now; try again later, or leave out `currency`');
+  }
+  return { prices: priceBook.answer(id, stored, options, table), complete };
+}
+
+/**
+ * Prices of several perfumes at once (a shelf), in the order given; unknown ids are left
+ * out. Nothing is waited for: a perfume whose offers were never read is `pending`, and
+ * its offers are read as background work.
+ */
+export async function pricesOf(items: Array<{ id: number; ml?: number }>, currency?: string): Promise<Array<priceBook.Prices & { pending?: true }>> {
+  const out: Array<priceBook.Prices & { pending?: true }> = [];
+  for (const item of items) {
+    if (!catalog.getById(item.id)) continue;
+    const found = await prices(item.id, { ml: item.ml, currency }, false);
+    out.push(found.complete ? found.prices : { ...found.prices, pending: true });
+  }
   return out;
 }
 
