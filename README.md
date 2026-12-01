@@ -579,11 +579,12 @@ results to the browser. Never ship the API key in client-side code. Images under
 ### 7. What a perfume costs
 - `GET /api/perfumes/{id}/prices` gives what online shops ask for the perfume, per bottle
   size. `estimate` is the one number to show: the price of the size you name with
-  `ml=` (the collector's bottle), or of the bottle most shops sell when `ml` is left out.
+  `ml=` (the collector's bottle). With `ml` left out it is for the usual bottle: of the
+  sizes most shops sell, the one nearest 100 ml.
 - `estimate.basis` says where the number comes from. **`shops`**: shops sell exactly
   this size; `price` is the middle of their prices, with `low`, `high` and the number of
   `shops`. **`scaled`**: no shop sells this size, and the price is worked out from the
-  sizes they do sell (measured on real offers: half of such estimates were within 16%
+  sizes they do sell (measured on real offers: half of such estimates were within 15%
   of the real price, four in five within 35%). Show every price as "about".
 - `estimate` is `null` when no shop offers the perfume: show no money figure for it. In
   a check of 30 perfumes, 9 of the 10 best known had prices, 6 of 10 less known ones
@@ -591,7 +592,9 @@ results to the browser. Never ship the API key in client-side code. Images under
   without). A collection total can say "9 of 10 bottles priced".
 - `sizes` lists every size shops sell (a ready size picker), `offers` each shop's price
   per size, and `asOf` when they were read. Samples and travel sizes are sizes too, so
-  a decant can be priced: name its `ml`.
+  a decant can be priced: name its `ml`. A size that a single shop lists at a price out
+  of line with the other sizes (cheaper than every shop's smaller bottle, say) is most
+  likely another product: it is left out of `sizes`, and its offer stays in `offers`.
 - The shops are US online shops and ask in US dollars. `currency=EUR` (or `RON`, `GBP`;
   about 30 currencies) converts every amount at the European Central Bank's reference
   rate of `rateDay`. Shop prices in other countries differ with taxes and discounts:
@@ -632,6 +635,10 @@ Changes only **add** fields or endpoints; existing ones keep working, so apps do
 need updating for each release. A breaking change would bump the major version
 (`info.version` here, `apiVersion` in `/health`) and be announced.
 
+- **2.8.1**: prices, two corrections. With `ml` left out, the estimate is for the
+  commonly sold size nearest 100 ml (it could be for the smallest bottle before). A
+  size that a single shop lists at a price out of line with the other sizes is left
+  out of `sizes` and is no longer answered as that size's price.
 - **2.8.0**: prices. `GET /api/perfumes/{id}/prices` gives what online shops ask for a
   perfume per bottle size, with one `estimate` for the size you name (worked out from
   the other sizes when no shop sells that one), in the currency you ask for.

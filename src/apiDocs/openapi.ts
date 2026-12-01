@@ -153,10 +153,10 @@ export const openapiSpec = {
       get: {
         tags: ['Prices'],
         summary: 'What a perfume costs',
-        description: 'What online shops ask for the perfume, per bottle size, and one `estimate` for the size named with `ml` (the usual bottle when left out). A size no shop sells is worked out from the sizes they do sell (`basis: scaled`). The shops are US online shops; `currency` converts every amount at the day\'s reference rate. Stored prices answer at once and are read again when a week old; a perfume asked about for the first time is read while you wait. When `incomplete` is true the prices could not be read just now: "no price yet", not "no price"; send the same request again after `retryAfter` seconds.',
+        description: 'What online shops ask for the perfume, per bottle size, and one `estimate` for the size named with `ml` (when left out: the usual bottle, the commonly sold size nearest 100 ml). A size no shop sells is worked out from the sizes they do sell (`basis: scaled`). The shops are US online shops; `currency` converts every amount at the day\'s reference rate. Stored prices answer at once and are read again when a week old; a perfume asked about for the first time is read while you wait. When `incomplete` is true the prices could not be read just now: "no price yet", not "no price"; send the same request again after `retryAfter` seconds.',
         parameters: [
           { name: 'id', in: 'path', required: true, schema: { type: 'integer', minimum: 1, example: 12 } },
-          { name: 'ml', in: 'query', description: 'The bottle size the estimate is for, in millilitres. Default: the bottle most shops sell', schema: { type: 'number', minimum: 0.5, maximum: 2000, example: 100 } },
+          { name: 'ml', in: 'query', description: 'The bottle size the estimate is for, in millilitres. Default: the usual bottle (of the sizes most shops sell, the one nearest 100 ml)', schema: { type: 'number', minimum: 0.5, maximum: 2000, example: 100 } },
           { name: 'currency', in: 'query', description: 'Three-letter currency code for every amount (EUR, RON, GBP, ...). Default: the shops\' own currency, USD', schema: { type: 'string', example: 'EUR' } },
         ],
         responses: { 200: ok({ $ref: '#/components/schemas/Prices' }, 'Success', notYet), ...errors, 503: { $ref: '#/components/responses/Unavailable' } },
@@ -180,7 +180,7 @@ export const openapiSpec = {
                       type: 'object', required: ['id'],
                       properties: {
                         id: { type: 'integer', minimum: 1, example: 12 },
-                        ml: { type: 'number', minimum: 0.5, maximum: 2000, example: 100, description: 'The bottle size the estimate is for. Default: the bottle most shops sell' },
+                        ml: { type: 'number', minimum: 0.5, maximum: 2000, example: 100, description: 'The bottle size the estimate is for. Default: the usual bottle' },
                       },
                     },
                   },
@@ -342,7 +342,7 @@ export const openapiSpec = {
             },
           },
           sizes: {
-            type: 'array', description: 'Every size shops sell, smallest first',
+            type: 'array', description: 'Every size shops sell, smallest first (without a size that a single shop lists at a price out of line with the others)',
             items: {
               type: 'object', required: ['ml', 'price', 'low', 'high', 'shops'],
               properties: {

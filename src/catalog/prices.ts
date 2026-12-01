@@ -16,9 +16,9 @@
  * at a time: between bottles a price grows with size to the power 0.55 (twice the perfume
  * costs about 1.46 times as much); towards a sample or travel size the power is nearer
  * 0.8. Scaled from every listed bottle size at once, weighted by how many shops list it
- * and how near it is, the estimate was within 16% of the real price for half the sizes
- * and within 35% for four in five. The two neighbouring sizes alone did no better, and
- * with them one shop's odd price for a size decides the whole estimate.
+ * and how near it is, the estimate was within 15% of the real price for half the sizes
+ * and within 35% for four in five. The two neighbouring sizes alone came out the same
+ * (14% and 35%), and with them one shop's odd price for a size decides the whole estimate.
  *
  * Amounts in another currency use the European Central Bank's daily reference rates
  * (one small file, read a few times a day).
@@ -170,15 +170,32 @@ function perShop(offers: Priced[]): Priced[] {
   return [...lowest.values()].sort((a, b) => a.ml - b.ml || a.price - b.price || a.shop.localeCompare(b.shop));
 }
 
-/** What each size costs across the shops, smallest size first. */
+/**
+ * Whether a size's price fits the other sizes. A size that a single shop lists, for less
+ * than any shop asks for a smaller bottle or more than any shop asks for a larger one, is
+ * most likely another product filed under this perfume (one shop's "2.5 oz" at 241 where
+ * four shops ask 265 to 386 for 1.7 oz). Only sizes that several shops list are measured
+ * against: one shop's price for one size cannot rule out another's.
+ */
+function inLine(size: SizePrice, sizes: SizePrice[]): boolean {
+  if (size.shops > 1) return true;
+  return !sizes.some((other) => other.shops > 1
+    && ((other.ml < size.ml && size.price < other.low) || (other.ml > size.ml && size.price > other.high)));
+}
+
+/**
+ * What each size costs across the shops, smallest size first. A size whose only price is
+ * out of line with the other sizes (inLine) is left out.
+ */
 export function bySize(offers: Priced[]): SizePrice[] {
-  const sizes = new Map<number, number[]>();
-  for (const offer of perShop(offers)) sizes.set(offer.ml, [...(sizes.get(offer.ml) ?? []), offer.price]);
-  return [...sizes].map(([ml, prices]) => {
-    const middle = prices.length >> 1;
-    const price = prices.length % 2 ? prices[middle] : (prices[middle - 1] + prices[middle]) / 2;
-    return { ml, price, low: prices[0], high: prices[prices.length - 1], shops: prices.length };
+  const prices = new Map<number, number[]>();
+  for (const offer of perShop(offers)) prices.set(offer.ml, [...(prices.get(offer.ml) ?? []), offer.price]);
+  const sizes = [...prices].map(([ml, asked]) => {
+    const middle = asked.length >> 1;
+    const price = asked.length % 2 ? asked[middle] : (asked[middle - 1] + asked[middle]) / 2;
+    return { ml, price, low: asked[0], high: asked[asked.length - 1], shops: asked.length };
   });
+  return sizes.filter((size) => inLine(size, sizes));
 }
 
 /** Below this many millilitres a size is a sample or a travel spray, priced unlike a bottle */
@@ -187,14 +204,21 @@ const BOTTLE_ML = 15;
 const BETWEEN_BOTTLES = 0.55;
 const WITH_SMALL = 0.8;
 
+/** A size counts as commonly sold when at least this share of the most-listed size's shops list it */
+const COMMON = 0.75;
+
 /**
- * The bottle size a perfume is usually bought in: the one most shops list (of two equally
- * listed, the one nearer 100 ml). Null when no bottle size is listed.
+ * The bottle a perfume is usually bought in: of the bottle sizes that about as many shops
+ * list as the most-listed one, the one nearest 100 ml. (The most-listed size alone would
+ * often be the smallest: for one perfume six shops listed 30 ml and five each 60, 100 and
+ * 200 ml.) Null when no bottle size is listed.
  */
 export function usualSize(sizes: SizePrice[]): number | null {
+  const bottles = sizes.filter((s) => s.ml >= BOTTLE_ML);
+  const most = Math.max(0, ...bottles.map((s) => s.shops));
   const far = (s: SizePrice) => Math.abs(Math.log(s.ml / 100));
-  const bottles = sizes.filter((s) => s.ml >= BOTTLE_ML).sort((a, b) => b.shops - a.shops || far(a) - far(b) || a.ml - b.ml);
-  return bottles[0]?.ml ?? null;
+  const common = bottles.filter((s) => s.shops >= COMMON * most).sort((a, b) => far(a) - far(b) || b.shops - a.shops || a.ml - b.ml);
+  return common[0]?.ml ?? null;
 }
 
 /**

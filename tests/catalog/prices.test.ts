@@ -133,13 +133,33 @@ describe('what a size costs', () => {
     expect(bySize([])).toEqual([]);
   });
 
-  it('the usual bottle is the one most shops list, never a sample', () => {
+  it('leaves out a size whose only price is out of line with the sizes several shops list', () => {
+    const fifty = [o('a', 50, 265), o('b', 50, 386)], hundred = [o('a', 100, 340), o('b', 100, 531)];
+    // One shop's 75 ml for less than anyone asks for 50 ml: most likely another product
+    expect(bySize([...fifty, ...hundred, o('c', 75, 241)]).map((s) => s.ml)).toEqual([50, 100]);
+    // ...or one shop's 75 ml for more than anyone asks for 100 ml
+    expect(bySize([...fifty, ...hundred, o('c', 75, 600)]).map((s) => s.ml)).toEqual([50, 100]);
+    // In line: between them, or merely dearer than the cheapest larger bottle
+    expect(bySize([...fifty, ...hundred, o('c', 75, 300)]).map((s) => s.ml)).toEqual([50, 75, 100]);
+    expect(bySize([...fifty, ...hundred, o('c', 30, 270)]).map((s) => s.ml)).toEqual([30, 50, 100]);
+    // Two shops agreeing on a price are not doubted, and one shop's size is not measured against another shop's
+    expect(bySize([...fifty, ...hundred, o('c', 75, 241), o('d', 75, 245)]).map((s) => s.ml)).toEqual([50, 75, 100]);
+    expect(bySize([o('a', 50, 165), o('b', 100, 104), o('c', 175, 125)]).map((s) => s.ml)).toEqual([50, 100, 175]);
+  });
+
+  it('the usual bottle is the commonly sold size nearest 100 ml, never a sample', () => {
     const size = (ml: number, shops: number) => ({ ml, price: ml, low: ml, high: ml, shops });
     expect(usualSize([size(2, 9), size(50, 3), size(100, 5), size(200, 1)])).toBe(100);
+    // A size few shops list is not the usual one, however near 100 ml
     expect(usualSize([size(50, 6), size(100, 2)])).toBe(50);
-    // Listed equally often: the one nearer 100 ml
+    expect(usualSize([size(50, 4), size(100, 2), size(200, 3)])).toBe(50);
+    // Listed about as often (at least three quarters as many shops): the one nearer 100 ml
+    expect(usualSize([size(30, 6), size(60, 5), size(100, 5), size(200, 5)])).toBe(100);
     expect(usualSize([size(30, 4), size(125, 4), size(200, 4)])).toBe(125);
     expect(usualSize([size(50, 2), size(200, 2)])).toBe(50);
+    expect(usualSize([size(50, 2), size(200, 3)])).toBe(200);
+    // Equally near 100 ml: the one more shops list
+    expect(usualSize([size(50, 3), size(200, 4)])).toBe(200);
     expect(usualSize([size(2, 3), size(8, 1)])).toBeNull();
     expect(usualSize([])).toBeNull();
   });
