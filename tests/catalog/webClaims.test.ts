@@ -74,3 +74,13 @@ it('does not take a matching title from one result and the price from another re
 it.each(['ebay.de', 'www.idealo.de', 'amazon.co.uk'])('rejects marketplace and comparison host %s', host => {
   expect(kept([claim(host), b])).toEqual([]);
 });
+it('counts two domains that carry one product id in their addresses as one retailer', () => {
+  // As found for Maison Alhambra Gray Ash on 2 December 2026: one shop's catalogue on two domains
+  const one = { ...claim('parfum-zentrum.de', 20.29), url: 'https://www.parfum-zentrum.de/maison-alhambra-gray-ash-eau-de-parfum-100-ml-unisex_z903408/' };
+  const two = { ...claim('parfumsetmoi.fr', 25.95), url: 'https://www.parfumsetmoi.fr/maison-alhambra-gray-ash-eau-de-parfum-unisexe-100-ml_z903408/' };
+  expect(kept([one, two])).toEqual([]);
+  // Its two prices conflict, so it counts for nothing beside a third shop either
+  expect(kept([one, two, claim('third.example', 23)])).toEqual([]);
+  // A size written into both addresses is no product id: two shops stay two
+  expect(kept([{ ...a, url: 'https://shop-a.com/sauvage-100ml' }, { ...b, url: 'https://shop-b.co.uk/sauvage-100ml' }])).toHaveLength(2);
+});

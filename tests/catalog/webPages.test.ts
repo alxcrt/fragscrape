@@ -40,6 +40,10 @@ it.each([403, 429])('rests a refusing host for a day after HTTP %s, including it
   clock.mockRestore();
   expect(calls).toHaveLength(2);
 });
+it('tells a page the shop says is gone (404, 410) from one it would not show', async () => {
+  shopClient.get = async url => { calls.push(url); return url.endsWith('/robots.txt') ? response('', 404) : response('', url.includes('/gone') ? 404 : url.includes('/removed') ? 410 : url.includes('/busy') ? 503 : 200); };
+  expect((await readPages(['https://a.example/gone', 'https://b.example/removed', 'https://c.example/busy'])).map(p => p.status)).toEqual(['gone', 'gone', 'unread']);
+});
 it('stops after a refusal of the product page without another endpoint', async () => {
   shopClient.get = async url => { calls.push(url); return response('', url.endsWith('/robots.txt') ? 404 : 403); };
   await readPages(['https://shop.example/a', 'https://shop.example/b']);
