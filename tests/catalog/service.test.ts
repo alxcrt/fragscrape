@@ -1050,10 +1050,13 @@ describe('what a perfume costs', () => {
     const foreign = () => offersPage(...['sephora.com', 'jomashop.com', 'macys.com', 'fragrancex.com'].map((shop) => offer(shop, '99.00', '100 ml', 'chanel-bleu-de-chanel-edp')));
     const id = entry('Marked');
     pages['Dior/Marked'] = [foreign(), foreign()];
-    expect(await service.prices(id, {})).toMatchObject({ complete: true, prices: { estimate: null, sizes: [] } });
+    // Not "no shop offers it": the reading failed, and is worth another try in six hours
+    const marked = await service.prices(id, {});
+    expect(marked).toMatchObject({ complete: false, prices: { estimate: null, sizes: [] } });
+    expect(marked.retryAfter).toBeGreaterThan(6 * 3600 - 10);
     expect(offersAsked()).toHaveLength(2);
-    expect(priceBook.held(id, 'us')).toMatchObject({ offers: null });
-    // ...and the page is left alone for a while
+    expect(priceBook.held(id, 'us')).toMatchObject({ offers: null, failures: 1 });
+    // ...and the page is left alone until then
     await service.prices(id, {});
     expect(offersAsked()).toHaveLength(2);
 
@@ -1067,13 +1070,30 @@ describe('what a perfume costs', () => {
   it('is not asked for again and again when the page is not an offers page', async () => {
     const id = entry('Changed');
     pages['Dior/Changed'] = '<html><body>Something else</body></html>';
-    expect(await service.prices(id, {})).toMatchObject({ complete: true, prices: { estimate: null } });
+    expect(await service.prices(id, {})).toMatchObject({ complete: false, prices: { estimate: null } });
     await service.prices(id, {});
     expect(offersAsked()).toHaveLength(1);
     // Six hours on it is tried again
     mem.prepare('UPDATE market_offers SET tried_at = ? WHERE id = ?').run(now() - 7 * 3600, id);
     pages['Dior/Changed'] = offered('Changed');
-    expect((await service.prices(id, {})).prices.estimate).toMatchObject({ price: 127.75 });
+    expect(await service.prices(id, {})).toMatchObject({ complete: true, prices: { estimate: { price: 127.75 } } });
+  });
+
+  it('is "no price" for good once the page has failed three times running, and still tried again', async () => {
+    const id = entry('Broken');
+    pages['Dior/Broken'] = '<html><body>Something else</body></html>';
+    const later = () => mem.prepare('UPDATE market_offers SET tried_at = ? WHERE id = ?').run(now() - 7 * 3600, id);
+    expect(await service.prices(id, {})).toMatchObject({ complete: false });
+    later();
+    expect(await service.prices(id, {})).toMatchObject({ complete: false });
+    later();
+    expect(await service.prices(id, {})).toMatchObject({ complete: true, prices: { estimate: null } });
+    expect(offersAsked()).toHaveLength(3);
+    // On a shelf it is "no price" then, not "still to be read" for ever
+    expect((await service.pricesOf([{ id }]))[0].pending).toBeUndefined();
+    later();
+    pages['Dior/Broken'] = offered('Broken');
+    expect(await service.prices(id, {})).toMatchObject({ complete: true, prices: { estimate: { price: 127.75 } } });
   });
 
   it('is answered at once from offers a week old, which are read again behind the answer', async () => {

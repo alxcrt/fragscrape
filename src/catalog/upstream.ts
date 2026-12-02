@@ -54,6 +54,7 @@ function curlGet(url: string, request: PageRequest = {}): Promise<PageResponse> 
   return new Promise((resolve, reject) => {
     execFile('curl', [
       '--disable', '--globoff', '--silent', '--show-error', '--compressed', '--proto', '=https', '--max-time', String(seconds),
+      '--connect-timeout', String(Math.min(CONNECT_SECONDS, seconds)),
       // IPv6 first, with IPv4 only if it cannot connect within 2 s: an address the source
       // has flagged in one family must not answer by winning a connection race
       '--happy-eyeballs-timeout-ms', '2000',
@@ -150,6 +151,13 @@ export interface UpstreamOptions {
  */
 const WAY_REST_MS = 2 * MINUTE;
 const WAY_REST_MAX_MS = 30 * MINUTE;
+/**
+ * After this many failures running (half an hour of rests: 2, 4, 8, 16 minutes) the way
+ * counts as down: it is still tried after every rest, but nobody is kept waiting for it.
+ */
+const WAY_DOWN_AFTER = 5;
+/** Reaching the other end (the source, or the proxy) may take this long; the whole request has its own limit */
+const CONNECT_SECONDS = 10;
 
 const refusedByDefault = (res: PageResponse) => res.status === 429 || res.status === 403 || (res.status === 200 && isBotCheck(res.body));
 
@@ -168,9 +176,18 @@ export class Upstream {
     rawDb().prepare('INSERT OR REPLACE INTO upstream_state (key, value) VALUES (?, ?)').run(`${this.name}:${key}`, String(value));
   }
 
-  /** The source refused us recently: no requests until the pause ends. */
+  /** The source refused us recently, or the way to it failed: no requests until the pause ends. */
   paused(): boolean {
     return Date.now() < this.state('paused_until');
+  }
+
+  /**
+   * The way to the source (a proxy) has failed so often in a row that it counts as down:
+   * what depends on it should go on without it. It is tried again after every rest, and
+   * is up again with the first request that gets through.
+   */
+  down(): boolean {
+    return !!this.options.proxy && this.state('way_failures') >= WAY_DOWN_AFTER;
   }
 
   /** Whether a request may be made now without exceeding any window. */

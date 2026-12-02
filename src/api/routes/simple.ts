@@ -145,8 +145,8 @@ const pricesQuery = z.object({
 /** GET /api/perfumes/:id/prices?ml=100&currency=EUR: what shops ask for it, per bottle size */
 router.get('/perfumes/:id/prices', validate({ params: z.object({ id: positiveIntParam('id') }), query: pricesQuery }), asyncHandler(async (req: Request, res: Response) => {
   const { ml, currency, market } = req.query as unknown as { ml?: number; currency?: string; market?: Market };
-  const { prices, complete } = await service.prices(Number(req.params.id), { ml, currency, market });
-  return sendSuccess(res, prices, 200, complete ? {} : { incomplete: true, retryAfter: PRICE_RETRY_SECONDS });
+  const { prices, complete, retryAfter } = await service.prices(Number(req.params.id), { ml, currency, market });
+  return sendSuccess(res, prices, 200, complete ? {} : { incomplete: true, retryAfter: Math.max(PRICE_RETRY_SECONDS, retryAfter ?? 0) });
 }));
 
 const pricesBody = z.object({

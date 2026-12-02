@@ -100,6 +100,18 @@ describe('GET /api/perfumes/{id}/prices', () => {
   });
 });
 
+describe('a reading that failed', () => {
+  it('is answered as not final, with the time until it is tried again', async () => {
+    const id = entry('Failed Reading');
+    priceBook.storeUnread(id, 'us');
+    const res = await get(`/api/perfumes/${id}/prices`);
+    expect(res.body).toMatchObject({ success: true, incomplete: true, data: { id, estimate: null } });
+    expect(res.body.retryAfter).toBeGreaterThan(6 * 3600 - 10);
+    expect(res.body.retryAfter).toBeLessThanOrEqual(6 * 3600);
+    expect(asked).toEqual([]);
+  });
+});
+
 describe('the market named in a request', () => {
   // eslint-disable-next-line @typescript-eslint/no-require-imports
   const service = require('../../src/catalog/service');
@@ -118,6 +130,21 @@ describe('the market named in a request', () => {
     expect(shelf).toHaveBeenLastCalledWith([{ id }], 'EUR', 'us');
     await post({ items: [{ id }] });
     expect(shelf).toHaveBeenLastCalledWith([{ id }], undefined, undefined);
+  });
+});
+
+describe('the readings that wait', () => {
+  it('are at most a thousand: a shelf beyond that is asked for again later', async () => {
+    // eslint-disable-next-line @typescript-eslint/no-require-imports
+    const service = require('../../src/catalog/service');
+    // Nothing can be read: every reading asked for stays queued
+    const fill = mem.prepare('INSERT INTO upstream_requests (source, at) VALUES (?, ?)');
+    for (let i = 0; i < 12; i++) fill.run('first', now());
+    const before = service.offersQueued();
+    const ids = Array.from({ length: 1040 }, (_, i) => entry(`Queued ${i}`));
+    for (let at = 0; at < ids.length; at += 50) await post({ items: ids.slice(at, at + 50).map((id) => ({ id })) });
+    expect(before).toBeLessThan(1000);
+    expect(service.offersQueued()).toBe(1000);
   });
 });
 

@@ -8,7 +8,7 @@ import { transport, PageResponse } from '../../src/catalog/upstream';
 import {
   sizeInMl, sizeInText, parseOffers, offersBelong, bySize, usualSize, estimate, parseRates, convert, answer,
   held, store, storeUnread, refreshRates, rates, needsRates, Offer,
-  ownOffers, givesPrice, history,
+  ownOffers, givesPrice, history, settled, takeOver, listedNow,
 } from '../../src/catalog/prices';
 import { marketOrder, marketFor, marketCurrency, MARKETS } from '../../src/catalog/markets';
 
@@ -58,8 +58,10 @@ describe('a size label', () => {
     expect(sizeInMl('0.4 oz')).toBe(12);
     // A sample is not rounded up to a bottle size: 0.1 oz is 3 ml, though 5 ml lies within what "0.1" can stand for
     expect(sizeInMl('0.1 oz')).toBe(3);
+    // Large bottles come in fifties: 17 oz is 500 ml, not 505
+    expect(['17 oz', '16.9 oz', '10 oz', '8.4 oz', '8 oz', '12 oz', '33.8 oz'].map(sizeInMl)).toEqual([500, 500, 300, 250, 240, 350, 1000]);
   });
-  it('a millilitre size one short of a round one is that round one', () => {
+  it('a millilitre size one short of a round one is that round one, on a shop\'s offer', () => {
     // A shop that prints the millilitres worked back from ounces: 2.5 oz is "74 ml", 4.2 oz "124 ml"
     expect(['74 ml', '124 ml', '59 ml', '99 ml'].map(sizeInMl)).toEqual([75, 125, 60, 100]);
     // Not below 20 ml, not two short, not a half
@@ -71,6 +73,14 @@ describe('a size label', () => {
 });
 
 describe('the size a text names', () => {
+  it('is taken as printed: millilitres on a bottle or typed by its owner are not rounded to a shop\'s sizes', () => {
+    expect(['Sauvage 24 ml', 'Le Beau 74 ml', '29 ml', 'Layton 124ml'].map(sizeInText)).toEqual([24, 74, 29, 124]);
+    // ...so two sizes that differ by one stay two, and the text names no single size
+    expect(sizeInText('24 ml + 25 ml')).toBeNull();
+    // Ounces on a label are still the round size they stand for
+    expect(sizeInText('EAU DE PARFUM 1.6 FL.OZ.')).toBe(50);
+  });
+
   const read = (...texts: string[]) => texts.map(sizeInText);
   it('is read beside the name, however the label writes it', () => {
     expect(read(
@@ -192,28 +202,43 @@ describe('which offers are the perfume\'s own bottle', () => {
       at('brasty.de', 'mancera-cedrat-boise-eau-de-parfum-unisex-120-ml', 120, 78.96),
       at('breuninger.com', null, 120, 174),
     ];
-    expect(shops(ownOffers(offers, 'Mancera Cedrat Boise'))).toEqual(['essenza-nobile.de 139', 'brasty.de 78.96', 'breuninger.com 174']);
-    expect(shops(ownOffers([at('a.com', 'jpg-le-male-elixir-125-ml'), at('b.com', 'jean-paul-gaultier-le-male-125-ml')], 'Jean Paul Gaultier Le Mâle'))).toEqual(['b.com 100']);
+    expect(shops(ownOffers(offers, { house: 'Mancera', name: 'Cedrat Boise' }))).toEqual(['essenza-nobile.de 139', 'brasty.de 78.96', 'breuninger.com 174']);
+    expect(shops(ownOffers([at('a.com', 'jpg-le-male-elixir-125-ml'), at('b.com', 'jean-paul-gaultier-le-male-125-ml')], { house: 'Jean Paul Gaultier', name: 'Le Mâle' }))).toEqual(['b.com 100']);
   });
 
   it('keeps a word that is part of the perfume\'s own name', () => {
     const offers = [at('a.com', 'jpg-le-male-elixir-125-ml'), at('b.com', 'jean-paul-gaultier-le-male-parfum-4-2-oz')];
-    expect(ownOffers(offers, 'Jean Paul Gaultier Le Mâle Elixir')).toHaveLength(2);
-    expect(ownOffers([at('a.com', 'armaf-club-de-nuit-intense-man-edt'), at('b.com', 'armaf-cdnim-105ml')], 'Armaf Club de Nuit Intense Man')).toHaveLength(2);
-    // ...also when the name writes it with an apostrophe or in one word
-    expect(ownOffers([at('a.com', 'afnan-supremacy-gift-set'), at('b.com', 'afnan-supremacy')], 'Afnan Supremacy Giftset')).toHaveLength(2);
+    expect(ownOffers(offers, { house: 'Jean Paul Gaultier', name: 'Le Mâle Elixir' })).toHaveLength(2);
+    expect(ownOffers([at('a.com', 'armaf-club-de-nuit-intense-man-edt'), at('b.com', 'armaf-cdnim-105ml')], { house: 'Armaf', name: 'Club de Nuit Intense Man' })).toHaveLength(2);
+    // ...also in the plural
+    expect(ownOffers([at('a.com', 'afnan-supremacy-gift-set'), at('b.com', 'afnan-supremacy')], { house: 'Afnan', name: 'Supremacy Gift Sets' })).toHaveLength(2);
+    // Words are compared whole: "Angel" has no "gel", "Sunset" no "set"
+    expect(shops(ownOffers([at('a.com', 'mugler-angel-shower-gel-200ml', 200, 30), at('b.com', 'mugler-angel-eau-de-parfum')], { house: 'Mugler', name: 'Angel' }))).toEqual(['b.com 100']);
+    expect(shops(ownOffers([at('a.com', 'maison-sunset-gift-set', 100, 60), at('b.com', 'maison-sunset-edp')], { house: 'Maison', name: 'Sunset' }))).toEqual(['b.com 100']);
   });
 
   it('leaves out an "intense" that only some shops\' pages carry, wherever it stands', () => {
     // "Y Eau de Parfum Intense" beside "Y": another perfume
     const y = [at('douglas.de', 'yves-saint-laurent-y-eau-de-parfum-100ml', 100, 92), at('flaconi.de', 'yves-saint-laurent-y-eau-de-parfum-intense-100-ml', 100, 108)];
-    expect(shops(ownOffers(y, 'Yves Saint Laurent Y Eau de Parfum'))).toEqual(['douglas.de 92']);
+    expect(shops(ownOffers(y, { house: 'Yves Saint Laurent', name: 'Y Eau de Parfum' }))).toEqual(['douglas.de 92']);
     // ...and the entry that is the Intense keeps them all
-    expect(ownOffers(y, 'Yves Saint Laurent Y Eau de Parfum Intense')).toHaveLength(2);
+    expect(ownOffers(y, { house: 'Yves Saint Laurent', name: 'Y Eau de Parfum Intense' })).toHaveLength(2);
     // Before the concentration as well: L'Aventure Intense is another perfume
-    expect(shops(ownOffers([at('brasty.de', 'al-haramain-l-aventure-intense-eau-de-parfum-100-ml'), at('b.de', 'al-haramain-l-aventure-eau-de-parfum')], 'Al Haramain L\'Aventure'))).toEqual(['b.de 100']);
+    expect(shops(ownOffers([at('brasty.de', 'al-haramain-l-aventure-intense-eau-de-parfum-100-ml'), at('b.de', 'al-haramain-l-aventure-eau-de-parfum')], { house: 'Al Haramain', name: 'L\'Aventure' }))).toEqual(['b.de 100']);
     // How an edition is marketed says nothing about the product
-    expect(ownOffers([at('a.com', 'amber-oud-rouge-edition-eau-de-parfum'), at('b.com', 'al-haramain-amber-oud-rouge')], 'Al Haramain Amber Oud Rouge')).toHaveLength(2);
+    expect(ownOffers([at('a.com', 'amber-oud-rouge-edition-eau-de-parfum'), at('b.com', 'al-haramain-amber-oud-rouge')], { house: 'Al Haramain', name: 'Amber Oud Rouge' })).toHaveLength(2);
+  });
+
+  it('leaves out the perfume without an edition word that its name has and most shops\' pages carry', () => {
+    // Under Dior Homme Intense, 1 December 2026: three shops' pages are Dior Homme
+    const pages = ['christian-dior-dior-homme-intense-edp-spray', 'dior-homme-intense-eau-de-parfum-spray-3.4-oz', 'products/dior/dior-homme-intense-cologne', 'dior-homme-intense-100ml'];
+    const offers = [...pages.map((page, i) => at(`s${i}.com`, page, 100, 165 + i)), at('macys.com', 'dior-homme-eau-de-toilette-spray-3.4-oz', 100, 142), at('maxaroma.com', 'fragrance/men-fragrances/christian-dior-dior-homme/pid/40097/3', 100, 135), at('douglas.de', 'de/p/3001016002', 100, 170), at('flaconi.de', null, 100, 171)];
+    const kept = shops(ownOffers(offers, { house: 'Dior', name: 'Dior Homme Intense' }));
+    expect(kept).toEqual(['s0.com 165', 's1.com 166', 's2.com 167', 's3.com 168', 'douglas.de 170', 'flaconi.de 171']);
+    // Dior Homme itself keeps its own and loses the Intense
+    expect(shops(ownOffers(offers.slice(3), { house: 'Dior', name: 'Dior Homme' }))).toEqual(['macys.com 142', 'maxaroma.com 135', 'douglas.de 170', 'flaconi.de 171']);
+    // Only when most pages that name the perfume carry the word: one page in three is no rule
+    expect(ownOffers([at('a.com', 'dior-homme-intense'), at('b.com', 'dior-homme-100ml'), at('c.com', 'dior-homme-edp')], { house: 'Dior', name: 'Dior Homme Intense' })).toHaveLength(3);
   });
 
   it('leaves out testers, refills and sets, in the shops\' languages', () => {
@@ -222,24 +247,71 @@ describe('which offers are the perfume\'s own bottle', () => {
       'christian-dior-mens-sauvage-edt-spray-3-4-oz-tester-fragrances', 'dior-mens-sauvage-eau-de-toilette-refill-10-oz', 'dior/sauvage/dior-sauvage-refill-eau-de-toilette-300ml.aspx',
       'creed-aventus-recharges-set-edp-10-ml', 'delina-travel-set-reiseset-etui-fuer-damen', 'y-cologne/Yves-Saint-Laurent/mens-Gift+Sets/gs/en_US/31302', 'dior-sauvage-nachfüllung-300-ml',
       'dior-sauvage-deodorant-spray-150ml', 'dior-sauvage-after-shave-lotion-100-ml', 'sauvage-shower-gel-200ml', 'dior-sauvage-hair-mist',
-    ]) expect(shops(ownOffers([bottle, at('b.com', page, 100, 50)], 'Dior Sauvage'))).toEqual(['a.com 100']);
+    ]) expect(shops(ownOffers([bottle, at('b.com', page, 100, 50)], { house: 'Dior', name: 'Sauvage' }))).toEqual(['a.com 100']);
     // A bottle that can be refilled is the bottle
     for (const page of ['dior-sauvage-edt-vapo-refillable-30ml.aspx', 'dior-sauvage-eau-de-toilette-nachfuellbar', 'sauvage-eau-de-toilette-rechargeable', 'tom-ford-oud-wood-eau-de-parfum-travel-spray']) {
-      expect(ownOffers([bottle, at('b.com', page)], 'Dior Sauvage')).toHaveLength(2);
+      expect(ownOffers([bottle, at('b.com', page)], { house: 'Dior', name: 'Sauvage' })).toHaveLength(2);
     }
+  });
+
+  it('leaves out what is never the bottle even when no page says otherwise', () => {
+    // The only offer with a page address is a tester; and when every one is
+    expect(ownOffers([at('jomashop.com', 'dior-sauvage-edt-tester'), at('macys.com', null)], { house: 'Dior', name: 'Sauvage' }).map((o) => o.shop)).toEqual(['macys.com']);
+    expect(ownOffers([at('a.com', 'dior-sauvage-tester'), at('b.com', 'sauvage-edt-tester-100ml')], { house: 'Dior', name: 'Sauvage' })).toEqual([]);
+    expect(ownOffers([at('a.com', 'dior-sauvage-gift-set'), at('b.com', 'sauvage-deodorant-stick')], { house: 'Dior', name: 'Sauvage' })).toEqual([]);
+    // ...unless the perfume itself is named so
+    expect(ownOffers([at('a.com', 'jo-malone-discovery-set')], { house: 'Jo Malone', name: 'Discovery Set' })).toHaveLength(1);
+  });
+
+  it('leaves out the other strength than the perfume\'s stated version', () => {
+    // Under Armaf Club de Nuit Intense Man (Parfum), 2 December 2026: four of the EU shops' pages are the eau de toilette
+    const offers = [
+      at('notino.de', 'armaf/club-de-nuit-men-intense-eau-de-toilette-fuer-herren/p-654777/', 105, 26.9),
+      at('beautycos.de', 'armaf-club-de-nuit-intense-man-edt-105-ml-1756991800', 105, 36.25),
+      at('parfumdreams.de', 'Armaf/Club-de-Nuit/Intense-Man-Parfum', 105, 44.95),
+      at('flaconi.de', 'armaf-club-de-nuit-intense-man-eau-de-parfum', 105, 46),
+      at('douglas.de', null, 105, 45),
+    ];
+    const parfum = { house: 'Armaf', name: 'Club de Nuit Intense Man', version: 'Parfum' };
+    expect(shops(ownOffers(offers, parfum))).toEqual(['parfumdreams.de 44.95', 'flaconi.de 46', 'douglas.de 45']);
+    // The eau de toilette of that name keeps its own and loses the stronger ones that say so
+    expect(shops(ownOffers(offers, { ...parfum, version: 'Eau de Toilette' }))).toEqual(['notino.de 26.9', 'beautycos.de 36.25', 'parfumdreams.de 44.95', 'douglas.de 45']);
+    // Every page that says how strong it is says the other strength: the whole list is the other product, the silent offers too
+    const allToilette = offers.filter((offer) => !['parfumdreams.de', 'flaconi.de'].includes(offer.shop));
+    expect(ownOffers(allToilette, parfum)).toEqual([]);
+    expect(ownOffers(allToilette, { ...parfum, version: 'Eau de Toilette' })).toHaveLength(3);
+    // ...which one such page alone does not show
+    expect(shops(ownOffers(allToilette.slice(1), parfum))).toEqual(['douglas.de 45']);
+    // No version stated: nothing to contradict
+    expect(ownOffers(offers, { house: parfum.house, name: parfum.name })).toHaveLength(5);
+    expect(ownOffers(offers, { house: parfum.house, name: parfum.name, version: null })).toHaveLength(5);
+  });
+
+  it('does not tell eau de parfum, parfum and extrait apart: shops write them for one another', () => {
+    const offers = [at('macys.com', 'jean-paul-gaultier-le-male-le-parfum-eau-de-parfum-spray-4.2-oz'), at('beautycos.de', 'hermes-terre-d-hermes-pure-parfum-edp-75-ml'), at('x.de', 'maison-crivelli-hibiscus-mahajad-extrait-de-parfum')];
+    for (const version of ['Parfum', 'Eau de Parfum', 'Extrait de Parfum', 'Eau de Parfum Intense']) expect(ownOffers(offers, { house: 'Whatever', name: 'Anything', version })).toHaveLength(3);
+    // A page that says both, or a bare "parfum" or "cologne" in a page address, says nothing
+    const vague = [at('a.de', 'herren-parfum/dior-sauvage'), at('fragrancex.com', 'products/dior/sauvage-cologne'), at('b.de', 'sauvage-eau-de-toilette-und-eau-de-parfum')];
+    expect(ownOffers(vague, { house: 'Dior', name: 'Sauvage', version: 'Eau de Toilette' })).toHaveLength(3);
+    expect(ownOffers(vague, { house: 'Dior', name: 'Sauvage', version: 'Eau de Parfum' })).toHaveLength(3);
+    // In the perfume's own version a bare word is its concentration
+    expect(ownOffers([at('a.de', 'chanel-no-5-eau-de-toilette')], { house: 'Chanel', name: 'N°5', version: 'Parfum' })).toEqual([]);
+    expect(ownOffers([at('a.de', 'acqua-di-parma-colonia-eau-de-parfum')], { house: 'Acqua di Parma', name: 'Colonia', version: 'Cologne' })).toEqual([]);
   });
 
   it('keeps a word that every shop\'s page carries: it belongs to the product', () => {
     // A perfume mist that the catalog names without "mist"
-    expect(ownOffers([at('macys.com', 'sol-de-janeiro-cheirosa-71-perfume-mist-8.11-oz.')], 'Sol de Janeiro Cheirosa \'71')).toHaveLength(1);
-    expect(ownOffers([at('macys.com', 'cheirosa-71-perfume-mist'), at('sephora.com', 'sol-de-janeiro-cheirosa-71-mist'), at('ulta.com', null)], 'Sol de Janeiro Cheirosa \'71')).toHaveLength(3);
+    expect(ownOffers([at('macys.com', 'sol-de-janeiro-cheirosa-71-perfume-mist-8.11-oz.')], { house: 'Sol de Janeiro', name: 'Cheirosa \'71' })).toHaveLength(1);
+    expect(ownOffers([at('macys.com', 'cheirosa-71-perfume-mist'), at('sephora.com', 'sol-de-janeiro-cheirosa-71-mist'), at('ulta.com', null)], { house: 'Sol de Janeiro', name: 'Cheirosa \'71' })).toHaveLength(3);
   });
 
   it('keeps what it cannot read', () => {
-    const offers: Offer[] = [at('a.com', null), { shop: 'b.com', ml: 100, price: 90, currency: 'EUR', link: 'not an address' }, at('c.com', 'x-%E0%A4%A-tester')];
-    // The second has no address to read and the third's cannot be decoded: read as written, it is a tester beside nothing else
-    expect(ownOffers(offers, 'Anything')).toHaveLength(3);
-    expect(ownOffers([], 'Anything')).toEqual([]);
+    const unread: Offer[] = [at('a.com', null), { shop: 'b.com', ml: 100, price: 90, currency: 'EUR', link: 'not an address' }];
+    expect(ownOffers(unread, { house: 'Anything', name: '' })).toHaveLength(2);
+    // An address that cannot be decoded is read as it is written
+    expect(ownOffers([at('c.com', 'x-%E0%A4%A-eau-de-parfum')], { house: 'Anything', name: '' })).toHaveLength(1);
+    expect(ownOffers([at('c.com', 'x-%E0%A4%A-tester')], { house: 'Anything', name: '' })).toEqual([]);
+    expect(ownOffers([], { house: 'Anything', name: '' })).toEqual([]);
   });
 });
 
@@ -454,7 +526,7 @@ describe('stored offers', () => {
   it('are fresh for a week', () => {
     expect(held(1, 'us')).toBeNull();
     store(1, offers, 'us');
-    expect(held(1, 'us')).toMatchObject({ offers, due: false });
+    expect(held(1, 'us')).toMatchObject({ offers, due: false, fresh: true, failures: 0, retryIn: 0 });
     expect(Math.abs(held(1, 'us')!.at! - now())).toBeLessThan(5);
     mem.prepare('UPDATE market_offers SET fetched_at = ? WHERE id = 1').run(now() - 6 * DAY);
     expect(held(1, 'us')!.due).toBe(false);
@@ -464,18 +536,19 @@ describe('stored offers', () => {
 
   it('an empty list is kept as "no shop offers it"', () => {
     store(2, [], 'us');
-    expect(held(2, 'us')).toMatchObject({ offers: [], due: false });
+    expect(held(2, 'us')).toMatchObject({ offers: [], due: false, fresh: true, failures: 0, retryIn: 0 });
   });
 
   it('stay when a later reading fails, which is tried again after six hours', () => {
     storeUnread(3, 'us');
-    expect(held(3, 'us')).toMatchObject({ offers: null, at: null, due: false });
+    expect(held(3, 'us')).toMatchObject({ offers: null, at: null, due: false, failures: 1 });
     mem.prepare('UPDATE market_offers SET tried_at = ? WHERE id = 3').run(now() - 7 * HOUR);
     expect(held(3, 'us')!.due).toBe(true);
     store(4, offers, 'us');
     mem.prepare('UPDATE market_offers SET fetched_at = ? WHERE id = 4').run(now() - 8 * DAY);
     storeUnread(4, 'us');
-    expect(held(4, 'us')).toMatchObject({ offers, due: false });
+    // The offers stay, a week old and with a failed reading behind them: not due again for six hours
+    expect(held(4, 'us')).toMatchObject({ offers, due: false, fresh: false, failures: 1 });
   });
 
   it('are kept per market, each read and aged by itself', () => {
@@ -484,7 +557,7 @@ describe('stored offers', () => {
     expect(held(5, 'eu')).toBeNull();
     store(5, euro, 'eu');
     expect(held(5, 'us')).toMatchObject({ offers });
-    expect(held(5, 'eu')).toMatchObject({ offers: euro, due: false });
+    expect(held(5, 'eu')).toMatchObject({ offers: euro, due: false, fresh: true, failures: 0, retryIn: 0 });
     // With no market named, they are this server's own view: the US shops
     expect(held(5, 'us')).toMatchObject({ offers });
     mem.prepare("UPDATE market_offers SET fetched_at = ? WHERE id = 5 AND market = 'eu'").run(now() - 8 * DAY);
@@ -503,7 +576,7 @@ describe('stored offers', () => {
     // Read again, and no shop lists it: the offers and the day they were seen stay, the reading is noted
     store(7, [], 'eu');
     const kept = held(7, 'eu')!;
-    expect(kept).toMatchObject({ offers, seenAt: seen, due: false });
+    expect(kept).toMatchObject({ offers, seenAt: seen, due: false, fresh: true, failures: 0, retryIn: 0 });
     expect(Math.abs(kept.at! - now())).toBeLessThan(5);
     // ...and again a week later
     store(7, [], 'eu');
@@ -523,6 +596,53 @@ describe('stored offers', () => {
     storeUnread(9, 'eu');
     store(9, [], 'eu');
     expect(held(9, 'eu')).toMatchObject({ offers: [], seenAt: null });
+  });
+});
+
+describe('whether a market has had its say', () => {
+  beforeEach(() => mem.prepare('DELETE FROM market_offers').run());
+  const offers: Offer[] = [{ shop: 'a', ml: 100, price: 140, currency: 'EUR', link: null }];
+
+  it('it has once its offers are stored, however old', () => {
+    expect(settled(held(1, 'eu'))).toBe(false);
+    store(1, offers, 'eu');
+    expect(settled(held(1, 'eu'))).toBe(true);
+    mem.prepare('UPDATE market_offers SET fetched_at = ? WHERE id = 1').run(now() - 30 * DAY);
+    expect(held(1, 'eu')).toMatchObject({ due: true, fresh: false });
+    expect(settled(held(1, 'eu'))).toBe(true);
+  });
+
+  it('"it lists nothing" holds for a week, and not beyond a reading that has failed since', () => {
+    store(2, [], 'eu');
+    expect(settled(held(2, 'eu'))).toBe(true);
+    mem.prepare('UPDATE market_offers SET fetched_at = ? WHERE id = 2').run(now() - 8 * DAY);
+    expect(settled(held(2, 'eu'))).toBe(false);
+    // Tried again and failed: not due for six hours, and still not settled
+    storeUnread(2, 'eu');
+    expect(held(2, 'eu')).toMatchObject({ offers: [], due: false, fresh: false, failures: 1 });
+    expect(settled(held(2, 'eu'))).toBe(false);
+  });
+
+  it('a page that fails is waited for, with the time until the next try, and passed over after three failures running', () => {
+    storeUnread(3, 'eu');
+    expect(held(3, 'eu')).toMatchObject({ offers: null, failures: 1, due: false });
+    expect(held(3, 'eu')!.retryIn).toBeGreaterThan(6 * HOUR - 5);
+    expect(held(3, 'eu')!.retryIn).toBeLessThanOrEqual(6 * HOUR);
+    expect(settled(held(3, 'eu'))).toBe(false);
+    storeUnread(3, 'eu');
+    expect(settled(held(3, 'eu'))).toBe(false);
+    storeUnread(3, 'eu');
+    expect(held(3, 'eu')).toMatchObject({ failures: 3 });
+    expect(settled(held(3, 'eu'))).toBe(true);
+    // Six hours on it can be tried again
+    mem.prepare('UPDATE market_offers SET tried_at = ? WHERE id = 3').run(now() - 7 * HOUR);
+    expect(held(3, 'eu')).toMatchObject({ due: true, retryIn: 0 });
+    // A reading that works starts the count again, with offers or with none
+    store(3, [], 'eu');
+    expect(held(3, 'eu')).toMatchObject({ failures: 0 });
+    storeUnread(3, 'eu');
+    store(3, offers, 'eu');
+    expect(held(3, 'eu')).toMatchObject({ failures: 0 });
   });
 });
 
@@ -558,21 +678,60 @@ describe('the price history', () => {
   });
 });
 
-describe('offers stored before there were two markets', () => {
-  it('are taken over once as this server\'s own view, the US shops, and what is there is not replaced', () => {
-    const old = JSON.stringify([{ shop: 'sephora.com', ml: 100, price: 135, currency: 'USD', link: null }]);
-    mem.prepare('DELETE FROM market_offers').run();
-    mem.prepare('DELETE FROM price_offers').run();
-    mem.prepare('INSERT INTO price_offers (id, offers, fetched_at, tried_at) VALUES (901, ?, 1000, 0), (902, ?, 2000, 0), (903, NULL, NULL, 3000), (904, ?, 4000, 0)').run(old, '[]', old);
+describe('offers stored before there were markets', () => {
+  const old = (...offers: Array<Partial<Offer>>) => JSON.stringify(offers.map((offer) => ({ shop: 'sephora.com', ml: 100, price: 135, currency: 'USD', link: null, ...offer })));
+  const sauvage = () => ({ house: 'Dior', name: 'Sauvage', version: 'Eau de Toilette' });
+  const fresh = () => { for (const table of ['market_offers', 'price_offers', 'migrations']) mem.prepare(`DELETE FROM ${table}`).run(); };
+
+  it('are taken over as the market this server read by itself, and what is there is not replaced', () => {
+    fresh();
+    mem.prepare('INSERT INTO price_offers (id, offers, fetched_at, tried_at) VALUES (901, ?, 1000000, 0), (902, ?, 2000000, 0), (903, NULL, NULL, 3000), (904, ?, 4000000, 0)').run(old({}), '[]', old({}));
     store(904, [{ shop: 'newer.com', ml: 50, price: 80, currency: 'USD', link: null }], 'us');
-    catalog.initCatalog();
-    expect(held(901, 'us')).toMatchObject({ offers: [{ shop: 'sephora.com', ml: 100, price: 135 }], at: 1000, seenAt: 1000 });
-    expect(held(902, 'us')).toMatchObject({ offers: [], at: 2000, seenAt: null });
+    expect(takeOver('us', sauvage)).toBe(4);
+    expect(held(901, 'us')).toMatchObject({ offers: [{ shop: 'sephora.com', ml: 100, price: 135 }], seenAt: 1000000 });
+    expect(held(902, 'us')).toMatchObject({ offers: [], seenAt: null });
     expect(held(903, 'us')).toMatchObject({ offers: null, at: null });
     expect(held(904, 'us')).toMatchObject({ offers: [{ shop: 'newer.com' }] });
     expect(held(901, 'eu')).toBeNull();
     // The old table is left as it was
     expect((mem.prepare('SELECT COUNT(*) AS n FROM price_offers').get() as { n: number }).n).toBe(4);
+  });
+
+  it('are put through today\'s rules, and dated so that each is read again behind its first answer', () => {
+    fresh();
+    const read = now() - HOUR;
+    mem.prepare('INSERT INTO price_offers (id, offers, fetched_at) VALUES (921, ?, ?)').run(old(
+      { shop: 'macys.com', link: 'https://www.macys.com/dior-sauvage-eau-de-toilette-spray-3.4-oz' },
+      { shop: 'jomashop.com', price: 90, link: 'https://www.jomashop.com/dior-sauvage-edt-tester' },
+      { shop: 'sephora.com', ml: 74, price: 110 },
+    ), read);
+    takeOver('us', sauvage);
+    const taken = held(921, 'us')!;
+    // The tester is gone, and "74 ml" is the 75 ml bottle
+    expect(taken.offers!.map((offer) => `${offer.shop} ${offer.ml}`)).toEqual(['macys.com 100', 'sephora.com 75']);
+    // Read by the rules of before: still the shops' prices of that day, listed, and due to be read again now
+    expect(taken).toMatchObject({ seenAt: read, due: true, fresh: false });
+    expect(listedNow(taken)).toBe(true);
+    expect(settled(taken)).toBe(true);
+    expect(answer(921, taken, {}, null, 'us')).toMatchObject({ listed: true, asOf: new Date(read * 1000).toISOString(), estimate: { ml: 100, price: 135, shops: 1 } });
+    // A perfume the catalog no longer has: taken as it is
+    fresh();
+    mem.prepare('INSERT INTO price_offers (id, offers, fetched_at) VALUES (922, ?, ?)').run(old({ link: 'https://x.com/a-tester' }), read);
+    takeOver('us', () => null);
+    expect(held(922, 'us')!.offers).toHaveLength(1);
+  });
+
+  it('are taken over once: a later start files nothing again, under whichever market', () => {
+    fresh();
+    mem.prepare('INSERT INTO price_offers (id, offers, fetched_at) VALUES (911, ?, 1000000)').run(old({}));
+    expect(takeOver('us', sauvage)).toBe(1);
+    mem.prepare('INSERT INTO price_offers (id, offers, fetched_at) VALUES (912, ?, 2000000)').run(old({}));
+    // The server has moved, and the EU is now its own market: the dollar offers of before are not the EU's
+    expect(takeOver('eu', sauvage)).toBe(0);
+    expect(takeOver('us', sauvage)).toBe(0);
+    expect(held(911, 'eu')).toBeNull();
+    expect(held(912, 'eu')).toBeNull();
+    expect(held(912, 'us')).toBeNull();
   });
 });
 
@@ -580,7 +739,7 @@ describe('the answer', () => {
   const o = (shop: string, ml: number, price: number, currency = 'USD'): Offer => ({ shop, ml, price, currency, link: `https://www.${shop}/x` });
   const offers = [o('sephora.com', 100, 135), o('jomashop.com', 100, 120.5), o('macys.com', 100, 142), o('sephora.com', 50, 99), o('jomashop.com', 2, 9.99)];
   const at = Date.UTC(2026, 11, 1, 12) / 1000;
-  const stored = { offers, at, seenAt: at, due: false };
+  const stored = { offers, at, seenAt: at, due: false, fresh: true, failures: 0, retryIn: 0 };
   const table = { day: '2026-12-01', perEuro: { EUR: 1, USD: 1.16, RON: 5.09 } };
 
   it('is in the shops\' currency, for the usual bottle, with every size and offer', () => {
@@ -626,55 +785,42 @@ describe('the answer', () => {
 
   it('says so when nothing is known', () => {
     expect(answer(7, null, {}, null)).toEqual({ id: 7, currency: null, estimate: null, sizes: [], offers: [] });
-    expect(answer(7, { offers: [], at, seenAt: null, due: false }, { currency: 'EUR', ml: 100 }, table)).toEqual({ id: 7, currency: 'EUR', estimate: null, sizes: [], offers: [] });
-    expect(answer(7, { offers: null, at: null, seenAt: null, due: false }, {}, null).estimate).toBeNull();
+    expect(answer(7, { offers: [], at, seenAt: null, due: false, fresh: true, failures: 0, retryIn: 0 }, { currency: 'EUR', ml: 100 }, table)).toEqual({ id: 7, currency: 'EUR', estimate: null, sizes: [], offers: [] });
+    expect(answer(7, { offers: null, at: null, seenAt: null, due: false, fresh: true, failures: 0, retryIn: 0 }, {}, null).estimate).toBeNull();
     // Only a sample is listed: no bottle price is made up
-    expect(answer(7, { offers: [o('jomashop.com', 2, 9.99)], at, seenAt: at, due: false }, {}, null)).toMatchObject({ estimate: null, sizes: [{ ml: 2 }] });
+    expect(answer(7, { offers: [o('jomashop.com', 2, 9.99)], at, seenAt: at, due: false, fresh: true, failures: 0, retryIn: 0 }, {}, null)).toMatchObject({ estimate: null, sizes: [{ ml: 2 }] });
   });
 
   it('says whose shops the prices are from', () => {
-    expect(answer(7, stored, {}, null, { market: 'us' })).toMatchObject({ market: 'us', listed: true });
+    expect(answer(7, stored, {}, null, 'us')).toMatchObject({ market: 'us', listed: true });
     expect(answer(7, stored, {}, null).market).toBeUndefined();
     // Nothing known: no market, and nothing said about listing
-    const none = answer(7, { offers: [], at, seenAt: null, due: false }, {}, null, { market: 'eu' });
+    const none = answer(7, { offers: [], at, seenAt: null, due: false, fresh: true, failures: 0, retryIn: 0 }, {}, null, 'eu');
     expect(none.market).toBeUndefined();
     expect(none.listed).toBeUndefined();
   });
 
   it('says when the shops no longer list it: the prices are the last ones seen, on that day', () => {
     const later = at + 40 * DAY;
-    const gone = answer(7, { offers, at: later, seenAt: at, due: false }, {}, null, { market: 'eu' });
+    const gone = answer(7, { offers, at: later, seenAt: at, due: false, fresh: true, failures: 0, retryIn: 0 }, {}, null, 'eu');
+    expect(listedNow({ offers, at: later, seenAt: at, due: false, fresh: true, failures: 0, retryIn: 0 })).toBe(false);
+    expect(listedNow(stored)).toBe(true);
     expect(gone).toMatchObject({ listed: false, asOf: '2026-12-01T12:00:00.000Z', estimate: { ml: 100, price: 135 } });
     // Listed at the last reading: the day of that reading
-    expect(answer(7, { offers, at: later, seenAt: later, due: false }, {}, null)).toMatchObject({ listed: true, asOf: new Date(later * 1000).toISOString() });
-  });
-
-  it('leaves out offers of another product, told by the perfume\'s name', () => {
-    const mixed = { offers: [
-      { shop: 'a.de', ml: 120, price: 139, currency: 'EUR', link: 'https://a.de/mancera-cedrat-boise-120ml' },
-      { shop: 'b.de', ml: 120, price: 139, currency: 'EUR', link: 'https://b.de/mancera-cedrat-boise-edp' },
-      { shop: 'c.de', ml: 120, price: 97.99, currency: 'EUR', link: 'https://c.de/mancera-intense-cedrat-boise-extrait' },
-    ], at, seenAt: at, due: false };
-    expect(answer(7, mixed, {}, null).estimate).toMatchObject({ shops: 3, low: 97.99 });
-    expect(answer(7, mixed, {}, null, { name: 'Mancera Cedrat Boise' }).estimate).toMatchObject({ shops: 2, price: 139, low: 139 });
-    expect(answer(7, mixed, {}, null, { name: 'Mancera Cedrat Boise' }).offers).toHaveLength(2);
+    expect(answer(7, { offers, at: later, seenAt: later, due: false, fresh: true, failures: 0, retryIn: 0 }, {}, null)).toMatchObject({ listed: true, asOf: new Date(later * 1000).toISOString() });
   });
 
   it('a market gives a price when the size, or else the usual bottle, can be worked out from its offers', () => {
     expect(givesPrice(stored, undefined)).toBe(true);
     expect(givesPrice(stored, 75)).toBe(true);
     expect(givesPrice(null, 100)).toBe(false);
-    expect(givesPrice({ offers: [], at, seenAt: null, due: false }, undefined)).toBe(false);
-    expect(givesPrice({ offers: null, at: null, seenAt: null, due: false }, undefined)).toBe(false);
+    expect(givesPrice({ offers: [], at, seenAt: null, due: false, fresh: true, failures: 0, retryIn: 0 }, undefined)).toBe(false);
+    expect(givesPrice({ offers: null, at: null, seenAt: null, due: false, fresh: true, failures: 0, retryIn: 0 }, undefined)).toBe(false);
     // Only a sample: no bottle, though the sample itself has a price
-    const sample = { offers: [o('jomashop.com', 2, 9.99)], at, seenAt: at, due: false };
+    const sample = { offers: [o('jomashop.com', 2, 9.99)], at, seenAt: at, due: false, fresh: true, failures: 0, retryIn: 0 };
     expect(givesPrice(sample, undefined)).toBe(false);
     expect(givesPrice(sample, 100)).toBe(false);
     expect(givesPrice(sample, 2)).toBe(true);
-    // Only another product's offers: none of the perfume's own
-    const other = { offers: [{ shop: 'a.de', ml: 100, price: 20, currency: 'EUR', link: 'https://a.de/dior-sauvage-tester' }, { shop: 'b.de', ml: 2, price: 5, currency: 'EUR', link: 'https://b.de/dior-sauvage-sample' }], at, seenAt: at, due: false };
-    expect(givesPrice(other, 100)).toBe(true);
-    expect(givesPrice(other, 100, 'Dior Sauvage')).toBe(false);
   });
 
   it('needs exchange rates only when an amount has to be converted', () => {
@@ -683,7 +829,7 @@ describe('the answer', () => {
     expect(needsRates(stored, 'EUR')).toBe(true);
     expect(needsRates(null, 'EUR')).toBe(false);
     // Shops asking in two currencies: all amounts go into the one most of them use
-    const mixed = { offers: [...offers, o('flaconi.de', 100, 100, 'EUR')], at, seenAt: at, due: false };
+    const mixed = { offers: [...offers, o('flaconi.de', 100, 100, 'EUR')], at, seenAt: at, due: false, fresh: true, failures: 0, retryIn: 0 };
     expect(needsRates(mixed, undefined)).toBe(true);
     expect(answer(7, mixed, {}, table)).toMatchObject({ currency: 'USD', estimate: { ml: 100, shops: 4, price: 127.75 } });
     // ...and an offer that cannot be converted is left out

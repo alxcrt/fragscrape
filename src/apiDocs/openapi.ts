@@ -32,7 +32,7 @@ const item = { $ref: '#/components/schemas/Perfume' };
 /** Beside `data` on a prices answer that is not final yet */
 const notYet = {
   incomplete: { type: 'boolean', description: 'Present (true) only when prices are still to be read: a missing estimate is then not "no price"' },
-  retryAfter: { type: 'integer', description: 'With `incomplete`: seconds after which the same request is worth sending again', example: 30 },
+  retryAfter: { type: 'integer', description: 'With `incomplete`: seconds after which the same request is worth sending again (seconds while something is being read; for prices up to six hours after a reading that failed)', example: 30 },
 };
 const matched = { allOf: [item, { type: 'object', properties: { confidence: { type: 'number', minimum: 0, maximum: 1, example: 0.93 } } }] };
 const matchResult = {
@@ -84,7 +84,7 @@ export const openapiSpec = {
         responses: {
           200: ok({ type: 'array', items: item }, 'Success', {
             incomplete: { type: 'boolean', description: 'Present (true) only when part of the search could not be made just now; the list may lack perfumes that exist' },
-            retryAfter: { type: 'integer', description: 'With `incomplete`: seconds after which the same request is worth sending again', example: 30 },
+            retryAfter: { type: 'integer', description: 'With `incomplete`: seconds after which the same request is worth sending again (seconds while something is being read; for prices up to six hours after a reading that failed)', example: 30 },
           }),
           ...errors,
         },
@@ -154,11 +154,11 @@ export const openapiSpec = {
       get: {
         tags: ['Prices'],
         summary: 'What a perfume costs',
-        description: 'What online shops ask for the perfume, per bottle size, and one `estimate` for the size named with `ml` (when left out: the usual bottle, the commonly sold size nearest 100 ml). A size no shop sells is worked out from the sizes they do sell (`basis: scaled`). The prices are those of one market\'s shops, EU or US: the one that fits the currency asked for (or `market`), and the other when the first has no price for the bottle; `market` in the answer says which. Stored prices answer at once and are read again when a week old; a perfume asked about for the first time is read while you wait. When `incomplete` is true the prices could not be read just now: "no price yet", not "no price"; send the same request again after `retryAfter` seconds.',
+        description: 'What online shops ask for the perfume, per bottle size, and one `estimate` for the size named with `ml` (when left out: the usual bottle, the commonly sold size nearest 100 ml). A size no shop sells is worked out from the sizes they do sell (`basis: scaled`). The prices are those of one market\'s shops, EU or US: the one that fits the currency asked for (or `market`), and the other when the first has no price for the bottle; `market` in the answer says which. While the first market is still to be read, or its page failed, the answer is `incomplete` and may carry the other market\'s price for now: do not keep that one. Stored prices answer at once and are read again when a week old; a perfume asked about for the first time is read while you wait. When `incomplete` is true the prices could not be read just now: "no price yet", not "no price"; send the same request again after `retryAfter` seconds.',
         parameters: [
           { name: 'id', in: 'path', required: true, schema: { type: 'integer', minimum: 1, example: 12 } },
           { name: 'ml', in: 'query', description: 'The bottle size the estimate is for, in millilitres. Default: the usual bottle (of the sizes most shops sell, the one nearest 100 ml)', schema: { type: 'number', minimum: 0.5, maximum: 2000, example: 100 } },
-          { name: 'currency', in: 'query', description: 'Three-letter currency code for every amount (EUR, RON, GBP, ...). It also chooses the market: USD, CAD, MXN and BRL the US shops, any other the EU shops. Default: the US shops in USD', schema: { type: 'string', example: 'EUR' } },
+          { name: 'currency', in: 'query', description: 'Three-letter currency code for every amount (EUR, RON, GBP, ...). It also chooses the market: USD, CAD, MXN and BRL the US shops, any other the EU shops. Default: USD, from the US shops first', schema: { type: 'string', example: 'EUR' } },
           { name: 'market', in: 'query', description: 'Whose shops to ask first, whatever the currency: `eu` (German and other EU online shops, euro prices with VAT) or `us` (US online shops, dollar prices before sales tax)', schema: { type: 'string', enum: ['eu', 'us'] } },
         ],
         responses: { 200: ok({ $ref: '#/components/schemas/Prices' }, 'Success', notYet), ...errors, 503: { $ref: '#/components/responses/Unavailable' } },
@@ -330,9 +330,9 @@ export const openapiSpec = {
         properties: {
           id: { type: 'integer', example: 12 },
           currency: { type: 'string', nullable: true, example: 'EUR', description: 'The currency of every amount; null only when no price is known and none was asked for' },
-          market: { type: 'string', enum: ['eu', 'us'], description: 'Whose shops the prices are from: EU online shops (euros, VAT included) or US online shops (dollars, before sales tax). Absent when no price is known' },
+          market: { type: 'string', enum: ['eu', 'us'], description: 'Whose shops the prices are from: EU online shops (euros, VAT included) or US online shops (dollars, before sales tax). Absent when no shop lists the perfume' },
           asOf: { type: 'string', format: 'date-time', description: 'When these prices were on the shops\' pages' },
-          listed: { type: 'boolean', description: 'False when the shops have stopped listing the perfume since: the prices are then the last ones seen, on `asOf`. Absent when no price is known' },
+          listed: { type: 'boolean', description: 'False when the shops have stopped listing the perfume since: the prices are then the last ones seen, on `asOf`. Absent when no shop lists the perfume' },
           rateDay: { type: 'string', format: 'date', example: '2026-12-01', description: 'The day of the exchange rate; present only when amounts were converted' },
           estimate: {
             type: 'object', nullable: true, required: ['ml', 'price', 'basis'],

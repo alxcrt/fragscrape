@@ -5,8 +5,8 @@
  * for one bottle size per offer, every size on one page. Which shops it lists depends on
  * the country that asks: read from this server they are 8 US online shops, in dollars
  * (a few without a currency sign); read from a server in Germany they are up to 18 German
- * and EU shops, in euros. These are two markets, kept apart. Measured on 29 perfumes read
- * from both (2 December 2026, 65 bottle sizes): the converted US price is between 0.54
+ * and EU shops, in euros. These are two markets, kept apart. Measured on 28 perfumes with
+ * a price in both (2 December 2026, 64 bottle sizes): the converted US price is between 0.54
  * and 2.18 times the EU price (designer perfumes far dearer in the US list, some niche
  * ones far cheaper), and 12 of 18 perfumes no US shop listed had EU offers. So a price is
  * answered from one market's shops, the one that fits the currency asked for, and from
@@ -21,11 +21,13 @@
  * - for a size no shop lists, an estimate scaled from the sizes that are listed.
  *
  * A perfume's offers page also carries what is not that perfume: the "Intense" beside it,
- * a tester, a refill, a gift set with a size on it. Measured on 1,049 offers of both
- * markets (2 December 2026): 32 of the 681 whose shop page address can be read name such
- * a product (ownOffers), and 6 of 261 sizes are another product by their price alone
- * (inLine). Each was looked at: all are rightly left out but three "intense" offers of
- * two perfumes that some shops sell under that word (see ownOffers).
+ * a tester, a refill, a gift set with a size on it, the eau de toilette under the parfum.
+ * Measured on 1,024 offers of both markets (2 December 2026): 46 are left out as another
+ * product (ownOffers), 41 by their own shop page address (of the 671 that can be read)
+ * and 5 with a list that was the other strength throughout; and 7 of 253 sizes are
+ * another product by their price alone (inLine). Each was looked at: all are rightly
+ * left out but three "intense" offers of two perfumes that some shops sell under that
+ * word, and one that cannot be told (see ownOffers).
  *
  * The scaling was measured on the offers of 30 perfumes (1 December 2026), hiding one size
  * at a time: between bottles a price grows with size to the power 0.55 (twice the perfume
@@ -42,7 +44,7 @@ import * as cheerio from 'cheerio';
 import logger from '../utils/logger';
 import { rawDb } from './catalog';
 import { Market, marketCurrency } from './markets';
-import { isOtherProductWord, normalizeText, tokenize } from './normalize';
+import { normalizeText, otherProduct, strength, tokenize } from './normalize';
 import { SourceBusyError, Upstream } from './upstream';
 
 const HOUR = 60 * 60;
@@ -81,19 +83,24 @@ const MAX_PRICE = 100000;
  * ("3.4 oz" for 100 ml) or cut off after one decimal ("1.6 oz" for 50 ml, "1.3 oz" for
  * 40 ml), and some print the millilitres worked back from that ("74 ml" for 75 ml). So an
  * ounce size is the round size its last decimal can stand for, else the round size within
- * 4%; and a millilitre size one short of a round one is that round one. Without this the
- * same bottle is two sizes ("74 ml" at one shop, "75 ml" at three).
+ * 4%; and, on a shop's offer only (`shopLabel`), a millilitre size one short of a round
+ * one is that round one. Without this the same bottle is two sizes ("74 ml" at one shop,
+ * "75 ml" at three). Millilitres printed on a bottle or typed by its owner are taken as
+ * they stand: nobody worked those back from ounces.
  */
-function millilitres(amount: number, unit: 'ml' | 'cl' | 'oz', decimals = 0): number | null {
+function millilitres(amount: number, unit: 'ml' | 'cl' | 'oz', decimals = 0, shopLabel = false): number | null {
   let ml = unit === 'cl' ? amount * 10 : amount;
   if (unit === 'oz') {
     ml = amount * ML_PER_OZ;
+    // Bottles come in fives of a millilitre. A large one printed in whole ounces is told
+    // only roughly, and is the round fifty it stands for ("17 oz" is 500 ml, not 505)
+    const step = decimals === 0 && ml >= 250 ? 50 : 5;
     // The round size inside what the printed figure can stand for when it was cut off (1.6 is 1.6 to 1.7)
-    const within = Math.ceil(ml / 5) * 5;
-    const round = Math.round(ml / 5) * 5;
+    const within = Math.ceil(ml / step) * step;
+    const round = Math.round(ml / step) * step;
     if (ml >= 10 && within < (amount + 10 ** -decimals) * ML_PER_OZ) ml = within;
     else if (ml >= 10 && Math.abs(round - ml) / ml <= ROUND_WITHIN) ml = round;
-  } else if (ml >= 20 && ml % 5 === 4) {
+  } else if (shopLabel && ml >= 20 && ml % 5 === 4) {
     ml += 1;
   }
   ml = ml < 20 ? Math.round(ml * 2) / 2 : Math.round(ml);
@@ -103,10 +110,10 @@ function millilitres(amount: number, unit: 'ml' | 'cl' | 'oz', decimals = 0): nu
 /** How many decimals a printed number has ("1.6" has one) */
 const decimalsOf = (printed: string) => printed.replace(',', '.').split('.')[1]?.length ?? 0;
 
-/** A size label in millilitres: "100 ml" is 100, "3.4 oz" is 100, "0.27 oz" is 8. Null for anything else. */
+/** A shop's size label in millilitres: "100 ml" is 100, "3.4 oz" is 100, "0.27 oz" is 8, "74 ml" is 75. Null for anything else. */
 export function sizeInMl(label: string): number | null {
   const m = label.trim().match(/^(\d+(?:[.,]\d+)?)\s*(ml|oz)$/i);
-  return m ? millilitres(parseFloat(m[1].replace(',', '.')), m[2].toLowerCase() as 'ml' | 'oz', decimalsOf(m[1])) : null;
+  return m ? millilitres(parseFloat(m[1].replace(',', '.')), m[2].toLowerCase() as 'ml' | 'oz', decimalsOf(m[1]), true) : null;
 }
 
 /**
@@ -208,34 +215,66 @@ function pageWords(link: string): string[] {
   return tokenize(page.replace(/[-_/+.]/g, ' '));
 }
 
+/** A perfume as shops sell it: its house, its name, and its version when the catalog states one ("Eau de Toilette", "Parfum") */
+export interface Sold { house: string; name: string; version?: string | null }
+
 /**
  * The offers that are this perfume's own bottle, as far as the shops' page addresses tell.
  *
  * A shop's page address spells out the product, and so says when an offer filed under a
- * perfume is something else: "…/mancera-intense-cedrat-boise-…" under Cedrat Boise, a
- * "…-tester-…", a "…-refill-…", a "…-gift-set-…" (the words: normalize.isOtherProductWord).
- * Such an offer is left out when
- *  - the word is not part of the perfume's own name (Le Mâle Elixir keeps "elixir"), and
- *  - another shop's page for the same perfume does without it. When every page that can
- *    be read carries the word, it belongs to the product (a "perfume mist" that every
- *    shop calls a mist), and nothing is left out.
- * Offers without a readable page address stay.
+ * perfume is something else (the words: normalize.otherProduct). An offer is left out when
+ * its page
+ *  - names what is never the perfume's bottle: a tester, a refill, a gift set, a
+ *    deodorant ("…-tester-…", "…-refill-…"), unless that is a word of the perfume's name;
+ *  - names another edition or form ("…/mancera-intense-cedrat-boise-…" under Cedrat
+ *    Boise), when that is no word of the perfume's own name (Le Mâle Elixir keeps
+ *    "elixir") and another shop's page for the same perfume does without it. When every
+ *    page that can be read carries the word, it belongs to the product (a "perfume mist"
+ *    that every shop calls a mist);
+ *  - names the perfume without such a word that its name has and most shops' pages
+ *    carry: "…/dior-homme-eau-de-toilette-…" under Dior Homme Intense is Dior Homme;
+ *  - states the other strength than the perfume's version: an "eau de toilette" under
+ *    the Parfum of the same name. "Eau de parfum", "parfum" and "extrait" are not told
+ *    apart: shops write them for one another. When every page that states a strength
+ *    states the other one (two or more), the whole list is the other product, and
+ *    nothing is kept, the offers without a readable address included: under Club de
+ *    Nuit Intense Man (Parfum) all four readable EU pages were the eau de toilette, and
+ *    the five unreadable ones were priced like it (27 to 36 EUR; the Parfum costs 45).
+ * Words are compared whole ("Angel" has no "gel"). Offers without a readable page
+ * address stay, and a page address that does not name the perfume at all (numbers only)
+ * is not held to carry any word.
  *
  * A few perfumes are sold as "Eau de Toilette Intense" by some shops and without the word
  * by others (Ultra Mâle). Their "intense" offers are left out too: the same wording is far
  * more often another perfume ("Y Eau de Parfum Intense" beside "Y"), a wrong product in
  * the price is worse than a shop less, and nothing on the page tells the two apart.
  */
-export function ownOffers(offers: Offer[], name: string): Offer[] {
-  const own = normalizeText(name).replace(/ /g, '');
+export function ownOffers(offers: Offer[], sold: Sold): Offer[] {
+  const house = tokenize(sold.house);
+  const name = tokenize(`${sold.name} ${sold.version ?? ''}`);
+  const own = (word: string) => [...house, ...name].some((part) => part === word || part === `${word}s`);
+  const stated = strength(tokenize(sold.version ?? '').join(' '), true);
   const pages = offers.map((offer) => {
     try { return offer.link ? pageWords(offer.link) : null; } catch { return null; }
   });
   const read = pages.filter((words): words is string[] => words !== null);
+  const strengths = read.map((words) => strength(words.join(' '))).filter((says) => says !== null);
+  if (stated && strengths.length >= 2 && strengths.every((says) => says !== stated)) return [];
+  // Pages that name the perfume (a word of its name that is not the house's), and the
+  // edition words of that name that most of them carry
+  const naming = read.filter((words) => name.some((part) => part.length >= 3 && !house.includes(part) && words.includes(part)));
+  const needed = name.filter((part) => otherProduct(part) === 'perhaps' && naming.filter((words) => words.includes(part)).length * 2 > naming.length);
   return offers.filter((_, i) => {
     const words = pages[i];
     if (!words) return true;
-    return !words.some((word) => isOtherProductWord(word) && !own.includes(word) && read.some((page) => !page.includes(word)));
+    const says = strength(words.join(' '));
+    if (stated && says && says !== stated) return false;
+    if (naming.includes(words) && needed.some((part) => !words.includes(part))) return false;
+    return !words.some((word) => {
+      if (own(word)) return false;
+      const kind = otherProduct(word);
+      return kind === 'other' || (kind === 'perhaps' && read.some((page) => !page.includes(word)));
+    });
   });
 }
 
@@ -280,7 +319,7 @@ function perShop(offers: Priced[]): Priced[] {
  * to 386 for 1.7 oz; a 150 ml refill at 81 where thirteen shops ask 89 to 97 for 100 ml;
  * a "55 ml" travel set at 235 beside the 70 ml bottle at 208. It is measured only against
  * a size that more shops list: the fewer shops' price cannot rule out the more shops'.
- * (On 261 sizes of both markets this left out 6, each of them another product.)
+ * (On 253 sizes of both markets this left out 7, each of them another product.)
  */
 function inLine(size: SizePrice, sizes: SizePrice[]): boolean {
   return !sizes.some((other) => other.shops > size.shops
@@ -440,20 +479,51 @@ export interface Held {
    * listing the perfume: the offers are then the last ones seen.
    */
   seenAt: number | null;
-  /** Whether they should be read (again) now */
+  /** Whether the last reading that worked is less than a week old */
+  fresh: boolean;
+  /** Whether they should be read (again) now: no longer fresh, and no failed reading in the last hours */
   due: boolean;
+  /** Readings that failed one after another since the last one that worked */
+  failures: number;
+  /** After a failed reading: in how many seconds it is tried again (0 when it can be now) */
+  retryIn: number;
 }
 
 export function held(id: number, market: Market): Held | null {
-  const row = rawDb().prepare('SELECT offers, seen_at, fetched_at, tried_at FROM market_offers WHERE id = ? AND market = ?').get(id, market) as
-    { offers: string | null; seen_at: number | null; fetched_at: number | null; tried_at: number } | undefined;
+  const row = rawDb().prepare('SELECT offers, seen_at, fetched_at, tried_at, failures FROM market_offers WHERE id = ? AND market = ?').get(id, market) as
+    { offers: string | null; seen_at: number | null; fetched_at: number | null; tried_at: number; failures: number } | undefined;
   if (!row) return null;
+  const retryIn = Math.max(0, OFFERS_RETRY - (now() - row.tried_at));
+  const fresh = now() - (row.fetched_at ?? 0) < OFFERS_FRESH;
   return {
     offers: row.offers ? JSON.parse(row.offers) as Offer[] : null,
     at: row.fetched_at,
     seenAt: row.seen_at,
-    due: now() - (row.fetched_at ?? 0) >= OFFERS_FRESH && now() - row.tried_at >= OFFERS_RETRY,
+    fresh,
+    due: !fresh && retryIn === 0,
+    failures: row.failures,
+    retryIn,
   };
+}
+
+/** Whether the shops listed the perfume at the last reading: false when the stored offers are the last ones seen before */
+export const listedNow = (stored: Held): boolean => !(stored.seenAt && stored.at && stored.seenAt < stored.at);
+
+/** After this many failed readings in a row a market's page is passed over as if it listed nothing (and still tried again) */
+const GIVEN_UP = 3;
+
+/**
+ * Whether a market has said what it has to say about a perfume for now: its offers are
+ * stored (also old ones, which are read again behind the answer), or a reading less than
+ * a week old found none, or its page failed so often that it is passed over. Until then
+ * an answer from another market is not final: the caller is told to ask again. (A market
+ * that listed nothing a week ago and could not be read since is not settled: "nothing"
+ * is then only what it said last week.)
+ */
+export function settled(stored: Held | null): boolean {
+  if (!stored) return false;
+  if (stored.offers?.length) return true;
+  return (stored.offers !== null && stored.fresh) || stored.failures >= GIVEN_UP;
 }
 
 /**
@@ -470,13 +540,13 @@ export function store(id: number, offers: Offer[], market: Market): void {
   if (offers.length === 0) {
     db.prepare(`
       INSERT INTO market_offers (id, market, offers, fetched_at) VALUES (?, ?, '[]', ?)
-      ON CONFLICT(id, market) DO UPDATE SET offers = COALESCE(NULLIF(offers, '[]'), '[]'), fetched_at = excluded.fetched_at
+      ON CONFLICT(id, market) DO UPDATE SET offers = COALESCE(NULLIF(offers, '[]'), '[]'), fetched_at = excluded.fetched_at, failures = 0
     `).run(id, market, at);
     return;
   }
   db.prepare(`
     INSERT INTO market_offers (id, market, offers, seen_at, fetched_at) VALUES (?, ?, ?, ?, ?)
-    ON CONFLICT(id, market) DO UPDATE SET offers = excluded.offers, seen_at = excluded.seen_at, fetched_at = excluded.fetched_at
+    ON CONFLICT(id, market) DO UPDATE SET offers = excluded.offers, seen_at = excluded.seen_at, fetched_at = excluded.fetched_at, failures = 0
   `).run(id, market, JSON.stringify(offers), at, at);
   const day = new Date(at * 1000).toISOString().slice(0, 10);
   const currency = marketCurrency(market);
@@ -489,12 +559,38 @@ export function store(id: number, offers: Offer[], market: Market): void {
   }
 }
 
-/** The offers could not be read: what is stored stays, and they are not asked for again for a while. */
+/** The offers could not be read: what is stored stays, the failure is counted, and they are not asked for again for a while. */
 export function storeUnread(id: number, market: Market): void {
   rawDb().prepare(`
-    INSERT INTO market_offers (id, market, tried_at) VALUES (?, ?, ?)
-    ON CONFLICT(id, market) DO UPDATE SET tried_at = excluded.tried_at
+    INSERT INTO market_offers (id, market, tried_at, failures) VALUES (?, ?, ?, 1)
+    ON CONFLICT(id, market) DO UPDATE SET tried_at = excluded.tried_at, failures = failures + 1
   `).run(id, market, now());
+}
+
+/**
+ * Once, at the first start with markets: the offers stored before (table `price_offers`,
+ * API 2.8 and 2.9) become those of `market`, the one this server read by itself. They
+ * were read by the rules of then, so they are put through today's (the perfume's own
+ * bottle only, sizes as they are read now) and dated a week older than they are: each
+ * answers at once and is read again behind its first answer. What is already stored for
+ * a market stays. The old table is left as it is, for the release before this one.
+ * Returns how many perfumes were taken over.
+ */
+export function takeOver(market: Market, soldAs: (id: number) => Sold | null): number {
+  const db = rawDb();
+  if (db.prepare("SELECT 1 FROM migrations WHERE name = 'offers-by-market'").get()) return 0;
+  const rows = db.prepare('SELECT id, offers, fetched_at, tried_at FROM price_offers').all() as Array<{ id: number; offers: string | null; fetched_at: number | null; tried_at: number }>;
+  const put = db.prepare('INSERT OR IGNORE INTO market_offers (id, market, offers, seen_at, fetched_at, tried_at) VALUES (?, ?, ?, ?, ?, ?)');
+  db.transaction(() => {
+    for (const row of rows) {
+      const read = row.offers ? (JSON.parse(row.offers) as Offer[]).map((offer) => ({ ...offer, ml: sizeInMl(`${offer.ml} ml`) ?? offer.ml })) : null;
+      const sold = soldAs(row.id);
+      const own = read && sold ? ownOffers(read, sold) : read;
+      put.run(row.id, market, own ? JSON.stringify(own) : null, own?.length ? row.fetched_at : null, row.fetched_at === null ? null : row.fetched_at - OFFERS_FRESH, row.tried_at);
+    }
+    db.prepare("INSERT INTO migrations (name) VALUES ('offers-by-market')").run();
+  })();
+  return rows.length;
 }
 
 /** One day's price of one size in one market, as the history keeps it */
@@ -546,9 +642,8 @@ export function needsRates(stored: Held | null, currency?: string): boolean {
  * Whether a market's stored offers give a price for `ml` (with no size: for the usual
  * bottle). When they do not, the other market is asked.
  */
-export function givesPrice(stored: Held | null, ml: number | undefined, name?: string): boolean {
-  const offers = stored?.offers ?? [];
-  const sizes = bySize(name ? ownOffers(offers, name) : offers);
+export function givesPrice(stored: Held | null, ml: number | undefined): boolean {
+  const sizes = bySize(stored?.offers ?? []);
   const size = ml ?? usualSize(sizes);
   return size !== null && estimate(sizes, size) !== null;
 }
@@ -556,18 +651,11 @@ export function givesPrice(stored: Held | null, ml: number | undefined, name?: s
 /**
  * A perfume's prices as they are answered, from one market's stored offers: in `currency`
  * (default: the one the shops ask in), with the estimate for `ml` (default: the usual
- * bottle). `from` says whose shops they are, and gives the perfume's name, by which
- * offers of another product are left out (ownOffers). Offers whose currency cannot be
- * converted are left out.
+ * bottle). `market` says whose shops they are. Offers whose currency cannot be converted
+ * are left out.
  */
-export function answer(
-  id: number,
-  stored: Held | null,
-  options: { ml?: number; currency?: string },
-  table: Rates | null,
-  from: { market?: Market; name?: string } = {},
-): Prices {
-  const offers = from.name ? ownOffers(stored?.offers ?? [], from.name) : stored?.offers ?? [];
+export function answer(id: number, stored: Held | null, options: { ml?: number; currency?: string }, table: Rates | null, market?: Market): Prices {
+  const offers = stored?.offers ?? [];
   const currency = options.currency ?? mainCurrency(offers);
   if (!currency || offers.length === 0) return { id, currency: currency ?? null, estimate: null, sizes: [], offers: [] };
   let converted = false;
@@ -588,9 +676,9 @@ export function answer(
   return {
     id,
     currency,
-    ...(from.market ? { market: from.market } : {}),
+    ...(market ? { market } : {}),
     ...(seen ? { asOf: new Date(seen * 1000).toISOString() } : {}),
-    listed: !(stored?.seenAt && stored.at && stored.seenAt < stored.at),
+    listed: !stored || listedNow(stored),
     ...(converted && table ? { rateDay: table.day } : {}),
     estimate: found ? rounded(found) : null,
     sizes: sizes.map(rounded),

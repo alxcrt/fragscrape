@@ -11,7 +11,7 @@ import swaggerUi from 'swagger-ui-express';
 import simpleRoutes, { imagesRouter } from './api/routes/simple';
 import { initCatalog, imageQueueLength } from './catalog/catalog';
 import { stopImageWorker } from './catalog/imageWorkerClient';
-import { seed as seedCatalog, priceMarkets } from './catalog/service';
+import { seed as seedCatalog, priceMarkets, offersQueued, takeOverOldOffers } from './catalog/service';
 import { start as startWorldCounts } from './catalog/stats';
 import { startRates } from './catalog/prices';
 import { openapiSpec } from './apiDocs/openapi';
@@ -69,8 +69,9 @@ app.get('/health', (_req, res) => {
       database: { status: dbOk ? 'ok' : 'error' },
       apiKeyRequired: config.api.apiKeys.length > 0,
       imageQueue: imageQueueLength(),
-      // Whose shops prices can be asked of, and whether the way to them is open just now
+      // Whose shops prices can be asked of, whether the way to them is open just now, and how many readings wait
       priceMarkets: priceMarkets(),
+      priceQueue: offersQueued(),
       apiVersion: API_VERSION,
     });
   } catch (error) {
@@ -130,6 +131,7 @@ const startServer = async () => {
 
     await database.initialize();
     initCatalog();
+    takeOverOldOffers();
     void seedCatalog();
     startWorldCounts();
     startRates();

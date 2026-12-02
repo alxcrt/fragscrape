@@ -34,13 +34,11 @@ const WORDS = {
   /** How an edition is marketed */
   marketing: ['limited', 'edition', 'collector'],
   /**
-   * What only a shop's page says: more such forms, and the perfume sold other than as its
-   * retail bottle (a tester, a refill, a set), in the languages of the shops listed
+   * What only a shop's page says, in the languages of the shops listed: the scent as a
+   * toiletry, and the perfume sold other than as its retail bottle (a tester, a refill, a set)
    */
-  shopOnly: [
-    'deo', 'shower', 'gel', 'balm', 'soap', 'cream',
-    'tester', 'refill', 'recharge', 'recharges', 'nachfullung', 'nachfuellung', 'set', 'sets', 'gift', 'coffret', 'reiseset', 'geschenkset',
-  ],
+  toiletry: ['deo', 'deodorant', 'lotion', 'aftershave', 'shower', 'gel', 'balm', 'soap', 'cream'],
+  pack: ['tester', 'refill', 'recharge', 'recharges', 'nachfullung', 'nachfuellung', 'set', 'sets', 'gift', 'coffret', 'reiseset', 'geschenkset'],
 };
 
 /** Concentration/variant words: useful to pick a variant, weak for identity. */
@@ -91,13 +89,34 @@ const CONCENTRATION_WORDS = new Set(WORDS.concentration);
  */
 export const isFlankerWord = (token: string): boolean => VARIANT_WORDS.has(token) && !CONCENTRATION_WORDS.has(token);
 
-const OTHER_PRODUCT_WORDS = new Set([...WORDS.edition, ...WORDS.form, ...WORDS.shopOnly]);
+const NEVER_THE_BOTTLE = new Set([...WORDS.toiletry, ...WORDS.pack]);
+const PERHAPS_ANOTHER = new Set([...WORDS.edition, ...WORDS.form].filter((word) => !NEVER_THE_BOTTLE.has(word)));
 /**
- * A word that, in a shop's page address, says the offer is not a bottle of the perfume it
- * is filed under: another edition, another form, a tester, a refill, a set. How an
- * edition is marketed ("limited edition") says no such thing.
+ * What a word in a shop's page address says of an offer filed under a perfume:
+ * - 'other': it is not that perfume's bottle, whatever else: a tester, a refill, a set,
+ *   a deodorant, a lotion;
+ * - 'perhaps': it may be another edition or form ("intense", "elixir", "mist"), or just
+ *   how this perfume is sold: the other shops' pages tell (prices.ownOffers);
+ * - null: it says nothing. How an edition is marketed ("limited edition") is one of these.
  */
-export const isOtherProductWord = (token: string): boolean => OTHER_PRODUCT_WORDS.has(token);
+export function otherProduct(token: string): 'other' | 'perhaps' | null {
+  return NEVER_THE_BOTTLE.has(token) ? 'other' : PERHAPS_ANOTHER.has(token) ? 'perhaps' : null;
+}
+
+/**
+ * How strong a text says the perfume is: 'light' (eau de toilette, eau de cologne) or
+ * 'strong' (eau de parfum, parfum, extrait); null when it says neither or both. Only the
+ * two are told apart: shops write "eau de parfum", "parfum" and "extrait" for one
+ * another, but an eau de toilette is another product than the parfum of the same name.
+ * `text` is normalised words ("edt" already written out, as tokenize does). A bare
+ * "parfum" or "cologne" counts only with `bare`: in a perfume's own version it is the
+ * concentration, in a shop's page address it is often just the word for perfume.
+ */
+export function strength(text: string, bare = false): 'light' | 'strong' | null {
+  const light = /\beau de (?:toilette|cologne)\b/.test(text) || (bare && /(?<!eau de )\bcologne\b/.test(text));
+  const strong = /\beau de parfum\b|\bextrait\b/.test(text) || (bare && /(?<!eau de )\bparfum\b/.test(text));
+  return light === strong ? null : light ? 'light' : 'strong';
+}
 
 export function tokenWeight(token: string): number {
   if (STOPWORDS.has(token)) return 0;

@@ -16,14 +16,14 @@ interface MarketFacts {
   alsoFirstFor: readonly string[];
 }
 
-const FACTS = {
+export type Market = 'eu' | 'us';
+
+const FACTS: Record<Market, MarketFacts> = {
   eu: { currency: 'EUR', alsoFirstFor: [] },
   us: { currency: 'USD', alsoFirstFor: ['CAD', 'MXN', 'BRL'] },
-} as const satisfies Record<string, MarketFacts>;
+};
 
-export type Market = keyof typeof FACTS;
 export const MARKETS = Object.keys(FACTS) as Market[];
-export const isMarket = (value: string): value is Market => value in FACTS;
 
 /** What a market's shops ask in */
 export const marketCurrency = (market: Market): string => FACTS[market].currency;
@@ -36,7 +36,7 @@ const OTHERWISE: Market = 'eu';
 
 /** The market whose shops a price in `currency` is asked of first. */
 export function marketFor(currency: string): Market {
-  return MARKETS.find((market) => FACTS[market].currency === currency || (FACTS[market] as MarketFacts).alsoFirstFor.includes(currency)) ?? OTHERWISE;
+  return MARKETS.find((market) => FACTS[market].currency === currency || FACTS[market].alsoFirstFor.includes(currency)) ?? OTHERWISE;
 }
 
 /**

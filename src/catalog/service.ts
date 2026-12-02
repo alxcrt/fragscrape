@@ -566,18 +566,43 @@ export async function detail(id: number, baseUrl: string): Promise<Detail> {
 
 // ---------- prices ----------
 
-/** The markets whose shop prices can be read: those there is a way to (this server's own view is always one) */
+/** The markets there is a way to (this server's own view is always one) */
 const openMarkets = (): Market[] => MARKETS.filter((market) => routeTo(market) !== null);
+/** ...and of those, the ones a price is asked of just now: not one whose way is down (upstream.down) */
+const askedMarkets = (): Market[] => openMarkets().filter((market) => !routeTo(market)!.down());
 /**
- * The markets shop prices can be asked of right now, for /health: `open`, or `resting`
- * while the way to one is paused (it refused, or the proxy to it cannot be reached).
+ * How each market's shop prices can be asked right now, for /health:
+ * - `open`: they are read as they are asked for;
+ * - `resting`: not for the moment (the source refused, the way failed a moment ago, or
+ *   this server's own perfume pages rest after fake ones): answers wait for it;
+ * - `down`: the way has failed for half an hour or more: prices are answered from the
+ *   other market until it is back, which is tried by itself.
  */
-export function priceMarkets(): Partial<Record<Market, 'open' | 'resting'>> {
-  return Object.fromEntries(openMarkets().map((market) => [market, routeTo(market)!.paused() ? 'resting' : 'open']));
+export function priceMarkets(): Partial<Record<Market, 'open' | 'resting' | 'down'>> {
+  return Object.fromEntries(openMarkets().map((market) => {
+    const way = routeTo(market)!;
+    const resting = way.paused() || (market === HOME_MARKET && Date.now() < pagesOffUntil);
+    return [market, way.down() ? 'down' : resting ? 'resting' : 'open'];
+  }));
 }
 
-/** A perfume as shops name it: house, name and version, by which another product among its offers is told */
-const shopName = (row: CatalogRow) => [row.brand, row.name, row.variant].filter(Boolean).join(' ');
+/** How many readings of shop prices wait as background work, for /health */
+export const offersQueued = (): number => offerQueue.size;
+
+/**
+ * Once, at the first start with markets: what was stored before becomes the home
+ * market's (prices.takeOver).
+ */
+export function takeOverOldOffers(): void {
+  const taken = priceBook.takeOver(HOME_MARKET, (id) => {
+    const row = catalog.getById(id);
+    return row ? soldAs(row) : null;
+  });
+  if (taken > 0) logger.info(`Shop prices of ${taken} perfumes, stored before there were markets, are now the ${HOME_MARKET} market's`);
+}
+
+/** A perfume as shops sell it: house and name, and its version, by which another product among its offers is told */
+const soldAs = (row: CatalogRow): priceBook.Sold => ({ house: row.brand, name: row.name, version: row.variant });
 const offerKey = (id: number, market: Market) => `${market}:${id}`;
 
 const offerLoads = new Map<string, Promise<void>>();
@@ -587,6 +612,8 @@ const OFFER_QUEUE_MAX = 1000;
 /** The queue looks again this long after a source could not be asked */
 const OFFER_QUEUE_RETRY_MS = 60 * 1000;
 let offersDraining = false;
+/** The one look that is due after a source could not be asked: never more than one waits */
+let offersRetry: NodeJS.Timeout | null = null;
 
 /**
  * Read what one market's shops ask for a perfume, from the first source, and store it: an
@@ -598,6 +625,9 @@ let offersDraining = false;
 async function readOffers(entry: CatalogRow, market: Market, urgency: Urgency): Promise<void> {
   const way = routeTo(market);
   if (!way) throw new Error(`no way to the ${market} shops is set`);
+  // Before anything is asked: a way that cannot be asked now costs no request (finding a
+  // perfume's page is one, from here)
+  if (!way.budgetLeft(urgency)) throw new SourceBusyError();
   // This server's own perfume pages rest after fake ones, and an offers page is one. A way
   // through another country leaves from another address. (Finding a perfume's page the
   // first time is a search, from here; searches were never answered with fakes.)
@@ -627,7 +657,7 @@ async function readOffers(entry: CatalogRow, market: Market, urgency: Urgency): 
     priceBook.storeUnread(row.id, market);
     return;
   }
-  priceBook.store(row.id, priceBook.ownOffers(offers, shopName(row)), market);
+  priceBook.store(row.id, priceBook.ownOffers(offers, soldAs(row)), market);
 }
 
 /**
@@ -653,8 +683,8 @@ function loadOffers(row: CatalogRow, market: Market, urgency: Urgency): Promise<
 
 /**
  * Read the queued offers one after another, inside the share of requests kept for
- * background work. A market whose way cannot be asked now (pace limit reached, or it is
- * resting) is left for the next look; the other market's are still read.
+ * background work. What cannot be asked now (a pace limit reached, a way resting) stays
+ * queued for the next look, a minute on; the other market's are still read.
  */
 async function drainOffers(): Promise<void> {
   if (offersDraining) return;
@@ -663,7 +693,6 @@ async function drainOffers(): Promise<void> {
   try {
     for (const key of offerQueue) {
       const [market, id] = [key.slice(0, key.indexOf(':')) as Market, Number(key.slice(key.indexOf(':') + 1))];
-      if (resting.has(market)) continue;
       const row = catalog.getById(id);
       const stored = row ? priceBook.held(id, market) : null;
       if (row && (!stored || stored.due)) {
@@ -680,7 +709,10 @@ async function drainOffers(): Promise<void> {
     logger.warn(`Reading queued offers failed: ${(err as Error).message}`);
   } finally {
     offersDraining = false;
-    if (resting.size > 0) setTimeout(() => void drainOffers(), OFFER_QUEUE_RETRY_MS).unref();
+    if (resting.size > 0 && !offersRetry) {
+      offersRetry = setTimeout(() => { offersRetry = null; void drainOffers(); }, OFFER_QUEUE_RETRY_MS);
+      offersRetry.unref();
+    }
   }
 }
 
@@ -699,16 +731,27 @@ export interface PriceOptions {
 }
 
 /**
- * What a perfume costs (prices.ts), from one market's shops: the first of the markets, in
- * the order asked for, whose shops give a price for the size; else the first that lists
- * the perfume at all. Stored offers answer at once, and are read again as background work
- * when they are old. Offers never read are read now when `wait`, otherwise as background
- * work. A later market is read only once the one before it was read and gave no price: no
- * request is spent on it while the earlier one is still to come, though what is stored of
- * it answers meanwhile. `complete` is false while offers are still to be read: the answer
- * is then not the last word, and worth asking for again shortly.
+ * What a perfume costs (prices.ts), from one market's shops. Of the markets in the order
+ * asked for (markets.marketOrder): the first whose shops list the perfume now with a
+ * price for the size; else the first with such a price last seen (the shops list it no
+ * longer); else the first that lists it at all. With no currency named the answer is in
+ * the currency of the first market asked, whichever answers.
+ *
+ * A market answers once it is settled (prices.settled): its offers are stored (old ones
+ * answer at once and are read again behind the answer), or a reading less than a week
+ * old found none, or its page failed too often to wait for. One that is not settled is
+ * read now when `wait`, otherwise as background work. A later market is read only once
+ * every market before it is settled: no request is spent on it meanwhile, though what is
+ * stored of it answers.
+ *
+ * `complete` is false while a market that could still change the answer is not settled:
+ * the answer is then not the last word (the price may be another market's, or none), and
+ * worth asking for again, in `retryAfter` seconds when that is known. So a price from the
+ * second market is final only when the first has really been asked. A market whose way
+ * is down (half an hour of failures) is left out: nobody waits for it, its offers are
+ * read when it is back, and the answer says whose shops it is from.
  */
-export async function prices(id: number, options: PriceOptions, wait = true): Promise<{ prices: priceBook.Prices; complete: boolean }> {
+export async function prices(id: number, options: PriceOptions, wait = true): Promise<{ prices: priceBook.Prices; complete: boolean; retryAfter?: number }> {
   const row = catalog.getById(id);
   if (!row) throw new NotFoundError(`Perfume ${id}`);
   // A currency is checked against the exchange rates, which are read now if they never were
@@ -717,38 +760,54 @@ export async function prices(id: number, options: PriceOptions, wait = true): Pr
   if (options.currency && supported && !(options.currency in supported)) {
     throw new ValidationError(`currency: not one of ${Object.keys(supported).sort().join(', ')}`);
   }
-  const name = shopName(row);
-  let complete = true;
-  let earlierToCome = false;
-  let from: { market: Market; stored: priceBook.Held } | null = null;
-  for (const market of marketOrder(options.market, options.currency, openMarkets(), HOME_MARKET)) {
+  const asked = askedMarkets();
+  // What a market that is down lists is read as soon as its way is back
+  for (const market of openMarkets()) if (!asked.includes(market)) queueOffers(id, market);
+  const order = marketOrder(options.market, options.currency, asked, HOME_MARKET);
+  type Pick = { market: Market; stored: priceBook.Held };
+  let toCome = false;
+  let retryAfter: number | undefined;
+  let listed: Pick | null = null, lastSeen: Pick | null = null, withoutPrice: Pick | null = null;
+  for (const market of order) {
     let stored = priceBook.held(id, market);
-    if (stored?.offers) {
+    let read = true;
+    if (stored?.offers?.length) {
       if (stored.due) queueOffers(id, market);
-    } else if ((!stored || stored.due) && !earlierToCome) {
+    } else if ((!stored || stored.due) && !toCome) {
       if (wait) {
-        await loadOffers(row, market, 'waiting').catch(() => { complete = false; earlierToCome = true; });
+        await loadOffers(row, market, 'waiting').catch(() => { read = false; });
         stored = priceBook.held(id, market);
       } else {
         queueOffers(id, market);
-        complete = false;
-        earlierToCome = true;
+        read = false;
       }
     }
-    if (!stored?.offers?.length) continue;
-    if (priceBook.givesPrice(stored, options.ml, name)) {
-      from = { market, stored };
-      break;
+    if (!read || !priceBook.settled(stored)) {
+      toCome = true;
+      // A reading that failed is tried again after a while: asking sooner changes nothing
+      if (read && stored?.retryIn) retryAfter = Math.min(retryAfter ?? Infinity, stored.retryIn);
     }
-    from ??= { market, stored };
+    if (!stored?.offers?.length) continue;
+    if (!priceBook.givesPrice(stored, options.ml)) {
+      withoutPrice ??= { market, stored };
+    } else if (priceBook.listedNow(stored)) {
+      listed = { market, stored };
+      break;
+    } else {
+      lastSeen ??= { market, stored };
+    }
   }
+  const from = listed ?? lastSeen ?? withoutPrice;
   const stored = from?.stored ?? null;
-  if (priceBook.needsRates(stored, options.currency) && !priceBook.rates()) await priceBook.refreshRates();
+  // No currency named: that of the first market asked, whichever answers (a caller from
+  // before there were markets reads dollars, and must not be handed euros as such)
+  const currency = options.currency ?? (from ? marketCurrency(order[0]) : undefined);
+  if (priceBook.needsRates(stored, currency) && !priceBook.rates()) await priceBook.refreshRates();
   const table = priceBook.rates();
-  if (options.currency && !table && priceBook.needsRates(stored, options.currency)) {
+  if (options.currency && !table && priceBook.needsRates(stored, currency)) {
     throw new SourceBusyError('Exchange rates cannot be read right now; try again later, or leave out `currency`');
   }
-  return { prices: priceBook.answer(id, stored, options, table, { market: from?.market, name }), complete };
+  return { prices: priceBook.answer(id, stored, { ml: options.ml, currency }, table, from?.market), complete: !toCome, ...(toCome && retryAfter ? { retryAfter } : {}) };
 }
 
 /**

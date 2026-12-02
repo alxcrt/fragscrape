@@ -36,6 +36,7 @@ beforeAll(() => {
   mem.exec("CREATE TABLE price_offers (id INTEGER PRIMARY KEY, offers TEXT, fetched_at INTEGER, tried_at INTEGER NOT NULL DEFAULT 0)");
   mem.prepare('INSERT INTO price_offers (id, offers, fetched_at) VALUES (777, ?, 1000)').run(JSON.stringify([{ shop: 'douglas.de', ml: 100, price: 90, currency: 'EUR', link: null }]));
   catalog.initCatalog();
+  service.takeOverOldOffers();
   transport.noGap = true;
 });
 beforeEach(() => {
