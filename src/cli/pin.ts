@@ -6,8 +6,13 @@
  *   node dist/cli/pin.js file <id> [origin] < cutout.png
  *   node dist/cli/pin.js unpin <id>...     back to the pipeline's cut-out
  *   node dist/cli/pin.js list
+ *   node dist/cli/pin.js photo <id> first|second|auto
+ *                                          which source's photo the pipeline cuts out
  *
- * Look at a picture before pinning it: nothing here judges whether it is whole.
+ * Look at a picture before pinning it: nothing here judges whether it is whole. `photo`
+ * is for a perfume whose two photos show different things (a travel spray, a box, another
+ * edition) where the rules choose the wrong one: the pipeline renders the chosen photo
+ * when the image is next asked for, and keeps the choice until `auto` hands it back.
  */
 import database from '../database/database';
 import * as catalog from '../catalog/catalog';
@@ -62,10 +67,18 @@ async function main(): Promise<number> {
     say(`${id}: pinned, ${pinned.width}x${pinned.height}, ${pinned.bytes.xl} bytes at the largest size`);
   } else if (command === 'unpin') {
     for (const id of ids(args)) say(`${id}: ${unpinCutout(id) ? 'unpinned; the pipeline renders it again when the image is next asked for' : 'was not pinned'}`);
+  } else if (command === 'photo') {
+    const [id] = ids(args.slice(0, 1));
+    const which = args[1];
+    if (which !== 'first' && which !== 'second' && which !== 'auto') throw new Error('Say first, second or auto');
+    if (!second.choosePhotoByHand(id, which === 'auto' ? null : which === 'second')) throw new Error(`${id}: no page at the second source is linked, so there is no choice to make`);
+    if (catalog.getImageMeta(id)?.pinned) say(`${id}: its cut-out is pinned, so the choice counts only once it is unpinned`);
+    else catalog.enqueueImageJob(id, 0);
+    say(`${id}: ${which === 'auto' ? 'the rules choose the photo again' : `cut out from the ${which} source's photo`}; rendered when the image is next asked for`);
   } else if (command === 'list') {
     for (const row of catalog.pinnedImages()) say(`${row.id}\t${row.pinned}\t${row.renderedAt}\t${row.brand} ${row.name}`);
   } else {
-    say('Usage: pin.js second <id>... | file <id> [origin] < cutout.png | unpin <id>... | list');
+    say('Usage: pin.js second <id>... | file <id> [origin] < cutout.png | unpin <id>... | list | photo <id> first|second|auto');
     return 2;
   }
   return failed ? 1 : 0;

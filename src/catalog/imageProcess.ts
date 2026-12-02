@@ -229,6 +229,13 @@ export interface PhotoStats {
   product: number;
   /** Share of the product's bounding box covered by its silhouette (outline and everything inside it) */
   solid: number;
+  /** Width over height of the product's bounding box */
+  aspect: number;
+  /**
+   * Share of the photo's edge that is its background colour: about 1 for a product on a
+   * studio background, low for a scene or for a product that runs off the photo
+   */
+  plain: number;
 }
 
 const STATS_SIZE = 256;
@@ -250,7 +257,11 @@ export async function photoStats(image: Buffer): Promise<PhotoStats | null> {
   const add = (p: number) => { for (let c = 0; c < 3; c++) border[c].push(data[p * 3 + c]); };
   for (let x = 0; x < w; x++) { add(x); add((h - 1) * w + x); }
   for (let y = 1; y < h - 1; y++) { add(y * w); add(y * w + w - 1); }
-  const bg = border.map((v) => v.sort((a, b) => a - b)[v.length >> 1]);
+  const bg = border.map((v) => [...v].sort((a, b) => a - b)[v.length >> 1]);
+  const close = (c: number) => Math.abs(border[0][c] - bg[0]) <= STATS_TOLERANCE
+    && Math.abs(border[1][c] - bg[1]) <= STATS_TOLERANCE && Math.abs(border[2][c] - bg[2]) <= STATS_TOLERANCE;
+  let plain = 0;
+  for (let c = 0; c < border[0].length; c++) if (close(c)) plain++;
   const isBackground = (p: number) => Math.max(
     Math.abs(data[p * 3] - bg[0]), Math.abs(data[p * 3 + 1] - bg[1]), Math.abs(data[p * 3 + 2] - bg[2]),
   ) <= STATS_TOLERANCE;
@@ -280,21 +291,75 @@ export async function photoStats(image: Buffer): Promise<PhotoStats | null> {
   if (maxX < 0) return null;
   const boxW = maxX - minX + 1, boxH = maxY - minY + 1;
   const scale = Math.max(meta.width, meta.height) / Math.max(w, h);
-  return { product: Math.round(Math.max(boxW, boxH) * scale), solid: area / (boxW * boxH) };
+  return {
+    product: Math.round(Math.max(boxW, boxH) * scale),
+    solid: area / (boxW * boxH),
+    aspect: boxW / boxH,
+    plain: plain / border[0].length,
+  };
 }
+
+/**
+ * A second photo whose product is this much wider, for its height, than the first's shows
+ * more than the bottle: its box beside or behind it, a second bottle, a stand. Measured on
+ * the 863 pairs where the second photo had been chosen (2 December 2026): each of the ten
+ * second photos with a box or a tin was at 1.43 or more; photos of the same bottle alone
+ * with a soft shadow beside it reach 1.38, so a few of those keep the first photo too.
+ */
+const WIDER = 1.3;
+/**
+ * Below this share of a plain edge a photo is not a studio shot (a scene, a shelf, a
+ * backdrop with a horizon, a product running off the photo). First-source photos, cropped
+ * tight around the bottle, measure 0.74 or more in 99 cases of 100 (the lowest 0.65), so
+ * the second photo need only be as plain as the first one is.
+ */
+const PLAIN = 0.8;
 
 /**
  * Whether the second source's photo should replace the first one's.
  * Most pairs are the same manufacturer photo at different sizes, so the first photo
- * stays unless the second is clearly better:
+ * stays unless the second shows the same lone bottle on a studio background (its product
+ * no wider for its height than the first's, by more than WIDER; its edge plain) and is
+ * clearly better:
  * - much sharper (the product is at least 1.5x larger, counting only pixels the largest
  *   output size can show) and not washed out compared with the first; or
  * - the first is washed out (its silhouette is under 3/4 of the second's) and the second
  *   is not noticeably smaller.
+ * Without these checks a photo of the bottle in front of its box won: the box made the
+ * "product" larger and more solid.
  */
 export function secondPhotoIsBetter(first: PhotoStats, second: PhotoStats, maxOutput: number): boolean {
+  if (second.aspect > first.aspect * WIDER) return false;
+  if (second.plain < Math.min(PLAIN, first.plain)) return false;
   const shown = (s: PhotoStats) => Math.min(s.product, maxOutput);
   const sharper = shown(second) / Math.max(1, shown(first));
   if (sharper >= 1.5 && second.solid >= 0.8 * first.solid) return true;
   return first.solid < 0.75 * second.solid && sharper >= 0.85;
+}
+
+/**
+ * The second source's "image coming soon" graphic, which it serves as the photo of some
+ * perfumes it has no photo of yet: a grey bottle outline on light grey. Kept as its grey
+ * thumbnail (PLACEHOLDER_SIZE), taken from the graphic on 2 December 2026.
+ */
+const PLACEHOLDER = Buffer.from(
+  '7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u/x8e/u7u7u7u7u7u7u7u/p4uLp7+7u7u7u7u7u7u3xysHCyvHt7u7u7u7u7u7t8sm9vcny7e7u7u7u7u7u7uzLu7vL6+7u7u7u7u7u7fDnvb+/veXw7e7u7u7u7vHv2sbHx8bZ7/Hu7u7u7u7cwbOzsrKzs8Db7u7u7vDktLK2sre4sraytOTw7u7w47a2tNf29te0tbbj8O7u8OS3sc3+/v//zrG35PDu7vDlt6/g8M3d6+Gwt+Xw7u7w5rew1P/evObar7fm8O7u8Oa3tLfm/+3it7S35vDu7u/nt7W1tMHDtbS1t+fv7u7v6LeytLSxsLO0srfo7+7u7+i5xMTBxMbBxMS76O/u7u/puLm5uLq5ubm5uenv7u7v67ays7Ozs7Ozsrbr7+7u7u/OuLq6urq6urnO7+7u7u7u7+zs7Ozs7Ozs7+7u7u7u7u7v7+/v7+/v7+7u7u7u7u7u7u7u7u7u7u7u7u7u',
+  'base64',
+);
+const PLACEHOLDER_SIZE = { width: 16, height: 24 };
+/**
+ * Mean grey difference to that thumbnail up to which a photo is the graphic. Copies of it
+ * shrunk, recompressed or cropped by a few per cent measure 1.7 to 3.1; of 1,726 real
+ * photos of both sources the nearest measured 17.
+ */
+const PLACEHOLDER_DIFFERENCE = 6;
+
+/** Whether a photo is the second source's "image coming soon" graphic: no photo at all. */
+export async function isPlaceholder(image: Buffer): Promise<boolean> {
+  const { data } = await sharp(image).flatten({ background: '#ffffff' }).greyscale()
+    .resize(PLACEHOLDER_SIZE.width, PLACEHOLDER_SIZE.height, { fit: 'fill' }).raw().toBuffer({ resolveWithObject: true });
+  if (data.length !== PLACEHOLDER.length) return false;
+  let difference = 0;
+  for (let i = 0; i < data.length; i++) difference += Math.abs(data[i] - PLACEHOLDER[i]);
+  return difference / data.length <= PLACEHOLDER_DIFFERENCE;
 }

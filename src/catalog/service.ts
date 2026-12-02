@@ -7,7 +7,7 @@ import parfumoScraper from '../scrapers/parfumoScraper';
 import { NotFoundError, ValidationError } from '../api/middleware/errorHandler';
 import type { Perfume } from '../types';
 import * as catalog from './catalog';
-import { whiteBorderRatio, refineMatte, withAlpha, photoStats, secondPhotoIsBetter } from './imageProcess';
+import { whiteBorderRatio, refineMatte, withAlpha, photoStats, secondPhotoIsBetter, isPlaceholder } from './imageProcess';
 import { IMAGE_SIZES, ImageSize, aspectOf, encode, opaqueBounds } from './cutout';
 import { STALE_MODEL } from './pinned';
 import * as second from './second';
@@ -1014,18 +1014,23 @@ async function pickPhoto(row: CatalogRow): Promise<Original | null> {
     const body = await download(imageUrl(row.image, 1200));
     return body ? { body, source: 'first' } : null;
   };
+  // The second source's "image coming soon" graphic is no photo: as if none downloaded
+  const secondPhoto = async (sid: number): Promise<Buffer | null> => {
+    const body = await download(second.photoUrl(sid));
+    return body && !(await isPlaceholder(body).catch(() => false)) ? body : null;
+  };
   let link = second.linked(row.id);
   // Link now when the brand listing is already stored (no request to the source needed)
   if (link === undefined && !second.linkNeedsRequest(row)) link = await second.link(row, 'background').catch(() => undefined);
   if (!link) return first();
   if (link.photo === false) return first();
   if (link.photo === true) {
-    const body = await download(second.photoUrl(link.sid));
+    const body = await secondPhoto(link.sid);
     if (body) return { body, source: 'second' };
     second.setPhotoChoice(row.id, null);
     return first();
   }
-  const [a, b] = await Promise.all([first(), download(second.photoUrl(link.sid))]);
+  const [a, b] = await Promise.all([first(), secondPhoto(link.sid)]);
   if (!a || !b) {
     second.setPhotoChoice(row.id, null);
     return a ?? (b ? { body: b, source: 'second' } : null);
@@ -1366,6 +1371,19 @@ function migrateInt8Renders(): void {
   if (done) logger.info('Queued INT8 cut-outs for a full-precision re-render');
 }
 
+/**
+ * One-time (2 December 2026): the second photo used to win when its "product" was larger,
+ * and a photo of the bottle in front of its box, or in a scene, was larger. The choices
+ * for the second photo are made again under the rule that it must show the same lone
+ * bottle (secondPhotoIsBetter); the enrichment does that in the background, most popular
+ * first, and queues a new cut-out for each perfume whose choice changes.
+ */
+function redoSecondPhotoChoices(): void {
+  let reopened = 0;
+  catalog.runOnce('2026-12-02-second-photo-same-bottle', () => { reopened = second.reopenSecondPhotoChoices(); });
+  if (reopened) logger.info(`Choosing again between the photos of ${reopened} perfumes`);
+}
+
 const RECHECK_GAP_MS = 700;
 /** Before what could not be checked is tried once more at the end of a pass */
 const RECHECK_RETRY_MS = 60 * 1000;
@@ -1528,6 +1546,7 @@ export function byIds(ids: number[]): CatalogRow[] {
 /** Fill an empty catalog with the most popular perfumes, slowly, in the background. */
 export async function seed(): Promise<void> {
   if (modelId() === 'bria') migrateInt8Renders();
+  redoSecondPhotoChoices();
   await backfillImageMeta().catch((err) => logger.warn(`Image bounds backfill failed: ${(err as Error).message}`));
   await backfillImageAspect().catch((err) => logger.warn(`Image proportions backfill failed: ${(err as Error).message}`));
   if (!maskNeedsRefine()) await purgeUncutImages().catch((err) => logger.warn(`Image cleanup failed: ${(err as Error).message}`));

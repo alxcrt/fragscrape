@@ -1,5 +1,5 @@
 import sharp from 'sharp';
-import { photoStats, refineMatte, secondPhotoIsBetter, whiteBorderRatio, withAlpha } from '../../src/catalog/imageProcess';
+import { isPlaceholder, photoStats, refineMatte, secondPhotoIsBetter, whiteBorderRatio, withAlpha } from '../../src/catalog/imageProcess';
 
 /** 20x20 white image with a red 10x10 square holding a white 4x4 centre (like a label). */
 function bottle(): Buffer {
@@ -131,6 +131,78 @@ describe('photoStats and secondPhotoIsBetter', () => {
     expect(secondPhotoIsBetter(small, large, 1440)).toBe(true);
     expect(secondPhotoIsBetter(large, small, 1440)).toBe(false);
     // Both already exceed the largest output: nothing to gain
-    expect(secondPhotoIsBetter({ product: 2000, solid: 0.8 }, { product: 6000, solid: 0.8 }, 1440)).toBe(false);
+    const big = { solid: 0.8, aspect: 0.5, plain: 1 };
+    expect(secondPhotoIsBetter({ product: 2000, ...big }, { product: 6000, ...big }, 1440)).toBe(false);
+  });
+
+  /** The same bottle, smaller, in front of its box: a white box with a grey outline and lettering. */
+  async function boxed(size: number): Promise<Buffer> {
+    const s = size / 100;
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}"><rect width="100%" height="100%" fill="#ffffff"/>
+      <rect x="${30 * s}" y="${8 * s}" width="${50 * s}" height="${80 * s}" fill="#fbfbfb" stroke="#8a8a8a" stroke-width="${0.8 * s}"/>
+      <rect x="${48 * s}" y="${14 * s}" width="${24 * s}" height="${5 * s}" fill="#333"/>
+      <rect x="${22 * s}" y="${38 * s}" width="${26 * s}" height="${52 * s}" fill="#ffffff" stroke="#9a9a9a" stroke-width="${1.2 * s}"/>
+      <rect x="${30 * s}" y="${28 * s}" width="${10 * s}" height="${10 * s}" fill="#222"/>
+      <rect x="${25 * s}" y="${55 * s}" width="${20 * s}" height="${14 * s}" fill="#444"/></svg>`;
+    return sharp(Buffer.from(svg)).jpeg({ quality: 90 }).toBuffer();
+  }
+  it('measures the shape of the product and whether the photo is a studio shot', async () => {
+    const lone = await stats(800, true);
+    expect(lone.aspect).toBeGreaterThan(0.5);
+    expect(lone.aspect).toBeLessThan(0.6);
+    expect(lone.plain).toBe(1);
+    const inBox = (await photoStats(await boxed(800)))!;
+    expect(inBox.aspect).toBeGreaterThan(0.7);
+    // On a table in front of a wall: much of the photo's edge is not one background colour
+    const scene = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="800" height="800"><rect width="100%" height="100%" fill="#f2f0ec"/>
+      <rect y="520" width="800" height="280" fill="#7a6552"/><rect x="330" y="200" width="140" height="380" fill="#c9a650"/></svg>`);
+    expect((await photoStats(await sharp(scene).jpeg().toBuffer()))!.plain).toBeLessThan(0.8);
+  });
+  it('keeps the first photo when the second shows the bottle in front of its box, however large', async () => {
+    const first = await stats(500, true);
+    const inBox = (await photoStats(await boxed(2400)))!;
+    // Larger and more solid by the old measure: the box made the "product"
+    expect(inBox.product).toBeGreaterThan(1.5 * first.product);
+    expect(secondPhotoIsBetter(first, inBox, 1440)).toBe(false);
+    // The same bottle alone, as large, still wins
+    expect(secondPhotoIsBetter(first, await stats(2400, true), 1440)).toBe(true);
+  });
+  it('keeps the first photo when the second is not a studio shot', () => {
+    const first = { product: 700, solid: 0.85, aspect: 0.45, plain: 0.88 };
+    expect(secondPhotoIsBetter(first, { product: 2000, solid: 0.85, aspect: 0.45, plain: 0.6 }, 1440)).toBe(false);
+    expect(secondPhotoIsBetter(first, { product: 2000, solid: 0.85, aspect: 0.45, plain: 0.95 }, 1440)).toBe(true);
+    // Neither is a studio shot: the plainer of the two may still win
+    expect(secondPhotoIsBetter({ ...first, plain: 0.5 }, { product: 2000, solid: 0.85, aspect: 0.45, plain: 0.6 }, 1440)).toBe(true);
+  });
+  it('lets a narrower second photo through: the first may be the one with the box', () => {
+    const first = { product: 700, solid: 0.9, aspect: 0.8, plain: 0.9 };
+    expect(secondPhotoIsBetter(first, { product: 2000, solid: 0.85, aspect: 0.45, plain: 1 }, 1440)).toBe(true);
+  });
+});
+
+describe('isPlaceholder', () => {
+  /**
+   * A drawing of the second source's "image coming soon" graphic (1024 x 1536): a grey bottle
+   * on light grey with a white disc in its middle and a line of white capitals below.
+   */
+  function comingSoon(): Buffer {
+    const grey = '#b3b3b3';
+    return Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1536"><rect width="100%" height="100%" fill="#eeeeee"/>
+      <rect x="409" y="183" width="207" height="170" rx="10" fill="${grey}"/><circle cx="512" cy="256" r="22" fill="none" stroke="#ffffff" stroke-width="14"/>
+      <rect x="374" y="367" width="277" height="84" rx="8" fill="${grey}"/>
+      <path d="M384 474 L640 474 L830 570 Q843 580 843 600 L834 1290 Q830 1340 770 1340 L254 1340 Q194 1340 190 1290 L181 600 Q181 580 194 570 Z" fill="${grey}"/>
+      <circle cx="512" cy="806" r="166" fill="#ffffff"/>
+      <text x="512" y="1150" font-family="Arial, Helvetica, sans-serif" font-weight="bold" font-size="56" fill="#ffffff" text-anchor="middle">IMAGE COMING SOON</text></svg>`);
+  }
+  it('recognises the graphic, also shrunk and recompressed', async () => {
+    const png = await sharp(comingSoon()).png().toBuffer();
+    expect(await isPlaceholder(png)).toBe(true);
+    expect(await isPlaceholder(await sharp(png).resize(300).jpeg({ quality: 60 }).toBuffer())).toBe(true);
+  });
+  it('takes a bottle photo, or a plain grey picture, for what it is', async () => {
+    const bottle = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="600" height="900"><rect width="100%" height="100%" fill="#ffffff"/>
+      <rect x="250" y="120" width="100" height="120" fill="#222"/><rect x="150" y="240" width="300" height="560" rx="30" fill="#c9a650"/></svg>`);
+    expect(await isPlaceholder(await sharp(bottle).jpeg().toBuffer())).toBe(false);
+    expect(await isPlaceholder(await sharp({ create: { width: 400, height: 600, channels: 3, background: '#eeeeee' } }).png().toBuffer())).toBe(false);
   });
 });
