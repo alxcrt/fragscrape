@@ -595,6 +595,11 @@ export function forgetQueuedOffers(): void {
   searchQueue.clear();
 }
 
+/** Resolves once no queued reading or search is being made (readings.idle) */
+export async function offersIdle(): Promise<void> {
+  await Promise.all([offerQueue.idle(), searchQueue.idle()]);
+}
+
 /** How many readings of prices wait as background work (shop lists and web searches), for /health */
 export const offersQueued = (): number => offerQueue.size() + searchQueue.size();
 
@@ -859,11 +864,13 @@ export async function prices(id: number, options: PriceOptions, wait = true): Pr
     // may yet give the price), and it is never waited for. While one can be made within
     // minutes, the answer is not final.
     if (!toCome) {
-      if (!found || found.due) searchQueue.add(id, market);
+      const before = !found || found.due ? searchQueue.add(id, market) : null;
       const wait = Math.max(found?.retryIn ?? 0, webPrices.waitFor());
-      if (!priceBook.settled(found) && wait <= SEARCH_PATIENCE) {
+      // "Not final" promises that asking again soon is worth it: only for a search that is
+      // in the line, with no more before it than can be made in ten minutes
+      if (!priceBook.settled(found) && before !== null && before < webPrices.PER_TEN_MINUTES && wait <= SEARCH_PATIENCE) {
         toCome = true;
-        retryAfter = wait || SEARCH_SOON;
+        retryAfter = Math.max(wait, SEARCH_SOON * (before + 1));
       }
     }
   }

@@ -39,6 +39,8 @@ afterAll(async () => {
   transport.noGap = false;
   await new Promise((resolve) => server.close(resolve));
 });
+// No reading of one test lands in the next
+afterEach(() => require('../../src/catalog/service').offersIdle());
 beforeEach(() => {
   asked = [];
   for (const table of ['upstream_requests', 'upstream_state', 'market_offers', 'exchange_rates']) mem.prepare(`DELETE FROM ${table}`).run();

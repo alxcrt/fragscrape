@@ -112,7 +112,8 @@ export const open = (): boolean => config.priceSearch.key !== undefined;
  * windows are small and the same for both shares: a shelf of perfumes no list carries is
  * worked off over hours.
  */
-export const pace = new Pace('price-search', [[10 * MINUTE, 6, 6], [HOUR, 20, 20], [DAY, 60, 60]]);
+export const PER_TEN_MINUTES = 6;
+export const pace = new Pace('price-search', [[10 * MINUTE, PER_TEN_MINUTES, PER_TEN_MINUTES], [HOUR, 20, 20], [DAY, 60, 60]]);
 /** After the gateway or the search tool refused or could not be reached: no search for ten minutes, doubling up to six hours */
 const REST_MS = 10 * MINUTE * 1000;
 const REST_MAX_MS = 6 * HOUR * 1000;

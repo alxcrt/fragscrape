@@ -102,7 +102,22 @@ beforeEach(() => {
   };
   warned = jest.spyOn(logger, 'warn').mockImplementation(() => logger);
 });
-afterEach(() => warned.mockRestore());
+/**
+ * Readings a test holds back. Each is let go when its test ends, however it ends, and the
+ * test ends only once nothing is in flight: no reading of one test lands in the next.
+ */
+const held: Array<() => void> = [];
+const heldBack = (): { slow: Promise<void>; letGo: () => void } => {
+  let letGo!: () => void;
+  const slow = new Promise<void>((resolve) => { letGo = resolve; });
+  held.push(letGo);
+  return { slow, letGo };
+};
+afterEach(async () => {
+  for (const letGo of held.splice(0)) letGo();
+  await service.offersIdle();
+  warned.mockRestore();
+});
 afterAll(() => { transport.get = realGet; transport.noGap = false; web.finder.find = realFind; });
 
 describe('a perfume no shop list carries', () => {
@@ -524,8 +539,7 @@ describe('a search that cannot be made or fails', () => {
   });
 
   it('beyond two hundred that wait for a market: more are not taken until some are done', async () => {
-    let letGo!: () => void;
-    const slow = new Promise<void>((resolve) => { letGo = resolve; });
+    const { slow, letGo } = heldBack();
     web.finder.find = async (ask: web.WebAsk) => { searched.push(ask); await slow; return found(); };
     const ids: number[] = [];
     for (let i = 0; i < 205; i++) {
@@ -534,8 +548,30 @@ describe('a search that cannot be made or fails', () => {
       priceBook.store(id, [], 'us');
       ids.push(id);
     }
-    for (const id of ids) await service.prices(id, { currency: 'EUR' }, false);
+    const answers = [];
+    for (const id of ids) answers.push(await service.prices(id, { currency: 'EUR' }, false));
     expect(service.offersQueued()).toBe(200);
+    // One that was not taken has no search coming: its answer does not ask to be asked again
+    expect(answers.slice(201).map((answer) => [answer.complete, answer.retryAfter])).toEqual(Array(4).fill([true, undefined]));
+    letGo();
+  });
+
+  it('that waits in line says when to ask again by its place, and far back the answer is final for now: asking soon would change nothing', async () => {
+    const { slow, letGo } = heldBack();
+    web.finder.find = async (ask: web.WebAsk) => { searched.push(ask); await slow; return found(); };
+    const answers = [];
+    for (let i = 0; i < 9; i++) {
+      const id = entry(`Web Line ${i}`);
+      priceBook.store(id, [], 'eu');
+      priceBook.store(id, [], 'us');
+      answers.push(await service.prices(id, { currency: 'EUR' }, false));
+    }
+    // The first is being searched for. Six can be searched for within ten minutes, each a search further off than the one before
+    expect(answers.map((answer) => [answer.complete, answer.retryAfter])).toEqual([
+      [false, 45], [false, 90], [false, 135], [false, 180], [false, 225], [false, 270], [true, undefined], [true, undefined], [true, undefined],
+    ]);
+    // ...and the three at the back wait all the same
+    expect(service.offersQueued()).toBe(9);
     letGo();
   });
 
@@ -567,8 +603,7 @@ describe('a shelf and the API', () => {
   it('a perfume being searched for is pending on a shelf, with when to ask again, and then answers like any other', async () => {
     const id = unlisted('Web Shelf'), listed = entry('Shelf Listed');
     pages.eu['Dior/Shelf Listed'] = euShops('Shelf Listed');
-    let letGo!: () => void;
-    const slow = new Promise<void>((resolve) => { letGo = resolve; });
+    const { slow, letGo } = heldBack();
     onTheWeb['Web Shelf'] = async () => { await slow; return found(listing('shop.example', 'Web Shelf', 70)); };
     const ask = async () => {
       const res = await fetch(`${base}/api/prices`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ items: [{ id }, { id: listed }], currency: 'EUR' }) });
@@ -600,8 +635,7 @@ describe('a shelf and the API', () => {
 
   it('asked for by itself while the search runs: not final, to be asked again in 45 seconds', async () => {
     const id = unlisted('Web Single');
-    let letGo!: () => void;
-    const slow = new Promise<void>((resolve) => { letGo = resolve; });
+    const { slow, letGo } = heldBack();
     onTheWeb['Web Single'] = async () => { await slow; return found(listing('shop.example', 'Web Single', 70)); };
     const first = await (await fetch(`${base}/api/perfumes/${id}/prices?currency=EUR`)).json() as Record<string, any>;
     expect(first).toMatchObject({ incomplete: true, retryAfter: 45, data: { estimate: null } });

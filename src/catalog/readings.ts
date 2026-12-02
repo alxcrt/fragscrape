@@ -70,6 +70,8 @@ export class ReadingQueue<Kind extends string> {
   private arrived = false;
   /** The last pass found that nothing can be read now: none is started before the look */
   private halted = false;
+  /** A pass is set to follow the one that just ended */
+  private following = false;
   /** The one look that is due after something could not be read: never more than one waits */
   private look: NodeJS.Timeout | null = null;
 
@@ -78,14 +80,29 @@ export class ReadingQueue<Kind extends string> {
     this.failures = new Map(kinds.map((kind) => [kind, new Map<number, Failed>()]));
   }
 
-  /** Queue a reading (once, however often it is asked for), and start reading. */
-  add(id: number, kind: Kind): void {
+  /**
+   * Queue a reading (once, however often it is asked for), and start reading. Answers how
+   * many readings of its kind are before it in the line, the one being made among them;
+   * null when the line is full and it was not taken.
+   */
+  add(id: number, kind: Kind): number | null {
     const ids = this.waiting.get(kind)!;
     if (ids.size < this.options.max) ids.add(id);
+    const before = ids.has(id) ? [...ids].indexOf(id) : null;
     // A running pass reads what is queued for a kind it has yet to go through, or is at;
     // what comes for a kind behind it needs another pass
     if (this.draining) this.arrived ||= this.done.has(kind);
     else void this.drain();
+    return before;
+  }
+
+  /**
+   * Resolves once no pass is running and none is set to follow it. What is still queued
+   * then waits for its look. For a caller that must not go on with a reading in flight:
+   * a test must not end so, or the reading lands in the next test.
+   */
+  async idle(): Promise<void> {
+    while (this.draining || this.following) await new Promise<void>((resolve) => { setImmediate(resolve); });
   }
 
   /** How many readings wait, over all kinds */
@@ -185,7 +202,13 @@ export class ReadingQueue<Kind extends string> {
       // Queued while this pass was reading, for a kind it had been through: read next, from
       // the event loop and not from inside this pass. (Not after a pass that broke off in
       // an error: what is left then waits for the look. After a halt no pass starts.)
-      if (finished && arrived) setImmediate(() => void this.drain());
+      if (finished && arrived) {
+        this.following = true;
+        setImmediate(() => {
+          this.following = false;
+          void this.drain();
+        });
+      }
     }
   }
 }
