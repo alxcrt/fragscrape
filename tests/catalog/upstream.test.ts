@@ -84,6 +84,15 @@ describe('a pace by itself (for what is asked otherwise than by a page request)'
     expect(new Pace('r', [[60, 3, 2]]).freeIn('background')).toBe(0);
   });
 
+  it('...whichever window that is: a short one that is full makes one wait longer than a long one that is nearly free again', () => {
+    const pace = new Pace('t', [[60, 3, 2], [3600, 5, 4]]);
+    // Two a few seconds ago fill the minute for background work (free in about 55 s); with two
+    // from nearly an hour ago the hour is full as well, but that is free again in about 10 s
+    for (const ago of [5, 5, 3590, 3590]) made('t', ago);
+    expect(pace.freeIn('background')).toBeGreaterThan(50);
+    expect(pace.freeIn('background')).toBeLessThanOrEqual(55);
+  });
+
   it('rests for a cause, twice as long with each repeat up to the longest, and from the start again once the cause is over', () => {
     const pace = new Pace('s', [[60, 3, 2]]);
     expect(pace.rest('trouble', 60_000, 200_000)).toBe(60_000);

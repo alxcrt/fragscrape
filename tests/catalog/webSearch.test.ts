@@ -261,12 +261,30 @@ describe('what a search found is not believed as it stands', () => {
     expect((await service.prices(id, { currency: 'EUR' })).prices).toMatchObject({ via: 'search', estimate: { price: 60, shops: 1 } });
   });
 
-  it('a page that names nothing but the house is not the perfume', async () => {
-    const id = unlisted('Web House Only');
-    onTheWeb['Web House Only'] = async () => found(listing('shop.example', 'Web House Only', 44, 100, { title: 'Dior Eau de Toilette 100 ml' }));
+  it('a page for another perfume of the same house, one the catalog knows, is not kept, though nothing in its words is odd', async () => {
+    const id = unlisted('Web Alpha');
+    entry('Web Beta');
+    onTheWeb['Web Alpha'] = async () => found(
+      listing('shop-a.example', 'Web Alpha', 60),
+      listing('shop-b.example', 'Web Alpha', 20, 100, { title: 'Dior Web Beta Eau de Toilette 100 ml' }),
+    );
     await service.prices(id, { currency: 'EUR' });
     await until(() => !!webRow(id)?.offers);
-    expect(webRow(id)!.offers).toEqual([]);
+    expect(webRow(id)!.offers!.map((offer) => offer.shop)).toEqual(['shop-a.example']);
+  });
+
+  it('a page that names nothing but the house is not the perfume, also when the house has only this one', async () => {
+    // The only perfume the catalog knows of its house: the matcher puts it first for the house's name alone
+    const id = catalog.upsertItem({ path: 'Solitaire_Maison/Only_One', mediaKey: null, image: null, name: 'Only One', brand: 'Solitaire Maison', variant: null, year: 2020, gender: 'unisex', rating: 8, votes: 100 });
+    pages.eu['Solitaire_Maison/Only_One'] = offersPage();
+    pages.us['Solitaire_Maison/Only_One'] = offersPage();
+    onTheWeb['Only One'] = async () => found(
+      { url: 'https://shop-a.example/solitaire-maison', title: 'Solitaire Maison Eau de Parfum 100 ml', ml: 100, price: 44, currency: 'EUR', kind: 'shop', stock: 'in' },
+      { url: 'https://shop-b.example/solitaire-maison-only-one', title: 'Solitaire Maison Only One Eau de Parfum 100 ml', ml: 100, price: 48, currency: 'EUR', kind: 'shop', stock: 'in' },
+    );
+    await service.prices(id, { currency: 'EUR' });
+    await until(() => !!webRow(id)?.offers);
+    expect(webRow(id)!.offers!.map((offer) => offer.shop)).toEqual(['shop-b.example']);
   });
 
   it('when nothing of it holds, the perfume has no price', async () => {
@@ -346,35 +364,62 @@ describe('a search that cannot be made or fails', () => {
     }
   });
 
-  it('while the database is held by another connection: nothing is asked, nothing is marked as failed, and it is searched for once the database is free', async () => {
+  it('while the database is held by another connection: the first search that finds it so stops the rest, nothing is marked as failed, and they are made once it is free', async () => {
     jest.useFakeTimers({ doNotFake: ['nextTick', 'setImmediate', 'queueMicrotask'] });
     const locked = Object.assign(new Error('database is locked'), { code: 'SQLITE_BUSY' });
     let held = false;
+    let writes = 0;
     const prepare = mem.prepare.bind(mem);
     const statements = jest.spyOn(mem, 'prepare').mockImplementation(((sql: string) => {
-      if (held && /^\s*INSERT INTO upstream_requests/.test(sql)) throw locked;
+      if (held && /^\s*INSERT INTO upstream_requests/.test(sql)) { writes += 1; throw locked; }
       return prepare(sql);
     }) as typeof mem.prepare);
     try {
-      const id = unlisted('Web Locked');
-      onTheWeb['Web Locked'] = async () => found(listing('shop.example', 'Web Locked', 70));
-      // Both lists are read and stored first; then the lock is taken, and the search is due
-      priceBook.store(id, [], 'eu');
-      priceBook.store(id, [], 'us');
+      const one = unlisted('Web Locked One'), two = unlisted('Web Locked Two');
+      onTheWeb['Web Locked One'] = async () => found(listing('shop.example', 'Web Locked One', 70));
+      onTheWeb['Web Locked Two'] = async () => found(listing('shop.example', 'Web Locked Two', 80));
+      // Both lists of both perfumes are read and stored first; then the lock is taken, and the searches are due
+      for (const id of [one, two]) { priceBook.store(id, [], 'eu'); priceBook.store(id, [], 'us'); }
       await priceBook.refreshRates();
       held = true;
-      expect(await service.prices(id, { currency: 'EUR' })).toMatchObject({ complete: false });
+      expect(await service.prices(one, { currency: 'EUR' })).toMatchObject({ complete: false });
+      expect(await service.prices(two, { currency: 'EUR' })).toMatchObject({ complete: false });
       await jest.advanceTimersByTimeAsync(0);
+      // One write was tried for the two searches that wait: the second did not wait on the lock as well
+      expect(writes).toBe(1);
       expect(searched).toEqual([]);
-      expect(webRow(id)).toBeNull();
+      expect(webRow(one)).toBeNull();
       expect(warned).not.toHaveBeenCalled();
-      expect(service.offersQueued()).toBe(1);
+      expect(service.offersQueued()).toBe(2);
       held = false;
       await jest.advanceTimersByTimeAsync(61 * 1000);
-      expect(searched).toHaveLength(1);
-      expect((await service.prices(id, { currency: 'EUR' })).prices).toMatchObject({ via: 'search', estimate: { price: 70 } });
+      expect(searched).toHaveLength(2);
+      expect((await service.prices(one, { currency: 'EUR' })).prices).toMatchObject({ via: 'search', estimate: { price: 70 } });
+      expect((await service.prices(two, { currency: 'EUR' })).prices).toMatchObject({ via: 'search', estimate: { price: 80 } });
     } finally {
       statements.mockRestore();
+      jest.useRealTimers();
+    }
+  });
+
+  it('for a perfume that has left the catalog while it waited: it is let go quietly', async () => {
+    jest.useFakeTimers({ doNotFake: ['nextTick', 'setImmediate', 'queueMicrotask'] });
+    try {
+      const id = unlisted('Web Gone From Catalog');
+      priceBook.store(id, [], 'eu');
+      priceBook.store(id, [], 'us');
+      // The budget of ten minutes is used up: the search waits
+      const fill = mem.prepare('INSERT INTO upstream_requests (source, at) VALUES (?, ?)');
+      for (let i = 0; i < 6; i++) fill.run('price-search', now() - 9 * 60);
+      await service.prices(id, { currency: 'EUR' });
+      await jest.advanceTimersByTimeAsync(0);
+      expect(service.offersQueued()).toBe(1);
+      mem.prepare('DELETE FROM catalog WHERE id = ?').run(id);
+      await jest.advanceTimersByTimeAsync(2 * 60 * 1000);
+      expect(service.offersQueued()).toBe(0);
+      expect(searched).toEqual([]);
+      expect(warned).not.toHaveBeenCalled();
+    } finally {
       jest.useRealTimers();
     }
   });

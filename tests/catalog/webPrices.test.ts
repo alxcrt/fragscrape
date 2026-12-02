@@ -186,6 +186,28 @@ describe('what the search is asked, and what is gathered of its results', () => 
   });
 });
 
+describe('without a key for the gateway', () => {
+  it('there is no search: none is made, whoever asks for one', async () => {
+    const saved = process.env.AI_GATEWAY_API_KEY;
+    delete process.env.AI_GATEWAY_API_KEY;
+    try {
+      let fresh!: typeof web;
+      jest.isolateModules(() => { fresh = require('../../src/catalog/webPrices'); });
+      const asked = jest.fn(async () => answer([]));
+      fresh.finder.find = asked;
+      expect(fresh.open()).toBe(false);
+      const refusal = await fresh.find({ sold, market: 'eu' }).catch((err: Error) => err);
+      expect((refusal as Error).name).toBe('SourceBusyError');
+      expect(asked).not.toHaveBeenCalled();
+      // Nothing was counted either
+      expect(mem.prepare("SELECT COUNT(*) AS n FROM upstream_requests WHERE source = 'price-search'").get()).toEqual({ n: 0 });
+    } finally {
+      process.env.AI_GATEWAY_API_KEY = saved;
+    }
+    expect(web.open()).toBe(true);
+  });
+});
+
 describe('a search', () => {
   const ask = { sold, market: 'eu' as const };
   let real: typeof web.finder.find;

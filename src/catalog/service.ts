@@ -713,8 +713,6 @@ const offerQueue = new ReadingQueue<Market>(MARKETS, {
 
 // ---------- prices found by a web search ----------
 
-const searches = new Map<string, Promise<void>>();
-
 /** Whether a text (the product as a shop's page names it) names this perfume before any other the catalog knows */
 function namesIt(text: string, id: number): boolean {
   const first = rankLocal(text, 'match', 1)[0];
@@ -723,36 +721,30 @@ function namesIt(text: string, id: number): boolean {
 
 /**
  * Look for a perfume's prices in a market on the web (webPrices.ts) and store what holds:
- * an empty list when nothing does. One search per perfume and market at a time. Rejects
- * only when no search can be made now, or the database cannot be written now; any other
- * failure is remembered, and the search is tried again after a day, then two, then four.
+ * an empty list when nothing does. Rejects only when no search can be made now, or the
+ * database cannot be written now; any other failure is remembered, and the search is
+ * tried again after a day, then two, then four.
  */
-function searchOffers(row: CatalogRow, market: Market): Promise<void> {
-  const key = offerKey(row.id, market);
-  let search = searches.get(key);
-  if (!search) {
-    const sold = soldAs(row);
-    search = webPrices.find({ sold, market })
-      .then((answer) => {
-        const kept = webPrices.verified(answer, sold, market, (text) => namesIt(text, row.id));
-        priceBook.store(row.id, kept, market, 'search');
-        logger.info(`Web search for the ${market} price of perfume ${row.id}: ${kept.length} of ${answer.offers.length} offers kept (${answer.searches ?? '?'} searches, ${answer.tokens ?? '?'} tokens)`);
-      })
-      .catch((err) => {
-        if (err instanceof SourceBusyError || catalog.databaseBusy(err)) throw err;
-        logger.warn(`The web search for the ${market} price of perfume ${row.id} failed: ${webPrices.said(err)}`);
-        priceBook.storeUnread(row.id, market, 'search');
-      })
-      .finally(() => searches.delete(key));
-    searches.set(key, search);
+async function searchOffers(row: CatalogRow, market: Market): Promise<void> {
+  const sold = soldAs(row);
+  try {
+    const answer = await webPrices.find({ sold, market });
+    const kept = webPrices.verified(answer, sold, market, (text) => namesIt(text, row.id));
+    priceBook.store(row.id, kept, market, 'search');
+    logger.info(`Web search for the ${market} price of perfume ${row.id}: ${kept.length} of ${answer.offers.length} offers kept (${answer.searches ?? '?'} searches, ${answer.tokens ?? '?'} tokens)`);
+  } catch (err) {
+    if (err instanceof SourceBusyError || catalog.databaseBusy(err)) throw err;
+    logger.warn(`The web search for the ${market} price of perfume ${row.id} failed: ${webPrices.said(err)}`);
+    priceBook.storeUnread(row.id, market, 'search');
   }
-  return search;
 }
 
 /**
  * Perfumes whose prices are to be looked for on the web, as background work: never while
  * a caller waits (a search takes up to half a minute). What cannot be searched now (the
- * budget used up, the search resting) stays queued for the next look, a minute on.
+ * budget used up, the search resting) stays queued for the next look, a minute on. Only
+ * this queue makes searches, one at a time, and a perfume waits in it once: what it
+ * holds is still to be searched for.
  */
 const searchQueue = new ReadingQueue<Market>(MARKETS, {
   what: 'web prices',
@@ -760,8 +752,7 @@ const searchQueue = new ReadingQueue<Market>(MARKETS, {
   retryMs: 60 * 1000,
   read: async (id, market) => {
     const row = catalog.getById(id);
-    const stored = row ? priceBook.held(id, market, 'search') : null;
-    if (row && (!stored || stored.due)) await searchOffers(row, market);
+    if (row) await searchOffers(row, market);
   },
   halts: catalog.databaseBusy,
 });
