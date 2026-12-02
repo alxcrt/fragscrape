@@ -332,10 +332,19 @@ describe('which offers are the perfume\'s own bottle', () => {
     ];
     expect(shops(ownOffers(both, { house: 'Parfums de Marly', name: 'Delina' }))).toEqual(['scentamor.de 270', 'scentamor.de 295', 'flaconi.de 285']);
     expect(bySize(ownOffers(both, { house: 'Parfums de Marly', name: 'Delina' }))).toMatchObject([{ ml: 75, price: 285, shops: 1 }]);
-    // One price, or pages that cannot be read: nothing is left out for it
+    // One price for both: nothing is left out for it
     const same = [at('jomashop.com', 'hersh-lahab-edp-3-4-oz', 100, 80.74), at('jomashop.com', 'alezz-hersh-2-edp-3-4-oz', 100, 80.74)];
     expect(ownOffers(same, hersh)).toHaveLength(2);
-    expect(ownOffers([at('jomashop.com', null, 100, 56.99), at('jomashop.com', 'alezz-hersh-2-edp', 100, 80.74)], hersh)).toHaveLength(1);
+    // An offer whose page cannot be read is not the perfume when another page of the shop names it
+    expect(shops(ownOffers([at('jomashop.com', null, 100, 56.99), at('jomashop.com', 'alezz-hersh-2-edp', 100, 80.74)], hersh))).toEqual(['jomashop.com 80.74']);
+    // When no page names it, all stay: the shop's prices for the size then do not count (perShop)
+    const unread = [at('jomashop.com', null, 100, 56.99), at('jomashop.com', null, 100, 80.74)];
+    expect(ownOffers(unread, hersh)).toHaveLength(2);
+    expect(bySize(ownOffers(unread, hersh))).toEqual([]);
+    // A page names the perfume by its own name: neither the house nor the version need stand in the address
+    const versioned = { house: 'Alezz', name: 'Hersh 2', version: 'Eau de Parfum' };
+    const named = [at('jomashop.com', 'hersh-lahab-3-4-oz', 100, 56.99), at('jomashop.com', 'hersh-2-cologne-3-4-oz', 100, 80.74)];
+    expect(shops(ownOffers(named, versioned))).toEqual(['jomashop.com 80.74']);
   });
 
   it('keeps what it cannot read', () => {
