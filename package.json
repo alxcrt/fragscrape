@@ -37,6 +37,8 @@
   "author": "",
   "license": "MIT",
   "dependencies": {
+    "@ai-sdk/gateway": "4.0.156",
+    "ai": "7.0.183",
     "better-sqlite3": "^12.4.1",
     "cheerio": "^1.0.0-rc.12",
     "dotenv": "^16.3.1",
