@@ -202,7 +202,7 @@ function brandSays(brand: string, ask: JudgeAsk): 'own' | 'other' | 'unknown' {
   if (b && h && (b.includes(h) || h.includes(b))) return 'own';
   return ask.knowsHouse(brand) ? 'other' : 'unknown';
 }
-function identity(p: ProductPath, link: string, ask: JudgeAsk): Refusal | null {
+export function identity(p: Pick<ProductPath, 'names' | 'brands'>, link: string, ask: JudgeAsk): Refusal | null {
   const brands = p.brands.map(b => brandSays(b, ask));
   if (brands.includes('other')) return 'another house';
   const ownBrand = brands.includes('own');
@@ -240,7 +240,7 @@ function offerRefusal(p: ProductPath, currency: string, at: number): Refusal | n
 }
 const UNRESOLVED = new Set<Refusal>(['no product records', 'no single price', 'no single size', 'stock unstated', 'invalid expiry', 'two prices for one size']);
 
-/** The only constructor of stored offers. No model or snippet facts enter here. */
+/** Offers from shop records only. */
 export function judgeProducts(products: ShopProduct[], link: string, ask: JudgeAsk): Judgement {
   const refused: Refusal[] = products.length ? [] : ['no product records'];
   const currency = marketCurrency(ask.market);

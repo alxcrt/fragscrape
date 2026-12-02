@@ -55,6 +55,7 @@ const cents = (amount: number) => Math.round(amount * 100) / 100;
 // ---------- offers ----------
 
 export interface Offer {
+  verified?: false;
   shop: string;
   /** Bottle size in millilitres */
   ml: number;
