@@ -2,7 +2,7 @@
  * Integration guide shown at the top of /docs (Markdown) and mirrored in the README.
  */
 /** Bumped on every API change; the major number only for breaking changes. */
-export const API_VERSION = '2.10.1';
+export const API_VERSION = '2.10.2';
 
 export const integrationGuide = `
 ## Integration guide
@@ -154,12 +154,11 @@ results to the browser. Never ship the API key in client-side code. Images under
 - \`estimate.basis\` says where the number comes from. **\`shops\`**: shops sell exactly
   this size; \`price\` is the middle of their prices, with \`low\`, \`high\` and the number of
   \`shops\`. **\`scaled\`**: no shop sells this size, and the price is worked out from the
-  sizes they do sell (measured on real offers: half of such estimates were within 15%
-  of the real price, four in five within 35%). Show every price as "about".
-- \`estimate\` is \`null\` when no shop of either market offers the perfume: show no money
-  figure for it. Of 91 perfumes on real shelves, 83 had a price (2 December 2026); the
-  ones without are no longer made, or sold only in their house's own shops. A
-  collection total can say "9 of 10 bottles priced".
+  sizes they do sell (183 estimates on saved shop lists: half were within 11%
+  of the listed price, four in five within 24%). Show every price as "about".
+- \`estimate\` is \`null\` when neither market can give a usable price for the size:
+  show no money figure for it. The perfume may be unavailable, or its shop quotes may
+  conflict. A collection total can say "9 of 10 bottles priced".
 - **Two markets.** Prices are those of one market's shops: **\`eu\`**, German and other EU
   online shops (euros, VAT included, up to 18 shops for a perfume), or **\`us\`**, US
   online shops (dollars, before sales tax). The market follows the currency you ask
@@ -173,7 +172,8 @@ results to the browser. Never ship the API key in client-side code. Images under
   \`incomplete\` until it is back, which is tried by itself). Prices already stored are
   answered regardless. \`priceQueue\` is how many readings wait.
 - The two are never mixed in one figure, and a converted price of one is not the price
-  in the other. Measured on 64 bottle sizes of 28 perfumes sold in both: the US price
+  in the other. Measured on 64 bottle sizes of 28 perfumes sold in both,
+  at a fixed comparison rate of 1 EUR = 1.09 USD: the US price
   is between 0.54 and 2.18 times the EU price. Designer perfumes cost far more in the
   US list, some niche ones far less.
 - \`currency=EUR\` (or \`RON\`, \`GBP\`; about 30 currencies) gives every amount in that
@@ -193,7 +193,14 @@ results to the browser. Never ship the API key in client-side code. Images under
   round. A shop whose page address says nothing is taken at its word. A size priced
   the wrong side of a size that more shops list (a 150 ml refill for less than the
   100 ml bottle) is most likely another product too: it is left out of \`sizes\`, and
-  its offer stays in \`offers\`.
+  its offer stays in \`offers\`. A size above five times the estimate from the other
+  sizes is also left out of \`sizes\`, so a mislabeled bottle does not price a sample.
+  When a shop gives several distinct prices for one size, the offers whose shop page
+  names the perfume count and the others are another product. When the pages cannot tell,
+  none of that shop's prices for the size counts; the shop still counts as selling it when
+  the usual bottle is chosen. This can reduce the shop count or leave a size without a
+  direct quote. The price then comes from the remaining sizes, or is \`null\` when none
+  can price it.
 - **\`listed: false\`** means the shops have stopped listing the perfume since: the
   numbers are then the last ones seen, on \`asOf\`. Show them as "last sold for about".
   A perfume that goes out of production keeps its last shop price this way. Shops of
@@ -248,6 +255,11 @@ Changes only **add** fields or endpoints; existing ones keep working, so apps do
 need updating for each release. A breaking change would bump the major version
 (\`info.version\` here, \`apiVersion\` in \`/health\`) and be announced.
 
+- **2.10.2**: prices exclude a shop's conflicting quotes for one size (unless the
+  shop's own pages tell which is the perfume) and sizes far above the other sizes' price
+  curve. This corrects sample estimates inflated by bottles labeled as samples, and a
+  price taken from another perfume listed by the same shop. Shop lists now use the same photo ownership check as perfume
+  pages, including lists with few readable shop addresses. Fields are unchanged.
 - **2.10.1**: answers are unchanged. A reading of shop prices that waits in the
   background and fails for a reason of its own no longer holds up the readings
   behind it.

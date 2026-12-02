@@ -1,4 +1,6 @@
 import sharp from 'sharp';
+import * as cheerio from 'cheerio';
+import { HtmlExtractor } from '../scrapers/HtmlExtractor';
 import database from '../database/database';
 import logger from '../utils/logger';
 import parfumoScraper from '../scrapers/parfumoScraper';
@@ -429,7 +431,7 @@ export function forgetFakePages(): void {
 }
 
 /** Whether the page is the perfume's own, as far as it can tell. */
-function ownPage(perfume: Perfume, path: string, row: CatalogRow): boolean {
+function ownPage(perfume: Pick<Perfume, 'imageUrl' | 'rating'>, path: string, row: CatalogRow): boolean {
   const photo = imagePathFromSrc(perfume.imageUrl);
   if (!photo) return true;
   const fits = photoBelongs(photo, { path, name: row.name, brand: row.brand });
@@ -617,7 +619,7 @@ const offerLoads = new Map<string, Promise<void>>();
 /**
  * Read what one market's shops ask for a perfume, from the first source, and store it: an
  * empty list when no shop offers it, or when the first source has no page for it. Offers
- * that are another perfume's (prices.offersBelong) are asked for once more, as a perfume
+ * whose main photo belongs to another perfume are asked for once more, as a perfume
  * page is; when they still are, none are kept. Nor are offers of another market than the
  * one asked for: the page was then not answered from where it was asked.
  */
@@ -642,14 +644,24 @@ async function readOffers(entry: CatalogRow, market: Market, urgency: Urgency): 
   // Finding its page may have given the entry the first source's name for it
   const row = catalog.getById(entry.id) ?? entry;
   const url = priceBook.offersUrl(perfumeUrl(path));
-  const read = async () => priceBook.parseOffers(await fetchHtml(url, priceBook.OFFERS_MARK, urgency, way), market);
-  let offers = await read();
-  if (!priceBook.offersBelong(offers, row.name)) offers = await read();
-  if (!priceBook.offersBelong(offers, row.name)) {
+  const extractor = new HtmlExtractor();
+  const read = async () => {
+    const html = await fetchHtml(url, priceBook.OFFERS_MARK, urgency, way);
+    const $ = cheerio.load(html);
+    return {
+      offers: priceBook.parseOffers(html, market),
+      imageUrl: extractor.extractMainImage($, url),
+      rating: extractor.extractAllRatings($).scent,
+    };
+  };
+  let page = await read();
+  if (!ownPage(page, path, row)) page = await read();
+  if (!ownPage(page, path, row)) {
     logger.warn(`Perfume ${row.id} (${path}): the ${market} offers on its page are another perfume's; none kept`);
     priceBook.storeUnread(row.id, market);
     return;
   }
+  const offers = page.offers;
   const currency = priceBook.mainCurrency(offers);
   if (currency && currency !== marketCurrency(market)) {
     logger.warn(`Perfume ${row.id} (${path}): asked for the ${market} shops, answered with prices in ${currency}; none kept`);

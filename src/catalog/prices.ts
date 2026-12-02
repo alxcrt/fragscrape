@@ -17,25 +17,25 @@
  *
  * From the offers of one market:
  * - per size, the middle of the shops' prices (a shop counts once per size, with its
- *   lowest price), and the lowest and highest;
+ *   one distinct price, or none when its prices conflict), and the lowest and highest;
  * - for a size no shop lists, an estimate scaled from the sizes that are listed.
  *
  * A perfume's offers page also carries what is not that perfume: the "Intense" beside it,
  * a tester, a refill, a gift set with a size on it, the eau de toilette under the parfum.
- * Measured on 1,024 offers of both markets (2 December 2026): 46 are left out as another
- * product (ownOffers), 41 by their own shop page address (of the 671 that can be read)
- * and 5 with a list that was the other strength throughout; and 7 of 253 sizes are
- * another product by their price alone (inLine). Each was looked at: all are rightly
- * left out but three "intense" offers of two perfumes that some shops sell under that
- * word, and one that cannot be told (see ownOffers).
+ * Measured on 46 saved EU lists and 71 stored US records (2 December 2026): 949 offers,
+ * of which ownOffers leaves out 22 EU offers. The US records were already stored without
+ * shop addresses, so their product identity cannot be checked again here. Of 880 shop-size
+ * groups, 32 have conflicting prices and are omitted. Of the remaining 225 sizes, inLine
+ * leaves out 5. Before conflicting groups are omitted, two false 1 ml sizes cost over 15
+ * times the other sizes' estimate; the next-highest ratio is 2.72. bySize rejects sizes
+ * above five times that estimate. These checks do not prove every remaining offer is the
+ * right product, especially when its address cannot be read.
  *
- * The scaling was measured on the offers of 30 perfumes (1 December 2026), hiding one size
- * at a time: between bottles a price grows with size to the power 0.55 (twice the perfume
- * costs about 1.46 times as much); towards a sample or travel size the power is nearer
- * 0.8. Scaled from every listed bottle size at once, weighted by how many shops list it
- * and how near it is, the estimate was within 15% of the real price for half the sizes
- * and within 35% for four in five. The two neighbouring sizes alone came out the same
- * (14% and 35%), and with them one shop's odd price for a size decides the whole estimate.
+ * A price grows with size to the power 0.55 between bottles, and 0.8 towards a sample or
+ * travel size. It is scaled from every listed size, weighted by shop count and distance.
+ * Re-measured on these saved lists, hiding each retained size in turn: 183 estimates,
+ * half within 11% of the listed price, four in five within 24%. This measures consistency
+ * with the saved shop prices, not an independent check of what the products really cost.
  *
  * Amounts in another currency use the European Central Bank's daily reference rates
  * (one small file, read a few times a day).
@@ -44,7 +44,7 @@ import * as cheerio from 'cheerio';
 import logger from '../utils/logger';
 import { rawDb, runOnce } from './catalog';
 import { Market, marketCurrency } from './markets';
-import { isVariantWord, normalizeText, otherProduct, strength, tokenize } from './normalize';
+import { isVariantWord, otherProduct, strength, tokenize } from './normalize';
 import { SourceBusyError, Upstream } from './upstream';
 
 const HOUR = 60 * 60;
@@ -179,34 +179,6 @@ export function parseOffers(html: string, market: Market): Offer[] {
   return offers;
 }
 
-/** Fewer shop pages than this say too little about whose offers they are */
-const MIN_NAMED = 3;
-
-/**
- * Whether the offers are this perfume's own, as far as the shops' page addresses tell.
- *
- * The first source has answered a marked address with another perfume's data under the
- * requested perfume's name (service.ts); another perfume's prices would be as wrong. A
- * shop's page address spells out the product ("…/dior-sauvage-edt-spray-1-oz…"): on the
- * 30 pages measured, 154 of 155 such addresses carried the perfume's name. So when
- * several can be read and fewer than a third carry a word of the name, the offers are
- * taken for another perfume's.
- */
-export function offersBelong(offers: Offer[], name: string): boolean {
-  const compact = (text: string) => normalizeText(text).replace(/ /g, '');
-  const whole = compact(name);
-  const words = normalizeText(name).split(' ').filter((w) => w.length >= 4);
-  if (whole.length < 3 && words.length === 0) return true;
-  const pages = offers.flatMap((offer) => {
-    if (!offer.link) return [];
-    const { pathname, search } = new URL(offer.link);
-    try { return [compact(decodeURIComponent(pathname + search))]; } catch { return [compact(pathname + search)]; }
-  });
-  if (pages.length < MIN_NAMED) return true;
-  const naming = pages.filter((page) => (whole.length >= 3 && page.includes(whole)) || words.some((w) => page.includes(w))).length;
-  return naming * 3 >= pages.length;
-}
-
 /** The words of a shop's own page address for an offer. */
 function pageWords(link: string): string[] {
   const { pathname } = new URL(link);
@@ -268,7 +240,7 @@ export function ownOffers(offers: Offer[], sold: Sold): Offer[] {
   const telling = name.filter((part) => part.length >= 3 && !house.includes(part) && !isVariantWord(part));
   const naming = read.filter((words) => telling.some((part) => words.includes(part)));
   const needed = name.filter((part) => otherProduct(part) === 'perhaps' && naming.filter((words) => words.includes(part)).length * 2 > naming.length);
-  return offers.filter((_, i) => {
+  const keep = offers.map((_, i) => {
     const words = pages[i];
     if (!words) return !otherThroughout;
     const says = strength(words.join(' '));
@@ -280,6 +252,19 @@ export function ownOffers(offers: Offer[], sold: Sold): Offer[] {
       return kind === 'other' || (kind === 'perhaps' && read.some((page) => !page.includes(word)));
     });
   });
+  // One shop, one size, several prices: when some of those pages name every word and
+  // number of the perfume's name, the others are another product (jomashop's "Hersh
+  // Lahab" at 56.99 beside "Hersh 2" at 80.74). When the pages cannot tell, all stay and
+  // the shop's prices for that size do not count (perShop).
+  const whole = name.filter((part) => !house.includes(part) && !isVariantWord(part));
+  const groups = new Map<string, number[]>();
+  offers.forEach((offer, i) => { if (keep[i]) groups.set(`${offer.shop} ${offer.ml}`, [...(groups.get(`${offer.shop} ${offer.ml}`) ?? []), i]); });
+  for (const members of groups.values()) {
+    if (new Set(members.map((i) => offers[i].price)).size < 2) continue;
+    const named = members.filter((i) => whole.every((part) => pages[i]?.includes(part)));
+    if (named.length > 0) for (const i of members) keep[i] = named.includes(i);
+  }
+  return offers.filter((_, i) => keep[i]);
 }
 
 // ---------- what a size costs ----------
@@ -305,15 +290,16 @@ export interface Estimate {
 
 type Priced = Pick<Offer, 'shop' | 'ml' | 'price'>;
 
-/** One price per shop and size (its lowest), smallest size first, cheapest first. */
+/** One unambiguous price per shop and size, smallest size first, cheapest first. */
 function perShop(offers: Priced[]): Priced[] {
-  const lowest = new Map<string, Priced>();
+  const unique = new Map<string, Priced | null>();
   for (const offer of offers) {
     const key = `${offer.ml} ${offer.shop}`;
-    const held = lowest.get(key);
-    if (!held || offer.price < held.price) lowest.set(key, { shop: offer.shop, ml: offer.ml, price: offer.price });
+    if (!unique.has(key)) unique.set(key, { shop: offer.shop, ml: offer.ml, price: offer.price });
+    else if (unique.get(key)?.price !== offer.price) unique.set(key, null);
   }
-  return [...lowest.values()].sort((a, b) => a.ml - b.ml || a.price - b.price || a.shop.localeCompare(b.shop));
+  return [...unique.values()].filter((offer): offer is Priced => offer !== null)
+    .sort((a, b) => a.ml - b.ml || a.price - b.price || a.shop.localeCompare(b.shop));
 }
 
 /**
@@ -323,17 +309,17 @@ function perShop(offers: Priced[]): Priced[] {
  * to 386 for 1.7 oz; a 150 ml refill at 81 where thirteen shops ask 89 to 97 for 100 ml;
  * a "55 ml" travel set at 235 beside the 70 ml bottle at 208. It is measured only against
  * a size that more shops list: the fewer shops' price cannot rule out the more shops'.
- * (On 253 sizes of both markets this left out 7, each of them another product.)
+ * On the saved lists, after conflicting shop prices are omitted, this leaves out 5 of 225 sizes.
  */
 function inLine(size: SizePrice, sizes: SizePrice[]): boolean {
   return !sizes.some((other) => other.shops > size.shops
     && ((other.ml < size.ml && size.price < other.low) || (other.ml > size.ml && size.price > other.high)));
 }
 
-/**
- * What each size costs across the shops, smallest size first. A size whose only price is
- * out of line with the other sizes (inLine) is left out.
- */
+/** The next-highest ratio on the saved lists was 2.72; the two false 1 ml sizes were above 15. */
+const MAX_CURVE_RATIO = 5;
+
+/** What each size costs, excluding inverted prices and sizes far above the other sizes' price curve. */
 export function bySize(offers: Priced[]): SizePrice[] {
   const prices = new Map<number, number[]>();
   for (const offer of perShop(offers)) prices.set(offer.ml, [...(prices.get(offer.ml) ?? []), offer.price]);
@@ -342,7 +328,11 @@ export function bySize(offers: Priced[]): SizePrice[] {
     const price = asked.length % 2 ? asked[middle] : (asked[middle - 1] + asked[middle]) / 2;
     return { ml, price, low: asked[0], high: asked[asked.length - 1], shops: asked.length };
   });
-  return sizes.filter((size) => inLine(size, sizes));
+  const consistent = sizes.filter((size) => inLine(size, sizes));
+  return consistent.filter((size) => {
+    const from = estimate(consistent.filter((other) => other !== size), size.ml);
+    return !from || size.price <= MAX_CURVE_RATIO * from.price;
+  });
 }
 
 /** Below this many millilitres a size is a sample or a travel spray, priced unlike a bottle */
@@ -360,12 +350,21 @@ const COMMON = 0.75;
  * often be the smallest: for one perfume six shops listed 30 ml and five each 60, 100 and
  * 200 ml.) Null when no bottle size is listed.
  */
-export function usualSize(sizes: SizePrice[]): number | null {
+export function usualSize(sizes: SizePrice[], listing?: Map<number, number>): number | null {
+  // A shop whose prices for a size conflict still sells that size (shopsListing)
+  const shops = (s: SizePrice) => listing?.get(s.ml) ?? s.shops;
   const bottles = sizes.filter((s) => s.ml >= BOTTLE_ML);
-  const most = Math.max(0, ...bottles.map((s) => s.shops));
+  const most = Math.max(0, ...bottles.map(shops));
   const far = (s: SizePrice) => Math.abs(Math.log(s.ml / 100));
-  const common = bottles.filter((s) => s.shops >= COMMON * most).sort((a, b) => far(a) - far(b) || b.shops - a.shops || a.ml - b.ml);
+  const common = bottles.filter((s) => shops(s) >= COMMON * most).sort((a, b) => far(a) - far(b) || shops(b) - shops(a) || a.ml - b.ml);
   return common[0]?.ml ?? null;
+}
+
+/** How many shops list each size, whether or not their price for it is clear */
+function shopsListing(offers: Priced[]): Map<number, number> {
+  const shops = new Map<number, Set<string>>();
+  for (const offer of offers) shops.set(offer.ml, (shops.get(offer.ml) ?? new Set<string>()).add(offer.shop));
+  return new Map([...shops].map(([ml, listing]) => [ml, listing.size]));
 }
 
 /**
@@ -648,7 +647,7 @@ export function needsRates(stored: Held | null, currency?: string): boolean {
  */
 export function givesPrice(stored: Held | null, ml: number | undefined): boolean {
   const sizes = bySize(stored?.offers ?? []);
-  const size = ml ?? usualSize(sizes);
+  const size = ml ?? usualSize(sizes, shopsListing(stored?.offers ?? []));
   return size !== null && estimate(sizes, size) !== null;
 }
 
@@ -670,7 +669,7 @@ export function answer(id: number, stored: Held | null, options: { ml?: number; 
     return [{ shop: offer.shop, ml: offer.ml, price }];
   }));
   const sizes = bySize(priced);
-  const ml = options.ml ?? usualSize(sizes);
+  const ml = options.ml ?? usualSize(sizes, shopsListing(offers));
   const found = ml ? estimate(sizes, ml) : null;
   const rounded = <T extends { price: number; low?: number; high?: number }>(value: T): T => ({
     ...value, price: cents(value.price),
