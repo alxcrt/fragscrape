@@ -1,4 +1,5 @@
-import { whiteBorderRatio } from '../../src/catalog/imageProcess';
+import sharp from 'sharp';
+import { photoStats, refineMatte, secondPhotoIsBetter, whiteBorderRatio, withAlpha } from '../../src/catalog/imageProcess';
 
 /** 20x20 white image with a red 10x10 square holding a white 4x4 centre (like a label). */
 function bottle(): Buffer {
@@ -22,7 +23,6 @@ describe('whiteBorderRatio', () => {
 });
 
 describe('refineMatte', () => {
-  const { refineMatte, withAlpha } = require('../../src/catalog/imageProcess');
   // 12x12 mask: outer ring background, solid bottle with a half-transparent "glass" hole in the middle
   const w = 12;
   const mask = Buffer.alloc(w * w, 0);
@@ -98,8 +98,6 @@ describe('refineMatte', () => {
 });
 
 describe('photoStats and secondPhotoIsBetter', () => {
-  const sharp = require('sharp');
-  const { photoStats, secondPhotoIsBetter } = require('../../src/catalog/imageProcess');
   /** White square photo with a bottle: dark cap and label; the glass has an outline or none. */
   async function bottle(size: number, outline: boolean): Promise<Buffer> {
     const s = size / 100;
@@ -111,24 +109,25 @@ describe('photoStats and secondPhotoIsBetter', () => {
       <rect x="${34 * s}" y="${50 * s}" width="${32 * s}" height="${20 * s}" fill="#444"/></svg>`;
     return sharp(Buffer.from(svg)).jpeg({ quality: 90 }).toBuffer();
   }
+  const stats = async (size: number, outline: boolean) => (await photoStats(await bottle(size, outline)))!;
   it('measures the product size and how complete its silhouette is', async () => {
-    const clear = await photoStats(await bottle(800, true));
-    const washed = await photoStats(await bottle(800, false));
+    const clear = await stats(800, true);
+    const washed = await stats(800, false);
     expect(clear.product).toBeGreaterThan(600);
     expect(clear.solid).toBeGreaterThan(0.8);
     // Without an outline only the cap and label remain
     expect(washed.solid).toBeLessThan(0.6);
   });
   it('replaces a washed-out photo but keeps a fine one', async () => {
-    const clear = await photoStats(await bottle(800, true));
-    const washed = await photoStats(await bottle(800, false));
+    const clear = await stats(800, true);
+    const washed = await stats(800, false);
     expect(secondPhotoIsBetter(washed, clear, 1440)).toBe(true);
     expect(secondPhotoIsBetter(clear, washed, 1440)).toBe(false);
     expect(secondPhotoIsBetter(clear, clear, 1440)).toBe(false);
   });
   it('takes a much sharper copy of the same photo, up to what the largest size shows', async () => {
-    const small = await photoStats(await bottle(500, true));
-    const large = await photoStats(await bottle(1600, true));
+    const small = await stats(500, true);
+    const large = await stats(1600, true);
     expect(secondPhotoIsBetter(small, large, 1440)).toBe(true);
     expect(secondPhotoIsBetter(large, small, 1440)).toBe(false);
     // Both already exceed the largest output: nothing to gain

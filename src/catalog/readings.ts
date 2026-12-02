@@ -124,7 +124,7 @@ export class ReadingQueue<Kind extends string> {
     this.look = null;
     this.halted = false;
     for (const failures of this.failures.values()) {
-      for (const failed of failures.values()) if (failed.looks > 0) failed.looks -= 1;
+      for (const failed of failures.values()) failed.looks -= 1;
     }
     void this.drain();
   }

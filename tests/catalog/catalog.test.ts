@@ -136,7 +136,7 @@ describe('catalog', () => {
 });
 
 describe('image jobs that gave up', () => {
-  const { rawDb, enqueueImageJob, failImageJob, nextImageJob, finishImageJob } = require('../../src/catalog/catalog');
+  const { rawDb, enqueueImageJob, failImageJob, nextImageJob, finishImageJob } = catalog;
   it('get new tries an hour after giving up, however often the image is asked for meanwhile', () => {
     const db = rawDb();
     db.prepare('DELETE FROM image_jobs').run();
@@ -162,7 +162,7 @@ describe('image jobs that gave up', () => {
 
 describe('upgrading a database from an earlier build of the second source', () => {
   it('adds the columns that build did not have', () => {
-    const { rawDb, initCatalog } = require('../../src/catalog/catalog');
+    const { rawDb, initCatalog } = catalog;
     const db = rawDb();
     db.exec(`
       DROP TABLE second_brand;

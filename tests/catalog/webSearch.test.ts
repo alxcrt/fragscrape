@@ -23,6 +23,7 @@ import { network } from '../../src/catalog/webPages';
 import { address } from '../../src/catalog/webDiscovery';
 import type { Searched } from '../../src/catalog/webDiscovery';
 import type { Market } from '../../src/catalog/markets';
+import type { ApiResponse } from '../../src/types';
 import { transport, PageRequest, PageResponse } from '../../src/catalog/upstream';
 import { errorHandler } from '../../src/api/middleware/errorHandler';
 import router from '../../src/api/routes/simple';
@@ -614,7 +615,7 @@ describe('a shelf and the API', () => {
     onTheWeb['Web Shelf'] = async () => { await slow; return found(listing('shop.example', 'Web Shelf', 70)); };
     const ask = async () => {
       const res = await fetch(`${base}/api/prices`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ items: [{ id }, { id: listed }], currency: 'EUR' }) });
-      return await res.json() as Record<string, any>;
+      return await res.json() as ApiResponse<Array<priceBook.Prices & { pending?: true }>>;
     };
     // A shelf waits for nothing: the EU's lists are read first
     expect((await ask()).data).toMatchObject([{ id, pending: true }, { id: listed, pending: true }]);
@@ -632,10 +633,10 @@ describe('a shelf and the API', () => {
     await until(() => !!webRow(id)?.offers);
     const fourth = await ask();
     expect(fourth.data).toMatchObject([{ id, market: 'eu', via: 'search', estimate: { price: 70, basis: 'shops', shops: 1 } }, { id: listed, via: 'list' }]);
-    expect(fourth.data[0].pending).toBeUndefined();
+    expect(fourth.data?.[0].pending).toBeUndefined();
     expect(fourth.incomplete).toBeUndefined();
     // One perfume asked for by itself says the same
-    const one = await (await fetch(`${base}/api/perfumes/${id}/prices?currency=EUR`)).json() as Record<string, any>;
+    const one = await (await fetch(`${base}/api/perfumes/${id}/prices?currency=EUR`)).json() as ApiResponse<priceBook.Prices>;
     expect(one).toMatchObject({ success: true, data: { via: 'search', market: 'eu', listed: true } });
     expect(one.incomplete).toBeUndefined();
   });
@@ -644,7 +645,7 @@ describe('a shelf and the API', () => {
     const id = unlisted('Web Single');
     const { slow, letGo } = heldBack();
     onTheWeb['Web Single'] = async () => { await slow; return found(listing('shop.example', 'Web Single', 70)); };
-    const first = await (await fetch(`${base}/api/perfumes/${id}/prices?currency=EUR`)).json() as Record<string, any>;
+    const first = await (await fetch(`${base}/api/perfumes/${id}/prices?currency=EUR`)).json() as ApiResponse<priceBook.Prices>;
     expect(first).toMatchObject({ incomplete: true, retryAfter: 45, data: { estimate: null } });
     // Asked again while it runs: still one search
     await fetch(`${base}/api/perfumes/${id}/prices?currency=EUR`);

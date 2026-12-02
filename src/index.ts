@@ -1,3 +1,4 @@
+import type { Server } from 'http';
 import express from 'express';
 import helmet from 'helmet';
 import rateLimit from 'express-rate-limit';
@@ -94,7 +95,7 @@ app.use(notFoundHandler);
 app.use(errorHandler);
 
 // Global server variable
-let server: any;
+let server: Server | undefined;
 
 // Graceful shutdown
 const gracefulShutdown = async (signal: string) => {

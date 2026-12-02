@@ -430,7 +430,6 @@ describe('a reading that fails for a reason of its own', () => {
   it('is dropped all the same when what was thrown is no Error, and the readings behind it are made', async () => {
     const made: string[] = [];
     const queue = queueOf(async (id, kind) => {
-      // eslint-disable-next-line @typescript-eslint/no-throw-literal
       if (id === 1) throw undefined;
       made.push(`${kind}:${id}`);
     });
@@ -516,7 +515,6 @@ describe('a pass that ends in an error', () => {
       if (others <= 2) throw new SourceBusyError();
     });
     // The warning itself fails once (the log cannot be written), and with something that is no Error: the pass ends there
-    // eslint-disable-next-line @typescript-eslint/no-throw-literal
     warned.mockImplementationOnce(() => { throw 'log full'; });
     queue.add(1, 'a');
     queue.add(2, 'b');
@@ -724,7 +722,6 @@ describe('forgetting what waits', () => {
   it('while a reading is under way that then throws something that is no Error keeps nothing of it either', async () => {
     const first = gate();
     let tries = 0;
-    // eslint-disable-next-line @typescript-eslint/no-throw-literal
     const queue = queueOf(async () => { tries += 1; await first.wait; throw undefined; });
     queue.add(1, 'a');
     await settle();

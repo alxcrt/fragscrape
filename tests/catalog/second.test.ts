@@ -270,7 +270,17 @@ describe('a page that cannot be read', () => {
 });
 
 describe('photo choice for perfumes that already have a cut-out', () => {
+  const original = transport.get;
+  beforeAll(() => {
+    transport.noGap = true;
+    mem.prepare('DELETE FROM upstream_requests').run();
+    mem.prepare('DELETE FROM upstream_state').run();
+  });
+  afterAll(() => { transport.get = original; transport.noGap = false; });
+
   it('asks once, and when it cannot be decided leaves it open until the next day', async () => {
+    const pages: string[] = [];
+    transport.get = async (url) => { pages.push(new URL(url).pathname); return { status: 200, body: '<span itemprop="ratingValue">4.1</span>', redirect: '' }; };
     const id = catalog.upsertItem({ path: 'Le_Labo/decide', mediaKey: 'cccccc', image: 'perfumes/cc/cccccc_decide-le-labo_1200.jpg', name: 'Decide', brand: 'Le Labo', variant: null, year: 2015, gender: null, rating: 8, votes: 999999 });
     mem.prepare('INSERT INTO second_link (id, sid, path) VALUES (?, 7, ?)').run(id, '/perfume/Le-Labo/Decide-7.html');
     mem.prepare("INSERT INTO image_meta (id, bounds, model) VALUES (?, NULL, 'bria+glass2')").run(id);
@@ -279,8 +289,10 @@ describe('photo choice for perfumes that already have a cut-out', () => {
     expect(await second.enrichStep(async (row) => { asked.push(row.id); })).toBe('chose');
     expect(asked).toEqual([id]);
     expect(second.linked(id)).toMatchObject({ photo: null });
-    expect(await second.enrichStep(async (row) => { asked.push(row.id); })).not.toBe('chose');
+    // The next step leaves the chooser alone and goes on to other work: this perfume's details
+    expect(await second.enrichStep(async (row) => { asked.push(row.id); })).toBe('worked');
     expect(asked).toEqual([id]);
+    expect(pages).toEqual(['/perfume/Le-Labo/Decide-7.html']);
     mem.prepare("UPDATE second_link SET photo_tried_at = datetime('now', '-2 days') WHERE id = ?").run(id);
     expect(await second.enrichStep(async (row) => { asked.push(row.id); second.setPhotoChoice(row.id, true); })).toBe('chose');
     expect(second.linked(id)).toMatchObject({ photo: true });

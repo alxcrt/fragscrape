@@ -9,9 +9,11 @@ jest.mock('../../src/catalog/imageWorkerClient', () => ({ matteInWorker: async (
 
 import * as catalog from '../../src/catalog/catalog';
 import * as priceBook from '../../src/catalog/prices';
+import * as service from '../../src/catalog/service';
 import { transport } from '../../src/catalog/upstream';
 import { errorHandler } from '../../src/api/middleware/errorHandler';
 import router from '../../src/api/routes/simple';
+import type { ApiResponse } from '../../src/types';
 
 let server: http.Server;
 let base: string;
@@ -21,10 +23,10 @@ const now = () => Math.floor(Date.now() / 1000);
 
 const entry = (name: string) => catalog.upsertItem({ path: `Dior/${name}`, name, brand: 'Dior', mediaKey: null, image: null, variant: null, year: 2015, gender: null, rating: null, votes: null });
 const offers = (...sized: Array<[number, number]>): priceBook.Offer[] => sized.map(([ml, price], i) => ({ shop: `shop${i}.com`, ml, price, currency: 'USD', link: null }));
-const get = async (path: string) => { const res = await fetch(`${base}${path}`); return { status: res.status, body: await res.json() as Record<string, any> }; };
+const get = async (path: string) => { const res = await fetch(`${base}${path}`); return { status: res.status, body: await res.json() as ApiResponse<priceBook.Prices> }; };
 const post = async (body: unknown) => {
   const res = await fetch(`${base}/api/prices`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
-  return { status: res.status, body: await res.json() as Record<string, any> };
+  return { status: res.status, body: await res.json() as ApiResponse<Array<priceBook.Prices & { pending?: true }>> };
 };
 
 beforeAll(async () => {
@@ -40,7 +42,7 @@ afterAll(async () => {
   await new Promise((resolve) => server.close(resolve));
 });
 // No reading of one test lands in the next
-afterEach(() => require('../../src/catalog/service').offersIdle());
+afterEach(() => service.offersIdle());
 beforeEach(() => {
   asked = [];
   for (const table of ['upstream_requests', 'upstream_state', 'market_offers', 'exchange_rates']) mem.prepare(`DELETE FROM ${table}`).run();
@@ -56,8 +58,8 @@ describe('GET /api/perfumes/{id}/prices', () => {
     expect(usual.status).toBe(200);
     expect(usual.body).toMatchObject({ success: true, data: { id, currency: 'USD', estimate: { ml: 100, price: 130, basis: 'shops', shops: 2 }, sizes: [{ ml: 50 }, { ml: 100 }] } });
     expect(usual.body.incomplete).toBeUndefined();
-    expect((await get(`/api/perfumes/${id}/prices?ml=50`)).body.data.estimate).toMatchObject({ ml: 50, price: 90 });
-    expect((await get(`/api/perfumes/${id}/prices?ml=7.5`)).body.data.estimate).toMatchObject({ ml: 7.5, basis: 'scaled' });
+    expect((await get(`/api/perfumes/${id}/prices?ml=50`)).body.data?.estimate).toMatchObject({ ml: 50, price: 90 });
+    expect((await get(`/api/perfumes/${id}/prices?ml=7.5`)).body.data?.estimate).toMatchObject({ ml: 7.5, basis: 'scaled' });
     expect(asked).toEqual([]);
   });
 
@@ -138,8 +140,6 @@ describe('a source that rests', () => {
 });
 
 describe('the market named in a request', () => {
-  // eslint-disable-next-line @typescript-eslint/no-require-imports
-  const service = require('../../src/catalog/service');
   afterEach(() => jest.restoreAllMocks());
 
   it('reaches the single price and the shelf, in lower case; none named is none', async () => {
@@ -160,8 +160,6 @@ describe('the market named in a request', () => {
 
 describe('the readings that wait', () => {
   it('are at most a thousand: a shelf beyond that is asked for again later', async () => {
-    // eslint-disable-next-line @typescript-eslint/no-require-imports
-    const service = require('../../src/catalog/service');
     // Nothing can be read: every reading asked for stays queued
     const fill = mem.prepare('INSERT INTO upstream_requests (source, at) VALUES (?, ?)');
     for (let i = 0; i < 12; i++) fill.run('first', now());
@@ -175,8 +173,7 @@ describe('the readings that wait', () => {
 
 describe('the markets that can be asked', () => {
   it('are only this server\'s own when no proxy to another is set', () => {
-    // eslint-disable-next-line @typescript-eslint/no-require-imports
-    expect(require('../../src/catalog/service').priceMarkets()).toEqual({ us: 'open' });
+    expect(service.priceMarkets()).toEqual({ us: 'open' });
   });
 });
 
@@ -200,7 +197,7 @@ describe('POST /api/prices', () => {
     for (let i = 0; i < 12; i++) fill.run('first', now());
     const res = await post({ items: [{ id: stored }, { id: fresh }] });
     expect(res.body).toMatchObject({ incomplete: true, retryAfter: 60, data: [{ id: stored, estimate: { price: 140 } }, { id: fresh, estimate: null, pending: true }] });
-    expect(res.body.data[0].pending).toBeUndefined();
+    expect(res.body.data![0].pending).toBeUndefined();
   });
 
   it('refuses a list that is empty, too long or misshapen', async () => {

@@ -7,11 +7,9 @@ import { Perfume } from '../types';
 import { DatabaseError } from '../api/middleware/errorHandler';
 import { validateGender } from '../utils/validation';
 
-interface DatabaseRow {
-  [key: string]: any;
-}
+const PRODUCTION_STATUSES = ['in-production', 'discontinued', 'unknown'] as const;
 
-interface PerfumeRow extends DatabaseRow {
+interface PerfumeRow {
   id: number;
   brand: string;
   name: string;
@@ -41,6 +39,7 @@ interface PerfumeRow extends DatabaseRow {
   rank: number | null;
   rank_category: string | null;
   perfumer: string | null;
+  production_status: string | null;
   similar_fragrances: string;
   scraped_at: string;
 }
@@ -130,9 +129,9 @@ class DatabaseService {
       try {
         this.db.exec(`ALTER TABLE perfumes ADD COLUMN ${migration.column} ${migration.type}`);
         logger.info(`Added ${migration.column} column to perfumes table`);
-      } catch (error: any) {
+      } catch (error) {
         // Column may already exist, ignore error
-        if (!error.message.includes('duplicate column name')) {
+        if (!(error as Error).message.includes('duplicate column name')) {
           logger.debug(`Migration for ${migration.column} failed (may already exist)`);
         }
       }
@@ -149,8 +148,8 @@ class DatabaseService {
         this.db.exec('ALTER TABLE perfumes DROP COLUMN cached_until');
         logger.info('Dropped cached_until column from perfumes table');
       }
-    } catch (error: any) {
-      logger.debug('Migration for perfumes.cached_until removal failed:', error.message);
+    } catch (error) {
+      logger.debug('Migration for perfumes.cached_until removal failed:', (error as Error).message);
     }
 
     // Create indexes
@@ -257,7 +256,7 @@ class DatabaseService {
       rank: row.rank || undefined,
       rankCategory: row.rank_category || undefined,
       perfumer: row.perfumer || undefined,
-      productionStatus: (['in-production', 'discontinued', 'unknown'].includes(row.production_status) ? row.production_status : undefined) as 'in-production' | 'discontinued' | 'unknown' | undefined,
+      productionStatus: PRODUCTION_STATUSES.find((status) => status === row.production_status),
       similarFragrances: (() => {
         const raw = JSON.parse(row.similar_fragrances || '[]');
         if (raw.length === 0) return [];

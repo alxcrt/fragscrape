@@ -59,7 +59,7 @@ export interface Hit {
  * Light JSON requests, a few per search a person would type. A refused key (403) is this
  * module's business; only "too many requests" pauses the queue.
  */
-export const upstream = new Upstream('search', ORIGIN, {
+const upstream = new Upstream('search', ORIGIN, {
   // Someone typing asks a few times per name (answers are stored, so each text is asked once)
   budget: [[60, 30, 8], [60 * 60, 300, 60], [DAY, 1500, 300]],
   gapMs: 40,

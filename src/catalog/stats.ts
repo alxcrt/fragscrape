@@ -42,7 +42,7 @@ const GENDERS: Gender[] = ['female', 'male', 'unisex'];
 type Ranked = Array<[string, number]>;
 type Years = Record<string, number>;
 
-export interface FirstCounts { perfumes: number; brands: number; years: Years }
+interface FirstCounts { perfumes: number; brands: number; years: Years }
 export interface SecondCounts { perfumes: number; years: Years; gender: Record<Gender, number>; notes: Ranked; perfumers: Ranked; countries: Ranked }
 
 // ---------- reading the sources ----------

@@ -29,7 +29,7 @@ describe('without a key for the gateway', () => {
     delete process.env.AI_GATEWAY_API_KEY;
     try {
       let fresh!: typeof web;
-      jest.isolateModules(() => { fresh = require('../../src/catalog/webDiscovery'); });
+      await jest.isolateModulesAsync(async () => { fresh = await import('../../src/catalog/webDiscovery'); });
       const asked = jest.fn(async () => answer());
       fresh.finder.leads = asked;
       expect(fresh.open()).toBe(false);

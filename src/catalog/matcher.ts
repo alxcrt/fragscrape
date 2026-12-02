@@ -32,7 +32,7 @@ export function editDistance(a: string, b: string, max = 3): number {
 }
 
 /** Similarity of one query token to one candidate token, 0..1. */
-export function tokenSimilarity(q: string, c: string, allowPrefix: boolean): number {
+function tokenSimilarity(q: string, c: string, allowPrefix: boolean): number {
   if (q === c) return 1;
   if (allowPrefix && q.length >= 1 && c.startsWith(q)) return 0.95;
   if (q.length >= 4 && c.length >= 4) {

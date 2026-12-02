@@ -12,7 +12,7 @@ const path = z.object({
   availability: z.string().nullable(), condition: z.string().nullable(), validUntil: z.string().nullable(),
 });
 const product = z.object({ name: z.string(), brand: z.string().nullable(), offers: z.array(path) });
-export type ProductPath = z.infer<typeof path>;
+type ProductPath = z.infer<typeof path>;
 export type ShopProduct = z.infer<typeof product>;
 
 type Node = Record<string, unknown>;
@@ -188,7 +188,7 @@ export interface JudgeAsk {
   knowsHouse: (brand: string) => boolean;
   at: number;
 }
-export type Refusal = 'another house' | 'house not named' | 'not named first' | 'not own bottle'
+type Refusal = 'another house' | 'house not named' | 'not named first' | 'not own bottle'
   | 'not a fragrance' | 'no single price' | 'another currency' | 'no single size'
   | 'below bottle size' | 'stock unstated' | 'not orderable' | 'not new' | 'expired'
   | 'invalid expiry' | 'two prices for one size' | 'no product records';

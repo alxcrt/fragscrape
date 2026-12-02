@@ -1,4 +1,5 @@
 import Database from 'better-sqlite3';
+import sharp from 'sharp';
 
 const mem = new Database(':memory:');
 /** Detail records the service stored */
@@ -20,9 +21,11 @@ jest.mock('../../src/catalog/imageWorkerClient', () => ({
 }));
 
 import * as catalog from '../../src/catalog/catalog';
-import { cleanName, opaqueBounds, toItem, IMAGE_VERSION, match as matchLabel, autocomplete as suggest } from '../../src/catalog/service';
+import * as service from '../../src/catalog/service';
+import { cleanName, opaqueBounds, toItem, IMAGE_VERSION, match, autocomplete } from '../../src/catalog/service';
 import * as secondSource from '../../src/catalog/second';
-import { transport as requests, PageRequest } from '../../src/catalog/upstream';
+import * as priceBook from '../../src/catalog/prices';
+import { transport, PageRequest } from '../../src/catalog/upstream';
 import { errorCode } from '../../src/utils/apiResponse';
 
 beforeAll(() => catalog.initCatalog());
@@ -80,8 +83,6 @@ describe('errorCode', () => {
 });
 
 describe('pacing of live lookups', () => {
-  const { transport } = require('../../src/catalog/upstream');
-  const { match, autocomplete } = require('../../src/catalog/service');
   const original = transport.get;
   let calls: string[];
   beforeAll(() => { transport.noGap = true; });
@@ -127,9 +128,6 @@ describe('pacing of live lookups', () => {
 });
 
 describe('perfumes found through the second source\'s search', () => {
-  const transport = requests;
-  const match = matchLabel, autocomplete = suggest;
-  const service = require('../../src/catalog/service');
   const original = transport.get;
   const key = Buffer.from(`${'k'.repeat(64)}validUntil=${Math.floor(Date.now() / 1000) + 20 * 86400}`).toString('base64');
   const searchPage = `<script>let toAbby = "${key}"; window.fragranticaRuntime = {"algoliaAppId":"FGVI612DFZ"};</script>`;
@@ -513,9 +511,6 @@ describe('perfumes found through the second source\'s search', () => {
 });
 
 describe('photos that do not download', () => {
-  const sharp = require('sharp');
-  const service = require('../../src/catalog/service');
-  const second = require('../../src/catalog/second');
   const realFetch = global.fetch;
   let requested: string[];
   afterEach(() => { global.fetch = realFetch; });
@@ -554,7 +549,7 @@ describe('photos that do not download', () => {
     expect(img).toMatchObject({ final: false, type: 'image/webp' });
     // The second photo was asked for once, did not download, and the first photo was used
     expect(requested.filter((u) => u.includes('/o.77.jpg'))).toHaveLength(1);
-    expect(second.linked(id)).toMatchObject({ sid: 77, photo: null });
+    expect(secondSource.linked(id)).toMatchObject({ sid: 77, photo: null });
     // A cut-out made from the first photo is then current, not "outdated"
     mem.prepare("INSERT INTO image_cache_v4 (id, width, type, data) VALUES (?, 240, 'image/webp', x'00')").run(id);
     mem.prepare("INSERT INTO image_meta (id, bounds, model, source) VALUES (?, NULL, 'bria+glass3', 'first')").run(id);
@@ -595,7 +590,7 @@ describe('photos that do not download', () => {
     // Nothing to show until the perfume's page at the second source is known
     expect(toItem(catalog.getById(id)!, 'https://h')).toMatchObject({ imageStatus: 'none' });
     expect(await service.image(id, 'small')).toBeNull();
-    second.setLink(id, 987654, '/perfume/Maison-Photo/Only-Second-Photo-987654.html');
+    secondSource.setLink(id, 987654, '/perfume/Maison-Photo/Only-Second-Photo-987654.html');
     expect(toItem(catalog.getById(id)!, 'https://h')).toMatchObject({ imageStatus: 'pending', image: expect.stringContaining(`/images/${id}.webp`) });
     expect(await service.image(id, 'small')).toMatchObject({ type: 'image/webp', final: false });
     expect(requested).toEqual(['https://fimgs.net/mdimg/perfume/o.987654.jpg']);
@@ -603,8 +598,6 @@ describe('photos that do not download', () => {
 });
 
 describe('cut-outs made before the glass repair restored missing pieces', () => {
-  const sharp = require('sharp');
-  const service = require('../../src/catalog/service');
   const realFetch = global.fetch;
   let requested: string[];
   afterEach(() => { global.fetch = realFetch; worker.down = false; });
@@ -801,10 +794,8 @@ describe('cut-outs made before the glass repair restored missing pieces', () => 
 });
 
 describe('a perfume without a photo of its own', () => {
-  const { transport } = require('../../src/catalog/upstream');
-  const service = require('../../src/catalog/service');
-  const second = require('../../src/catalog/second');
-  const realGet = transport.get, realDetailFor = second.detailFor;
+  const realGet = transport.get;
+  let secondDetail: jest.SpiedFunction<typeof secondSource.detailFor>;
   let asked: string[];
   // As the first source serves it: a placeholder where the photo would be, and further down
   // the photos of other perfumes of the house
@@ -823,12 +814,14 @@ describe('a perfume without a photo of its own', () => {
     path: `Rimmel_Eugene_Rimmel/${name}`, mediaKey: null, image: null, name, brand: 'Rimmel', variant: null, year: 1866, gender: 'female', rating: null, votes: null,
   });
   beforeEach(() => {
-    asked = []; saved.length = 0; service.forgetFakePages(); second.detailFor = async () => null;
+    asked = []; saved.length = 0; service.forgetFakePages(); secondDetail = jest.spyOn(secondSource, 'detailFor').mockResolvedValue(null);
     // The request budget is shared: no test here depends on what the tests before it used up
     for (const table of ['upstream_requests', 'upstream_state']) mem.prepare(`DELETE FROM ${table}`).run();
     transport.get = async (url: string) => { asked.push(url); return { status: 200, body: page(url.split('/').pop()!, url.endsWith('Rated') ? rated : ''), redirect: '' }; };
   });
-  afterEach(() => { transport.get = realGet; second.detailFor = realDetailFor; service.forgetFakePages(); });
+  beforeAll(() => { transport.noGap = true; });
+  afterEach(() => { transport.get = realGet; secondDetail.mockRestore(); service.forgetFakePages(); });
+  afterAll(() => { transport.noGap = false; });
 
   it('has its page stored even when nobody rated or described it yet', async () => {
     const id = entry('Tilia');
@@ -858,10 +851,8 @@ describe('a perfume without a photo of its own', () => {
 });
 
 describe('a page that is another perfume\'s under this perfume\'s name', () => {
-  const { transport } = require('../../src/catalog/upstream');
-  const service = require('../../src/catalog/service');
-  const second = require('../../src/catalog/second');
-  const realGet = transport.get, realDetailFor = second.detailFor;
+  const realGet = transport.get;
+  let secondDetail: jest.SpiedFunction<typeof secondSource.detailFor>;
   let asked: string[];
   const page = (photo: string) => `<html><head><title>Aventus by Creed</title></head><body><div itemscope itemtype="https://schema.org/Product">
     <h1 class="p_name_h1" itemprop="name">Aventus <span itemprop="brand"><span itemprop="name">Creed</span></span></h1>
@@ -869,10 +860,12 @@ describe('a page that is another perfume\'s under this perfume\'s name', () => {
     </div></body></html>`;
   const answer = (html: string) => { transport.get = async (url: string) => { asked.push(url); return { status: 200, body: html, redirect: '' }; }; };
   beforeEach(() => {
-    asked = []; saved.length = 0; service.forgetFakePages(); second.detailFor = async () => null;
+    asked = []; saved.length = 0; service.forgetFakePages(); secondDetail = jest.spyOn(secondSource, 'detailFor').mockResolvedValue(null);
     for (const table of ['upstream_requests', 'upstream_state']) mem.prepare(`DELETE FROM ${table}`).run();
   });
-  afterEach(() => { transport.get = realGet; second.detailFor = realDetailFor; service.forgetFakePages(); });
+  beforeAll(() => { transport.noGap = true; });
+  afterEach(() => { transport.get = realGet; secondDetail.mockRestore(); service.forgetFakePages(); });
+  afterAll(() => { transport.noGap = false; });
   /** Each with a photo of its own: entries are found again by the key in the photo's file name. */
   const entry = (name: string, key: string) => catalog.upsertItem({
     path: `Creed/${name}`, mediaKey: key, image: `perfumes/${key.slice(0, 2)}/${key}_${name}-creed_1200.jpg`, name, brand: 'Creed', variant: null, year: 2010, gender: 'male', rating: 8.4, votes: 8903,
@@ -924,7 +917,7 @@ describe('a page that is another perfume\'s under this perfume\'s name', () => {
   it('is answered from the second source alone when that has the perfume', async () => {
     const id = entry('secondonly', 'aa11b6');
     answer(page('0d/0d9e6c-ippi-patchouli-essence-de-parfum-carrement-belle_1200.jpg'));
-    second.detailFor = async () => ({ notes: { top: ['Pineapple'], heart: ['Birch'], base: ['Musk'] }, accords: [{ name: 'Fruity', strength: 100 }], perfumers: ['Erwin Creed'], gender: 'male' });
+    secondDetail.mockResolvedValue({ notes: { top: ['Pineapple'], heart: ['Birch'], base: ['Musk'] }, accords: [{ name: 'Fruity', strength: 100 }], perfumers: ['Erwin Creed'], gender: 'male' });
     const detail = await service.detail(id, 'https://h');
     expect(detail).toMatchObject({ name: 'secondonly', brand: 'Creed', perfumer: 'Erwin Creed', accords: ['Fruity'] });
     expect(JSON.stringify(detail.notes)).toContain('Pineapple');
@@ -940,9 +933,6 @@ describe('a page that is another perfume\'s under this perfume\'s name', () => {
 });
 
 describe('what a perfume costs', () => {
-  const { transport } = require('../../src/catalog/upstream');
-  const service = require('../../src/catalog/service');
-  const priceBook = require('../../src/catalog/prices');
   const realGet = transport.get;
   const now = () => Math.floor(Date.now() / 1000);
   let asked: string[];
@@ -1047,7 +1037,7 @@ describe('what a perfume costs', () => {
   });
 
   it('is never another perfume\'s: such offers are asked for once more, and then none are kept', async () => {
-    const foreign = () => offersPage(...['sephora.com', 'jomashop.com', 'macys.com', 'fragrancex.com'].map((shop) => offer(shop, '99.00', '100 ml', 'chanel-bleu-de-chanel-edp')));
+    const foreign = () => offersPage(...['sephora.com', 'jomashop.com', 'macys.com', 'fragrancex.com'].map((shop) => offer(shop, '99.00', '100 ml', 'chanel-bleu-de-chanel-edp'))).replace('</body>', '<img class="p-main-img" src="https://media.parfumo.com/perfumes/ab/abcdef-bleu-de-chanel_1200.jpg"></body>');
     const id = entry('Marked');
     pages['Dior/Marked'] = [foreign(), foreign()];
     // Not "no shop offers it": the reading failed, and is worth another try in six hours
@@ -1065,6 +1055,37 @@ describe('what a perfume costs', () => {
     pages['Dior/Sauvage Again'] = [foreign(), offered('Sauvage Again')];
     expect((await service.prices(next, {})).prices.estimate).toMatchObject({ ml: 100, price: 127.75 });
     expect(offersAsked()).toHaveLength(4);
+  });
+
+  it('checks a list photo even with zero or two readable shop addresses', async () => {
+    const pictured = (html: string, slug: string, rated = false) => html.replace('</body>', `
+      <img class="p-main-img" src="https://media.parfumo.com/perfumes/ab/abcdef-${slug}_1200.jpg">
+      ${rated ? '<div itemtype="https://schema.org/AggregateRating"><span itemprop="ratingValue">8</span><span itemprop="ratingCount">100</span></div>' : ''}</body>`);
+    for (const links of [0, 2]) {
+      const name = `Sparse ${links}`;
+      const id = entry(name);
+      let html = offersPage(...Array.from({ length: Math.max(1, links) }, (_, i) => offer(`shop${i}.com`, '99.00', '100 ml', 'dior-sparse')));
+      if (!links) html = html.replace(/href="[^"]*"/g, 'href="https://affiliate.example/123"');
+      const foreign = pictured(html, 'bleu-de-chanel');
+      pages[`Dior/${name}`] = [foreign, foreign];
+      expect(await service.prices(id, {})).toMatchObject({ complete: false, prices: { estimate: null, sizes: [], offers: [] } });
+      expect(priceBook.held(id, 'us')).toMatchObject({ offers: null, failures: 1 });
+    }
+    expect(offersAsked()).toHaveLength(4);
+
+    const recovered = entry('Sparse Recovered');
+    const own = pictured(offersPage(offer('a.com', '99.00', '100 ml', '123')), 'sparse-recovered-dior');
+    pages['Dior/Sparse Recovered'] = [own.replace('abcdef-sparse-recovered-dior', 'abcdef-bleu-de-chanel'), own];
+    expect((await service.prices(recovered, {})).prices.estimate).toMatchObject({ price: 99, shops: 1 });
+    expect(offersAsked()).toHaveLength(6);
+
+    for (const rated of [false, true]) {
+      const name = `Partial ${rated}`;
+      const id = entry(name);
+      const partial = pictured(offersPage(offer('a.com', '90.00', '100 ml', '123')), 'other-dior', rated);
+      pages[`Dior/${name}`] = [partial, partial];
+      expect((await service.prices(id, {})).prices.estimate?.price ?? null).toBe(rated ? 90 : null);
+    }
   });
 
   it('is not asked for again and again when the page is not an offers page', async () => {
@@ -1103,7 +1124,7 @@ describe('what a perfume costs', () => {
     mem.prepare('UPDATE market_offers SET fetched_at = ? WHERE id = ?').run(now() - 8 * 86400, id);
     pages['Dior/Aged'] = offersPage(offer('sephora.com', '150.00', '100 ml', 'dior-aged-edt'));
     expect((await service.prices(id, {})).prices.estimate).toMatchObject({ price: 127.75 });
-    await until(() => priceBook.held(id, 'us').due === false);
+    await until(() => priceBook.held(id, 'us')?.due === false);
     expect(offersAsked()).toHaveLength(2);
     expect(await service.prices(id, {})).toMatchObject({ complete: true, prices: { estimate: { price: 150, shops: 1 } } });
     expect(offersAsked()).toHaveLength(2);
@@ -1129,7 +1150,7 @@ describe('what a perfume costs', () => {
     const { prices } = await service.prices(id, { currency: 'EUR' });
     expect(prices).toMatchObject({ currency: 'EUR', rateDay: '2026-12-01', estimate: { ml: 100, price: 110.13 } });
     expect(asked.filter((url) => url.includes('ecb.europa.eu'))).toHaveLength(1);
-    expect((await service.prices(id, { currency: 'RON' })).prices.estimate.price).toBe(560.56);
+    expect((await service.prices(id, { currency: 'RON' })).prices.estimate?.price).toBe(560.56);
     expect((await service.prices(id, { currency: 'USD' })).prices).toMatchObject({ currency: 'USD', estimate: { price: 127.75 } });
     expect(asked.filter((url) => url.includes('ecb.europa.eu'))).toHaveLength(1);
     // A currency the rates do not list is refused, not answered with nothing
@@ -1164,9 +1185,8 @@ describe('what a perfume costs', () => {
     });
     const id = entry('Rested');
     pages['Dior/Rested'] = offered('Rested');
-    const second = require('../../src/catalog/second');
-    const realDetailFor = second.detailFor, plain = transport.get;
-    second.detailFor = async () => null;
+    const plain = transport.get;
+    const secondDetail = jest.spyOn(secondSource, 'detailFor').mockResolvedValue(null);
     transport.get = async (url: string) => (url.endsWith('/Dior/Resting')
       ? { status: 200, body: '<html><h1 class="p_name_h1" itemprop="name">Resting</h1><img class="p-main-img" itemprop="image" src="https://media.parfumo.com/perfumes/0d/0d9e6c-ippi-patchouli-carrement-belle_1200.jpg"></html>', redirect: '' }
       : plain(url));
@@ -1176,15 +1196,13 @@ describe('what a perfume costs', () => {
       expect(offersAsked()).toHaveLength(0);
       expect(priceBook.held(id, 'us')).toBeNull();
     } finally {
-      second.detailFor = realDetailFor;
+      secondDetail.mockRestore();
       service.forgetFakePages();
     }
   });
 });
 
 describe('images made to order', () => {
-  const sharp = require('sharp');
-  const service = require('../../src/catalog/service');
 
   it('are cut from the stored cut-out by its recorded box, and listed with every perfume', async () => {
     const id = catalog.upsertItem({ path: 'Creed/made-to-order', mediaKey: 'bb22c1', image: 'perfumes/bb/bb22c1_made-to-order-creed_1200.jpg', name: 'Made To Order', brand: 'Creed', variant: null, year: 2020, gender: null, rating: 8, votes: 10 });
@@ -1197,14 +1215,14 @@ describe('images made to order', () => {
     const variant = { width: 240, trim: true, pad: 0, bg: null, format: 'webp' as const };
     const first = await service.imageVariant(id, variant);
     expect(first).toMatchObject({ type: 'image/webp', final: true });
-    expect(await sharp(first.body).metadata()).toMatchObject({ width: 75, height: 240 });
+    expect(await sharp(first!.body).metadata()).toMatchObject({ width: 75, height: 240 });
     // made once: kept in memory, and two requests at the same moment share the work
     expect(service.imageVariantReady(id, variant)).toBe(true);
-    expect((await service.imageVariant(id, variant)).body).toBe(first.body);
+    expect((await service.imageVariant(id, variant))?.body).toBe(first!.body);
     const other = { ...variant, width: 96 };
     expect(service.imageVariantReady(id, other)).toBe(false);
     const [a, b] = await Promise.all([service.imageVariant(id, other), service.imageVariant(id, other)]);
-    expect(a.body).toBe(b.body);
+    expect(a!.body).toBe(b!.body);
     expect(await service.imageVariant(999999, variant)).toBeNull();
 
     const item = toItem(catalog.getById(id)!, 'https://h');

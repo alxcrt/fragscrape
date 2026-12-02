@@ -16,9 +16,9 @@ import { readPages } from './webPages';
 import { JudgeAsk, judgeProducts, readProducts } from './webProducts';
 import { Offer } from './prices';
 
-export { open, waitFor, PER_TEN_MINUTES, said, finder, pace, SearchFailed } from './webDiscovery';
+export { open, waitFor, PER_TEN_MINUTES, said, finder, SearchFailed } from './webDiscovery';
 export type { WebAsk } from './webDiscovery';
-export interface SearchReport { searches?: number; tokens?: number; discovered: number; answered: number; unread: number; refused: number }
+interface SearchReport { searches?: number; tokens?: number; discovered: number; answered: number; unread: number; refused: number }
 export type SearchReading =
   | { status: 'found'; offers: [Offer, ...Offer[]]; report: SearchReport }
   | { status: 'none' | 'unread'; report: SearchReport };
