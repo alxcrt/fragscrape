@@ -330,10 +330,10 @@ function inLine(size: SizePrice, sizes: SizePrice[]): boolean {
     && ((other.ml < size.ml && size.price < other.low) || (other.ml > size.ml && size.price > other.high)));
 }
 
-/**
- * What each size costs across the shops, smallest size first. A size whose only price is
- * out of line with the other sizes (inLine) is left out.
- */
+/** The next-highest ratio on the saved lists was 2.72; the two false 1 ml sizes were above 15. */
+const MAX_CURVE_RATIO = 5;
+
+/** What each size costs, excluding inverted prices and sizes far above the other sizes' price curve. */
 export function bySize(offers: Priced[]): SizePrice[] {
   const prices = new Map<number, number[]>();
   for (const offer of perShop(offers)) prices.set(offer.ml, [...(prices.get(offer.ml) ?? []), offer.price]);
@@ -342,7 +342,11 @@ export function bySize(offers: Priced[]): SizePrice[] {
     const price = asked.length % 2 ? asked[middle] : (asked[middle - 1] + asked[middle]) / 2;
     return { ml, price, low: asked[0], high: asked[asked.length - 1], shops: asked.length };
   });
-  return sizes.filter((size) => inLine(size, sizes));
+  const consistent = sizes.filter((size) => inLine(size, sizes));
+  return consistent.filter((size) => {
+    const from = estimate(consistent.filter((other) => other !== size), size.ml);
+    return !from || size.price <= MAX_CURVE_RATIO * from.price;
+  });
 }
 
 /** Below this many millilitres a size is a sample or a travel spray, priced unlike a bottle */
