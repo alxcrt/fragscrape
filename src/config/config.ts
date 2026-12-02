@@ -1,5 +1,6 @@
 import dotenv from 'dotenv';
 import { z } from 'zod';
+import { MARKETS, Market } from '../catalog/markets';
 
 dotenv.config();
 
@@ -27,6 +28,11 @@ const configSchema = z.object({
   scraper: z.object({
     baseUrl: z.string().url().default('https://www.parfumo.com'),
   }),
+  /** Shop prices (catalog/markets.ts): the market this server sees by itself, and the proxies other markets are asked through */
+  offers: z.object({
+    homeMarket: z.enum(MARKETS as [Market, ...Market[]], `OFFERS_HOME_MARKET must be one of ${MARKETS.join(', ')}`),
+    proxies: z.record(z.string(), z.string().regex(/^http:\/\/[^\s/@]+:\d+$/, 'a market\'s proxy (OFFERS_EU_PROXY, OFFERS_US_PROXY) must look like http://host:port')),
+  }).refine((offers) => !(offers.homeMarket in offers.proxies), 'the home market (OFFERS_HOME_MARKET) is asked directly: it takes no proxy'),
 });
 
 export type Config = z.infer<typeof configSchema>;
@@ -66,6 +72,13 @@ const config: Config = {
   },
   scraper: {
     baseUrl: process.env.SCRAPER_BASE_URL || 'https://www.parfumo.com',
+  },
+  offers: {
+    homeMarket: (process.env.OFFERS_HOME_MARKET?.trim().toLowerCase() || 'us') as Market,
+    proxies: Object.fromEntries(MARKETS.flatMap((market) => {
+      const proxy = process.env[`OFFERS_${market.toUpperCase()}_PROXY`]?.trim();
+      return proxy ? [[market, proxy]] : [];
+    })),
   },
 };
 

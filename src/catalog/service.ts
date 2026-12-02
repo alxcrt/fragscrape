@@ -18,9 +18,10 @@ import { rank, scoreCandidate, scoreDetail, MatchMode, SHOWN } from './matcher';
 import * as nameSearch from './nameSearch';
 import { counterpart, formOf } from './names';
 import { identityTokens, normalizeText, searchPhrase, photoBelongs } from './normalize';
+import { Market, MARKETS, marketCurrency, marketOrder } from './markets';
 import * as priceBook from './prices';
 import {
-  ListingItem, searchSource, rankingSource, brandSource, parseSimilar, parseDetailExtras, parseBarcode, fetchHtml,
+  ListingItem, searchSource, rankingSource, brandSource, parseSimilar, parseDetailExtras, parseBarcode, fetchHtml, routeTo, HOME_MARKET,
   perfumeUrl, imagePathFromSrc, imageUrl, mediaKeyFromSrc, upstream as firstSource,
 } from './source';
 import { SourceBusyError, Urgency } from './upstream';
@@ -565,91 +566,126 @@ export async function detail(id: number, baseUrl: string): Promise<Detail> {
 
 // ---------- prices ----------
 
-const offerLoads = new Map<number, Promise<void>>();
-/** Perfumes whose offers are to be read as background work */
-const offerQueue = new Set<number>();
-const OFFER_QUEUE_MAX = 500;
-/** The queue looks again this long after the source could not be asked */
+/** The markets whose shop prices can be read: those there is a way to (this server's own view is always one) */
+const openMarkets = (): Market[] => MARKETS.filter((market) => routeTo(market) !== null);
+/**
+ * The markets shop prices can be asked of right now, for /health: `open`, or `resting`
+ * while the way to one is paused (it refused, or the proxy to it cannot be reached).
+ */
+export function priceMarkets(): Partial<Record<Market, 'open' | 'resting'>> {
+  return Object.fromEntries(openMarkets().map((market) => [market, routeTo(market)!.paused() ? 'resting' : 'open']));
+}
+
+/** A perfume as shops name it: house, name and version, by which another product among its offers is told */
+const shopName = (row: CatalogRow) => [row.brand, row.name, row.variant].filter(Boolean).join(' ');
+const offerKey = (id: number, market: Market) => `${market}:${id}`;
+
+const offerLoads = new Map<string, Promise<void>>();
+/** Perfumes whose offers in a market are to be read as background work (offerKey) */
+const offerQueue = new Set<string>();
+const OFFER_QUEUE_MAX = 1000;
+/** The queue looks again this long after a source could not be asked */
 const OFFER_QUEUE_RETRY_MS = 60 * 1000;
 let offersDraining = false;
 
 /**
- * Read a perfume's shop offers from the first source and store them: an empty list when
- * no shop offers it, or when the first source has no page for it. Offers that are another
- * perfume's (prices.offersBelong) are asked for once more, as a perfume page is; when they
- * still are, none are kept.
+ * Read what one market's shops ask for a perfume, from the first source, and store it: an
+ * empty list when no shop offers it, or when the first source has no page for it. Offers
+ * that are another perfume's (prices.offersBelong) are asked for once more, as a perfume
+ * page is; when they still are, none are kept. Nor are offers of another market than the
+ * one asked for: the page was then not answered from where it was asked.
  */
-async function readOffers(entry: CatalogRow, urgency: Urgency): Promise<void> {
-  if (Date.now() < pagesOffUntil) throw new SourceBusyError();
+async function readOffers(entry: CatalogRow, market: Market, urgency: Urgency): Promise<void> {
+  const way = routeTo(market);
+  if (!way) throw new Error(`no way to the ${market} shops is set`);
+  // This server's own perfume pages rest after fake ones, and an offers page is one. A way
+  // through another country leaves from another address. (Finding a perfume's page the
+  // first time is a search, from here; searches were never answered with fakes.)
+  if (market === HOME_MARKET && Date.now() < pagesOffUntil) throw new SourceBusyError();
   let path: string;
   try {
     path = await resolvePath(entry, urgency);
   } catch (err) {
     if (!(err instanceof NotAtFirstSource)) throw err;
-    priceBook.store(entry.id, []);
+    priceBook.store(entry.id, [], market);
     return;
   }
   // Finding its page may have given the entry the first source's name for it
   const row = catalog.getById(entry.id) ?? entry;
   const url = priceBook.offersUrl(perfumeUrl(path));
-  const read = async () => priceBook.parseOffers(await fetchHtml(url, priceBook.OFFERS_MARK, urgency));
+  const read = async () => priceBook.parseOffers(await fetchHtml(url, priceBook.OFFERS_MARK, urgency, way), market);
   let offers = await read();
   if (!priceBook.offersBelong(offers, row.name)) offers = await read();
   if (!priceBook.offersBelong(offers, row.name)) {
-    logger.warn(`Perfume ${row.id} (${path}): the offers on its page are another perfume's; none kept`);
-    priceBook.storeUnread(row.id);
+    logger.warn(`Perfume ${row.id} (${path}): the ${market} offers on its page are another perfume's; none kept`);
+    priceBook.storeUnread(row.id, market);
     return;
   }
-  priceBook.store(row.id, offers);
+  const currency = priceBook.mainCurrency(offers);
+  if (currency && currency !== marketCurrency(market)) {
+    logger.warn(`Perfume ${row.id} (${path}): asked for the ${market} shops, answered with prices in ${currency}; none kept`);
+    priceBook.storeUnread(row.id, market);
+    return;
+  }
+  priceBook.store(row.id, priceBook.ownOffers(offers, shopName(row)), market);
 }
 
 /**
- * One reading per perfume at a time. Rejects only when the source cannot be asked now; any
- * other failure is remembered, so the page is not asked for again on every request.
+ * One reading per perfume and market at a time. Rejects only when the source cannot be
+ * asked now; any other failure is remembered, so the page is not asked for again on every
+ * request.
  */
-function loadOffers(row: CatalogRow, urgency: Urgency): Promise<void> {
-  let load = offerLoads.get(row.id);
+function loadOffers(row: CatalogRow, market: Market, urgency: Urgency): Promise<void> {
+  const key = offerKey(row.id, market);
+  let load = offerLoads.get(key);
   if (!load) {
-    load = readOffers(row, urgency)
+    load = readOffers(row, market, urgency)
       .catch((err) => {
         if (err instanceof SourceBusyError) throw err;
-        logger.warn(`Offers of perfume ${row.id} could not be read: ${(err as Error).message}`);
-        priceBook.storeUnread(row.id);
+        logger.warn(`The ${market} offers of perfume ${row.id} could not be read: ${(err as Error).message}`);
+        priceBook.storeUnread(row.id, market);
       })
-      .finally(() => offerLoads.delete(row.id));
-    offerLoads.set(row.id, load);
+      .finally(() => offerLoads.delete(key));
+    offerLoads.set(key, load);
   }
   return load;
 }
 
-/** Read the queued perfumes' offers one after another, inside the share of requests kept for background work. */
+/**
+ * Read the queued offers one after another, inside the share of requests kept for
+ * background work. A market whose way cannot be asked now (pace limit reached, or it is
+ * resting) is left for the next look; the other market's are still read.
+ */
 async function drainOffers(): Promise<void> {
   if (offersDraining) return;
   offersDraining = true;
+  const resting = new Set<Market>();
   try {
-    for (const id of offerQueue) {
+    for (const key of offerQueue) {
+      const [market, id] = [key.slice(0, key.indexOf(':')) as Market, Number(key.slice(key.indexOf(':') + 1))];
+      if (resting.has(market)) continue;
       const row = catalog.getById(id);
-      const stored = row ? priceBook.held(id) : null;
+      const stored = row ? priceBook.held(id, market) : null;
       if (row && (!stored || stored.due)) {
         try {
-          await loadOffers(row, 'background');
+          await loadOffers(row, market, 'background');
         } catch {
-          // The source cannot be asked now (pace limit reached, or it is resting): the rest waits
-          setTimeout(() => void drainOffers(), OFFER_QUEUE_RETRY_MS).unref();
-          return;
+          resting.add(market);
+          continue;
         }
       }
-      offerQueue.delete(id);
+      offerQueue.delete(key);
     }
   } catch (err) {
     logger.warn(`Reading queued offers failed: ${(err as Error).message}`);
   } finally {
     offersDraining = false;
+    if (resting.size > 0) setTimeout(() => void drainOffers(), OFFER_QUEUE_RETRY_MS).unref();
   }
 }
 
-function queueOffers(id: number): void {
-  if (offerQueue.size < OFFER_QUEUE_MAX) offerQueue.add(id);
+function queueOffers(id: number, market: Market): void {
+  if (offerQueue.size < OFFER_QUEUE_MAX) offerQueue.add(offerKey(id, market));
   void drainOffers();
 }
 
@@ -658,13 +694,19 @@ export interface PriceOptions {
   ml?: number;
   /** Currency of the answer; the one the shops ask in when left out */
   currency?: string;
+  /** Whose shops to ask first; when left out, the currency decides (markets.marketOrder) */
+  market?: Market;
 }
 
 /**
- * What a perfume costs (prices.ts). Stored offers answer at once, and are read again as
- * background work when they are old. Offers never read are read now when `wait`,
- * otherwise as background work. `complete` is false while they are still to be read: the
- * answer is then not "no price known", and worth asking for again shortly.
+ * What a perfume costs (prices.ts), from one market's shops: the first of the markets, in
+ * the order asked for, whose shops give a price for the size; else the first that lists
+ * the perfume at all. Stored offers answer at once, and are read again as background work
+ * when they are old. Offers never read are read now when `wait`, otherwise as background
+ * work. A later market is read only once the one before it was read and gave no price: no
+ * request is spent on it while the earlier one is still to come, though what is stored of
+ * it answers meanwhile. `complete` is false while offers are still to be read: the answer
+ * is then not the last word, and worth asking for again shortly.
  */
 export async function prices(id: number, options: PriceOptions, wait = true): Promise<{ prices: priceBook.Prices; complete: boolean }> {
   const row = catalog.getById(id);
@@ -675,37 +717,50 @@ export async function prices(id: number, options: PriceOptions, wait = true): Pr
   if (options.currency && supported && !(options.currency in supported)) {
     throw new ValidationError(`currency: not one of ${Object.keys(supported).sort().join(', ')}`);
   }
-  let stored = priceBook.held(id);
+  const name = shopName(row);
   let complete = true;
-  if (stored?.offers) {
-    if (stored.due) queueOffers(id);
-  } else if (!stored || stored.due) {
-    if (wait) {
-      await loadOffers(row, 'waiting').catch(() => { complete = false; });
-      stored = priceBook.held(id);
-    } else {
-      queueOffers(id);
-      complete = false;
+  let earlierToCome = false;
+  let from: { market: Market; stored: priceBook.Held } | null = null;
+  for (const market of marketOrder(options.market, options.currency, openMarkets(), HOME_MARKET)) {
+    let stored = priceBook.held(id, market);
+    if (stored?.offers) {
+      if (stored.due) queueOffers(id, market);
+    } else if ((!stored || stored.due) && !earlierToCome) {
+      if (wait) {
+        await loadOffers(row, market, 'waiting').catch(() => { complete = false; earlierToCome = true; });
+        stored = priceBook.held(id, market);
+      } else {
+        queueOffers(id, market);
+        complete = false;
+        earlierToCome = true;
+      }
     }
+    if (!stored?.offers?.length) continue;
+    if (priceBook.givesPrice(stored, options.ml, name)) {
+      from = { market, stored };
+      break;
+    }
+    from ??= { market, stored };
   }
+  const stored = from?.stored ?? null;
   if (priceBook.needsRates(stored, options.currency) && !priceBook.rates()) await priceBook.refreshRates();
   const table = priceBook.rates();
   if (options.currency && !table && priceBook.needsRates(stored, options.currency)) {
     throw new SourceBusyError('Exchange rates cannot be read right now; try again later, or leave out `currency`');
   }
-  return { prices: priceBook.answer(id, stored, options, table), complete };
+  return { prices: priceBook.answer(id, stored, options, table, { market: from?.market, name }), complete };
 }
 
 /**
  * Prices of several perfumes at once (a shelf), in the order given; unknown ids are left
- * out. Nothing is waited for: a perfume whose offers were never read is `pending`, and
- * its offers are read as background work.
+ * out. Nothing is waited for: a perfume whose offers are still to be read is `pending`,
+ * and they are read as background work.
  */
-export async function pricesOf(items: Array<{ id: number; ml?: number }>, currency?: string): Promise<Array<priceBook.Prices & { pending?: true }>> {
+export async function pricesOf(items: Array<{ id: number; ml?: number }>, currency?: string, market?: Market): Promise<Array<priceBook.Prices & { pending?: true }>> {
   const out: Array<priceBook.Prices & { pending?: true }> = [];
   for (const item of items) {
     if (!catalog.getById(item.id)) continue;
-    const found = await prices(item.id, { ml: item.ml, currency }, false);
+    const found = await prices(item.id, { ml: item.ml, currency, market }, false);
     out.push(found.complete ? found.prices : { ...found.prices, pending: true });
   }
   return out;

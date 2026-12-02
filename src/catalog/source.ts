@@ -1,5 +1,6 @@
 import * as cheerio from 'cheerio';
 import config from '../config/config';
+import { Market } from './markets';
 import { Upstream, Urgency } from './upstream';
 import { sameBrand } from './names';
 
@@ -36,13 +37,39 @@ export const upstream = new Upstream('first', new URL(config.scraper.baseUrl).or
 });
 
 /**
+ * The same source asked from another country, through a proxy there (OFFERS_EU_PROXY,
+ * OFFERS_US_PROXY): its offers pages then list that country's shops (markets.ts). The
+ * proxy only carries the connection; the request is this server's own curl, as accepted
+ * by the source.
+ *
+ * Such requests leave from one address, most likely a datacenter's, so the pace is kept
+ * far below what got a single address marked (about 230 pages in under three hours, see
+ * service.ts): at most 60 an hour and 300 a day, at least 2.5 s apart. Each way has its
+ * own budget and its own pause, so a refusal there stops neither this server's own
+ * requests nor the answers: prices are then given from another market.
+ */
+const abroad = new Map<Market, Upstream>(Object.entries(config.offers.proxies).map(([market, proxy]) => [market as Market, new Upstream(`first-${market}`, new URL(config.scraper.baseUrl).origin, {
+  budget: [[60, 4, 3], [10 * 60, 20, 15], [60 * 60, 60, 45], [24 * 60 * 60, 300, 250]],
+  gapMs: 2500,
+  pauseMs: 60 * 60 * 1000,
+  maxPauseMs: 12 * 60 * 60 * 1000,
+  proxy,
+})]));
+
+/** The market this server sees by itself, where it stands */
+export const HOME_MARKET: Market = config.offers.homeMarket;
+/** The way a market's offers pages are asked: this server's own for its home market, a proxy's for another; null when there is none */
+export const routeTo = (market: Market): Upstream | null => (market === HOME_MARKET ? upstream : abroad.get(market) ?? null);
+
+/**
  * Fetch a page as HTML ('' when it does not exist). Throws SourceBusyError when the
  * source cannot be asked now, and an Error when the page is not what was asked for
  * (`needs` is text every such page contains). No headless browser: it was a request
- * outside the pace limit, and it never got past a refusal anyway.
+ * outside the pace limit, and it never got past a refusal anyway. `from` is the way the
+ * request takes: this server's own, or one through another country (routeTo).
  */
-export async function fetchHtml(url: string, needs?: string, urgency: Urgency = 'waiting'): Promise<string> {
-  const res = await upstream.page(url, urgency);
+export async function fetchHtml(url: string, needs?: string, urgency: Urgency = 'waiting', from: Upstream = upstream): Promise<string> {
+  const res = await from.page(url, urgency);
   if (res.status === 404) return '';
   if (res.status !== 200) throw new Error(`HTTP ${res.status}`);
   const html = res.body;

@@ -29,6 +29,8 @@ export interface PageRequest {
   timeoutSeconds?: number;
   /** Send over a connection that stays open between requests (an API asked many times in a row) */
   keptOpen?: boolean;
+  /** An HTTP proxy the request leaves through ("http://host:port"), for a page asked from another country */
+  proxy?: string;
 }
 
 /** The source cannot be asked right now (budget used up, or it refused us recently). */
@@ -58,6 +60,8 @@ function curlGet(url: string, request: PageRequest = {}): Promise<PageResponse> 
       '--max-filesize', String(MAX_PAGE_BYTES), '--user-agent', DEFAULT_USER_AGENT,
       ...Object.entries(request.headers ?? DEFAULT_HEADERS).flatMap(([k, v]) => ['--header', `${k}: ${v}`]),
       ...(request.body === undefined ? [] : ['--data-raw', request.body]),
+      // The proxy only carries the connection (CONNECT): the page is still asked for by this curl, over TLS
+      ...(request.proxy ? ['--proxy', request.proxy] : []),
       '--write-out', '\n%{http_code} %{redirect_url}', url,
     ], { maxBuffer: MAX_PAGE_BYTES + 4096, timeout: (seconds + 5) * 1000, encoding: 'utf8' }, (err, stdout, stderr) => {
       // curl's own message ("curl: (28) Operation timed out...") says why; the exec error only repeats the command
@@ -134,7 +138,18 @@ export interface UpstreamOptions {
   maxPauseMs: number;
   /** Which answers mean "stop asking". Default: 429, 403, or the bot-check page */
   refused?: (res: PageResponse) => boolean;
+  /** An HTTP proxy every request of this source leaves through (PageRequest.proxy) */
+  proxy?: string;
 }
+
+/**
+ * How long a way through a proxy rests after a request on it failed outright (the proxy
+ * could not be reached, or would not carry the connection): two minutes, doubling with
+ * each repeat up to half an hour. Nothing was asked of the source then, so this is not a
+ * refusal and not the page's fault: the request is worth making again once the way is back.
+ */
+const WAY_REST_MS = 2 * MINUTE;
+const WAY_REST_MAX_MS = 30 * MINUTE;
 
 const refusedByDefault = (res: PageResponse) => res.status === 429 || res.status === 403 || (res.status === 200 && isBotCheck(res.body));
 
@@ -181,7 +196,19 @@ export class Upstream {
       db.prepare('INSERT INTO upstream_requests (source, at) VALUES (?, ?)').run(this.name, nowSeconds());
       db.prepare('DELETE FROM upstream_requests WHERE at < ?').run(nowSeconds() - 2 * 24 * 60 * 60);
       this.lastRequest = Date.now();
-      const res = await transport.get(url, request);
+      let res: PageResponse;
+      try {
+        res = await transport.get(url, this.options.proxy ? { ...request, proxy: this.options.proxy } : request);
+      } catch (err) {
+        if (!this.options.proxy) throw err;
+        const failures = this.state('way_failures') + 1;
+        const rest = Math.min(WAY_REST_MS * 2 ** (failures - 1), WAY_REST_MAX_MS);
+        this.setState('way_failures', failures);
+        this.setState('paused_until', Date.now() + rest);
+        logger.warn(`The way to source "${this.name}" failed (${(err as Error).message}); no requests on it for ${Math.round(rest / MINUTE)} min`);
+        throw new SourceBusyError();
+      }
+      if (this.options.proxy && this.state('way_failures') > 0) this.setState('way_failures', 0);
       if ((this.options.refused ?? refusedByDefault)(res)) {
         const refusals = this.state('refusals') + 1;
         const pause = Math.min(this.options.pauseMs * 2 ** (refusals - 1), this.options.maxPauseMs);

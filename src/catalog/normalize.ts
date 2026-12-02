@@ -19,12 +19,32 @@ const NUMBERS: Record<string, string> = {
   one: '1', two: '2', three: '3', four: '4', five: '5', six: '6', seven: '7', eight: '8', nine: '9', ten: '10',
 };
 
+/**
+ * Words a product's name carries beside the perfume's own, by what they say. One list for
+ * the matcher (which version a label means) and for shop offers (which of them are
+ * another product, prices.ownOffers).
+ */
+const WORDS = {
+  /** How strong it is: a label prints it, a catalog entry often leaves it out */
+  concentration: ['eau', 'parfum', 'toilette', 'cologne', 'extrait', 'edp', 'edt', 'edc'],
+  /** Another perfume of the same line */
+  edition: ['elixir', 'absolu', 'concentree', 'concentre', 'intense'],
+  /** The scent as something other than perfume */
+  form: ['hair', 'mist', 'brume', 'cheveux', 'body', 'lotion', 'oil', 'deodorant', 'aftershave', 'after', 'shave'],
+  /** How an edition is marketed */
+  marketing: ['limited', 'edition', 'collector'],
+  /**
+   * What only a shop's page says: more such forms, and the perfume sold other than as its
+   * retail bottle (a tester, a refill, a set), in the languages of the shops listed
+   */
+  shopOnly: [
+    'deo', 'shower', 'gel', 'balm', 'soap', 'cream',
+    'tester', 'refill', 'recharge', 'recharges', 'nachfullung', 'nachfuellung', 'set', 'sets', 'gift', 'coffret', 'reiseset', 'geschenkset',
+  ],
+};
+
 /** Concentration/variant words: useful to pick a variant, weak for identity. */
-const VARIANT_WORDS = new Set([
-  'eau', 'parfum', 'toilette', 'cologne', 'extrait', 'edp', 'edt', 'edc', 'elixir', 'absolu', 'concentree',
-  'concentre', 'intense', 'hair', 'mist', 'brume', 'cheveux', 'body', 'lotion', 'oil', 'deodorant', 'aftershave',
-  'after', 'shave', 'limited', 'edition', 'collector',
-]);
+const VARIANT_WORDS = new Set([...WORDS.concentration, ...WORDS.edition, ...WORDS.form, ...WORDS.marketing]);
 
 const ABBREVIATIONS: Record<string, string[]> = {
   edp: ['eau', 'de', 'parfum'],
@@ -63,13 +83,21 @@ export function tokenize(input: string): string[] {
 /** Concentration or product-form word ("parfum", "elixir", "mist"). */
 export const isVariantWord = (token: string): boolean => VARIANT_WORDS.has(token);
 
-const CONCENTRATION_WORDS = new Set(['eau', 'parfum', 'toilette', 'cologne', 'extrait', 'edp', 'edt', 'edc']);
+const CONCENTRATION_WORDS = new Set(WORDS.concentration);
 
 /**
  * A variant word that names another product ("elixir", "intense", "hair mist"), unlike a plain
  * concentration, which a label prints and a catalog entry often leaves out.
  */
 export const isFlankerWord = (token: string): boolean => VARIANT_WORDS.has(token) && !CONCENTRATION_WORDS.has(token);
+
+const OTHER_PRODUCT_WORDS = new Set([...WORDS.edition, ...WORDS.form, ...WORDS.shopOnly]);
+/**
+ * A word that, in a shop's page address, says the offer is not a bottle of the perfume it
+ * is filed under: another edition, another form, a tester, a refill, a set. How an
+ * edition is marketed ("limited edition") says no such thing.
+ */
+export const isOtherProductWord = (token: string): boolean => OTHER_PRODUCT_WORDS.has(token);
 
 export function tokenWeight(token: string): number {
   if (STOPWORDS.has(token)) return 0;

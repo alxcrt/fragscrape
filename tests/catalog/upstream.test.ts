@@ -131,6 +131,69 @@ describe('Upstream requests', () => {
   });
 });
 
+describe('a source asked through a proxy', () => {
+  it('sends every request through it, with whatever else the request carries', async () => {
+    const source = new Upstream('viaproxy', ORIGIN, { budget: [[60, 9, 9]], gapMs: 0, pauseMs: 60000, maxPauseMs: 60000, proxy: 'http://10.0.0.9:8888' });
+    const seen: unknown[] = [];
+    transport.get = async (_url, request) => { seen.push(request); return ok; };
+    await source.get(`${ORIGIN}/a`, 'waiting');
+    await source.get(`${ORIGIN}/b`, 'waiting', { timeoutSeconds: 5 });
+    expect(seen).toEqual([{ proxy: 'http://10.0.0.9:8888' }, { timeoutSeconds: 5, proxy: 'http://10.0.0.9:8888' }]);
+  });
+
+  it('rests when the way itself fails, briefly and longer with each repeat, and takes it up again by itself', async () => {
+    const source = new Upstream('wayfails', ORIGIN, { budget: [[60, 99, 99]], gapMs: 0, pauseMs: 60 * 60000, maxPauseMs: 60 * 60000, proxy: 'http://10.0.0.9:8888' });
+    let calls = 0;
+    transport.get = async () => { calls++; throw new Error('request failed: curl: (7) Failed to connect to 10.0.0.9 port 8888'); };
+    const paused = () => Number((mem.prepare("SELECT value FROM upstream_state WHERE key = 'wayfails:paused_until'").get() as { value: string }).value) - Date.now();
+    // Nothing was asked of the source: not a refusal, and not this page's fault. The caller hears "not now"
+    await expect(source.get(`${ORIGIN}/a`, 'waiting')).rejects.toThrow(SourceBusyError);
+    expect(source.paused()).toBe(true);
+    expect(paused()).toBeGreaterThan(1.9 * 60000);
+    expect(paused()).toBeLessThanOrEqual(2 * 60000);
+    // While it rests nothing is sent
+    await expect(source.get(`${ORIGIN}/a`, 'waiting')).rejects.toThrow(SourceBusyError);
+    expect(calls).toBe(1);
+    // The rest over and the way still down: twice as long, and never more than half an hour
+    for (const minutes of [4, 8, 16, 30, 30]) {
+      mem.prepare("UPDATE upstream_state SET value = '0' WHERE key = 'wayfails:paused_until'").run();
+      await expect(source.get(`${ORIGIN}/a`, 'waiting')).rejects.toThrow(SourceBusyError);
+      expect(Math.round(paused() / 60000)).toBe(minutes);
+    }
+    // Back: the request goes through, and the next failure starts at two minutes again
+    mem.prepare("UPDATE upstream_state SET value = '0' WHERE key = 'wayfails:paused_until'").run();
+    transport.get = async () => ok;
+    expect(await source.get(`${ORIGIN}/a`, 'waiting')).toEqual(ok);
+    transport.get = async () => { throw new Error('request failed'); };
+    await expect(source.get(`${ORIGIN}/a`, 'waiting')).rejects.toThrow(SourceBusyError);
+    expect(Math.round(paused() / 60000)).toBe(2);
+  });
+
+  it('a refusal by the source through the proxy is still a refusal, with the source\'s own long pause', async () => {
+    const source = new Upstream('wayrefused', ORIGIN, { budget: [[60, 99, 99]], gapMs: 0, pauseMs: 60 * 60000, maxPauseMs: 60 * 60000, proxy: 'http://10.0.0.9:8888' });
+    transport.get = async () => ({ status: 403, body: '', redirect: '' });
+    await expect(source.get(`${ORIGIN}/a`, 'waiting')).rejects.toThrow(SourceBusyError);
+    const paused = Number((mem.prepare("SELECT value FROM upstream_state WHERE key = 'wayrefused:paused_until'").get() as { value: string }).value) - Date.now();
+    expect(Math.round(paused / 60000)).toBe(60);
+  });
+
+  it('a source asked directly keeps failing loudly: the failure is the request\'s, and nothing rests', async () => {
+    const source = new Upstream('direct', ORIGIN, { budget: [[60, 99, 99]], gapMs: 0, pauseMs: 60000, maxPauseMs: 60000 });
+    transport.get = async () => { throw new Error('request failed: curl: (28) Operation timed out'); };
+    await expect(source.get(`${ORIGIN}/a`, 'waiting')).rejects.toThrow('Operation timed out');
+    await expect(source.get(`${ORIGIN}/a`, 'waiting')).rejects.not.toThrow(SourceBusyError);
+    expect(source.paused()).toBe(false);
+  });
+
+  it('leaves the requests of a source without one as they are', async () => {
+    const source = new Upstream('noproxy', ORIGIN, { budget: [[60, 9, 9]], gapMs: 0, pauseMs: 60000, maxPauseMs: 60000 });
+    const seen: unknown[] = [];
+    transport.get = async (_url, request) => { seen.push(request); return ok; };
+    await source.get(`${ORIGIN}/a`, 'waiting');
+    expect(seen).toEqual([undefined]);
+  });
+});
+
 describe('requests that are not plain page fetches', () => {
   it('passes headers and a body on, and applies the source\'s own refusal rule', async () => {
     const source = new Upstream('k', ORIGIN, { budget: [[60, 9, 9]], gapMs: 0, pauseMs: 60000, maxPauseMs: 60000, refused: (res) => res.status === 429 });
