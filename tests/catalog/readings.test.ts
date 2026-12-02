@@ -115,13 +115,105 @@ describe('a reading that cannot be made now', () => {
   });
 });
 
+describe('a failure that says nothing can be read just now (the database is locked)', () => {
+  const locked = Object.assign(new Error('database is locked'), { code: 'SQLITE_BUSY' });
+  const halting = (read: (id: number, kind: Kind) => Promise<void>) => new ReadingQueue<Kind>(['a', 'b'], {
+    what: 'things', max: 5, retryMs: MINUTE, read, halts: (err) => (err as { code?: string }).code === 'SQLITE_BUSY',
+  });
+
+  it('ends the pass there: no other reading is tried, of any kind, and everything waits for the look', async () => {
+    const tried: string[] = [];
+    let held = true;
+    const queue = halting(async (id, kind) => {
+      tried.push(`${kind}:${id}`);
+      if (held) throw locked;
+    });
+    queue.add(1, 'a');
+    queue.add(2, 'a');
+    queue.add(3, 'b');
+    await settle();
+    expect(tried).toEqual(['a:1']);
+    expect(queue.size()).toBe(3);
+    expect(jest.getTimerCount()).toBe(1);
+    // A minute on the lock is still held: one more try, not three
+    await jest.advanceTimersByTimeAsync(MINUTE);
+    await settle();
+    expect(tried).toEqual(['a:1', 'a:1']);
+    held = false;
+    await jest.advanceTimersByTimeAsync(MINUTE);
+    await settle();
+    expect(tried).toEqual(['a:1', 'a:1', 'a:1', 'a:2', 'b:3']);
+    expect(queue.size()).toBe(0);
+  });
+
+  it('keeps every pass off until the look: what is asked for meanwhile is queued, and not tried against the lock', async () => {
+    let tries = 0, held = true;
+    const queue = halting(async () => { tries += 1; if (held) throw locked; });
+    queue.add(1, 'a');
+    await settle();
+    expect(tries).toBe(1);
+    for (let id = 2; id <= 5; id++) { queue.add(id, id % 2 ? 'a' : 'b'); await settle(); }
+    expect(tries).toBe(1);
+    expect(queue.size()).toBe(5);
+    expect(jest.getTimerCount()).toBe(1);
+    held = false;
+    await jest.advanceTimersByTimeAsync(MINUTE);
+    await settle();
+    expect(tries).toBe(6);
+    expect(queue.size()).toBe(0);
+    // Passes start on arrival again
+    queue.add(9, 'b');
+    await settle();
+    expect(tries).toBe(7);
+  });
+
+  it('that comes while something was queued behind the pass does not start another pass at once either', async () => {
+    let tries = 0;
+    const first = gate();
+    const queue = halting(async (id) => { tries += 1; if (id === 2) await first.wait; if (id === 2 || tries > 2) throw locked; });
+    // The pass is at the second kind when one of the first kind is asked for; then the lock shows
+    queue.add(1, 'a');
+    queue.add(2, 'b');
+    await settle();
+    queue.add(3, 'a');
+    first.open();
+    await settle();
+    expect(tries).toBe(2);
+    expect(queue.size()).toBe(2);
+    expect(jest.getTimerCount()).toBe(1);
+  });
+
+  it('is no failure of the reading it happened to: however long the lock is held, nothing is dropped', async () => {
+    let held = true;
+    const queue = halting(async () => { if (held) throw locked; });
+    queue.add(1, 'a');
+    for (let look = 0; look < 6; look++) { await settle(); await jest.advanceTimersByTimeAsync(MINUTE); }
+    await settle();
+    expect(queue.size()).toBe(1);
+    expect(warned).not.toHaveBeenCalled();
+    held = false;
+    await jest.advanceTimersByTimeAsync(MINUTE);
+    await settle();
+    expect(queue.size()).toBe(0);
+  });
+
+  it('without a rule for it, such a failure is a reading\'s own like any other', async () => {
+    const tried: string[] = [];
+    const queue = queueOf(async (id, kind) => { tried.push(`${kind}:${id}`); if (id === 1) throw locked; });
+    queue.add(1, 'a');
+    queue.add(2, 'b');
+    await settle();
+    expect(tried).toEqual(['a:1', 'b:2']);
+  });
+});
+
 describe('a reading that fails for a reason of its own', () => {
   it('is passed over: the ones behind it and the other kind are read, and it is tried again at the next look', async () => {
     const tried: string[] = [];
     let broken = true;
     const queue = queueOf(async (id, kind) => {
       tried.push(`${kind}:${id}`);
-      if (id === 1 && broken) throw new Error('SQLITE_BUSY: database is locked');
+      if (id === 1 && broken) throw new Error('unreadable row');
     });
     queue.add(1, 'a');
     queue.add(2, 'a');
@@ -173,7 +265,7 @@ describe('a reading that fails for a reason of its own', () => {
     let tries = 0;
     const made: string[] = [];
     const queue = queueOf(async (id, kind) => {
-      if (id === 1) { tries += 1; throw new Error('SQLITE_BUSY: database is locked'); }
+      if (id === 1) { tries += 1; throw new Error('unreadable row'); }
       made.push(`${kind}:${id}`);
     });
     queue.add(1, 'a');
@@ -291,6 +383,24 @@ describe('a reading that fails for a reason of its own', () => {
     expect(warned).not.toHaveBeenCalled();
   });
 
+  it('being busy in between does not start the count over either: three failures of its own drop it, whatever came between', async () => {
+    const outcomes: Array<'fail' | 'busy'> = ['fail', 'busy', 'fail', 'busy', 'fail'];
+    let tries = 0;
+    const queue = queueOf(async () => {
+      tries += 1;
+      const next = outcomes.shift();
+      if (next === 'busy') throw new SourceBusyError();
+      if (next === 'fail') throw new Error('its own');
+    });
+    queue.add(1, 'a');
+    for (let look = 0; look < 4; look++) { await settle(); await jest.advanceTimersByTimeAsync(MINUTE); }
+    await settle();
+    expect(tries).toBe(5);
+    expect(queue.size()).toBe(0);
+    expect(warned).toHaveBeenCalledTimes(1);
+    expect(warned.mock.calls[0][0]).toMatch(/failed 3 times running/);
+  });
+
   it('being busy in between does not count as a failure of its own', async () => {
     const outcomes: Array<'fail' | 'busy'> = ['fail', 'busy', 'busy', 'busy', 'fail'];
     let tries = 0;
@@ -319,8 +429,9 @@ describe('a pass that ends in an error', () => {
       // The other kind's reading cannot be made during the first two passes
       if (others <= 2) throw new SourceBusyError();
     });
-    // The warning itself fails once (the log cannot be written): the pass ends there
-    warned.mockImplementationOnce(() => { throw new Error('log full'); });
+    // The warning itself fails once (the log cannot be written), and with something that is no Error: the pass ends there
+    // eslint-disable-next-line @typescript-eslint/no-throw-literal
+    warned.mockImplementationOnce(() => { throw 'log full'; });
     queue.add(1, 'a');
     queue.add(2, 'b');
     await settle();
@@ -342,6 +453,65 @@ describe('a pass that ends in an error', () => {
   });
 });
 
+describe('a reading queued while a pass is running', () => {
+  it('for a kind the pass has been through is read right after it, also when something else waits for a look', async () => {
+    const made: string[] = [];
+    const second = gate();
+    const queue = queueOf(async (id, kind) => {
+      if (id === 1) throw new Error('unreadable row');
+      if (id === 2) await second.wait;
+      made.push(`${kind}:${id}`);
+    });
+    // One reading of the first kind fails and waits for its look; one of the second kind is under way
+    queue.add(1, 'a');
+    queue.add(2, 'b');
+    await settle();
+    // Now another of the first kind is asked for: the pass is past that kind
+    queue.add(3, 'a');
+    second.open();
+    await settle();
+    // It did not have to wait for the look
+    expect(made).toEqual(['b:2', 'a:3']);
+    expect(queue.size()).toBe(1);
+    expect(jest.getTimerCount()).toBe(1);
+  });
+
+  it('for a kind the pass is at, or has yet to come to, is read by that pass: no other is started for it', async () => {
+    let passes = 0;
+    const immediates = jest.spyOn(global, 'setImmediate');
+    try {
+      const first = gate();
+      const made: string[] = [];
+      const queue = queueOf(async (id, kind) => { if (id === 1) await first.wait; made.push(`${kind}:${id}`); });
+      queue.add(1, 'a');
+      const before = immediates.mock.calls.length;
+      queue.add(2, 'a');
+      queue.add(3, 'b');
+      first.open();
+      // Wait without setImmediate, which is what is being counted
+      for (let i = 0; i < 50; i++) await Promise.resolve();
+      passes = immediates.mock.calls.length - before;
+      expect(made).toEqual(['a:1', 'a:2', 'b:3']);
+      expect(passes).toBe(0);
+      // The same again in a later pass: what the pass before had been through does not count
+      const again = gate();
+      const later = queueOf(async (id, kind) => { if (id === 4) await again.wait; made.push(`${kind}:${id}`); });
+      later.add(9, 'b');
+      for (let i = 0; i < 50; i++) await Promise.resolve();
+      const mark = immediates.mock.calls.length;
+      later.add(4, 'a');
+      later.add(5, 'a');
+      later.add(6, 'b');
+      again.open();
+      for (let i = 0; i < 50; i++) await Promise.resolve();
+      expect(made.slice(-3)).toEqual(['a:4', 'a:5', 'b:6']);
+      expect(immediates.mock.calls.length - mark).toBe(0);
+    } finally {
+      immediates.mockRestore();
+    }
+  });
+});
+
 describe('the look that is set', () => {
   it('does not keep the process running', async () => {
     jest.useRealTimers();
@@ -360,7 +530,57 @@ describe('the look that is set', () => {
   });
 });
 
+describe('a pass that breaks off while something was queued behind it', () => {
+  it('starts no other pass at once: what was queued waits for the look with the rest', async () => {
+    const made: string[] = [];
+    let tries = 0;
+    let third = gate();
+    const queue = queueOf(async (id, kind) => {
+      if (id === 1) {
+        tries += 1;
+        if (tries === 3) await third.wait;
+        throw new Error('unreadable row');
+      }
+      made.push(`${kind}:${id}`);
+    });
+    // A reading of the second kind fails twice
+    queue.add(1, 'b');
+    await settle();
+    await jest.advanceTimersByTimeAsync(MINUTE);
+    await settle();
+    expect(tries).toBe(2);
+    // Its third try is under way when one of the first kind is asked for, behind the pass
+    await jest.advanceTimersByTimeAsync(MINUTE);
+    await settle();
+    expect(tries).toBe(3);
+    queue.add(2, 'a');
+    // ...and the pass breaks off in dropping it: the log cannot be written
+    warned.mockImplementationOnce(() => { throw new Error('log full'); });
+    third.open();
+    third = gate();
+    await settle();
+    expect(made).toEqual([]);
+    expect(queue.size()).toBe(1);
+    expect(jest.getTimerCount()).toBe(1);
+    await jest.advanceTimersByTimeAsync(MINUTE);
+    await settle();
+    expect(made).toEqual(['a:2']);
+  });
+});
+
 describe('forgetting what waits', () => {
+  it('lets passes start again after one that was stopped because nothing could be read', async () => {
+    let tries = 0;
+    const queue = new ReadingQueue<Kind>(['a', 'b'], { what: 'things', max: 5, retryMs: MINUTE, read: async () => { tries += 1; if (tries === 1) throw new Error('held'); }, halts: () => true });
+    queue.add(1, 'a');
+    await settle();
+    queue.clear();
+    queue.add(2, 'a');
+    await settle();
+    expect(tries).toBe(2);
+    expect(queue.size()).toBe(0);
+  });
+
   it('empties every list and takes back the look', async () => {
     const queue = queueOf(async () => { throw new SourceBusyError(); });
     queue.add(1, 'a');
@@ -375,6 +595,23 @@ describe('forgetting what waits', () => {
     queue.add(1, 'a');
     await settle();
     expect(jest.getTimerCount()).toBe(1);
+  });
+
+  it('while a reading is under way keeps nothing of that reading: not its failure, and no look for it', async () => {
+    const first = gate();
+    let tries = 0;
+    const queue = queueOf(async () => { tries += 1; await first.wait; throw new Error('its own'); });
+    queue.add(1, 'a');
+    await settle();
+    queue.clear();
+    first.open();
+    await settle();
+    expect(queue.size()).toBe(0);
+    expect(jest.getTimerCount()).toBe(0);
+    // Asked for again it is tried at once, not held back by the failure that was forgotten
+    queue.add(1, 'a');
+    await settle();
+    expect(tries).toBe(2);
   });
 
   it('forgets the failures counted so far', async () => {

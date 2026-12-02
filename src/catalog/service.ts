@@ -661,7 +661,8 @@ async function readOffers(entry: CatalogRow, market: Market, urgency: Urgency): 
 
 /**
  * One reading per perfume and market at a time. Rejects only when the source cannot be
- * asked now; any other failure is remembered, so the page is not asked for again on every
+ * asked now, or the database cannot be written now (nothing can then be remembered
+ * either); any other failure is remembered, so the page is not asked for again on every
  * request.
  */
 function loadOffers(row: CatalogRow, market: Market, urgency: Urgency): Promise<void> {
@@ -670,7 +671,7 @@ function loadOffers(row: CatalogRow, market: Market, urgency: Urgency): Promise<
   if (!load) {
     load = readOffers(row, market, urgency)
       .catch((err) => {
-        if (err instanceof SourceBusyError) throw err;
+        if (err instanceof SourceBusyError || catalog.databaseBusy(err)) throw err;
         logger.warn(`The ${market} offers of perfume ${row.id} could not be read: ${(err as Error).message}`);
         priceBook.storeUnread(row.id, market);
       })
@@ -695,6 +696,8 @@ const offerQueue = new ReadingQueue<Market>(MARKETS, {
     const stored = row ? priceBook.held(id, market) : null;
     if (row && (!stored || stored.due)) await loadOffers(row, market, 'background');
   },
+  // A locked database stops every reading alike: the pass ends, and the look tries again
+  halts: catalog.databaseBusy,
 });
 
 export interface PriceOptions {
