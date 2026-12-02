@@ -1047,7 +1047,7 @@ describe('what a perfume costs', () => {
   });
 
   it('is never another perfume\'s: such offers are asked for once more, and then none are kept', async () => {
-    const foreign = () => offersPage(...['sephora.com', 'jomashop.com', 'macys.com', 'fragrancex.com'].map((shop) => offer(shop, '99.00', '100 ml', 'chanel-bleu-de-chanel-edp')));
+    const foreign = () => offersPage(...['sephora.com', 'jomashop.com', 'macys.com', 'fragrancex.com'].map((shop) => offer(shop, '99.00', '100 ml', 'chanel-bleu-de-chanel-edp'))).replace('</body>', '<img class="p-main-img" src="https://media.parfumo.com/perfumes/ab/abcdef-bleu-de-chanel_1200.jpg"></body>');
     const id = entry('Marked');
     pages['Dior/Marked'] = [foreign(), foreign()];
     // Not "no shop offers it": the reading failed, and is worth another try in six hours
@@ -1065,6 +1065,37 @@ describe('what a perfume costs', () => {
     pages['Dior/Sauvage Again'] = [foreign(), offered('Sauvage Again')];
     expect((await service.prices(next, {})).prices.estimate).toMatchObject({ ml: 100, price: 127.75 });
     expect(offersAsked()).toHaveLength(4);
+  });
+
+  it('checks a list photo even with zero or two readable shop addresses', async () => {
+    const pictured = (html: string, slug: string, rated = false) => html.replace('</body>', `
+      <img class="p-main-img" src="https://media.parfumo.com/perfumes/ab/abcdef-${slug}_1200.jpg">
+      ${rated ? '<div itemtype="https://schema.org/AggregateRating"><span itemprop="ratingValue">8</span><span itemprop="ratingCount">100</span></div>' : ''}</body>`);
+    for (const links of [0, 2]) {
+      const name = `Sparse ${links}`;
+      const id = entry(name);
+      let html = offersPage(...Array.from({ length: Math.max(1, links) }, (_, i) => offer(`shop${i}.com`, '99.00', '100 ml', 'dior-sparse')));
+      if (!links) html = html.replace(/href="[^"]*"/g, 'href="https://affiliate.example/123"');
+      const foreign = pictured(html, 'bleu-de-chanel');
+      pages[`Dior/${name}`] = [foreign, foreign];
+      expect(await service.prices(id, {})).toMatchObject({ complete: false, prices: { estimate: null, sizes: [], offers: [] } });
+      expect(priceBook.held(id, 'us')).toMatchObject({ offers: null, failures: 1 });
+    }
+    expect(offersAsked()).toHaveLength(4);
+
+    const recovered = entry('Sparse Recovered');
+    const own = pictured(offersPage(offer('a.com', '99.00', '100 ml', '123')), 'sparse-recovered-dior');
+    pages['Dior/Sparse Recovered'] = [own.replace('abcdef-sparse-recovered-dior', 'abcdef-bleu-de-chanel'), own];
+    expect((await service.prices(recovered, {})).prices.estimate).toMatchObject({ price: 99, shops: 1 });
+    expect(offersAsked()).toHaveLength(6);
+
+    for (const rated of [false, true]) {
+      const name = `Partial ${rated}`;
+      const id = entry(name);
+      const partial = pictured(offersPage(offer('a.com', '90.00', '100 ml', '123')), 'other-dior', rated);
+      pages[`Dior/${name}`] = [partial, partial];
+      expect((await service.prices(id, {})).prices.estimate?.price ?? null).toBe(rated ? 90 : null);
+    }
   });
 
   it('is not asked for again and again when the page is not an offers page', async () => {
