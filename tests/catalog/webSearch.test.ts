@@ -681,3 +681,92 @@ describe('unread web pages', () => {
     expect((await service.prices(id, { currency: 'EUR' })).prices.estimate).toBeNull();
   });
 });
+
+describe('search claims when pages cannot be read', () => {
+  const claimed = (name: string, ...hosts: string[]): Searched => {
+    const bottles = hosts.map((host, i) => listing(host, name, 70 + i * 4));
+    const result = found(...bottles);
+    for (const bottle of bottles) webBodies.delete(bottle.url);
+    result.offers = bottles.map(o => ({ url: o.url, ml: o.ml, price: o.price, currency: o.currency, evidence: [{ title: o.title, snippet: `${o.ml} ml ${o.price},00 €` }] }));
+    return result;
+  };
+  it('stores agreeing claims, labels the estimate, converts and scales it, and expires the offers at seven days', async () => {
+    const name = 'Web Claimed';
+    const id = unlisted(name);
+    onTheWeb[name] = async () => claimed(name, 'claim-a.com', 'claim-b.co.uk');
+    await service.prices(id, { currency: 'EUR' });
+    await service.offersIdle();
+    expect(webRow(id)?.offers).toEqual([
+      expect.objectContaining({ price: 70, verified: false }), expect.objectContaining({ price: 74, verified: false }),
+    ]);
+    const reply = await service.prices(id, { currency: 'EUR' });
+    expect(reply).toMatchObject({ complete: true, prices: { via: 'search', verified: false, estimate: { price: 72, ml: 100, shops: 2 } } });
+    expect((await service.prices(id, { currency: 'USD', market: 'eu', ml: 50 })).prices).toMatchObject({ verified: false, estimate: { basis: 'scaled', ml: 50 } });
+    expect(priceBook.history(id, 'eu')).toEqual([]);
+    mem.prepare('UPDATE web_offers SET seen_at = ?, fetched_at = ? WHERE id = ?').run(now() - 6 * DAY, now() - 6 * DAY, id);
+    expect(webRow(id)).toMatchObject({ fresh: true, offers: expect.any(Array) });
+    mem.prepare('UPDATE web_offers SET seen_at = ?, fetched_at = ? WHERE id = ?').run(now() - 7 * DAY, now() - 7 * DAY, id);
+    expect(webRow(id)).toMatchObject({ fresh: false, due: true, offers: null });
+    onTheWeb[name] = async () => found();
+    expect((await service.prices(id, { currency: 'EUR' })).prices.estimate).toBeNull();
+  });
+  it('does not renew the lifetime of claims after an unread or empty reading', async () => {
+    const name = 'Web Claim Expiry';
+    const id = unlisted(name);
+    onTheWeb[name] = async () => claimed(name, 'expiry-a.com', 'expiry-b.com');
+    await service.prices(id, { currency: 'EUR' });
+    await service.offersIdle();
+    mem.prepare('UPDATE web_offers SET seen_at = ?, fetched_at = ? WHERE id = ?').run(now() - 8 * DAY, now() - 8 * DAY, id);
+    priceBook.storeUnread(id, 'eu', 'search');
+    priceBook.store(id, [], 'eu', 'search');
+    expect(webRow(id)).toMatchObject({ offers: null, fresh: false });
+  });
+  it('returns only verified records when a shop page later supplies one', async () => {
+    const name = 'Web Claim Replaced';
+    const id = unlisted(name);
+    onTheWeb[name] = async () => claimed(name, 'replace-a.com', 'replace-b.com');
+    await service.prices(id, { currency: 'EUR' });
+    await service.offersIdle();
+    mem.prepare('UPDATE web_offers SET seen_at = ?, fetched_at = ? WHERE id = ?').run(now() - 8 * DAY, now() - 8 * DAY, id);
+    onTheWeb[name] = async () => {
+      const result = claimed(name, 'replace-a.com', 'replace-b.com');
+      const record = found(listing('readable.com', name, 95));
+      return { ...result, addresses: [...result.addresses, ...record.addresses] };
+    };
+    await service.prices(id, { currency: 'EUR' });
+    await service.offersIdle();
+    const reply = (await service.prices(id, { currency: 'EUR' })).prices;
+    expect(reply.estimate?.price).toBe(95);
+    expect(reply).not.toHaveProperty('verified');
+    expect(webRow(id)?.offers).toEqual([expect.objectContaining({ price: 95, shop: 'readable.com' })]);
+    expect(webRow(id)?.offers?.[0]).not.toHaveProperty('verified');
+  });
+  it.each(['out of stock', 'another perfume', 'another currency', 'ambiguous', 'no records'])('never substitutes a claim for an answered page with %s', async why => {
+    const name = `Web Claim Refused ${why}`;
+    const id = unlisted(name);
+    onTheWeb[name] = async () => {
+      const result = claimed(name, 'refused-a.com', 'refused-b.com');
+      const o = listing('refused-a.com', name, 70, 100, {
+        stock: why === 'out of stock' ? 'out' : 'in',
+        currency: why === 'another currency' ? 'USD' : 'EUR',
+        title: why === 'another perfume' ? 'Dior Other Eau de Toilette 100 ml' : `Dior ${name} Eau de Toilette 100 ml`,
+      });
+      if (why === 'no records') o.body = '<html>Unavailable product</html>';
+      if (why === 'ambiguous') o.body = `<script type="application/ld+json">${JSON.stringify({ '@type': 'Product', name: o.title, brand: 'Dior', offers: { '@type': 'Offer', size: '100 ml', price: 70, priceCurrency: 'EUR' } })}</script>`;
+      found(o);
+      return result;
+    };
+    await service.prices(id, { currency: 'EUR' });
+    await service.offersIdle();
+    expect((await service.prices(id, { currency: 'EUR' })).prices.estimate).toBeNull();
+    expect(webRow(id)?.failures).toBe(1);
+  });
+  it('keeps the reading unread when one shop alone makes a claim', async () => {
+    const name = 'Web Claim Alone';
+    const id = unlisted(name);
+    onTheWeb[name] = async () => claimed(name, 'lonely.com');
+    await service.prices(id, { currency: 'EUR' });
+    await service.offersIdle();
+    expect(webRow(id)).toMatchObject({ offers: null, failures: 1 });
+  });
+});

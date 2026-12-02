@@ -992,6 +992,15 @@ describe('the answer', () => {
   const stored = { offers, at, seenAt: at, due: false, fresh: true, failures: 0, retryIn: 0 };
   const table = { day: '2026-12-01', perEuro: { EUR: 1, USD: 1.16, RON: 5.09 } };
 
+  it('labels only an estimate that uses unverified offers', () => {
+    const mixed = { ...stored, offers: [...offers, { ...o('claim.com', 200, 200), verified: false as const }] };
+    expect(answer(7, mixed, { ml: 200 }, null).verified).toBe(false);
+    expect(answer(7, mixed, { ml: 75 }, null).verified).toBe(false);
+    expect(answer(7, mixed, { ml: 100 }, null)).not.toHaveProperty('verified');
+    const unconvertible = { ...stored, offers: [...offers, { ...o('claim.com', 100, 100), currency: 'EUR', verified: false as const }] };
+    expect(answer(7, unconvertible, { currency: 'USD' }, null)).not.toHaveProperty('verified');
+  });
+
   it('is in the shops\' currency, for the usual bottle, with every size and offer', () => {
     expect(answer(7, stored, {}, null)).toEqual({
       id: 7,

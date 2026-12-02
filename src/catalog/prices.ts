@@ -507,6 +507,7 @@ export type Via = 'list' | 'search';
 /** Where offers found one way are kept, and for how long */
 interface Kept {
   table: 'market_offers' | 'web_offers';
+  unverified?: number;
   /** Stored offers are read again when they are this old */
   fresh: number;
   /** ...and a reading that failed is tried again after this long (`failures`: how many failed running) */
@@ -529,7 +530,7 @@ const KEPT: Record<Via, Kept> = {
   // A search costs money, and what it finds changes slowly: asked again after a month. One
   // that failed is tried again a day on, then two, four: a perfume the search always
   // fails on costs one search a month in the end, not one a day.
-  search: { table: 'web_offers', fresh: 30 * DAY, retry: (failures) => Math.min(DAY * 2 ** Math.max(failures - 1, 0), 30 * DAY), history: false, forgets: true },
+  search: { table: 'web_offers', unverified: 7 * DAY, fresh: 30 * DAY, retry: (failures) => Math.min(DAY * 2 ** Math.max(failures - 1, 0), 30 * DAY), history: false, forgets: true },
 };
 
 export interface Held {
@@ -558,9 +559,16 @@ export function held(id: number, market: Market, via: Via = 'list'): Held | null
     { offers: string | null; seen_at: number | null; fetched_at: number | null; tried_at: number; failures: number } | undefined;
   if (!row) return null;
   const retryIn = Math.max(0, kept.retry(row.failures) - (now() - row.tried_at));
-  const fresh = now() - (row.fetched_at ?? 0) < kept.fresh;
+  let offers = row.offers ? JSON.parse(row.offers) as Offer[] : null;
+  const unverified = offers?.some(o => o.verified === false);
+  const expired = unverified && kept.unverified !== undefined && now() - (row.seen_at ?? row.fetched_at ?? 0) >= kept.unverified;
+  if (expired && offers) {
+    offers = offers.filter(o => o.verified !== false);
+    if (!offers.length) offers = null;
+  }
+  const fresh = !expired && now() - (row.fetched_at ?? 0) < (unverified ? kept.unverified ?? kept.fresh : kept.fresh);
   return {
-    offers: row.offers ? JSON.parse(row.offers) as Offer[] : null,
+    offers,
     at: row.fetched_at,
     seenAt: row.seen_at,
     fresh,
@@ -674,6 +682,7 @@ export function history(id: number, market: Market): PricePoint[] {
 // ---------- the answer ----------
 
 export interface Prices {
+  verified?: false;
   id: number;
   /** The currency of every amount here; null when no price is known and none was asked for */
   currency: string | null;
@@ -744,11 +753,14 @@ export function answer(id: number, stored: Held | null, options: { ml?: number; 
     ...value, price: cents(value.price),
     ...(value.low !== undefined ? { low: cents(value.low) } : {}), ...(value.high !== undefined ? { high: cents(value.high) } : {}),
   });
+  const from = found ? sizes.filter(s => found.basis === 'shops' ? s.ml === found.ml : found.ml < BOTTLE_ML || s.ml >= BOTTLE_ML) : [];
+  const unverified = offers.some(o => o.verified === false && from.some(s => s.ml === o.ml) && priced.some(p => p.ml === o.ml && p.shop === o.shop));
   const seen = stored?.seenAt ?? stored?.at ?? null;
   return {
     id,
     currency,
     ...(market ? { market, via } : {}),
+    ...(unverified ? { verified: false as const } : {}),
     ...(seen ? { asOf: new Date(seen * 1000).toISOString() } : {}),
     listed: !stored || listedNow(stored),
     ...(converted && table ? { rateDay: table.day } : {}),
