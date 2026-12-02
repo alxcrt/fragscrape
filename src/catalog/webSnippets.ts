@@ -10,8 +10,12 @@ export interface SnippetPage { url: string; status: 'unread' | 'refused' }
 
 const UNAVAILABLE = /(?<![a-zà-ÿ])(?:out of stock|sold out|currently unavailable|not available|no longer available|discontinued|nicht (?:mehr )?(?:lieferbar|verfügbar|vorrätig|auf lager)|ausverkauft|derzeit nicht|vergriffen|épuisé|rupture de stock|indisponible|victime de son succès|esaurito|non disponibile|agotado|no disponible|uitverkocht|niet op voorraad|niet leverbaar)(?![a-zà-ÿ])/i;
 
-/** What a figure is when one of these stands right before it: not the price asked now */
-const NOT_THE_PRICE = /(?<![a-zà-ÿ])(?:uvp|rrp|recommended(?: retail)? price|list price|original price|prix de vente conseillé|prix conseillé|statt|anstatt|instead of|was|war|vorher|ancien prix|au lieu de|gratisversand|versand|versandkosten|free shipping|shipping|delivery|livraison offerte|livraison|spedizione|envío|envio|porto)(?:\s+(?:ab|from|dès|over|à partir de))?\W{0,3}$/;
+/**
+ * What a figure is when one of these stands right before it: not the price asked now. A
+ * "from" amount is a least price or a threshold ("ab 49 €" for free delivery, "desde 83 €"
+ * for another bottle), never what one size costs.
+ */
+const NOT_THE_PRICE = /(?<![a-zà-ÿ])(?:uvp|rrp|recommended(?: retail)? price|list price|original price|prix de vente conseillé|prix conseillé|statt|anstatt|instead of|was|war|vorher|ancien prix|au lieu de|gratisversand|versand|versandkosten|free shipping|shipping|delivery|livraison offerte|livraison|spedizione|envío|envio|porto|ab|from|starting at|over|über|dès|à partir de|a partir de|desde|a partire da|vanaf|od)\W{0,3}$/;
 
 /** A text as it is compared: lower case, without crossed-out words and the marks of formatting, in one line */
 const plain = (text: string): string => text.toLowerCase().replace(/~~[^~]*~~/g, ' ').replace(/[#*`|]+/g, ' ').replace(/\s+/g, ' ').trim();
@@ -26,7 +30,8 @@ for (const currency of Intl.supportedValuesOf('currency')) {
 }
 const codes = Intl.supportedValuesOf('currency').map(c => c.toLowerCase()).join('|');
 const signs = [...currencies.keys()].sort((a, b) => b.length - a.length);
-const moneyPattern = signs.map(sign => `${/^[a-z]/.test(sign) ? '(?<![a-z])' : ''}${literal(sign)}${/[a-z]$/.test(sign) ? '(?![a-z])' : ''}`).join('|');
+// A sign of letters stands as a word of its own: "19 résultats" holds no rand ("r")
+const moneyPattern = signs.map(sign => `${/^[a-z]/.test(sign) ? '(?<![a-zà-ÿ])' : ''}${literal(sign)}${/[a-z]$/.test(sign) ? '(?![a-zà-ÿ])' : ''}`).join('|');
 
 function currencyOf(markers: string[], url: string): string | null {
   const possible = [...currencies.get(markers[0]) ?? []].filter(code => markers.every(sign => currencies.get(sign)?.has(code)));
@@ -74,7 +79,7 @@ function quotes(snippet: string, url: string, currency: string, table: Rates | n
   const display = new RegExp(`(${sign} ?\\d{1,5}[.,]\\d{2}|\\d{1,5}[.,]\\d{2} ?${sign})\\1(?=\\d+(?:[.,]\\d+)? ?(?:ml|cl|oz)(?![a-z]))`, 'g');
   const flat = plain(snippet).replace(/[\u00a0\u202f]/g, ' ').replace(perMeasure, ' ').replace(display, '$1 ');
   const figure = '(?<![\\d.,−-])\\d{1,5}(?:[., ]\\d{3}(?!\\d))*(?:[.,]\\d{1,2}|[.,] ?[-–—])?(?![\\d.,])';
-  const amounts = new RegExp(`(?:(?<![a-z])(?<codeBefore>${codes}) ?)?(?<before>${sign}) ?(?<prefix>${figure})(?: ?(?<codeAfter>${codes})(?![a-z]))?|(?<suffix>${figure}) ?(?<after>${sign})(?: ?(?<suffixCode>${codes})(?![a-z]))?`, 'g');
+  const amounts = new RegExp(`(?:(?<![a-zà-ÿ])(?<codeBefore>${codes}) ?)?(?<before>${sign}) ?(?<prefix>${figure})(?: ?(?<codeAfter>${codes})(?![a-zà-ÿ]))?|(?<suffix>${figure}) ?(?<after>${sign})(?: ?(?<suffixCode>${codes})(?![a-zà-ÿ]))?`, 'g');
   const tokens: Array<{ start: number; end: number; ml?: number; price?: number; currency?: string }> = [];
   for (const found of flat.matchAll(amounts)) {
     if (NOT_THE_PRICE.test(flat.slice(Math.max(0, found.index - 64), found.index))) continue;
@@ -106,6 +111,11 @@ function quotes(snippet: string, url: string, currency: string, table: Rates | n
     if (token.price === undefined) continue;
     const j = nearest(i), size = j === null ? undefined : tokens[j];
     if (j === null || size?.ml === undefined) return [];
+    // A price followed by a list of sizes is the price of whichever the page has selected,
+    // which the text does not say: "Pacific Chill 440,00 € Größe - 100ML - 200ML" is the 200 ml one
+    const listed = new Set<number>();
+    for (let k = j; j > i && tokens[k]?.ml !== undefined; k++) listed.add(tokens[k].ml!);
+    if (listed.size > 1) continue;
     if (size.ml >= BOTTLE_ML) result.push({ ml: size.ml, price: token.price, currency: token.currency! });
   }
   return result;
