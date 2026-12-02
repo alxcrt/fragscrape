@@ -53,6 +53,40 @@ describe('readings that wait', () => {
     expect(jest.getTimerCount()).toBe(0);
   });
 
+  it('a look that comes while a pass is running starts no second pass beside it', async () => {
+    const tried: string[] = [];
+    let atOnce = 0, most = 0;
+    const slow = gate();
+    const queue = queueOf(async (id, kind) => {
+      tried.push(`${kind}:${id}`);
+      most = Math.max(most, ++atOnce);
+      try {
+        if (id === 1) throw new SourceBusyError();
+        if (id === 2) await slow.wait;
+      } finally {
+        atOnce -= 1;
+      }
+    });
+    // A look is due in a minute, for a reading that is busy
+    queue.add(1, 'a');
+    await settle();
+    // Half a minute on a slow reading starts, and is still under way when the look comes
+    await jest.advanceTimersByTimeAsync(MINUTE / 2);
+    queue.add(2, 'b');
+    await settle();
+    expect(tried).toEqual(['a:1', 'a:1', 'b:2']);
+    await jest.advanceTimersByTimeAsync(MINUTE / 2);
+    await settle();
+    expect(tried).toEqual(['a:1', 'a:1', 'b:2']);
+    expect(most).toBe(1);
+    // The pass ends: the busy one still waits, and gets a look of its own
+    slow.open();
+    await settle();
+    expect(queue.size()).toBe(1);
+    expect(jest.getTimerCount()).toBe(1);
+    expect(most).toBe(1);
+  });
+
   it('one queued for a kind the pass has been through is read next, with nobody asking again', async () => {
     const made: string[] = [];
     const queue = queueOf(async (id, kind) => {
