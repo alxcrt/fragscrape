@@ -6,7 +6,7 @@ jest.mock('../../src/database/database', () => ({ __esModule: true, default: { g
 import * as catalog from '../../src/catalog/catalog';
 import { transport, PageResponse } from '../../src/catalog/upstream';
 import {
-  sizeInMl, sizeInText, parseOffers, offersBelong, bySize, usualSize, estimate, parseRates, convert, answer,
+  sizeInMl, sizeInText, parseOffers, bySize, usualSize, estimate, parseRates, convert, answer,
   held, store, storeUnread, refreshRates, rates, needsRates, Offer,
   ownOffers, givesPrice, history, settled, takeOver, listedNow,
 } from '../../src/catalog/prices';
@@ -158,33 +158,6 @@ describe('the offers on a page', () => {
     // A whole offer card outside the offers list (another block of the page built the same way)
     const html = page(card('jomashop.com', '71.24', '1 oz')).replace('</body>', `<div class="other-grid">${card('elsewhere.com', '5.00', '100 ml')}</div></body>`);
     expect(parseOffers(html, 'us').map((o) => o.shop)).toEqual(['jomashop.com']);
-  });
-});
-
-describe('whose offers they are', () => {
-  const offer = (path: string | null): Offer => ({ shop: 's', ml: 100, price: 1, currency: 'USD', link: path === null ? null : `https://www.shop.example/${path}` });
-  const sauvage = ['christian-dior-mens-sauvage-edt-spray-1-oz', 'products/christian-dior/sauvage-cologne?sid=saucm1ed', 'shop/product/dior-mens-sauvage-eau-de-toilette-spray-1-oz.?ID=11851515', 'dior-sauvage-cologne/Christian-Dior/mens'];
-  const other = ['chanel-bleu-de-chanel-edp-3-4-oz', 'products/chanel/bleu-de-chanel-cologne', 'shop/product/chanel-bleu-eau-de-parfum', 'bleu-de-chanel-cologne/chanel/mens'];
-
-  it('the perfume\'s own, when the shops\' pages name it', () => {
-    expect(offersBelong(sauvage.map(offer), 'Sauvage')).toBe(true);
-    // One shop of several files a perfume under another name
-    expect(offersBelong([...sauvage.slice(0, 2), offer(other[0])].map((o) => (typeof o === 'string' ? offer(o) : o)), 'Sauvage')).toBe(true);
-    expect(offersBelong(['prada-lhomme-edt-100ml', 'p/prada-l-homme', 'prada/lhomme-cologne'].map(offer), "L'Homme")).toBe(true);
-    expect(offersBelong(['chanel-no-5-edp', 'chanel/no5-perfume', 'chanel-n5-eau-de-parfum'].map(offer), 'N°5')).toBe(true);
-    expect(offersBelong(['frederic-malle-portrait-of-a-lady', 'malle/portrait-lady', 'portrait-of-a-lady-edp'].map(offer), 'Portrait of a Lady (2010)')).toBe(true);
-  });
-
-  it('another perfume\'s, when hardly any of them does', () => {
-    expect(offersBelong(other.map(offer), 'Sauvage')).toBe(false);
-    expect(offersBelong([...other, sauvage[0]].map(offer), 'Sauvage')).toBe(false);
-  });
-
-  it('not doubted when there is too little to tell by', () => {
-    expect(offersBelong(other.slice(0, 2).map(offer), 'Sauvage')).toBe(true);
-    expect(offersBelong([null, null, null, null].map(offer), 'Sauvage')).toBe(true);
-    expect(offersBelong(other.map(offer), 'Y')).toBe(true);
-    expect(offersBelong([], 'Sauvage')).toBe(true);
   });
 });
 

@@ -17,25 +17,25 @@
  *
  * From the offers of one market:
  * - per size, the middle of the shops' prices (a shop counts once per size, with its
- *   lowest price), and the lowest and highest;
+ *   one distinct price, or none when its prices conflict), and the lowest and highest;
  * - for a size no shop lists, an estimate scaled from the sizes that are listed.
  *
  * A perfume's offers page also carries what is not that perfume: the "Intense" beside it,
  * a tester, a refill, a gift set with a size on it, the eau de toilette under the parfum.
- * Measured on 1,024 offers of both markets (2 December 2026): 46 are left out as another
- * product (ownOffers), 41 by their own shop page address (of the 671 that can be read)
- * and 5 with a list that was the other strength throughout; and 7 of 253 sizes are
- * another product by their price alone (inLine). Each was looked at: all are rightly
- * left out but three "intense" offers of two perfumes that some shops sell under that
- * word, and one that cannot be told (see ownOffers).
+ * Measured on 46 saved EU lists and 71 stored US records (2 December 2026): 949 offers,
+ * of which ownOffers leaves out 22 EU offers. The US records were already stored without
+ * shop addresses, so their product identity cannot be checked again here. Of 880 shop-size
+ * groups, 32 have conflicting prices and are omitted. Of the remaining 225 sizes, inLine
+ * leaves out 5. Before conflicting groups are omitted, two false 1 ml sizes cost over 15
+ * times the other sizes' estimate; the next-highest ratio is 2.72. bySize rejects sizes
+ * above five times that estimate. These checks do not prove every remaining offer is the
+ * right product, especially when its address cannot be read.
  *
- * The scaling was measured on the offers of 30 perfumes (1 December 2026), hiding one size
- * at a time: between bottles a price grows with size to the power 0.55 (twice the perfume
- * costs about 1.46 times as much); towards a sample or travel size the power is nearer
- * 0.8. Scaled from every listed bottle size at once, weighted by how many shops list it
- * and how near it is, the estimate was within 15% of the real price for half the sizes
- * and within 35% for four in five. The two neighbouring sizes alone came out the same
- * (14% and 35%), and with them one shop's odd price for a size decides the whole estimate.
+ * A price grows with size to the power 0.55 between bottles, and 0.8 towards a sample or
+ * travel size. It is scaled from every listed size, weighted by shop count and distance.
+ * Re-measured on these saved lists, hiding each retained size in turn: 183 estimates,
+ * half within 11% of the listed price, four in five within 24%. This measures consistency
+ * with the saved shop prices, not an independent check of what the products really cost.
  *
  * Amounts in another currency use the European Central Bank's daily reference rates
  * (one small file, read a few times a day).
@@ -44,7 +44,7 @@ import * as cheerio from 'cheerio';
 import logger from '../utils/logger';
 import { rawDb, runOnce } from './catalog';
 import { Market, marketCurrency } from './markets';
-import { isVariantWord, normalizeText, otherProduct, strength, tokenize } from './normalize';
+import { isVariantWord, otherProduct, strength, tokenize } from './normalize';
 import { SourceBusyError, Upstream } from './upstream';
 
 const HOUR = 60 * 60;
@@ -179,34 +179,6 @@ export function parseOffers(html: string, market: Market): Offer[] {
   return offers;
 }
 
-/** Fewer shop pages than this say too little about whose offers they are */
-const MIN_NAMED = 3;
-
-/**
- * Whether the offers are this perfume's own, as far as the shops' page addresses tell.
- *
- * The first source has answered a marked address with another perfume's data under the
- * requested perfume's name (service.ts); another perfume's prices would be as wrong. A
- * shop's page address spells out the product ("…/dior-sauvage-edt-spray-1-oz…"): on the
- * 30 pages measured, 154 of 155 such addresses carried the perfume's name. So when
- * several can be read and fewer than a third carry a word of the name, the offers are
- * taken for another perfume's.
- */
-export function offersBelong(offers: Offer[], name: string): boolean {
-  const compact = (text: string) => normalizeText(text).replace(/ /g, '');
-  const whole = compact(name);
-  const words = normalizeText(name).split(' ').filter((w) => w.length >= 4);
-  if (whole.length < 3 && words.length === 0) return true;
-  const pages = offers.flatMap((offer) => {
-    if (!offer.link) return [];
-    const { pathname, search } = new URL(offer.link);
-    try { return [compact(decodeURIComponent(pathname + search))]; } catch { return [compact(pathname + search)]; }
-  });
-  if (pages.length < MIN_NAMED) return true;
-  const naming = pages.filter((page) => (whole.length >= 3 && page.includes(whole)) || words.some((w) => page.includes(w))).length;
-  return naming * 3 >= pages.length;
-}
-
 /** The words of a shop's own page address for an offer. */
 function pageWords(link: string): string[] {
   const { pathname } = new URL(link);
@@ -324,7 +296,7 @@ function perShop(offers: Priced[]): Priced[] {
  * to 386 for 1.7 oz; a 150 ml refill at 81 where thirteen shops ask 89 to 97 for 100 ml;
  * a "55 ml" travel set at 235 beside the 70 ml bottle at 208. It is measured only against
  * a size that more shops list: the fewer shops' price cannot rule out the more shops'.
- * (On 253 sizes of both markets this left out 7, each of them another product.)
+ * On the saved lists, after conflicting shop prices are omitted, this leaves out 5 of 225 sizes.
  */
 function inLine(size: SizePrice, sizes: SizePrice[]): boolean {
   return !sizes.some((other) => other.shops > size.shops
