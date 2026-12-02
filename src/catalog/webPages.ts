@@ -5,7 +5,12 @@ import { rawDb, databaseBusy } from './catalog';
 import { Pace, PageResponse, transport } from './upstream';
 import { address } from './webDiscovery';
 
-export type PageReading = { status: 'answered'; address: string; html: string } | { status: 'unread'; address: string };
+/**
+ * What reading a page gave: the page; that the shop says it is gone (404, 410), which is
+ * the shop's own answer; or nothing that can be read (a wall, a refusal, robots, a
+ * time-out, another error).
+ */
+export type PageReading = { status: 'answered'; address: string; html: string } | { status: 'gone'; address: string } | { status: 'unread'; address: string };
 export const network = { lookup: (host: string): Promise<Array<{ address: string; family: number }>> => dns.lookup(host, { all: true }) };
 /**
  * The name this reader gives shops, and the one their robots.txt is read for. It says what
@@ -135,7 +140,8 @@ async function readPage(start: string): Promise<PageReading> {
       if (!(await robots(at, deadline))) break;
       const res = await request(at, deadline);
       if (res.status >= 300 && res.status < 400) { at = address(new URL(res.redirect, at).href); continue; }
-      return res.status === 200 ? { status: 'answered', address: at, html: res.body } : { status: 'unread', address: at };
+      if (res.status === 200) return { status: 'answered', address: at, html: res.body };
+      return res.status === 404 || res.status === 410 ? { status: 'gone', address: at } : { status: 'unread', address: at };
     }
   } catch (err) {
     if (databaseBusy(err)) throw err;

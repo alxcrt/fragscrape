@@ -91,8 +91,12 @@ beforeAll(() => { catalog.initCatalog(); transport.noGap = true; });
 beforeEach(() => {
   asked = []; pages = { eu: {}, us: {} }; onTheWeb = {}; searched = []; webBodies.clear();
   network.lookup = async () => [{ address: '93.184.216.34', family: 4 }];
-  // Shop pages are served by the same stand-in as the source's pages
-  shopClient.get = (url, seconds) => transport.get(url, { timeoutSeconds: seconds });
+  // Shop pages are served by the same stand-in as the source's pages. A shop page it does not
+  // hold cannot be reached at all (no answer), which is not a shop saying the page is gone
+  shopClient.get = async (url, seconds) => {
+    if (!url.endsWith('/robots.txt') && !webBodies.has(url)) throw new Error('connect ECONNREFUSED');
+    return transport.get(url, { timeoutSeconds: seconds });
+  };
   service.forgetFakePages(); service.forgetQueuedOffers();
   for (const table of ['upstream_requests', 'upstream_state', 'market_offers', 'web_offers', 'price_history', 'exchange_rates', 'price_offers', 'migrations']) mem.prepare(`DELETE FROM ${table}`).run();
   transport.get = async (url: string, request?: PageRequest) => {
@@ -678,6 +682,26 @@ describe('unread web pages', () => {
     await service.prices(id, { currency: 'EUR' });
     await until(() => webRow(id)?.failures === 1);
     expect(webRow(id)).toMatchObject({ offers: null, at: null });
+    expect((await service.prices(id, { currency: 'EUR' })).prices.estimate).toBeNull();
+  });
+});
+
+describe('a shop page the shop says is gone', () => {
+  it('lets no claim of the model price it, and the reading is final: the web has none', async () => {
+    const name = 'Web Gone Page';
+    const id = unlisted(name);
+    onTheWeb[name] = async () => {
+      const bottles = ['gone-a.com', 'gone-b.co.uk'].map((host, i) => listing(host, name, 70 + i * 4));
+      const result = found(...bottles);
+      result.offers = bottles.map(o => ({ url: o.url, ml: o.ml, price: o.price, currency: o.currency, evidence: [{ title: o.title, snippet: `${o.ml} ml ${o.price},00 €` }] }));
+      for (const bottle of bottles) webBodies.delete(bottle.url);
+      const get = transport.get;
+      shopClient.get = async (url) => (url.endsWith('/robots.txt') ? get(url) : { status: 404, body: '', redirect: '' });
+      return result;
+    };
+    await service.prices(id, { currency: 'EUR' });
+    await until(() => !!webRow(id)?.offers);
+    expect(webRow(id)).toMatchObject({ offers: [], failures: 0 });
     expect((await service.prices(id, { currency: 'EUR' })).prices.estimate).toBeNull();
   });
 });

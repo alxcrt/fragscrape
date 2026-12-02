@@ -55,8 +55,9 @@
     },
     {
       "url": "https://olara.fr/products/yves-saint-laurent-la-nuit-de-lhomme-bleu-electrique-eau-de-toilette",
-      "status": "unread",
-      "claims": []
+      "status": "refused",
+      "claims": [],
+      "note": "the shop answered 404: the page is gone"
     },
     {
       "url": "https://www.notino.fr/yves-saint-laurent/la-nuit-de-lhomme-bleu-electrique-eau-de-toilette-pour-homme/",
@@ -72,25 +73,27 @@
   "02.wire.json": [
     {
       "url": "https://www.parfum-zentrum.de/maison-alhambra-gray-ash-eau-de-parfum-100-ml-unisex_z903408/",
-      "status": "unread",
+      "status": "refused",
       "claims": [
         [
           100,
           20.29,
           "EUR"
         ]
-      ]
+      ],
+      "note": "the shop answered 404: the page is gone"
     },
     {
       "url": "https://www.parfumsetmoi.fr/maison-alhambra-gray-ash-eau-de-parfum-unisexe-100-ml_z903408/",
-      "status": "unread",
+      "status": "refused",
       "claims": [
         [
           100,
           25.95,
           "EUR"
         ]
-      ]
+      ],
+      "note": "the shop answered 404: the page is gone"
     },
     {
       "url": "https://fragra.de/products/maison-alhambra-perfume-grise-eau-de-perfume-100ml",

@@ -21,7 +21,7 @@ afterAll(() => { shopClient.get = original; network.lookup = lookup; transport.n
 it('asks each page once, through the shop client, within 15 seconds', async () => {
   shopClient.get = jest.fn(async () => response('', 404));
   const [page] = await readPages(['https://shop.example/Case?Size=100']);
-  expect(page.status).toBe('unread');
+  expect(page.status).toBe('gone');
   expect(shopClient.get).toHaveBeenLastCalledWith('https://shop.example/Case?Size=100', expect.any(Number));
   expect((shopClient.get as jest.Mock).mock.calls.every(c => c[1] <= 15)).toBe(true);
 });
