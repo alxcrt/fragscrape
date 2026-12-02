@@ -251,6 +251,24 @@ describe('a failure that says nothing can be read just now (the database is lock
     expect(queue.size()).toBe(0);
   });
 
+  it('leaves a reading\'s own failures counted: three of them drop it, whatever halts came between', async () => {
+    const outcomes: Array<'fail' | 'halt'> = ['fail', 'halt', 'fail', 'halt', 'fail'];
+    let tries = 0;
+    const queue = halting(async () => {
+      tries += 1;
+      const next = outcomes.shift();
+      if (next === 'halt') throw locked;
+      if (next === 'fail') throw new Error('its own');
+    });
+    queue.add(1, 'a');
+    for (let look = 0; look < 4; look++) { await settle(); await jest.advanceTimersByTimeAsync(MINUTE); }
+    await settle();
+    expect(tries).toBe(5);
+    expect(queue.size()).toBe(0);
+    expect(warned).toHaveBeenCalledTimes(1);
+    expect(warned.mock.calls[0][0]).toMatch(/failed 3 times running/);
+  });
+
   it('is no failure of the reading it happened to: however long the lock is held, nothing is dropped', async () => {
     let held = true;
     const queue = halting(async () => { if (held) throw locked; });
@@ -542,6 +560,10 @@ describe('a reading queued while a pass is running', () => {
     expect(made).toEqual(['b:2', 'a:3']);
     expect(queue.size()).toBe(1);
     expect(jest.getTimerCount()).toBe(1);
+    // ...and that was the one pass it asked for: none follows it, turn after turn of the event loop
+    const passes = jest.spyOn(queue as unknown as { drain: () => Promise<void> }, 'drain');
+    await settle();
+    expect(passes).not.toHaveBeenCalled();
   });
 
   it('behind the pass is not forgotten when another arrives after it for the kind the pass is at', async () => {
