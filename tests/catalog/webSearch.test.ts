@@ -19,7 +19,7 @@ import * as catalog from '../../src/catalog/catalog';
 import * as service from '../../src/catalog/service';
 import * as priceBook from '../../src/catalog/prices';
 import * as web from '../../src/catalog/webPrices';
-import { network } from '../../src/catalog/webPages';
+import { network, shopClient } from '../../src/catalog/webPages';
 import { address } from '../../src/catalog/webDiscovery';
 import type { Searched } from '../../src/catalog/webDiscovery';
 import type { Market } from '../../src/catalog/markets';
@@ -30,6 +30,7 @@ import router from '../../src/api/routes/simple';
 import logger from '../../src/utils/logger';
 
 const realGet = transport.get;
+const realShopGet = shopClient.get;
 const realLookup = network.lookup;
 const realFind = web.finder.leads;
 const now = () => Math.floor(Date.now() / 1000);
@@ -90,6 +91,8 @@ beforeAll(() => { catalog.initCatalog(); transport.noGap = true; });
 beforeEach(() => {
   asked = []; pages = { eu: {}, us: {} }; onTheWeb = {}; searched = []; webBodies.clear();
   network.lookup = async () => [{ address: '93.184.216.34', family: 4 }];
+  // Shop pages are served by the same stand-in as the source's pages
+  shopClient.get = (url, seconds) => transport.get(url, { timeoutSeconds: seconds });
   service.forgetFakePages(); service.forgetQueuedOffers();
   for (const table of ['upstream_requests', 'upstream_state', 'market_offers', 'web_offers', 'price_history', 'exchange_rates', 'price_offers', 'migrations']) mem.prepare(`DELETE FROM ${table}`).run();
   transport.get = async (url: string, request?: PageRequest) => {
@@ -127,7 +130,7 @@ afterEach(async () => {
   await service.offersIdle();
   warned.mockRestore();
 });
-afterAll(() => { network.lookup = realLookup; transport.get = realGet; transport.noGap = false; web.finder.leads = realFind; });
+afterAll(() => { network.lookup = realLookup; transport.get = realGet; shopClient.get = realShopGet; transport.noGap = false; web.finder.leads = realFind; });
 
 describe('a perfume no shop list carries', () => {
   it('is looked for on the web once both lists have been asked: not final at first, then what shops\' own pages ask', async () => {

@@ -2,12 +2,42 @@ import dns from 'dns/promises';
 import { BlockList, isIP } from 'net';
 import robotsParser from 'robots-parser';
 import { rawDb, databaseBusy } from './catalog';
-import { DEFAULT_USER_AGENT } from './headers';
 import { Pace, PageResponse, transport } from './upstream';
 import { address } from './webDiscovery';
 
 export type PageReading = { status: 'answered'; address: string; html: string } | { status: 'unread'; address: string };
 export const network = { lookup: (host: string): Promise<Array<{ address: string; family: number }>> => dns.lookup(host, { all: true }) };
+/**
+ * The name this reader gives shops, and the one their robots.txt is read for. It says what
+ * it is and no more: no contact address, which would name the service's owner to every shop.
+ */
+export const PAGE_AGENT = 'fragscrape/2.11 (price check)';
+const ROBOTS_TOKEN = 'fragscrape';
+const MAX_PAGE_BYTES = 6 * 1024 * 1024;
+/**
+ * One plain GET of a shop's page with Node's own client: no redirect followed (the reader
+ * checks each hop), at most `MAX_PAGE_BYTES`, within `seconds`. Shops on Shopify answer
+ * curl, which reads the first source, with 429 or 403, and this client with the page
+ * (measured on 2 December 2026, the same pages and the same name for both).
+ */
+async function fetchPage(url: string, seconds: number): Promise<PageResponse> {
+  const res = await fetch(url, {
+    redirect: 'manual',
+    signal: AbortSignal.timeout(seconds * 1000),
+    headers: { 'User-Agent': PAGE_AGENT, Accept: 'text/html,application/xhtml+xml', 'Accept-Language': 'en-US,en;q=0.9,de;q=0.8' },
+  });
+  const chunks: Uint8Array[] = [];
+  let size = 0;
+  const reader = res.body?.getReader();
+  for (let part = await reader?.read(); reader && part && !part.done; part = await reader.read()) {
+    size += part.value.byteLength;
+    if (size > MAX_PAGE_BYTES) { await reader.cancel(); throw new Error('page too large'); }
+    chunks.push(part.value);
+  }
+  return { status: res.status, body: Buffer.concat(chunks).toString('utf8'), redirect: res.headers.get('location') ?? '' };
+}
+/** Replaceable in tests: how a shop's page is asked for */
+export const shopClient = { get: fetchPage };
 const DAY_MS = 86400000;
 const GAP_MS = 2000;
 const privateV4 = new BlockList();
@@ -44,7 +74,7 @@ async function request(url: string, deadline: number): Promise<PageResponse> {
       if (!addresses.length || !addresses.every(a => publicIP(a.address))) throw new Error('host is not public');
       const seconds = Math.min(15, Math.floor((deadline - Date.now()) / 1000));
       if (seconds <= 0) throw new Error('page time limit');
-      const res = await transport.get(url, { timeoutSeconds: seconds });
+      const res = await shopClient.get(url, seconds);
       if (res.status === 403 || res.status === 429) {
         pace.rest('refusal', DAY_MS, DAY_MS);
         throw new Error('host refused');
@@ -92,10 +122,10 @@ async function robots(url: string, deadline: number): Promise<boolean> {
   }
   if (held.text === null) return false;
   const rules = robotsParser(`${origin}/robots.txt`, held.text);
-  const delay = rules.getCrawlDelay(DEFAULT_USER_AGENT);
+  const delay = rules.getCrawlDelay(ROBOTS_TOKEN);
   const turn = hosts.get(new URL(url).hostname);
   if (turn) turn.gap = Math.max(GAP_MS, (delay ?? 0) * 1000);
-  return rules.isAllowed(url, DEFAULT_USER_AGENT) === true;
+  return rules.isAllowed(url, ROBOTS_TOKEN) === true;
 }
 async function readPage(start: string): Promise<PageReading> {
   const deadline = Date.now() + 15000;
