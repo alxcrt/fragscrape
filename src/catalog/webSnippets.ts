@@ -17,8 +17,8 @@ const UNAVAILABLE = /(?<![a-zà-ÿ])(?:out of stock|sold out|currently unavailab
  */
 const NOT_THE_PRICE = /(?<![a-zà-ÿ])(?:uvp|rrp|recommended(?: retail)? price|list price|original price|prix de vente conseillé|prix conseillé|statt|anstatt|instead of|was|war|vorher|ancien prix|au lieu de|gratisversand|versand|versandkosten|free shipping|shipping|delivery|livraison offerte|livraison|spedizione|envío|envio|porto|ab|from|starting at|over|über|dès|à partir de|a partir de|desde|a partire da|vanaf|od)\W{0,3}$/;
 
-/** A text as it is compared: lower case, without crossed-out words and the marks of formatting, in one line */
-const plain = (text: string): string => text.toLowerCase().replace(/~~[^~]*~~/g, ' ').replace(/[#*`|]+/g, ' ').replace(/\s+/g, ' ').trim();
+/** A text as it is compared: lower case, without crossed-out words and the marks of formatting, in one line; a heading's start stays as "§" */
+const plain = (text: string): string => text.toLowerCase().replace(/~~[^~]*~~/g, ' ').replace(/#+(?= )/g, ' § ').replace(/[#*`|]+/g, ' ').replace(/\s+/g, ' ').trim();
 const literal = (text: string): string => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
 const currencies = new Map<string, Set<string>>();
@@ -116,6 +116,8 @@ function quotes(snippet: string, url: string, currency: string, table: Rates | n
     const listed = new Set<number>();
     for (let k = j; j > i && tokens[k]?.ml !== undefined; k++) listed.add(tokens[k].ml!);
     if (listed.size > 1) continue;
+    // ...and so is one whose size opens a section after it, as a list cut short does: "300,00€ ## Taille - 100ml …"
+    if (j > i && flat.slice(token.end, size.start).includes('§')) continue;
     if (size.ml >= BOTTLE_ML) result.push({ ml: size.ml, price: token.price, currency: token.currency! });
   }
   return result;
