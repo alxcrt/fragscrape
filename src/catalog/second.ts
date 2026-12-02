@@ -196,14 +196,23 @@ function safeDecode(text: string): string {
 
 // ---------- links ----------
 
-export interface Link { sid: number; path: string; photo: boolean | null }
+/**
+ * `noPhoto`: the source's page has no photo yet (it served its "image coming soon" graphic,
+ * not long ago; see PHOTO_NONE_DAYS).
+ */
+export interface Link { sid: number; path: string; photo: boolean | null; noPhoto: boolean }
+
+/** After this long a "coming soon" graphic is looked at again: the source may have a photo by then. */
+const PHOTO_NONE_DAYS = 7;
 
 /** Stored link: a link, null (no counterpart) or undefined (not looked up yet, or due again). */
 export function linked(id: number): Link | null | undefined {
-  const row = rawDb().prepare('SELECT sid, path, photo, checked_at FROM second_link WHERE id = ?').get(id) as
-    { sid: number | null; path: string | null; photo: number | null; checked_at: string } | undefined;
+  const row = rawDb().prepare(`SELECT sid, path, photo, checked_at,
+      (photo_none_at IS NOT NULL AND photo_none_at >= datetime('now', '-${PHOTO_NONE_DAYS} days')) AS no_photo
+    FROM second_link WHERE id = ?`).get(id) as
+    { sid: number | null; path: string | null; photo: number | null; checked_at: string; no_photo: number } | undefined;
   if (!row) return undefined;
-  if (row.sid && row.path) return { sid: row.sid, path: row.path, photo: row.photo === null ? null : row.photo === 1 };
+  if (row.sid && row.path) return { sid: row.sid, path: row.path, photo: row.photo === null ? null : row.photo === 1, noPhoto: row.no_photo === 1 };
   return ageDays(row.checked_at) < RECHECK_DAYS ? null : undefined;
 }
 
@@ -235,7 +244,7 @@ export async function link(row: CatalogRow, urgency: Urgency): Promise<Link | nu
   const entry = matchEntry(row, await brandEntries(row.brand, urgency));
   rawDb().prepare("INSERT OR REPLACE INTO second_link (id, sid, path, photo, checked_at) VALUES (?, ?, ?, NULL, datetime('now'))")
     .run(row.id, entry?.sid ?? null, entry?.path ?? null);
-  return entry ? { sid: entry.sid, path: entry.path, photo: null } : null;
+  return entry ? { sid: entry.sid, path: entry.path, photo: null, noPhoto: false } : null;
 }
 
 /** Whether linking this perfume now needs a page request (its brand listing is not stored). */
@@ -272,6 +281,15 @@ export function choosePhotoByHand(id: number, useSecond: boolean | null): boolea
  */
 export function reopenSecondPhotoChoices(): number {
   return rawDb().prepare('UPDATE second_link SET photo = NULL, photo_tried_at = NULL WHERE photo = 1 AND photo_by_hand = 0').run().changes;
+}
+
+/**
+ * Record whether the source's photo of a linked perfume is its "coming soon" graphic (no
+ * photo yet). While it is, a perfume with no other photo has no image.
+ */
+export function setNoPhoto(id: number, none: boolean): void {
+  if (none) rawDb().prepare("UPDATE second_link SET photo_none_at = datetime('now') WHERE id = ?").run(id);
+  else rawDb().prepare('UPDATE second_link SET photo_none_at = NULL WHERE id = ? AND photo_none_at IS NOT NULL').run(id);
 }
 
 export function photoUrl(sid: number): string {
@@ -461,6 +479,19 @@ export async function enrichStep(choosePhoto: (row: CatalogRow) => Promise<void>
       await choosePhoto(undecided).catch((err) => logger.warn(`Photo choice for ${undecided.id} failed: ${(err as Error).message}`));
       // Still undecided (a photo did not download): note the try, so it comes up again tomorrow, not now
       if (linked(undecided.id)?.photo === null) setPhotoChoice(undecided.id, null);
+      return 'chose';
+    }
+    // A perfume whose only photo was the "coming soon" graphic a while ago may have one now
+    const comingSoon = db.prepare(`
+      SELECT c.* FROM catalog c JOIN second_link l ON l.id = c.id AND l.sid IS NOT NULL
+      WHERE c.image IS NULL AND l.photo_none_at < datetime('now', '-${PHOTO_NONE_DAYS} days')
+      ORDER BY c.votes DESC LIMIT 1
+    `).get() as CatalogRow | undefined;
+    if (comingSoon) {
+      await choosePhoto(comingSoon).catch((err) => logger.warn(`Photo check for ${comingSoon.id} failed: ${(err as Error).message}`));
+      // A download that failed told nothing: the next look is a day later, not at once
+      db.prepare(`UPDATE second_link SET photo_none_at = datetime('now', '-${PHOTO_NONE_DAYS - 1} days')
+        WHERE id = ? AND photo_none_at < datetime('now', '-${PHOTO_NONE_DAYS} days')`).run(comingSoon.id);
       return 'chose';
     }
     // Every unlinked perfume is looked at, most popular first, so brands that cannot be

@@ -301,7 +301,8 @@ describe('photo choice for perfumes that already have a cut-out', () => {
 
 describe('photo choices made by hand', () => {
   const linkedPerfume = (name: string, sid: number, photo: number | null) => {
-    const id = catalog.upsertItem({ path: `Hand/${name}`, mediaKey: null, image: null, name, brand: 'Hand', variant: null, year: 2020, gender: null, rating: 8, votes: 10 });
+    // Known from a search only (no page here): the background has no details to fetch for it
+    const id = catalog.insertFromSearch({ name, brand: 'Hand', year: 2020, gender: null });
     // A choice the rules made carries the time it was made
     mem.prepare("INSERT INTO second_link (id, sid, path, photo, photo_tried_at) VALUES (?, ?, ?, ?, CASE WHEN ? IS NULL THEN NULL ELSE datetime('now') END)")
       .run(id, sid, `/perfume/Hand/${name}-${sid}.html`, photo, photo);
@@ -322,7 +323,7 @@ describe('photo choices made by hand', () => {
     expect(second.linked(id)).toMatchObject({ photo: false });
   });
   it('need a linked page', () => {
-    const id = catalog.upsertItem({ path: 'Hand/Unlinked', mediaKey: null, image: null, name: 'Unlinked', brand: 'Hand', variant: null, year: 2020, gender: null, rating: 8, votes: 10 });
+    const id = catalog.insertFromSearch({ name: 'Unlinked', brand: 'Hand', year: 2020, gender: null });
     expect(second.choosePhotoByHand(id, true)).toBe(false);
     mem.prepare('INSERT INTO second_link (id, sid, path) VALUES (?, NULL, NULL)').run(id);
     expect(second.choosePhotoByHand(id, true)).toBe(false);
@@ -342,6 +343,39 @@ describe('photo choices made by hand', () => {
     expect(second.linked(hand)).toMatchObject({ photo: true });
     for (const row of others) mem.prepare('UPDATE second_link SET photo = 1, photo_tried_at = ? WHERE id = ?').run(row.photo_tried_at, row.id);
     mem.prepare('UPDATE second_link SET photo = 1 WHERE id = ?').run(auto);
+  });
+});
+
+describe('the "coming soon" graphic', () => {
+  it('means no photo for a week; then the perfume is looked at again, at most once a day', async () => {
+    const id = catalog.insertFromSearch({ name: 'Soon', brand: 'Coming', year: 2026, gender: null });
+    second.setLink(id, 901, '/perfume/Coming/Soon-901.html');
+    expect(second.linked(id)).toMatchObject({ noPhoto: false });
+    second.setNoPhoto(id, true);
+    expect(second.linked(id)).toMatchObject({ noPhoto: true });
+    // Whatever else the background step finds to do is answered "not found"
+    transport.get = async () => ({ status: 404, body: '', redirect: '' });
+    const looked: number[] = [];
+    const look = async (row: { id: number }) => { looked.push(row.id); };
+    // Not due yet
+    await second.enrichStep(look);
+    expect(looked).not.toContain(id);
+    mem.prepare("UPDATE second_link SET photo_none_at = datetime('now', '-8 days') WHERE id = ?").run(id);
+    expect(second.linked(id)).toMatchObject({ noPhoto: false });
+    expect(await second.enrichStep(look)).toBe('chose');
+    expect(looked).toEqual([id]);
+    // The look told nothing (the photo did not download): not again until tomorrow
+    expect(second.linked(id)).toMatchObject({ noPhoto: true });
+    await second.enrichStep(look);
+    expect(looked).toEqual([id]);
+    // A perfume with a photo of the first source needs no second look: it has a photo anyway
+    const own = catalog.upsertItem({ path: 'Coming/own', mediaKey: 'c5c5c5', image: 'perfumes/c5/c5c5c5_own-coming_1200.jpg', name: 'Own', brand: 'Coming', variant: null, year: 2026, gender: null, rating: 8, votes: 99999999 });
+    mem.prepare("INSERT INTO second_link (id, sid, path, photo, photo_none_at) VALUES (?, 902, '/perfume/Coming/Own-902.html', 0, datetime('now', '-30 days'))").run(own);
+    await second.enrichStep(look);
+    expect(looked).toEqual([id]);
+    // A real photo clears it
+    second.setNoPhoto(id, false);
+    expect(mem.prepare('SELECT photo_none_at FROM second_link WHERE id = ?').get(id)).toEqual({ photo_none_at: null });
   });
 });
 

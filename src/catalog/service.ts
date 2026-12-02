@@ -62,9 +62,14 @@ export function cleanName(name: string, year: number | null): { name: string; ye
   return { name: m[1], year: year ?? parseInt(m[2], 10) };
 }
 
-/** Whether there is a photo of this perfume: the first source's, or the second's for a linked one. */
+/**
+ * Whether there is a photo of this perfume: the first source's, or the second's for a linked
+ * one, unless that was the second source's "coming soon" graphic not long ago.
+ */
 function hasPhoto(row: CatalogRow): boolean {
-  return !!row.image || !!second.linked(row.id);
+  if (row.image) return true;
+  const link = second.linked(row.id);
+  return !!link && !link.noPhoto;
 }
 
 function imageStatus(row: CatalogRow): ImageStatus {
@@ -1014,10 +1019,14 @@ async function pickPhoto(row: CatalogRow): Promise<Original | null> {
     const body = await download(imageUrl(row.image, 1200));
     return body ? { body, source: 'first' } : null;
   };
-  // The second source's "image coming soon" graphic is no photo: as if none downloaded
-  const secondPhoto = async (sid: number): Promise<Buffer | null> => {
+  // null: did not download (tried again later); 'none': the source's "coming soon" graphic,
+  // which is no photo (and is remembered as such, see second.setNoPhoto)
+  const secondPhoto = async (sid: number): Promise<Buffer | 'none' | null> => {
     const body = await download(second.photoUrl(sid));
-    return body && !(await isPlaceholder(body).catch(() => false)) ? body : null;
+    if (!body) return null;
+    const none = await isPlaceholder(body).catch(() => false);
+    second.setNoPhoto(row.id, none);
+    return none ? 'none' : body;
   };
   let link = second.linked(row.id);
   // Link now when the brand listing is already stored (no request to the source needed)
@@ -1026,11 +1035,16 @@ async function pickPhoto(row: CatalogRow): Promise<Original | null> {
   if (link.photo === false) return first();
   if (link.photo === true) {
     const body = await secondPhoto(link.sid);
-    if (body) return { body, source: 'second' };
-    second.setPhotoChoice(row.id, null);
+    if (body instanceof Buffer) return { body, source: 'second' };
+    second.setPhotoChoice(row.id, body === 'none' ? false : null);
     return first();
   }
   const [a, b] = await Promise.all([first(), secondPhoto(link.sid)]);
+  if (b === 'none') {
+    // No second photo: the first is the one, when there is one
+    if (a) second.setPhotoChoice(row.id, false);
+    return a;
+  }
   if (!a || !b) {
     second.setPhotoChoice(row.id, null);
     return a ?? (b ? { body: b, source: 'second' } : null);
