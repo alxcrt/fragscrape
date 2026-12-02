@@ -733,10 +733,13 @@ function namesIt(text: string, id: number): boolean {
 async function searchOffers(row: CatalogRow, market: Market): Promise<void> {
   const sold = soldAs(row);
   try {
-    const answer = await webPrices.find({ sold, market });
-    const kept = webPrices.verified(answer, sold, market, (text) => namesIt(text, row.id));
-    priceBook.store(row.id, kept, market, 'search');
-    logger.info(`Web search for the ${market} price of perfume ${row.id}: ${kept.length} of ${answer.offers.length} offers kept (${answer.searches ?? '?'} searches, ${answer.tokens ?? '?'} tokens)`);
+    const reading = await webPrices.search({ sold, market,
+      names: (text) => namesIt(text, row.id),
+      knowsHouse: (brand) => catalog.houseAtFirst(brand, true) !== null,
+    });
+    if (reading.status === 'unread') priceBook.storeUnread(row.id, market, 'search');
+    else priceBook.store(row.id, reading.status === 'found' ? reading.offers : [], market, 'search');
+    logger.info(`Web search for the ${market} price of perfume ${row.id}: ${reading.status} (${reading.report.discovered} pages, ${reading.report.unread} unread, ${reading.report.searches ?? '?'} searches, ${reading.report.tokens ?? '?'} tokens)`);
   } catch (err) {
     if (err instanceof SourceBusyError || catalog.databaseBusy(err)) throw err;
     logger.warn(`The web search for the ${market} price of perfume ${row.id} failed: ${webPrices.said(err)}`);

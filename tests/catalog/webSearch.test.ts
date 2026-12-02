@@ -29,6 +29,7 @@ import router from '../../src/api/routes/simple';
 import logger from '../../src/utils/logger';
 
 const realGet = transport.get;
+const realLookup = network.lookup;
 const realFind = web.finder.leads;
 const now = () => Math.floor(Date.now() / 1000);
 const DAY = 24 * 60 * 60;
@@ -126,7 +127,7 @@ afterEach(async () => {
   await service.offersIdle();
   warned.mockRestore();
 });
-afterAll(() => { transport.get = realGet; transport.noGap = false; web.finder.leads = realFind; });
+afterAll(() => { network.lookup = realLookup; transport.get = realGet; transport.noGap = false; web.finder.leads = realFind; });
 
 describe('a perfume no shop list carries', () => {
   it('is looked for on the web once both lists have been asked: not final at first, then what shops\' own pages ask', async () => {
@@ -331,8 +332,8 @@ describe('what a search found is not believed as it stands', () => {
     pages.eu['Solitaire_Maison/Up'] = offersPage();
     pages.us['Solitaire_Maison/Up'] = offersPage();
     onTheWeb['Up'] = async () => found(
-      { url: 'https://shop-a.example/solitaire-maison', title: 'Solitaire Maison Eau de Parfum 100 ml', ml: 100, price: 44, currency: 'EUR', evidence: '100 ml 44,00 €', kind: 'shop', stock: 'in' },
-      { url: 'https://shop-b.example/solitaire-maison-up', title: 'Solitaire Maison Up Eau de Parfum 100 ml', ml: 100, price: 48, currency: 'EUR', evidence: '100 ml 48,00 €', kind: 'shop', stock: 'in' },
+      { url: 'https://shop-a.example/solitaire-maison', title: 'Solitaire Maison Eau de Parfum 100 ml', ml: 100, price: 44, currency: 'EUR', brand: 'Solitaire Maison', evidence: '100 ml 44,00 €', kind: 'shop', stock: 'in' },
+      { url: 'https://shop-b.example/solitaire-maison-up', title: 'Solitaire Maison Up Eau de Parfum 100 ml', ml: 100, price: 48, currency: 'EUR', brand: 'Solitaire Maison', evidence: '100 ml 48,00 €', kind: 'shop', stock: 'in' },
     );
     await service.prices(id, { currency: 'EUR' });
     await until(() => !!webRow(id)?.offers);
