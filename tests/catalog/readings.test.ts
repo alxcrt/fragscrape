@@ -217,6 +217,40 @@ describe('a failure that says nothing can be read just now (the database is lock
     expect(jest.getTimerCount()).toBe(1);
   });
 
+  it('stops a pass that was set to follow another before the lock showed', async () => {
+    const tried: string[] = [];
+    const slow = gate();
+    let held = false;
+    const queue = halting(async (id, kind) => {
+      tried.push(`${kind}:${id}`);
+      if (id === 1) await slow.wait;
+      if (held) throw locked;
+    });
+    // A pass is at the second kind when one of the first kind is asked for: another pass is to follow it
+    queue.add(1, 'b');
+    await settle();
+    queue.add(2, 'a');
+    slow.open();
+    // The first pass ends (no turn of the event loop yet: the pass that follows has not started)
+    for (let i = 0; i < 50; i++) await Promise.resolve();
+    expect(tried).toEqual(['b:1']);
+    // Before it starts, the database is locked, and an arrival starts a pass that finds it so
+    held = true;
+    queue.add(3, 'b');
+    for (let i = 0; i < 50; i++) await Promise.resolve();
+    expect(tried).toEqual(['b:1', 'a:2']);
+    // Now the event loop turns: the pass that was to follow does not run against the lock
+    await settle();
+    expect(tried).toEqual(['b:1', 'a:2']);
+    expect(queue.size()).toBe(2);
+    expect(jest.getTimerCount()).toBe(1);
+    held = false;
+    await jest.advanceTimersByTimeAsync(MINUTE);
+    await settle();
+    expect(tried).toEqual(['b:1', 'a:2', 'a:2', 'b:3']);
+    expect(queue.size()).toBe(0);
+  });
+
   it('is no failure of the reading it happened to: however long the lock is held, nothing is dropped', async () => {
     let held = true;
     const queue = halting(async () => { if (held) throw locked; });
@@ -510,6 +544,23 @@ describe('a reading queued while a pass is running', () => {
     expect(jest.getTimerCount()).toBe(1);
   });
 
+  it('behind the pass is not forgotten when another arrives after it for the kind the pass is at', async () => {
+    const made: string[] = [];
+    const second = gate();
+    const queue = queueOf(async (id, kind) => { if (id === 2) await second.wait; made.push(`${kind}:${id}`); });
+    queue.add(1, 'a');
+    queue.add(2, 'b');
+    await settle();
+    // The pass is at the second kind: first one for the kind behind it, then one for the kind it is at
+    queue.add(3, 'a');
+    queue.add(4, 'b');
+    second.open();
+    await settle();
+    expect(made).toEqual(['a:1', 'b:2', 'b:4', 'a:3']);
+    expect(queue.size()).toBe(0);
+    expect(jest.getTimerCount()).toBe(0);
+  });
+
   it('for a kind the pass is at, or has yet to come to, is read by that pass: no other is started for it', async () => {
     let passes = 0;
     const immediates = jest.spyOn(global, 'setImmediate');
@@ -643,6 +694,24 @@ describe('forgetting what waits', () => {
     expect(queue.size()).toBe(0);
     expect(jest.getTimerCount()).toBe(0);
     // Asked for again it is tried at once, not held back by the failure that was forgotten
+    queue.add(1, 'a');
+    await settle();
+    expect(tries).toBe(2);
+  });
+
+  it('while a reading is under way that then throws something that is no Error keeps nothing of it either', async () => {
+    const first = gate();
+    let tries = 0;
+    // eslint-disable-next-line @typescript-eslint/no-throw-literal
+    const queue = queueOf(async () => { tries += 1; await first.wait; throw undefined; });
+    queue.add(1, 'a');
+    await settle();
+    queue.clear();
+    first.open();
+    await settle();
+    expect(queue.size()).toBe(0);
+    expect(jest.getTimerCount()).toBe(0);
+    expect(warned).not.toHaveBeenCalled();
     queue.add(1, 'a');
     await settle();
     expect(tries).toBe(2);

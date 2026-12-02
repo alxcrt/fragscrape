@@ -23,8 +23,8 @@ describe('a database that cannot be written just now', () => {
       holder.exec('BEGIN IMMEDIATE');
       let thrown: unknown;
       try { writer.prepare('INSERT INTO t (n) VALUES (1)').run(); } catch (err) { thrown = err; }
-      expect(thrown).toBeInstanceOf(Error);
-      expect((thrown as { code?: string }).code).toBe('SQLITE_BUSY');
+      // (Not `instanceof Error`: the error is made by the native module, whose Error is not this test file's)
+      expect(thrown).toMatchObject({ code: 'SQLITE_BUSY', message: 'database is locked' });
       expect(databaseBusy(thrown)).toBe(true);
       // The lock gone, the same write goes through
       holder.exec('COMMIT');

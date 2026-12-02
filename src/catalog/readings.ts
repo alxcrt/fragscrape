@@ -85,7 +85,7 @@ export class ReadingQueue<Kind extends string> {
     // A running pass reads what is queued for a kind it has yet to go through, or is at;
     // what comes for a kind behind it needs another pass
     if (this.draining) this.arrived ||= this.done.has(kind);
-    else if (!this.halted) void this.drain();
+    else void this.drain();
   }
 
   /** How many readings wait, over all kinds */
@@ -107,18 +107,23 @@ export class ReadingQueue<Kind extends string> {
     this.look = null;
     this.halted = false;
     for (const failures of this.failures.values()) {
-      for (const failed of failures.values()) failed.looks = Math.max(failed.looks - 1, 0);
+      for (const failed of failures.values()) if (failed.looks > 0) failed.looks -= 1;
     }
     void this.drain();
   }
 
+  /**
+   * One pass over what waits. None beside a pass that is running; and none at all after a
+   * halt until the look has come, whoever asks: an arrival, or a pass that was set to
+   * follow another before the halt.
+   */
   private async drain(): Promise<void> {
-    if (this.draining) return;
+    if (this.draining || this.halted) return;
     this.draining = true;
     this.done.clear();
     /** Something is left that only a later look can read */
     let later = false;
-    /** The pass went through every list (it did not end in an error) */
+    /** The pass ended in order: it went through every list, or was halted. Not so when it broke off in an error */
     let finished = false;
     try {
       pass: for (const [kind, ids] of this.waiting) {
@@ -178,9 +183,9 @@ export class ReadingQueue<Kind extends string> {
         this.look.unref();
       }
       // Queued while this pass was reading, for a kind it had been through: read next, from
-      // the event loop and not from inside this pass. (Not after a pass that broke off:
-      // that one waits for the look.)
-      if (finished && arrived && !this.halted) setImmediate(() => void this.drain());
+      // the event loop and not from inside this pass. (Not after a pass that broke off in
+      // an error: what is left then waits for the look. After a halt no pass starts.)
+      if (finished && arrived) setImmediate(() => void this.drain());
     }
   }
 }
