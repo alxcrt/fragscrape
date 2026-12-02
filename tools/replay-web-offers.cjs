@@ -8,7 +8,7 @@ if (!root) throw new Error('Expected the saved page-data directory');
 const data = JSON.parse(fs.readFileSync(path.join(root, 'results.json'), 'utf8'));
 async function replay() {
 let catalog, matcher;
-const targets = new Set(), priced = new Set(), unique = new Map();
+const targets = new Set(), priced = new Set(), unique = new Map(), trialPaths = new Set(), shopSizes = new Set();
 const catalogFile = process.argv[3];
 let scratch;
 if (catalogFile) {
@@ -50,11 +50,15 @@ for (const [i, trial] of data.offers.entries()) {
     });
     if (judgement.offers.some(o => o.ml === trial.ml)) kept++;
     if (judgement.offers.length) priced.add(target.id);
-    for (const o of judgement.offers) unique.set(`${target.id}|${trial.url}|${o.ml}`, { perfume: `${target.brand} ${target.name} ${target.variant || ''}`.trim(), ...o });
+    for (const o of judgement.offers) {
+      trialPaths.add(`${target.id}|${trial.url}|${o.ml}`);
+      shopSizes.add(`${target.id}|${o.shop}|${o.ml}`);
+      unique.set(`${target.id}|${o.link}|${o.ml}`, { perfume: `${target.brand} ${target.name} ${target.variant || ''}`.trim(), ...o });
+    }
   }
   console.log(JSON.stringify({ row: i, target: target && { id: target.id, name: target.name, brand: target.brand, variant: target.variant }, judgement, perfume: `${trial.house} ${trial.perfume}`, url: trial.url, ml: trial.ml, bound: binds, prior: trial.verdict, records: products }));
 }
-console.log(JSON.stringify({ summary: { bound, prior, keptTrialSizes: kept, perfumes: targets.size, priced: priced.size, uniqueOffers: unique.size, of: data.offers.filter(o => ['shop', 'brand'].includes(o.kind)).length } }));
+console.log(JSON.stringify({ summary: { bound, prior, keptTrialSizes: kept, perfumes: targets.size, priced: priced.size, uniqueOffers: unique.size, trialPaths: trialPaths.size, shopSizes: shopSizes.size, of: data.offers.filter(o => ['shop', 'brand'].includes(o.kind)).length } }));
 
 for (const kept of unique.values()) console.log(JSON.stringify({ kept }));
 if (scratch) {

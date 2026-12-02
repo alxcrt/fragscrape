@@ -156,8 +156,8 @@ results to the browser. Never ship the API key in client-side code. Images under
   \`shops\`. **\`scaled\`**: no shop sells this size, and the price is worked out from the
   sizes they do sell (measured on real offers: half of such estimates were within 15%
   of the real price, four in five within 35%). Show every price as "about".
-- \`estimate\` is \`null\` when no shop of either market offers the perfume, and a search
-  of the web (below) finds no shop that does: show no money figure for it. Of 112
+- \`estimate\` is \`null\` when no usable price is known, including when pages could not
+  be read. Show no money figure for it. Of 112
   perfumes whose price was asked for, 102 had one from the shop lists (2 December
   2026); the ones without are no longer made, sold only in their house's own shops,
   or of a house the lists do not carry. A collection total can say "9 of 10 bottles
@@ -174,24 +174,48 @@ results to the browser. Never ship the API key in client-side code. Images under
   \`resting\` (not for the moment: answers that need a new reading from it are
   \`incomplete\` until it is back, which is tried by itself). Prices already stored are
   answered regardless. \`priceQueue\` is how many readings wait.
-- **A perfume no shop list carries** is looked for on the web: shops' own pages for
-  it, found by a search made as from the market's country. Such an answer says
-  \`via: "search"\`; every other says \`via: "list"\`. What a search finds is checked
-  against the text the search hands back for the page before it counts: the size and
-  its price have to stand there together (not a price per 100 ml, a crossed-out or a
-  shipping price), the page's own title has to name this perfume and no other edition
-  of it, the page must not say that the bottle cannot be had, and it has to be a
-  shop's page or the house's own, never a marketplace, a price comparison or a resale
-  listing. Expect few shops, often one, and a number that is less sure than a list's;
-  show it as "about", like every price. A perfume a list gives a price for is never
-  searched for.
-- A search is never waited for. It took 7 to 32 seconds when tried, and at most six
-  are made in ten minutes, so a shelf of such perfumes fills over a while. The first
+- **A perfume no shop list carries** is looked for on the web among the market's
+  shops. Such an answer says \`via: "search"\`; a shop-list answer says \`via: "list"\`.
+  The model only nominates product-page addresses that its search tool returned,
+  at most twelve. The service fetches those pages itself. Prices, currency, size,
+  stock, condition, name and brand come only from the shop's structured product
+  records, never model claims, search snippets or page prose.
+- Each web offer must bind one price to one bottle size of at least 15 ml on one
+  product path. The catalog matcher must name this perfume first. The house and
+  own-bottle checks exclude other houses, editions, testers, refills and sets.
+  Stock must explicitly allow an order. An explicit non-new condition or expired
+  price is refused. Price ranges, unit or member prices, ambiguous sizes and two
+  prices for one size do not count. Missing stock is unread, never assumed in stock.
+- The service honours each host's robots rules with its normal HTTP client and
+  user agent. It follows at most three checked redirects, reads at most three
+  pages at once, separates requests to a host by at least two seconds and rests
+  that host for a day after HTTP 403 or 429. A page read has a 15-second limit and
+  the client's 6 MiB body cap. It never uses a browser or another way around a wall.
+- Measured offline on saved EU pages from 2 December 2026 with the real catalog
+  matcher, 68 of 273 trial offers had an accepted offer at their claimed size.
+  After deduplication by final address and size, 78 offers price 17 of 20 perfumes.
+  The reader bound 103 trial sizes versus 108 in the earlier measurement. Removing
+  Open Graph, listing items and aggregate amounts lost seven bindings; ignoring
+  aggregate amounts on recommendations resolved two previously ambiguous pages.
+  Every kept record name was inspected; none named another perfume.
+- These figures measure saved product records, not current purchases or a live run
+  of the new nomination prompt and fetcher. Robots access, new search cost and
+  latency, US coverage and Bleu de Chanel remain unmeasured. Lush Chelsea Morning
+  and Zara Elegantly Tokyo remain unpriced on this corpus. The real matcher also
+  refuses Armani Code Profumo. Clean records can still omit airport-pickup or
+  seller restrictions, describe a fake bottle, or appear on related shop templates.
+  Expect few shops and show the result as "about". A perfume with a shop-list bottle
+  price is never searched for.
+- A search is never waited for. At most six are made in ten minutes, twenty in an
+  hour and sixty a day, so a shelf of such perfumes fills over a while. The first
   answer is \`incomplete\` with a \`retryAfter\` (45 seconds, or the time until the next
   search can be made, up to ten minutes): ask again, and again if it is still
   \`incomplete\`. When a search cannot be made for longer than that, or has failed, the
   answer is the final "no price" for now, and the price is there once the search was
-  made (a failed one is tried again a day on). What was found is kept for a month.
+  made. What was found is read again after a month. A failed, walled, disallowed,
+  unsupported or ambiguous reading counts as unread and preserves previous offers.
+  It is tried again a day on, then two, then four, up to a month. "No offers" is stored
+  only when no page was nominated or all pages answered with records that were refused.
   \`priceSearch\` in \`/health\` says whether searches can be made just now (\`open\` or
   \`resting\`); it is absent where none are set up, and a perfume without a list price
   is then simply without a price.
@@ -208,7 +232,8 @@ results to the browser. Never ship the API key in client-side code. Images under
   in dollars too, converted.
 - \`sizes\` lists every size shops sell (a ready size picker), \`offers\` each shop's price
   per size, and \`asOf\` when those prices were on the shops' pages. Samples and travel
-  sizes are sizes too, so a decant can be priced: name its \`ml\`.
+  sizes from shop lists are sizes too. Web offers start at 15 ml; a smaller size can
+  still be estimated from bottles. Name the bottle's own \`ml\`.
 - What is filed under a perfume and is not its bottle is left out where the shop's
   page address says so: a tester, a refill, a gift set, a deodorant; another edition
   (an "Intense" beside it) when other shops' pages for the perfume do without the
@@ -272,7 +297,11 @@ need updating for each release. A breaking change would bump the major version
 (\`info.version\` here, \`apiVersion\` in \`/health\`) and be announced.
 
 - **2.11.0**: a perfume no shop list carries is looked for on the web (section 7), and
-  gets a price where a shop's own page shows one. New in a prices answer: \`via\`
+  gets a price from a shop's fetched structured product record. Models supply only
+  addresses. Unread pages preserve previous offers and retry, rather than storing
+  "none". The offline replay priced 17 of 20 perfumes with 78 offers after
+  deduplication by final address and size.
+  New in a prices answer: \`via\`
   (\`list\` or \`search\`: how the prices were found). For such a perfume the first answer
   is now \`incomplete\` while a search can be made within minutes, where it was a final
   "no price"; ask again after \`retryAfter\`. \`priceSearch\` in \`/health\`. For a perfume a
@@ -402,7 +431,7 @@ export async function matchLabel(text: string) {
 export async function priceOf(id: number, ml?: number, currency = 'EUR') {
   const res = await fetch(\`\${BASE}/api/perfumes/\${id}/prices?currency=\${currency}\${ml ? \`&ml=\${ml}\` : ''}\`, { headers });
   const { data, incomplete } = await res.json();
-  // No estimate: no shop offers it. With \`incomplete\`, it has not been read yet: ask again later
+  // No estimate means no usable price is known. With \`incomplete\`, ask again later.
   return { about: data.estimate as { ml: number; price: number; basis: 'shops' | 'scaled' } | null, currency: data.currency as string, pending: incomplete === true };
 }
 \`\`\`

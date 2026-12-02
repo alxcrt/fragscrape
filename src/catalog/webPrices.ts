@@ -2,6 +2,14 @@
  * Web prices for perfumes no shop list carries. The model nominates search-result
  * addresses. Only fetched schema.org product paths supply offer facts. The catalog
  * matcher and own-bottle rules decide identity. An unresolved reading is never none.
+ *
+ * Offline replay on the saved 2 December 2026 EU corpus and the real catalog keeps
+ * 68 of 273 trial sizes. Deduplication by final address and size leaves 78 offers,
+ * pricing 17 of 20 perfumes.
+ * All kept record names were inspected; none names another perfume. Lush and Zara
+ * remain unpriced, and the matcher refuses Code Profumo. This does not measure live
+ * nomination, robots access, purchase restrictions, authenticity or US coverage.
+ * Reproduce with tools/replay-web-offers.cjs; the live tool needs a gateway key.
  */
 import { WebAsk, discover } from './webDiscovery';
 import { readPages } from './webPages';
