@@ -7,7 +7,7 @@ import * as web from '../../src/catalog/webDiscovery';
 import { SourceBusyError } from '../../src/catalog/upstream';
 import logger from '../../src/utils/logger';
 const sold = { house: 'Maison Alhambra', name: 'Gray Ash', version: null };
-const answer = (): web.Searched => ({ addresses: [], searches: 1 });
+const answer = (): web.Searched => ({ addresses: [], offers: [], searches: 1 });
 beforeAll(() => catalog.initCatalog());
 beforeEach(() => { for (const table of ['upstream_requests', 'upstream_state']) mem.prepare(`DELETE FROM ${table}`).run(); });
 
@@ -15,13 +15,13 @@ it('keeps only valid public shop addresses without changing path case or query',
   expect(web.address('https://www.shop.example/Case?Size=100#top')).toBe('https://www.shop.example/Case?Size=100');
   for (const value of ['https://localhost/a', 'https://127.0.0.1/a', 'https://[::1]/a', 'https://u:p@shop.example/a', 'https://shop.example:444/a', 'https://ebay.de/a', 'https://parfumo.com/a', 'https://parfumo.de/a', 'https://fragrantica.com/a']) expect(web.address(value)).toBeNull();
 });
-it('discards titles snippets and dates at the search boundary', () => {
-  const urls = new Set<string>();
+it('keeps each address with its own title and snippet', () => {
+  const urls = new Map<string, web.SearchEvidence[]>();
   web.readResult({ results: [{ url: 'https://shop.example/Case#top', title: 'wrong', snippet: '100 ml 1 EUR' }] }, urls);
-  expect([...urls]).toEqual(['https://shop.example/Case']);
+  expect([...urls]).toEqual([['https://shop.example/Case', [{ title: 'wrong', snippet: '100 ml 1 EUR' }]]]);
 });
 it('rejects malformed or failed tool output instead of reading it as empty', () => {
-  for (const output of [{ error: 'rate_limit' }, 'not a result', {}, null]) expect(() => web.readResult(output, new Set())).toThrow(web.SearchFailed);
+  for (const output of [{ error: 'rate_limit' }, 'not a result', {}, null]) expect(() => web.readResult(output, new Map())).toThrow(web.SearchFailed);
 });
 describe('without a key for the gateway', () => {
   it('there is no search: none is made, whoever asks for one', async () => {

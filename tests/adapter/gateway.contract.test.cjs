@@ -34,7 +34,7 @@ const searched = (n, output) => [
   { type: 'tool-result', toolCallId: `call-${n}`, toolName: 'search', result: output, providerExecuted: true },
 ];
 const pageOf = (shop, text) => ({ id: `search-${shop}`, results: [{ title: 'Maison Alhambra Gray Ash Eau de Parfum 100 ml', url: `https://www.${shop}/gray-ash/`, snippet: text, lastUpdated: '2026-11-20' }] });
-const listed = (pages) => ({ type: 'text', text: JSON.stringify({ pages }) });
+const listed = (pages, offers = []) => ({ type: 'text', text: JSON.stringify({ pages, offers }) });
 const offer = (shop) => `https://www.${shop}/gray-ash/`;
 
 /** Every request the service sent, and the stand-in that answers them */
@@ -78,7 +78,7 @@ test('one search is one request: the model named, the search tool set for the ma
   const asked = request.body.prompt.map((message) => message.content.map((part) => part.text).join('')).join('\n');
   assert.match(asked, /Find product pages where online shops in the European Union sell a new bottle of the perfume "Maison Alhambra Gray Ash"/);
   assert.equal(request.body.responseFormat.type, 'json');
-  assert.deepEqual(Object.keys(request.body.responseFormat.schema.properties), ['pages']);
+  assert.deepEqual(Object.keys(request.body.responseFormat.schema.properties), ['pages', 'offers']);
   assert.equal(request.body.responseFormat.schema.properties.pages.items.type, 'string');
   assert.deepEqual(answer.addresses, [offer('shop.example')]);
   assert.equal(answer.searches, 1);
@@ -194,4 +194,17 @@ test('nominations must be tool results, preserve path case and query, exclude ca
   const answer = await web.finder.leads({ sold, market: 'eu' });
   assert.deepEqual(answer.addresses, urls.slice(0, 12).map(u => u.split('#')[0]));
   assert.equal(answer.truncated, true);
+});
+
+
+test('claims retain only tool-returned addresses and that address\'s own title and snippet, in the same request', async () => {
+  const url = offer('shop.example');
+  const claim = { url, ml: 100, price: 20.29, currency: 'EUR' };
+  answering(() => json({ content: [...searched(1, pageOf('shop.example', '100 ml 20,29 €')), listed([], [claim, { ...claim, url: 'https://invented.example/x' }, { ...claim, url: 'https://ebay.de/x' }])], finishReason: stop, usage, warnings: [] }));
+  const answer = await web.finder.leads({ sold, market: 'eu' });
+  assert.equal(sent.length, 1);
+  assert.deepEqual(answer.addresses, [url]);
+  assert.deepEqual(answer.offers, [{ ...claim, evidence: [{ title: 'Maison Alhambra Gray Ash Eau de Parfum 100 ml', snippet: '100 ml 20,29 €' }] }]);
+  const fields = sent[0].body.responseFormat.schema.properties.offers.items.properties;
+  assert.deepEqual(Object.keys(fields), ['url', 'ml', 'price', 'currency']);
 });

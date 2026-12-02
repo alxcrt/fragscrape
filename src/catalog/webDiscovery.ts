@@ -9,7 +9,9 @@ const MINUTE = 60;
 const HOUR = 60 * MINUTE;
 const DAY = 24 * HOUR;
 
-export interface Searched { addresses: string[]; searches?: number; tokens?: number; truncated?: boolean }
+export interface SearchEvidence { title: string; snippet: string }
+export interface SearchClaim { url: string; ml: number; price: number; currency: string; evidence: SearchEvidence[] }
+export interface Searched { addresses: string[]; offers: SearchClaim[]; searches?: number; tokens?: number; truncated?: boolean }
 export interface WebAsk { sold: Sold; market: Market }
 
 /** Whether prices are looked for on the web at all: only with a key for the gateway */
@@ -41,10 +43,14 @@ const TOKENS_PER_PAGE = 1500;
 const STEPS = 4;
 const TIME_LIMIT_MS = 90 * 1000;
 
-const NOMINATED = z.object({ pages: z.array(z.string().describe('An exact search-result address of a shop or house product page')) });
+const NOMINATED = z.object({
+  pages: z.array(z.string().describe('An exact search-result address of a shop or house product page')),
+  offers: z.array(z.object({ url: z.string(), ml: z.number(), price: z.number(), currency: z.string() })),
+});
 export const question = (sold: Sold, shops: string): string => `Find product pages where ${shops} sell a new bottle of the perfume "${[sold.house, sold.name, sold.version].filter(Boolean).join(' ')}".
 Search the web, then nominate the exact addresses of search results that are shops' or the house's own product pages, the most likely first. At most twelve pages.
-Exclude listings of many products, marketplaces, price comparisons, reviews, forums, articles, gift sets, testers, refills, samples, decants and other editions. Leave pages empty when no result is such a product page.`;
+Exclude listings of many products, marketplaces, price comparisons, reviews, forums, articles, gift sets, testers, refills, samples, decants and other editions. Leave pages empty when no result is such a product page.
+Also list offers shown in the search results, with the exact result url, bottle size in ml, price and ISO currency. Use only figures stated in that result's snippet for that bottle. Do not invent missing facts or use prices from memory. Leave offers empty when none is stated.`;
 const NOT_SHOPS = new Set(['ebay', 'etsy', 'vinted', 'amazon', 'idealo', 'guenstiger', 'billiger', 'geizhals', 'geizkragen', 'klarna', 'testberichte', 'kaufland', 'rakuten', 'kleinanzeigen', 'willhaben', 'shpock', 'catawiki', 'vestiairecollective', 'mercari', 'poshmark', 'pricerunner', 'kelkoo']);
 
 export function address(raw: string): string | null {
@@ -75,14 +81,13 @@ function failed(said: unknown): SearchFailed {
   return new SearchFailed(typeof given.error === 'string' ? given.error : 'unreadable', typeof given.statusCode === 'number' ? given.statusCode : null);
 }
 
-/** Tool results establish addresses only. Titles, snippets and dates are discarded. */
-export function readResult(output: unknown, pages: Set<string>): void {
+export function readResult(output: unknown, pages: Map<string, SearchEvidence[]>): void {
   const given = (output ?? {}) as { results?: unknown; error?: unknown };
   if (typeof given.error === 'string' || !Array.isArray(given.results)) throw failed(output);
   for (const result of given.results) {
-    const parsed = z.object({ url: z.string() }).safeParse(result);
+    const parsed = z.object({ url: z.string(), title: z.string().catch(''), snippet: z.string().catch('') }).safeParse(result);
     const at = parsed.success ? address(parsed.data.url) : null;
-    if (at) pages.add(at);
+    if (at && parsed.success) pages.set(at, [...(pages.get(at) ?? []), { title: parsed.data.title, snippet: parsed.data.snippet }]);
   }
 }
 
@@ -103,7 +108,7 @@ async function askGateway({ sold, market }: WebAsk): Promise<Searched> {
     abortSignal: AbortSignal.timeout(TIME_LIMIT_MS),
     prompt: question(sold, shops),
   });
-  const pages = new Set<string>();
+  const pages = new Map<string, SearchEvidence[]>();
   let searches = 0;
   for (const step of result.steps) {
     for (const part of step.content) {
@@ -116,8 +121,13 @@ async function askGateway({ sold, market }: WebAsk): Promise<Searched> {
   }
   // An answer from what the model remembers is no search
   if (searches === 0) throw Object.assign(new Error('the model answered without searching'), { name: 'NoSearchMade' });
-  const nominated = [...new Set(result.output.pages.map(address).filter((at): at is string => !!at && pages.has(at)))];
-  return { addresses: nominated.slice(0, 12), truncated: nominated.length > 12, searches, tokens: result.totalUsage.totalTokens };
+  const nominated = [...new Set([...result.output.pages, ...result.output.offers.map(o => o.url)].map(address).filter((at): at is string => !!at && pages.has(at)))];
+  const addresses = nominated.slice(0, 12);
+  const offers = result.output.offers.flatMap(claim => {
+    const url = address(claim.url);
+    return url && addresses.includes(url) ? [{ ...claim, url, evidence: pages.get(url)! }] : [];
+  });
+  return { addresses, offers, truncated: nominated.length > 12, searches, tokens: result.totalUsage.totalTokens };
 }
 
 /** Replaceable in tests: the whole search, or only the network under the real SDK */

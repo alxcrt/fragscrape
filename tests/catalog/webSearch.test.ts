@@ -82,7 +82,7 @@ const found = (...offers: BottlePage[]): Searched => {
     '@type': 'Product', name: o.title, brand: o.brand ?? 'Dior',
     offers: { '@type': 'Offer', size: `${o.ml} ml`, price: o.price, priceCurrency: o.currency, availability: `https://schema.org/${o.stock === 'out' ? 'OutOfStock' : 'InStock'}` },
   })}</script>`);
-  return { addresses: offers.map(o => address(o.url)).filter((u): u is string => !!u), searches: 1 };
+  return { offers: [], addresses: offers.map(o => address(o.url)).filter((u): u is string => !!u), searches: 1 };
 };
 const webRow = (id: number, market: Market = 'eu') => priceBook.held(id, market, 'search');
 
