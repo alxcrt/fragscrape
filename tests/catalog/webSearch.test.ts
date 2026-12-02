@@ -19,6 +19,7 @@ import * as catalog from '../../src/catalog/catalog';
 import * as service from '../../src/catalog/service';
 import * as priceBook from '../../src/catalog/prices';
 import * as web from '../../src/catalog/webPrices';
+import * as pageReader from '../../src/catalog/webPages';
 import { network, shopClient } from '../../src/catalog/webPages';
 import { address } from '../../src/catalog/webDiscovery';
 import type { Searched } from '../../src/catalog/webDiscovery';
@@ -82,7 +83,7 @@ const found = (...offers: BottlePage[]): Searched => {
     '@type': 'Product', name: o.title, brand: o.brand ?? 'Dior',
     offers: { '@type': 'Offer', size: `${o.ml} ml`, price: o.price, priceCurrency: o.currency, availability: `https://schema.org/${o.stock === 'out' ? 'OutOfStock' : 'InStock'}` },
   })}</script>`);
-  return { offers: [], addresses: offers.map(o => address(o.url)).filter((u): u is string => !!u), searches: 1 };
+  return { pages: new Map(), addresses: offers.map(o => address(o.url)).filter((u): u is string => !!u), searches: 1 };
 };
 const webRow = (id: number, market: Market = 'eu') => priceBook.held(id, market, 'search');
 
@@ -693,7 +694,7 @@ describe('a shop page the shop says is gone', () => {
     onTheWeb[name] = async () => {
       const bottles = ['gone-a.com', 'gone-b.co.uk'].map((host, i) => listing(host, name, 70 + i * 4));
       const result = found(...bottles);
-      result.offers = bottles.map(o => ({ url: o.url, ml: o.ml, price: o.price, currency: o.currency, evidence: [{ title: o.title, snippet: `${o.ml} ml ${o.price},00 €` }] }));
+      result.pages = new Map(bottles.map(o => [o.url, [{ title: o.title, snippet: `${o.ml} ml ${o.price},00 €` }]]));
       for (const bottle of bottles) webBodies.delete(bottle.url);
       const get = transport.get;
       shopClient.get = async (url) => (url.endsWith('/robots.txt') ? get(url) : { status: 404, body: '', redirect: '' });
@@ -711,7 +712,7 @@ describe('search claims when pages cannot be read', () => {
     const bottles = hosts.map((host, i) => listing(host, name, 70 + i * 4));
     const result = found(...bottles);
     for (const bottle of bottles) webBodies.delete(bottle.url);
-    result.offers = bottles.map(o => ({ url: o.url, ml: o.ml, price: o.price, currency: o.currency, evidence: [{ title: o.title, snippet: `${o.ml} ml ${o.price},00 €` }] }));
+    result.pages = new Map(bottles.map(o => [o.url, [{ title: o.title, snippet: `${o.ml} ml ${o.price},00 €` }]]));
     return result;
   };
   it('stores agreeing claims, labels the estimate, converts and scales it, and expires the offers at seven days', async () => {
@@ -793,4 +794,16 @@ describe('search claims when pages cannot be read', () => {
     await service.offersIdle();
     expect(webRow(id)).toMatchObject({ offers: null, failures: 1 });
   });
+});
+
+it.each(['gone', 'answered'] as const)('a redirected %s answer overrides another unread nomination of its final address', async status => {
+  const alias = 'https://alias.example/sauvage', final = 'https://final.example/sauvage', other = 'https://other.example/sauvage';
+  web.finder.leads = async () => ({ addresses: [alias, final, other], pages: new Map([final, other].map(url => [url, [{ title: 'Dior Sauvage Eau de Parfum', snippet: '100 ml 90 EUR' }]])) });
+  const read = jest.spyOn(pageReader, 'readPages').mockResolvedValue([
+    status === 'gone' ? { status, address: final } : { status, address: final, html: '<html>No records</html>' },
+    { status: 'unread', address: final }, { status: 'unread', address: other },
+  ]);
+  try {
+    expect(await web.search({ sold: { house: 'Dior', name: 'Sauvage', version: 'Eau de Parfum' }, market: 'eu', names: () => true, knowsHouse: () => false })).toMatchObject({ status: 'unread' });
+  } finally { read.mockRestore(); }
 });

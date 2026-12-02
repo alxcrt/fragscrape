@@ -127,7 +127,7 @@ export function sizeInMl(label: string): number | null {
  * A full stop before the number is a decimal point only after a space (".25 fl oz"), not
  * after a word ("PARFUM.50ML" is 50 ml).
  */
-const SIZE_IN_TEXT = /(?<!\d)(?<!\d[.,])(0[.,]\d{1,3}|(?<!\w)\.\d{1,3}|\d{1,4}[.,]\d{1,2}|\d{1,4})\s*(mls?|cl|(?:u\.?s\.?\s*)?fl\.?\s*oz|oz)(?![a-z])/gi;
+export const SIZE_IN_TEXT = /(?<!\d)(?<!\d[.,])(0[.,]\d{1,3}|(?<!\w)\.\d{1,3}|\d{1,4}[.,]\d{1,2}|\d{1,4})\s*(mls?|cl|(?:u\.?s\.?\s*)?fl\.?\s*oz|oz)(?![a-z])/gi;
 
 /**
  * The bottle size a text names, in millilitres: what a label or a box says beside the
@@ -566,7 +566,7 @@ export function held(id: number, market: Market, via: Via = 'list'): Held | null
     offers = offers.filter(o => o.verified !== false);
     if (!offers.length) offers = null;
   }
-  const fresh = !expired && now() - (row.fetched_at ?? 0) < (unverified ? kept.unverified ?? kept.fresh : kept.fresh);
+  const fresh = !expired && now() - (row.fetched_at ?? 0) < kept.fresh;
   return {
     offers,
     at: row.fetched_at,

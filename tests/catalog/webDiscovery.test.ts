@@ -7,7 +7,7 @@ import * as web from '../../src/catalog/webDiscovery';
 import { SourceBusyError } from '../../src/catalog/upstream';
 import logger from '../../src/utils/logger';
 const sold = { house: 'Maison Alhambra', name: 'Gray Ash', version: null };
-const answer = (): web.Searched => ({ addresses: [], offers: [], searches: 1 });
+const answer = (): web.Searched => ({ addresses: [], pages: new Map(), searches: 1 });
 beforeAll(() => catalog.initCatalog());
 beforeEach(() => { for (const table of ['upstream_requests', 'upstream_state']) mem.prepare(`DELETE FROM ${table}`).run(); });
 

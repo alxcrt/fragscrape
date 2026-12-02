@@ -74,11 +74,11 @@ test('one search is one request: the model named, the search tool set for the ma
   assert.match(request.url, /^https:\/\/ai-gateway\.vercel\.sh\/v\d+\/ai\/language-model$/);
   assert.equal(request.headers.authorization, `Bearer ${KEY}`);
   assert.equal(request.headers['ai-language-model-id'], 'google/gemini-3.7-flash');
-  assert.deepEqual(request.body.tools, [{ type: 'provider', name: 'search', id: 'gateway.perplexity_search', args: { maxResults: 10, country: 'DE', maxTokensPerPage: 1500 } }]);
+  assert.deepEqual(request.body.tools, [{ type: 'provider', name: 'search', id: 'gateway.perplexity_search', args: { maxResults: 10, country: 'DE', maxTokensPerPage: 600 } }]);
   const asked = request.body.prompt.map((message) => message.content.map((part) => part.text).join('')).join('\n');
   assert.match(asked, /Find product pages where online shops in the European Union sell a new bottle of the perfume "Maison Alhambra Gray Ash"/);
   assert.equal(request.body.responseFormat.type, 'json');
-  assert.deepEqual(Object.keys(request.body.responseFormat.schema.properties), ['pages', 'offers']);
+  assert.deepEqual(Object.keys(request.body.responseFormat.schema.properties), ['pages']);
   assert.equal(request.body.responseFormat.schema.properties.pages.items.type, 'string');
   assert.deepEqual(answer.addresses, [offer('shop.example')]);
   assert.equal(answer.searches, 1);
@@ -197,14 +197,33 @@ test('nominations must be tool results, preserve path case and query, exclude ca
 });
 
 
-test('claims retain only tool-returned addresses and that address\'s own title and snippet, in the same request', async () => {
+test('retains the tool snippets without accepting model-supplied offers', async () => {
   const url = offer('shop.example');
-  const claim = { url, ml: 100, price: 20.29, currency: 'EUR' };
-  answering(() => json({ content: [...searched(1, pageOf('shop.example', '100 ml 20,29 €')), listed([], [claim, { ...claim, url: 'https://invented.example/x' }, { ...claim, url: 'https://ebay.de/x' }])], finishReason: stop, usage, warnings: [] }));
+  answering(() => json({ content: [...searched(1, pageOf('shop.example', '100 ml 20,29 €')), listed([url], [{ url, ml: 100, price: 999, currency: 'EUR' }])], finishReason: stop, usage, warnings: [] }));
   const answer = await web.finder.leads({ sold, market: 'eu' });
-  assert.equal(sent.length, 1);
   assert.deepEqual(answer.addresses, [url]);
-  assert.deepEqual(answer.offers, [{ ...claim, evidence: [{ title: 'Maison Alhambra Gray Ash Eau de Parfum 100 ml', snippet: '100 ml 20,29 €' }] }]);
-  const fields = sent[0].body.responseFormat.schema.properties.offers.items.properties;
-  assert.deepEqual(Object.keys(fields), ['url', 'ml', 'price', 'currency']);
+  assert.deepEqual(answer.pages.get(url), [{ title: 'Maison Alhambra Gray Ash Eau de Parfum 100 ml', snippet: '100 ml 20,29 €' }]);
+  assert.equal(answer.offers, undefined);
+  assert.deepEqual(Object.keys(sent[0].body.responseFormat.schema.properties), ['pages']);
+  assert.match(JSON.stringify(sent[0].body.prompt), /at most two searches/);
+});
+
+test('logs searches and tokens even when the tool fails or output is invalid', async () => {
+  const logs = [];
+  const real = logger.info;
+  logger.info = (message, meta) => { logs.push({ message, meta }); return logger; };
+  try {
+    answering(() => json({ content: [...searched(1, { error: 'rate_limit' }), listed([])], finishReason: stop, usage, warnings: [] }));
+    await failure(() => web.finder.leads({ sold, market: 'eu' }));
+    assert.deepEqual(logs.pop().meta, { outcome: 'failed', searches: 1, tokens: 1280 });
+    answering(() => json({ content: [...searched(1, pageOf('shop.example', '100 ml 20 EUR')), { type: 'text', text: 'invalid' }], finishReason: stop, usage, warnings: [] }));
+    await failure(() => web.finder.leads({ sold, market: 'eu' }));
+    assert.deepEqual(logs.pop().meta, { outcome: 'failed', searches: 1, tokens: 1280 });
+    answering(() => { throw new DOMException('timeout', 'TimeoutError'); });
+    await failure(() => web.finder.leads({ sold, market: 'eu' }));
+    assert.deepEqual(logs.pop().meta, { outcome: 'failed', searches: null, tokens: null });
+    answering(() => json({ content: [...searched(1, { results: [] }), listed([])], finishReason: stop, usage, warnings: [] }));
+    await web.finder.leads({ sold, market: 'eu' });
+    assert.deepEqual(logs.pop().meta, { outcome: 'answered', searches: 1, tokens: 1280 });
+  } finally { logger.info = real; }
 });

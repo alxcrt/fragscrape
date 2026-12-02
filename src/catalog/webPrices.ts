@@ -2,7 +2,7 @@ import { WebAsk, discover } from './webDiscovery';
 import { readPages } from './webPages';
 import { JudgeAsk, judgeProducts, readProducts } from './webProducts';
 import { Offer } from './prices';
-import { claimOffers, ClaimPage } from './webClaims';
+import { snippetOffers, SnippetPage } from './webSnippets';
 
 export { open, waitFor, PER_TEN_MINUTES, said, finder, SearchFailed } from './webDiscovery';
 export type { WebAsk } from './webDiscovery';
@@ -16,13 +16,12 @@ export async function search(ask: WebAsk & Pick<JudgeAsk, 'names' | 'knowsHouse'
   const pages = await readPages(discovered.addresses);
   const report: SearchReport = { searches: discovered.searches, tokens: discovered.tokens, discovered: discovered.addresses.length, answered: 0, unread: discovered.truncated ? 1 : 0, refused: 0 };
   const offers: Offer[] = [];
-  const claimPages: ClaimPage[] = [];
+  const snippetPages: SnippetPage[] = [];
   for (const [i, page] of pages.entries()) {
-    claimPages.push({ url: discovered.addresses[i], status: page.status === 'unread' ? 'unread' : 'refused' });
+    snippetPages.push({ url: discovered.addresses[i], status: page.status === 'unread' ? 'unread' : 'refused' });
     if (page.status === 'unread') { report.unread++; continue; }
-    // The shop says the page is gone: its answer, and the model's word for that page does not count
-    if (page.status === 'gone') { claimPages.push({ url: page.address, status: 'refused' }); report.refused++; continue; }
-    claimPages.push({ url: page.address, status: 'refused' });
+    if (page.status === 'gone') { snippetPages.push({ url: page.address, status: 'refused' }); report.refused++; continue; }
+    snippetPages.push({ url: page.address, status: 'refused' });
     report.answered++;
     const judged = judgeProducts(readProducts(page.html), page.address, { ...ask, at: Date.now() });
     report.refused += judged.refused.length;
@@ -31,7 +30,7 @@ export async function search(ask: WebAsk & Pick<JudgeAsk, 'names' | 'knowsHouse'
   }
   offers.sort((a, b) => a.shop.localeCompare(b.shop) || a.ml - b.ml || a.price - b.price || (a.link ?? '').localeCompare(b.link ?? ''));
   if (offers.length) return { status: 'found', offers: [offers[0], ...offers.slice(1, 40)], report };
-  const claims = claimOffers(discovered.offers, claimPages, { ...ask, at: Date.now() });
-  if (claims.length) return { status: 'found', offers: [claims[0], ...claims.slice(1)], report };
+  const snippets = snippetOffers(discovered.pages, snippetPages, { ...ask, at: Date.now() });
+  if (snippets.length) return { status: 'found', offers: [snippets[0], ...snippets.slice(1)], report };
   return { status: report.unread ? 'unread' : 'none', report };
 }

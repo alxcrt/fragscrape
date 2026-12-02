@@ -10,8 +10,7 @@ const HOUR = 60 * MINUTE;
 const DAY = 24 * HOUR;
 
 export interface SearchEvidence { title: string; snippet: string }
-export interface SearchClaim { url: string; ml: number; price: number; currency: string; evidence: SearchEvidence[] }
-export interface Searched { addresses: string[]; offers: SearchClaim[]; searches?: number; tokens?: number; truncated?: boolean }
+export interface Searched { addresses: string[]; pages: Map<string, SearchEvidence[]>; searches?: number; tokens?: number; truncated?: boolean }
 export interface WebAsk { sold: Sold; market: Market }
 
 /** Whether prices are looked for on the web at all: only with a key for the gateway */
@@ -33,7 +32,7 @@ export const waitFor = (): number => Math.max(pace.pausedFor(), pace.freeIn('bac
 // ---------- the search ----------
 
 const RESULTS = 10;
-const TOKENS_PER_PAGE = 1500;
+const TOKENS_PER_PAGE = 600;
 /**
  * A bound on the requests one search may take. As tried (the contract test runs the real
  * SDK against a stand-in for the network), the gateway makes the model's searches inside
@@ -45,12 +44,10 @@ const TIME_LIMIT_MS = 90 * 1000;
 
 const NOMINATED = z.object({
   pages: z.array(z.string().describe('An exact search-result address of a shop or house product page')),
-  offers: z.array(z.object({ url: z.string(), ml: z.number(), price: z.number(), currency: z.string() })),
 });
 export const question = (sold: Sold, shops: string): string => `Find product pages where ${shops} sell a new bottle of the perfume "${[sold.house, sold.name, sold.version].filter(Boolean).join(' ')}".
-Search the web, then nominate the exact addresses of search results that are shops' or the house's own product pages, the most likely first. At most twelve pages.
-Exclude listings of many products, marketplaces, price comparisons, reviews, forums, articles, gift sets, testers, refills, samples, decants and other editions. Leave pages empty when no result is such a product page.
-Also list offers shown in the search results, with the exact result url, bottle size in ml, price and ISO currency. Use only figures stated in that result's snippet for that bottle. Do not invent missing facts or use prices from memory. Leave offers empty when none is stated.`;
+Make at most two searches. Then nominate the exact addresses of search results that are shops' or the house's own product pages, the most likely first. At most twelve pages.
+Exclude listings of many products, marketplaces, price comparisons, reviews, forums, articles, gift sets, testers, refills, samples, decants and other editions. Leave pages empty when no result is such a product page.`;
 const NOT_SHOPS = new Set(['ebay', 'etsy', 'vinted', 'amazon', 'idealo', 'guenstiger', 'billiger', 'geizhals', 'geizkragen', 'klarna', 'testberichte', 'kaufland', 'rakuten', 'kleinanzeigen', 'willhaben', 'shpock', 'catawiki', 'vestiairecollective', 'mercari', 'poshmark', 'pricerunner', 'kelkoo']);
 
 export function address(raw: string): string | null {
@@ -98,36 +95,41 @@ async function askGateway({ sold, market }: WebAsk): Promise<Searched> {
   (globalThis as { AI_SDK_LOG_WARNINGS?: boolean }).AI_SDK_LOG_WARNINGS = false;
   const gateway = createGateway({ apiKey: config.priceSearch.key, ...(finder.fetch ? { fetch: finder.fetch } : {}) });
   const { country, shops } = marketSearch(market);
-  const result = await generateText({
-    model: gateway(config.priceSearch.model),
-    tools: { search: gateway.tools.perplexitySearch({ maxResults: RESULTS, country, maxTokensPerPage: TOKENS_PER_PAGE }) },
-    stopWhen: stepCountIs(STEPS),
-    output: Output.object({ schema: NOMINATED }),
-    // No second try by the SDK: it would hide the gateway's answer in an error of its own, and a rest follows anyway
-    maxRetries: 0,
-    abortSignal: AbortSignal.timeout(TIME_LIMIT_MS),
-    prompt: question(sold, shops),
-  });
-  const pages = new Map<string, SearchEvidence[]>();
-  let searches = 0;
-  for (const step of result.steps) {
-    for (const part of step.content) {
-      // A search the gateway marks as failed is no result at all: the SDK hands it on as an error of the tool
-      if (part.type === 'tool-error') throw failed(part.error);
-      if (part.type !== 'tool-result') continue;
-      searches += 1;
-      readResult(part.output, pages);
+  let searches: number | null = null, tokens: number | null = null;
+  let outcome = 'failed';
+  try {
+    const result = await generateText({
+      model: gateway(config.priceSearch.model),
+      tools: { search: gateway.tools.perplexitySearch({ maxResults: RESULTS, country, maxTokensPerPage: TOKENS_PER_PAGE }) },
+      stopWhen: stepCountIs(STEPS),
+      output: Output.object({ schema: NOMINATED }),
+      // No second try by the SDK: it would hide the gateway's answer in an error of its own, and a rest follows anyway
+      maxRetries: 0,
+      abortSignal: AbortSignal.timeout(TIME_LIMIT_MS),
+      prompt: question(sold, shops),
+      onLanguageModelCallEnd: event => {
+        searches = (searches ?? 0) + event.content.filter(p => p.type === 'tool-call' && p.toolName === 'search').length;
+        if (event.usage.totalTokens !== undefined) tokens = (tokens ?? 0) + event.usage.totalTokens;
+      },
+    });
+    const pages = new Map<string, SearchEvidence[]>();
+    for (const step of result.steps) {
+      for (const part of step.content) {
+        // A search the gateway marks as failed is no result at all: the SDK hands it on as an error of the tool
+        if (part.type === 'tool-error') throw failed(part.error);
+        if (part.type !== 'tool-result') continue;
+        readResult(part.output, pages);
+      }
     }
+    // An answer from what the model remembers is no search
+    if (!searches) throw Object.assign(new Error('the model answered without searching'), { name: 'NoSearchMade' });
+    const nominated = [...new Set(result.output.pages.map(address).filter((at): at is string => !!at && pages.has(at)))];
+    const addresses = nominated.slice(0, 12);
+    outcome = 'answered';
+    return { addresses, pages, truncated: nominated.length > 12, searches, tokens: tokens ?? undefined };
+  } finally {
+    logger.info('Price search gateway call', { outcome, searches, tokens });
   }
-  // An answer from what the model remembers is no search
-  if (searches === 0) throw Object.assign(new Error('the model answered without searching'), { name: 'NoSearchMade' });
-  const nominated = [...new Set([...result.output.pages, ...result.output.offers.map(o => o.url)].map(address).filter((at): at is string => !!at && pages.has(at)))];
-  const addresses = nominated.slice(0, 12);
-  const offers = result.output.offers.flatMap(claim => {
-    const url = address(claim.url);
-    return url && addresses.includes(url) ? [{ ...claim, url, evidence: pages.get(url)! }] : [];
-  });
-  return { addresses, offers, truncated: nominated.length > 12, searches, tokens: result.totalUsage.totalTokens };
 }
 
 /** Replaceable in tests: the whole search, or only the network under the real SDK */

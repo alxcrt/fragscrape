@@ -34,7 +34,7 @@ it('uses a single sale specification beside a list price', () => {
   expect(readProducts(html(product({ offers: offer({ price: undefined, priceSpecification: [{ price: 100, priceType: 'https://schema.org/ListPrice' }, { price: '79.90', priceCurrency: 'EUR', priceType: 'https://schema.org/SalePrice' }] }) })))[0].offers[0].price?.amount).toBe(79.9);
 });
 it('keeps missing stock, other currency, condition and expiry as stated', () => {
-  expect(readProducts(html(product({ offers: offer({ availability: undefined, priceCurrency: 'RON', itemCondition: 'https://schema.org/UsedCondition', priceValidUntil: '2026-12-01' }) })))[0].offers[0]).toMatchObject({ availability: null, condition: 'UsedCondition', validUntil: '2026-12-01', price: { currency: 'RON' } });
+  expect(readProducts(html(product({ offers: offer({ availability: undefined, priceCurrency: 'RON', itemCondition: 'https://schema.org/UsedCondition', priceValidUntil: '2026-12-01' }) })))[0].offers[0]).toMatchObject({ availability: null, conditions: ['UsedCondition'], validUntil: ['2026-12-01'], price: { currency: 'RON' } });
 });
 it('does not read listing items, including graph references', () => {
   const p = { '@id': '#p', ...product() };
@@ -63,9 +63,9 @@ it('refuses unknown or multiple sizes and sizes below the bottle floor', () => {
   for (const name of ['Dior Sauvage', 'Dior Sauvage 3 x 20 ml', 'Dior Sauvage 5 ml']) expect(judged({}, { name }).offers).toEqual([]);
 });
 it('keeps an offer valid through the end of its stated day', () => expect(judged({ priceValidUntil: '2026-12-02' }).offers).toHaveLength(1));
-it('refuses two prices for the same size even when one is sold out', () => {
+it('discards a sold-out path before testing for conflicting prices', () => {
   const p = product({ offers: [offer({ size: '100 ml' }), offer({ size: '100 ml', price: 99, availability: 'https://schema.org/OutOfStock' })] });
-  expect(judgeProducts(readProducts(html(p)), 'https://shop.example/sauvage', ask)).toMatchObject({ offers: [], unresolved: true });
+  expect(judgeProducts(readProducts(html(p)), 'https://shop.example/sauvage', ask)).toMatchObject({ offers: [{ price: 89.9 }], unresolved: false });
 });
 it('keeps an orderable sibling while another size is sold out', () => {
   const p = product({ offers: [offer({ size: '50 ml' }), offer({ size: '100 ml', price: 99, availability: 'https://schema.org/OutOfStock' })] });
@@ -91,4 +91,23 @@ it('does not make a negative observation from an unsupported availability or dat
 });
 it('checks each explicitly stated brand on the path', () => {
   expect(judged({}, { brand: ['Dior', 'Chanel'] }).offers).toEqual([]);
+});
+
+it.each(['UsedCondition', 'RefurbishedCondition', 'DamagedCondition'])('refuses product-level %s even with a new offer', condition => {
+  expect(judged({ itemCondition: 'NewCondition' }, { itemCondition: `https://schema.org/${condition}` }).offers).toEqual([]);
+});
+it('retains non-new conditions from a variant parent', () => {
+  expect(judged({}, { '@type': 'ProductGroup', itemCondition: 'UsedCondition', offers: undefined, hasVariant: [product()] }).offers).toEqual([]);
+});
+it.each([
+  { price: undefined, priceSpecification: { price: 90, validThrough: '2020-01-01T00:00:00Z' } },
+  { validFrom: '2027-01-01T00:00:00Z' },
+  { price: undefined, priceSpecification: { price: 90, validFrom: '2027-01-01T00:00:00Z' } },
+])('refuses expired or future price paths %j', constraint => expect(judged(constraint).offers).toEqual([]));
+it('keeps current prices when expired and future offers quote a different amount', () => {
+  const p = product({ offers: [offer({ size: '100 ml', price: 90 }), offer({ size: '100 ml', price: 120, priceValidUntil: '2020-01-01' }), offer({ size: '100 ml', price: 150, validFrom: '2027-01-01' })] });
+  expect(judgeProducts(readProducts(html(p)), 'https://shop.example/sauvage', ask).offers).toMatchObject([{ price: 90 }]);
+});
+it('refuses conflicting current prices after filtering invalid paths', () => {
+  expect(judged({}, { offers: [offer({ size: '100 ml', price: 90 }), offer({ size: '100 ml', price: 120 })] })).toMatchObject({ offers: [], unresolved: true });
 });

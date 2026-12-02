@@ -9,7 +9,7 @@ const money = z.object({ amount: z.number().positive().lt(MAX_PRICE), currency: 
 const path = z.object({
   names: z.array(z.string()), brands: z.array(z.string()),
   price: money.nullable(), size: z.number().positive().nullable(),
-  availability: z.string().nullable(), condition: z.string().nullable(), validUntil: z.string().nullable(),
+  availability: z.string().nullable(), conditions: z.array(z.string()), validUntil: z.array(z.string()), validFrom: z.array(z.string()),
 });
 const product = z.object({ name: z.string(), brand: z.string().nullable(), offers: z.array(path) });
 type ProductPath = z.infer<typeof path>;
@@ -39,17 +39,19 @@ function amount(v: unknown): number | null {
   if (/^\d{1,3}(?:,\d{3})+\.\d{1,2}$/.test(s)) return Number(s.replace(/,/g, ''));
   return null;
 }
-function priceOf(n: Node): ProductPath['price'] {
-  if (types(n).includes('AggregateOffer') || n.referenceQuantity != null || n.eligibleQuantity != null || n.validForMemberTier != null || n.eligibleCustomerType != null) return null;
+function priceOf(n: Node): { price: ProductPath['price']; spec?: Node } {
+  if (types(n).includes('AggregateOffer') || n.referenceQuantity != null || n.eligibleQuantity != null || n.validForMemberTier != null || n.eligibleCustomerType != null) return { price: null };
+  let spec: Node | undefined;
   let value = n.price, currency = n.priceCurrency;
   if (value == null) {
     const specs = array(n.priceSpecification).map(nodeOf).filter((s): s is Node => !!s)
       .filter(s => s.referenceQuantity == null && s.validForMemberTier == null && s.eligibleCustomerType == null && (s.priceType == null || text(s.priceType) === 'SalePrice' || text(s.priceType) === 'https://schema.org/SalePrice' || text(s.priceType) === 'http://schema.org/SalePrice'));
-    if (specs.length !== 1) return null;
+    if (specs.length !== 1) return { price: null };
+    spec = specs[0];
     value = specs[0].price; currency = specs[0].priceCurrency ?? currency;
   }
   const parsed = money.safeParse({ amount: amount(value), currency: text(currency)?.toUpperCase() });
-  return parsed.success ? parsed.data : null;
+  return { price: parsed.success ? parsed.data : null, spec };
 }
 const UNITS: Record<string, string> = { mlt: 'ml', ml: 'ml', clt: 'cl', cl: 'cl', oza: 'oz', oz: 'oz', 'fl oz': 'oz', floz: 'oz' };
 const SIZE_PROPERTY = /size|inhalt|volum|conten|gr(ö|oe)(ß|ss)e|capaci|f(ü|ue)llmenge|menge|taille|format|quantit|inhoud|tama(ñ|n)o|dimension/i;
@@ -146,13 +148,16 @@ export function readProducts(html: string): ShopProduct[] {
       // A shared product name is not a size label for several prices or variants.
       const levels = [...own, ...(!variants.length && direct.length === 1 && !types(n).includes('ProductGroup') ? [n] : [])];
       const stated = levels.map(sizeAt).find(s => s.stated);
+      const priced = priceOf(o);
+      const constraints = [...own, ...chain, ...(priced.spec ? [priced.spec] : [])];
       return path.parse({
         names: [...own, ...chain].map(p => text(p.name)).filter((v): v is string => !!v),
         brands: [...own, ...chain].flatMap(p => array(p.brand ?? p.manufacturer).map(text)).filter((v): v is string => !!v),
-        price: priceOf(o), size: stated?.size ?? null,
+        price: priced.price, size: stated?.size ?? null,
         availability: text(o.availability) ? term(text(o.availability)!) : null,
-        condition: text(o.itemCondition) ? term(text(o.itemCondition)!) : null,
-        validUntil: text(o.priceValidUntil),
+        conditions: constraints.flatMap(n => array(n.itemCondition).map(text)).filter((v): v is string => !!v).map(term),
+        validUntil: constraints.flatMap(n => [text(n.priceValidUntil), text(n.validThrough)]).filter((v): v is string => !!v),
+        validFrom: constraints.map(n => text(n.validFrom)).filter((v): v is string => !!v),
       });
     });
     return [...paths, ...variants.flatMap(v => offers(v, chain, depth + 1))];
@@ -191,7 +196,7 @@ export interface JudgeAsk {
 type Refusal = 'another house' | 'house not named' | 'not named first' | 'not own bottle'
   | 'not a fragrance' | 'no single price' | 'another currency' | 'no single size'
   | 'below bottle size' | 'stock unstated' | 'not orderable' | 'not new' | 'expired'
-  | 'invalid expiry' | 'two prices for one size' | 'no product records';
+  | 'invalid expiry' | 'not yet valid' | 'two prices for one size' | 'no product records';
 export interface Judgement { offers: Offer[]; refused: Refusal[]; unresolved: boolean }
 const CLOSED = new Set(['OutOfStock', 'SoldOut', 'Discontinued', 'InStoreOnly', 'Reserved', 'MadeToOrder']);
 const expiry = z.union([z.iso.date(), z.iso.datetime({ offset: true })]);
@@ -228,13 +233,17 @@ function offerRefusal(p: ProductPath, currency: string, at: number): Refusal | n
   if (p.size < BOTTLE_ML) return 'below bottle size';
   if (!p.availability) return 'stock unstated';
   if (!ORDERABLE.has(p.availability)) return CLOSED.has(p.availability) ? 'not orderable' : 'stock unstated';
-  if (p.condition && p.condition !== 'NewCondition') return 'not new';
-  if (p.validUntil) {
-    if (!expiry.safeParse(p.validUntil).success) return 'invalid expiry';
-    const day = /^\d{4}-\d{2}-\d{2}$/.test(p.validUntil);
-    const end = Date.parse(day ? `${p.validUntil}T23:59:59.999Z` : p.validUntil);
+  if (p.conditions.some(c => c !== 'NewCondition')) return 'not new';
+  for (const until of p.validUntil) {
+    if (!expiry.safeParse(until).success) return 'invalid expiry';
+    const day = /^\d{4}-\d{2}-\d{2}$/.test(until);
+    const end = Date.parse(day ? `${until}T23:59:59.999Z` : until);
     if (!Number.isFinite(end)) return 'invalid expiry';
     if (end < at) return 'expired';
+  }
+  for (const from of p.validFrom) {
+    if (!expiry.safeParse(from).success) return 'invalid expiry';
+    if (Date.parse(from) > at) return 'not yet valid';
   }
   return null;
 }
@@ -247,7 +256,8 @@ export function judgeProducts(products: ShopProduct[], link: string, ask: JudgeA
   const matching: ProductPath[] = [];
   for (const product of products) for (const p of product.offers) {
     const why = identity(p, link, ask);
-    if (why) refused.push(why); else matching.push(p);
+    const invalid = why ?? offerRefusal(p, currency, ask.at);
+    if (invalid) refused.push(invalid); else matching.push(p);
   }
   if (products.some(p => !p.offers.length)) refused.push('no single price');
   const prices = new Map<number, Set<number>>();
@@ -257,7 +267,7 @@ export function judgeProducts(products: ShopProduct[], link: string, ask: JudgeA
   }
   const offers = new Map<number, Offer>();
   for (const p of matching) {
-    const why = p.size !== null && (prices.get(p.size)?.size ?? 0) > 1 ? 'two prices for one size' : offerRefusal(p, currency, ask.at);
+    const why = p.size !== null && (prices.get(p.size)?.size ?? 0) > 1 ? 'two prices for one size' : null;
     if (why) { refused.push(why); continue; }
     // The checks above establish a single bottle and a single market price.
     if (p.size !== null && p.price) offers.set(p.size, {

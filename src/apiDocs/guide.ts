@@ -171,68 +171,10 @@ results to the browser. Never ship the API key in client-side code. Images under
   \`resting\` (not for the moment: answers that need a new reading from it are
   \`incomplete\` until it is back, which is tried by itself). Prices already stored are
   answered regardless. \`priceQueue\` is how many readings wait.
-- **A perfume no shop list carries** is looked for on the web among the market's
-  shops. Such an answer says \`via: "search"\`; a shop-list answer says \`via: "list"\`.
-  One gateway call returns product-page addresses and price claims from its search
-  results. Only addresses returned by the search tool count, at most twelve. The
-  service fetches those pages itself. When any page supplies a verified offer, only
-  fetched structured product records supply the answer. Claims are ignored.
-- Each offer from a fetched record must bind one price to one bottle size of at least 15 ml on one
-  product path. The catalog matcher must name this perfume first. The house and
-  own-bottle checks exclude other houses, editions, testers, refills and sets.
-  Stock must explicitly allow an order. An explicit non-new condition or expired
-  price is refused. Price ranges, unit or member prices, ambiguous sizes and two
-  prices for one size do not count. Missing stock is unread, never assumed in stock.
-- When no page supplies a verified offer, a search claim can count only for an
-  unread page. An answered page's rejected offer is never replaced by a claim.
-  HTTP 200 pages without supported records also stay ineligible for claims.
-  The claim must use the market's currency, a bottle size of at least 15 ml, and
-  a positive price below 100,000. The claimed number must occur in that address's
-  own search snippet, and its result title must pass the same perfume identity
-  checks. Marketplaces and price-comparison hosts do not count. For each size,
-  at least two shops on different registrable domains must quote within 15% of
-  the group's median. Repeated pages of one shop count once.
-- Such an answer says \`verified: false\`. Its estimate rests on search claims whose
-  pages could not be read. The flag also applies when that estimate is scaled or
-  converted. The snippet number and title checks do not verify price-to-size binding,
-  stock, condition or current availability. Show this price as unverified. The flag
-  is absent for shop records and when there is no estimate. A later reading of shop
-  records replaces these claims. Unverified offers expire after seven days.
-- The service honours each host's robots rules with its normal HTTP client and
-  user agent. It follows at most three checked redirects, reads at most three
-  pages at once, separates requests to a host by at least two seconds and rests
-  that host for a day after HTTP 403 or 429. A page read has a 15-second limit and
-  the client's 6 MiB body cap. It never uses a browser or another way around a wall.
-- Measured offline on saved EU pages from 2 December 2026 with the real catalog
-  matcher, 68 of 273 trial offers had an accepted offer at their claimed size.
-  After deduplication by final address and size, 78 offers price 17 of 20 perfumes.
-  The reader bound 103 trial sizes versus 108 in the earlier measurement. Removing
-  Open Graph, listing items and aggregate amounts lost seven bindings; ignoring
-  aggregate amounts on recommendations resolved two previously ambiguous pages.
-  Every kept record name was inspected; none named another perfume.
-- These figures measure saved product records, not current purchases or a live run
-  of the new nomination prompt and fetcher. Robots access, new search cost and
-  latency, US coverage and Bleu de Chanel remain unmeasured. Lush Chelsea Morning
-  and Zara Elegantly Tokyo remain unpriced on this corpus. The real matcher also
-  refuses Armani Code Profumo. Clean records can still omit airport-pickup or
-  seller restrictions, describe a fake bottle, or appear on related shop templates.
-  Expect few shops and show the result as "about". A perfume with a shop-list bottle
-  price is never searched for.
-- A search is never waited for. At most six are made in ten minutes, twenty in an
-  hour and sixty a day, so a shelf of such perfumes fills over a while. The first
-  answer is \`incomplete\` with a \`retryAfter\` (45 seconds, or the time until the next
-  search can be made, up to ten minutes): ask again, and again if it is still
-  \`incomplete\`. When a search cannot be made for longer than that, or has failed, the
-  answer is the final "no price" for now, and the price is there once the search was
-  made. Verified search offers are read again after a month. Unverified offers are
-  kept for seven days and then no longer answer. A failed, walled, disallowed,
-  unsupported or ambiguous reading counts as unread and preserves previous offers
-  within their lifetime.
-  It is tried again a day on, then two, then four, up to a month. "No offers" is stored
-  only when no page was nominated or all pages answered with records that were refused.
-  \`priceSearch\` in \`/health\` says whether searches can be made just now (\`open\` or
-  \`resting\`); it is absent where none are set up, and a perfume without a list price
-  is then simply without a price.
+- A perfume no shop list carries is searched in the background. Its answer says \`via: "search"\`; shop-list prices say \`via: "list"\`. Fetched product records must identify the bottle, its orderable stock and a current price. Explicit non-new conditions and expired or future prices are refused.
+- If no record supplies an offer, code may read size, price and currency from unread pages' search snippets. At least two independent retailers must agree within 15% for each size. Such estimates say \`verified: false\`, including when scaled or converted, and expire after seven days. Show them as unverified. Answered pages' refusals take precedence.
+- The first answer is \`incomplete\` with \`retryAfter\` while a search can run within ten minutes. Retry then. Otherwise "no price" is final for now. Fetched records refresh after a month. Unread pages preserve prices within their lifetime and retry later. \`priceSearch\` in \`/health\` reports whether searches are \`open\` or \`resting\`.
+- Gateway calls cost money. Limits are six calls per ten minutes, twenty per hour and sixty per day, with 90 seconds per call. The request asks for at most two searches and 600 tokens per result page. Provider-side searches have no hard count or token cap. The largest measured call made nine searches and used about 175,000 tokens. Offline evidence and fetch rules are in [the price-search notes](https://github.com/alxcrt/fragscrape/blob/feat/price-search/tools/price-search-validation.md).
 - The two are never mixed in one figure, and a converted price of one is not the price
   in the other. Measured on 64 bottle sizes of 28 perfumes sold in both,
   at a fixed comparison rate of 1 EUR = 1.09 USD: the US price
@@ -318,19 +260,7 @@ Changes only **add** fields or endpoints; existing ones keep working, so apps do
 need updating for each release. A breaking change would bump the major version
 (\`info.version\` here, \`apiVersion\` in \`/health\`) and be announced.
 
-- **2.11.0**: a perfume no shop list carries is looked for on the web (section 7), and
-  gets a price from a shop's fetched structured product record. When no verified
-  offer is found, agreeing claims from at least two independent shops may price an
-  unread page. These answers say \`verified: false\` and expire after seven days.
-  Answered pages' refusals always win over claims. Unread pages preserve previous
-  offers within their lifetime and retry, rather than storing "none". The earlier
-  offline record replay priced 17 of 20 perfumes with 78 offers after
-  deduplication by final address and size.
-  New in a prices answer: \`via\`
-  (\`list\` or \`search\`: how the prices were found). For such a perfume the first answer
-  is now \`incomplete\` while a search can be made within minutes, where it was a final
-  "no price"; ask again after \`retryAfter\`. \`priceSearch\` in \`/health\`. For a perfume a
-  shop list gives a price for, nothing changes but the added \`via: "list"\`.
+- **2.11.0**: perfumes without shop-list prices can get background web prices, marked \`via: "search"\`. Agreeing snippet offers from unread pages say \`verified: false\` and expire after seven days. Shop-list prices say \`via: "list"\`. Retry an \`incomplete\` answer after \`retryAfter\` seconds. See section 7.
 - **2.10.2**: prices exclude a shop's conflicting quotes for one size (unless the
   shop's own pages tell which is the perfume) and sizes far above the other sizes' price
   curve. This corrects sample estimates inflated by bottles labeled as samples, and a

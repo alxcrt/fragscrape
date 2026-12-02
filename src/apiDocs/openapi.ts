@@ -330,11 +330,11 @@ export const openapiSpec = {
         properties: {
           id: { type: 'integer', example: 12 },
           currency: { type: 'string', nullable: true, example: 'EUR', description: 'The currency of every amount; null only when no price is known and none was asked for' },
-          market: { type: 'string', enum: ['eu', 'us'], description: 'Whose shops the prices are from: EU online shops (euros, VAT included) or US online shops (dollars, before sales tax). Absent when no shop lists the perfume' },
+          market: { type: 'string', enum: ['eu', 'us'], description: 'Whose shops the prices are from: EU online shops (euros, VAT included) or US online shops (dollars, before sales tax). Absent when no usable price is known' },
           asOf: { type: 'string', format: 'date-time', description: 'When these prices were on the shops\' pages' },
-          verified: { type: 'boolean', enum: [false], description: 'Present as false only when the estimate uses agreeing search claims from unread shop pages. Those offers expire after seven days. Absent for estimates from fetched shop records or when no estimate is available' },
-          via: { type: 'string', enum: ['list', 'search'], description: 'How the prices were found: `list`, on a list of shops that carry the perfume; `search`, by a web search for a perfume no list carries. The verified flag identifies estimates from claims about unread pages. Absent when no price is known' },
-          listed: { type: 'boolean', description: 'False when the shops have stopped listing the perfume since: the prices are then the last ones seen, on `asOf`. Absent when no shop lists the perfume' },
+          verified: { type: 'boolean', enum: [false], description: 'Present as false only when the estimate uses agreeing search snippet offers from unread shop pages. Those offers expire after seven days. Absent for estimates from fetched shop records or when no estimate is available' },
+          via: { type: 'string', enum: ['list', 'search'], description: 'How the prices were found: `list`, on a list of shops that carry the perfume; `search`, by a web search for a perfume no list carries. The verified flag identifies estimates from snippets about unread pages. Absent when no price is known' },
+          listed: { type: 'boolean', description: 'False when the shops have stopped listing the perfume since: the prices are then the last ones seen, on `asOf`. Absent when no usable price is known' },
           rateDay: { type: 'string', format: 'date', example: '2026-12-01', description: 'The day of the exchange rate; present only when amounts were converted' },
           estimate: {
             type: 'object', nullable: true, required: ['ml', 'price', 'basis'],

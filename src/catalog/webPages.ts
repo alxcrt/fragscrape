@@ -1,5 +1,6 @@
 import dns from 'dns/promises';
-import { BlockList, isIP } from 'net';
+import { BlockList, isIP, type LookupFunction } from 'net';
+import { Agent, fetch } from 'undici';
 import robotsParser from 'robots-parser';
 import { rawDb, databaseBusy } from './catalog';
 import { Pace, PageResponse, transport } from './upstream';
@@ -16,17 +17,12 @@ export const network = { lookup: (host: string): Promise<Array<{ address: string
  * The name this reader gives shops, and the one their robots.txt is read for. It says what
  * it is and no more: no contact address, which would name the service's owner to every shop.
  */
-export const PAGE_AGENT = 'fragscrape/2.11 (price check)';
-const ROBOTS_TOKEN = 'fragscrape';
+export const PAGE_AGENT = 'PriceCheck/1.0';
+const ROBOTS_TOKEN = 'PriceCheck';
 const MAX_PAGE_BYTES = 6 * 1024 * 1024;
-/**
- * One plain GET of a shop's page with Node's own client: no redirect followed (the reader
- * checks each hop), at most `MAX_PAGE_BYTES`, within `seconds`. Shops on Shopify answer
- * curl, which reads the first source, with 429 or 403, and this client with the page
- * (measured on 2 December 2026, the same pages and the same name for both).
- */
 async function fetchPage(url: string, seconds: number): Promise<PageResponse> {
   const res = await fetch(url, {
+    dispatcher: shopAgent,
     redirect: 'manual',
     signal: AbortSignal.timeout(seconds * 1000),
     headers: { 'User-Agent': PAGE_AGENT, Accept: 'text/html,application/xhtml+xml', 'Accept-Language': 'en-US,en;q=0.9,de;q=0.8' },
@@ -39,7 +35,11 @@ async function fetchPage(url: string, seconds: number): Promise<PageResponse> {
     if (size > MAX_PAGE_BYTES) { await reader.cancel(); throw new Error('page too large'); }
     chunks.push(part.value);
   }
-  return { status: res.status, body: Buffer.concat(chunks).toString('utf8'), redirect: res.headers.get('location') ?? '' };
+  const bytes = Buffer.concat(chunks);
+  const charset = res.headers.get('content-type')?.match(/charset\s*=\s*["']?([^\s;"']+)/i)?.[1]
+    ?? bytes.subarray(0, 4096).toString('latin1').match(/<meta\b[^>]*charset\s*=\s*["']?([^\s;"'/>]+)/i)?.[1]
+    ?? 'utf-8';
+  return { status: res.status, body: new TextDecoder(charset).decode(bytes), redirect: res.headers.get('location') ?? '' };
 }
 /** Replaceable in tests: how a shop's page is asked for */
 export const shopClient = { get: fetchPage };
@@ -54,6 +54,19 @@ privateV6.addSubnet('2001::', 23, 'ipv6');
 privateV6.addSubnet('2001:db8::', 32, 'ipv6');
 privateV6.addSubnet('2002::', 16, 'ipv6');
 const publicIP = (ip: string): boolean => isIP(ip) === 4 ? !privateV4.check(ip) : isIP(ip) === 6 && globalV6.check(ip, 'ipv6') && !privateV6.check(ip, 'ipv6');
+export const publicLookup: LookupFunction = (host, options, callback) => {
+  network.lookup(host).then(addresses => {
+    if (!addresses.length || !addresses.every(a => publicIP(a.address))) {
+      callback(new Error('host is not public'), '', 4);
+    } else if (options.all) callback(null, addresses);
+    else {
+      const chosen = addresses.find(a => !options.family || a.family === options.family);
+      if (chosen) callback(null, chosen.address, chosen.family);
+      else callback(new Error('no address for family'), '', 4);
+    }
+  }, err => callback(err, '', 4));
+};
+const shopAgent = new Agent({ connect: { lookup: publicLookup } });
 interface HostTurn { tail: Promise<unknown>; ended: number; gap: number }
 const hosts = new Map<string, HostTurn>();
 async function request(url: string, deadline: number): Promise<PageResponse> {
@@ -68,15 +81,7 @@ async function request(url: string, deadline: number): Promise<PageResponse> {
       if (Date.now() + wait >= deadline) throw new Error('page time limit');
       await new Promise(r => setTimeout(r, wait));
     }
-    let timer: ReturnType<typeof setTimeout> | undefined;
     try {
-      const remaining = deadline - Date.now();
-      if (remaining <= 0) throw new Error('page time limit');
-      const addresses = await Promise.race([
-        network.lookup(host),
-        new Promise<never>((_, reject) => { timer = setTimeout(() => reject(new Error('DNS time limit')), remaining); }),
-      ]);
-      if (!addresses.length || !addresses.every(a => publicIP(a.address))) throw new Error('host is not public');
       const seconds = Math.min(15, Math.floor((deadline - Date.now()) / 1000));
       if (seconds <= 0) throw new Error('page time limit');
       const res = await shopClient.get(url, seconds);
@@ -86,7 +91,6 @@ async function request(url: string, deadline: number): Promise<PageResponse> {
       }
       return res;
     } finally {
-      if (timer) clearTimeout(timer);
       turn.ended = Date.now();
     }
   });
@@ -105,7 +109,6 @@ async function robots(url: string, deadline: number): Promise<boolean> {
   else if (!held || Date.now() - held.at >= DAY_MS) {
     const load = async (): Promise<Robots> => {
       let text: string | null = null;
-      rawDb().prepare('INSERT OR REPLACE INTO upstream_state (key, value) VALUES (?, ?)').run(key, JSON.stringify({ at: Date.now(), text }));
       let at = `${origin}/robots.txt`;
       for (let hop = 0; hop <= 3; hop++) {
         const res = await request(at, deadline);
