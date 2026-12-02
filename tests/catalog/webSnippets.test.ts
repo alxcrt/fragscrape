@@ -98,7 +98,7 @@ it('still treats an invalid GTIN-like token as a shop id', () => {
   expect(kept([[`${a[0]}-3348901419629`, a[1]], [`${b[0]}-3348901419629`, b[1]]])).toEqual([]);
 });
 
-it.each(['recommended retail price', 'list price', 'original price', 'prix de vente conseillé', 'gratisversand ab', 'free shipping over'])('does not read %s as the bottle price', marker => {
+it.each(['recommended retail price', 'list price', 'original price', 'prix de vente conseillé', 'gratisversand ab', 'free shipping over', 'versandkostenfrei ab', 'versand innerhalb deutschlands ab', 'kostenlos ab', 'eau de parfum desde', 'à partir de', 'starting at'])('does not read %s as the bottle price', marker => {
   expect(kept([result('one.com', `100 ml ${marker} 129 EUR now 90 EUR`), b]).map(o => o.price)).toEqual([90, 100]);
 });
 
@@ -197,4 +197,36 @@ it.each([
   ['https://th.lush.com/en/product/chelsea-morning-perfume', 'th.lush.com/en'],
 ])('names the storefront of %s', (url, shop) => {
   expect(storefront(url)).toBe(shop);
+});
+
+// Seen in real snippets: a free-delivery threshold and another bottle's "from" price, each paired with the page's size
+it.each([
+  ['100 ml - versand: 4,99 € · kostenlos ab 49 €'],
+  ['Parfümerie Becker - versandkostenfrei ab 39,00 € ... 100 ml Spray verfügbar'],
+  ['100 ml ... kostenloser Versand innerhalb Deutschlands ab 80 €'],
+  ['100 ml ... completa tu rutina: eau de parfum desde 83,00 €'],
+])('reads no price of a threshold or a from-price in %s', snippet => {
+  expect(kept([result('one.com', snippet), result('two.com', snippet)])).toEqual([]);
+});
+it('reads no currency from a letter sign inside a word', () => {
+  expect(kept([result('one.be', 'voir 19 résultats ... 100 ml 90 EUR'), b]).map(o => o.price)).toEqual([90, 100]);
+});
+
+// Louis Vuitton's pages, as the search tool gave them on 2 December: each page's price is its selected size's, which the text does not name
+it.each([
+  ['https://fr.louisvuitton.com/fra-fr/produits/parfum-pacific-chill-nvprod7220018v/LP0461', '**LP0461** Personnalisable et rechargeable # Parfum Pacific Chill 440,00 € ## Taille - 100ml - 200ml - 100ml - 200ml ... Disponible exclusivement sur louisvuitton.com'],
+  ['https://de.louisvuitton.com/deu-de/produkte/pacific-chill-duft-nvprod7220018v/LP0461', '**LP0461** Personalisier- und nachfüllbar # Pacific Chill Duft 440,00 € ## Größe - 100ML Zerstäuber - 3.4 FL.OZ - 200ML Zerstäuber - 6.8 FL.OZ ... Exklusiv erhältlich auf louisvuitton.de'],
+])('reads no size for a price followed by a list of sizes (%s)', (url, snippet) => {
+  const lv = { ...ask, sold: { house: 'Louis Vuitton', name: 'Pacific Chill' }, names: (name: string) => name.includes('Pacific Chill') };
+  expect(kept([[url, [{ title: 'Parfum Pacific Chill | LOUIS VUITTON', snippet }]]], undefined, lv)).toEqual([]);
+});
+it('pairs a price with the size right before it, after a list of the sizes', () => {
+  const snippet = 'contenancetaille150ml - 50ml 121,00 € ... - 150ml 215,00 €';
+  expect(kept([result('one.fr', snippet), result('two.fr', snippet)]).map(o => [o.ml, o.price])).toEqual([[50, 121], [150, 215], [50, 121], [150, 215]]);
+});
+it('reads each size of a house\'s list at its own price', () => {
+  const chanel = { ...ask, sold: { house: 'Chanel', name: 'N°5 Eau Première' }, names: (name: string) => name.includes('EAU PREMIÈRE') };
+  const url = 'https://www.chanel.com/lt/fragrance/p/105230/n5-eau-premiere-spray/';
+  const snippet = '# N°5 EAU PREMIÈRE SPRAY More details Ref. 105230 91 € ... 35 ml - 35 ml 91 € - 50 ml 131 € ... N°5, the very essence of femininity.';
+  expect(kept([[url, [{ title: 'N°5 EAU PREMIÈRE SPRAY - 35 ml - Fragrance - Chanel', snippet }]]], undefined, chanel).map(o => [o.shop, o.ml, o.price])).toEqual([['chanel.com/lt', 35, 91], ['chanel.com/lt', 50, 131]]);
 });
