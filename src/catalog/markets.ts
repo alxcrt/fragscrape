@@ -19,6 +19,7 @@ interface MarketFacts {
 export type Market = 'eu' | 'us';
 
 const FACTS: Record<Market, MarketFacts> = {
+  // Stryker disable next-line ArrayDeclaration: adding an EU alias still selects EU, the fallback for every non-US currency.
   eu: { currency: 'EUR', alsoFirstFor: [] },
   us: { currency: 'USD', alsoFirstFor: ['CAD', 'MXN', 'BRL'] },
 };

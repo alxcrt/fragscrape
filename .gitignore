@@ -31,6 +31,10 @@ debug_*.html
 # Test coverage
 coverage/
 
+# Mutation tests
+.stryker-tmp/
+reports/mutation/
+
 # Temporary files
 tmp/
 temp/

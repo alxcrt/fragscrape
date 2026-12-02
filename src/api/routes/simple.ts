@@ -12,7 +12,7 @@ import { MARKETS, Market } from '../../catalog/markets';
 import { sizeInText } from '../../catalog/prices';
 import * as stats from '../../catalog/stats';
 
-export function baseUrl(req: Request): string {
+function baseUrl(req: Request): string {
   return config.api.publicUrl || `${req.protocol}://${req.get('host')}`;
 }
 

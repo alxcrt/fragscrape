@@ -15,13 +15,13 @@ describe('openapi spec', () => {
 
   it('declares API key auth and leaves health and images open', () => {
     expect(openapiSpec.components.securitySchemes.ApiKey).toMatchObject({ in: 'header', name: 'X-API-Key' });
-    expect((openapiSpec.paths['/health'].get as any).security).toEqual([]);
-    expect((openapiSpec.paths['/images/{id}.webp'].get as any).security).toEqual([]);
+    expect(openapiSpec.paths['/health'].get.security).toEqual([]);
+    expect(openapiSpec.paths['/images/{id}.webp'].get.security).toEqual([]);
   });
 
   it('only references components that exist', () => {
     for (const [, kind, name] of JSON.stringify(openapiSpec).matchAll(/"#\/components\/(\w+)\/(\w+)"/g)) {
-      expect((openapiSpec.components as any)[kind][name]).toBeDefined();
+      expect((openapiSpec.components as Record<string, Record<string, unknown>>)[kind][name]).toBeDefined();
     }
   });
 });

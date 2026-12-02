@@ -29,7 +29,6 @@ const RECHECK_DAYS = 14; // perfumes without a counterpart are looked up again a
 
 export { nameKey, sameBrand, matchEntry };
 export type { Entry };
-export type { NameKey } from './names';
 export interface Accord { name: string; strength: number }
 export interface SecondDetail {
   rating?: number; // 0-5

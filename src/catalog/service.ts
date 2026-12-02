@@ -29,7 +29,7 @@ import {
 } from './source';
 import { SourceBusyError, Urgency } from './upstream';
 
-export type ImageStatus = 'ready' | 'pending' | 'none';
+type ImageStatus = 'ready' | 'pending' | 'none';
 
 /** The public shape of a perfume in lists. */
 export interface Item {
@@ -66,7 +66,7 @@ function hasPhoto(row: CatalogRow): boolean {
   return !!row.image || !!second.linked(row.id);
 }
 
-export function imageStatus(row: CatalogRow): ImageStatus {
+function imageStatus(row: CatalogRow): ImageStatus {
   if (!hasPhoto(row)) return 'none';
   return catalog.hasFinalImage(row.id, IMAGE_SIZES.small) ? 'ready' : 'pending';
 }
@@ -75,7 +75,7 @@ function renderEpoch(renderedAt: string | undefined): number | null {
   return renderedAt ? Math.floor(Date.parse(renderedAt.replace(' ', 'T') + 'Z') / 1000) : null;
 }
 
-export function imageLink(row: CatalogRow, baseUrl: string, size: ImageSize, status = imageStatus(row), renderedAt?: string, trim = false): string {
+function imageLink(row: CatalogRow, baseUrl: string, size: ImageSize, status = imageStatus(row), renderedAt?: string, trim = false): string {
   const sizeParam = `${trim ? 'fit=trim&' : ''}${size === 'small' ? '' : `size=${size}&`}`;
   // Pending images get their own URL, so clients fetch the cut-out once it is ready.
   // Final URLs carry the render time: a re-render always gets a new URL, so no cache keeps an old copy.
@@ -856,7 +856,7 @@ export function rankings(category: string, page: number, production: string, edi
   return cachedList(`rank:${category}:${page}:${production}:${edition}`, (how) => rankingSource(category, page, production, edition, how), urgency);
 }
 
-export { IMAGE_SIZES, opaqueBounds };
+export { opaqueBounds };
 export type { ImageSize };
 /** `version` is the cut-out's render time (the `t` in its URL); a re-render changes it. */
 export interface ImageResult { body: Buffer; type: string; final: boolean; version?: number }
@@ -1083,7 +1083,7 @@ export async function drainImages(): Promise<void> {
  * One-time cleanup: images stored before every background was cut out (grey or
  * coloured studio backgrounds) have no transparency; drop them so they re-render.
  */
-export async function purgeUncutImages(): Promise<number> {
+async function purgeUncutImages(): Promise<number> {
   let purged = 0;
   for (const id of catalog.finalImageIds(IMAGE_SIZES.small)) {
     const img = catalog.getImage(id, IMAGE_SIZES.small);
@@ -1228,7 +1228,7 @@ export async function backfillImageAspect(): Promise<void> {
 }
 
 /** Measure opaque bounds for images rendered before bounds were recorded. */
-export async function backfillImageMeta(): Promise<void> {
+async function backfillImageMeta(): Promise<void> {
   for (const id of catalog.finalImageIdsWithoutMeta(IMAGE_SIZES.large)) {
     const img = catalog.getImage(id, IMAGE_SIZES.large);
     if (!img) continue;
