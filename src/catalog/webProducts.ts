@@ -1,7 +1,9 @@
 import { z } from 'zod';
 import * as cheerio from 'cheerio';
 import type { Element } from 'domhandler';
-import { sizesInText, MAX_PRICE } from './prices';
+import { sizesInText, MAX_PRICE, BOTTLE_ML, ownOffers, Offer, Sold } from './prices';
+import { Market, marketCurrency } from './markets';
+import { normalizeText, tokenize, tokenWeight, strength } from './normalize';
 
 const money = z.object({ amount: z.number().positive().lt(MAX_PRICE), currency: z.string().regex(/^[A-Z]{3}$/) });
 const path = z.object({
@@ -122,7 +124,7 @@ export function readProducts(html: string): ShopProduct[] {
     if (types(n).some(t => LISTS.has(t))) Object.values(n).forEach(v => mark(v));
     for (const raw of [...array(n.hasVariant), ...array(n.model)]) {
       const variant = resolve(raw);
-      if (variant && typeof variant['@id'] === 'string') excluded.add(variant['@id']);
+      if (variant && Object.keys(nodeOf(raw) ?? {}).length === 1 && typeof variant['@id'] === 'string') excluded.add(variant['@id']);
       if (raw && typeof raw === 'object') excluded.add(raw as Node);
     }
   }
@@ -171,4 +173,89 @@ export function readProducts(html: string): ShopProduct[] {
   }
   roots.forEach(r => visit(r));
   return result;
+}
+
+
+export interface JudgeAsk {
+  sold: Sold;
+  market: Market;
+  names: (text: string) => boolean;
+  knowsHouse: (brand: string) => boolean;
+  at: number;
+}
+export type Refusal = 'another house' | 'house not named' | 'not named first' | 'not own bottle'
+  | 'not a fragrance' | 'no single price' | 'another currency' | 'no single size'
+  | 'below bottle size' | 'stock unstated' | 'not orderable' | 'not new' | 'expired'
+  | 'invalid expiry' | 'two prices for one size' | 'no product records';
+export interface Judgement { offers: Offer[]; refused: Refusal[]; unresolved: boolean }
+const ORDERABLE = new Set(['InStock', 'LimitedAvailability', 'OnlineOnly', 'PreOrder', 'PreSale', 'BackOrder']);
+const compact = (s: string) => normalizeText(s).replace(/ /g, '');
+function brandSays(brand: string, ask: JudgeAsk): 'own' | 'other' | 'unknown' {
+  const b = compact(brand), h = compact(ask.sold.house);
+  if (b && h && (b.includes(h) || h.includes(b))) return 'own';
+  return ask.knowsHouse(brand) ? 'other' : 'unknown';
+}
+function identity(p: ProductPath, link: string, ask: JudgeAsk): Refusal | null {
+  const brands = p.brands.map(b => brandSays(b, ask));
+  if (brands.includes('other')) return 'another house';
+  const ownBrand = brands.includes('own');
+  const house = normalizeText(ask.sold.house);
+  const names = p.names.filter(n => tokenize(n).some(w => tokenWeight(w) >= 1 && !/^\d+$/.test(w)));
+  if (!names.length) return 'not named first';
+  const known = new Set(tokenize(`${ask.sold.house} ${ask.sold.name} ${ask.sold.version ?? ''}`));
+  for (const name of names) {
+    const hasHouse = ` ${normalizeText(name)} `.includes(` ${house} `);
+    if (!ownBrand && !hasHouse) return 'house not named';
+    if (!ask.names(ownBrand && !hasHouse ? `${ask.sold.house} ${name}` : name)) return 'not named first';
+    const candidate: Offer = { shop: '', ml: 100, price: 1, currency: '', link, title: name };
+    if (!ownOffers([candidate], ask.sold, true).length) return 'not own bottle';
+    const words = tokenize(name);
+    if (strength(words.join(' '), true) === null && !words.every(w => known.has(w) || tokenWeight(w) < 1 || /^\d+$/.test(w))) return 'not a fragrance';
+  }
+  return null;
+}
+function offerRefusal(p: ProductPath, currency: string, at: number): Refusal | null {
+  if (!p.price) return 'no single price';
+  if (p.price.currency !== currency) return 'another currency';
+  if (p.size === null) return 'no single size';
+  if (p.size < BOTTLE_ML) return 'below bottle size';
+  if (!p.availability) return 'stock unstated';
+  if (!ORDERABLE.has(p.availability)) return 'not orderable';
+  if (p.condition && p.condition !== 'NewCondition') return 'not new';
+  if (p.validUntil) {
+    const day = /^\d{4}-\d{2}-\d{2}$/.test(p.validUntil);
+    const end = Date.parse(day ? `${p.validUntil}T23:59:59.999Z` : p.validUntil);
+    if (!Number.isFinite(end)) return 'invalid expiry';
+    if (end < at) return 'expired';
+  }
+  return null;
+}
+const UNRESOLVED = new Set<Refusal>(['no product records', 'no single price', 'no single size', 'stock unstated', 'invalid expiry', 'two prices for one size']);
+
+/** The only constructor of stored offers. No model or snippet facts enter here. */
+export function judgeProducts(products: ShopProduct[], link: string, ask: JudgeAsk): Judgement {
+  const refused: Refusal[] = products.length ? [] : ['no product records'];
+  const currency = marketCurrency(ask.market);
+  const matching: ProductPath[] = [];
+  for (const product of products) for (const p of product.offers) {
+    const why = identity(p, link, ask);
+    if (why) refused.push(why); else matching.push(p);
+  }
+  if (products.some(p => !p.offers.length)) refused.push('no single price');
+  const prices = new Map<number, Set<number>>();
+  for (const p of matching) if (p.size !== null && p.price?.currency === currency) {
+    const values = prices.get(p.size) ?? new Set<number>();
+    values.add(p.price.amount); prices.set(p.size, values);
+  }
+  const offers = new Map<number, Offer>();
+  for (const p of matching) {
+    const why = p.size !== null && (prices.get(p.size)?.size ?? 0) > 1 ? 'two prices for one size' : offerRefusal(p, currency, ask.at);
+    if (why) { refused.push(why); continue; }
+    // The checks above establish a single bottle and a single market price.
+    if (p.size !== null && p.price) offers.set(p.size, {
+      shop: new URL(link).hostname.replace(/^www\./, ''), ml: p.size, price: p.price.amount, currency,
+      link, title: (p.names.find(n => normalizeText(n)) ?? '').slice(0, 200),
+    });
+  }
+  return { offers: [...offers.values()].sort((a, b) => a.ml - b.ml), refused, unresolved: refused.some(r => UNRESOLVED.has(r)) };
 }

@@ -71,3 +71,7 @@ it('keeps an orderable sibling while another size is sold out', () => {
   const p = product({ offers: [offer({ size: '50 ml' }), offer({ size: '100 ml', price: 99, availability: 'https://schema.org/OutOfStock' })] });
   expect(judgeProducts(readProducts(html(p)), 'https://shop.example/sauvage', ask).offers.map(o => o.ml)).toEqual([50]);
 });
+it('retains a group when an embedded variant repeats its id', () => {
+  const p = product({ '@type': 'ProductGroup', '@id': '#bottle', offers: undefined, hasVariant: [product({ '@id': '#bottle', size: '100 ml', offers: offer({ priceValidUntil: '2026-12-01' }) })] });
+  expect(judgeProducts(readProducts(html(p)), 'https://shop.example/sauvage', ask).refused).toContain('expired');
+});

@@ -375,7 +375,7 @@ export function bySize(offers: Priced[]): SizePrice[] {
 }
 
 /** Below this many millilitres a size is a sample or a travel spray, priced unlike a bottle */
-const BOTTLE_ML = 15;
+export const BOTTLE_ML = 15;
 /** How a price grows with size: between bottles, and where a sample or travel size is involved */
 const BETWEEN_BOTTLES = 0.55;
 const WITH_SMALL = 0.8;
