@@ -368,6 +368,12 @@ describe('when to ask again', () => {
     expect((await service.prices(id, { currency: 'EUR' })).retryAfter).toBeGreaterThan(6 * 3600 - 10);
     const alone = await service.shelf([{ id }], 'EUR');
     expect(alone.retryAfter).toBeGreaterThan(6 * 3600 - 10);
+    // A perfume beside it whose answer is final changes nothing: only what is still to come counts
+    const done = entry('Failed First Done');
+    pages.eu['Dior/Failed First Done'] = euShops('Failed First Done');
+    expect(await service.prices(done, { currency: 'EUR' })).toMatchObject({ complete: true });
+    expect((await service.shelf([{ id: done }, { id }], 'EUR')).retryAfter).toBeGreaterThan(6 * 3600 - 10);
+    expect((await service.shelf([{ id }, { id: done }], 'EUR')).retryAfter).toBeGreaterThan(6 * 3600 - 10);
     // With a perfume beside it that is merely being read, the shelf is worth asking for again soon
     pages.eu['Dior/Failed First Other'] = euShops('Failed First Other');
     expect((await service.shelf([{ id }, { id: other }], 'EUR')).retryAfter).toBeUndefined();
