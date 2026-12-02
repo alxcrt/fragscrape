@@ -42,7 +42,8 @@ const page = (...cards: string[]) => `<html><head><title>Sauvage by Dior (Eau de
 
 describe('a size label', () => {
   it('allows surrounding spaces and no space before the unit, but no text after it', () => {
-    expect([' 50 ml ', '50ml', '50 ml bottle'].map(sizeInMl)).toEqual([50, 50, null]);
+    expect([' 50 ml ', '50ml', '50 ml bottle', 'bottle 50 ml'].map(sizeInMl)).toEqual([50, 50, null, null]);
+    expect([sizeInMl('2000 ml'), sizeInMl('2001 ml')]).toEqual([2000, null]);
   });
 
   it('is read in millilitres, an ounce size as the round size it stands for', () => {
@@ -79,6 +80,7 @@ describe('a size label', () => {
 describe('the size a text names', () => {
   it('accepts ounces with a fluid prefix', () => {
     expect(sizeInText('2.5 fl oz')).toBe(75);
+    expect(sizeInText('50 ml 3.4 fl oz')).toBe(50);
   });
 
   it('is taken as printed: millilitres on a bottle or typed by its owner are not rounded to a shop\'s sizes', () => {
@@ -154,6 +156,7 @@ describe('the offers on a page', () => {
     expect(macys).toMatchObject({ price: 142, currency: 'USD', ml: 100 });
     expect(big).toMatchObject({ price: 1300, ml: 490 });
     expect(parseOffers(page(card('flaconi.de', '89.95', '100 ml', { sign: '€' })), 'us')[0]).toMatchObject({ price: 89.95, currency: 'EUR' });
+    expect(parseOffers(page(card('a.co.uk', '89.95', '100 ml', { sign: '£' })), 'us')[0]).toMatchObject({ price: 89.95, currency: 'GBP' });
   });
 
   it('take an offer without a currency sign as what the market asked for is priced in', () => {
@@ -190,6 +193,7 @@ describe('whose offers they are', () => {
 
   it('the perfume\'s own, when the shops\' pages name it', () => {
     expect(offersBelong(sauvage.map(offer), 'Sauvage')).toBe(true);
+    expect(offersBelong(['calvin-klein-ckbe', 'ckbe', 'shop/ckbe'].map(offer), 'CK Be')).toBe(true);
     // One shop of several files a perfume under another name
     expect(offersBelong([...sauvage.slice(0, 2), offer(other[0])].map((o) => (typeof o === 'string' ? offer(o) : o)), 'Sauvage')).toBe(true);
     expect(offersBelong(['prada-lhomme-edt-100ml', 'p/prada-l-homme', 'prada/lhomme-cologne'].map(offer), "L'Homme")).toBe(true);
@@ -199,6 +203,7 @@ describe('whose offers they are', () => {
 
   it('another perfume\'s, when hardly any of them does', () => {
     expect(offersBelong(other.map(offer), 'Sauvage')).toBe(false);
+    expect(offersBelong(other.slice(0, 3).map((path) => offer(`${path}%ZZ`)), 'Sauvage')).toBe(false);
     expect(offersBelong(other.slice(0, 3).map(offer), 'Sauvage')).toBe(false);
     expect(offersBelong(other.map(offer), 'Abc')).toBe(false);
     expect(offersBelong(['sauvage%ZZ', ...other.slice(0, 2)].map(offer), 'Sauvage')).toBe(true);
@@ -216,6 +221,11 @@ describe('whose offers they are', () => {
 describe('which offers are the perfume\'s own bottle', () => {
   const at = (shop: string, page: string | null, ml = 100, price = 100): Offer => ({ shop, ml, price, currency: 'EUR', link: page === null ? null : `https://www.${shop}/${page}` });
   const shops = (offers: Offer[]) => offers.map((offer) => `${offer.shop} ${offer.price}`);
+
+  it('keeps unlabelled offers when only one readable shop names another strength', () => {
+    const offers = [at('a.com', 'sauvage-eau-de-toilette'), at('b.com', 'sauvage'), at('c.com', null)];
+    expect(shops(ownOffers(offers, { house: 'Dior', name: 'Sauvage', version: 'Parfum' }))).toEqual(['b.com 100', 'c.com 100']);
+  });
 
   it('leaves out another edition that a shop filed under the perfume', () => {
     // As listed under Mancera Cedrat Boise on 2 December 2026
@@ -377,6 +387,16 @@ describe('the markets', () => {
 
 describe('what a size costs', () => {
   const o = (shop: string, ml: number, price: number) => ({ shop, ml, price });
+
+  it('keeps a larger bottle priced exactly as low as the smaller one', () => {
+    expect(bySize([o('a', 50, 100), o('b', 50, 100), o('a', 100, 100)]).map((size) => size.ml)).toEqual([50, 100]);
+  });
+
+  it('breaks an equal-distance usual-size tie with the smaller bottle regardless of input order', () => {
+    const sizes = bySize([o('a', 50, 50), o('a', 200, 100)]);
+    expect(usualSize(sizes)).toBe(50);
+    expect(usualSize([...sizes].reverse())).toBe(50);
+  });
 
   it('is the middle of the shops\' prices, a shop counting once per size with its lowest', () => {
     const sizes = bySize([o('a', 100, 150), o('b', 100, 130), o('c', 100, 160), o('c', 100, 140), o('a', 50, 90), o('b', 50, 100)]);
@@ -541,6 +561,9 @@ ${more || 'JPY BGN CZK DKK HUF PLN SEK CHF ISK NOK TRY AUD BRL CAD CNY HKD IDR'.
     jest.useFakeTimers({ now: new Date('2026-12-02T10:00:00Z') });
     try {
       await refreshRates();
+      jest.setSystemTime(new Date('2026-12-02T13:00:00Z'));
+      await refreshRates();
+      expect(asked).toHaveLength(1);
       jest.setSystemTime(new Date('2026-12-02T16:00:00Z'));
       reply = () => ({ status: 500, body: '', redirect: '' });
       await refreshRates();
@@ -549,6 +572,23 @@ ${more || 'JPY BGN CZK DKK HUF PLN SEK CHF ISK NOK TRY AUD BRL CAD CNY HKD IDR'.
       reply = () => ({ status: 200, body: file('2026-12-02'), redirect: '' });
       await refreshRates();
       expect(asked).toHaveLength(3);
+      expect(rates()!.day).toBe('2026-12-02');
+    } finally { jest.useRealTimers(); }
+  });
+
+  it('leaves a refused source alone for six hours and then reads it again', async () => {
+    jest.useFakeTimers({ now: new Date('2026-12-02T10:00:00Z') });
+    try {
+      reply = () => ({ status: 403, body: '', redirect: '' });
+      await refreshRates();
+      expect(asked).toHaveLength(1);
+      jest.setSystemTime(new Date('2026-12-02T12:00:00Z'));
+      await refreshRates();
+      expect(asked).toHaveLength(1);
+      jest.setSystemTime(new Date('2026-12-02T16:00:00Z'));
+      reply = () => ({ status: 200, body: file('2026-12-02'), redirect: '' });
+      await refreshRates();
+      expect(asked).toHaveLength(2);
       expect(rates()!.day).toBe('2026-12-02');
     } finally { jest.useRealTimers(); }
   });
