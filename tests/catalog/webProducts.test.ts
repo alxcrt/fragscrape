@@ -43,3 +43,31 @@ it('does not read listing items, including graph references', () => {
 it('refuses pack sizes', () => {
   expect(readProducts(html(product({ name: 'Dior Sauvage 3 x 20 ml' })))[0].offers[0].size).toBeNull();
 });
+
+import { judgeProducts } from '../../src/catalog/webProducts';
+const ask = { sold: { house: 'Dior', name: 'Sauvage', version: 'Eau de Toilette' }, market: 'eu' as const, names: (s: string) => s.includes('Sauvage') && !s.includes('Elixir'), knowsHouse: (s: string) => s === 'Chanel', at: Date.parse('2026-12-02T12:00:00Z') };
+const judged = (extra = {}, p = {}) => judgeProducts(readProducts(html(product({ offers: offer(extra), ...p }))), 'https://shop.example/sauvage', ask);
+it('keeps only a bottle of the named perfume', () => expect(judged().offers).toMatchObject([{ ml: 100, price: 89.9, shop: 'shop.example' }]));
+it('refuses another known house even when the name claims this one', () => expect(judged({}, { brand: 'Chanel' }).offers).toEqual([]));
+it('requires the house in the name when the brand is unknown or absent', () => {
+  expect(judged({}, { brand: 'My shop' }).offers).toHaveLength(1);
+  expect(judged({}, { brand: 'My shop', name: 'Sauvage 100 ml' }).offers).toEqual([]);
+});
+it('requires the catalog matcher to name this perfume first', () => expect(judged({}, { name: 'Dior Sauvage Elixir 100 ml' }).offers).toEqual([]));
+it('uses the own-bottle rules on each path in isolation', () => expect(judged({}, { name: 'Dior Sauvage Eau de Toilette tester 100 ml' }).offers).toEqual([]));
+it('requires a concentration or no unexplained identity words', () => expect(judged({}, { name: 'Dior Sauvage Hydrating Shampoo 100 ml' }).offers).toEqual([]));
+it.each([
+  ['price', { price: undefined }], ['currency', { priceCurrency: 'RON' }], ['stock', { availability: undefined }], ['sold out', { availability: 'https://schema.org/OutOfStock' }], ['used', { itemCondition: 'https://schema.org/UsedCondition' }], ['expiry', { priceValidUntil: '2026-12-01' }],
+])('refuses %s', (_rule, extra) => expect(judged(extra).offers).toEqual([]));
+it('refuses unknown or multiple sizes and sizes below the bottle floor', () => {
+  for (const name of ['Dior Sauvage', 'Dior Sauvage 3 x 20 ml', 'Dior Sauvage 5 ml']) expect(judged({}, { name }).offers).toEqual([]);
+});
+it('keeps an offer valid through the end of its stated day', () => expect(judged({ priceValidUntil: '2026-12-02' }).offers).toHaveLength(1));
+it('refuses two prices for the same size even when one is sold out', () => {
+  const p = product({ offers: [offer({ size: '100 ml' }), offer({ size: '100 ml', price: 99, availability: 'https://schema.org/OutOfStock' })] });
+  expect(judgeProducts(readProducts(html(p)), 'https://shop.example/sauvage', ask)).toMatchObject({ offers: [], unresolved: true });
+});
+it('keeps an orderable sibling while another size is sold out', () => {
+  const p = product({ offers: [offer({ size: '50 ml' }), offer({ size: '100 ml', price: 99, availability: 'https://schema.org/OutOfStock' })] });
+  expect(judgeProducts(readProducts(html(p)), 'https://shop.example/sauvage', ask).offers.map(o => o.ml)).toEqual([50]);
+});
