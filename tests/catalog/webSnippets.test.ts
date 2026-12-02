@@ -230,3 +230,22 @@ it('reads each size of a house\'s list at its own price', () => {
   const snippet = '# N°5 EAU PREMIÈRE SPRAY More details Ref. 105230 91 € ... 35 ml - 35 ml 91 € - 50 ml 131 € ... N°5, the very essence of femininity.';
   expect(kept([[url, [{ title: 'N°5 EAU PREMIÈRE SPRAY - 35 ml - Fragrance - Chanel', snippet }]]], undefined, chanel).map(o => [o.shop, o.ml, o.price])).toEqual([['chanel.com/lt', 35, 91], ['chanel.com/lt', 50, 131]]);
 });
+
+// The same pages when the search tool cuts the list after its first size (seen live on 2 December, 13:31 UTC+2)
+it.each([
+  ['https://fr.louisvuitton.com/fra-fr/produits/parfum-pacific-chill-nvprod7220018v/LP0461', '**LP0461** Personnalisable et rechargeable # Parfum Pacific Chill 440,00 € ## Taille - 100ml ... Disponible exclusivement sur louisvuitton.com'],
+  ['https://de.louisvuitton.com/deu-de/produkte/pacific-chill-duft-nvprod7220018v/LP0461', '**LP0461** Personalisier- und nachfüllbar # Pacific Chill Duft 440,00 € ## Größe - 100ML Zerstäuber - 3.4 FL.OZ ...'],
+])('reads no size that opens a section after the price (%s)', (url, snippet) => {
+  const lv = { ...ask, sold: { house: 'Louis Vuitton', name: 'Pacific Chill' }, names: (name: string) => name.includes('Pacific Chill') };
+  expect(kept([[url, [{ title: 'Parfum Pacific Chill | LOUIS VUITTON', snippet }]]], undefined, lv)).toEqual([]);
+});
+it('still reads a price before its size within a section, and a heading\'s size before its price', () => {
+  const zara = { ...ask, sold: { house: 'Zara', name: 'Elegantly Tokyo' }, names: (name: string) => name.includes('ELEGANTLY TOKYO') };
+  const url = 'https://www.zara.com/es/en/elegantly-tokyo-edp-30ml--1-01-fl-oz---p20110782.html';
+  const snippet = '# ELEGANTLY TOKYO ## EAU DE PARFUM 53.17 EUR/100ml ## Description ... 15.95 EUR 1. / ELEGANTLY TOKYO EDP 30ML (1.01 FL.OZ).';
+  expect(kept([[url, [{ title: 'ELEGANTLY TOKYO EDP 30ML (1.01 FL.OZ).', snippet }]]], undefined, zara).map(o => [o.ml, o.price])).toEqual([[30, 15.95]]);
+  expect(kept([result('one.com', '## Sauvage 100 ml\n90 EUR'), result('two.com', '## Sauvage 100 ml\n95 EUR')]).map(o => o.price)).toEqual([90, 95]);
+});
+it('does not read a perfume name\'s "#" as a heading', () => {
+  expect(kept([result('one.com', '90 EUR Rule #6 Daring 100 ml'), result('two.com', '95 EUR Rule #6 Daring 100 ml')]).map(o => o.price)).toEqual([90, 95]);
+});
