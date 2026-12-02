@@ -29,7 +29,10 @@ export async function search(ask: WebAsk & Pick<JudgeAsk, 'names' | 'knowsHouse'
     offers.push(...judged.offers);
   }
   offers.sort((a, b) => a.shop.localeCompare(b.shop) || a.ml - b.ml || a.price - b.price || (a.link ?? '').localeCompare(b.link ?? ''));
-  if (offers.length) return { status: 'found', offers: [offers[0], ...offers.slice(1, 40)], report };
+  // One shop's several pages give one offer per size and price
+  const seen = new Set<string>();
+  const distinct = offers.filter((offer) => { const key = `${offer.shop} ${offer.ml} ${offer.price}`; return !seen.has(key) && !!seen.add(key); });
+  if (distinct.length) return { status: 'found', offers: [distinct[0], ...distinct.slice(1, 40)], report };
   const snippets = snippetOffers(discovered.pages, snippetPages, { ...ask, at: Date.now() });
   if (snippets.length) return { status: 'found', offers: [snippets[0], ...snippets.slice(1)], report };
   return { status: report.unread ? 'unread' : 'none', report };

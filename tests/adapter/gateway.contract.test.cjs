@@ -188,12 +188,21 @@ for (const [name, reply] of [
 }
 
 test('nominations must be tool results, preserve path case and query, exclude catalog sources and marketplaces, and stop at twelve', async () => {
-  const urls = Array.from({ length: 14 }, (_, i) => `https://shop.example/Case/${i}?Size=100#part`);
+  const urls = Array.from({ length: 14 }, (_, i) => `https://shop-${i}.example/Case/${i}?Size=100#part`);
   const excluded = ['https://www.ebay.de/x', 'https://www.parfumo.com/x', 'https://www.fragrantica.com/x', 'http://shop.example/x', 'https://localhost/x'];
   answering(() => json({ content: [...searched(1, { results: [...urls, ...excluded].map(url => ({ url })) }), listed(['https://invented.example/x', ...excluded, ...urls])], finishReason: stop, usage, warnings: [] }));
   const answer = await web.finder.leads({ sold, market: 'eu' });
   assert.deepEqual(answer.addresses, urls.slice(0, 12).map(u => u.split('#')[0]));
   assert.equal(answer.truncated, true);
+});
+
+test('of one retailer\'s nominated pages, two are read: the rest of the allowance goes to other shops', async () => {
+  const one = Array.from({ length: 5 }, (_, i) => `https://www.dior.example/c${i}/vanilla-diorama-C${i}.html`);
+  const other = 'https://other.example/vanilla-diorama';
+  answering(() => json({ content: [...searched(1, { results: [...one, other].map(url => ({ url })) }), listed([...one, other])], finishReason: stop, usage, warnings: [] }));
+  const answer = await web.finder.leads({ sold, market: 'eu' });
+  assert.deepEqual(answer.addresses, [one[0], one[1], other]);
+  assert.equal(answer.truncated, false);
 });
 
 
