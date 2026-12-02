@@ -56,10 +56,6 @@ async function load(): Promise<void> {
   }
 }
 
-export function aiAvailable(): boolean {
-  return !unavailable;
-}
-
 /** Identifies renders made by the active model; images from another model get re-rendered. */
 export function modelId(): string {
   return modelName;

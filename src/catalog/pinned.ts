@@ -13,7 +13,7 @@ import * as catalog from './catalog';
 import { IMAGE_SIZES, ImageSize, aspectOf, encode, opaqueBounds } from './cutout';
 
 /** `image_meta.model` of a pinned cut-out: no model made it. */
-export const PINNED_MODEL = 'pinned';
+const PINNED_MODEL = 'pinned';
 /** `image_meta.model` that makes the pipeline render a cut-out again when its turn comes. */
 export const STALE_MODEL = 'stale';
 

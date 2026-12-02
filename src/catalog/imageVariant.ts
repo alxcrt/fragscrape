@@ -21,7 +21,7 @@ import sharp from 'sharp';
 import type { ImageBounds } from './catalog';
 
 /** The widths an image is made in; a requested width is rounded up to the next one. */
-export const WIDTHS = [96, 160, 240, 320, 480, 640, 720, 960, 1200, 1440] as const;
+const WIDTHS = [96, 160, 240, 320, 480, 640, 720, 960, 1200, 1440] as const;
 export type Format = 'webp' | 'avif' | 'png' | 'jpg';
 const FORMATS: Record<string, Format> = { webp: 'webp', avif: 'avif', png: 'png', jpg: 'jpg', jpeg: 'jpg' };
 export const CONTENT_TYPES: Record<Format, string> = { webp: 'image/webp', avif: 'image/avif', png: 'image/png', jpg: 'image/jpeg' };

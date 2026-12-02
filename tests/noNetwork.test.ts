@@ -11,8 +11,8 @@ describe('a test that reaches for the network', () => {
     expect(() => execFile('curl', ['--silent', '--proxy', 'http://way.invalid:8080', 'https://shop.invalid/page'], () => undefined)).toThrow('shop.invalid');
     expect(failIfNetworkWasTried).toThrow('curl http://way.invalid:8080 https://shop.invalid/page');
     expect(() => spawnSync('curl', ['https://shop.invalid/'])).toThrow();
-    expect(() => exec("wget 'https://shop.invalid/list'")).toThrow();
-    expect(failIfNetworkWasTried).toThrow('curl https://shop.invalid/, wget https://shop.invalid/list');
+    expect(() => exec("curl 'https://shop.invalid/list'")).toThrow();
+    expect(failIfNetworkWasTried).toThrow('curl https://shop.invalid/, curl https://shop.invalid/list');
   });
 
   it('gets none through promisify either', () => {

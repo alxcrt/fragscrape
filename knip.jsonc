@@ -1,0 +1,13 @@
+{
+  "$schema": "https://unpkg.com/knip@6/schema-jsonc.json",
+  // What starts code that nothing imports. The server (src/index.ts) is not listed: knip
+  // takes it from "main" in package.json, and the tests from jest.config.js.
+  // A "!" marks what runs in production, for `npm run unused -- --production`.
+  "entry": [
+    // forked by path in imageWorkerClient.ts: fork(path.join(__dirname, 'imageWorker.js'))
+    "src/catalog/imageWorker.ts!",
+    // run by hand in the container: `node dist/cli/pin.js ...` (README.md)
+    "src/cli/pin.ts!"
+  ],
+  "project": ["src/**/*.ts!", "tests/**/*.ts"]
+}
