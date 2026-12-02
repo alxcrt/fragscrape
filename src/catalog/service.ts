@@ -568,26 +568,28 @@ export async function detail(id: number, baseUrl: string): Promise<Detail> {
 
 /** The markets there is a way to (this server's own view is always one) */
 const openMarkets = (): Market[] => MARKETS.filter((market) => routeTo(market) !== null);
-/** ...and of those, the ones a price is asked of just now: not one whose way is down (upstream.down) */
-const askedMarkets = (): Market[] => openMarkets().filter((market) => !routeTo(market)!.down());
 /**
- * How each market's shop prices can be asked right now, for /health:
- * - `open`: they are read as they are asked for;
- * - `resting`: not for the moment (the source refused, the way failed a moment ago, or
- *   this server's own perfume pages rest after fake ones): answers wait for it;
- * - `down`: the way has failed for half an hour or more: prices are answered from the
- *   other market until it is back, which is tried by itself.
+ * How each market's shop prices can be asked right now, for /health: `open` (they are
+ * read as they are asked for), or `resting` (not for the moment: the source refused, the
+ * way to it failed a moment ago, or this server's own perfume pages rest after fake ones).
+ * While a market rests, answers that need it are not final; what is stored is answered.
  */
-export function priceMarkets(): Partial<Record<Market, 'open' | 'resting' | 'down'>> {
+export function priceMarkets(): Partial<Record<Market, 'open' | 'resting'>> {
   return Object.fromEntries(openMarkets().map((market) => {
-    const way = routeTo(market)!;
-    const resting = way.paused() || (market === HOME_MARKET && Date.now() < pagesOffUntil);
-    return [market, way.down() ? 'down' : resting ? 'resting' : 'open'];
+    const resting = routeTo(market)!.paused() || (market === HOME_MARKET && Date.now() < pagesOffUntil);
+    return [market, resting ? 'resting' : 'open'];
   }));
 }
 
+/** For tests: forget the readings that wait, and the look set for them. */
+export function forgetQueuedOffers(): void {
+  for (const ids of offerQueue.values()) ids.clear();
+  if (offersRetry) clearTimeout(offersRetry);
+  offersRetry = null;
+}
+
 /** How many readings of shop prices wait as background work, for /health */
-export const offersQueued = (): number => offerQueue.size;
+export const offersQueued = (): number => [...offerQueue.values()].reduce((sum, ids) => sum + ids.size, 0);
 
 /**
  * Once, at the first start with markets: what was stored before becomes the home
@@ -606,8 +608,12 @@ const soldAs = (row: CatalogRow): priceBook.Sold => ({ house: row.brand, name: r
 const offerKey = (id: number, market: Market) => `${market}:${id}`;
 
 const offerLoads = new Map<string, Promise<void>>();
-/** Perfumes whose offers in a market are to be read as background work (offerKey) */
-const offerQueue = new Set<string>();
+/**
+ * Perfumes whose offers are to be read as background work, market by market: each has
+ * its own list and its own limit, so that a market that cannot be read for a day does
+ * not crowd out the other's.
+ */
+const offerQueue = new Map<Market, Set<number>>(MARKETS.map((market) => [market, new Set<number>()]));
 const OFFER_QUEUE_MAX = 1000;
 /** The queue looks again this long after a source could not be asked */
 const OFFER_QUEUE_RETRY_MS = 60 * 1000;
@@ -689,27 +695,29 @@ function loadOffers(row: CatalogRow, market: Market, urgency: Urgency): Promise<
 async function drainOffers(): Promise<void> {
   if (offersDraining) return;
   offersDraining = true;
-  const resting = new Set<Market>();
+  let waiting = false;
   try {
-    for (const key of offerQueue) {
-      const [market, id] = [key.slice(0, key.indexOf(':')) as Market, Number(key.slice(key.indexOf(':') + 1))];
-      const row = catalog.getById(id);
-      const stored = row ? priceBook.held(id, market) : null;
-      if (row && (!stored || stored.due)) {
-        try {
-          await loadOffers(row, market, 'background');
-        } catch {
-          resting.add(market);
-          continue;
+    for (const [market, ids] of offerQueue) {
+      for (const id of ids) {
+        const row = catalog.getById(id);
+        const stored = row ? priceBook.held(id, market) : null;
+        if (row && (!stored || stored.due)) {
+          try {
+            await loadOffers(row, market, 'background');
+          } catch {
+            // This market cannot be asked now: its readings stay queued, and the next market's are read
+            waiting = true;
+            break;
+          }
         }
+        ids.delete(id);
       }
-      offerQueue.delete(key);
     }
   } catch (err) {
     logger.warn(`Reading queued offers failed: ${(err as Error).message}`);
   } finally {
     offersDraining = false;
-    if (resting.size > 0 && !offersRetry) {
+    if (waiting && !offersRetry) {
       offersRetry = setTimeout(() => { offersRetry = null; void drainOffers(); }, OFFER_QUEUE_RETRY_MS);
       offersRetry.unref();
     }
@@ -717,7 +725,8 @@ async function drainOffers(): Promise<void> {
 }
 
 function queueOffers(id: number, market: Market): void {
-  if (offerQueue.size < OFFER_QUEUE_MAX) offerQueue.add(offerKey(id, market));
+  const ids = offerQueue.get(market)!;
+  if (ids.size < OFFER_QUEUE_MAX) ids.add(id);
   void drainOffers();
 }
 
@@ -744,12 +753,11 @@ export interface PriceOptions {
  * every market before it is settled: no request is spent on it meanwhile, though what is
  * stored of it answers.
  *
- * `complete` is false while a market that could still change the answer is not settled:
- * the answer is then not the last word (the price may be another market's, or none), and
- * worth asking for again, in `retryAfter` seconds when that is known. So a price from the
- * second market is final only when the first has really been asked. A market whose way
- * is down (half an hour of failures) is left out: nobody waits for it, its offers are
- * read when it is back, and the answer says whose shops it is from.
+ * `complete` is false while a market that could still change the answer is not settled,
+ * or an amount could not be converted: the answer is then not the last word (the price
+ * may be another market's, or missing), and worth asking for again, in `retryAfter`
+ * seconds when that is known. So a price from the second market is final only when the
+ * first has really been asked, however long the way to it is closed.
  */
 export async function prices(id: number, options: PriceOptions, wait = true): Promise<{ prices: priceBook.Prices; complete: boolean; retryAfter?: number }> {
   const row = catalog.getById(id);
@@ -760,32 +768,29 @@ export async function prices(id: number, options: PriceOptions, wait = true): Pr
   if (options.currency && supported && !(options.currency in supported)) {
     throw new ValidationError(`currency: not one of ${Object.keys(supported).sort().join(', ')}`);
   }
-  const asked = askedMarkets();
-  // What a market that is down lists is read as soon as its way is back
-  for (const market of openMarkets()) if (!asked.includes(market)) queueOffers(id, market);
-  const order = marketOrder(options.market, options.currency, asked, HOME_MARKET);
+  const order = marketOrder(options.market, options.currency, openMarkets(), HOME_MARKET);
   type Pick = { market: Market; stored: priceBook.Held };
   let toCome = false;
+  /** When to ask again, as far as anything says: the soonest of what is waited for */
   let retryAfter: number | undefined;
+  const sooner = (seconds: number) => { if (seconds > 0) retryAfter = Math.min(retryAfter ?? Infinity, seconds); };
   let listed: Pick | null = null, lastSeen: Pick | null = null, withoutPrice: Pick | null = null;
   for (const market of order) {
     let stored = priceBook.held(id, market);
-    let read = true;
-    if (stored?.offers?.length) {
-      if (stored.due) queueOffers(id, market);
-    } else if ((!stored || stored.due) && !toCome) {
-      if (wait) {
-        await loadOffers(row, market, 'waiting').catch(() => { read = false; });
+    if (!toCome && (!stored || stored.due)) {
+      if (stored?.offers?.length || !wait) queueOffers(id, market);
+      else {
+        // The source cannot be asked just now: the answer says so (not settled, below)
+        await loadOffers(row, market, 'waiting').catch(() => undefined);
         stored = priceBook.held(id, market);
-      } else {
-        queueOffers(id, market);
-        read = false;
       }
     }
-    if (!read || !priceBook.settled(stored)) {
+    if (!priceBook.settled(stored)) {
       toCome = true;
-      // A reading that failed is tried again after a while: asking sooner changes nothing
-      if (read && stored?.retryIn) retryAfter = Math.min(retryAfter ?? Infinity, stored.retryIn);
+      // A reading that failed is tried again after a while, and a way that rests is
+      // open again after a while: asking sooner changes nothing
+      sooner(stored?.retryIn ?? 0);
+      sooner(routeTo(market)!.pausedFor());
     }
     if (!stored?.offers?.length) continue;
     if (!priceBook.givesPrice(stored, options.ml)) {
@@ -804,8 +809,10 @@ export async function prices(id: number, options: PriceOptions, wait = true): Pr
   const currency = options.currency ?? (from ? marketCurrency(order[0]) : undefined);
   if (priceBook.needsRates(stored, currency) && !priceBook.rates()) await priceBook.refreshRates();
   const table = priceBook.rates();
-  if (options.currency && !table && priceBook.needsRates(stored, currency)) {
-    throw new SourceBusyError('Exchange rates cannot be read right now; try again later, or leave out `currency`');
+  if (!table && priceBook.needsRates(stored, currency)) {
+    if (options.currency) throw new SourceBusyError('Exchange rates cannot be read right now; try again later, or leave out `currency`');
+    // Prices there are, and no rate to give them in the currency of the answer: not "no price"
+    toCome = true;
   }
   return { prices: priceBook.answer(id, stored, { ml: options.ml, currency }, table, from?.market), complete: !toCome, ...(toCome && retryAfter ? { retryAfter } : {}) };
 }

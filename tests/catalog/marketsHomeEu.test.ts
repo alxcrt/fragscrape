@@ -40,7 +40,7 @@ beforeAll(() => {
   transport.noGap = true;
 });
 beforeEach(() => {
-  asked = []; pages = { direct: {}, proxied: {} };
+  asked = []; pages = { direct: {}, proxied: {} }; service.forgetQueuedOffers();
   for (const table of ['upstream_requests', 'upstream_state', 'exchange_rates']) mem.prepare(`DELETE FROM ${table}`).run();
   transport.get = async (url: string, request?: PageRequest) => {
     if (url.includes('ecb.europa.eu')) return { status: 200, body: ratesFile, redirect: '' };

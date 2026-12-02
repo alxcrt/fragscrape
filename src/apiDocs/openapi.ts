@@ -31,8 +31,8 @@ const errors = {
 const item = { $ref: '#/components/schemas/Perfume' };
 /** Beside `data` on a prices answer that is not final yet */
 const notYet = {
-  incomplete: { type: 'boolean', description: 'Present (true) only when prices are still to be read: a missing estimate is then not "no price"' },
-  retryAfter: { type: 'integer', description: 'With `incomplete`: seconds after which the same request is worth sending again (seconds while something is being read; for prices up to six hours after a reading that failed)', example: 30 },
+  incomplete: { type: 'boolean', description: 'Present (true) only when the answer is not final: prices are still to be read, so a missing estimate is not "no price", and an estimate that is there may be the other market\'s for now' },
+  retryAfter: { type: 'integer', description: 'With `incomplete`: seconds after which the same request is worth sending again: seconds while prices are being read, minutes while a market rests, up to six hours (21600) after a reading that failed', example: 30 },
 };
 const matched = { allOf: [item, { type: 'object', properties: { confidence: { type: 'number', minimum: 0, maximum: 1, example: 0.93 } } }] };
 const matchResult = {
@@ -84,7 +84,7 @@ export const openapiSpec = {
         responses: {
           200: ok({ type: 'array', items: item }, 'Success', {
             incomplete: { type: 'boolean', description: 'Present (true) only when part of the search could not be made just now; the list may lack perfumes that exist' },
-            retryAfter: { type: 'integer', description: 'With `incomplete`: seconds after which the same request is worth sending again (seconds while something is being read; for prices up to six hours after a reading that failed)', example: 30 },
+            retryAfter: { type: 'integer', description: 'With `incomplete`: seconds after which the same request is worth sending again', example: 30 },
           }),
           ...errors,
         },

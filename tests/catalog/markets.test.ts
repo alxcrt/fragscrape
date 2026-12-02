@@ -49,13 +49,13 @@ const entry = (name: string) => catalog.upsertItem({
 });
 const of = (market: Market) => asked.filter((a) => a.market === market).map((a) => a.path);
 const until = async (done: () => boolean) => {
-  for (let i = 0; i < 400 && !done(); i++) await new Promise((r) => setTimeout(r, 5));
+  for (let i = 0; i < 2000 && !done(); i++) await new Promise((r) => setTimeout(r, 5));
   expect(done()).toBe(true);
 };
 
 beforeAll(() => { catalog.initCatalog(); transport.noGap = true; });
 beforeEach(() => {
-  asked = []; pages = { eu: {}, us: {} }; perfumePages = {}; others = []; service.forgetFakePages();
+  asked = []; pages = { eu: {}, us: {} }; perfumePages = {}; others = []; service.forgetFakePages(); service.forgetQueuedOffers();
   for (const table of ['upstream_requests', 'upstream_state', 'market_offers', 'price_history', 'exchange_rates', 'price_offers', 'migrations']) mem.prepare(`DELETE FROM ${table}`).run();
   transport.get = async (url: string, request?: PageRequest) => {
     if (url.includes('ecb.europa.eu')) return { status: 200, body: ratesFile, redirect: '' };
@@ -141,6 +141,21 @@ describe('a price asked for in euros', () => {
     pages.us['Dior/Nowhere'] = offersPage();
     expect(await service.prices(id, { currency: 'EUR' })).toEqual({ complete: true, prices: { id, currency: 'EUR', estimate: null, sizes: [], offers: [] } });
     expect(asked).toHaveLength(2);
+  });
+});
+
+describe('an answer that needs a rate there is none for', () => {
+  it('is not "no price": with no currency named it is not final, and with one named the caller is told', async () => {
+    const id = entry('No Rates');
+    pages.eu['Dior/No Rates'] = euShops('No Rates');
+    pages.us['Dior/No Rates'] = offersPage();
+    const real = transport.get;
+    transport.get = async (url: string, request?: PageRequest) => (url.includes('ecb.europa.eu') ? { status: 500, body: '', redirect: '' } : real(url, request));
+    // Dollars are the answer's currency, the EU's shops have the price, and there is no rate
+    expect(await service.prices(id, {})).toMatchObject({ complete: false, prices: { market: 'eu', currency: 'USD', estimate: null } });
+    await expect(service.prices(id, { currency: 'USD' })).rejects.toMatchObject({ statusCode: 503 });
+    // In the shops' own currency nothing has to be converted
+    expect(await service.prices(id, { currency: 'EUR' })).toMatchObject({ complete: true, prices: { estimate: { price: 99.5 } } });
   });
 });
 
@@ -350,36 +365,74 @@ describe('prices that the shops no longer list', () => {
   });
 });
 
-describe('a market whose way is down', () => {
-  const fail = new Error('request failed: curl: (7) Failed to connect to 100.64.0.9 port 8888');
+describe('a market whose way stays closed', () => {
+  const fail = new Error('request failed: curl: (7) Failed to connect to 100.64.0.9 port 8888 after 2 ms: Could not connect to server');
   /** Later: the way's rest is over, and the requests of before no longer count against its pace */
   const restOver = () => {
     mem.prepare("UPDATE upstream_state SET value = '0' WHERE key = 'first-eu:paused_until'").run();
     mem.prepare("DELETE FROM upstream_requests WHERE source = 'first-eu'").run();
   };
 
-  it('is waited for through the first half hour of failures, and then left out until it is back', async () => {
+  it('never makes another market\'s price final, however long: the answer says when the way is tried again', async () => {
     const id = entry('Outage');
-    pages.eu['Dior/Outage'] = [fail, fail, fail, fail, fail, euShops('Outage')];
+    pages.eu['Dior/Outage'] = Array.from({ length: 8 }, () => fail);
     pages.us['Dior/Outage'] = usShops('Outage');
-    for (let attempt = 1; attempt <= 4; attempt++) {
-      expect(await service.prices(id, { currency: 'EUR' })).toMatchObject({ complete: false, prices: { estimate: null } });
+    for (const minutes of [2, 4, 8, 16, 30, 30]) {
+      const answer = await service.prices(id, { currency: 'EUR' });
+      expect(answer).toMatchObject({ complete: false, prices: { estimate: null } });
+      expect(Math.round(answer.retryAfter! / 60)).toBe(minutes);
       expect(service.priceMarkets()).toEqual({ eu: 'resting', us: 'open' });
       restOver();
     }
-    // The fifth failure running: the way is down. Nobody waits for it any more
-    expect(await service.prices(id, { currency: 'EUR' })).toMatchObject({ complete: false });
-    expect(service.priceMarkets()).toEqual({ eu: 'down', us: 'open' });
+    expect(of('eu')).toHaveLength(6);
     expect(of('us')).toEqual([]);
-    const during = await service.prices(id, { currency: 'EUR' });
-    expect(during).toMatchObject({ complete: true, prices: { market: 'us', currency: 'EUR', estimate: { price: 102.2 } } });
-    expect(of('eu')).toHaveLength(5);
-    // Its rest over, the way is tried again by itself with what was asked for meanwhile, and is back
-    restOver();
-    await service.prices(id, { currency: 'EUR' });
-    await until(() => !!priceBook.held(id, 'eu')?.offers);
+    // The rest over, the way counts as open again: it is tried at the next reading
     expect(service.priceMarkets()).toEqual({ eu: 'open', us: 'open' });
-    expect(await service.prices(id, { currency: 'EUR' })).toMatchObject({ complete: true, prices: { market: 'eu', estimate: { price: 99.5 } } });
+  });
+
+  it('what is stored of it answers all the while, as final', async () => {
+    const known = entry('Outage Known'), unread = entry('Outage Unread');
+    pages.eu['Dior/Outage Known'] = euShops('Outage Known');
+    await service.prices(known, { currency: 'EUR' });
+    pages.eu['Dior/Outage Unread'] = fail;
+    expect(await service.prices(unread, { currency: 'EUR' })).toMatchObject({ complete: false });
+    expect(service.priceMarkets().eu).toBe('resting');
+    expect(await service.prices(known, { currency: 'EUR' })).toMatchObject({ complete: true, prices: { market: 'eu', estimate: { price: 99.5 } } });
+    expect((await service.pricesOf([{ id: known }, { id: unread }], 'EUR'))).toMatchObject([{ id: known, market: 'eu', estimate: { price: 99.5 } }, { id: unread, pending: true }]);
+  });
+
+  it('is taken up again by itself: what was asked for meanwhile is read a minute after the way is back, with nobody asking again', async () => {
+    jest.useFakeTimers({ doNotFake: ['nextTick', 'setImmediate', 'queueMicrotask'] });
+    try {
+      const id = entry('Outage Recovers');
+      pages.eu['Dior/Outage Recovers'] = [fail, euShops('Outage Recovers')];
+      expect((await service.pricesOf([{ id }], 'EUR'))[0]).toMatchObject({ pending: true });
+      await jest.advanceTimersByTimeAsync(0);
+      expect(of('eu')).toHaveLength(1);
+      expect(priceBook.held(id, 'eu')).toBeNull();
+      // Still resting: the look a minute on reads nothing
+      await jest.advanceTimersByTimeAsync(60 * 1000);
+      expect(of('eu')).toHaveLength(1);
+      // Its rest over (two minutes after the failure): the next look reads what waits
+      await jest.advanceTimersByTimeAsync(2 * 60 * 1000);
+      expect(of('eu')).toHaveLength(2);
+      expect(priceBook.held(id, 'eu')).toMatchObject({ offers: [{ shop: 'douglas.de' }, { shop: 'flaconi.de' }, { shop: 'douglas.de' }] });
+      expect(service.offersQueued()).toBe(0);
+      expect(service.priceMarkets()).toEqual({ eu: 'open', us: 'open' });
+    } finally {
+      jest.useRealTimers();
+    }
+  });
+
+  it('a page that takes too long through the proxy is that page\'s failure, not the way\'s', async () => {
+    const id = entry('Slow Page');
+    pages.eu['Dior/Slow Page'] = new Error('request failed: curl: (28) Operation timed out after 25001 milliseconds with 0 bytes received');
+    const answer = await service.prices(id, { currency: 'EUR' });
+    expect(answer).toMatchObject({ complete: false });
+    // Counted against the page, to be tried again in six hours; the way is open for every other perfume
+    expect(priceBook.held(id, 'eu')).toMatchObject({ offers: null, failures: 1 });
+    expect(answer.retryAfter).toBeGreaterThan(6 * 3600 - 10);
+    expect(service.priceMarkets()).toEqual({ eu: 'open', us: 'open' });
   });
 
   it('a way that cannot be asked costs no request from here: a perfume\'s page is not even looked for', async () => {
@@ -432,14 +485,16 @@ describe('a shelf', () => {
   it('asked again and again while a way rests, sets one look for later, not one per request', async () => {
     const id = entry('Queue Timers');
     pages.eu['Dior/Queue Timers'] = { status: 429, body: '', redirect: '' };
-    await service.pricesOf([{ id }], 'EUR');
-    await until(() => of('eu').length === 1);
     const timers = jest.spyOn(global, 'setTimeout');
+    const looks = () => timers.mock.calls.filter(([, ms]) => ms === 60 * 1000).length;
+    await service.pricesOf([{ id }], 'EUR');
+    await until(() => looks() === 1);
     for (let i = 0; i < 20; i++) await service.pricesOf([{ id }], 'EUR');
     await new Promise((r) => setImmediate(r));
-    expect(timers.mock.calls.filter(([, ms]) => ms === 60 * 1000).length).toBeLessThanOrEqual(1);
+    expect(looks()).toBe(1);
     timers.mockRestore();
     expect(of('eu')).toHaveLength(1);
+    expect(service.offersQueued()).toBe(1);
   });
 
   it('with the way to the EU resting, the US shops of a dollar shelf are still read', async () => {
@@ -472,6 +527,16 @@ describe('what is read is the perfume\'s own', () => {
     await until(() => priceBook.held(id, 'us')!.fresh);
     expect(of('us')).toEqual(['Dior/Stored Raw']);
     expect((await service.prices(id, { currency: 'USD' })).prices.estimate).toMatchObject({ price: 127.75 });
+  });
+
+  it('the perfume\'s version tells the other strength: an eau de toilette is not stored under the parfum', async () => {
+    const id = catalog.upsertItem({ path: 'Dior/Strong', mediaKey: null, image: null, name: 'Strong', brand: 'Dior', variant: 'Parfum', year: 2020, gender: null, rating: null, votes: null });
+    pages.eu['Dior/Strong'] = offersPage(
+      offer('douglas.de', '150.00', '100 ml', 'dior-strong-parfum', '€'), offer('flaconi.de', '152.00', '100 ml', 'dior-strong-parfum-100-ml', '€'),
+      offer('notino.de', '96.00', '100 ml', 'dior-strong-eau-de-toilette', '€'),
+    );
+    expect((await service.prices(id, { currency: 'EUR' })).prices.estimate).toMatchObject({ price: 151, low: 150, shops: 2 });
+    expect(priceBook.held(id, 'eu')!.offers!.map((o) => o.shop)).toEqual(['douglas.de', 'flaconi.de']);
   });
 
   it('another edition, a tester or a set among the offers is not stored, nor counted', async () => {

@@ -164,9 +164,28 @@ describe('a source asked through a proxy', () => {
     mem.prepare("UPDATE upstream_state SET value = '0' WHERE key = 'wayfails:paused_until'").run();
     transport.get = async () => ok;
     expect(await source.get(`${ORIGIN}/a`, 'waiting')).toEqual(ok);
-    transport.get = async () => { throw new Error('request failed'); };
+    transport.get = async () => { throw new Error('request failed: curl: (56) CONNECT tunnel failed, response 403'); };
     await expect(source.get(`${ORIGIN}/a`, 'waiting')).rejects.toThrow(SourceBusyError);
     expect(Math.round(paused() / 60000)).toBe(2);
+    expect(source.pausedFor()).toBeGreaterThan(110);
+    expect(source.pausedFor()).toBeLessThanOrEqual(120);
+  });
+
+  it('only the way\'s own failures rest it: a request that fails otherwise through the proxy fails as on any way', async () => {
+    const source = new Upstream('wayother', ORIGIN, { budget: [[60, 99, 99]], gapMs: 0, pauseMs: 60 * 60000, maxPauseMs: 60 * 60000, proxy: 'http://10.0.0.9:8888' });
+    for (const message of ['curl: (28) Operation timed out after 25001 milliseconds with 0 bytes received', 'curl: (63) Exceeded the maximum allowed file size', 'curl: (35) TLS connect error', 'exit unknown']) {
+      transport.get = async () => { throw new Error(`request failed: ${message}`); };
+      await expect(source.get(`${ORIGIN}/a`, 'waiting')).rejects.toThrow(message);
+      expect(source.paused()).toBe(false);
+      expect(source.pausedFor()).toBe(0);
+    }
+    // ...and each way of not getting through to or past the proxy does
+    for (const message of ['curl: (5) Could not resolve proxy: proxy.example', 'curl: (7) Failed to connect to 10.0.0.9 port 8888 after 0 ms: Could not connect to server', 'curl: (28) Connection timed out after 10002 milliseconds', 'curl: (56) CONNECT tunnel failed, response 403', 'curl: (56) Proxy CONNECT aborted']) {
+      mem.prepare("DELETE FROM upstream_state WHERE key LIKE 'wayother:%'").run();
+      transport.get = async () => { throw new Error(`request failed: ${message}`); };
+      await expect(source.get(`${ORIGIN}/a`, 'waiting')).rejects.toThrow(SourceBusyError);
+      expect(source.paused()).toBe(true);
+    }
   });
 
   it('a refusal by the source through the proxy is still a refusal, with the source\'s own long pause', async () => {

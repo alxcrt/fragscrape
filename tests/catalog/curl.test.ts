@@ -32,6 +32,18 @@ describe('a page request', () => {
     expect(args[args.length - 1]).toBe('https://source.example/a');
   });
 
+  it('gives up reaching the other end after ten seconds, or sooner when the whole request has less', async () => {
+    answered('page\n200 ');
+    await transport.get('https://source.example/a');
+    const usual = started().args;
+    expect(usual[usual.indexOf('--connect-timeout') + 1]).toBe('10');
+    expect(usual[usual.indexOf('--max-time') + 1]).toBe('25');
+    execFile.mockClear();
+    await transport.get('https://source.example/a', { timeoutSeconds: 4 });
+    const short = started().args;
+    expect(short[short.indexOf('--connect-timeout') + 1]).toBe('4');
+  });
+
   it('hands on a redirect\'s target instead of following it, and says why curl failed', async () => {
     answered('\n301 https://source.example/b');
     expect(await transport.get('https://source.example/a')).toEqual({ status: 301, body: '', redirect: 'https://source.example/b' });

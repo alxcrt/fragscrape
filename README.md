@@ -256,11 +256,10 @@ results to the browser. Never ship the API key in client-side code. Images under
   have no price for the bottle, the other market's answer. `market` in the answer says
   whose shops the numbers are from: say so in your app when it is not the one you
   expected ("US shop price"), and ask again another day.
-- `priceMarkets` in `/health` says how each market can be asked just now: `open`;
-  `resting` (not for the moment: answers wait for it, as `incomplete`); or `down` (it
-  could not be reached for half an hour or more: prices are answered from the other
-  market, as final, until it is back). Prices already stored are answered regardless.
-  `priceQueue` is how many readings wait.
+- `priceMarkets` in `/health` says how each market can be asked just now: `open`, or
+  `resting` (not for the moment: answers that need a new reading from it are
+  `incomplete` until it is back, which is tried by itself). Prices already stored are
+  answered regardless. `priceQueue` is how many readings wait.
 - The two are never mixed in one figure, and a converted price of one is not the price
   in the other. Measured on 64 bottle sizes of 28 perfumes sold in both: the US price
   is between 0.54 and 2.18 times the EU price. Designer perfumes cost far more in the
@@ -268,9 +267,10 @@ results to the browser. Never ship the API key in client-side code. Images under
 - `currency=EUR` (or `RON`, `GBP`; about 30 currencies) gives every amount in that
   currency. Amounts from shops that ask in another one are converted at the European
   Central Bank's reference rate of `rateDay`; `rateDay` is absent when nothing was
-  converted. With neither `currency` nor `market`, the answer is in dollars as it was
-  before 2.10, from the US shops first (the ones this service sees from where it
-  stands); a perfume only EU shops sell is then given in dollars too, converted.
+  converted. With neither `currency` nor `market`, the answer is as it was before
+  2.10: from the shops this service sees from where it stands first, which are the US
+  shops, and in their currency, dollars. A perfume only EU shops sell is then given
+  in dollars too, converted.
 - `sizes` lists every size shops sell (a ready size picker), `offers` each shop's price
   per size, and `asOf` when those prices were on the shops' pages. Samples and travel
   sizes are sizes too, so a decant can be priced: name its `ml`.
@@ -300,8 +300,9 @@ results to the browser. Never ship the API key in client-side code. Images under
   second market is final only once the first market has really been asked. While the
   first is still to be read, or its page failed, the answer is `incomplete`, with the
   second market's price if one is stored (see `market`) and `retryAfter` saying when
-  to ask again: seconds while it is being read, up to six hours after a failed
-  reading. Do not keep such a price as the bottle's. After three failed readings in a
+  to ask again: seconds while it is being read, minutes while the market rests, up to
+  six hours after a failed reading. Show such a price as provisional if you like; do
+  not keep it as the bottle's. After three failed readings of a perfume's page in a
   row the other market's price is final, and the first market is still tried again.
 - Prices are read again when a week old, the next time they are asked for. Store the
   estimate with the bottle when it is added ("about what it cost"), and ask again

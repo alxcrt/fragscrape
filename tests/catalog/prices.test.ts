@@ -213,8 +213,8 @@ describe('which offers are the perfume\'s own bottle', () => {
     // ...also in the plural
     expect(ownOffers([at('a.com', 'afnan-supremacy-gift-set'), at('b.com', 'afnan-supremacy')], { house: 'Afnan', name: 'Supremacy Gift Sets' })).toHaveLength(2);
     // Words are compared whole: "Angel" has no "gel", "Sunset" no "set"
-    expect(shops(ownOffers([at('a.com', 'mugler-angel-shower-gel-200ml', 200, 30), at('b.com', 'mugler-angel-eau-de-parfum')], { house: 'Mugler', name: 'Angel' }))).toEqual(['b.com 100']);
-    expect(shops(ownOffers([at('a.com', 'maison-sunset-gift-set', 100, 60), at('b.com', 'maison-sunset-edp')], { house: 'Maison', name: 'Sunset' }))).toEqual(['b.com 100']);
+    expect(shops(ownOffers([at('a.com', 'mugler-angel-gel-200ml', 200, 30), at('b.com', 'mugler-angel-eau-de-parfum')], { house: 'Mugler', name: 'Angel' }))).toEqual(['b.com 100']);
+    expect(shops(ownOffers([at('a.com', 'maison-sunset-set', 100, 60), at('b.com', 'maison-sunset-edp')], { house: 'Maison', name: 'Sunset' }))).toEqual(['b.com 100']);
   });
 
   it('leaves out an "intense" that only some shops\' pages carry, wherever it stands', () => {
@@ -235,6 +235,9 @@ describe('which offers are the perfume\'s own bottle', () => {
     const offers = [...pages.map((page, i) => at(`s${i}.com`, page, 100, 165 + i)), at('macys.com', 'dior-homme-eau-de-toilette-spray-3.4-oz', 100, 142), at('maxaroma.com', 'fragrance/men-fragrances/christian-dior-dior-homme/pid/40097/3', 100, 135), at('douglas.de', 'de/p/3001016002', 100, 170), at('flaconi.de', null, 100, 171)];
     const kept = shops(ownOffers(offers, { house: 'Dior', name: 'Dior Homme Intense' }));
     expect(kept).toEqual(['s0.com 165', 's1.com 166', 's2.com 167', 's3.com 168', 'douglas.de 170', 'flaconi.de 171']);
+    // A page address that carries the house alone, or only a word for a version, does not name the perfume:
+    // it is not held to carry any word
+    expect(ownOffers([...offers.slice(0, 4), at('sephora.de', 'dior/p-463219', 100, 172), at('lyko.com', 'dior-eau-de-parfum-100ml', 100, 173)], { house: 'Dior', name: 'Dior Homme Intense' })).toHaveLength(6);
     // Dior Homme itself keeps its own and loses the Intense
     expect(shops(ownOffers(offers.slice(3), { house: 'Dior', name: 'Dior Homme' }))).toEqual(['macys.com 142', 'maxaroma.com 135', 'douglas.de 170', 'flaconi.de 171']);
     // Only when most pages that name the perfume carry the word: one page in three is no rule
@@ -282,6 +285,8 @@ describe('which offers are the perfume\'s own bottle', () => {
     expect(ownOffers(allToilette, { ...parfum, version: 'Eau de Toilette' })).toHaveLength(3);
     // ...which one such page alone does not show
     expect(shops(ownOffers(allToilette.slice(1), parfum))).toEqual(['douglas.de 45']);
+    // An offer whose page can be read and does not say the other strength stays: it may well be the parfum
+    expect(shops(ownOffers([...allToilette, at('parfumdreams.de', 'Armaf/Club-de-Nuit/Intense-Man-Parfum', 105, 44.95)], parfum))).toEqual(['parfumdreams.de 44.95']);
     // No version stated: nothing to contradict
     expect(ownOffers(offers, { house: parfum.house, name: parfum.name })).toHaveLength(5);
     expect(ownOffers(offers, { house: parfum.house, name: parfum.name, version: null })).toHaveLength(5);

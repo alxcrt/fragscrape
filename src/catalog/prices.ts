@@ -42,9 +42,9 @@
  */
 import * as cheerio from 'cheerio';
 import logger from '../utils/logger';
-import { rawDb } from './catalog';
+import { rawDb, runOnce } from './catalog';
 import { Market, marketCurrency } from './markets';
-import { normalizeText, otherProduct, strength, tokenize } from './normalize';
+import { isVariantWord, normalizeText, otherProduct, strength, tokenize } from './normalize';
 import { SourceBusyError, Upstream } from './upstream';
 
 const HOUR = 60 * 60;
@@ -235,14 +235,16 @@ export interface Sold { house: string; name: string; version?: string | null }
  *    carry: "…/dior-homme-eau-de-toilette-…" under Dior Homme Intense is Dior Homme;
  *  - states the other strength than the perfume's version: an "eau de toilette" under
  *    the Parfum of the same name. "Eau de parfum", "parfum" and "extrait" are not told
- *    apart: shops write them for one another. When every page that states a strength
- *    states the other one (two or more), the whole list is the other product, and
- *    nothing is kept, the offers without a readable address included: under Club de
- *    Nuit Intense Man (Parfum) all four readable EU pages were the eau de toilette, and
- *    the five unreadable ones were priced like it (27 to 36 EUR; the Parfum costs 45).
- * Words are compared whole ("Angel" has no "gel"). Offers without a readable page
- * address stay, and a page address that does not name the perfume at all (numbers only)
- * is not held to carry any word.
+ *    apart: shops write them for one another.
+ * Words are compared whole ("Angel" has no "gel"). A page address that does not name the
+ * perfume at all (numbers only, or the house alone) is not held to carry any word.
+ *
+ * Offers without a readable page address stay, with one exception: when every page that
+ * states a strength states the other one (two or more), the list is the other product's,
+ * and the offers that say nothing by an address go with it. Under Club de Nuit Intense
+ * Man (Parfum) all four readable EU pages were the eau de toilette, and the five without
+ * an address were priced like it (20 to 37 EUR; the Parfum costs 45). A page that can be
+ * read and does not state the other strength still stays: it may well be the Parfum.
  *
  * A few perfumes are sold as "Eau de Toilette Intense" by some shops and without the word
  * by others (Ultra Mâle). Their "intense" offers are left out too: the same wording is far
@@ -259,14 +261,16 @@ export function ownOffers(offers: Offer[], sold: Sold): Offer[] {
   });
   const read = pages.filter((words): words is string[] => words !== null);
   const strengths = read.map((words) => strength(words.join(' '))).filter((says) => says !== null);
-  if (stated && strengths.length >= 2 && strengths.every((says) => says !== stated)) return [];
-  // Pages that name the perfume (a word of its name that is not the house's), and the
-  // edition words of that name that most of them carry
-  const naming = read.filter((words) => name.some((part) => part.length >= 3 && !house.includes(part) && words.includes(part)));
+  /** Every page that says how strong it is says the other strength: what says nothing by an address is not believed */
+  const otherThroughout = stated !== null && strengths.length >= 2 && strengths.every((says) => says !== stated);
+  // Pages that name the perfume (by a word of its name that is neither the house's nor a
+  // word for a version), and the edition words of that name that most of them carry
+  const telling = name.filter((part) => part.length >= 3 && !house.includes(part) && !isVariantWord(part));
+  const naming = read.filter((words) => telling.some((part) => words.includes(part)));
   const needed = name.filter((part) => otherProduct(part) === 'perhaps' && naming.filter((words) => words.includes(part)).length * 2 > naming.length);
   return offers.filter((_, i) => {
     const words = pages[i];
-    if (!words) return true;
+    if (!words) return !otherThroughout;
     const says = strength(words.join(' '));
     if (stated && says && says !== stated) return false;
     if (naming.includes(words) && needed.some((part) => !words.includes(part))) return false;
@@ -577,20 +581,20 @@ export function storeUnread(id: number, market: Market): void {
  * Returns how many perfumes were taken over.
  */
 export function takeOver(market: Market, soldAs: (id: number) => Sold | null): number {
-  const db = rawDb();
-  if (db.prepare("SELECT 1 FROM migrations WHERE name = 'offers-by-market'").get()) return 0;
-  const rows = db.prepare('SELECT id, offers, fetched_at, tried_at FROM price_offers').all() as Array<{ id: number; offers: string | null; fetched_at: number | null; tried_at: number }>;
-  const put = db.prepare('INSERT OR IGNORE INTO market_offers (id, market, offers, seen_at, fetched_at, tried_at) VALUES (?, ?, ?, ?, ?, ?)');
-  db.transaction(() => {
+  let taken = 0;
+  runOnce('offers-by-market', () => {
+    const db = rawDb();
+    const rows = db.prepare('SELECT id, offers, fetched_at, tried_at FROM price_offers').all() as Array<{ id: number; offers: string | null; fetched_at: number | null; tried_at: number }>;
+    const put = db.prepare('INSERT OR IGNORE INTO market_offers (id, market, offers, seen_at, fetched_at, tried_at) VALUES (?, ?, ?, ?, ?, ?)');
     for (const row of rows) {
       const read = row.offers ? (JSON.parse(row.offers) as Offer[]).map((offer) => ({ ...offer, ml: sizeInMl(`${offer.ml} ml`) ?? offer.ml })) : null;
       const sold = soldAs(row.id);
       const own = read && sold ? ownOffers(read, sold) : read;
       put.run(row.id, market, own ? JSON.stringify(own) : null, own?.length ? row.fetched_at : null, row.fetched_at === null ? null : row.fetched_at - OFFERS_FRESH, row.tried_at);
     }
-    db.prepare("INSERT INTO migrations (name) VALUES ('offers-by-market')").run();
-  })();
-  return rows.length;
+    taken = rows.length;
+  });
+  return taken;
 }
 
 /** One day's price of one size in one market, as the history keeps it */

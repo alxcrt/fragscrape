@@ -112,6 +112,19 @@ describe('a reading that failed', () => {
   });
 });
 
+describe('a source that rests', () => {
+  it('is answered as not final, with the time until it can be asked again', async () => {
+    const id = entry('Resting Source');
+    // The source refused a moment ago: nothing is asked of it for half an hour
+    transport.get = async (url: string) => { asked.push(url); return { status: 429, body: '', redirect: '' }; };
+    expect((await get(`/api/perfumes/${id}/prices`)).body).toMatchObject({ incomplete: true, retryAfter: 30 * 60 });
+    const again = await get(`/api/perfumes/${id}/prices`);
+    expect(again.body.incomplete).toBe(true);
+    expect(again.body.retryAfter).toBeGreaterThan(29 * 60);
+    expect(asked.filter((url) => url.includes('/prices?'))).toHaveLength(1);
+  });
+});
+
 describe('the market named in a request', () => {
   // eslint-disable-next-line @typescript-eslint/no-require-imports
   const service = require('../../src/catalog/service');
