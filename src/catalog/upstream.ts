@@ -45,6 +45,21 @@ export class SourceBusyError extends AppError {
 const MAX_PAGE_BYTES = 6 * 1024 * 1024;
 
 /**
+ * A request through a proxy failed before the source was reached: the proxy could not be
+ * found or reached, reset the connection, or would not carry it. Nothing was asked of the
+ * source, so it is neither a refusal nor the page's fault. Anything that goes wrong once
+ * the connection to the source stands (the source too slow, an answer too large or
+ * broken off) is that request's failure, as on a way without a proxy.
+ */
+export class WayError extends Error {
+  constructor(message: string) {
+    super(message);
+    this.name = 'WayError';
+    Object.setPrototypeOf(this, WayError.prototype);
+  }
+}
+
+/**
  * One request with the system's curl. No shell is involved; redirects are not followed.
  * --disable: ignore any curlrc. --globoff: brackets in a URL are never expanded into
  * several requests.
@@ -63,12 +78,19 @@ function curlGet(url: string, request: PageRequest = {}): Promise<PageResponse> 
       ...(request.body === undefined ? [] : ['--data-raw', request.body]),
       // The proxy only carries the connection (CONNECT): the page is still asked for by this curl, over TLS
       ...(request.proxy ? ['--proxy', request.proxy] : []),
-      '--write-out', '\n%{http_code} %{redirect_url}', url,
+      // The status, the proxy's answer to CONNECT (000 without a proxy, or when none came), a redirect's target
+      '--write-out', '\n%{http_code} %{http_connect} %{redirect_url}', url,
     ], { maxBuffer: MAX_PAGE_BYTES + 4096, timeout: (seconds + 5) * 1000, encoding: 'utf8' }, (err, stdout, stderr) => {
-      // curl's own message ("curl: (28) Operation timed out...") says why; the exec error only repeats the command
-      if (err) return reject(new Error(`request failed: ${(stderr.trim().split('\n').pop() || `exit ${err.code ?? 'unknown'}`).slice(0, 160)}`));
       const cut = stdout.lastIndexOf('\n');
-      const [status, redirect = ''] = stdout.slice(cut + 1).split(' ');
+      const [status, tunnel, redirect = ''] = stdout.slice(cut + 1).split(' ');
+      if (err) {
+        // curl's own message ("curl: (28) Operation timed out...") says why; the exec error only repeats the command
+        const message = `request failed: ${(stderr.trim().split('\n').pop() || `exit ${err.code ?? 'unknown'}`).slice(0, 160)}`;
+        // Through a proxy curl also says whether the connection to the source ever stood: the
+        // proxy's answer to CONNECT. The same message ("Recv failure: Connection reset by
+        // peer", "Connection timed out") comes before and after that point, so only this tells.
+        return reject(request.proxy && tunnel !== undefined && tunnel !== '200' ? new WayError(message) : new Error(message));
+      }
       resolve({ status: parseInt(status, 10), body: stdout.slice(0, cut), redirect });
     });
   });
@@ -144,21 +166,14 @@ export interface UpstreamOptions {
 }
 
 /**
- * How long a way through a proxy rests after a request on it failed outright (the proxy
- * could not be reached, or would not carry the connection): two minutes, doubling with
- * each repeat up to half an hour. Nothing was asked of the source then, so this is not a
- * refusal and not the page's fault: the request is worth making again once the way is back.
+ * How long a way through a proxy rests after a request on it failed before the source
+ * was reached (WayError): two minutes, doubling with each repeat up to half an hour. The
+ * request is worth making again once the way is back.
  */
 const WAY_REST_MS = 2 * MINUTE;
 const WAY_REST_MAX_MS = 30 * MINUTE;
 /** Reaching the other end (the source, or the proxy) may take this long; the whole request has its own limit */
 const CONNECT_SECONDS = 10;
-/**
- * What curl says when the way itself failed: the proxy could not be found or reached, or
- * would not carry the connection. Anything else (the source took too long, an answer too
- * large) is the failure of that one request, as on a way without a proxy.
- */
-const WAY_FAILED = /Could not resolve proxy|Failed to connect|Connection timed out|CONNECT tunnel failed|Proxy CONNECT aborted|from proxy after CONNECT/i;
 
 const refusedByDefault = (res: PageResponse) => res.status === 429 || res.status === 403 || (res.status === 200 && isBotCheck(res.body));
 
@@ -214,7 +229,7 @@ export class Upstream {
       try {
         res = await transport.get(url, this.options.proxy ? { ...request, proxy: this.options.proxy } : request);
       } catch (err) {
-        if (!this.options.proxy || !WAY_FAILED.test((err as Error).message)) throw err;
+        if (!(err instanceof WayError)) throw err;
         const failures = this.state('way_failures') + 1;
         const rest = Math.min(WAY_REST_MS * 2 ** (failures - 1), WAY_REST_MAX_MS);
         this.setState('way_failures', failures);

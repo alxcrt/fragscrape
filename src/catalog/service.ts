@@ -576,10 +576,16 @@ const openMarkets = (): Market[] => MARKETS.filter((market) => routeTo(market) !
  */
 export function priceMarkets(): Partial<Record<Market, 'open' | 'resting'>> {
   return Object.fromEntries(openMarkets().map((market) => {
-    const resting = routeTo(market)!.paused() || (market === HOME_MARKET && Date.now() < pagesOffUntil);
-    return [market, resting ? 'resting' : 'open'];
+    return [market, restingFor(market) > 0 ? 'resting' : 'open'];
   }));
 }
+
+/** For how many more seconds a market's offers cannot be read at all: its way pauses, or this server's own perfume pages rest */
+const restingFor = (market: Market): number => Math.max(
+  routeTo(market)!.pausedFor(),
+  market === HOME_MARKET ? Math.ceil((pagesOffUntil - Date.now()) / 1000) : 0,
+  0,
+);
 
 /** For tests: forget the readings that wait, and the look set for them. */
 export function forgetQueuedOffers(): void {
@@ -717,9 +723,14 @@ async function drainOffers(): Promise<void> {
     logger.warn(`Reading queued offers failed: ${(err as Error).message}`);
   } finally {
     offersDraining = false;
-    if (waiting && !offersRetry) {
-      offersRetry = setTimeout(() => { offersRetry = null; void drainOffers(); }, OFFER_QUEUE_RETRY_MS);
-      offersRetry.unref();
+    if (waiting) {
+      if (!offersRetry) {
+        offersRetry = setTimeout(() => { offersRetry = null; void drainOffers(); }, OFFER_QUEUE_RETRY_MS);
+        offersRetry.unref();
+      }
+    } else if (offersQueued() > 0) {
+      // Queued while this pass was reading (a market it had already been through): read now
+      void drainOffers();
     }
   }
 }
@@ -771,26 +782,26 @@ export async function prices(id: number, options: PriceOptions, wait = true): Pr
   const order = marketOrder(options.market, options.currency, openMarkets(), HOME_MARKET);
   type Pick = { market: Market; stored: priceBook.Held };
   let toCome = false;
-  /** When to ask again, as far as anything says: the soonest of what is waited for */
+  /** When to ask again, as far as anything says */
   let retryAfter: number | undefined;
-  const sooner = (seconds: number) => { if (seconds > 0) retryAfter = Math.min(retryAfter ?? Infinity, seconds); };
   let listed: Pick | null = null, lastSeen: Pick | null = null, withoutPrice: Pick | null = null;
   for (const market of order) {
     let stored = priceBook.held(id, market);
     if (!toCome && (!stored || stored.due)) {
       if (stored?.offers?.length || !wait) queueOffers(id, market);
       else {
-        // The source cannot be asked just now: the answer says so (not settled, below)
-        await loadOffers(row, market, 'waiting').catch(() => undefined);
+        // The source cannot be asked just now: the answer says so (not settled, below), and
+        // the reading is made by itself once it can be
+        await loadOffers(row, market, 'waiting').catch(() => queueOffers(id, market));
         stored = priceBook.held(id, market);
       }
     }
     if (!priceBook.settled(stored)) {
+      // The first market that is waited for says when to ask again (the ones after it wait
+      // for it): a reading that failed is tried again after a while, and a way that rests
+      // is open again after a while. Asking sooner changes nothing; with neither, soon.
+      if (!toCome) retryAfter = Math.max(stored?.retryIn ?? 0, restingFor(market)) || undefined;
       toCome = true;
-      // A reading that failed is tried again after a while, and a way that rests is
-      // open again after a while: asking sooner changes nothing
-      sooner(stored?.retryIn ?? 0);
-      sooner(routeTo(market)!.pausedFor());
     }
     if (!stored?.offers?.length) continue;
     if (!priceBook.givesPrice(stored, options.ml)) {
@@ -823,13 +834,24 @@ export async function prices(id: number, options: PriceOptions, wait = true): Pr
  * and they are read as background work.
  */
 export async function pricesOf(items: Array<{ id: number; ml?: number }>, currency?: string, market?: Market): Promise<Array<priceBook.Prices & { pending?: true }>> {
+  return (await shelf(items, currency, market)).prices;
+}
+
+/**
+ * `pricesOf`, with when the shelf is worth asking for again: as soon as any of what is
+ * still to be read can be there. Undefined when everything is final, or nothing says when.
+ */
+export async function shelf(items: Array<{ id: number; ml?: number }>, currency?: string, market?: Market): Promise<{ prices: Array<priceBook.Prices & { pending?: true }>; retryAfter?: number }> {
   const out: Array<priceBook.Prices & { pending?: true }> = [];
+  /** The soonest time any pending answer names; 0 once one names none (it can be there at any moment) */
+  let soonest: number | undefined;
   for (const item of items) {
     if (!catalog.getById(item.id)) continue;
     const found = await prices(item.id, { ml: item.ml, currency, market }, false);
     out.push(found.complete ? found.prices : { ...found.prices, pending: true });
+    if (!found.complete) soonest = Math.min(soonest ?? Infinity, found.retryAfter ?? 0);
   }
-  return out;
+  return { prices: out, ...(soonest ? { retryAfter: soonest } : {}) };
 }
 
 const LIST_FRESH_SECONDS = 12 * 60 * 60;

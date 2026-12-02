@@ -16,7 +16,7 @@ jest.mock('../../src/catalog/imageWorkerClient', () => ({ matteInWorker: async (
 import * as catalog from '../../src/catalog/catalog';
 import * as service from '../../src/catalog/service';
 import * as priceBook from '../../src/catalog/prices';
-import { transport, PageRequest } from '../../src/catalog/upstream';
+import { transport, PageRequest, WayError } from '../../src/catalog/upstream';
 
 const realGet = transport.get;
 let asked: Array<{ proxy: string | undefined; path: string }>;
@@ -80,7 +80,7 @@ describe('a server whose own market is the EU', () => {
   it('says which markets can be asked, and when the way to one rests', async () => {
     expect(service.priceMarkets()).toEqual({ eu: 'open', us: 'open' });
     const id = entry('Down');
-    pages.proxied['Dior/Down'] = new Error('request failed: curl: (7) Failed to connect');
+    pages.proxied['Dior/Down'] = new WayError('request failed: curl: (7) Failed to connect');
     expect(await service.prices(id, { currency: 'USD' })).toMatchObject({ complete: false });
     expect(service.priceMarkets()).toEqual({ eu: 'open', us: 'resting' });
   });

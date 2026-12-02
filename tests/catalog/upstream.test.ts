@@ -4,7 +4,7 @@ const mem = new Database(':memory:');
 jest.mock('../../src/database/database', () => ({ __esModule: true, default: { getDb: () => mem } }));
 
 import * as catalog from '../../src/catalog/catalog';
-import { Upstream, SourceBusyError, transport } from '../../src/catalog/upstream';
+import { Upstream, SourceBusyError, WayError, transport } from '../../src/catalog/upstream';
 
 const ORIGIN = 'https://source.example';
 const make = (name: string) => new Upstream(name, ORIGIN, { budget: [[60, 4, 2], [3600, 6, 3]], gapMs: 1000, pauseMs: 60000, maxPauseMs: 180000 });
@@ -144,7 +144,7 @@ describe('a source asked through a proxy', () => {
   it('rests when the way itself fails, briefly and longer with each repeat, and takes it up again by itself', async () => {
     const source = new Upstream('wayfails', ORIGIN, { budget: [[60, 99, 99]], gapMs: 0, pauseMs: 60 * 60000, maxPauseMs: 60 * 60000, proxy: 'http://10.0.0.9:8888' });
     let calls = 0;
-    transport.get = async () => { calls++; throw new Error('request failed: curl: (7) Failed to connect to 10.0.0.9 port 8888'); };
+    transport.get = async () => { calls++; throw new WayError('request failed: curl: (7) Failed to connect to 10.0.0.9 port 8888'); };
     const paused = () => Number((mem.prepare("SELECT value FROM upstream_state WHERE key = 'wayfails:paused_until'").get() as { value: string }).value) - Date.now();
     // Nothing was asked of the source: not a refusal, and not this page's fault. The caller hears "not now"
     await expect(source.get(`${ORIGIN}/a`, 'waiting')).rejects.toThrow(SourceBusyError);
@@ -164,28 +164,25 @@ describe('a source asked through a proxy', () => {
     mem.prepare("UPDATE upstream_state SET value = '0' WHERE key = 'wayfails:paused_until'").run();
     transport.get = async () => ok;
     expect(await source.get(`${ORIGIN}/a`, 'waiting')).toEqual(ok);
-    transport.get = async () => { throw new Error('request failed: curl: (56) CONNECT tunnel failed, response 403'); };
+    transport.get = async () => { throw new WayError('request failed: curl: (56) CONNECT tunnel failed, response 403'); };
     await expect(source.get(`${ORIGIN}/a`, 'waiting')).rejects.toThrow(SourceBusyError);
     expect(Math.round(paused() / 60000)).toBe(2);
     expect(source.pausedFor()).toBeGreaterThan(110);
     expect(source.pausedFor()).toBeLessThanOrEqual(120);
   });
 
-  it('only the way\'s own failures rest it: a request that fails otherwise through the proxy fails as on any way', async () => {
+  it('only the way\'s own failures rest it: a request that fails once the source is reached fails as on any way', async () => {
     const source = new Upstream('wayother', ORIGIN, { budget: [[60, 99, 99]], gapMs: 0, pauseMs: 60 * 60000, maxPauseMs: 60 * 60000, proxy: 'http://10.0.0.9:8888' });
-    for (const message of ['curl: (28) Operation timed out after 25001 milliseconds with 0 bytes received', 'curl: (63) Exceeded the maximum allowed file size', 'curl: (35) TLS connect error', 'exit unknown']) {
+    // The same words curl has for a way that failed: what tells is where it failed (curl.test.ts), not the words
+    for (const message of ['curl: (28) Connection timed out after 25001 milliseconds', 'curl: (35) Recv failure: Connection reset by peer', 'curl: (63) Exceeded the maximum allowed file size']) {
       transport.get = async () => { throw new Error(`request failed: ${message}`); };
       await expect(source.get(`${ORIGIN}/a`, 'waiting')).rejects.toThrow(message);
       expect(source.paused()).toBe(false);
       expect(source.pausedFor()).toBe(0);
     }
-    // ...and each way of not getting through to or past the proxy does
-    for (const message of ['curl: (5) Could not resolve proxy: proxy.example', 'curl: (7) Failed to connect to 10.0.0.9 port 8888 after 0 ms: Could not connect to server', 'curl: (28) Connection timed out after 10002 milliseconds', 'curl: (56) CONNECT tunnel failed, response 403', 'curl: (56) Proxy CONNECT aborted']) {
-      mem.prepare("DELETE FROM upstream_state WHERE key LIKE 'wayother:%'").run();
-      transport.get = async () => { throw new Error(`request failed: ${message}`); };
-      await expect(source.get(`${ORIGIN}/a`, 'waiting')).rejects.toThrow(SourceBusyError);
-      expect(source.paused()).toBe(true);
-    }
+    transport.get = async () => { throw new WayError('request failed: curl: (56) Recv failure: Connection reset by peer'); };
+    await expect(source.get(`${ORIGIN}/a`, 'waiting')).rejects.toThrow(SourceBusyError);
+    expect(source.paused()).toBe(true);
   });
 
   it('a refusal by the source through the proxy is still a refusal, with the source\'s own long pause', async () => {

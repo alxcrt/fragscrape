@@ -122,6 +122,16 @@ describe('a source that rests', () => {
     expect(again.body.incomplete).toBe(true);
     expect(again.body.retryAfter).toBeGreaterThan(29 * 60);
     expect(asked.filter((url) => url.includes('/prices?'))).toHaveLength(1);
+    // A shelf says the same: nothing of it can be there before the source is asked again
+    const shelf = await post({ items: [{ id }] });
+    expect(shelf.body).toMatchObject({ incomplete: true, data: [{ id, pending: true }] });
+    expect(shelf.body.retryAfter).toBeGreaterThan(29 * 60);
+    // ...unless something else on it is merely being read: then soon
+    const other = entry('Resting Source Other');
+    mem.prepare("UPDATE upstream_state SET value = '0' WHERE key = 'first:paused_until'").run();
+    const fill = mem.prepare('INSERT INTO upstream_requests (source, at) VALUES (?, ?)');
+    for (let i = 0; i < 12; i++) fill.run('first', now());
+    expect((await post({ items: [{ id }, { id: other }] })).body).toMatchObject({ incomplete: true, retryAfter: 60 });
   });
 });
 
@@ -138,7 +148,7 @@ describe('the market named in a request', () => {
     expect(one).toHaveBeenLastCalledWith(id, { ml: 50, currency: undefined, market: 'eu' });
     await get(`/api/perfumes/${id}/prices?currency=eur`);
     expect(one).toHaveBeenLastCalledWith(id, { ml: undefined, currency: 'EUR', market: undefined });
-    const shelf = jest.spyOn(service, 'pricesOf');
+    const shelf = jest.spyOn(service, 'shelf');
     await post({ items: [{ id }], currency: 'EUR', market: 'Us' });
     expect(shelf).toHaveBeenLastCalledWith([{ id }], 'EUR', 'us');
     await post({ items: [{ id }] });

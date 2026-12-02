@@ -212,16 +212,19 @@ results to the browser. Never ship the API key in client-side code. Images under
   second market is final only once the first market has really been asked. While the
   first is still to be read, or its page failed, the answer is \`incomplete\`, with the
   second market's price if one is stored (see \`market\`) and \`retryAfter\` saying when
-  to ask again: seconds while it is being read, minutes while the market rests, up to
-  six hours after a failed reading. Show such a price as provisional if you like; do
-  not keep it as the bottle's. After three failed readings of a perfume's page in a
-  row the other market's price is final, and the first market is still tried again.
+  to ask again: half a minute to a minute while it is being read; as long as the
+  market rests (minutes after the way to it failed, hours after it refused); six
+  hours after a failed reading of the perfume's page. Show such a price as provisional
+  if you like; do not keep it as the bottle's. After three failed readings of a
+  perfume's page in a row the other market's price is final, and the first market is
+  still tried again.
 - Prices are read again when a week old, the next time they are asked for. Store the
   estimate with the bottle when it is added ("about what it cost"), and ask again
   whenever you want today's price: a stored answer costs nothing, so asking once a
   week for a whole shelf keeps it current.
 - With \`currency\`, a request answers \`unavailable\` (503) in the rare case that the
-  exchange rates are needed and cannot be read.
+  exchange rates are needed and cannot be read (a shelf as a whole, when one of its
+  bottles needs them).
 
 ### 8. Limits and errors
 - Errors are \`{ success: false, code, error }\` with a stable \`code\`:
@@ -255,10 +258,11 @@ need updating for each release. A breaking change would bump the major version
   other editions filed under a perfume are left out where the shop's page says what
   they are, and a shop's "74 ml" or "1.6 oz" is the 75 or 50 ml bottle it is. A
   reading that failed is now \`incomplete\` with a \`retryAfter\` of up to six hours,
-  where it used to be a final "no price"; so \`retryAfter\` can be hours. Requests
-  that name no currency still answer in dollars, from the US shops first; a perfume
-  that only EU shops sell now has a price there too, converted. Ask once more for
-  the prices you stored.
+  where it used to be a final "no price"; so \`retryAfter\` can be hours. An
+  \`incomplete\` answer can now carry the other market's price for the moment: do not
+  keep that one. Requests that name neither a currency nor a market still answer in
+  dollars, from the US shops first; a perfume that only EU shops sell now has a
+  price there too, converted. Ask once more for the prices you stored.
 - **2.9.1**: the text of \`error\` in a refused request (400) is worded differently, and
   a refused \`POST /api/match\` now names the field that is wrong where it used to say
   only "Invalid input". Status codes and \`code\` are unchanged: branch on those, not on

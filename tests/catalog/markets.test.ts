@@ -14,7 +14,7 @@ import * as catalog from '../../src/catalog/catalog';
 import * as service from '../../src/catalog/service';
 import * as priceBook from '../../src/catalog/prices';
 import type { Market } from '../../src/catalog/markets';
-import { transport, PageRequest, PageResponse } from '../../src/catalog/upstream';
+import { transport, PageRequest, PageResponse, WayError } from '../../src/catalog/upstream';
 
 const realGet = transport.get;
 const now = () => Math.floor(Date.now() / 1000);
@@ -267,7 +267,7 @@ describe('a market that cannot be read', () => {
 
   it('with the way to it down: the answer is not final, nothing is marked as failed, and it is read once the way is back', async () => {
     const id = entry('Proxy Down');
-    pages.eu['Dior/Proxy Down'] = [new Error('request failed: curl: (7) Failed to connect to 100.64.0.9 port 8888'), euShops('Proxy Down')];
+    pages.eu['Dior/Proxy Down'] = [new WayError('request failed: curl: (7) Failed to connect to 100.64.0.9 port 8888'), euShops('Proxy Down')];
     pages.us['Dior/Proxy Down'] = usShops('Proxy Down');
     expect(await service.prices(id, { currency: 'EUR' })).toMatchObject({ complete: false, prices: { estimate: null } });
     // The page was not at fault: it is not put off for six hours, and the US shops are not asked in its place
@@ -315,8 +315,65 @@ describe('while this server\'s own requests rest after a fake page', () => {
     // Through the EU the request leaves from another address
     expect(await service.prices(id, { currency: 'EUR' })).toMatchObject({ complete: true, prices: { market: 'eu', estimate: { price: 99.5 } } });
     // From here nothing is asked: the dollar price is not final, and the EU shops' answers meanwhile
-    expect(await service.prices(id, { currency: 'USD' })).toMatchObject({ complete: false, prices: { market: 'eu', currency: 'USD' } });
+    const dollars = await service.prices(id, { currency: 'USD' });
+    expect(dollars).toMatchObject({ complete: false, prices: { market: 'eu', currency: 'USD' } });
     expect(of('us')).toEqual([]);
+    // ...for the two minutes that this server's perfume pages rest, as the answer and /health say
+    expect(dollars.retryAfter).toBeGreaterThan(110);
+    expect(dollars.retryAfter).toBeLessThanOrEqual(120);
+    expect(service.priceMarkets()).toEqual({ eu: 'open', us: 'resting' });
+  });
+});
+
+describe('when to ask again', () => {
+  const busy = () => { const fill = mem.prepare('INSERT INTO upstream_requests (source, at) VALUES (?, ?)'); for (let i = 0; i < 4; i++) fill.run('first-eu', now()); };
+
+  it('is what the first market that is waited for says: soon, when it is merely busy, whatever a later market has to wait for', async () => {
+    const id = entry('Busy First');
+    pages.eu['Dior/Busy First'] = euShops('Busy First');
+    // The US shops' page failed a moment ago: six hours until it is tried again. The EU's way has used up its minute
+    priceBook.storeUnread(id, 'us');
+    busy();
+    const answer = await service.prices(id, { currency: 'EUR' });
+    expect(answer).toMatchObject({ complete: false, prices: { estimate: null } });
+    expect(answer.retryAfter).toBeUndefined();
+    // ...and the reading that could not be made now waits to be made by itself: the caller need not ask again
+    await new Promise((r) => setTimeout(r, 20));
+    expect(service.offersQueued()).toBe(1);
+    expect(of('eu')).toEqual([]);
+  });
+
+  it('a reading that could not be made while the caller waited is made by itself a minute on', async () => {
+    jest.useFakeTimers({ doNotFake: ['nextTick', 'setImmediate', 'queueMicrotask'] });
+    try {
+      const id = entry('Busy Then Read');
+      pages.eu['Dior/Busy Then Read'] = euShops('Busy Then Read');
+      busy();
+      expect(await service.prices(id, { currency: 'EUR' })).toMatchObject({ complete: false });
+      await jest.advanceTimersByTimeAsync(0);
+      expect(of('eu')).toEqual([]);
+      // A minute on the way's minute is over: the look that was set reads it
+      await jest.advanceTimersByTimeAsync(61 * 1000);
+      expect(of('eu')).toEqual(['Dior/Busy Then Read']);
+      expect(priceBook.held(id, 'eu')!.offers).toHaveLength(3);
+      expect(await service.prices(id, { currency: 'EUR' })).toMatchObject({ complete: true, prices: { market: 'eu', estimate: { price: 99.5 } } });
+    } finally {
+      jest.useRealTimers();
+    }
+  });
+
+  it('is the six hours of a failed reading when that is what is waited for first, on a shelf as well', async () => {
+    const id = entry('Failed First'), other = entry('Failed First Other');
+    priceBook.storeUnread(id, 'eu');
+    expect((await service.prices(id, { currency: 'EUR' })).retryAfter).toBeGreaterThan(6 * 3600 - 10);
+    const alone = await service.shelf([{ id }], 'EUR');
+    expect(alone.retryAfter).toBeGreaterThan(6 * 3600 - 10);
+    // With a perfume beside it that is merely being read, the shelf is worth asking for again soon
+    pages.eu['Dior/Failed First Other'] = euShops('Failed First Other');
+    expect((await service.shelf([{ id }, { id: other }], 'EUR')).retryAfter).toBeUndefined();
+    // Nothing waited for: nothing to say
+    await until(() => !!priceBook.held(other, 'eu')?.offers);
+    expect(await service.shelf([{ id: other }], 'EUR')).toEqual({ prices: [expect.objectContaining({ id: other, market: 'eu' })] });
   });
 });
 
@@ -366,7 +423,7 @@ describe('prices that the shops no longer list', () => {
 });
 
 describe('a market whose way stays closed', () => {
-  const fail = new Error('request failed: curl: (7) Failed to connect to 100.64.0.9 port 8888 after 2 ms: Could not connect to server');
+  const fail = new WayError('request failed: curl: (7) Failed to connect to 100.64.0.9 port 8888 after 2 ms: Could not connect to server');
   /** Later: the way's rest is over, and the requests of before no longer count against its pace */
   const restOver = () => {
     mem.prepare("UPDATE upstream_state SET value = '0' WHERE key = 'first-eu:paused_until'").run();
@@ -495,6 +552,31 @@ describe('a shelf', () => {
     timers.mockRestore();
     expect(of('eu')).toHaveLength(1);
     expect(service.offersQueued()).toBe(1);
+  });
+
+  it('a reading queued while another market\'s is being read is read as soon as that one is done, with nobody asking again', async () => {
+    const dollar = entry('Race Dollar'), euro = entry('Race Euro');
+    pages.us['Dior/Race Dollar'] = usShops('Race Dollar');
+    pages.eu['Dior/Race Euro'] = euShops('Race Euro');
+    // The US shops' page is slow: it answers only when let go
+    let letGo!: () => void;
+    const slow = new Promise<void>((resolve) => { letGo = resolve; });
+    const answer = transport.get;
+    transport.get = async (url: string, request?: PageRequest) => {
+      if (url.includes('Race Dollar')) await slow;
+      return answer(url, request);
+    };
+    await service.pricesOf([{ id: dollar }], 'USD');
+    await new Promise((r) => setImmediate(r));
+    // While that reading is under way, a euro shelf queues one of the EU's shops, which the pass has already been through
+    await service.pricesOf([{ id: euro }], 'EUR');
+    await new Promise((r) => setImmediate(r));
+    expect(of('eu')).toEqual([]);
+    expect(service.offersQueued()).toBe(2);
+    letGo();
+    await until(() => !!priceBook.held(euro, 'eu')?.offers);
+    expect(service.offersQueued()).toBe(0);
+    expect(priceBook.held(dollar, 'us')!.offers).toHaveLength(3);
   });
 
   it('with the way to the EU resting, the US shops of a dollar shelf are still read', async () => {

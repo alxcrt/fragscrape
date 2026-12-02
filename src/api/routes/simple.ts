@@ -164,8 +164,8 @@ const pricesBody = z.object({
  */
 router.post('/prices', validate({ body: pricesBody }), asyncHandler(async (req: Request, res: Response) => {
   const { items, currency, market } = req.body as z.infer<typeof pricesBody>;
-  const found = await service.pricesOf(items, currency, market);
-  return sendSuccess(res, found, 200, found.some((p) => p.pending) ? { incomplete: true, retryAfter: PRICES_RETRY_SECONDS } : {});
+  const { prices: found, retryAfter } = await service.shelf(items, currency, market);
+  return sendSuccess(res, found, 200, found.some((p) => p.pending) ? { incomplete: true, retryAfter: Math.max(PRICES_RETRY_SECONDS, retryAfter ?? 0) } : {});
 }));
 
 /** GET /api/brands/:name?page=1 */

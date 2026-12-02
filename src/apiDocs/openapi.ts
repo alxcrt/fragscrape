@@ -32,7 +32,7 @@ const item = { $ref: '#/components/schemas/Perfume' };
 /** Beside `data` on a prices answer that is not final yet */
 const notYet = {
   incomplete: { type: 'boolean', description: 'Present (true) only when the answer is not final: prices are still to be read, so a missing estimate is not "no price", and an estimate that is there may be the other market\'s for now' },
-  retryAfter: { type: 'integer', description: 'With `incomplete`: seconds after which the same request is worth sending again: seconds while prices are being read, minutes while a market rests, up to six hours (21600) after a reading that failed', example: 30 },
+  retryAfter: { type: 'integer', description: 'With `incomplete`: seconds after which the same request is worth sending again: 30 to 60 while prices are being read, as long as a market rests (minutes to hours), six hours (21600) after a failed reading of a perfume\'s page', example: 30 },
 };
 const matched = { allOf: [item, { type: 'object', properties: { confidence: { type: 'number', minimum: 0, maximum: 1, example: 0.93 } } }] };
 const matchResult = {
@@ -158,7 +158,7 @@ export const openapiSpec = {
         parameters: [
           { name: 'id', in: 'path', required: true, schema: { type: 'integer', minimum: 1, example: 12 } },
           { name: 'ml', in: 'query', description: 'The bottle size the estimate is for, in millilitres. Default: the usual bottle (of the sizes most shops sell, the one nearest 100 ml)', schema: { type: 'number', minimum: 0.5, maximum: 2000, example: 100 } },
-          { name: 'currency', in: 'query', description: 'Three-letter currency code for every amount (EUR, RON, GBP, ...). It also chooses the market: USD, CAD, MXN and BRL the US shops, any other the EU shops. Default: USD, from the US shops first', schema: { type: 'string', example: 'EUR' } },
+          { name: 'currency', in: 'query', description: 'Three-letter currency code for every amount (EUR, RON, GBP, ...). It also chooses the market: USD, CAD, MXN and BRL the US shops, any other the EU shops. Left out: the currency of the market named with `market`; with neither, USD from the US shops first', schema: { type: 'string', example: 'EUR' } },
           { name: 'market', in: 'query', description: 'Whose shops to ask first, whatever the currency: `eu` (German and other EU online shops, euro prices with VAT) or `us` (US online shops, dollar prices before sales tax)', schema: { type: 'string', enum: ['eu', 'us'] } },
         ],
         responses: { 200: ok({ $ref: '#/components/schemas/Prices' }, 'Success', notYet), ...errors, 503: { $ref: '#/components/responses/Unavailable' } },
@@ -186,7 +186,7 @@ export const openapiSpec = {
                       },
                     },
                   },
-                  currency: { type: 'string', example: 'EUR', description: 'Three-letter currency code for every amount; it also chooses the market, as in the single call. Default: USD' },
+                  currency: { type: 'string', example: 'EUR', description: 'Three-letter currency code for every amount; it also chooses the market, as in the single call. Left out: the currency of the market named; with neither, USD' },
                   market: { type: 'string', enum: ['eu', 'us'], description: 'Whose shops to ask first, for the whole shelf' },
                 },
               },
