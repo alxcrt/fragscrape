@@ -390,6 +390,30 @@ describe('what a size costs', () => {
     expect(bySize([...hundred, o('a', 150, 90), o('b', 150, 120)]).map((s) => s.ml)).toEqual([100, 150]);
   });
 
+  it('does not price a sample from a bottle mislabeled as 1 ml', () => {
+    const listed = (ml: number, prices: number[]) => prices.map((price, i) => o(`shop-${i}`, ml, price));
+    const offers = [
+      o('tiny', 1, 165), o('travel', 8, 39),
+      ...listed(30, [130, 165, 225]),
+      ...listed(75, [200, ...Array(11).fill(225), 230]),
+      ...listed(125, [260.99, ...Array(14).fill(290), 295]),
+      ...listed(200, [386.99, ...Array(6).fill(390), 396]),
+    ];
+    const sizes = bySize(offers);
+    expect(sizes.map((size) => size.ml)).toEqual([8, 30, 75, 125, 200]);
+    expect(estimate(sizes, 2)!.price).toBeCloseTo(12.03, 2);
+  });
+
+  it('keeps real samples, expensive travel sizes, and sizes without a comparison', () => {
+    const cases = [
+      [o('a', 1, 8), o('a', 50, 127.25), o('b', 50, 127.25), o('a', 100, 142), o('b', 100, 142)],
+      [o('a', 2, 14.99), o('a', 8, 24.49), o('a', 100, 214.2), o('b', 100, 214.2)],
+      [o('a', 11, 135), o('a', 35, 135), o('b', 35, 135), o('a', 70, 208), o('b', 70, 208)],
+      [o('a', 1, 165)],
+    ];
+    for (const offers of cases) expect(bySize(offers).map((size) => size.ml)).toEqual([...new Set(offers.map((offer) => offer.ml))]);
+  });
+
   it('the usual bottle is the commonly sold size nearest 100 ml, never a sample', () => {
     const size = (ml: number, shops: number) => ({ ml, price: ml, low: ml, high: ml, shops });
     expect(usualSize([size(2, 9), size(50, 3), size(100, 5), size(200, 1)])).toBe(100);
