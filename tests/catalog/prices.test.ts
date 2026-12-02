@@ -353,13 +353,29 @@ describe('the markets', () => {
 describe('what a size costs', () => {
   const o = (shop: string, ml: number, price: number) => ({ shop, ml, price });
 
-  it('is the middle of the shops\' prices, a shop counting once per size with its lowest', () => {
+  it('is the middle of unambiguous shop prices, with each shop counting once per size', () => {
     const sizes = bySize([o('a', 100, 150), o('b', 100, 130), o('c', 100, 160), o('c', 100, 140), o('a', 50, 90), o('b', 50, 100)]);
     expect(sizes).toEqual([
       { ml: 50, price: 95, low: 90, high: 100, shops: 2 },
-      { ml: 100, price: 140, low: 130, high: 150, shops: 3 },
+      { ml: 100, price: 140, low: 130, high: 150, shops: 2 },
     ]);
     expect(bySize([])).toEqual([]);
+  });
+
+  it('does not choose a product by taking its lowest, highest, or nearest price', () => {
+    const offers: Offer[] = [
+      { ...o('mixed', 75, 270), currency: 'EUR', link: null },
+      { ...o('mixed', 75, 295), currency: 'EUR', link: null },
+      { ...o('single', 75, 285), currency: 'EUR', link: null },
+      { ...o('single', 75, 285), currency: 'EUR', link: null },
+      { ...o('mixed', 30, 180), currency: 'EUR', link: null },
+    ];
+    for (const input of [offers, [...offers].reverse(), [...offers, offers[0]]]) {
+      const result = answer(1, { offers: input, seenAt: null, at: null, fresh: true, due: false, retryIn: 0, failures: 0 }, { ml: 75 }, null);
+      expect(result.offers).toEqual([o('mixed', 30, 180), o('single', 75, 285)]);
+      expect(result.estimate).toEqual({ ml: 75, price: 285, basis: 'shops', low: 285, high: 285, shops: 1 });
+    }
+    expect(bySize([o('only', 100, 50), o('only', 100, 80)])).toEqual([]);
   });
 
   it('leaves out a size whose only price is out of line with the sizes several shops list', () => {
