@@ -426,6 +426,21 @@ describe('what a size costs', () => {
     for (const offers of cases) expect(bySize(offers).map((size) => size.ml)).toEqual([...new Set(offers.map((offer) => offer.ml))]);
   });
 
+  it('the usual bottle counts every shop that lists the size, also one whose prices for it are not clear', () => {
+    // US Dior Sauvage as stored on 2 December 2026: one shop lists 100 ml twice, at two prices
+    const usd = (shop: string, ml: number, price: number): Offer => ({ shop, ml, price, currency: 'USD', link: null });
+    const offers = [
+      ...[['ecosmetics.com', 103.39], ['fragrancenet.com', 97.29], ['fragrancex.com', 95.42], ['jomashop.com', 71.24], ['macys.com', 75], ['sephora.com', 71]].map(([shop, price]) => usd(shop as string, 30, price as number)),
+      ...[['fragrancenet.com', 132.99], ['fragrancex.com', 130.43], ['macys.com', 115], ['maxaroma.com', 102], ['sephora.com', 115]].map(([shop, price]) => usd(shop as string, 60, price as number)),
+      ...[['fragrancenet.com', 149.79], ['fragrancenet.com', 161.69], ['fragrancex.com', 158.58], ['macys.com', 142], ['maxaroma.com', 132], ['sephora.com', 135]].map(([shop, price]) => usd(shop as string, 100, price as number)),
+      ...[['ecosmetics.com', 199.22], ['fragrancenet.com', 209.99], ['fragrancex.com', 205.96], ['macys.com', 199], ['sephora.com', 187]].map(([shop, price]) => usd(shop as string, 200, price as number)),
+    ];
+    const stored = { offers, at: 1796163952, seenAt: 1796163952, due: false, fresh: true, failures: 0, retryIn: 0 };
+    // Five shops list 100 ml, as many as list 60 and 200 ml: the usual bottle is 100 ml. Its price is the four clear ones'
+    expect(answer(12, stored, {}, null, 'us').estimate).toMatchObject({ ml: 100, price: 138.5, shops: 4 });
+    expect(givesPrice(stored, undefined)).toBe(true);
+  });
+
   it('the usual bottle is the commonly sold size nearest 100 ml, never a sample', () => {
     const size = (ml: number, shops: number) => ({ ml, price: ml, low: ml, high: ml, shops });
     expect(usualSize([size(2, 9), size(50, 3), size(100, 5), size(200, 1)])).toBe(100);
