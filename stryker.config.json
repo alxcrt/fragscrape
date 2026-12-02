@@ -1,0 +1,9 @@
+{
+  "$schema": "./node_modules/@stryker-mutator/core/schema/stryker-schema.json",
+  "testRunner": "jest",
+  "checkers": ["typescript"],
+  "coverageAnalysis": "perTest",
+  "mutate": ["src/catalog/readings.ts", "src/catalog/markets.ts", "src/catalog/prices.ts"],
+  "reporters": ["clear-text", "progress", "html", "json"],
+  "thresholds": { "break": 95.5 }
+}

@@ -819,7 +819,9 @@ describe('a perfume without a photo of its own', () => {
     for (const table of ['upstream_requests', 'upstream_state']) mem.prepare(`DELETE FROM ${table}`).run();
     transport.get = async (url: string) => { asked.push(url); return { status: 200, body: page(url.split('/').pop()!, url.endsWith('Rated') ? rated : ''), redirect: '' }; };
   });
+  beforeAll(() => { transport.noGap = true; });
   afterEach(() => { transport.get = realGet; secondDetail.mockRestore(); service.forgetFakePages(); });
+  afterAll(() => { transport.noGap = false; });
 
   it('has its page stored even when nobody rated or described it yet', async () => {
     const id = entry('Tilia');
@@ -861,7 +863,9 @@ describe('a page that is another perfume\'s under this perfume\'s name', () => {
     asked = []; saved.length = 0; service.forgetFakePages(); secondDetail = jest.spyOn(secondSource, 'detailFor').mockResolvedValue(null);
     for (const table of ['upstream_requests', 'upstream_state']) mem.prepare(`DELETE FROM ${table}`).run();
   });
+  beforeAll(() => { transport.noGap = true; });
   afterEach(() => { transport.get = realGet; secondDetail.mockRestore(); service.forgetFakePages(); });
+  afterAll(() => { transport.noGap = false; });
   /** Each with a photo of its own: entries are found again by the key in the photo's file name. */
   const entry = (name: string, key: string) => catalog.upsertItem({
     path: `Creed/${name}`, mediaKey: key, image: `perfumes/${key.slice(0, 2)}/${key}_${name}-creed_1200.jpg`, name, brand: 'Creed', variant: null, year: 2010, gender: 'male', rating: 8.4, votes: 8903,
