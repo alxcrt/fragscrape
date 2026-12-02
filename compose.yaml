@@ -33,6 +33,12 @@ services:
       LOG_LEVEL: ${LOG_LEVEL:-info}
       BG_MODEL: ${BG_MODEL:-bria}
       BG_MODEL_THREADS: ${BG_MODEL_THREADS:-4}
+      # Shop prices: the market this server sees by itself (the source shows a visitor from
+      # Romania its US shops), and a proxy in another market that its shops are asked
+      # through (http://host:port). Empty proxies: the home market only.
+      OFFERS_HOME_MARKET: ${OFFERS_HOME_MARKET:-us}
+      OFFERS_EU_PROXY: ${OFFERS_EU_PROXY:-}
+      OFFERS_US_PROXY: ${OFFERS_US_PROXY:-}
       # Read-only root: anything that wants a home or a cache directory gets /tmp
       HOME: /tmp
       XDG_CONFIG_HOME: /tmp/.config

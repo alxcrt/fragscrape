@@ -41,7 +41,7 @@ afterAll(async () => {
 });
 beforeEach(() => {
   asked = [];
-  for (const table of ['upstream_requests', 'upstream_state', 'price_offers', 'exchange_rates']) mem.prepare(`DELETE FROM ${table}`).run();
+  for (const table of ['upstream_requests', 'upstream_state', 'market_offers', 'exchange_rates']) mem.prepare(`DELETE FROM ${table}`).run();
   // No source answers in these tests: what is stored is all there is
   transport.get = async (url: string) => { asked.push(url); return { status: 404, body: '', redirect: '' }; };
 });
@@ -49,7 +49,7 @@ beforeEach(() => {
 describe('GET /api/perfumes/{id}/prices', () => {
   it('answers from the stored offers, for the usual bottle or the size asked for', async () => {
     const id = entry('Stored');
-    priceBook.store(id, offers([100, 140], [100, 120], [50, 90]));
+    priceBook.store(id, offers([100, 140], [100, 120], [50, 90]), 'us');
     const usual = await get(`/api/perfumes/${id}/prices`);
     expect(usual.status).toBe(200);
     expect(usual.body).toMatchObject({ success: true, data: { id, currency: 'USD', estimate: { ml: 100, price: 130, basis: 'shops', shops: 2 }, sizes: [{ ml: 50 }, { ml: 100 }] } });
@@ -61,12 +61,24 @@ describe('GET /api/perfumes/{id}/prices', () => {
 
   it('takes the currency in either case, and refuses one it cannot convert to', async () => {
     const id = entry('Converted');
-    priceBook.store(id, offers([100, 116]));
+    priceBook.store(id, offers([100, 116]), 'us');
     mem.prepare("INSERT INTO exchange_rates (base, day, rates, fetched_at) VALUES ('EUR', '2026-12-01', ?, ?)").run(JSON.stringify({ EUR: 1, USD: 1.16, RON: 5.09 }), now());
     expect((await get(`/api/perfumes/${id}/prices?currency=eur`)).body.data).toMatchObject({ currency: 'EUR', rateDay: '2026-12-01', estimate: { price: 100 } });
     const refused = await get(`/api/perfumes/${id}/prices?currency=XXX`);
     expect(refused.status).toBe(400);
     expect(refused.body).toMatchObject({ success: false, code: 'invalid_request', error: expect.stringContaining('EUR, RON, USD') });
+  });
+
+  it('takes the market in either case, says whose shops answered, and refuses one that is none', async () => {
+    const id = entry('Market');
+    priceBook.store(id, offers([100, 116]), 'us');
+    expect((await get(`/api/perfumes/${id}/prices?market=US`)).body.data).toMatchObject({ market: 'us', listed: true, estimate: { price: 116 } });
+    // No way to the EU's shops is set on this server: its own view answers, and says whose it is
+    expect((await get(`/api/perfumes/${id}/prices?market=eu`)).body.data).toMatchObject({ market: 'us', estimate: { price: 116 } });
+    const refused = await get(`/api/perfumes/${id}/prices?market=asia`);
+    expect(refused.status).toBe(400);
+    expect(refused.body).toMatchObject({ success: false, code: 'invalid_request', error: expect.stringContaining('market') });
+    expect(asked).toEqual([]);
   });
 
   it('refuses a size or a currency that is not one', async () => {
@@ -88,11 +100,89 @@ describe('GET /api/perfumes/{id}/prices', () => {
   });
 });
 
+describe('a reading that failed', () => {
+  it('is answered as not final, with the time until it is tried again', async () => {
+    const id = entry('Failed Reading');
+    priceBook.storeUnread(id, 'us');
+    const res = await get(`/api/perfumes/${id}/prices`);
+    expect(res.body).toMatchObject({ success: true, incomplete: true, data: { id, estimate: null } });
+    expect(res.body.retryAfter).toBeGreaterThan(6 * 3600 - 10);
+    expect(res.body.retryAfter).toBeLessThanOrEqual(6 * 3600);
+    expect(asked).toEqual([]);
+  });
+});
+
+describe('a source that rests', () => {
+  it('is answered as not final, with the time until it can be asked again', async () => {
+    const id = entry('Resting Source');
+    // The source refused a moment ago: nothing is asked of it for half an hour
+    transport.get = async (url: string) => { asked.push(url); return { status: 429, body: '', redirect: '' }; };
+    expect((await get(`/api/perfumes/${id}/prices`)).body).toMatchObject({ incomplete: true, retryAfter: 30 * 60 });
+    const again = await get(`/api/perfumes/${id}/prices`);
+    expect(again.body.incomplete).toBe(true);
+    expect(again.body.retryAfter).toBeGreaterThan(29 * 60);
+    expect(asked.filter((url) => url.includes('/prices?'))).toHaveLength(1);
+    // A shelf says the same: nothing of it can be there before the source is asked again
+    const shelf = await post({ items: [{ id }] });
+    expect(shelf.body).toMatchObject({ incomplete: true, data: [{ id, pending: true }] });
+    expect(shelf.body.retryAfter).toBeGreaterThan(29 * 60);
+    // ...unless something else on it is merely being read: then soon
+    const other = entry('Resting Source Other');
+    mem.prepare("UPDATE upstream_state SET value = '0' WHERE key = 'first:paused_until'").run();
+    const fill = mem.prepare('INSERT INTO upstream_requests (source, at) VALUES (?, ?)');
+    for (let i = 0; i < 12; i++) fill.run('first', now());
+    expect((await post({ items: [{ id }, { id: other }] })).body).toMatchObject({ incomplete: true, retryAfter: 60 });
+  });
+});
+
+describe('the market named in a request', () => {
+  // eslint-disable-next-line @typescript-eslint/no-require-imports
+  const service = require('../../src/catalog/service');
+  afterEach(() => jest.restoreAllMocks());
+
+  it('reaches the single price and the shelf, in lower case; none named is none', async () => {
+    const id = entry('Passed On');
+    priceBook.store(id, offers([100, 116]), 'us');
+    const one = jest.spyOn(service, 'prices');
+    await get(`/api/perfumes/${id}/prices?market=EU&ml=50`);
+    expect(one).toHaveBeenLastCalledWith(id, { ml: 50, currency: undefined, market: 'eu' });
+    await get(`/api/perfumes/${id}/prices?currency=eur`);
+    expect(one).toHaveBeenLastCalledWith(id, { ml: undefined, currency: 'EUR', market: undefined });
+    const shelf = jest.spyOn(service, 'shelf');
+    await post({ items: [{ id }], currency: 'EUR', market: 'Us' });
+    expect(shelf).toHaveBeenLastCalledWith([{ id }], 'EUR', 'us');
+    await post({ items: [{ id }] });
+    expect(shelf).toHaveBeenLastCalledWith([{ id }], undefined, undefined);
+  });
+});
+
+describe('the readings that wait', () => {
+  it('are at most a thousand: a shelf beyond that is asked for again later', async () => {
+    // eslint-disable-next-line @typescript-eslint/no-require-imports
+    const service = require('../../src/catalog/service');
+    // Nothing can be read: every reading asked for stays queued
+    const fill = mem.prepare('INSERT INTO upstream_requests (source, at) VALUES (?, ?)');
+    for (let i = 0; i < 12; i++) fill.run('first', now());
+    const before = service.offersQueued();
+    const ids = Array.from({ length: 1040 }, (_, i) => entry(`Queued ${i}`));
+    for (let at = 0; at < ids.length; at += 50) await post({ items: ids.slice(at, at + 50).map((id) => ({ id })) });
+    expect(before).toBeLessThan(1000);
+    expect(service.offersQueued()).toBe(1000);
+  });
+});
+
+describe('the markets that can be asked', () => {
+  it('are only this server\'s own when no proxy to another is set', () => {
+    // eslint-disable-next-line @typescript-eslint/no-require-imports
+    expect(require('../../src/catalog/service').priceMarkets()).toEqual({ us: 'open' });
+  });
+});
+
 describe('POST /api/prices', () => {
   it('answers a shelf in one call, in the order given', async () => {
     const a = entry('Shelf A'), b = entry('Shelf B');
-    priceBook.store(a, offers([100, 140]));
-    priceBook.store(b, offers([50, 80]));
+    priceBook.store(a, offers([100, 140]), 'us');
+    priceBook.store(b, offers([50, 80]), 'us');
     const res = await post({ items: [{ id: b, ml: 50 }, { id: a }, { id: 99999999 }] });
     expect(res.status).toBe(200);
     expect(res.body.data).toMatchObject([{ id: b, estimate: { ml: 50, price: 80 } }, { id: a, estimate: { ml: 100, price: 140 } }]);
@@ -102,7 +192,7 @@ describe('POST /api/prices', () => {
 
   it('marks what is still to be read, and when to ask again', async () => {
     const stored = entry('Shelf C'), fresh = entry('Shelf D');
-    priceBook.store(stored, offers([100, 140]));
+    priceBook.store(stored, offers([100, 140]), 'us');
     // The source cannot be asked: the new perfume stays to be read
     const fill = mem.prepare('INSERT INTO upstream_requests (source, at) VALUES (?, ?)');
     for (let i = 0; i < 12; i++) fill.run('first', now());
@@ -118,5 +208,14 @@ describe('POST /api/prices', () => {
     expect((await post({ items: [{ id: 'x' }] })).status).toBe(400);
     expect((await post({ items: [{ id: 1, ml: 0 }] })).status).toBe(400);
     expect((await post({ items: [{ id: 1 }], currency: 'euros' })).status).toBe(400);
+    expect((await post({ items: [{ id: 1 }], market: 'moon' })).status).toBe(400);
+  });
+
+  it('takes the market for the whole shelf', async () => {
+    const a = entry('Shelf Market');
+    priceBook.store(a, offers([100, 140]), 'us');
+    const res = await post({ items: [{ id: a }], market: 'US' });
+    expect(res.status).toBe(200);
+    expect(res.body.data).toMatchObject([{ id: a, market: 'us', estimate: { price: 140 } }]);
   });
 });

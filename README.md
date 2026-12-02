@@ -43,6 +43,8 @@ Settings (environment variables):
 | `FRAGSCRAPE_BIND` | Compose host binding for port 3000 | `100.84.38.28:13300` |
 | `BG_MODEL` | Background removal model: `bria` (BRIA RMBG-2.0 at full precision, CC BY-NC 4.0, about 9 GB of memory per image at its peak, best on clear glass), `isnet` (ISNet general-use, Apache-2.0, ~1.5 GB, ~2 s) or `birefnet` | `bria` |
 | `BG_MODEL_DIR` / `BG_MODEL_THREADS` | Model folder and CPU threads for background removal | `/app/models` / `2` (`4` in `compose.yaml`) |
+| `OFFERS_HOME_MARKET` | The market whose shops this server is shown when it asks for prices by itself: `us` or `eu`. It depends on where the server stands | `us` |
+| `OFFERS_EU_PROXY`, `OFFERS_US_PROXY` | An HTTP proxy in another market (`http://host:port`) that its shops' prices are asked through, so that they are known beside the home market's. It carries the connection only (CONNECT to the one host); requests through it have their own, slower pace, and a proxy that cannot be reached is tried again by itself. Not for the home market | none: the home market only |
 | `SECOND_SOURCE` | `false` turns off the second data source: the background cross-check (links, details, photo upgrades) and the lookup of new perfumes by name; stored data keeps being served | on |
 | `NAME_SEARCH` | `false` turns off only the lookup of new perfumes by name at the second source | on |
 
@@ -242,32 +244,75 @@ results to the browser. Never ship the API key in client-side code. Images under
   `shops`. **`scaled`**: no shop sells this size, and the price is worked out from the
   sizes they do sell (measured on real offers: half of such estimates were within 15%
   of the real price, four in five within 35%). Show every price as "about".
-- `estimate` is `null` when no shop offers the perfume: show no money figure for it. In
-  a check of 30 perfumes, 9 of the 10 best known had prices, 6 of 10 less known ones
-  and 2 of 10 little-known ones (discontinued, rare and very new perfumes are the ones
-  without). A collection total can say "9 of 10 bottles priced".
+- `estimate` is `null` when no shop of either market offers the perfume: show no money
+  figure for it. Of 91 perfumes on real shelves, 83 had a price (2 December 2026); the
+  ones without are no longer made, or sold only in their house's own shops. A
+  collection total can say "9 of 10 bottles priced".
+- **Two markets.** Prices are those of one market's shops: **`eu`**, German and other EU
+  online shops (euros, VAT included, up to 18 shops for a perfume), or **`us`**, US
+  online shops (dollars, before sales tax). The market follows the currency you ask
+  for: `USD` (also `CAD`, `MXN`, `BRL`) means the US shops, any other currency the EU
+  shops. `market=eu` or `market=us` chooses it yourself. When the first market's shops
+  have no price for the bottle, the other market's answer. `market` in the answer says
+  whose shops the numbers are from: say so in your app when it is not the one you
+  expected ("US shop price"), and ask again another day.
+- `priceMarkets` in `/health` says how each market can be asked just now: `open`, or
+  `resting` (not for the moment: answers that need a new reading from it are
+  `incomplete` until it is back, which is tried by itself). Prices already stored are
+  answered regardless. `priceQueue` is how many readings wait.
+- The two are never mixed in one figure, and a converted price of one is not the price
+  in the other. Measured on 64 bottle sizes of 28 perfumes sold in both: the US price
+  is between 0.54 and 2.18 times the EU price. Designer perfumes cost far more in the
+  US list, some niche ones far less.
+- `currency=EUR` (or `RON`, `GBP`; about 30 currencies) gives every amount in that
+  currency. Amounts from shops that ask in another one are converted at the European
+  Central Bank's reference rate of `rateDay`; `rateDay` is absent when nothing was
+  converted. With neither `currency` nor `market`, the answer is as it was before
+  2.10: from the shops this service sees from where it stands first, which are the US
+  shops, and in their currency, dollars. A perfume only EU shops sell is then given
+  in dollars too, converted.
 - `sizes` lists every size shops sell (a ready size picker), `offers` each shop's price
-  per size, and `asOf` when they were read. Samples and travel sizes are sizes too, so
-  a decant can be priced: name its `ml`. A size that a single shop lists at a price out
-  of line with the other sizes (cheaper than every shop's smaller bottle, say) is most
-  likely another product: it is left out of `sizes`, and its offer stays in `offers`.
-- The shops are US online shops and ask in US dollars. `currency=EUR` (or `RON`, `GBP`;
-  about 30 currencies) converts every amount at the European Central Bank's reference
-  rate of `rateDay`. Shop prices in other countries differ with taxes and discounts:
-  one more reason for "about".
+  per size, and `asOf` when those prices were on the shops' pages. Samples and travel
+  sizes are sizes too, so a decant can be priced: name its `ml`.
+- What is filed under a perfume and is not its bottle is left out where the shop's
+  page address says so: a tester, a refill, a gift set, a deodorant; another edition
+  (an "Intense" beside it) when other shops' pages for the perfume do without the
+  word; an eau de toilette under the parfum of the same name, and the other way
+  round. A shop whose page address says nothing is taken at its word. A size priced
+  the wrong side of a size that more shops list (a 150 ml refill for less than the
+  100 ml bottle) is most likely another product too: it is left out of `sizes`, and
+  its offer stays in `offers`.
+- **`listed: false`** means the shops have stopped listing the perfume since: the
+  numbers are then the last ones seen, on `asOf`. Show them as "last sold for about".
+  A perfume that goes out of production keeps its last shop price this way. Shops of
+  the other market that list it today come before such a last price.
 - **A whole shelf in one call:** `POST /api/prices` with
   `{ "items": [{ "id": 12, "ml": 100 }, { "id": 5 }], "currency": "EUR" }` (up to 50).
   It answers at once from what is stored. A perfume asked about for the first time has
   `pending: true` and no estimate yet; `incomplete: true` with `retryAfter` beside
-  `data` says to send the same request again. A new shelf fills in over some minutes.
+  `data` says to send the same request again. A new shelf fills in over some minutes:
+  first each perfume's own market, then the other market for those without a price,
+  so expect two or three rounds. `market` in the body applies to the whole shelf.
 - The single call reads a new perfume's prices while you wait, usually in about a
   second. When that cannot be done just now it answers `incomplete: true` with
   `retryAfter` too: "no price yet", not "no price".
+- **`incomplete` also means "this may be the other market's price".** A price from the
+  second market is final only once the first market has really been asked. While the
+  first is still to be read, or its page failed, the answer is `incomplete`, with the
+  second market's price if one is stored (see `market`) and `retryAfter` saying when
+  to ask again: half a minute to a minute while it is being read; as long as the
+  market rests (minutes after the way to it failed, hours after it refused); six
+  hours after a failed reading of the perfume's page. Show such a price as provisional
+  if you like; do not keep it as the bottle's. After three failed readings of a
+  perfume's page in a row the other market's price is final, and the first market is
+  still tried again.
 - Prices are read again when a week old, the next time they are asked for. Store the
   estimate with the bottle when it is added ("about what it cost"), and ask again
-  whenever you want today's price.
+  whenever you want today's price: a stored answer costs nothing, so asking once a
+  week for a whole shelf keeps it current.
 - With `currency`, a request answers `unavailable` (503) in the rare case that the
-  exchange rates cannot be read; without it, the answer comes in dollars regardless.
+  exchange rates are needed and cannot be read (a shelf as a whole, when one of its
+  bottles needs them).
 
 ### 8. Limits and errors
 - Errors are `{ success: false, code, error }` with a stable `code`:
@@ -291,6 +336,21 @@ Changes only **add** fields or endpoints; existing ones keep working, so apps do
 need updating for each release. A breaking change would bump the major version
 (`info.version` here, `apiVersion` in `/health`) and be announced.
 
+- **2.10.0**: prices come from two markets, EU shops and US shops (section 7). With
+  `currency=EUR`, or any currency other than `USD`, `CAD`, `MXN` and `BRL`, the
+  numbers are now what EU shops ask, where they used to be US prices converted: expect other figures (the same
+  bottle costs between half and twice as much across the two), more shops, and prices
+  for perfumes the US shops do not carry. New in a prices answer: `market` (whose
+  shops) and `listed` (false: the last prices seen, the shops list it no longer). New
+  parameter `market`; `priceMarkets` in `/health`. Testers, refills, gift sets and
+  other editions filed under a perfume are left out where the shop's page says what
+  they are, and a shop's "74 ml" or "1.6 oz" is the 75 or 50 ml bottle it is. A
+  reading that failed is now `incomplete` with a `retryAfter` of up to six hours,
+  where it used to be a final "no price"; so `retryAfter` can be hours. An
+  `incomplete` answer can now carry the other market's price for the moment: do not
+  keep that one. Requests that name neither a currency nor a market still answer in
+  dollars, from the US shops first; a perfume that only EU shops sell now has a
+  price there too, converted. Ask once more for the prices you stored.
 - **2.9.1**: the text of `error` in a refused request (400) is worded differently, and
   a refused `POST /api/match` now names the field that is wrong where it used to say
   only "Invalid input". Status codes and `code` are unchanged: branch on those, not on

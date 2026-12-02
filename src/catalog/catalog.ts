@@ -148,8 +148,12 @@ export function initCatalog(): void {
       tried_at INTEGER NOT NULL DEFAULT 0
     );
   `);
-  // What shops ask for a perfume (prices.ts): its offers, when they were read and when a
-  // reading last failed; and the exchange rates that amounts are converted with
+  // What shops ask for a perfume (prices.ts), per market: its offers, when they were on the
+  // page, when the page was last read and when a reading last failed; each size's price on
+  // the days it was read; and the exchange rates that amounts are converted with.
+  // `price_offers` is where the offers were kept before there were markets (API 2.8 and
+  // 2.9). Its rows are taken over once (prices.takeOver), and it is left as it is, so the
+  // release before this one still finds its data.
   db.exec(`
     CREATE TABLE IF NOT EXISTS price_offers (
       id INTEGER PRIMARY KEY,
@@ -157,6 +161,28 @@ export function initCatalog(): void {
       fetched_at INTEGER,
       tried_at INTEGER NOT NULL DEFAULT 0
     );
+    CREATE TABLE IF NOT EXISTS market_offers (
+      id INTEGER NOT NULL,
+      market TEXT NOT NULL,
+      offers TEXT,
+      seen_at INTEGER,
+      fetched_at INTEGER,
+      tried_at INTEGER NOT NULL DEFAULT 0,
+      failures INTEGER NOT NULL DEFAULT 0,
+      PRIMARY KEY (id, market)
+    ) WITHOUT ROWID;
+    CREATE TABLE IF NOT EXISTS price_history (
+      id INTEGER NOT NULL,
+      market TEXT NOT NULL,
+      day TEXT NOT NULL,
+      ml REAL NOT NULL,
+      price REAL NOT NULL,
+      low REAL NOT NULL,
+      high REAL NOT NULL,
+      shops INTEGER NOT NULL,
+      currency TEXT NOT NULL,
+      PRIMARY KEY (id, market, day, ml)
+    ) WITHOUT ROWID;
     CREATE TABLE IF NOT EXISTS exchange_rates (
       base TEXT PRIMARY KEY,
       day TEXT,

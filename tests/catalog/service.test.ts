@@ -976,7 +976,7 @@ describe('what a perfume costs', () => {
   beforeAll(() => { transport.noGap = true; });
   beforeEach(() => {
     asked = []; pages = {}; ratesStatus = 200; service.forgetFakePages();
-    for (const table of ['upstream_requests', 'upstream_state', 'price_offers', 'exchange_rates', 'live_queries']) mem.prepare(`DELETE FROM ${table}`).run();
+    for (const table of ['upstream_requests', 'upstream_state', 'market_offers', 'exchange_rates', 'live_queries']) mem.prepare(`DELETE FROM ${table}`).run();
     transport.get = async (url: string) => {
       asked.push(url);
       if (url.includes('ecb.europa.eu')) return { status: ratesStatus, body: ratesFile, redirect: '' };
@@ -1023,7 +1023,7 @@ describe('what a perfume costs', () => {
     for (let i = 0; i < 12; i++) fill.run('first', now());
     expect(await service.prices(id, {})).toMatchObject({ complete: false, prices: { estimate: null } });
     expect(asked).toHaveLength(0);
-    expect(priceBook.held(id)).toBeNull();
+    expect(priceBook.held(id, 'us')).toBeNull();
     mem.prepare('DELETE FROM upstream_requests').run();
     expect(await service.prices(id, {})).toMatchObject({ complete: true, prices: { estimate: { ml: 100 } } });
   });
@@ -1040,7 +1040,7 @@ describe('what a perfume costs', () => {
     // On a shelf it is "no price", not "still to be read" for ever
     const other = catalog.insertFromSearch({ name: 'Nowhere Sold Either', brand: 'Maison Unlisted', year: 2021, gender: null });
     expect(await service.pricesOf([{ id: other }])).toMatchObject([{ id: other, pending: true }]);
-    await until(() => !!priceBook.held(other));
+    await until(() => !!priceBook.held(other, 'us'));
     const [again] = await service.pricesOf([{ id: other }]);
     expect(again).toMatchObject({ id: other, estimate: null });
     expect(again.pending).toBeUndefined();
@@ -1050,10 +1050,13 @@ describe('what a perfume costs', () => {
     const foreign = () => offersPage(...['sephora.com', 'jomashop.com', 'macys.com', 'fragrancex.com'].map((shop) => offer(shop, '99.00', '100 ml', 'chanel-bleu-de-chanel-edp')));
     const id = entry('Marked');
     pages['Dior/Marked'] = [foreign(), foreign()];
-    expect(await service.prices(id, {})).toMatchObject({ complete: true, prices: { estimate: null, sizes: [] } });
+    // Not "no shop offers it": the reading failed, and is worth another try in six hours
+    const marked = await service.prices(id, {});
+    expect(marked).toMatchObject({ complete: false, prices: { estimate: null, sizes: [] } });
+    expect(marked.retryAfter).toBeGreaterThan(6 * 3600 - 10);
     expect(offersAsked()).toHaveLength(2);
-    expect(priceBook.held(id)).toMatchObject({ offers: null });
-    // ...and the page is left alone for a while
+    expect(priceBook.held(id, 'us')).toMatchObject({ offers: null, failures: 1 });
+    // ...and the page is left alone until then
     await service.prices(id, {});
     expect(offersAsked()).toHaveLength(2);
 
@@ -1067,23 +1070,40 @@ describe('what a perfume costs', () => {
   it('is not asked for again and again when the page is not an offers page', async () => {
     const id = entry('Changed');
     pages['Dior/Changed'] = '<html><body>Something else</body></html>';
-    expect(await service.prices(id, {})).toMatchObject({ complete: true, prices: { estimate: null } });
+    expect(await service.prices(id, {})).toMatchObject({ complete: false, prices: { estimate: null } });
     await service.prices(id, {});
     expect(offersAsked()).toHaveLength(1);
     // Six hours on it is tried again
-    mem.prepare('UPDATE price_offers SET tried_at = ? WHERE id = ?').run(now() - 7 * 3600, id);
+    mem.prepare('UPDATE market_offers SET tried_at = ? WHERE id = ?').run(now() - 7 * 3600, id);
     pages['Dior/Changed'] = offered('Changed');
-    expect((await service.prices(id, {})).prices.estimate).toMatchObject({ price: 127.75 });
+    expect(await service.prices(id, {})).toMatchObject({ complete: true, prices: { estimate: { price: 127.75 } } });
+  });
+
+  it('is "no price" for good once the page has failed three times running, and still tried again', async () => {
+    const id = entry('Broken');
+    pages['Dior/Broken'] = '<html><body>Something else</body></html>';
+    const later = () => mem.prepare('UPDATE market_offers SET tried_at = ? WHERE id = ?').run(now() - 7 * 3600, id);
+    expect(await service.prices(id, {})).toMatchObject({ complete: false });
+    later();
+    expect(await service.prices(id, {})).toMatchObject({ complete: false });
+    later();
+    expect(await service.prices(id, {})).toMatchObject({ complete: true, prices: { estimate: null } });
+    expect(offersAsked()).toHaveLength(3);
+    // On a shelf it is "no price" then, not "still to be read" for ever
+    expect((await service.pricesOf([{ id }]))[0].pending).toBeUndefined();
+    later();
+    pages['Dior/Broken'] = offered('Broken');
+    expect(await service.prices(id, {})).toMatchObject({ complete: true, prices: { estimate: { price: 127.75 } } });
   });
 
   it('is answered at once from offers a week old, which are read again behind the answer', async () => {
     const id = entry('Aged');
     pages['Dior/Aged'] = offered('Aged');
     await service.prices(id, {});
-    mem.prepare('UPDATE price_offers SET fetched_at = ? WHERE id = ?').run(now() - 8 * 86400, id);
+    mem.prepare('UPDATE market_offers SET fetched_at = ? WHERE id = ?').run(now() - 8 * 86400, id);
     pages['Dior/Aged'] = offersPage(offer('sephora.com', '150.00', '100 ml', 'dior-aged-edt'));
     expect((await service.prices(id, {})).prices.estimate).toMatchObject({ price: 127.75 });
-    await until(() => priceBook.held(id).due === false);
+    await until(() => priceBook.held(id, 'us').due === false);
     expect(offersAsked()).toHaveLength(2);
     expect(await service.prices(id, {})).toMatchObject({ complete: true, prices: { estimate: { price: 150, shops: 1 } } });
     expect(offersAsked()).toHaveLength(2);
@@ -1098,7 +1118,7 @@ describe('what a perfume costs', () => {
     // In the order given, the unknown id left out; nothing was waited for
     expect(shelf).toMatchObject([{ id: known, estimate: { ml: 30, price: 75 } }, { id: fresh, estimate: null, pending: true }]);
     expect(shelf[0].pending).toBeUndefined();
-    await until(() => !!priceBook.held(fresh)?.offers);
+    await until(() => !!priceBook.held(fresh, 'us')?.offers);
     expect(await service.pricesOf([{ id: fresh }])).toEqual([expect.objectContaining({ id: fresh, estimate: expect.objectContaining({ ml: 50, price: 200 }) })]);
     expect(offersAsked()).toHaveLength(2);
   });
@@ -1154,7 +1174,7 @@ describe('what a perfume costs', () => {
       await expect(service.detail(marked, 'https://h')).rejects.toMatchObject({ statusCode: 503 });
       expect(await service.prices(id, {})).toMatchObject({ complete: false, prices: { estimate: null } });
       expect(offersAsked()).toHaveLength(0);
-      expect(priceBook.held(id)).toBeNull();
+      expect(priceBook.held(id, 'us')).toBeNull();
     } finally {
       second.detailFor = realDetailFor;
       service.forgetFakePages();

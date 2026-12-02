@@ -8,6 +8,7 @@ import { sendSuccess, sendError } from '../../utils/apiResponse';
 import { positiveIntParam } from '../validation/zodHelpers';
 import * as service from '../../catalog/service';
 import { parseVariant, variantKey } from '../../catalog/imageVariant';
+import { MARKETS, Market } from '../../catalog/markets';
 import { sizeInText } from '../../catalog/prices';
 import * as stats from '../../catalog/stats';
 
@@ -127,6 +128,8 @@ const PRICES_RETRY_SECONDS = 60;
 
 const millilitres = (value: unknown) => (typeof value === 'number' && value >= 0.5 && value <= 2000 ? value : null);
 const currencyCode = z.string().trim().regex(/^[A-Za-z]{3}$/, 'a three-letter currency code, e.g. EUR').transform((v) => v.toUpperCase());
+/** Whose shops to ask first: one of the markets (catalog/markets.ts) */
+const marketCode = z.string().trim().toLowerCase().pipe(z.enum(MARKETS as [Market, ...Market[]], `market must be one of ${MARKETS.join(', ')}`));
 
 const pricesQuery = z.object({
   ml: z.string().optional().transform((value) => {
@@ -136,13 +139,14 @@ const pricesQuery = z.object({
     return ml;
   }),
   currency: currencyCode.optional(),
+  market: marketCode.optional(),
 });
 
 /** GET /api/perfumes/:id/prices?ml=100&currency=EUR: what shops ask for it, per bottle size */
 router.get('/perfumes/:id/prices', validate({ params: z.object({ id: positiveIntParam('id') }), query: pricesQuery }), asyncHandler(async (req: Request, res: Response) => {
-  const { ml, currency } = req.query as unknown as { ml?: number; currency?: string };
-  const { prices, complete } = await service.prices(Number(req.params.id), { ml, currency });
-  return sendSuccess(res, prices, 200, complete ? {} : { incomplete: true, retryAfter: PRICE_RETRY_SECONDS });
+  const { ml, currency, market } = req.query as unknown as { ml?: number; currency?: string; market?: Market };
+  const { prices, complete, retryAfter } = await service.prices(Number(req.params.id), { ml, currency, market });
+  return sendSuccess(res, prices, 200, complete ? {} : { incomplete: true, retryAfter: Math.max(PRICE_RETRY_SECONDS, retryAfter ?? 0) });
 }));
 
 const pricesBody = z.object({
@@ -151,6 +155,7 @@ const pricesBody = z.object({
     ml: z.number().min(0.5).max(2000).optional(),
   })).min(1).max(50),
   currency: currencyCode.optional(),
+  market: marketCode.optional(),
 });
 
 /**
@@ -158,9 +163,9 @@ const pricesBody = z.object({
  * a whole shelf in one call (up to 50), answered from what is stored.
  */
 router.post('/prices', validate({ body: pricesBody }), asyncHandler(async (req: Request, res: Response) => {
-  const { items, currency } = req.body as z.infer<typeof pricesBody>;
-  const found = await service.pricesOf(items, currency);
-  return sendSuccess(res, found, 200, found.some((p) => p.pending) ? { incomplete: true, retryAfter: PRICES_RETRY_SECONDS } : {});
+  const { items, currency, market } = req.body as z.infer<typeof pricesBody>;
+  const { prices: found, retryAfter } = await service.shelf(items, currency, market);
+  return sendSuccess(res, found, 200, found.some((p) => p.pending) ? { incomplete: true, retryAfter: Math.max(PRICES_RETRY_SECONDS, retryAfter ?? 0) } : {});
 }));
 
 /** GET /api/brands/:name?page=1 */
