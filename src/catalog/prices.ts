@@ -240,7 +240,7 @@ export function ownOffers(offers: Offer[], sold: Sold): Offer[] {
   const telling = name.filter((part) => part.length >= 3 && !house.includes(part) && !isVariantWord(part));
   const naming = read.filter((words) => telling.some((part) => words.includes(part)));
   const needed = name.filter((part) => otherProduct(part) === 'perhaps' && naming.filter((words) => words.includes(part)).length * 2 > naming.length);
-  return offers.filter((_, i) => {
+  const keep = offers.map((_, i) => {
     const words = pages[i];
     if (!words) return !otherThroughout;
     const says = strength(words.join(' '));
@@ -252,6 +252,19 @@ export function ownOffers(offers: Offer[], sold: Sold): Offer[] {
       return kind === 'other' || (kind === 'perhaps' && read.some((page) => !page.includes(word)));
     });
   });
+  // One shop, one size, several prices: when some of those pages name every word and
+  // number of the perfume's name, the others are another product (jomashop's "Hersh
+  // Lahab" at 56.99 beside "Hersh 2" at 80.74). When the pages cannot tell, all stay and
+  // the shop's prices for that size do not count (perShop).
+  const whole = name.filter((part) => !house.includes(part) && !isVariantWord(part));
+  const groups = new Map<string, number[]>();
+  offers.forEach((offer, i) => { if (keep[i]) groups.set(`${offer.shop} ${offer.ml}`, [...(groups.get(`${offer.shop} ${offer.ml}`) ?? []), i]); });
+  for (const members of groups.values()) {
+    if (new Set(members.map((i) => offers[i].price)).size < 2) continue;
+    const named = members.filter((i) => whole.every((part) => pages[i]?.includes(part)));
+    if (named.length > 0) for (const i of members) keep[i] = named.includes(i);
+  }
+  return offers.filter((_, i) => keep[i]);
 }
 
 // ---------- what a size costs ----------
