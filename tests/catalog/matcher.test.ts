@@ -82,6 +82,10 @@ describe('scoreCandidate', () => {
     expect(scoreCandidate('one million paco', { brand: 'Rabanne', name: '1 Million', votes: 5000 }, 'match')).toBeGreaterThan(0.55);
   });
 
+  it('keeps the score nonnegative when a label has many unexplained words', () => {
+    expect(scoreCandidate('CREED AVENTUS amber cedar rose musk jasmine citrus vanilla leather tobacco oud', aventus, 'match')).toBeGreaterThanOrEqual(0);
+  });
+
   it('gives unrelated text a low score', () => {
     expect(scoreCandidate('asdkjh qwerty', aventus, 'match')).toBeLessThan(0.3);
   });
@@ -246,3 +250,22 @@ describe('rank', () => {
   });
 });
 
+
+describe('a label that names a distinct edition', () => {
+  const profumo = { brand: 'Giorgio Armani', name: 'Armani Code Profumo', votes: 1087 };
+  const code = [
+    { brand: 'Giorgio Armani', name: 'Armani Code (2004)', variant: 'Eau de Toilette', votes: 1715 },
+    { brand: 'Giorgio Armani', name: 'Armani Code (2021)', variant: 'Eau de Parfum', votes: 651 },
+    { brand: 'Giorgio Armani', name: 'Armani Code (2024)', variant: 'Eau de Parfum', votes: 524 },
+    profumo,
+  ];
+
+  it.each([
+    'Armani Code Profumo 110 ml edp',
+    'Giorgio Armani Armani Code Profumo 110 ml edp',
+    'GIORGIO ARMANI Code Homme Profumo - Eau de Parfum 110 ml',
+    'Giorgio Armani Code Profumo',
+  ])('ranks the named edition first for %s', text => {
+    expect(rank(text, code, 'match', 1)[0].row).toBe(profumo);
+  });
+});
