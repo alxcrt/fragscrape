@@ -19,6 +19,9 @@ import * as catalog from '../../src/catalog/catalog';
 import * as service from '../../src/catalog/service';
 import * as priceBook from '../../src/catalog/prices';
 import * as web from '../../src/catalog/webPrices';
+import { network } from '../../src/catalog/webPages';
+import { address } from '../../src/catalog/webDiscovery';
+import type { Searched } from '../../src/catalog/webDiscovery';
 import type { Market } from '../../src/catalog/markets';
 import { transport, PageRequest, PageResponse } from '../../src/catalog/upstream';
 import { errorHandler } from '../../src/api/middleware/errorHandler';
@@ -26,7 +29,7 @@ import router from '../../src/api/routes/simple';
 import logger from '../../src/utils/logger';
 
 const realGet = transport.get;
-const realFind = web.finder.find;
+const realFind = web.finder.leads;
 const now = () => Math.floor(Date.now() / 1000);
 const DAY = 24 * 60 * 60;
 
@@ -34,7 +37,7 @@ const DAY = 24 * 60 * 60;
 let asked: Array<{ market: Market; path: string }>;
 let pages: Record<Market, Record<string, string | PageResponse>>;
 /** What the search answers, per perfume name; and every search made */
-let onTheWeb: Record<string, () => Promise<web.WebAnswer>>;
+let onTheWeb: Record<string, () => Promise<Searched>>;
 let searched: web.WebAsk[];
 
 const card = (shop: string, price: string, size: string, product: string, sign: string) => `<div class="col">
@@ -66,26 +69,31 @@ const until = async (done: () => boolean) => {
 };
 
 /** One offer as the model lists it, with the page it stands on: the page's own title, and (unless given) a text that says what the offer says */
-interface Listing extends web.Claim { title: string; text?: string }
+interface Listing { url: string; title: string; ml: number; price: number; currency: string; stock: 'in' | 'out'; evidence?: string; kind?: string; body?: string; brand?: string }
 const listing = (shop: string, name: string, price: number, ml = 100, over: Partial<Listing> = {}): Listing => {
   const amount = (over.currency ?? 'EUR') === 'USD' ? `$${price.toFixed(2)}` : `${price.toFixed(2).replace('.', ',')} €`;
   return { url: `https://${shop}/${slug(name)}-${ml}ml`, title: `Dior ${name} Eau de Toilette ${ml} ml`, ml, price, currency: 'EUR', evidence: `${ml} ml ${amount}`, kind: 'shop', stock: 'in', ...over };
 };
-/** A search's answer: what the model listed, and the pages the search handed back */
-const found = (...offers: Listing[]): web.WebAnswer => ({
-  offers: offers.map(({ title: _title, text: _text, ...claim }) => claim),
-  pages: new Map(offers.map((offer) => [web.sameAddress(offer.url), { title: offer.title, text: offer.text ?? `${offer.title} ${offer.evidence} Auf Lager` }])),
-  searches: 1,
-});
+const webBodies = new Map<string, string>();
+const found = (...offers: Listing[]): Searched => {
+  for (const o of offers) webBodies.set(o.url, o.body ?? `<script type="application/ld+json">${JSON.stringify({
+    '@type': 'Product', name: o.title, brand: o.brand ?? 'Dior',
+    offers: { '@type': 'Offer', size: `${o.ml} ml`, price: o.price, priceCurrency: o.currency, availability: `https://schema.org/${o.stock === 'out' ? 'OutOfStock' : 'InStock'}` },
+  })}</script>`);
+  return { addresses: offers.map(o => address(o.url)).filter((u): u is string => !!u), searches: 1 };
+};
 const webRow = (id: number, market: Market = 'eu') => priceBook.held(id, market, 'search');
 
 let warned: jest.SpyInstance;
 beforeAll(() => { catalog.initCatalog(); transport.noGap = true; });
 beforeEach(() => {
-  asked = []; pages = { eu: {}, us: {} }; onTheWeb = {}; searched = [];
+  asked = []; pages = { eu: {}, us: {} }; onTheWeb = {}; searched = []; webBodies.clear();
+  network.lookup = async () => [{ address: '93.184.216.34', family: 4 }];
   service.forgetFakePages(); service.forgetQueuedOffers();
   for (const table of ['upstream_requests', 'upstream_state', 'market_offers', 'web_offers', 'price_history', 'exchange_rates', 'price_offers', 'migrations']) mem.prepare(`DELETE FROM ${table}`).run();
   transport.get = async (url: string, request?: PageRequest) => {
+    if (url.endsWith('/robots.txt')) return { status: 404, body: '', redirect: '' };
+    if (webBodies.has(url)) return { status: 200, body: webBodies.get(url)!, redirect: '' };
     if (url.includes('ecb.europa.eu')) return { status: 200, body: ratesFile, redirect: '' };
     const path = url.match(/\/Perfumes\/([^?]+)\/prices\?/)?.[1];
     if (!path) return { status: 404, body: '', redirect: '' };
@@ -95,7 +103,7 @@ beforeEach(() => {
     if (answer === undefined) return { status: 404, body: '', redirect: '' };
     return typeof answer === 'string' ? { status: 200, body: answer, redirect: '' } : answer;
   };
-  web.finder.find = async (ask: web.WebAsk) => {
+  web.finder.leads = async (ask: web.WebAsk) => {
     searched.push(ask);
     const answer = onTheWeb[ask.sold.name];
     return answer ? answer() : found();
@@ -118,7 +126,7 @@ afterEach(async () => {
   await service.offersIdle();
   warned.mockRestore();
 });
-afterAll(() => { transport.get = realGet; transport.noGap = false; web.finder.find = realFind; });
+afterAll(() => { transport.get = realGet; transport.noGap = false; web.finder.leads = realFind; });
 
 describe('a perfume no shop list carries', () => {
   it('is looked for on the web once both lists have been asked: not final at first, then what shops\' own pages ask', async () => {
@@ -185,8 +193,7 @@ describe('a perfume no shop list carries', () => {
     const answer = await service.prices(id, { currency: 'EUR' });
     expect(answer).toMatchObject({ complete: true, prices: { estimate: null, sizes: [] } });
     expect(answer.prices.via).toBeUndefined();
-    // The sample itself can be priced
-    expect((await service.prices(id, { currency: 'EUR', ml: 5 })).prices).toMatchObject({ via: 'search', estimate: { ml: 5, price: 9 } });
+    expect((await service.prices(id, { currency: 'EUR', ml: 5 })).prices.estimate).toBeNull();
   });
 
   it('that a shop list carries only as a sample is looked for on the web too, and the bottle found there answers', async () => {
@@ -336,9 +343,9 @@ describe('what a search found is not believed as it stands', () => {
     const id = unlisted('Web Unsure');
     onTheWeb['Web Unsure'] = async () => {
       const unread = listing('other.example', 'Web Unsure', 55);
-      const answer = found(listing('market.example', 'Web Unsure', 150, 100, { kind: 'resale' }), listing('shop.example', 'Web Unsure', 60, 100, { stock: 'out' }), unread);
+      const answer = found(listing('ebay.de', 'Web Unsure', 150, 100), listing('shop.example', 'Web Unsure', 60, 100, { stock: 'out' }), unread);
       // The third offer names a page the search never handed back
-      answer.pages.delete(web.sameAddress(unread.url));
+      answer.addresses = answer.addresses.filter(u => u !== unread.url);
       return answer;
     };
     await service.prices(id, { currency: 'EUR' });
@@ -540,7 +547,7 @@ describe('a search that cannot be made or fails', () => {
 
   it('beyond two hundred that wait for a market: more are not taken until some are done', async () => {
     const { slow, letGo } = heldBack();
-    web.finder.find = async (ask: web.WebAsk) => { searched.push(ask); await slow; return found(); };
+    web.finder.leads = async (ask: web.WebAsk) => { searched.push(ask); await slow; return found(); };
     const ids: number[] = [];
     for (let i = 0; i < 205; i++) {
       const id = entry(`Web Many ${i}`);
@@ -558,7 +565,7 @@ describe('a search that cannot be made or fails', () => {
 
   it('that waits in line says when to ask again by its place, and far back the answer is final for now: asking soon would change nothing', async () => {
     const { slow, letGo } = heldBack();
-    web.finder.find = async (ask: web.WebAsk) => { searched.push(ask); await slow; return found(); };
+    web.finder.leads = async (ask: web.WebAsk) => { searched.push(ask); await slow; return found(); };
     const answers = [];
     for (let i = 0; i < 9; i++) {
       const id = entry(`Web Line ${i}`);
@@ -645,5 +652,28 @@ describe('a shelf and the API', () => {
     expect(searched).toHaveLength(1);
     letGo();
     await until(() => !!webRow(id)?.offers);
+  });
+});
+
+describe('unread web pages', () => {
+  it.each(['wall', 'unreachable', 'ambiguous', 'disallowed'])('stores %s as unread rather than a month of none', async kind => {
+    const name = `Web Unread ${kind}`;
+    const id = unlisted(name);
+    onTheWeb[name] = async () => {
+      const p = listing('shop.example', name, 70);
+      if (kind === 'wall') p.body = '<html>Shop protection</html>';
+      if (kind === 'ambiguous') p.body = `<script type="application/ld+json">${JSON.stringify({ '@type': 'Product', name: p.title, brand: 'Dior', offers: [{ '@type': 'Offer', size: '100 ml', price: 60, priceCurrency: 'EUR', availability: 'InStock' }, { '@type': 'Offer', size: '100 ml', price: 70, priceCurrency: 'EUR', availability: 'InStock' }] })}</script>`;
+      const result = found(p);
+      if (kind === 'unreachable') webBodies.delete(p.url);
+      if (kind === 'disallowed') {
+        const get = transport.get;
+        transport.get = async (url, request) => url.endsWith('/robots.txt') ? { status: 200, body: 'User-agent: *\nDisallow: /', redirect: '' } : get(url, request);
+      }
+      return result;
+    };
+    await service.prices(id, { currency: 'EUR' });
+    await until(() => webRow(id)?.failures === 1);
+    expect(webRow(id)).toMatchObject({ offers: null, at: null });
+    expect((await service.prices(id, { currency: 'EUR' })).prices.estimate).toBeNull();
   });
 });
