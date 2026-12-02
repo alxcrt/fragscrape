@@ -1,6 +1,30 @@
 import * as cheerio from 'cheerio';
 import logger from '../utils/logger';
 
+interface Ratings {
+  scent?: number;
+  longevity?: number;
+  sillage?: number;
+  bottle?: number;
+  priceValue?: number;
+  totalRatings?: number;
+  longevityRatingCount?: number;
+  sillageRatingCount?: number;
+  bottleRatingCount?: number;
+  priceValueRatingCount?: number;
+}
+
+interface CommunityStats {
+  reviewCount?: number;
+  statementCount?: number;
+  photoCount?: number;
+}
+
+interface Ranking {
+  rank?: number;
+  rankCategory?: string;
+}
+
 /**
  * Extracts structured data from Parfumo HTML pages
  */
@@ -8,11 +32,8 @@ export class HtmlExtractor {
   /**
    * Extract text from a selector
    */
-  extractText($: cheerio.CheerioAPI | cheerio.Cheerio<any>, selector: string): string {
-    const elem = typeof ($ as any).find === 'function' && !('root' in $)
-      ? ($ as cheerio.Cheerio<any>).find(selector)
-      : ($ as cheerio.CheerioAPI)(selector);
-    return elem.first().text().trim();
+  extractText($: cheerio.CheerioAPI, selector: string): string {
+    return $(selector).first().text().trim();
   }
 
   extractName($: cheerio.CheerioAPI): string | null {
@@ -392,19 +413,8 @@ export class HtmlExtractor {
   /**
    * Extract all ratings from the page
    */
-  extractAllRatings($: cheerio.CheerioAPI): {
-    scent?: number;
-    longevity?: number;
-    sillage?: number;
-    bottle?: number;
-    priceValue?: number;
-    totalRatings?: number;
-    longevityRatingCount?: number;
-    sillageRatingCount?: number;
-    bottleRatingCount?: number;
-    priceValueRatingCount?: number;
-  } {
-    const ratings: any = {};
+  extractAllRatings($: cheerio.CheerioAPI): Ratings {
+    const ratings: Ratings = {};
 
     // Extract main scent rating using structured data
     // If multiple ratings exist (product variants), select the one with highest vote count (main product)
@@ -504,12 +514,8 @@ export class HtmlExtractor {
   /**
    * Extract community statistics
    */
-  extractCommunityStats($: cheerio.CheerioAPI): {
-    reviewCount?: number;
-    statementCount?: number;
-    photoCount?: number;
-  } {
-    const stats: any = {};
+  extractCommunityStats($: cheerio.CheerioAPI): CommunityStats {
+    const stats: CommunityStats = {};
 
     const reviewText = $('body').text();
 
@@ -535,11 +541,8 @@ export class HtmlExtractor {
   /**
    * Extract ranking information
    */
-  extractRanking($: cheerio.CheerioAPI): {
-    rank?: number;
-    rankCategory?: string;
-  } {
-    const ranking: any = {};
+  extractRanking($: cheerio.CheerioAPI): Ranking {
+    const ranking: Ranking = {};
 
     const rankText = $('body').text();
     const rankMatch = rankText.match(/Ranked\s+#?(\d+)\s+in\s+([^\n.]+)/i);

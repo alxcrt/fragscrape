@@ -15,15 +15,19 @@ import * as catalog from '../../src/catalog/catalog';
 import { transport } from '../../src/catalog/upstream';
 import { errorHandler } from '../../src/api/middleware/errorHandler';
 import router from '../../src/api/routes/simple';
+import type { ApiResponse } from '../../src/types';
 
 let server: http.Server;
 let base: string;
 const realGet = transport.get;
 
-const get = async (text: string) => (await (await fetch(`${base}/api/match?text=${encodeURIComponent(text)}`)).json() as Record<string, any>).data;
-const post = async (body: unknown) => (await (await fetch(`${base}/api/match`, {
+/** What these tests read of an answer; `text` comes with each answer of a shelf */
+interface Answer { text?: string; match: { name: string; brand: string } | null; ml: number | null }
+
+const get = async (text: string) => (await (await fetch(`${base}/api/match?text=${encodeURIComponent(text)}`)).json() as ApiResponse<Answer>).data!;
+const post = async <T = Answer>(body: unknown) => (await (await fetch(`${base}/api/match`, {
   method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body),
-})).json() as Record<string, any>).data;
+})).json() as ApiResponse<T>).data!;
 
 beforeAll(async () => {
   catalog.initCatalog();
@@ -61,7 +65,7 @@ describe('the bottle size in a matched text', () => {
   it('is not asked of a request that is refused, which says what is wrong with it', async () => {
     const refused = async (body: unknown) => await (await fetch(`${base}/api/match`, {
       method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body),
-    })).json() as Record<string, any>;
+    })).json() as ApiResponse<null>;
     // One text or several: the fault named is that of the form sent, not "the other form's field is missing"
     expect(await refused({ text: 'Creed Aventus', limit: 1.5 })).toMatchObject({ success: false, code: 'invalid_request', error: expect.stringMatching(/^limit: /) });
     expect(await refused({ texts: Array(21).fill('Creed Aventus') })).toMatchObject({ success: false, code: 'invalid_request', error: expect.stringMatching(/^texts: /) });
@@ -69,8 +73,8 @@ describe('the bottle size in a matched text', () => {
   });
 
   it('is read for each text of a shelf', async () => {
-    const shelf = await post({ texts: ['Creed Aventus 100 ml', 'Creed Aventus', 'Creed Aventus set 100 ml + 10 ml'] });
-    expect(shelf.map((r: Record<string, any>) => [r.text, r.match?.name, r.ml])).toEqual([
+    const shelf = await post<Answer[]>({ texts: ['Creed Aventus 100 ml', 'Creed Aventus', 'Creed Aventus set 100 ml + 10 ml'] });
+    expect(shelf.map((r) => [r.text, r.match?.name, r.ml])).toEqual([
       ['Creed Aventus 100 ml', 'Aventus', 100],
       ['Creed Aventus', 'Aventus', null],
       ['Creed Aventus set 100 ml + 10 ml', 'Aventus', null],
