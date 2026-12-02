@@ -1,0 +1,22 @@
+[
+  { "brand": "Giorgio Armani", "name": "Armani Code Profumo", "variant": null },
+  { "brand": "Yves Saint Laurent", "name": "La Nuit de L'Homme Bleu Électrique", "variant": null },
+  { "brand": "Zara", "name": "N°06 Elegantly Tokyo", "variant": null },
+  { "brand": "Lush", "name": "Chelsea Morning", "variant": "Perfume" },
+  { "brand": "Maison Alhambra", "name": "Gray Ash", "variant": null },
+  { "brand": "Maison Francis Kurkdjian", "name": "APOM Homme", "variant": null },
+  { "brand": "Chanel", "name": "Bleu de Chanel", "variant": "Eau de Parfum" },
+  { "brand": "Chanel", "name": "Bleu de Chanel", "variant": "Eau de Toilette" },
+  { "brand": "Ahmed Al Maghribi", "name": "Oud & Roses", "variant": "Eau de Parfum" },
+  { "brand": "French Avenue", "name": "Shadow", "variant": null },
+  { "brand": "Essential Parfums", "name": "Bois Impérial", "variant": "Eau de Parfum", "known": { "10": 24, "100": 94 } },
+  { "brand": "Bon Parfumeur", "name": "403 Myrrh Shadow", "variant": null, "known": { "100": 175 } },
+  { "brand": "Mancera", "name": "Cedrat Boise", "variant": null, "known": { "60": 87, "120": 139 } },
+  { "brand": "Jean Paul Gaultier", "name": "Le Mâle Elixir", "variant": null, "known": { "75": 64.24, "125": 94.34, "200": 148.31 } },
+  { "brand": "Parfums de Marly", "name": "Layton", "variant": null, "known": { "75": 225, "125": 290, "200": 390 } },
+  { "brand": "Xerjoff", "name": "Naxos", "variant": null, "known": { "100": 245 } },
+  { "brand": "Lattafa", "name": "Khamrah", "variant": null, "known": { "100": 32.01 } },
+  { "brand": "Diptyque", "name": "Orphéon", "variant": "Eau de Parfum", "known": { "75": 180 } },
+  { "brand": "Dior", "name": "Sauvage", "variant": "Eau de Toilette", "known": { "60": 67.99, "100": 96, "200": 153.99 } },
+  { "brand": "Creed", "name": "Aventus", "variant": null, "known": { "100": 330 } }
+]

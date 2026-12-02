@@ -65,14 +65,17 @@ const until = async (done: () => boolean) => {
   expect(done()).toBe(true);
 };
 
-/** One offer as the search model lists it, on a shop's own page for the perfume */
-const listing = (shop: string, name: string, price: number, ml = 100, over: Partial<web.Found> = {}): web.Found => ({
-  url: `https://${shop}/${slug(name)}-${ml}ml`, title: `Dior ${name} Eau de Toilette ${ml} ml`, ml, price, currency: 'EUR', kind: 'shop', stock: 'in', ...over,
-});
-/** A search's answer in which every page says what its offer says */
-const found = (...offers: web.Found[]): web.WebAnswer => ({
-  offers,
-  pages: new Map(offers.map((offer) => [offer.url, `${offer.title} ${offer.currency === 'USD' ? `$${offer.price.toFixed(2)}` : `${offer.price.toFixed(2).replace('.', ',')} €`} Auf Lager`])),
+/** One offer as the model lists it, with the page it stands on: the page's own title, and (unless given) a text that says what the offer says */
+interface Listing extends web.Claim { title: string; text?: string }
+const listing = (shop: string, name: string, price: number, ml = 100, over: Partial<Listing> = {}): Listing => {
+  const amount = (over.currency ?? 'EUR') === 'USD' ? `$${price.toFixed(2)}` : `${price.toFixed(2).replace('.', ',')} €`;
+  return { url: `https://${shop}/${slug(name)}-${ml}ml`, title: `Dior ${name} Eau de Toilette ${ml} ml`, ml, price, currency: 'EUR', evidence: `${ml} ml ${amount}`, kind: 'shop', stock: 'in', ...over };
+};
+/** A search's answer: what the model listed, and the pages the search handed back */
+const found = (...offers: Listing[]): web.WebAnswer => ({
+  offers: offers.map(({ title: _title, text: _text, ...claim }) => claim),
+  pages: new Map(offers.map((offer) => [web.sameAddress(offer.url), { title: offer.title, text: offer.text ?? `${offer.title} ${offer.evidence} Auf Lager` }])),
+  searches: 1,
 });
 const webRow = (id: number, market: Market = 'eu') => priceBook.held(id, market, 'search');
 
@@ -193,6 +196,29 @@ describe('a perfume no shop list carries', () => {
     expect(await service.prices(id, { currency: 'EUR' })).toMatchObject({ complete: true, prices: { via: 'search', listed: true, estimate: { price: 70 } } });
     await until(() => searched.length === 2 && !!webRow(id)?.fresh);
     expect(await service.prices(id, { currency: 'EUR' })).toMatchObject({ complete: true, prices: { via: 'search', listed: false, estimate: { price: 70 } } });
+    // Another month on (the offers were last seen two months ago) it finds nothing again: twice running, and what it once found is let go
+    mem.prepare('UPDATE web_offers SET fetched_at = ?, seen_at = ? WHERE id = ?').run(now() - 31 * DAY, now() - 62 * DAY, id);
+    mem.prepare('UPDATE market_offers SET fetched_at = ? WHERE id = ?').run(now(), id);
+    await service.prices(id, { currency: 'EUR' });
+    await until(() => searched.length === 3 && !!webRow(id)?.fresh);
+    expect(webRow(id)!.offers).toEqual([]);
+    const gone = await service.prices(id, { currency: 'EUR' });
+    expect(gone).toMatchObject({ complete: true, prices: { estimate: null } });
+    expect(gone.prices.via).toBeUndefined();
+  });
+
+  it('keeps answering with what a search found while the shop lists are being read again', async () => {
+    const id = unlisted('Web While Lists');
+    onTheWeb['Web While Lists'] = async () => found(listing('shop.example', 'Web While Lists', 70));
+    await service.prices(id, { currency: 'EUR' });
+    await until(() => !!webRow(id)?.offers);
+    // Eight days on both lists are due again: read as background work by a shelf, and not final meanwhile
+    mem.prepare('UPDATE market_offers SET fetched_at = ? WHERE id = ?').run(now() - 8 * DAY, id);
+    const shelf = await service.shelf([{ id }], 'EUR');
+    expect(shelf.prices[0]).toMatchObject({ pending: true, market: 'eu', via: 'search', estimate: { price: 70 } });
+    // No second search was made for it: a list may yet give the price, and what was found is a week old
+    await until(() => !!priceBook.held(id, 'eu')?.fresh);
+    expect(searched).toHaveLength(1);
   });
 });
 
@@ -264,9 +290,12 @@ describe('what a search found is not believed as it stands', () => {
   it('a page for another perfume of the same house, one the catalog knows, is not kept, though nothing in its words is odd', async () => {
     const id = unlisted('Web Alpha');
     entry('Web Beta');
+    // One whose name holds this perfume's whole name, and no word for an edition: only the catalog can tell it is another
+    entry('Web Alpha Noir');
     onTheWeb['Web Alpha'] = async () => found(
       listing('shop-a.example', 'Web Alpha', 60),
       listing('shop-b.example', 'Web Alpha', 20, 100, { title: 'Dior Web Beta Eau de Toilette 100 ml' }),
+      listing('shop-c.example', 'Web Alpha', 75, 100, { title: 'Dior Web Alpha Noir Eau de Toilette 100 ml' }),
     );
     await service.prices(id, { currency: 'EUR' });
     await until(() => !!webRow(id)?.offers);
@@ -274,13 +303,14 @@ describe('what a search found is not believed as it stands', () => {
   });
 
   it('a page that names nothing but the house is not the perfume, also when the house has only this one', async () => {
-    // The only perfume the catalog knows of its house: the matcher puts it first for the house's name alone
-    const id = catalog.upsertItem({ path: 'Solitaire_Maison/Only_One', mediaKey: null, image: null, name: 'Only One', brand: 'Solitaire Maison', variant: null, year: 2020, gender: 'unisex', rating: 8, votes: 100 });
-    pages.eu['Solitaire_Maison/Only_One'] = offersPage();
-    pages.us['Solitaire_Maison/Only_One'] = offersPage();
-    onTheWeb['Only One'] = async () => found(
-      { url: 'https://shop-a.example/solitaire-maison', title: 'Solitaire Maison Eau de Parfum 100 ml', ml: 100, price: 44, currency: 'EUR', kind: 'shop', stock: 'in' },
-      { url: 'https://shop-b.example/solitaire-maison-only-one', title: 'Solitaire Maison Only One Eau de Parfum 100 ml', ml: 100, price: 48, currency: 'EUR', kind: 'shop', stock: 'in' },
+    // The only perfume the catalog knows of its house: the matcher puts it first for the house's name alone.
+    // Its name is one short word, which a title need not carry to be looked at: only the matcher can say no here
+    const id = catalog.upsertItem({ path: 'Solitaire_Maison/Up', mediaKey: null, image: null, name: 'Up', brand: 'Solitaire Maison', variant: null, year: 2020, gender: 'unisex', rating: 8, votes: 100 });
+    pages.eu['Solitaire_Maison/Up'] = offersPage();
+    pages.us['Solitaire_Maison/Up'] = offersPage();
+    onTheWeb['Up'] = async () => found(
+      { url: 'https://shop-a.example/solitaire-maison', title: 'Solitaire Maison Eau de Parfum 100 ml', ml: 100, price: 44, currency: 'EUR', evidence: '100 ml 44,00 €', kind: 'shop', stock: 'in' },
+      { url: 'https://shop-b.example/solitaire-maison-up', title: 'Solitaire Maison Up Eau de Parfum 100 ml', ml: 100, price: 48, currency: 'EUR', evidence: '100 ml 48,00 €', kind: 'shop', stock: 'in' },
     );
     await service.prices(id, { currency: 'EUR' });
     await until(() => !!webRow(id)?.offers);
@@ -293,7 +323,7 @@ describe('what a search found is not believed as it stands', () => {
       const unread = listing('other.example', 'Web Unsure', 55);
       const answer = found(listing('market.example', 'Web Unsure', 150, 100, { kind: 'resale' }), listing('shop.example', 'Web Unsure', 60, 100, { stock: 'out' }), unread);
       // The third offer names a page the search never handed back
-      answer.pages.delete(unread.url);
+      answer.pages.delete(web.sameAddress(unread.url));
       return answer;
     };
     await service.prices(id, { currency: 'EUR' });
@@ -304,31 +334,100 @@ describe('what a search found is not believed as it stands', () => {
 });
 
 describe('a search that cannot be made or fails', () => {
-  it('for a reason of its own: tried again a day on, then two; after three failures the answer is final without a price', async () => {
+  it('for a reason of its own: "no price" stands meanwhile, and it is tried again a day on, then two, then four', async () => {
     const id = unlisted('Web Failing');
     onTheWeb['Web Failing'] = async () => { throw Object.assign(new Error('No object generated: response did not match schema.'), { name: 'AI_NoObjectGeneratedError' }); };
-    await service.prices(id, { currency: 'EUR' });
+    // While the search is under way the answer is not final
+    expect(await service.prices(id, { currency: 'EUR' })).toMatchObject({ complete: false, retryAfter: 45 });
     await until(() => webRow(id)?.failures === 1);
     expect(warned.mock.calls[0][0]).toMatch(/web search for the eu price of perfume \d+ failed: AI_NoObjectGeneratedError: No object generated/);
+    // It failed: nobody is kept waiting a day for it. The answer is final, and no search is made before its time
     const first = await service.prices(id, { currency: 'EUR' });
-    expect(first.complete).toBe(false);
-    expect(first.retryAfter).toBeGreaterThan(DAY - 10);
-    expect(first.retryAfter).toBeLessThanOrEqual(DAY);
+    expect(first).toMatchObject({ complete: true, prices: { estimate: null } });
+    expect(first.retryAfter).toBeUndefined();
+    expect(webRow(id)!.retryIn).toBeGreaterThan(DAY - 10);
+    expect(service.offersQueued()).toBe(0);
     expect(searched).toHaveLength(1);
-    // A day on it is tried again, and fails: two days until the next
+    // A day on it is tried again when the price is asked for (not final while it runs), and fails: two days until the next
     mem.prepare('UPDATE web_offers SET tried_at = ? WHERE id = ?').run(now() - DAY - 1, id);
-    await service.prices(id, { currency: 'EUR' });
+    expect(await service.prices(id, { currency: 'EUR' })).toMatchObject({ complete: false, retryAfter: 45 });
     await until(() => webRow(id)?.failures === 2);
-    const second = await service.prices(id, { currency: 'EUR' });
-    expect(second.complete).toBe(false);
-    expect(second.retryAfter).toBeGreaterThan(2 * DAY - 10);
-    // Two days on, the third failure: no price, for good (it is still tried again, four days on)
+    expect(await service.prices(id, { currency: 'EUR' })).toMatchObject({ complete: true });
+    expect(webRow(id)!.retryIn).toBeGreaterThan(2 * DAY - 10);
+    // Two days on, the third failure: four days until the next
     mem.prepare('UPDATE web_offers SET tried_at = ? WHERE id = ?').run(now() - 2 * DAY - 1, id);
     await service.prices(id, { currency: 'EUR' });
     await until(() => webRow(id)?.failures === 3);
     expect(await service.prices(id, { currency: 'EUR' })).toMatchObject({ complete: true, prices: { estimate: null } });
     expect(webRow(id)!.retryIn).toBeGreaterThan(4 * DAY - 10);
     expect(searched).toHaveLength(3);
+    // ...and one that works at last gives the price
+    onTheWeb['Web Failing'] = async () => found(listing('shop.example', 'Web Failing', 70));
+    mem.prepare('UPDATE web_offers SET tried_at = ? WHERE id = ?').run(now() - 4 * DAY - 1, id);
+    await service.prices(id, { currency: 'EUR' });
+    await until(() => !!webRow(id)?.offers?.length);
+    expect((await service.prices(id, { currency: 'EUR' })).prices).toMatchObject({ via: 'search', estimate: { price: 70 } });
+  });
+
+  it('whose tool says it failed, or in which the model never searched, is never stored as "the web has none"', async () => {
+    const toolDown = unlisted('Web Tool Down'), unsearched = unlisted('Web Unsearched');
+    onTheWeb['Web Tool Down'] = async () => { throw new web.SearchFailed('rate_limit', 429); };
+    onTheWeb['Web Unsearched'] = async () => { throw new Error('the model answered without searching'); };
+    // The model's own failure is that one search's: remembered as failed, never as "none"
+    await service.prices(unsearched, { currency: 'EUR' });
+    await until(() => webRow(unsearched)?.failures === 1);
+    expect(webRow(unsearched)).toMatchObject({ offers: null, failures: 1 });
+    // The tool's failure rests every search: nothing at all is stored for the perfume
+    await service.prices(toolDown, { currency: 'EUR' });
+    await until(() => service.priceSearch() === 'resting');
+    expect(webRow(toolDown)).toBeNull();
+    expect(searched.map((ask) => ask.sold.name)).toEqual(['Web Unsearched', 'Web Tool Down']);
+  });
+
+  it('while every search rests for hours: "no price" stands, the perfume stays queued, and it is searched for when the rest is over', async () => {
+    jest.useFakeTimers({ doNotFake: ['nextTick', 'setImmediate', 'queueMicrotask'] });
+    try {
+      const id = unlisted('Web Long Rest');
+      onTheWeb['Web Long Rest'] = async () => found(listing('shop.example', 'Web Long Rest', 70));
+      priceBook.store(id, [], 'eu');
+      priceBook.store(id, [], 'us');
+      // The gateway has refused for the third time running: forty minutes of rest
+      mem.prepare("INSERT OR REPLACE INTO upstream_state (key, value) VALUES ('price-search:paused_until', ?)").run(String(Date.now() + 40 * 60 * 1000));
+      const answer = await service.prices(id, { currency: 'EUR' });
+      expect(answer).toMatchObject({ complete: true, prices: { estimate: null } });
+      expect(answer.retryAfter).toBeUndefined();
+      expect(service.offersQueued()).toBe(1);
+      await jest.advanceTimersByTimeAsync(39 * 60 * 1000);
+      expect(searched).toEqual([]);
+      await jest.advanceTimersByTimeAsync(2 * 60 * 1000);
+      expect(searched).toHaveLength(1);
+      expect((await service.prices(id, { currency: 'EUR' })).prices).toMatchObject({ via: 'search', estimate: { price: 70 } });
+    } finally {
+      jest.useRealTimers();
+    }
+  });
+
+  it('that waits its turn is not made when a shop list has come to carry the perfume meanwhile', async () => {
+    jest.useFakeTimers({ doNotFake: ['nextTick', 'setImmediate', 'queueMicrotask'] });
+    try {
+      const id = unlisted('Web Then Listed');
+      priceBook.store(id, [], 'eu');
+      priceBook.store(id, [], 'us');
+      // The budget of ten minutes is used up: the search waits
+      const fill = mem.prepare('INSERT INTO upstream_requests (source, at) VALUES (?, ?)');
+      for (let i = 0; i < 6; i++) fill.run('price-search', now() - 9 * 60);
+      await service.prices(id, { currency: 'EUR' });
+      await jest.advanceTimersByTimeAsync(0);
+      expect(service.offersQueued()).toBe(1);
+      // Meanwhile the US shops' list has it
+      priceBook.store(id, [{ shop: 'sephora.com', ml: 100, price: 135, currency: 'USD', link: null }], 'us');
+      await jest.advanceTimersByTimeAsync(2 * 60 * 1000);
+      expect(service.offersQueued()).toBe(0);
+      expect(searched).toEqual([]);
+      expect(webRow(id)).toBeNull();
+    } finally {
+      jest.useRealTimers();
+    }
   });
 
   it('because the search is refused: nothing is counted against the perfume, the answer says when to ask again, and the search is made by itself once the rest is over', async () => {

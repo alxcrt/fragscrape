@@ -275,8 +275,14 @@ export interface Sold { house: string; name: string; version?: string | null }
  * by others (Ultra Mâle). Their "intense" offers are left out too: the same wording is far
  * more often another perfume ("Y Eau de Parfum Intense" beside "Y"), a wrong product in
  * the price is worse than a shop less, and nothing on the page tells the two apart.
+ *
+ * With `alone`, each offer is judged by itself, as one found by a web search has to be:
+ * such offers were not filed under the perfume by anyone, so what the other pages say
+ * proves nothing. A word for another edition or form that is not in the perfume's own
+ * name is then another product, and an edition word of the perfume's name has to be
+ * there, whatever the other offers carry.
  */
-export function ownOffers(offers: Offer[], sold: Sold): Offer[] {
+export function ownOffers(offers: Offer[], sold: Sold, alone = false): Offer[] {
   const house = tokenize(sold.house);
   const name = tokenize(`${sold.name} ${sold.version ?? ''}`);
   const own = (word: string) => [...house, ...name].some((part) => part === word || part === `${word}s`);
@@ -290,7 +296,7 @@ export function ownOffers(offers: Offer[], sold: Sold): Offer[] {
   // word for a version), and the edition words of that name that most of them carry
   const telling = name.filter((part) => part.length >= 3 && !house.includes(part) && !isVariantWord(part));
   const naming = read.filter((words) => telling.some((part) => words.includes(part)));
-  const needed = name.filter((part) => otherProduct(part) === 'perhaps' && naming.filter((words) => words.includes(part)).length * 2 > naming.length);
+  const needed = name.filter((part) => otherProduct(part) === 'perhaps' && (alone || naming.filter((words) => words.includes(part)).length * 2 > naming.length));
   return offers.filter((_, i) => {
     const words = pages[i];
     if (!words) return !otherThroughout;
@@ -300,7 +306,7 @@ export function ownOffers(offers: Offer[], sold: Sold): Offer[] {
     return !words.some((word) => {
       if (own(word)) return false;
       const kind = otherProduct(word);
-      return kind === 'other' || (kind === 'perhaps' && read.some((page) => !page.includes(word)));
+      return kind === 'other' || (kind === 'perhaps' && (alone || read.some((page) => !page.includes(word))));
     });
   });
 }
@@ -507,16 +513,23 @@ interface Kept {
   retry: (failures: number) => number;
   /** Whether each reading's prices go into the price history */
   history: boolean;
+  /**
+   * Whether the last offers seen are let go when a second reading running finds none.
+   * A shop list's last offers stay for good (a perfume no longer made keeps the price it
+   * was last sold for). What a search found is noisier, and has no list behind it that
+   * someone keeps: twice nothing, and it is gone.
+   */
+  forgets: boolean;
 }
 
 /** A shop list is read again after a week, and a failed reading tried again after six hours */
 const OFFERS_FRESH = 7 * DAY;
 const KEPT: Record<Via, Kept> = {
-  list: { table: 'market_offers', fresh: OFFERS_FRESH, retry: () => 6 * HOUR, history: true },
+  list: { table: 'market_offers', fresh: OFFERS_FRESH, retry: () => 6 * HOUR, history: true, forgets: false },
   // A search costs money, and what it finds changes slowly: asked again after a month. One
   // that failed is tried again a day on, then two, four: a perfume the search always
   // fails on costs one search a month in the end, not one a day.
-  search: { table: 'web_offers', fresh: 30 * DAY, retry: (failures) => Math.min(DAY * 2 ** Math.max(failures - 1, 0), 30 * DAY), history: false },
+  search: { table: 'web_offers', fresh: 30 * DAY, retry: (failures) => Math.min(DAY * 2 ** Math.max(failures - 1, 0), 30 * DAY), history: false, forgets: true },
 };
 
 export interface Held {
@@ -590,10 +603,14 @@ export function store(id: number, offers: Offer[], market: Market, via: Via = 'l
   const kept = KEPT[via];
   const at = now();
   if (offers.length === 0) {
+    // The reading before this one found none either when the offers were last seen before
+    // it was made: `seen_at` earlier than `fetched_at`
     db.prepare(`
       INSERT INTO ${kept.table} (id, market, offers, fetched_at) VALUES (?, ?, '[]', ?)
-      ON CONFLICT(id, market) DO UPDATE SET offers = COALESCE(NULLIF(offers, '[]'), '[]'), fetched_at = excluded.fetched_at, failures = 0
-    `).run(id, market, at);
+      ON CONFLICT(id, market) DO UPDATE SET
+        offers = CASE WHEN ? AND seen_at IS NOT NULL AND seen_at < fetched_at THEN '[]' ELSE COALESCE(NULLIF(offers, '[]'), '[]') END,
+        fetched_at = excluded.fetched_at, failures = 0
+    `).run(id, market, at, kept.forgets ? 1 : 0);
     return;
   }
   db.prepare(`

@@ -45,7 +45,7 @@ Settings (environment variables):
 | `BG_MODEL_DIR` / `BG_MODEL_THREADS` | Model folder and CPU threads for background removal | `/app/models` / `2` (`4` in `compose.yaml`) |
 | `OFFERS_HOME_MARKET` | The market whose shops this server is shown when it asks for prices by itself: `us` or `eu`. It depends on where the server stands | `us` |
 | `OFFERS_EU_PROXY`, `OFFERS_US_PROXY` | An HTTP proxy in another market (`http://host:port`) that its shops' prices are asked through, so that they are known beside the home market's. It carries the connection only (CONNECT to the one host); requests through it have their own, slower pace, and a proxy that cannot be reached is tried again by itself. Not for the home market | none: the home market only |
-| `AI_GATEWAY_API_KEY` | A key for the Vercel AI Gateway. With it, a perfume no shop list carries is looked for on the web (one search with a small model, one to two cents, at most 60 a day), and offers that hold on the shop's own page are its prices (`via: "search"`). For the running service only: keep it out of the image build | none: no such search |
+| `AI_GATEWAY_API_KEY` | A key for the Vercel AI Gateway. With it, a perfume no shop list carries is looked for on the web (one search with a small model, one to two cents each as measured, at most 60 a day), and offers that hold against the page the search hands back are its prices (`via: "search"`). For the running service only: keep it out of the image build | none: no such search |
 | `PRICE_SEARCH_MODEL` | The gateway model that reads the search results, as `provider/model` | `google/gemini-3.7-flash` |
 | `SECOND_SOURCE` | `false` turns off the second data source: the background cross-check (links, details, photo upgrades) and the lookup of new perfumes by name; stored data keeps being served | on |
 | `NAME_SEARCH` | `false` turns off only the lookup of new perfumes by name at the second source | on |
@@ -247,10 +247,11 @@ results to the browser. Never ship the API key in client-side code. Images under
   sizes they do sell (measured on real offers: half of such estimates were within 15%
   of the real price, four in five within 35%). Show every price as "about".
 - `estimate` is `null` when no shop of either market offers the perfume, and a search
-  of the web (below) finds no shop that does: show no money figure for it. Of 91
-  perfumes on real shelves, 83 had a price from the shop lists (2 December 2026); the
-  ones without are no longer made, or sold only in their house's own shops. A
-  collection total can say "9 of 10 bottles priced".
+  of the web (below) finds no shop that does: show no money figure for it. Of 112
+  perfumes whose price was asked for, 102 had one from the shop lists (2 December
+  2026); the ones without are no longer made, sold only in their house's own shops,
+  or of a house the lists do not carry. A collection total can say "9 of 10 bottles
+  priced".
 - **Two markets.** Prices are those of one market's shops: **`eu`**, German and other EU
   online shops (euros, VAT included, up to 18 shops for a perfume), or **`us`**, US
   online shops (dollars, before sales tax). The market follows the currency you ask
@@ -264,20 +265,26 @@ results to the browser. Never ship the API key in client-side code. Images under
   `incomplete` until it is back, which is tried by itself). Prices already stored are
   answered regardless. `priceQueue` is how many readings wait.
 - **A perfume no shop list carries** is looked for on the web: shops' own pages for
-  it, found by a search made as from the market's country, with the price read from
-  the page. Such an answer says `via: "search"`; every other says `via: "list"`. What a
-  search finds is checked before it counts: the price and the size have to stand on
-  the shop's own page, the page has to name this perfume and no other, it must not say
-  "out of stock", and it has to be a shop's page or the house's own, never a
-  marketplace or resale listing. Expect few shops, often one, and a number that is
-  less sure than a list's; show it as "about", like every price. A perfume a list
-  gives a price for is never searched for.
-- A search takes up to half a minute and is never waited for. The first answer for
-  such a perfume is `incomplete` with a `retryAfter` of 45 seconds (a minute for a
-  shelf); the next has the price, or says for good that there is none. What was found
-  is kept for a month. `priceSearch` in `/health` says whether searches can be made
-  just now (`open` or `resting`); it is absent where none are set up, and a perfume
-  without a list price is then simply without a price.
+  it, found by a search made as from the market's country. Such an answer says
+  `via: "search"`; every other says `via: "list"`. What a search finds is checked
+  against the text the search hands back for the page before it counts: the size and
+  its price have to stand there together (not a price per 100 ml, a crossed-out or a
+  shipping price), the page's own title has to name this perfume and no other edition
+  of it, the page must not say that the bottle cannot be had, and it has to be a
+  shop's page or the house's own, never a marketplace, a price comparison or a resale
+  listing. Expect few shops, often one, and a number that is less sure than a list's;
+  show it as "about", like every price. A perfume a list gives a price for is never
+  searched for.
+- A search is never waited for. It took 7 to 32 seconds when tried, and at most six
+  are made in ten minutes, so a shelf of such perfumes fills over a while. The first
+  answer is `incomplete` with a `retryAfter` (45 seconds, or the time until the next
+  search can be made, up to ten minutes): ask again, and again if it is still
+  `incomplete`. When a search cannot be made for longer than that, or has failed, the
+  answer is the final "no price" for now, and the price is there once the search was
+  made (a failed one is tried again a day on). What was found is kept for a month.
+  `priceSearch` in `/health` says whether searches can be made just now (`open` or
+  `resting`); it is absent where none are set up, and a perfume without a list price
+  is then simply without a price.
 - The two are never mixed in one figure, and a converted price of one is not the price
   in the other. Measured on 64 bottle sizes of 28 perfumes sold in both: the US price
   is between 0.54 and 2.18 times the EU price. Designer perfumes cost far more in the
@@ -357,9 +364,9 @@ need updating for each release. A breaking change would bump the major version
 - **2.11.0**: a perfume no shop list carries is looked for on the web (section 7), and
   gets a price where a shop's own page shows one. New in a prices answer: `via`
   (`list` or `search`: how the prices were found). For such a perfume the first answer
-  is now `incomplete` while the search runs, where it was a final "no price"; ask
-  again after `retryAfter`. `priceSearch` in `/health`. A perfume a shop list gives a
-  price for answers exactly as before.
+  is now `incomplete` while a search can be made within minutes, where it was a final
+  "no price"; ask again after `retryAfter`. `priceSearch` in `/health`. For a perfume a
+  shop list gives a price for, nothing changes but the added `via: "list"`.
 - **2.10.1**: answers are unchanged. A reading of shop prices that waits in the
   background and fails for a reason of its own no longer holds up the readings
   behind it.

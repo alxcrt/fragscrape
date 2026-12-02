@@ -24,7 +24,9 @@
     "dev": "tsx watch src/index.ts",
     "build": "tsc",
     "start": "node dist/index.js",
-    "test": "jest",
+    "typecheck": "tsc --noEmit -p . && tsc -p tsconfig.test.json",
+    "test": "tsc -p tsconfig.test.json && jest && npm run -s test:adapter",
+    "test:adapter": "npm run -s build && node --test \"tests/adapter/*.test.cjs\"",
     "lint": "eslint . --ext .ts",
     "format": "prettier --write \"src/**/*.ts\"",
     "prepublishOnly": "npm run build && npm test"

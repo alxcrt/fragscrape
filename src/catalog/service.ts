@@ -740,11 +740,21 @@ async function searchOffers(row: CatalogRow, market: Market): Promise<void> {
 }
 
 /**
+ * Whether a perfume's price is still to be looked for on the web: no list gives a price
+ * for its usual bottle. A search may wait for hours behind its budget, and a list may
+ * come to carry the perfume meanwhile: then the money is not spent. (That no search of
+ * the last month is stored is seen to before a search is queued, and a perfume waits in
+ * the queue once: nothing else stores one meanwhile.)
+ */
+function toSearch(id: number): boolean {
+  return !openMarkets().some((listed) => priceBook.givesPrice(priceBook.held(id, listed), undefined));
+}
+
+/**
  * Perfumes whose prices are to be looked for on the web, as background work: never while
- * a caller waits (a search takes up to half a minute). What cannot be searched now (the
- * budget used up, the search resting) stays queued for the next look, a minute on. Only
- * this queue makes searches, one at a time, and a perfume waits in it once: what it
- * holds is still to be searched for.
+ * a caller waits (a search takes up to a minute and a half). What cannot be searched now
+ * (the budget used up, the search resting) stays queued for the next look, a minute on.
+ * Only this queue makes searches, one at a time.
  */
 const searchQueue = new ReadingQueue<Market>(MARKETS, {
   what: 'web prices',
@@ -752,12 +762,19 @@ const searchQueue = new ReadingQueue<Market>(MARKETS, {
   retryMs: 60 * 1000,
   read: async (id, market) => {
     const row = catalog.getById(id);
-    if (row) await searchOffers(row, market);
+    if (row && toSearch(id)) await searchOffers(row, market);
   },
   halts: catalog.databaseBusy,
 });
-/** A search that was just queued is worth asking about again this many seconds on: one takes 7 to 32 */
+/** A search that was just queued is worth asking about again this many seconds on: one took 7 to 32 when tried */
 const SEARCH_SOON = 45;
+/**
+ * A search that can be made within this many seconds is worth an answer that is not
+ * final. One that cannot (it failed and is tried again a day on, or every search rests
+ * for hours) is made when its time comes, and "no price" stands until then: no caller is
+ * kept waiting on a search that may not come.
+ */
+const SEARCH_PATIENCE = 10 * 60;
 
 export interface PriceOptions {
   /** The bottle size the estimate is for; the usual bottle when left out */
@@ -831,19 +848,24 @@ export async function prices(id: number, options: PriceOptions, wait = true): Pr
       lastSeen ??= { market, stored };
     }
   }
-  // No shop list gives a price, and each has been asked: shops' own pages are looked for
-  // on the web (webPrices.ts), for the market asked first. A search is never waited for;
-  // until it has been made (or has failed three times running) the answer is not final.
+  // No shop list gives a price: what a web search found for the market asked first
+  // answers (webPrices.ts), also while a list is being read again.
   let searched: Pick | null = null;
-  if (!toCome && !listed && !lastSeen && webPrices.open()) {
+  if (!listed && !lastSeen && webPrices.open()) {
     const market = order[0];
     const found = priceBook.held(id, market, 'search');
-    if (!found || found.due) searchQueue.add(id, market);
-    if (!priceBook.settled(found)) {
-      toCome = true;
-      retryAfter = Math.max(found?.retryIn ?? 0, webPrices.waitFor()) || SEARCH_SOON;
-    }
     if (found?.offers?.length && priceBook.givesPrice(found, options.ml)) searched = { market, stored: found };
+    // A search is made only once every list has been asked (it costs money, and a list
+    // may yet give the price), and it is never waited for. While one can be made within
+    // minutes, the answer is not final.
+    if (!toCome) {
+      if (!found || found.due) searchQueue.add(id, market);
+      const wait = Math.max(found?.retryIn ?? 0, webPrices.waitFor());
+      if (!priceBook.settled(found) && wait <= SEARCH_PATIENCE) {
+        toCome = true;
+        retryAfter = wait || SEARCH_SOON;
+      }
+    }
   }
   const from = listed ?? lastSeen ?? searched ?? withoutPrice;
   const stored = from?.stored ?? null;

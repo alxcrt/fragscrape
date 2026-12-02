@@ -1,0 +1,161 @@
+/**
+ * The call to the gateway, through the real AI SDK, with the network stood in for.
+ *
+ * The SDK's packages are ES modules, which the jest suite does not load; so this runs
+ * with Node's own test runner against the built service (`npm run test:adapter`). It
+ * needs no key and makes no request: `finder.fetch` answers in the gateway's place, in
+ * the shapes the SDK's gateway provider reads (a language model's answer: its content
+ * parts, why it finished, what it used).
+ */
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const os = require('node:os');
+const path = require('node:path');
+
+const KEY = 'contract-test-key-0123456789abcdefghij';
+const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'fragscrape-adapter-'));
+Object.assign(process.env, { AI_GATEWAY_API_KEY: KEY, PRICE_SEARCH_MODEL: 'google/gemini-3.7-flash', DATABASE_PATH: path.join(dir, 'test.db'), NODE_ENV: 'test', LOG_LEVEL: 'error' });
+
+const dist = path.join(__dirname, '..', '..', 'dist');
+const database = require(path.join(dist, 'database', 'database.js')).default;
+const catalog = require(path.join(dist, 'catalog', 'catalog.js'));
+const web = require(path.join(dist, 'catalog', 'webPrices.js'));
+const { SourceBusyError } = require(path.join(dist, 'catalog', 'upstream.js'));
+const logger = require(path.join(dist, 'utils', 'logger.js')).default;
+
+const sold = { house: 'Maison Alhambra', name: 'Gray Ash', version: null };
+const usage = { inputTokens: { total: 1200, noCache: 1200, cacheRead: 0, cacheWrite: 0 }, outputTokens: { total: 80, text: 80, reasoning: 0 } };
+const stop = { unified: 'stop', raw: 'stop' };
+const json = (body, status = 200) => new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json' } });
+/** The model called the search (the gateway ran it), and what came back */
+const searched = (n, output) => [
+  { type: 'tool-call', toolCallId: `call-${n}`, toolName: 'search', input: JSON.stringify({ query: `Maison Alhambra Gray Ash ${n}` }), providerExecuted: true },
+  { type: 'tool-result', toolCallId: `call-${n}`, toolName: 'search', result: output, providerExecuted: true },
+];
+const pageOf = (shop, text) => ({ id: `search-${shop}`, results: [{ title: 'Maison Alhambra Gray Ash Eau de Parfum 100 ml', url: `https://www.${shop}/gray-ash/`, snippet: text, lastUpdated: '2026-11-20' }] });
+const listed = (offers) => ({ type: 'text', text: JSON.stringify({ offers }) });
+const offer = (shop, price) => ({ url: `https://www.${shop}/gray-ash/`, ml: 100, price, currency: 'EUR', evidence: `100 ml ${String(price).replace('.', ',')} €`, kind: 'shop', stock: 'in' });
+
+/** Every request the service sent, and the stand-in that answers them */
+let sent = [];
+const answering = (reply) => {
+  sent = [];
+  web.finder.fetch = async (url, init) => {
+    sent.push({ url: String(url), headers: Object.fromEntries(new Headers(init.headers).entries()), body: JSON.parse(init.body) });
+    return reply(sent.length);
+  };
+};
+const failure = async (work) => { try { await work(); } catch (err) { return err; } return null; };
+const warnings = [];
+const realWarn = logger.warn.bind(logger);
+
+test.before(async () => {
+  await database.initialize();
+  catalog.initCatalog();
+  logger.warn = (message) => { warnings.push(String(message)); return logger; };
+});
+test.beforeEach(() => {
+  for (const table of ['upstream_requests', 'upstream_state']) catalog.rawDb().prepare(`DELETE FROM ${table}`).run();
+  warnings.length = 0;
+});
+test.after(() => {
+  logger.warn = realWarn;
+  web.finder.fetch = undefined;
+  database.close?.();
+  fs.rmSync(dir, { recursive: true, force: true });
+});
+
+test('one search is one request: the model named, the search tool set for the market\'s country, the question, and a list asked for', async () => {
+  answering(() => json({ content: [...searched(1, pageOf('shop.example', '100 ml 20,29 € Auf Lager')), listed([offer('shop.example', 20.29)])], finishReason: stop, usage, warnings: [] }));
+  const answer = await web.finder.find({ sold, market: 'eu' });
+  assert.equal(sent.length, 1);
+  const [request] = sent;
+  assert.match(request.url, /^https:\/\/ai-gateway\.vercel\.sh\/v\d+\/ai\/language-model$/);
+  assert.equal(request.headers.authorization, `Bearer ${KEY}`);
+  assert.equal(request.headers['ai-language-model-id'], 'google/gemini-3.7-flash');
+  assert.deepEqual(request.body.tools, [{ type: 'provider', name: 'search', id: 'gateway.perplexity_search', args: { maxResults: 10, country: 'DE', maxTokensPerPage: 1500 } }]);
+  const asked = request.body.prompt.map((message) => message.content.map((part) => part.text).join('')).join('\n');
+  assert.match(asked, /Find what online shops in the European Union charge today for a new bottle of the perfume "Maison Alhambra Gray Ash"/);
+  assert.equal(request.body.responseFormat.type, 'json');
+  assert.deepEqual(Object.keys(request.body.responseFormat.schema.properties.offers.items.properties).sort(), ['currency', 'evidence', 'kind', 'ml', 'price', 'stock', 'url']);
+  // What comes back: the model's list as it is, the pages under their addresses, and what it cost
+  assert.deepEqual(answer.offers, [offer('shop.example', 20.29)]);
+  assert.deepEqual([...answer.pages], [['shop.example/gray-ash', { title: 'Maison Alhambra Gray Ash Eau de Parfum 100 ml', text: '100 ml 20,29 € Auf Lager', updated: '2026-11-20' }]]);
+  assert.equal(answer.searches, 1);
+  assert.equal(answer.tokens, 1280);
+  // ...and it holds as an offer
+  assert.deepEqual(web.verified(answer, sold, 'eu', () => true).map((kept) => [kept.shop, kept.ml, kept.price]), [['shop.example', 100, 20.29]]);
+});
+
+test('for the US market the search is made as from the United States', async () => {
+  answering(() => json({ content: [...searched(1, { id: 's', results: [] }), listed([])], finishReason: stop, usage, warnings: [] }));
+  const answer = await web.finder.find({ sold, market: 'us' });
+  assert.equal(sent[0].body.tools[0].args.country, 'US');
+  assert.match(JSON.stringify(sent[0].body.prompt), /online shops in the United States/);
+  // A search that found no page is an answer: nothing on the web
+  assert.equal(answer.searches, 1);
+  assert.equal(answer.pages.size, 0);
+  assert.deepEqual(answer.offers, []);
+});
+
+test('several searches in one answer are read together', async () => {
+  answering(() => json({ content: [...searched(1, pageOf('shop-a.example', '100 ml 20,29 €')), ...searched(2, pageOf('shop-b.example', '100 ml 22,00 €')), listed([offer('shop-a.example', 20.29), offer('shop-b.example', 22)])], finishReason: stop, usage, warnings: [] }));
+  const answer = await web.finder.find({ sold, market: 'eu' });
+  assert.equal(answer.searches, 2);
+  assert.deepEqual([...answer.pages.keys()], ['shop-a.example/gray-ash', 'shop-b.example/gray-ash']);
+  assert.equal(sent.length, 1);
+});
+
+test('a search tool that reports a failure is a failure, though the model answers with an empty list: every search rests', async () => {
+  answering(() => json({ content: [...searched(1, { error: 'rate_limit', statusCode: 429, message: 'slow down' }), listed([])], finishReason: stop, usage, warnings: [] }));
+  const raw = await failure(() => web.finder.find({ sold, market: 'eu' }));
+  assert.equal(raw.name, 'SearchFailed');
+  assert.equal(raw.kind, 'rate_limit');
+  // Through the paced search: nothing is handed on as "none"
+  const paced = await failure(() => web.find({ sold, market: 'eu' }));
+  assert.ok(paced instanceof SourceBusyError);
+  assert.ok(web.waitFor() > 9 * 60);
+});
+
+test('an answer from memory, without a search, is that search\'s own failure', async () => {
+  answering(() => json({ content: [listed([offer('shop.example', 20.29)])], finishReason: stop, usage, warnings: [] }));
+  const err = await failure(() => web.find({ sold, market: 'eu' }));
+  assert.equal(err.message, 'the model answered without searching');
+  assert.equal(web.waitFor(), 0);
+});
+
+test('an answer that is no list is that search\'s own failure', async () => {
+  answering(() => json({ content: [...searched(1, pageOf('shop.example', '100 ml 20,29 €')), { type: 'text', text: 'I could not find any offers.' }], finishReason: stop, usage, warnings: [] }));
+  const err = await failure(() => web.find({ sold, market: 'eu' }));
+  assert.match(err.name, /NoObjectGenerated|NoOutputGenerated/);
+  assert.equal(web.waitFor(), 0);
+  // ...and so is a search the gateway handed back unfinished
+  answering(() => json({ content: searched(1, pageOf('shop.example', '100 ml 20,29 €')), finishReason: { unified: 'tool-calls', raw: 'tool_calls' }, usage, warnings: [] }));
+  const unfinished = await failure(() => web.find({ sold, market: 'eu' }));
+  assert.match(unfinished.name, /NoObjectGenerated|NoOutputGenerated/);
+  assert.equal(sent.length, 1);
+});
+
+for (const [name, reply] of [
+  ['no credit (402)', () => json({ error: { message: 'Insufficient credit', type: 'insufficient_funds' } }, 402)],
+  ['too many requests (429)', () => json({ error: { message: 'slow down', type: 'rate_limit_exceeded' } }, 429)],
+  ['the gateway\'s own failure (503)', () => json({ error: { message: 'upstream down', type: 'internal_server_error' } }, 503)],
+  ['a key it does not accept (401)', () => json({ error: { message: 'Invalid API key', type: 'authentication_error' } }, 401)],
+  ['not reaching it', () => { throw Object.assign(new TypeError('fetch failed'), { cause: Object.assign(new Error('connect ECONNREFUSED 192.0.2.1:443'), { code: 'ECONNREFUSED' }) }); }],
+]) {
+  test(`the gateway refusing or failing rests every search, after one request and no second try: ${name}`, async () => {
+    answering(reply);
+    const err = await failure(() => web.find({ sold, market: 'eu' }));
+    assert.ok(err instanceof SourceBusyError, `${name}: ${err && err.name}`);
+    assert.equal(sent.length, 1);
+    assert.ok(web.waitFor() > 9 * 60);
+    // Said once in the log, without the key
+    assert.equal(warnings.length, 1);
+    assert.match(warnings[0], /The price search cannot be asked \(.*\); none for 10 min/);
+    assert.ok(!warnings[0].includes(KEY));
+    // While it rests nothing is sent
+    await failure(() => web.find({ sold, market: 'eu' }));
+    assert.equal(sent.length, 1);
+  });
+}

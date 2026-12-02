@@ -681,6 +681,23 @@ describe('offers found by a web search', () => {
     expect(held(2, 'eu', 'search')).toMatchObject({ fresh: false, due: true });
   });
 
+  it('are the last ones seen after one search that finds nothing, and are let go after a second running; a shop list\'s stay', () => {
+    store(4, web, 'eu', 'search');
+    const seen = now() - 40 * DAY;
+    mem.prepare('UPDATE web_offers SET seen_at = ?, fetched_at = ? WHERE id = 4').run(seen, seen);
+    store(4, [], 'eu', 'search');
+    expect(held(4, 'eu', 'search')).toMatchObject({ offers: web, seenAt: seen, fresh: true });
+    store(4, [], 'eu', 'search');
+    expect(held(4, 'eu', 'search')).toMatchObject({ offers: [], fresh: true });
+    // Found again later: there again, seen now
+    store(4, web, 'eu', 'search');
+    expect(held(4, 'eu', 'search')!.offers).toEqual(web);
+    expect(Math.abs(held(4, 'eu', 'search')!.seenAt! - now())).toBeLessThan(5);
+    // ...and one empty search after that keeps them again: the count is of empty searches running
+    store(4, [], 'eu', 'search');
+    expect(held(4, 'eu', 'search')!.offers).toEqual(web);
+  });
+
   it('a search that failed is tried again a day on, then two, four, and never later than a month on', () => {
     const waits: number[] = [];
     for (let failed = 1; failed <= 8; failed++) {
