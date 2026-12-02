@@ -34,14 +34,17 @@ function amount(v: unknown): number | null {
   if (typeof v !== 'string') return null;
   const s = v.trim();
   // Schema prices are decimal scalars. A comma decimal is accepted, never currency prose.
-  return /^\d+(?:[.,]\d{1,2})?$/.test(s) ? Number(s.replace(',', '.')) : null;
+  if (/^\d+(?:[.,]\d{1,2})?$/.test(s)) return Number(s.replace(',', '.'));
+  if (/^\d{1,3}(?:\.\d{3})+,\d{1,2}$/.test(s)) return Number(s.replace(/\./g, '').replace(',', '.'));
+  if (/^\d{1,3}(?:,\d{3})+\.\d{1,2}$/.test(s)) return Number(s.replace(/,/g, ''));
+  return null;
 }
 function priceOf(n: Node): ProductPath['price'] {
-  if (types(n).includes('AggregateOffer')) return null;
+  if (types(n).includes('AggregateOffer') || n.referenceQuantity != null || n.eligibleQuantity != null || n.validForMemberTier != null || n.eligibleCustomerType != null) return null;
   let value = n.price, currency = n.priceCurrency;
   if (value == null) {
     const specs = array(n.priceSpecification).map(nodeOf).filter((s): s is Node => !!s)
-      .filter(s => s.referenceQuantity == null && (s.priceType == null || text(s.priceType) === 'SalePrice' || text(s.priceType) === 'https://schema.org/SalePrice' || text(s.priceType) === 'http://schema.org/SalePrice'));
+      .filter(s => s.referenceQuantity == null && s.validForMemberTier == null && s.eligibleCustomerType == null && (s.priceType == null || text(s.priceType) === 'SalePrice' || text(s.priceType) === 'https://schema.org/SalePrice' || text(s.priceType) === 'http://schema.org/SalePrice'));
     if (specs.length !== 1) return null;
     value = specs[0].price; currency = specs[0].priceCurrency ?? currency;
   }
@@ -95,8 +98,9 @@ export function readProducts(html: string): ShopProduct[] {
   $('[itemscope]').filter((_, el) => $(el).parents('[itemscope]').length === 0 || ($(el).attr('itemprop') == null && !$(el).parents('[itemscope]').toArray().some(p => ($(p).attr('itemtype') ?? '').split(/\s+/).some(t => LISTS.has(term(t)))))).slice(0, 100).each((_, el) => { roots.push(micro(el)); });
   const ids = new Map<string, Node>();
   const nodes: Node[] = [];
+  let limited = false;
   function index(v: unknown, depth = 0): void {
-    if (depth > 12 || nodes.length >= 2000) return;
+    if (depth > 12 || nodes.length >= 2000) { limited = true; return; }
     if (Array.isArray(v)) { v.forEach(x => index(x, depth + 1)); return; }
     const n = nodeOf(v);
     if (!n) return;
@@ -105,11 +109,12 @@ export function readProducts(html: string): ShopProduct[] {
     Object.values(n).forEach(x => index(x, depth + 1));
   }
   roots.forEach(r => index(r));
+  if (limited) return [];
   const resolve = (v: unknown): Node | null => {
     const n = nodeOf(v);
     return n && Object.keys(n).length === 1 && typeof n['@id'] === 'string' ? ids.get(n['@id']) ?? n : n;
   };
-  const excluded = new Set<string | Node>();
+  const excluded = new Set<unknown>();
   function mark(v: unknown, depth = 0): void {
     if (depth > 12) return;
     if (Array.isArray(v)) { v.forEach(x => mark(x, depth + 1)); return; }
@@ -117,7 +122,7 @@ export function readProducts(html: string): ShopProduct[] {
     if (!n) return;
     if (typeof n['@id'] === 'string') excluded.add(n['@id']);
     // Embedded objects keep their own identity even when they have no @id.
-    excluded.add(v as Node);
+    excluded.add(v);
     Object.values(n).forEach(x => mark(x, depth + 1));
   }
   for (const n of nodes) {
@@ -125,7 +130,7 @@ export function readProducts(html: string): ShopProduct[] {
     for (const raw of [...array(n.hasVariant), ...array(n.model)]) {
       const variant = resolve(raw);
       if (variant && Object.keys(nodeOf(raw) ?? {}).length === 1 && typeof variant['@id'] === 'string') excluded.add(variant['@id']);
-      if (raw && typeof raw === 'object') excluded.add(raw as Node);
+      if (raw && typeof raw === 'object') excluded.add(raw);
     }
   }
   const result: ShopProduct[] = [];
@@ -143,7 +148,7 @@ export function readProducts(html: string): ShopProduct[] {
       const stated = levels.map(sizeAt).find(s => s.stated);
       return path.parse({
         names: [...own, ...chain].map(p => text(p.name)).filter((v): v is string => !!v),
-        brands: [...own, ...chain].map(p => text(p.brand ?? p.manufacturer)).filter((v): v is string => !!v),
+        brands: [...own, ...chain].flatMap(p => array(p.brand ?? p.manufacturer).map(text)).filter((v): v is string => !!v),
         price: priceOf(o), size: stated?.size ?? null,
         availability: text(o.availability) ? term(text(o.availability)!) : null,
         condition: text(o.itemCondition) ? term(text(o.itemCondition)!) : null,
@@ -157,7 +162,7 @@ export function readProducts(html: string): ShopProduct[] {
     visited.add(v);
     if (Array.isArray(v)) { v.forEach(x => visit(x, depth + 1)); return; }
     const n = resolve(v);
-    if (!n || excluded.has(v as Node) || (typeof n['@id'] === 'string' && excluded.has(n['@id']))) return;
+    if (!n || excluded.has(v) || (typeof n['@id'] === 'string' && excluded.has(n['@id']))) return;
     if (types(n).some(t => LISTS.has(t))) return;
     if (types(n).some(t => PRODUCTS.has(t))) {
       result.push(product.parse({ name: text(n.name) ?? '', brand: text(n.brand ?? n.manufacturer), offers: offers(n, []) }));
@@ -188,6 +193,8 @@ export type Refusal = 'another house' | 'house not named' | 'not named first' | 
   | 'below bottle size' | 'stock unstated' | 'not orderable' | 'not new' | 'expired'
   | 'invalid expiry' | 'two prices for one size' | 'no product records';
 export interface Judgement { offers: Offer[]; refused: Refusal[]; unresolved: boolean }
+const CLOSED = new Set(['OutOfStock', 'SoldOut', 'Discontinued', 'InStoreOnly', 'Reserved', 'MadeToOrder']);
+const expiry = z.union([z.iso.date(), z.iso.datetime({ offset: true })]);
 const ORDERABLE = new Set(['InStock', 'LimitedAvailability', 'OnlineOnly', 'PreOrder', 'PreSale', 'BackOrder']);
 const compact = (s: string) => normalizeText(s).replace(/ /g, '');
 function brandSays(brand: string, ask: JudgeAsk): 'own' | 'other' | 'unknown' {
@@ -220,9 +227,10 @@ function offerRefusal(p: ProductPath, currency: string, at: number): Refusal | n
   if (p.size === null) return 'no single size';
   if (p.size < BOTTLE_ML) return 'below bottle size';
   if (!p.availability) return 'stock unstated';
-  if (!ORDERABLE.has(p.availability)) return 'not orderable';
+  if (!ORDERABLE.has(p.availability)) return CLOSED.has(p.availability) ? 'not orderable' : 'stock unstated';
   if (p.condition && p.condition !== 'NewCondition') return 'not new';
   if (p.validUntil) {
+    if (!expiry.safeParse(p.validUntil).success) return 'invalid expiry';
     const day = /^\d{4}-\d{2}-\d{2}$/.test(p.validUntil);
     const end = Date.parse(day ? `${p.validUntil}T23:59:59.999Z` : p.validUntil);
     if (!Number.isFinite(end)) return 'invalid expiry';

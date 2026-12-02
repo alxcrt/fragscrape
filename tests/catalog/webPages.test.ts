@@ -83,3 +83,17 @@ it('keeps at most three pages active and one request per host', async () => {
   await readPages(['https://a.example/1', 'https://a.example/2', 'https://b.example/1', 'https://c.example/1', 'https://d.example/1']);
   expect(most).toBeLessThanOrEqual(3);
 });
+it('separates requests by the host gap and honours a longer robots crawl delay', async () => {
+  jest.useFakeTimers(); transport.noGap = false;
+  try {
+    transport.get = async url => { calls.push(url); return url.endsWith('/robots.txt') ? response('User-agent: *\nCrawl-delay: 4') : response('ok'); };
+    const pending = readPages(['https://gap.example/a']);
+    await jest.advanceTimersByTimeAsync(0);
+    expect(calls).toEqual(['https://gap.example/robots.txt']);
+    await jest.advanceTimersByTimeAsync(3999);
+    expect(calls).toHaveLength(1);
+    await jest.advanceTimersByTimeAsync(1);
+    expect((await pending)[0].status).toBe('answered');
+    expect(calls).toHaveLength(2);
+  } finally { jest.useRealTimers(); transport.noGap = true; }
+});

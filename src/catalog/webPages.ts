@@ -19,16 +19,16 @@ privateV6.addSubnet('2001::', 23, 'ipv6');
 privateV6.addSubnet('2001:db8::', 32, 'ipv6');
 privateV6.addSubnet('2002::', 16, 'ipv6');
 const publicIP = (ip: string): boolean => isIP(ip) === 4 ? !privateV4.check(ip) : isIP(ip) === 6 && globalV6.check(ip, 'ipv6') && !privateV6.check(ip, 'ipv6');
-interface HostTurn { tail: Promise<unknown>; ended: number }
+interface HostTurn { tail: Promise<unknown>; ended: number; gap: number }
 const hosts = new Map<string, HostTurn>();
 async function request(url: string, deadline: number): Promise<PageResponse> {
   const host = new URL(url).hostname;
-  const turn = hosts.get(host) ?? { tail: Promise.resolve(), ended: 0 };
+  const turn = hosts.get(host) ?? { tail: Promise.resolve(), ended: 0, gap: GAP_MS };
   hosts.set(host, turn);
   const run = turn.tail.then(async () => {
     const pace = new Pace(`web-page:${host}`, []);
     if (pace.paused()) throw new Error('host resting');
-    const wait = transport.noGap ? 0 : turn.ended + GAP_MS - Date.now();
+    const wait = transport.noGap ? 0 : turn.ended + turn.gap - Date.now();
     if (wait > 0) {
       if (Date.now() + wait >= deadline) throw new Error('page time limit');
       await new Promise(r => setTimeout(r, wait));
@@ -90,7 +90,12 @@ async function robots(url: string, deadline: number): Promise<boolean> {
     robotLoads.set(key, pending);
     try { held = await pending; } finally { robotLoads.delete(key); }
   }
-  return held.text !== null && robotsParser(`${origin}/robots.txt`, held.text).isAllowed(url, DEFAULT_USER_AGENT) === true;
+  if (held.text === null) return false;
+  const rules = robotsParser(`${origin}/robots.txt`, held.text);
+  const delay = rules.getCrawlDelay(DEFAULT_USER_AGENT);
+  const turn = hosts.get(new URL(url).hostname);
+  if (turn) turn.gap = Math.max(GAP_MS, (delay ?? 0) * 1000);
+  return rules.isAllowed(url, DEFAULT_USER_AGENT) === true;
 }
 async function readPage(start: string): Promise<PageReading> {
   const deadline = Date.now() + 15000;

@@ -75,3 +75,20 @@ it('retains a group when an embedded variant repeats its id', () => {
   const p = product({ '@type': 'ProductGroup', '@id': '#bottle', offers: undefined, hasVariant: [product({ '@id': '#bottle', size: '100 ml', offers: offer({ priceValidUntil: '2026-12-01' }) })] });
   expect(judgeProducts(readProducts(html(p)), 'https://shop.example/sauvage', ask).refused).toContain('expired');
 });
+it.each([{ validForMemberTier: '#loyalty' }, { eligibleCustomerType: 'Member' }, { referenceQuantity: { value: 100, unitCode: 'MLT' } }])('refuses constrained prices %j', constraint => {
+  expect(judged(constraint).offers).toEqual([]);
+});
+it('does not partially read a document beyond its node bound', () => {
+  const page = { '@graph': [product(), ...Array.from({ length: 2001 }, () => ({ '@type': 'Thing' }))] };
+  expect(readProducts(html(page))).toEqual([]);
+});
+it.each(['1.029,90', '1,029.90'])('reads a grouped decimal price %s', price => {
+  expect(judged({ price }).offers[0].price).toBe(1029.9);
+});
+it('does not make a negative observation from an unsupported availability or date', () => {
+  expect(judged({ availability: 'Maybe' }).unresolved).toBe(true);
+  expect(judged({ priceValidUntil: '2027-02-31' }).unresolved).toBe(true);
+});
+it('checks each explicitly stated brand on the path', () => {
+  expect(judged({}, { brand: ['Dior', 'Chanel'] }).offers).toEqual([]);
+});

@@ -726,7 +726,8 @@ function namesIt(text: string, id: number): boolean {
 
 /**
  * Look for a perfume's prices in a market on the web (webPrices.ts) and store what holds:
- * an empty list when nothing does. Rejects only when no search can be made now, or the
+ * an empty list only after readable records were refused or no page was nominated.
+ * Unread pages count as failures. Rejects only when no search can be made now, or the
  * database cannot be written now; any other failure is remembered, and the search is
  * tried again after a day, then two, then four.
  */

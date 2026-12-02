@@ -41,7 +41,7 @@ const TOKENS_PER_PAGE = 1500;
 const STEPS = 4;
 const TIME_LIMIT_MS = 90 * 1000;
 
-const NOMINATED = z.object({ pages: z.array(z.string()) });
+const NOMINATED = z.object({ pages: z.array(z.string().describe('An exact search-result address of a shop or house product page')) });
 export const question = (sold: Sold, shops: string): string => `Find product pages where ${shops} sell a new bottle of the perfume "${[sold.house, sold.name, sold.version].filter(Boolean).join(' ')}".
 Search the web, then nominate the exact addresses of search results that are shops' or the house's own product pages, the most likely first. At most twelve pages.
 Exclude listings of many products, marketplaces, price comparisons, reviews, forums, articles, gift sets, testers, refills, samples, decants and other editions. Leave pages empty when no result is such a product page.`;
@@ -75,12 +75,7 @@ function failed(said: unknown): SearchFailed {
   return new SearchFailed(typeof given.error === 'string' ? given.error : 'unreadable', typeof given.statusCode === 'number' ? given.statusCode : null);
 }
 
-/**
- * The pages of one result of the search tool, added to `pages` under their addresses.
- * The tool answers `{ results: [{ title, url, snippet, date?, lastUpdated? }] }`, or
- * `{ error, statusCode?, message }` when it failed: that is thrown, never read as "no
- * pages".
- */
+/** Tool results establish addresses only. Titles, snippets and dates are discarded. */
 export function readResult(output: unknown, pages: Set<string>): void {
   const given = (output ?? {}) as { results?: unknown; error?: unknown };
   if (typeof given.error === 'string' || !Array.isArray(given.results)) throw failed(output);

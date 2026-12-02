@@ -69,14 +69,13 @@ const until = async (done: () => boolean) => {
   expect(done()).toBe(true);
 };
 
-/** One offer as the model lists it, with the page it stands on: the page's own title, and (unless given) a text that says what the offer says */
-interface Listing { url: string; title: string; ml: number; price: number; currency: string; stock: 'in' | 'out'; evidence?: string; kind?: string; body?: string; brand?: string }
-const listing = (shop: string, name: string, price: number, ml = 100, over: Partial<Listing> = {}): Listing => {
-  const amount = (over.currency ?? 'EUR') === 'USD' ? `$${price.toFixed(2)}` : `${price.toFixed(2).replace('.', ',')} €`;
-  return { url: `https://${shop}/${slug(name)}-${ml}ml`, title: `Dior ${name} Eau de Toilette ${ml} ml`, ml, price, currency: 'EUR', evidence: `${ml} ml ${amount}`, kind: 'shop', stock: 'in', ...over };
+/** A synthetic product page, separate from the discovery result. */
+interface BottlePage { url: string; title: string; ml: number; price: number; currency: string; stock: 'in' | 'out'; body?: string; brand?: string }
+const listing = (shop: string, name: string, price: number, ml = 100, over: Partial<BottlePage> = {}): BottlePage => {
+  return { url: `https://${shop}/${slug(name)}-${ml}ml`, title: `Dior ${name} Eau de Toilette ${ml} ml`, ml, price, currency: 'EUR', stock: 'in', ...over };
 };
 const webBodies = new Map<string, string>();
-const found = (...offers: Listing[]): Searched => {
+const found = (...offers: BottlePage[]): Searched => {
   for (const o of offers) webBodies.set(o.url, o.body ?? `<script type="application/ld+json">${JSON.stringify({
     '@type': 'Product', name: o.title, brand: o.brand ?? 'Dior',
     offers: { '@type': 'Offer', size: `${o.ml} ml`, price: o.price, priceCurrency: o.currency, availability: `https://schema.org/${o.stock === 'out' ? 'OutOfStock' : 'InStock'}` },
@@ -332,8 +331,8 @@ describe('what a search found is not believed as it stands', () => {
     pages.eu['Solitaire_Maison/Up'] = offersPage();
     pages.us['Solitaire_Maison/Up'] = offersPage();
     onTheWeb['Up'] = async () => found(
-      { url: 'https://shop-a.example/solitaire-maison', title: 'Solitaire Maison Eau de Parfum 100 ml', ml: 100, price: 44, currency: 'EUR', brand: 'Solitaire Maison', evidence: '100 ml 44,00 €', kind: 'shop', stock: 'in' },
-      { url: 'https://shop-b.example/solitaire-maison-up', title: 'Solitaire Maison Up Eau de Parfum 100 ml', ml: 100, price: 48, currency: 'EUR', brand: 'Solitaire Maison', evidence: '100 ml 48,00 €', kind: 'shop', stock: 'in' },
+      { url: 'https://shop-a.example/solitaire-maison', title: 'Solitaire Maison Eau de Parfum 100 ml', ml: 100, price: 44, currency: 'EUR', brand: 'Solitaire Maison', stock: 'in' },
+      { url: 'https://shop-b.example/solitaire-maison-up', title: 'Solitaire Maison Up Eau de Parfum 100 ml', ml: 100, price: 48, currency: 'EUR', brand: 'Solitaire Maison', stock: 'in' },
     );
     await service.prices(id, { currency: 'EUR' });
     await until(() => !!webRow(id)?.offers);
