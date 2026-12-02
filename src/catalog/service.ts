@@ -20,6 +20,7 @@ import { counterpart, formOf } from './names';
 import { identityTokens, normalizeText, searchPhrase, photoBelongs } from './normalize';
 import { Market, MARKETS, marketCurrency, marketOrder } from './markets';
 import * as priceBook from './prices';
+import { ReadingQueue } from './readings';
 import {
   ListingItem, searchSource, rankingSource, brandSource, parseSimilar, parseDetailExtras, parseBarcode, fetchHtml, routeTo, HOME_MARKET,
   perfumeUrl, imagePathFromSrc, imageUrl, mediaKeyFromSrc, upstream as firstSource,
@@ -589,13 +590,11 @@ const restingFor = (market: Market): number => Math.max(
 
 /** For tests: forget the readings that wait, and the look set for them. */
 export function forgetQueuedOffers(): void {
-  for (const ids of offerQueue.values()) ids.clear();
-  if (offersRetry) clearTimeout(offersRetry);
-  offersRetry = null;
+  offerQueue.clear();
 }
 
 /** How many readings of shop prices wait as background work, for /health */
-export const offersQueued = (): number => [...offerQueue.values()].reduce((sum, ids) => sum + ids.size, 0);
+export const offersQueued = (): number => offerQueue.size();
 
 /**
  * Once, at the first start with markets: what was stored before becomes the home
@@ -614,18 +613,6 @@ const soldAs = (row: CatalogRow): priceBook.Sold => ({ house: row.brand, name: r
 const offerKey = (id: number, market: Market) => `${market}:${id}`;
 
 const offerLoads = new Map<string, Promise<void>>();
-/**
- * Perfumes whose offers are to be read as background work, market by market: each has
- * its own list and its own limit, so that a market that cannot be read for a day does
- * not crowd out the other's.
- */
-const offerQueue = new Map<Market, Set<number>>(MARKETS.map((market) => [market, new Set<number>()]));
-const OFFER_QUEUE_MAX = 1000;
-/** The queue looks again this long after a source could not be asked */
-const OFFER_QUEUE_RETRY_MS = 60 * 1000;
-let offersDraining = false;
-/** The one look that is due after a source could not be asked: never more than one waits */
-let offersRetry: NodeJS.Timeout | null = null;
 
 /**
  * Read what one market's shops ask for a perfume, from the first source, and store it: an
@@ -674,7 +661,8 @@ async function readOffers(entry: CatalogRow, market: Market, urgency: Urgency): 
 
 /**
  * One reading per perfume and market at a time. Rejects only when the source cannot be
- * asked now; any other failure is remembered, so the page is not asked for again on every
+ * asked now, or the database cannot be written now (nothing can then be remembered
+ * either); any other failure is remembered, so the page is not asked for again on every
  * request.
  */
 function loadOffers(row: CatalogRow, market: Market, urgency: Urgency): Promise<void> {
@@ -683,7 +671,7 @@ function loadOffers(row: CatalogRow, market: Market, urgency: Urgency): Promise<
   if (!load) {
     load = readOffers(row, market, urgency)
       .catch((err) => {
-        if (err instanceof SourceBusyError) throw err;
+        if (err instanceof SourceBusyError || catalog.databaseBusy(err)) throw err;
         logger.warn(`The ${market} offers of perfume ${row.id} could not be read: ${(err as Error).message}`);
         priceBook.storeUnread(row.id, market);
       })
@@ -694,58 +682,23 @@ function loadOffers(row: CatalogRow, market: Market, urgency: Urgency): Promise<
 }
 
 /**
- * Read the queued offers one after another, inside the share of requests kept for
- * background work. What cannot be asked now (a pace limit reached, a way resting) stays
- * queued for the next look, a minute on; the other market's are still read.
+ * Perfumes whose offers are to be read as background work, market by market (readings.ts),
+ * inside the share of requests kept for background work. What cannot be asked now (a pace
+ * limit reached, a way resting) stays queued for the next look, a minute on; the other
+ * market's are still read. A reading that was made meanwhile is not made again.
  */
-async function drainOffers(): Promise<void> {
-  if (offersDraining) return;
-  offersDraining = true;
-  /** A market could not be asked: what is left waits for the next look */
-  let waiting = false;
-  /** The pass went through every list (it did not end in an error) */
-  let finished = false;
-  try {
-    for (const [market, ids] of offerQueue) {
-      for (const id of ids) {
-        const row = catalog.getById(id);
-        const stored = row ? priceBook.held(id, market) : null;
-        if (row && (!stored || stored.due)) {
-          try {
-            await loadOffers(row, market, 'background');
-          } catch {
-            // This market cannot be asked now: its readings stay queued, and the next market's are read
-            waiting = true;
-            break;
-          }
-        }
-        ids.delete(id);
-      }
-    }
-    finished = true;
-  } catch (err) {
-    logger.warn(`Reading queued offers failed: ${(err as Error).message}`);
-  } finally {
-    offersDraining = false;
-    if (waiting || !finished) {
-      // Stopped, or failed (the database busy, say): a minute on, never at once
-      if (!offersRetry) {
-        offersRetry = setTimeout(() => { offersRetry = null; void drainOffers(); }, OFFER_QUEUE_RETRY_MS);
-        offersRetry.unref();
-      }
-    } else if (offersQueued() > 0) {
-      // Queued while this pass was reading (a market it had already been through): read
-      // next, from the event loop and not from inside this pass
-      setImmediate(() => void drainOffers());
-    }
-  }
-}
-
-function queueOffers(id: number, market: Market): void {
-  const ids = offerQueue.get(market)!;
-  if (ids.size < OFFER_QUEUE_MAX) ids.add(id);
-  void drainOffers();
-}
+const offerQueue = new ReadingQueue<Market>(MARKETS, {
+  what: 'shop offers',
+  max: 1000,
+  retryMs: 60 * 1000,
+  read: async (id, market) => {
+    const row = catalog.getById(id);
+    const stored = row ? priceBook.held(id, market) : null;
+    if (row && (!stored || stored.due)) await loadOffers(row, market, 'background');
+  },
+  // A locked database stops every reading alike: the pass ends, and the look tries again
+  halts: catalog.databaseBusy,
+});
 
 export interface PriceOptions {
   /** The bottle size the estimate is for; the usual bottle when left out */
@@ -794,11 +747,11 @@ export async function prices(id: number, options: PriceOptions, wait = true): Pr
   for (const market of order) {
     let stored = priceBook.held(id, market);
     if (!toCome && (!stored || stored.due)) {
-      if (stored?.offers?.length || !wait) queueOffers(id, market);
+      if (stored?.offers?.length || !wait) offerQueue.add(id, market);
       else {
         // The source cannot be asked just now: the answer says so (not settled, below), and
         // the reading is made by itself once it can be
-        await loadOffers(row, market, 'waiting').catch(() => queueOffers(id, market));
+        await loadOffers(row, market, 'waiting').catch(() => offerQueue.add(id, market));
         stored = priceBook.held(id, market);
       }
     }

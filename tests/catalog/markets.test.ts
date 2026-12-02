@@ -13,6 +13,7 @@ jest.mock('../../src/catalog/imageWorkerClient', () => ({ matteInWorker: async (
 import * as catalog from '../../src/catalog/catalog';
 import * as service from '../../src/catalog/service';
 import * as priceBook from '../../src/catalog/prices';
+import logger from '../../src/utils/logger';
 import type { Market } from '../../src/catalog/markets';
 import { transport, PageRequest, PageResponse, WayError } from '../../src/catalog/upstream';
 
@@ -585,15 +586,89 @@ describe('a shelf', () => {
     expect(priceBook.held(dollar, 'us')!.offers).toHaveLength(3);
   });
 
-  it('a pass that fails (the database busy) is taken up a minute on, not at once and not again and again', async () => {
+  it('with the database held by another connection, a pass ends at its first reading: no reading after it waits on the lock too, nothing is marked as failed, and a minute on it is taken up', async () => {
+    // The exchange rates are there already: the only requests in this test are for offers
+    await priceBook.refreshRates();
+    jest.useFakeTimers({ doNotFake: ['nextTick', 'setImmediate', 'queueMicrotask'] });
+    const locked = Object.assign(new Error('database is locked'), { code: 'SQLITE_BUSY' });
+    // The lock shows at a reading's first write: the request it is about to make is counted
+    let held = true;
+    let writes = 0;
+    const prepare = mem.prepare.bind(mem);
+    const statements = jest.spyOn(mem, 'prepare').mockImplementation(((sql: string) => {
+      if (held && /^\s*INSERT INTO upstream_requests/.test(sql)) { writes += 1; throw locked; }
+      return prepare(sql);
+    }) as typeof mem.prepare);
+    const warned = jest.spyOn(logger, 'warn');
+    const timers = jest.spyOn(global, 'setTimeout');
+    try {
+      const one = entry('Locked One'), two = entry('Locked Two'), dollar = entry('Locked Dollar');
+      pages.eu['Dior/Locked One'] = euShops('Locked One');
+      pages.eu['Dior/Locked Two'] = euShops('Locked Two');
+      pages.us['Dior/Locked Dollar'] = usShops('Locked Dollar');
+      await service.pricesOf([{ id: one }, { id: two }], 'EUR');
+      await service.pricesOf([{ id: dollar }], 'USD');
+      await jest.advanceTimersByTimeAsync(0);
+      // One write was tried, of three readings in two markets; nothing was asked of the source
+      expect(writes).toBe(1);
+      expect(asked).toEqual([]);
+      expect(service.offersQueued()).toBe(3);
+      // Not a failure of the perfume it happened to: nothing is stored about it, and nothing is said
+      expect(priceBook.held(one, 'eu')).toBeNull();
+      expect(warned).not.toHaveBeenCalled();
+      expect(timers.mock.calls.filter(([, ms]) => ms === 60 * 1000)).toHaveLength(1);
+      // A minute on, still held: one more write is tried
+      await jest.advanceTimersByTimeAsync(60 * 1000);
+      expect(writes).toBe(2);
+      expect(service.offersQueued()).toBe(3);
+      held = false;
+      await jest.advanceTimersByTimeAsync(60 * 1000);
+      expect(of('eu').sort()).toEqual(['Dior/Locked One', 'Dior/Locked Two']);
+      expect(of('us')).toEqual(['Dior/Locked Dollar']);
+      expect(service.offersQueued()).toBe(0);
+      expect(warned).not.toHaveBeenCalled();
+    } finally {
+      statements.mockRestore();
+      warned.mockRestore();
+      timers.mockRestore();
+      jest.useRealTimers();
+    }
+  });
+
+  it('a caller who waits while the database is held is told "not yet", and the reading is made by itself afterwards', async () => {
+    await priceBook.refreshRates();
+    jest.useFakeTimers({ doNotFake: ['nextTick', 'setImmediate', 'queueMicrotask'] });
+    const locked = Object.assign(new Error('database is locked'), { code: 'SQLITE_BUSY' });
+    let held = true;
+    const prepare = mem.prepare.bind(mem);
+    const statements = jest.spyOn(mem, 'prepare').mockImplementation(((sql: string) => {
+      if (held && /^\s*INSERT INTO upstream_requests/.test(sql)) throw locked;
+      return prepare(sql);
+    }) as typeof mem.prepare);
+    try {
+      const id = entry('Locked Waiting');
+      pages.eu['Dior/Locked Waiting'] = euShops('Locked Waiting');
+      expect(await service.prices(id, { currency: 'EUR' })).toMatchObject({ complete: false, prices: { estimate: null } });
+      expect(priceBook.held(id, 'eu')).toBeNull();
+      expect(service.offersQueued()).toBe(1);
+      held = false;
+      await jest.advanceTimersByTimeAsync(61 * 1000);
+      expect(await service.prices(id, { currency: 'EUR' })).toMatchObject({ complete: true, prices: { market: 'eu', estimate: { price: 99.5 } } });
+    } finally {
+      statements.mockRestore();
+      jest.useRealTimers();
+    }
+  });
+
+  it('a pass in which a reading fails for a reason of its own (the catalog cannot be read) is taken up a minute on, not at once and not again and again', async () => {
     jest.useFakeTimers({ doNotFake: ['nextTick', 'setImmediate', 'queueMicrotask'] });
     const real = catalog.getById;
     let calls = 0;
-    // The request itself reads the catalog twice; every reading of it after that fails until the database is back
+    // The request itself reads the catalog twice; every reading of it after that fails until it can be read again
     let busy = true;
     const lookups = jest.spyOn(catalog, 'getById').mockImplementation((id: number) => {
       calls += 1;
-      if (busy && calls > 2) throw new Error('SQLITE_BUSY: database is locked');
+      if (busy && calls > 2) throw new Error('malformed database row');
       return real(id);
     });
     const timers = jest.spyOn(global, 'setTimeout');
@@ -615,6 +690,66 @@ describe('a shelf', () => {
     } finally {
       lookups.mockRestore();
       timers.mockRestore();
+      jest.useRealTimers();
+    }
+  });
+
+  it('is read inside the share of requests kept for background work: the rest is for callers who wait', async () => {
+    const id = entry('Background Share');
+    pages.eu['Dior/Background Share'] = euShops('Background Share');
+    // Three requests on the way to the EU in this minute: the background share of a minute is used up, and one is left for a caller who waits
+    const fill = mem.prepare('INSERT INTO upstream_requests (source, at) VALUES (?, ?)');
+    for (let i = 0; i < 3; i++) fill.run('first-eu', now());
+    await service.pricesOf([{ id }], 'EUR');
+    await new Promise((r) => setTimeout(r, 30));
+    expect(of('eu')).toEqual([]);
+    expect(service.offersQueued()).toBe(1);
+    // The caller who waits is served with what was left
+    expect(await service.prices(id, { currency: 'EUR' })).toMatchObject({ complete: true, prices: { market: 'eu', estimate: { price: 99.5 } } });
+    expect(of('eu')).toEqual(['Dior/Background Share']);
+  });
+
+  it('a queued reading that a waiting caller made meanwhile is not made again', async () => {
+    jest.useFakeTimers({ doNotFake: ['nextTick', 'setImmediate', 'queueMicrotask'] });
+    try {
+      const id = entry('Made Meanwhile');
+      pages.eu['Dior/Made Meanwhile'] = euShops('Made Meanwhile');
+      const fill = mem.prepare('INSERT INTO upstream_requests (source, at) VALUES (?, ?)');
+      for (let i = 0; i < 3; i++) fill.run('first-eu', now());
+      await service.pricesOf([{ id }], 'EUR');
+      await jest.advanceTimersByTimeAsync(0);
+      expect(service.offersQueued()).toBe(1);
+      expect(of('eu')).toEqual([]);
+      await service.prices(id, { currency: 'EUR' });
+      expect(of('eu')).toHaveLength(1);
+      // The look a minute on finds it read: it asks for nothing, and the reading waits no longer
+      await jest.advanceTimersByTimeAsync(61 * 1000);
+      expect(of('eu')).toHaveLength(1);
+      expect(service.offersQueued()).toBe(0);
+    } finally {
+      jest.useRealTimers();
+    }
+  });
+
+  it('a queued reading of a perfume that is no longer in the catalog is let go quietly', async () => {
+    jest.useFakeTimers({ doNotFake: ['nextTick', 'setImmediate', 'queueMicrotask'] });
+    const warned = jest.spyOn(logger, 'warn');
+    try {
+      const id = entry('Gone Meanwhile');
+      pages.eu['Dior/Gone Meanwhile'] = euShops('Gone Meanwhile');
+      const fill = mem.prepare('INSERT INTO upstream_requests (source, at) VALUES (?, ?)');
+      for (let i = 0; i < 3; i++) fill.run('first-eu', now());
+      await service.pricesOf([{ id }], 'EUR');
+      await jest.advanceTimersByTimeAsync(0);
+      expect(service.offersQueued()).toBe(1);
+      mem.prepare('DELETE FROM catalog WHERE id = ?').run(id);
+      expect(catalog.getById(id)).toBeUndefined();
+      await jest.advanceTimersByTimeAsync(61 * 1000);
+      expect(service.offersQueued()).toBe(0);
+      expect(of('eu')).toEqual([]);
+      expect(warned).not.toHaveBeenCalled();
+    } finally {
+      warned.mockRestore();
       jest.useRealTimers();
     }
   });

@@ -595,6 +595,16 @@ export function rawDb(): Database.Database {
   return db;
 }
 
+/**
+ * Whether an error says that the database cannot be written just now: another connection
+ * holds it (a backup, a repair script). That is no failure of what was being stored, and
+ * the next write would only wait on the same lock again, for seconds.
+ */
+export function databaseBusy(err: unknown): boolean {
+  const code = (err as { code?: unknown } | null)?.code;
+  return typeof code === 'string' && /^SQLITE_(?:BUSY|LOCKED)/.test(code);
+}
+
 export function finalImageIdsWithoutMeta(width: number): number[] {
   return (db.prepare('SELECT i.id FROM image_cache_v4 i LEFT JOIN image_meta m ON m.id = i.id WHERE i.width = ? AND m.id IS NULL').all(width) as Array<{ id: number }>).map((r) => r.id);
 }

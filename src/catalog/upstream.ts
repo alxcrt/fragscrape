@@ -14,6 +14,7 @@
  * breaker are stored, so restarts and deploys do not reset them.
  */
 import { execFile } from 'child_process';
+import { randomBytes } from 'crypto';
 import https from 'https';
 import logger from '../utils/logger';
 import { AppError } from '../api/middleware/errorHandler';
@@ -66,6 +67,9 @@ export class WayError extends Error {
  */
 function curlGet(url: string, request: PageRequest = {}): Promise<PageResponse> {
   const seconds = request.timeoutSeconds ?? 25;
+  // What curl writes after the page starts with a word made for this request, so that no
+  // piece of a page can be taken for it
+  const mark = randomBytes(8).toString('hex');
   return new Promise((resolve, reject) => {
     execFile('curl', [
       '--disable', '--globoff', '--silent', '--show-error', '--compressed', '--proto', '=https', '--max-time', String(seconds),
@@ -78,14 +82,17 @@ function curlGet(url: string, request: PageRequest = {}): Promise<PageResponse> 
       ...(request.body === undefined ? [] : ['--data-raw', request.body]),
       // The proxy only carries the connection (CONNECT): the page is still asked for by this curl, over TLS
       ...(request.proxy ? ['--proxy', request.proxy] : []),
-      // The status, the proxy's answer to CONNECT (000 without a proxy, or when none came), a redirect's target
-      '--write-out', '\n%{http_code} %{http_connect} %{redirect_url}', url,
+      // After the page, on a line of its own: the mark, the status, the proxy's answer to
+      // CONNECT (000 without a proxy, or when none came), a redirect's target
+      '--write-out', `\n${mark} %{http_code} %{http_connect} %{redirect_url}`, url,
     ], { maxBuffer: MAX_PAGE_BYTES + 4096, timeout: (seconds + 5) * 1000, encoding: 'utf8' }, (err, stdout, stderr) => {
       // curl's last line, when it got to write one: a request cut off from outside (the
       // answer too large for the buffer, the time limit of this process) ends in a piece of
-      // the page instead, of which nothing is concluded
+      // the page instead, of which nothing is concluded. Only a line that starts with this
+      // request's mark is curl's: a page may end in anything, also in "404 000".
       const cut = stdout.lastIndexOf('\n');
-      const written = stdout.slice(cut + 1).match(/^(\d{3}) (\d{3})(?: (.*))?$/);
+      const last = stdout.slice(cut + 1);
+      const written = last.startsWith(`${mark} `) ? last.slice(mark.length + 1).match(/^(\d{3}) (\d{3})(?: (.*))?$/) : null;
       if (err) {
         // curl's own message ("curl: (28) Operation timed out...") says why; the exec error only repeats the command
         const message = `request failed: ${(stderr.trim().split('\n').pop() || `exit ${err.code ?? 'unknown'}`).slice(0, 160)}`;
