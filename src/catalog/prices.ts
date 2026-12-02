@@ -305,15 +305,16 @@ export interface Estimate {
 
 type Priced = Pick<Offer, 'shop' | 'ml' | 'price'>;
 
-/** One price per shop and size (its lowest), smallest size first, cheapest first. */
+/** One unambiguous price per shop and size, smallest size first, cheapest first. */
 function perShop(offers: Priced[]): Priced[] {
-  const lowest = new Map<string, Priced>();
+  const unique = new Map<string, Priced | null>();
   for (const offer of offers) {
     const key = `${offer.ml} ${offer.shop}`;
-    const held = lowest.get(key);
-    if (!held || offer.price < held.price) lowest.set(key, { shop: offer.shop, ml: offer.ml, price: offer.price });
+    if (!unique.has(key)) unique.set(key, { shop: offer.shop, ml: offer.ml, price: offer.price });
+    else if (unique.get(key)?.price !== offer.price) unique.set(key, null);
   }
-  return [...lowest.values()].sort((a, b) => a.ml - b.ml || a.price - b.price || a.shop.localeCompare(b.shop));
+  return [...unique.values()].filter((offer): offer is Priced => offer !== null)
+    .sort((a, b) => a.ml - b.ml || a.price - b.price || a.shop.localeCompare(b.shop));
 }
 
 /**
