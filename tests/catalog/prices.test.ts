@@ -6,7 +6,7 @@ jest.mock('../../src/database/database', () => ({ __esModule: true, default: { g
 import * as catalog from '../../src/catalog/catalog';
 import { transport, PageResponse } from '../../src/catalog/upstream';
 import {
-  sizeInMl, sizeInText, parseOffers, offersBelong, bySize, usualSize, estimate, parseRates, convert, answer,
+  sizeInMl, sizeInText, parseOffers, bySize, usualSize, estimate, parseRates, convert, answer,
   held, store, storeUnread, refreshRates, rates, needsRates, Offer,
   ownOffers, givesPrice, history, settled, takeOver, listedNow,
 } from '../../src/catalog/prices';
@@ -161,33 +161,6 @@ describe('the offers on a page', () => {
   });
 });
 
-describe('whose offers they are', () => {
-  const offer = (path: string | null): Offer => ({ shop: 's', ml: 100, price: 1, currency: 'USD', link: path === null ? null : `https://www.shop.example/${path}` });
-  const sauvage = ['christian-dior-mens-sauvage-edt-spray-1-oz', 'products/christian-dior/sauvage-cologne?sid=saucm1ed', 'shop/product/dior-mens-sauvage-eau-de-toilette-spray-1-oz.?ID=11851515', 'dior-sauvage-cologne/Christian-Dior/mens'];
-  const other = ['chanel-bleu-de-chanel-edp-3-4-oz', 'products/chanel/bleu-de-chanel-cologne', 'shop/product/chanel-bleu-eau-de-parfum', 'bleu-de-chanel-cologne/chanel/mens'];
-
-  it('the perfume\'s own, when the shops\' pages name it', () => {
-    expect(offersBelong(sauvage.map(offer), 'Sauvage')).toBe(true);
-    // One shop of several files a perfume under another name
-    expect(offersBelong([...sauvage.slice(0, 2), offer(other[0])].map((o) => (typeof o === 'string' ? offer(o) : o)), 'Sauvage')).toBe(true);
-    expect(offersBelong(['prada-lhomme-edt-100ml', 'p/prada-l-homme', 'prada/lhomme-cologne'].map(offer), "L'Homme")).toBe(true);
-    expect(offersBelong(['chanel-no-5-edp', 'chanel/no5-perfume', 'chanel-n5-eau-de-parfum'].map(offer), 'N°5')).toBe(true);
-    expect(offersBelong(['frederic-malle-portrait-of-a-lady', 'malle/portrait-lady', 'portrait-of-a-lady-edp'].map(offer), 'Portrait of a Lady (2010)')).toBe(true);
-  });
-
-  it('another perfume\'s, when hardly any of them does', () => {
-    expect(offersBelong(other.map(offer), 'Sauvage')).toBe(false);
-    expect(offersBelong([...other, sauvage[0]].map(offer), 'Sauvage')).toBe(false);
-  });
-
-  it('not doubted when there is too little to tell by', () => {
-    expect(offersBelong(other.slice(0, 2).map(offer), 'Sauvage')).toBe(true);
-    expect(offersBelong([null, null, null, null].map(offer), 'Sauvage')).toBe(true);
-    expect(offersBelong(other.map(offer), 'Y')).toBe(true);
-    expect(offersBelong([], 'Sauvage')).toBe(true);
-  });
-});
-
 describe('which offers are the perfume\'s own bottle', () => {
   const at = (shop: string, page: string | null, ml = 100, price = 100): Offer => ({ shop, ml, price, currency: 'EUR', link: page === null ? null : `https://www.${shop}/${page}` });
   const shops = (offers: Offer[]) => offers.map((offer) => `${offer.shop} ${offer.price}`);
@@ -312,6 +285,29 @@ describe('which offers are the perfume\'s own bottle', () => {
     expect(ownOffers([at('macys.com', 'cheirosa-71-perfume-mist'), at('sephora.com', 'sol-de-janeiro-cheirosa-71-mist'), at('ulta.com', null)], { house: 'Sol de Janeiro', name: 'Cheirosa \'71' })).toHaveLength(3);
   });
 
+  it('leaves out, of one shop\'s prices for one size, the offers whose page does not name the perfume when another of them does', () => {
+    // As stored for Alezz Hersh 2 on 2 December 2026: the cheaper page is another perfume
+    const hersh = { house: 'Alezz', name: 'Hersh 2', version: null };
+    const listed = [
+      at('jomashop.com', 'hersh-lahab-unisex-harsh-lahab-edp-spray-3-4-oz-fragrances-6287046770188.html', 100, 56.99),
+      at('jomashop.com', 'alezz-oud-unisex-hersh-2-edp-spray-3-4-oz-fragrances-6287046770102.html', 100, 80.74),
+    ];
+    expect(shops(ownOffers(listed, hersh))).toEqual(['jomashop.com 80.74']);
+    expect(bySize(ownOffers(listed, hersh))).toMatchObject([{ ml: 100, price: 80.74, shops: 1 }]);
+    // Where every page names it, the pages cannot tell: both stay, and the size is left to the other shops
+    const both = [
+      at('scentamor.de', 'products/parfums-de-marly-delina', 75, 270),
+      at('scentamor.de', 'products/parfums-de-marly-delina-exklusif', 75, 295),
+      at('flaconi.de', 'parfums-de-marly-delina-75ml', 75, 285),
+    ];
+    expect(shops(ownOffers(both, { house: 'Parfums de Marly', name: 'Delina' }))).toEqual(['scentamor.de 270', 'scentamor.de 295', 'flaconi.de 285']);
+    expect(bySize(ownOffers(both, { house: 'Parfums de Marly', name: 'Delina' }))).toMatchObject([{ ml: 75, price: 285, shops: 1 }]);
+    // One price, or pages that cannot be read: nothing is left out for it
+    const same = [at('jomashop.com', 'hersh-lahab-edp-3-4-oz', 100, 80.74), at('jomashop.com', 'alezz-hersh-2-edp-3-4-oz', 100, 80.74)];
+    expect(ownOffers(same, hersh)).toHaveLength(2);
+    expect(ownOffers([at('jomashop.com', null, 100, 56.99), at('jomashop.com', 'alezz-hersh-2-edp', 100, 80.74)], hersh)).toHaveLength(1);
+  });
+
   it('keeps what it cannot read', () => {
     const unread: Offer[] = [at('a.com', null), { shop: 'b.com', ml: 100, price: 90, currency: 'EUR', link: 'not an address' }];
     expect(ownOffers(unread, { house: 'Anything', name: '' })).toHaveLength(2);
@@ -353,13 +349,29 @@ describe('the markets', () => {
 describe('what a size costs', () => {
   const o = (shop: string, ml: number, price: number) => ({ shop, ml, price });
 
-  it('is the middle of the shops\' prices, a shop counting once per size with its lowest', () => {
+  it('is the middle of unambiguous shop prices, with each shop counting once per size', () => {
     const sizes = bySize([o('a', 100, 150), o('b', 100, 130), o('c', 100, 160), o('c', 100, 140), o('a', 50, 90), o('b', 50, 100)]);
     expect(sizes).toEqual([
       { ml: 50, price: 95, low: 90, high: 100, shops: 2 },
-      { ml: 100, price: 140, low: 130, high: 150, shops: 3 },
+      { ml: 100, price: 140, low: 130, high: 150, shops: 2 },
     ]);
     expect(bySize([])).toEqual([]);
+  });
+
+  it('does not choose a product by taking its lowest, highest, or nearest price', () => {
+    const offers: Offer[] = [
+      { ...o('mixed', 75, 270), currency: 'EUR', link: null },
+      { ...o('mixed', 75, 295), currency: 'EUR', link: null },
+      { ...o('single', 75, 285), currency: 'EUR', link: null },
+      { ...o('single', 75, 285), currency: 'EUR', link: null },
+      { ...o('mixed', 30, 180), currency: 'EUR', link: null },
+    ];
+    for (const input of [offers, [...offers].reverse(), [...offers, offers[0]]]) {
+      const result = answer(1, { offers: input, seenAt: null, at: null, fresh: true, due: false, retryIn: 0, failures: 0 }, { ml: 75 }, null);
+      expect(result.offers).toEqual([o('mixed', 30, 180), o('single', 75, 285)]);
+      expect(result.estimate).toEqual({ ml: 75, price: 285, basis: 'shops', low: 285, high: 285, shops: 1 });
+    }
+    expect(bySize([o('only', 100, 50), o('only', 100, 80)])).toEqual([]);
   });
 
   it('leaves out a size whose only price is out of line with the sizes several shops list', () => {
@@ -388,6 +400,45 @@ describe('what a size costs', () => {
     expect(bySize([o('a', 100, 94), o('a', 150, 79.8), o('b', 150, 82.99)]).map((s) => s.ml)).toEqual([150]);
     // In line: dearer than the smaller bottle's cheapest, however few shops
     expect(bySize([...hundred, o('a', 150, 90), o('b', 150, 120)]).map((s) => s.ml)).toEqual([100, 150]);
+  });
+
+  it('does not price a sample from a bottle mislabeled as 1 ml', () => {
+    const listed = (ml: number, prices: number[]) => prices.map((price, i) => o(`shop-${i}`, ml, price));
+    const offers = [
+      o('tiny', 1, 165), o('travel', 8, 39),
+      ...listed(30, [130, 165, 225]),
+      ...listed(75, [200, ...Array(11).fill(225), 230]),
+      ...listed(125, [260.99, ...Array(14).fill(290), 295]),
+      ...listed(200, [386.99, ...Array(6).fill(390), 396]),
+    ];
+    const sizes = bySize(offers);
+    expect(sizes.map((size) => size.ml)).toEqual([8, 30, 75, 125, 200]);
+    expect(estimate(sizes, 2)!.price).toBeCloseTo(12.03, 2);
+  });
+
+  it('keeps real samples, expensive travel sizes, and sizes without a comparison', () => {
+    const cases = [
+      [o('a', 1, 8), o('a', 50, 127.25), o('b', 50, 127.25), o('a', 100, 142), o('b', 100, 142)],
+      [o('a', 2, 14.99), o('a', 8, 24.49), o('a', 100, 214.2), o('b', 100, 214.2)],
+      [o('a', 11, 135), o('a', 35, 135), o('b', 35, 135), o('a', 70, 208), o('b', 70, 208)],
+      [o('a', 1, 165)],
+    ];
+    for (const offers of cases) expect(bySize(offers).map((size) => size.ml)).toEqual([...new Set(offers.map((offer) => offer.ml))]);
+  });
+
+  it('the usual bottle counts every shop that lists the size, also one whose prices for it are not clear', () => {
+    // US Dior Sauvage as stored on 2 December 2026: one shop lists 100 ml twice, at two prices
+    const usd = (shop: string, ml: number, price: number): Offer => ({ shop, ml, price, currency: 'USD', link: null });
+    const offers = [
+      ...[['ecosmetics.com', 103.39], ['fragrancenet.com', 97.29], ['fragrancex.com', 95.42], ['jomashop.com', 71.24], ['macys.com', 75], ['sephora.com', 71]].map(([shop, price]) => usd(shop as string, 30, price as number)),
+      ...[['fragrancenet.com', 132.99], ['fragrancex.com', 130.43], ['macys.com', 115], ['maxaroma.com', 102], ['sephora.com', 115]].map(([shop, price]) => usd(shop as string, 60, price as number)),
+      ...[['fragrancenet.com', 149.79], ['fragrancenet.com', 161.69], ['fragrancex.com', 158.58], ['macys.com', 142], ['maxaroma.com', 132], ['sephora.com', 135]].map(([shop, price]) => usd(shop as string, 100, price as number)),
+      ...[['ecosmetics.com', 199.22], ['fragrancenet.com', 209.99], ['fragrancex.com', 205.96], ['macys.com', 199], ['sephora.com', 187]].map(([shop, price]) => usd(shop as string, 200, price as number)),
+    ];
+    const stored = { offers, at: 1796163952, seenAt: 1796163952, due: false, fresh: true, failures: 0, retryIn: 0 };
+    // Five shops list 100 ml, as many as list 60 and 200 ml: the usual bottle is 100 ml. Its price is the four clear ones'
+    expect(answer(12, stored, {}, null, 'us').estimate).toMatchObject({ ml: 100, price: 138.5, shops: 4 });
+    expect(givesPrice(stored, undefined)).toBe(true);
   });
 
   it('the usual bottle is the commonly sold size nearest 100 ml, never a sample', () => {
