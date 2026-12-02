@@ -1052,7 +1052,7 @@ describe('the answer', () => {
 
   it('is converted with the day\'s rate, and says which day', () => {
     const eur = answer(7, stored, { currency: 'EUR' }, table);
-    expect(eur).toMatchObject({ currency: 'EUR', rateDay: '2026-12-01', estimate: { ml: 100, price: 116.38, low: 103.88, high: 122.41 } });
+    expect(eur).toMatchObject({ currency: 'EUR', converted: true, rateDay: '2026-12-01', estimate: { ml: 100, price: 116.38, low: 103.88, high: 122.41 } });
     expect(eur.offers[0]).toEqual({ shop: 'jomashop.com', ml: 2, price: 8.61 });
     expect(answer(7, stored, { currency: 'RON' }, table).estimate!.price).toBe(592.37);
     // No conversion, no rate day

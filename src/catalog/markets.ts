@@ -16,18 +16,17 @@ interface MarketFacts {
   alsoFirstFor: readonly string[];
   /**
    * For a web search of its shops (webPrices.ts): the country the search is made as from,
-   * how its shops are named to the search, and how its currency is written beside a price
-   * (lower case)
+   * how its shops are named to the search, and which shops to search
    */
-  search: { country: string; shops: string; money: readonly string[] };
+  search: { country: string; shops: string };
 }
 
 export type Market = 'eu' | 'us';
 
 const FACTS: Record<Market, MarketFacts> = {
   // Stryker disable next-line ArrayDeclaration: adding an EU alias still selects EU, the fallback for every non-US currency.
-  eu: { currency: 'EUR', alsoFirstFor: [], search: { country: 'DE', shops: 'online shops in the European Union', money: ['€', 'eur', 'euro'] } },
-  us: { currency: 'USD', alsoFirstFor: ['CAD', 'MXN', 'BRL'], search: { country: 'US', shops: 'online shops in the United States', money: ['$', 'usd'] } },
+  eu: { currency: 'EUR', alsoFirstFor: [], search: { country: 'DE', shops: 'online shops in the European Union' } },
+  us: { currency: 'USD', alsoFirstFor: ['CAD', 'MXN', 'BRL'], search: { country: 'US', shops: 'online shops in the United States' } },
 };
 
 export const MARKETS = Object.keys(FACTS) as Market[];

@@ -1,8 +1,9 @@
 import { z } from 'zod';
 import * as cheerio from 'cheerio';
 import type { Element } from 'domhandler';
-import { sizesInText, MAX_PRICE, BOTTLE_ML, ownOffers, Offer, Sold } from './prices';
+import { sizesInText, MAX_PRICE, BOTTLE_ML, ownOffers, Offer, Sold, Rates, convert } from './prices';
 import { Market, marketCurrency } from './markets';
+import { marketOffers } from './webOffers';
 import { normalizeText, tokenize, tokenWeight, strength } from './normalize';
 
 const money = z.object({ amount: z.number().positive().lt(MAX_PRICE), currency: z.string().regex(/^[A-Z]{3}$/) });
@@ -192,6 +193,7 @@ export interface JudgeAsk {
   names: (text: string) => boolean;
   knowsHouse: (brand: string) => boolean;
   at: number;
+  table?: Rates | null;
 }
 type Refusal = 'another house' | 'house not named' | 'not named first' | 'not own bottle'
   | 'not a fragrance' | 'no single price' | 'another currency' | 'no single size'
@@ -226,9 +228,9 @@ export function identity(p: Pick<ProductPath, 'names' | 'brands'>, link: string,
   }
   return null;
 }
-function offerRefusal(p: ProductPath, currency: string, at: number): Refusal | null {
+function offerRefusal(p: ProductPath, currency: string, at: number, table: Rates | null): Refusal | null {
   if (!p.price) return 'no single price';
-  if (p.price.currency !== currency) return 'another currency';
+  if (convert(p.price.amount, p.price.currency, currency, table) === null) return 'another currency';
   if (p.size === null) return 'no single size';
   if (p.size < BOTTLE_ML) return 'below bottle size';
   if (!p.availability) return 'stock unstated';
@@ -256,22 +258,22 @@ export function judgeProducts(products: ShopProduct[], link: string, ask: JudgeA
   const matching: ProductPath[] = [];
   for (const product of products) for (const p of product.offers) {
     const why = identity(p, link, ask);
-    const invalid = why ?? offerRefusal(p, currency, ask.at);
+    const invalid = why ?? offerRefusal(p, currency, ask.at, ask.table ?? null);
     if (invalid) refused.push(invalid); else matching.push(p);
   }
   if (products.some(p => !p.offers.length)) refused.push('no single price');
+  const preferred = marketOffers(matching.map(p => ({ ...p, currency: p.price!.currency })), ask.market, ask.table ?? null);
   const prices = new Map<number, Set<number>>();
-  for (const p of matching) if (p.size !== null && p.price?.currency === currency) {
+  for (const p of preferred) if (p.size !== null && p.price) {
     const values = prices.get(p.size) ?? new Set<number>();
-    values.add(p.price.amount); prices.set(p.size, values);
+    values.add(Math.round(convert(p.price.amount, p.price.currency, currency, ask.table ?? null)! * 100)); prices.set(p.size, values);
   }
   const offers = new Map<number, Offer>();
-  for (const p of matching) {
+  for (const p of preferred) {
     const why = p.size !== null && (prices.get(p.size)?.size ?? 0) > 1 ? 'two prices for one size' : null;
     if (why) { refused.push(why); continue; }
-    // The checks above establish a single bottle and a single market price.
     if (p.size !== null && p.price) offers.set(p.size, {
-      shop: new URL(link).hostname.replace(/^www\./, ''), ml: p.size, price: p.price.amount, currency,
+      shop: new URL(link).hostname.replace(/^www\./, ''), ml: p.size, price: p.price.amount, currency: p.price.currency,
       link, title: (p.names.find(n => normalizeText(n)) ?? '').slice(0, 200),
     });
   }

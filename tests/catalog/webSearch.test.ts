@@ -788,7 +788,7 @@ describe('search claims when pages cannot be read', () => {
       const result = claimed(name, 'refused-a.com', 'refused-b.com');
       const o = listing('refused-a.com', name, 70, 100, {
         stock: why === 'out of stock' ? 'out' : 'in',
-        currency: why === 'another currency' ? 'USD' : 'EUR',
+        currency: why === 'another currency' ? 'XYZ' : 'EUR',
         title: why === 'another perfume' ? 'Dior Other Eau de Toilette 100 ml' : `Dior ${name} Eau de Toilette 100 ml`,
       });
       if (why === 'no records') o.body = '<html>Unavailable product</html>';
@@ -821,4 +821,37 @@ it.each(['gone', 'answered'] as const)('a redirected %s answer overrides another
   try {
     expect(await web.search({ sold: { house: 'Dior', name: 'Sauvage', version: 'Eau de Parfum' }, market: 'eu', names: () => true, knowsHouse: () => false })).toMatchObject({ status: 'unread' });
   } finally { read.mockRestore(); }
+});
+
+it('stores a GBP house snippet and answers its converted price with the live rate day', async () => {
+  const name = 'Web Foreign House';
+  const id = unlisted(name);
+  onTheWeb[name] = async () => {
+    const url = `https://dior.co.uk/${slug(name)}`;
+    return { addresses: [url], pages: new Map([[url, [{ title: `Dior ${name} Eau de Toilette 30 ml`, snippet: '30 ml 25 GBP' }]]]) };
+  };
+  await service.prices(id, { currency: 'EUR' });
+  await service.offersIdle();
+  expect(webRow(id)?.offers).toMatchObject([{ price: 25, currency: 'GBP', verified: false }]);
+  expect((await service.prices(id, { currency: 'EUR' })).prices).toMatchObject({ converted: true, rateDay: '2026-12-01', verified: false, estimate: { ml: 30, price: 12.5 } });
+});
+it('uses a house record alone and takes the median across country pages', async () => {
+  const name = 'Web House Record';
+  const id = unlisted(name);
+  onTheWeb[name] = async () => found(listing('dior.com', name, 80), listing('dior.fr', name, 100));
+  await service.prices(id, { currency: 'EUR' });
+  await service.offersIdle();
+  expect((await service.prices(id, { currency: 'EUR' })).prices.estimate).toMatchObject({ ml: 100, price: 90, shops: 1 });
+});
+it('prefers a EUR snippet over a GBP record when the search finds both', async () => {
+  const name = 'Web Currency Preference';
+  const id = unlisted(name);
+  onTheWeb[name] = async () => {
+    const record = found(listing('dior.co.uk', name, 80, 100, { currency: 'GBP' }));
+    const url = `https://dior.fr/${slug(name)}`;
+    return { addresses: [...record.addresses, url], pages: new Map([[url, [{ title: `Dior ${name} Eau de Toilette 100 ml`, snippet: '100 ml 95 EUR' }]]]) };
+  };
+  await service.prices(id, { currency: 'EUR' });
+  await service.offersIdle();
+  expect(webRow(id)?.offers).toMatchObject([{ price: 95, currency: 'EUR', verified: false }]);
 });

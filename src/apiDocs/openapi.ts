@@ -335,6 +335,7 @@ export const openapiSpec = {
           verified: { type: 'boolean', enum: [false], description: 'Present as false only when the estimate uses agreeing search snippet offers from unread shop pages. Those offers expire after seven days. Absent for estimates from fetched shop records or when no estimate is available' },
           via: { type: 'string', enum: ['list', 'search'], description: 'How the prices were found: `list`, on a list of shops that carry the perfume; `search`, by a web search for a perfume no list carries. The verified flag identifies estimates from snippets about unread pages. Absent when no price is known' },
           listed: { type: 'boolean', description: 'False when the shops have stopped listing the perfume since: the prices are then the last ones seen, on `asOf`. Absent when no usable price is known' },
+          converted: { type: 'boolean', enum: [true], description: 'Present as true when amounts were converted with the saved exchange rates' },
           rateDay: { type: 'string', format: 'date', example: '2026-12-01', description: 'The day of the exchange rate; present only when amounts were converted' },
           estimate: {
             type: 'object', nullable: true, required: ['ml', 'price', 'basis'],

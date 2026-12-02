@@ -1,5 +1,6 @@
 import { snippetOffers, SnippetPage } from '../../src/catalog/webSnippets';
 import type { SearchEvidence } from '../../src/catalog/webDiscovery';
+import { bySize } from '../../src/catalog/prices';
 import { JudgeAsk } from '../../src/catalog/webProducts';
 
 const ask: JudgeAsk = {
@@ -74,7 +75,7 @@ it('reads prices before sizes and rounded ounce labels', () => {
   expect(kept([result('one.com', '€90 3.4 fl oz'), result('two.com', '100 ml 95 EUR')]).map(o => o.ml)).toEqual([100, 100]);
 });
 it('uses the US currency markers for US offers', () => {
-  expect(kept([result('one.com', '100 ml $90'), result('two.com', '100 ml 95 USD')], undefined, { ...ask, market: 'us' }).map(o => o.currency)).toEqual(['USD', 'USD']);
+  expect(kept([result('one.us', '100 ml $90'), result('two.com', '100 ml 95 USD')], undefined, { ...ask, market: 'us' }).map(o => o.currency)).toEqual(['USD', 'USD']);
 });
 it.each(['Dior Other Eau de Parfum', 'Sauvage Elixir', 'Sauvage Eau de Toilette', 'Sauvage Eau de Parfum refill'])('rejects title %s by the record identity rules', title => {
   expect(kept([result('one.com', '100 ml 90 EUR', title), b])).toEqual([]);
@@ -102,4 +103,50 @@ it.each(['recommended retail price', 'list price', 'original price', 'prix de ve
 
 it('does not round a fractional-cent agreement limit upward', () => {
   expect(kept([result('one.com', '100 ml 89.99 EUR'), result('two.com', '100 ml 103.49 EUR')])).toEqual([]);
+});
+
+const withRates = { ...ask, table: { day: '2026-12-01', perEuro: { EUR: 1, GBP: 0.8, USD: 1.2, CAD: 1.5, SEK: 10, NOK: 12 } } };
+it('accepts the house alone and uses the median of its country prices', () => {
+  const zara = { ...ask, sold: { house: 'Zara', name: 'Elegantly Tokyo' }, names: (name: string) => name.includes('Elegantly Tokyo') };
+  const country = (code: string, price: number): [string, SearchEvidence[]] => [
+    `https://www.zara.com/${code}/elegantly-tokyo`, [{ title: 'Elegantly Tokyo EDP 100 ml', snippet: `100 ml ${price} EUR` }],
+  ];
+  const offers = kept([country('es', 29.95), country('ie', 35.95)], undefined, zara);
+  expect(bySize(offers)).toMatchObject([{ ml: 100, price: 32.95, shops: 1 }]);
+  expect(offers.every(o => o.verified === false)).toBe(true);
+  expect(kept([result('shop.example')])).toEqual([]);
+});
+it.each(['dior.com', 'www.dior.fr'])('lets house shop %s count alone', host => {
+  expect(kept([result(host)])).toHaveLength(1);
+});
+it('does not accept an unrelated domain containing the house name', () => {
+  expect(kept([result('diorshop.example')])).toEqual([]);
+});
+it('recognizes a compacted house suffix of at least six letters', () => {
+  const query = { ...ask, sold: { house: 'Maison Francis Kurkdjian', name: 'APOM Homme' }, names: () => true };
+  expect(kept([result('franciskurkdjian.com', '100 ml 120 EUR', 'APOM Homme')], undefined, query)).toHaveLength(1);
+  expect(kept([result('kurk.com', '100 ml 120 EUR', 'APOM Homme')], undefined, query)).toEqual([]);
+});
+it('keeps a GBP house snippet in its original currency when EUR is absent', () => {
+  expect(kept([result('dior.co.uk', '30 ml £25')], undefined, withRates)).toMatchObject([{ ml: 30, price: 25, currency: 'GBP', verified: false }]);
+});
+it('compares retailer agreement and conflicts after conversion', () => {
+  expect(kept([result('one.co.uk', '100 ml 80 GBP'), result('two.us', '100 ml 132 USD')], undefined, withRates)).toHaveLength(2);
+  expect(kept([result('one.co.uk', '100 ml 80 GBP'), result('two.us', '100 ml 138.01 USD')], undefined, withRates)).toEqual([]);
+  expect(kept([result('one.co.uk', '100 ml 80 GBP'), ['https://one.co.uk/sauvage/other', result('one.co.uk', '100 ml 120 USD')[1]], result('two.us', '100 ml 132 USD')], undefined, withRates)).toHaveLength(2);
+});
+it('prefers EUR quotes over GBP quotes for the same size', () => {
+  expect(kept([result('dior.co.uk', '100 ml 80 GBP'), result('dior.fr', '100 ml 100 EUR')], undefined, withRates)).toMatchObject([{ currency: 'EUR', price: 100 }]);
+});
+it('does not infer an ambiguous dollar from the requested market', () => {
+  expect(kept([result('one.com', '100 ml $90'), result('two.com', '100 ml $95')], undefined, { ...withRates, market: 'us' })).toEqual([]);
+});
+it('uses a country domain or adjacent code to disambiguate signs', () => {
+  expect(kept([result('one.ca', '100 ml $90'), result('two.com', '100 ml $95 CAD')], undefined, withRates).map(o => o.currency)).toEqual(['CAD', 'CAD']);
+  expect(kept([result('one.se', '100 ml 900 kr'), result('two.com', '100 ml 950 SEK')], undefined, withRates).map(o => o.currency)).toEqual(['SEK', 'SEK']);
+  expect(kept([result('one.com', '100 ml 900 kr'), result('two.com', '100 ml 950 kr')], undefined, withRates)).toEqual([]);
+});
+it('requires rates for a foreign quote and refuses an unknown currency', () => {
+  expect(kept([result('dior.co.uk', '30 ml 25 GBP')])).toEqual([]);
+  expect(kept([result('dior.com', '30 ml 25 XYZ')], undefined, withRates)).toEqual([]);
 });

@@ -111,3 +111,16 @@ it('keeps current prices when expired and future offers quote a different amount
 it('refuses conflicting current prices after filtering invalid paths', () => {
   expect(judged({}, { offers: [offer({ size: '100 ml', price: 90 }), offer({ size: '100 ml', price: 120 })] })).toMatchObject({ offers: [], unresolved: true });
 });
+
+const withRates = { ...ask, table: { day: '2026-12-01', perEuro: { EUR: 1, GBP: 0.8, USD: 1.2 } } };
+it('keeps an orderable record in a convertible currency', () => {
+  expect(judgeProducts(readProducts(html(product({ offers: offer({ price: 80, priceCurrency: 'GBP' }) }))), 'https://dior.co.uk/sauvage', withRates).offers).toMatchObject([{ price: 80, currency: 'GBP' }]);
+});
+it('prefers a valid EUR record over a foreign record for the size', () => {
+  const p = product({ offers: [offer({ size: '100 ml', price: 80, priceCurrency: 'GBP' }), offer({ size: '100 ml', price: 100 })] });
+  expect(judgeProducts(readProducts(html(p)), 'https://dior.com/sauvage', withRates).offers).toMatchObject([{ price: 100, currency: 'EUR' }]);
+});
+it('compares record conflicts at the rate of the day', () => {
+  const p = product({ offers: [offer({ size: '100 ml', price: 80, priceCurrency: 'GBP' }), offer({ size: '100 ml', price: 120, priceCurrency: 'USD' })] });
+  expect(judgeProducts(readProducts(html(p)), 'https://shop.example/sauvage', withRates).offers).toHaveLength(1);
+});
