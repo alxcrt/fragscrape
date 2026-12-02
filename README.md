@@ -89,6 +89,16 @@ node dist/cli/pin.js list
 node dist/cli/pin.js unpin <id>...                      # back to the pipeline's cut-out
 ```
 
+The pipeline cuts out one of the two sources' photos. The second one is used only when it shows the same
+lone bottle as the first, on a studio background, and is clearly sharper or less washed out. When the two
+photos show different things (a travel spray, a box, another edition) and the rule keeps the wrong one,
+choose by hand after looking at both; the pipeline then renders that photo and keeps the choice:
+
+```bash
+node dist/cli/pin.js photo <id> first|second            # this source's photo, from now on
+node dist/cli/pin.js photo <id> auto                    # back to the rule
+```
+
 `GET /health` stays unauthenticated for container health checks. Interactive API docs (Swagger UI) are at `/docs`, and the OpenAPI spec at `/openapi.json`; both are public, but requests made from the docs page still need a key (**Authorize**).
 
 ```bash
@@ -351,6 +361,7 @@ Changes only **add** fields or endpoints; existing ones keep working, so apps do
 need updating for each release. A breaking change would bump the major version
 (`info.version` here, `apiVersion` in `/health`) and be announced.
 
+- **2.11.2**: a cut-out no longer shows the bottle's box, a second bottle or the room it was photographed in when a studio photo of the bottle alone exists, and a "coming soon" graphic is no longer cut out as if it were a bottle. The affected cut-outs are rendered again in the background over the next hours; their URLs change (`&t=`). No fields changed.
 - **2.11.1**: a house's own web shop can price a perfume alone; each of its country storefronts is an offer at the price it asks. Web offers in other currencies use saved ECB rates when the market's currency has no offer.
 - **2.11.0**: perfumes without shop-list prices can get background web prices, marked `via: "search"`. Agreeing snippet offers from unread pages say `verified: false` and expire after seven days. Shop-list prices say `via: "list"`. Retry an `incomplete` answer after `retryAfter` seconds. See section 7.
 - **2.10.2**: prices exclude a shop's conflicting quotes for one size (unless the

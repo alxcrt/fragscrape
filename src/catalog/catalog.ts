@@ -134,6 +134,8 @@ export function initCatalog(): void {
   // Columns added while this was in development (a database from then keeps the older shape)
   try { db.exec('ALTER TABLE second_brand ADD COLUMN failed INTEGER NOT NULL DEFAULT 0'); } catch { /* exists */ }
   try { db.exec('ALTER TABLE second_link ADD COLUMN photo_tried_at DATETIME'); } catch { /* exists */ }
+  // 1 when the photo choice was made by hand (second.choosePhotoByHand): kept whatever the rules say
+  try { db.exec('ALTER TABLE second_link ADD COLUMN photo_by_hand INTEGER NOT NULL DEFAULT 0'); } catch { /* exists */ }
   // An entry is found by its page number when the second source's search names it
   db.exec('CREATE INDEX IF NOT EXISTS second_link_sid ON second_link (sid)');
   // Entries the first source was searched for and does not have: not asked again on every view

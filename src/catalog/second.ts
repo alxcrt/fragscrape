@@ -248,10 +248,30 @@ export function linkNeedsRequest(row: CatalogRow): boolean {
 /**
  * Record which photo to use for a linked perfume, or (null) that it could not be decided
  * now because a photo did not download: it stays undecided and is tried again in a day.
+ * A choice made by hand is left as it is.
  */
 export function setPhotoChoice(id: number, useSecond: boolean | null): void {
-  rawDb().prepare("UPDATE second_link SET photo = ?, photo_tried_at = datetime('now') WHERE id = ?")
+  rawDb().prepare("UPDATE second_link SET photo = ?, photo_tried_at = datetime('now') WHERE id = ? AND photo_by_hand = 0")
     .run(useSecond === null ? null : useSecond ? 1 : 0, id);
+}
+
+/**
+ * Choose the photo of a linked perfume by hand, after looking at both (cli/pin.ts): kept
+ * whatever the rules would choose, and used whenever it downloads. `null` hands the choice
+ * back to the rules, which make it again soon. False when the perfume has no linked page.
+ */
+export function choosePhotoByHand(id: number, useSecond: boolean | null): boolean {
+  return rawDb().prepare('UPDATE second_link SET photo = ?, photo_by_hand = ?, photo_tried_at = NULL WHERE id = ? AND sid IS NOT NULL')
+    .run(useSecond === null ? null : useSecond ? 1 : 0, useSecond === null ? 0 : 1, id).changes > 0;
+}
+
+/**
+ * Make the rules choose again between the photos of every linked perfume they had given the
+ * second photo (choices made by hand stay). Until a choice is made again, the cut-out
+ * stays as it is. The number of choices reopened.
+ */
+export function reopenSecondPhotoChoices(): number {
+  return rawDb().prepare('UPDATE second_link SET photo = NULL, photo_tried_at = NULL WHERE photo = 1 AND photo_by_hand = 0').run().changes;
 }
 
 export function photoUrl(sid: number): string {

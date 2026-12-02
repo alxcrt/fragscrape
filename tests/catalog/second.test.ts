@@ -299,6 +299,52 @@ describe('photo choice for perfumes that already have a cut-out', () => {
   });
 });
 
+describe('photo choices made by hand', () => {
+  const linkedPerfume = (name: string, sid: number, photo: number | null) => {
+    const id = catalog.upsertItem({ path: `Hand/${name}`, mediaKey: null, image: null, name, brand: 'Hand', variant: null, year: 2020, gender: null, rating: 8, votes: 10 });
+    // A choice the rules made carries the time it was made
+    mem.prepare("INSERT INTO second_link (id, sid, path, photo, photo_tried_at) VALUES (?, ?, ?, ?, CASE WHEN ? IS NULL THEN NULL ELSE datetime('now') END)")
+      .run(id, sid, `/perfume/Hand/${name}-${sid}.html`, photo, photo);
+    return id;
+  };
+  it('are kept whatever the rules choose later, until handed back', () => {
+    const id = linkedPerfume('Travel-Spray', 801, 0);
+    expect(second.choosePhotoByHand(id, true)).toBe(true);
+    expect(second.linked(id)).toMatchObject({ photo: true });
+    // The rules, or a photo that did not download, change nothing
+    second.setPhotoChoice(id, false);
+    second.setPhotoChoice(id, null);
+    expect(second.linked(id)).toMatchObject({ photo: true });
+    // Handed back: open, for the rules to choose again; then theirs to set
+    expect(second.choosePhotoByHand(id, null)).toBe(true);
+    expect(second.linked(id)).toMatchObject({ photo: null });
+    second.setPhotoChoice(id, false);
+    expect(second.linked(id)).toMatchObject({ photo: false });
+  });
+  it('need a linked page', () => {
+    const id = catalog.upsertItem({ path: 'Hand/Unlinked', mediaKey: null, image: null, name: 'Unlinked', brand: 'Hand', variant: null, year: 2020, gender: null, rating: 8, votes: 10 });
+    expect(second.choosePhotoByHand(id, true)).toBe(false);
+    mem.prepare('INSERT INTO second_link (id, sid, path) VALUES (?, NULL, NULL)').run(id);
+    expect(second.choosePhotoByHand(id, true)).toBe(false);
+  });
+  it('stay when the rules\' choices of the second photo are reopened', () => {
+    const auto = linkedPerfume('Boxed', 802, 1);
+    const kept = linkedPerfume('First-Chosen', 803, 0);
+    const hand = linkedPerfume('By-Hand', 804, null);
+    second.choosePhotoByHand(hand, true);
+    // Other tests' perfumes share this database: theirs are reopened too, and put back after
+    const others = (mem.prepare('SELECT id, photo_tried_at FROM second_link WHERE photo = 1 AND photo_by_hand = 0 AND id <> ?').all(auto)) as Array<{ id: number; photo_tried_at: string | null }>;
+    expect(second.reopenSecondPhotoChoices()).toBe(others.length + 1);
+    // Open and not "tried": the background chooses again soon, not a day later
+    expect(second.linked(auto)).toMatchObject({ photo: null });
+    expect(mem.prepare('SELECT photo_tried_at FROM second_link WHERE id = ?').get(auto)).toEqual({ photo_tried_at: null });
+    expect(second.linked(kept)).toMatchObject({ photo: false });
+    expect(second.linked(hand)).toMatchObject({ photo: true });
+    for (const row of others) mem.prepare('UPDATE second_link SET photo = 1, photo_tried_at = ? WHERE id = ?').run(row.photo_tried_at, row.id);
+    mem.prepare('UPDATE second_link SET photo = 1 WHERE id = ?').run(auto);
+  });
+});
+
 describe('budget shares and failures', () => {
   const original = transport.get;
   let calls: string[];

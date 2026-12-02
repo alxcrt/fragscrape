@@ -597,6 +597,78 @@ describe('photos that do not download', () => {
   }, 20000);
 });
 
+describe('which photo is cut out', () => {
+  const realFetch = global.fetch;
+  let requested: string[];
+  afterEach(() => { global.fetch = realFetch; });
+  beforeEach(() => { requested = []; });
+  const respond = (body: Buffer | null, url: string) => (body
+    ? { ok: true, url, headers: new Headers({ 'content-type': 'image/jpeg' }), arrayBuffer: async () => body }
+    : { ok: false, url, headers: new Headers() });
+  /** Serve `first` for the first source's photo and `secondPhoto` for the second's. */
+  const serve = (first: Buffer | null, secondPhoto: Buffer | null) => {
+    global.fetch = (async (url: string) => {
+      requested.push(String(url));
+      return respond(String(url).includes('fimgs.net') ? secondPhoto : first, String(url));
+    }) as unknown as typeof fetch;
+  };
+  /** A bottle alone on white, `size` px square. */
+  const lone = (size: number) => sharp(Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}"><rect width="100%" height="100%" fill="#ffffff"/>
+    <rect x="${0.42 * size}" y="${0.1 * size}" width="${0.16 * size}" height="${0.15 * size}" fill="#222"/>
+    <rect x="${0.3 * size}" y="${0.25 * size}" width="${0.4 * size}" height="${0.65 * size}" fill="#d8c27a"/></svg>`)).jpeg().toBuffer();
+  /** The same bottle, smaller, in front of its box. */
+  const boxed = (size: number) => sharp(Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}"><rect width="100%" height="100%" fill="#ffffff"/>
+    <rect x="${0.3 * size}" y="${0.05 * size}" width="${0.55 * size}" height="${0.85 * size}" fill="#f4f4f4" stroke="#888" stroke-width="${0.01 * size}"/>
+    <rect x="${0.26 * size}" y="${0.4 * size}" width="${0.08 * size}" height="${0.08 * size}" fill="#222"/>
+    <rect x="${0.2 * size}" y="${0.48 * size}" width="${0.2 * size}" height="${0.42 * size}" fill="#d8c27a"/></svg>`)).jpeg().toBuffer();
+  /** A drawing of the second source's "image coming soon" graphic. */
+  const comingSoon = () => sharp(Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1536"><rect width="100%" height="100%" fill="#eeeeee"/>
+    <rect x="409" y="183" width="207" height="170" rx="10" fill="#b3b3b3"/><rect x="374" y="367" width="277" height="84" rx="8" fill="#b3b3b3"/>
+    <path d="M384 474 L640 474 L830 570 Q843 580 843 600 L834 1290 Q830 1340 770 1340 L254 1340 Q194 1340 190 1290 L181 600 Q181 580 194 570 Z" fill="#b3b3b3"/>
+    <circle cx="512" cy="806" r="166" fill="#ffffff"/></svg>`)).png().toBuffer();
+  const linkedPerfume = (key: string, sid: number) => {
+    const id = catalog.upsertItem({ path: `Choice/${key}`, mediaKey: key, image: `perfumes/${key.slice(0, 2)}/${key}_${key}-choice_1200.jpg`, name: key, brand: 'Choice', variant: null, year: 2021, gender: null, rating: 8, votes: 10 });
+    mem.prepare('INSERT INTO second_link (id, sid, path) VALUES (?, ?, ?)').run(id, sid, `/perfume/Choice/${key}-${sid}.html`);
+    return id;
+  };
+
+  it('keeps the first photo when the second, larger one shows the bottle in front of its box', async () => {
+    serve(await lone(500), await boxed(2400));
+    const id = linkedPerfume('c0ffe1', 9101);
+    await service.image(id, 'small');
+    expect(secondSource.linked(id)).toMatchObject({ photo: false });
+  }, 20000);
+
+  it('takes the second photo when it is a sharper one of the bottle alone', async () => {
+    serve(await lone(500), await lone(2400));
+    const id = linkedPerfume('c0ffe2', 9102);
+    await service.image(id, 'small');
+    expect(secondSource.linked(id)).toMatchObject({ photo: true });
+  }, 20000);
+
+  it('never cuts out the second source\'s "image coming soon" graphic', async () => {
+    serve(await lone(500), await comingSoon());
+    const id = linkedPerfume('c0ffe3', 9103);
+    expect(await service.image(id, 'small')).toMatchObject({ final: false });
+    // As if it did not download: the first photo is used and the choice stays open
+    expect(secondSource.linked(id)).toMatchObject({ photo: null });
+    // A perfume with only that graphic has no image
+    const only = catalog.insertFromSearch({ name: 'Coming Soon', brand: 'Choice', year: 2026, gender: null });
+    secondSource.setLink(only, 9104, '/perfume/Choice/Coming-Soon-9104.html');
+    expect(await service.image(only, 'small')).toBeNull();
+  }, 20000);
+
+  it('keeps a choice made by hand, also while its photo does not download', async () => {
+    serve(await lone(2400), null);
+    const id = linkedPerfume('c0ffe4', 9105);
+    secondSource.choosePhotoByHand(id, true);
+    // The second photo is gone for now: the first is shown meanwhile, and the choice stays
+    expect(await service.image(id, 'small')).toMatchObject({ final: false });
+    expect(requested.some((u) => u.includes('o.9105.jpg'))).toBe(true);
+    expect(secondSource.linked(id)).toMatchObject({ photo: true });
+  }, 20000);
+});
+
 describe('cut-outs made before the glass repair restored missing pieces', () => {
   const realFetch = global.fetch;
   let requested: string[];
