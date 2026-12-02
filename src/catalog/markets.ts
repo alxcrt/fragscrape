@@ -16,7 +16,7 @@ interface MarketFacts {
   alsoFirstFor: readonly string[];
   /**
    * For a web search of its shops (webPrices.ts): the country the search is made as from,
-   * how its shops are named to the search, and which shops to search
+   * and how its shops are named to the search.
    */
   search: { country: string; shops: string };
 }

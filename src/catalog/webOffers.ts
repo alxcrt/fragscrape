@@ -24,7 +24,10 @@ export function housePrices(offers: Offer[], house: string, market: Market, tabl
   }
   const currency = marketCurrency(market);
   for (const group of sizes.values()) {
-    const sorted = group.map(offer => ({ offer, price: convert(offer.price, offer.currency, currency, table)! }))
+    const amount = (offer: Offer) => convert(offer.price, offer.currency, currency, table)!;
+    const consistent = group.filter(o => !group.some(other => other.link === o.link && Math.round(amount(other) * 100) !== Math.round(amount(o) * 100)));
+    if (!consistent.length) continue;
+    const sorted = consistent.map(offer => ({ offer, price: amount(offer) }))
       .sort((a, b) => a.price - b.price || (a.offer.link ?? '').localeCompare(b.offer.link ?? ''));
     const middle = sorted.length >> 1;
     const chosen = sorted[middle];

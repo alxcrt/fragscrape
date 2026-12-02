@@ -826,6 +826,8 @@ it.each(['gone', 'answered'] as const)('a redirected %s answer overrides another
 it('stores a GBP house snippet and answers its converted price with the live rate day', async () => {
   const name = 'Web Foreign House';
   const id = unlisted(name);
+  await priceBook.refreshRates();
+  mem.prepare("UPDATE exchange_rates SET rates = json_set(rates, '$.GBP', 0.83543)").run();
   onTheWeb[name] = async () => {
     const url = `https://dior.co.uk/${slug(name)}`;
     return { addresses: [url], pages: new Map([[url, [{ title: `Dior ${name} Eau de Toilette 30 ml`, snippet: '30 ml 25 GBP' }]]]) };
@@ -833,7 +835,7 @@ it('stores a GBP house snippet and answers its converted price with the live rat
   await service.prices(id, { currency: 'EUR' });
   await service.offersIdle();
   expect(webRow(id)?.offers).toMatchObject([{ price: 25, currency: 'GBP', verified: false }]);
-  expect((await service.prices(id, { currency: 'EUR' })).prices).toMatchObject({ converted: true, rateDay: '2026-12-01', verified: false, estimate: { ml: 30, price: 12.5 } });
+  expect((await service.prices(id, { currency: 'EUR' })).prices).toMatchObject({ converted: true, rateDay: '2026-12-01', verified: false, estimate: { ml: 30, price: 29.92 } });
 });
 it('uses a house record alone and takes the median across country pages', async () => {
   const name = 'Web House Record';

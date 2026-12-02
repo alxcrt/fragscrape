@@ -13,9 +13,10 @@ export type SearchReading =
   | { status: 'none' | 'unread'; report: SearchReport };
 
 export async function search(ask: WebAsk & Pick<JudgeAsk, 'names' | 'knowsHouse'>): Promise<SearchReading> {
-  const query = { ...ask, table: rates(), at: Date.now() };
+  const table = rates();
   const discovered = await discover({ sold: ask.sold, market: ask.market });
   const pages = await readPages(discovered.addresses);
+  const query = { ...ask, table, at: Date.now() };
   const report: SearchReport = { searches: discovered.searches, tokens: discovered.tokens, discovered: discovered.addresses.length, answered: 0, unread: discovered.truncated ? 1 : 0, refused: 0 };
   const offers: Offer[] = [];
   const snippetPages: SnippetPage[] = [];

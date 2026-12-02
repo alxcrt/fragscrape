@@ -20,15 +20,15 @@ const literal = (text: string): string => text.replace(/[.*+?^${}()|[\]\\]/g, '\
 const currencies = new Map<string, Set<string>>();
 for (const currency of Intl.supportedValuesOf('currency')) {
   for (const currencyDisplay of ['symbol', 'narrowSymbol', 'code'] as const) {
-    const sign = new Intl.NumberFormat('en', { style: 'currency', currency, currencyDisplay }).formatToParts(1).find(p => p.type === 'currency')!.value.toLowerCase();
+    const sign = new Intl.NumberFormat('en-001', { style: 'currency', currency, currencyDisplay }).formatToParts(1).find(p => p.type === 'currency')!.value.toLowerCase();
     currencies.set(sign, (currencies.get(sign) ?? new Set()).add(currency));
   }
 }
+const codes = Intl.supportedValuesOf('currency').map(c => c.toLowerCase()).join('|');
 const signs = [...currencies.keys()].sort((a, b) => b.length - a.length);
 const moneyPattern = signs.map(sign => `${/^[a-z]/.test(sign) ? '(?<![a-z])' : ''}${literal(sign)}${/[a-z]$/.test(sign) ? '(?![a-z])' : ''}`).join('|');
 
-function currencyOf(before: string | undefined, after: string | undefined, url: string): string | null {
-  const markers = [before, after].filter((s): s is string => !!s);
+function currencyOf(markers: string[], url: string): string | null {
   const possible = [...currencies.get(markers[0]) ?? []].filter(code => markers.every(sign => currencies.get(sign)?.has(code)));
   if (possible.length === 1) return possible[0];
   const suffix = new URL(url).hostname.split('.').at(-1)!;
@@ -71,10 +71,10 @@ function quotes(snippet: string, url: string, currency: string, table: Rates | n
   if (UNAVAILABLE.test(snippet) || tokenize(snippet).some(w => otherProduct(w) === 'other') || /\b(?:samples?|decants?)\b/.test(normalizeText(snippet))) return [];
   const sign = `(?:${moneyPattern})`;
   const perMeasure = new RegExp(`(?:(?<!\\d ?)${sign} ?)?\\d[\\d., ]*(?: ?${sign})? ?(?:/|pro|per|je|par|al|por) ?\\d*[.,]?\\d* ?(?:ml|cl|l|liter|litre|litro|oz|fl\\.? ?oz|kg|g)(?![a-z])`, 'g');
-  const flat = plain(snippet).replace(/[\u00a0\u202f]/g, ' ').replace(perMeasure, ' ');
+  const display = new RegExp(`(${sign} ?\\d{1,5}[.,]\\d{2}|\\d{1,5}[.,]\\d{2} ?${sign})\\1(?=\\d+(?:[.,]\\d+)? ?(?:ml|cl|oz)(?![a-z]))`, 'g');
+  const flat = plain(snippet).replace(/[\u00a0\u202f]/g, ' ').replace(perMeasure, ' ').replace(display, '$1 ');
   const figure = '(?<![\\d.,−-])\\d{1,5}(?:[., ]\\d{3}(?!\\d))*(?:[.,]\\d{1,2}|[.,] ?[-–—])?(?![\\d.,])';
-  const codes = Intl.supportedValuesOf('currency').map(c => c.toLowerCase()).join('|');
-  const amounts = new RegExp(`(?<before>${sign}) ?(?<prefix>${figure})(?: ?(?<code>${codes})(?![a-z]))?|(?<suffix>${figure}) ?(?<after>${sign})`, 'g');
+  const amounts = new RegExp(`(?:(?<![a-z])(?<codeBefore>${codes}) ?)?(?<before>${sign}) ?(?<prefix>${figure})(?: ?(?<codeAfter>${codes})(?![a-z]))?|(?<suffix>${figure}) ?(?<after>${sign})(?: ?(?<suffixCode>${codes})(?![a-z]))?`, 'g');
   const tokens: Array<{ start: number; end: number; ml?: number; price?: number; currency?: string }> = [];
   for (const found of flat.matchAll(amounts)) {
     if (NOT_THE_PRICE.test(flat.slice(Math.max(0, found.index - 64), found.index))) continue;
@@ -82,7 +82,8 @@ function quotes(snippet: string, url: string, currency: string, table: Rates | n
     const decimal = raw.match(/[.,](\d{1,2})$/);
     const whole = decimal ? raw.slice(0, -decimal[0].length) : raw;
     const price = Number(`${whole.replace(/[., ]/g, '')}${decimal ? `.${decimal[1]}` : ''}`);
-    const quoted = currencyOf(found.groups?.before ?? found.groups?.after, found.groups?.code, url);
+    const markers = ['before', 'after', 'codeBefore', 'codeAfter', 'suffixCode'].flatMap(key => found.groups?.[key] ? [found.groups[key]] : []);
+    const quoted = currencyOf(markers, url);
     if (!(price > 0 && price < MAX_PRICE) || !quoted || convert(price, quoted, currency, table) === null) return [];
     tokens.push({ start: found.index, end: found.index + found[0].length, price, currency: quoted });
   }

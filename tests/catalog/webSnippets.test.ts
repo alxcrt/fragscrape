@@ -150,3 +150,29 @@ it('requires rates for a foreign quote and refuses an unknown currency', () => {
   expect(kept([result('dior.co.uk', '30 ml 25 GBP')])).toEqual([]);
   expect(kept([result('dior.com', '30 ml 25 XYZ')], undefined, withRates)).toEqual([]);
 });
+
+it.each(['€25.00€25.0030ml', '28,00 €28,00 €30ml', '£25.00£25.0030ml'])('reads identical adjacent display prices in %s', snippet => {
+  const offers = kept([result('dior.co.uk', snippet)], undefined, withRates);
+  expect(offers).toMatchObject([{ ml: 30, price: snippet.startsWith('28') ? 28 : 25 }]);
+});
+it('does not normalize different or incomplete adjacent display prices', () => {
+  expect(kept([result('dior.co.uk', '€25.00€28.0030ml')], undefined, withRates)).toEqual([]);
+  expect(kept([result('dior.co.uk', '€25.00€25.0')], undefined, withRates)).toEqual([]);
+});
+it('does not treat conflicting snippets at the same house address as country prices', () => {
+  expect(kept([[a[0].replace('shop-a.com', 'dior.com'), [{ title: 'Sauvage Eau de Parfum', snippet: '100 ml 90 EUR' }, { title: 'Sauvage Eau de Parfum', snippet: '100 ml 98 EUR' }]]])).toEqual([]);
+});
+
+it.each(['USD $90', '$90 USD', '90 $ USD', 'US$90'])('reads the adjacent currency code in %s', price => {
+  expect(kept([result('one.com', `100 ml ${price}`), result('two.com', '100 ml 95 USD')], undefined, withRates).map(o => o.currency)).toEqual(['USD', 'USD']);
+});
+it('refuses contradictory currency codes beside a sign', () => {
+  expect(kept([result('dior.com', '100 ml USD $90 CAD')], undefined, withRates)).toEqual([]);
+});
+it('uses a house as the second agreeing retailer for another shop', () => {
+  expect(kept([result('dior.com'), b])).toHaveLength(2);
+});
+
+it('does not use letters inside a word as an adjacent currency code', () => {
+  expect(kept([result('one.com', '100 ml bogusUSD $90'), result('two.com', '100 ml bogusUSD $95')], undefined, withRates)).toEqual([]);
+});
