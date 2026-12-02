@@ -285,6 +285,29 @@ describe('which offers are the perfume\'s own bottle', () => {
     expect(ownOffers([at('macys.com', 'cheirosa-71-perfume-mist'), at('sephora.com', 'sol-de-janeiro-cheirosa-71-mist'), at('ulta.com', null)], { house: 'Sol de Janeiro', name: 'Cheirosa \'71' })).toHaveLength(3);
   });
 
+  it('leaves out, of one shop\'s prices for one size, the offers whose page does not name the perfume when another of them does', () => {
+    // As stored for Alezz Hersh 2 on 2 December 2026: the cheaper page is another perfume
+    const hersh = { house: 'Alezz', name: 'Hersh 2', version: null };
+    const listed = [
+      at('jomashop.com', 'hersh-lahab-unisex-harsh-lahab-edp-spray-3-4-oz-fragrances-6287046770188.html', 100, 56.99),
+      at('jomashop.com', 'alezz-oud-unisex-hersh-2-edp-spray-3-4-oz-fragrances-6287046770102.html', 100, 80.74),
+    ];
+    expect(shops(ownOffers(listed, hersh))).toEqual(['jomashop.com 80.74']);
+    expect(bySize(ownOffers(listed, hersh))).toMatchObject([{ ml: 100, price: 80.74, shops: 1 }]);
+    // Where every page names it, the pages cannot tell: both stay, and the size is left to the other shops
+    const both = [
+      at('scentamor.de', 'products/parfums-de-marly-delina', 75, 270),
+      at('scentamor.de', 'products/parfums-de-marly-delina-exklusif', 75, 295),
+      at('flaconi.de', 'parfums-de-marly-delina-75ml', 75, 285),
+    ];
+    expect(shops(ownOffers(both, { house: 'Parfums de Marly', name: 'Delina' }))).toEqual(['scentamor.de 270', 'scentamor.de 295', 'flaconi.de 285']);
+    expect(bySize(ownOffers(both, { house: 'Parfums de Marly', name: 'Delina' }))).toMatchObject([{ ml: 75, price: 285, shops: 1 }]);
+    // One price, or pages that cannot be read: nothing is left out for it
+    const same = [at('jomashop.com', 'hersh-lahab-edp-3-4-oz', 100, 80.74), at('jomashop.com', 'alezz-hersh-2-edp-3-4-oz', 100, 80.74)];
+    expect(ownOffers(same, hersh)).toHaveLength(2);
+    expect(ownOffers([at('jomashop.com', null, 100, 56.99), at('jomashop.com', 'alezz-hersh-2-edp', 100, 80.74)], hersh)).toHaveLength(1);
+  });
+
   it('keeps what it cannot read', () => {
     const unread: Offer[] = [at('a.com', null), { shop: 'b.com', ml: 100, price: 90, currency: 'EUR', link: 'not an address' }];
     expect(ownOffers(unread, { house: 'Anything', name: '' })).toHaveLength(2);
