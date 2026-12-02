@@ -13,6 +13,7 @@ jest.mock('../../src/catalog/imageWorkerClient', () => ({ matteInWorker: async (
 import * as catalog from '../../src/catalog/catalog';
 import * as service from '../../src/catalog/service';
 import * as priceBook from '../../src/catalog/prices';
+import logger from '../../src/utils/logger';
 import type { Market } from '../../src/catalog/markets';
 import { transport, PageRequest, PageResponse, WayError } from '../../src/catalog/upstream';
 
@@ -652,6 +653,29 @@ describe('a shelf', () => {
       expect(of('eu')).toHaveLength(1);
       expect(service.offersQueued()).toBe(0);
     } finally {
+      jest.useRealTimers();
+    }
+  });
+
+  it('a queued reading of a perfume that is no longer in the catalog is let go quietly', async () => {
+    jest.useFakeTimers({ doNotFake: ['nextTick', 'setImmediate', 'queueMicrotask'] });
+    const warned = jest.spyOn(logger, 'warn');
+    try {
+      const id = entry('Gone Meanwhile');
+      pages.eu['Dior/Gone Meanwhile'] = euShops('Gone Meanwhile');
+      const fill = mem.prepare('INSERT INTO upstream_requests (source, at) VALUES (?, ?)');
+      for (let i = 0; i < 3; i++) fill.run('first-eu', now());
+      await service.pricesOf([{ id }], 'EUR');
+      await jest.advanceTimersByTimeAsync(0);
+      expect(service.offersQueued()).toBe(1);
+      mem.prepare('DELETE FROM catalog WHERE id = ?').run(id);
+      expect(catalog.getById(id)).toBeUndefined();
+      await jest.advanceTimersByTimeAsync(61 * 1000);
+      expect(service.offersQueued()).toBe(0);
+      expect(of('eu')).toEqual([]);
+      expect(warned).not.toHaveBeenCalled();
+    } finally {
+      warned.mockRestore();
       jest.useRealTimers();
     }
   });

@@ -169,6 +169,109 @@ describe('a reading that fails for a reason of its own', () => {
     expect(queue.size()).toBe(1);
   });
 
+  it('is not tried again before its time, however many passes other readings start meanwhile', async () => {
+    let tries = 0;
+    const made: string[] = [];
+    const queue = queueOf(async (id, kind) => {
+      if (id === 1) { tries += 1; throw new Error('SQLITE_BUSY: database is locked'); }
+      made.push(`${kind}:${id}`);
+    });
+    queue.add(1, 'a');
+    await settle();
+    expect(tries).toBe(1);
+    // Other perfumes are asked for, one after another, each starting a pass: they are read, it is left alone
+    for (let id = 2; id <= 9; id++) { queue.add(id, id % 2 ? 'a' : 'b'); await settle(); }
+    expect(made).toHaveLength(8);
+    expect(tries).toBe(1);
+    expect(queue.size()).toBe(1);
+    expect(warned).not.toHaveBeenCalled();
+    // Asked for again itself: still not before its time
+    queue.add(1, 'a');
+    await settle();
+    await jest.advanceTimersByTimeAsync(MINUTE - 1000);
+    await settle();
+    expect(tries).toBe(1);
+    await jest.advanceTimersByTimeAsync(1000);
+    await settle();
+    expect(tries).toBe(2);
+    expect(queue.size()).toBe(1);
+  });
+
+  it('waits for a look of its own when the look that is due comes before its time', async () => {
+    let tries = 0, busy = true;
+    const queue = queueOf(async (id) => {
+      if (id === 1) { tries += 1; throw new Error('its own'); }
+      if (busy) throw new SourceBusyError();
+    });
+    // A look is due a minute from now, for the reading that is merely busy
+    queue.add(2, 'b');
+    await settle();
+    // Half a minute on another reading fails for a reason of its own: its time is a minute after that
+    await jest.advanceTimersByTimeAsync(MINUTE / 2);
+    queue.add(1, 'a');
+    await settle();
+    expect(tries).toBe(1);
+    // The look that was due comes too early for it: the other is read, and it is not tried
+    busy = false;
+    await jest.advanceTimersByTimeAsync(MINUTE / 2);
+    await settle();
+    expect(queue.size()).toBe(1);
+    expect(tries).toBe(1);
+    // ...and it is not forgotten: another look was set, and that one tries it
+    expect(jest.getTimerCount()).toBe(1);
+    await jest.advanceTimersByTimeAsync(MINUTE);
+    await settle();
+    expect(tries).toBe(2);
+  });
+
+  it('is counted for its own kind: the same perfume of another kind has its own count', async () => {
+    const tries: Record<Kind, number> = { a: 0, b: 0 };
+    // Of kind a it always fails; of kind b it fails twice and then works
+    const queue = queueOf(async (_id, kind) => {
+      tries[kind] += 1;
+      if (kind === 'a' || tries.b <= 2) throw new Error('its own');
+    });
+    queue.add(1, 'a');
+    queue.add(1, 'b');
+    await settle();
+    await jest.advanceTimersByTimeAsync(MINUTE);
+    await settle();
+    // Two failures each: neither is dropped yet (four failures of one perfume would be, counted together)
+    expect(tries).toEqual({ a: 2, b: 2 });
+    expect(queue.size()).toBe(2);
+    expect(warned).not.toHaveBeenCalled();
+    await jest.advanceTimersByTimeAsync(MINUTE);
+    await settle();
+    // The third of kind a is dropped; that of kind b worked, and that does not clear the other's count
+    expect(tries).toEqual({ a: 3, b: 3 });
+    expect(queue.size()).toBe(0);
+    expect(warned).toHaveBeenCalledTimes(1);
+    expect(warned.mock.calls[0][0]).toMatch(/perfume 1 \(a\) failed 3 times/);
+  });
+
+  it('is dropped all the same when what was thrown is no Error, and the readings behind it are made', async () => {
+    const made: string[] = [];
+    const queue = queueOf(async (id, kind) => {
+      // eslint-disable-next-line @typescript-eslint/no-throw-literal
+      if (id === 1) throw undefined;
+      made.push(`${kind}:${id}`);
+    });
+    queue.add(1, 'a');
+    queue.add(2, 'a');
+    queue.add(3, 'b');
+    await settle();
+    for (let look = 0; look < 2; look++) { await jest.advanceTimersByTimeAsync(MINUTE); await settle(); }
+    expect(queue.size()).toBe(0);
+    expect(made).toEqual(['a:2', 'b:3']);
+    expect(warned).toHaveBeenCalledTimes(1);
+    expect(warned.mock.calls[0][0]).toMatch(/failed 3 times running and are dropped: undefined/);
+    expect(jest.getTimerCount()).toBe(0);
+    // A later reading is made as ever: the queue is not stuck
+    queue.add(4, 'b');
+    await settle();
+    expect(made).toEqual(['a:2', 'b:3', 'b:4']);
+  });
+
   it('counts only failures running: one that worked in between starts over', async () => {
     const outcomes = ['fail', 'fail', 'work', 'fail', 'fail', 'work'];
     const queue = queueOf(async () => {
@@ -208,10 +311,13 @@ describe('a reading that fails for a reason of its own', () => {
 });
 
 describe('a pass that ends in an error', () => {
-  it('is taken up at the next look, never at once', async () => {
-    let tries = 0;
+  it('is taken up at the next look, never at once, and what it had dropped stays dropped', async () => {
+    let tries = 0, others = 0;
     const queue = queueOf(async (id) => {
       if (id === 1) { tries += 1; throw new Error('unreadable row'); }
+      others += 1;
+      // The other kind's reading cannot be made during the first two passes
+      if (others <= 2) throw new SourceBusyError();
     });
     // The warning itself fails once (the log cannot be written): the pass ends there
     warned.mockImplementationOnce(() => { throw new Error('log full'); });
@@ -220,18 +326,37 @@ describe('a pass that ends in an error', () => {
     await settle();
     await jest.advanceTimersByTimeAsync(MINUTE);
     await settle();
-    expect(tries).toBe(2);
+    expect([tries, others]).toEqual([2, 2]);
     await jest.advanceTimersByTimeAsync(MINUTE);
     await settle();
-    // Third failure: the pass broke off while dropping it. Nothing ran away; one look is set
-    expect(tries).toBe(3);
+    // Third failure: the pass broke off while saying that it drops the reading. The reading is
+    // gone all the same, the other kind was not read in that pass, and nothing ran away: one look is set
+    expect([tries, others]).toEqual([3, 2]);
     expect(queue.size()).toBe(1);
     expect(jest.getTimerCount()).toBe(1);
     expect(warned.mock.calls[1][0]).toMatch(/Reading queued things failed: log full/);
     await jest.advanceTimersByTimeAsync(MINUTE);
     await settle();
-    expect(tries).toBe(4);
+    expect([tries, others]).toEqual([3, 3]);
     expect(queue.size()).toBe(0);
+  });
+});
+
+describe('the look that is set', () => {
+  it('does not keep the process running', async () => {
+    jest.useRealTimers();
+    const timers = jest.spyOn(global, 'setTimeout');
+    try {
+      const queue = queueOf(async () => { throw new SourceBusyError(); });
+      queue.add(1, 'a');
+      await settle();
+      const look = timers.mock.results.map((result) => result.value as NodeJS.Timeout).find((_timer, i) => timers.mock.calls[i][1] === MINUTE);
+      expect(look).toBeDefined();
+      expect(look!.hasRef()).toBe(false);
+      queue.clear();
+    } finally {
+      timers.mockRestore();
+    }
   });
 });
 
