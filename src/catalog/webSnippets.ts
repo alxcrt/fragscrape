@@ -1,8 +1,9 @@
 import { getDomain, getDomainWithoutSuffix } from 'tldts';
 import { address, SearchEvidence } from './webDiscovery';
-import { BOTTLE_ML, MAX_PRICE, Offer, SIZE_IN_TEXT, sizesInText } from './prices';
-import { marketCurrency, marketSearch } from './markets';
+import { BOTTLE_ML, MAX_PRICE, Offer, SIZE_IN_TEXT, sizesInText, Rates, convert } from './prices';
+import { marketCurrency } from './markets';
 import { normalizeText, otherProduct, tokenize } from './normalize';
+import { distinctOffers, houseShop, marketOffers, storefront } from './webOffers';
 import { identity, JudgeAsk } from './webProducts';
 
 export interface SnippetPage { url: string; status: 'unread' | 'refused' }
@@ -16,34 +17,25 @@ const NOT_THE_PRICE = /(?<![a-zà-ÿ])(?:uvp|rrp|recommended(?: retail)? price|l
 const plain = (text: string): string => text.toLowerCase().replace(/~~[^~]*~~/g, ' ').replace(/[#*`|]+/g, ' ').replace(/\s+/g, ' ').trim();
 const literal = (text: string): string => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
-/** How an amount is written: the pattern of its figure, by itself (not the tail or the head of a longer one) */
-function amountOf(price: number): string {
-  const cents = Math.round(price * 100);
-  const whole = Math.trunc(cents / 100);
-  const part = cents % 100;
-  // Thousands may be set apart by a point, a comma or a space
-  const digits = String(whole).replace(/\B(?=(\d{3})+(?!\d))/g, '[., ]?');
-  if (part === 0) return `(?<![\\d.,])${digits}(?:[.,]00?|[.,] ?[-–—])?(?![.,]?\\d)`;
-  // "66,50", and "66,5" where a shop leaves the nought out
-  const written = String(part).padStart(2, '0');
-  return `(?<![\\d.,])${digits}[.,]${part % 10 === 0 ? `${written[0]}0?` : written}(?!\\d)`;
-}
-
-/**
- * Whether `price` stands in `text` as the amount of money asked: the figure by itself,
- * with the currency's sign or name right before or after it ("94,00 €", "€94",
- * "EUR 94.-" and "1.299,00 €"),
- * and not as a recommended, former or shipping price. Not "94 ml", "1994 €" or
- * "94,95 €". `money`: how the currency is written, lower case.
- */
-function priceIn(text: string, price: number, money: readonly string[]): boolean {
-  const flat = plain(text);
-  const amount = amountOf(price);
-  const sign = `(?:${money.map(literal).join('|')})`;
-  for (const found of flat.matchAll(new RegExp(`${sign} ?${amount}|${amount} ?${sign}`, 'g'))) {
-    if (!NOT_THE_PRICE.test(flat.slice(Math.max(0, found.index - 64), found.index))) return true;
+const currencies = new Map<string, Set<string>>();
+for (const currency of Intl.supportedValuesOf('currency')) {
+  for (const currencyDisplay of ['symbol', 'narrowSymbol', 'code'] as const) {
+    const sign = new Intl.NumberFormat('en-001', { style: 'currency', currency, currencyDisplay }).formatToParts(1).find(p => p.type === 'currency')!.value.toLowerCase();
+    currencies.set(sign, (currencies.get(sign) ?? new Set()).add(currency));
   }
-  return false;
+}
+const codes = Intl.supportedValuesOf('currency').map(c => c.toLowerCase()).join('|');
+const signs = [...currencies.keys()].sort((a, b) => b.length - a.length);
+const moneyPattern = signs.map(sign => `${/^[a-z]/.test(sign) ? '(?<![a-z])' : ''}${literal(sign)}${/[a-z]$/.test(sign) ? '(?![a-z])' : ''}`).join('|');
+
+function currencyOf(markers: string[], url: string): string | null {
+  const possible = [...currencies.get(markers[0]) ?? []].filter(code => markers.every(sign => currencies.get(sign)?.has(code)));
+  if (possible.length === 1) return possible[0];
+  const suffix = new URL(url).hostname.split('.').at(-1)!;
+  if (!/^[a-z]{2}$/.test(suffix)) return null;
+  const region = new Intl.Locale(`und-${suffix.toUpperCase()}`).region!;
+  const local = possible.filter(code => code.startsWith(region));
+  return local.length === 1 ? local[0] : null;
 }
 
 function gtin(word: string): boolean {
@@ -73,24 +65,27 @@ function retailers(pages: Array<{ shop: string; url: string }>): Map<string, str
   return new Map([...parent.keys()].map(shop => [shop, find(shop)]));
 }
 
-interface Quote { ml: number; price: number }
+interface Quote { ml: number; price: number; currency: string }
 /** An amount pairs with its uniquely nearest adjacent size token. */
-function quotes(snippet: string, money: readonly string[]): Quote[] {
+function quotes(snippet: string, url: string, currency: string, table: Rates | null): Quote[] {
   if (UNAVAILABLE.test(snippet) || tokenize(snippet).some(w => otherProduct(w) === 'other') || /\b(?:samples?|decants?)\b/.test(normalizeText(snippet))) return [];
-  const sign = `(?:${[...new Set([...money, '€', 'eur', 'euro', '$', 'usd'])].map(literal).join('|')})`;
+  const sign = `(?:${moneyPattern})`;
   const perMeasure = new RegExp(`(?:(?<!\\d ?)${sign} ?)?\\d[\\d., ]*(?: ?${sign})? ?(?:/|pro|per|je|par|al|por) ?\\d*[.,]?\\d* ?(?:ml|cl|l|liter|litre|litro|oz|fl\\.? ?oz|kg|g)(?![a-z])`, 'g');
-  const flat = plain(snippet).replace(/[\u00a0\u202f]/g, ' ').replace(perMeasure, ' ');
+  const display = new RegExp(`(${sign} ?\\d{1,5}[.,]\\d{2}|\\d{1,5}[.,]\\d{2} ?${sign})\\1(?=\\d+(?:[.,]\\d+)? ?(?:ml|cl|oz)(?![a-z]))`, 'g');
+  const flat = plain(snippet).replace(/[\u00a0\u202f]/g, ' ').replace(perMeasure, ' ').replace(display, '$1 ');
   const figure = '(?<![\\d.,−-])\\d{1,5}(?:[., ]\\d{3}(?!\\d))*(?:[.,]\\d{1,2}|[.,] ?[-–—])?(?![\\d.,])';
-  const amounts = new RegExp(`${sign} ?${figure}|${figure} ?${sign}(?![a-z])`, 'g');
-  const tokens: Array<{ start: number; end: number; ml?: number; price?: number }> = [];
+  const amounts = new RegExp(`(?:(?<![a-z])(?<codeBefore>${codes}) ?)?(?<before>${sign}) ?(?<prefix>${figure})(?: ?(?<codeAfter>${codes})(?![a-z]))?|(?<suffix>${figure}) ?(?<after>${sign})(?: ?(?<suffixCode>${codes})(?![a-z]))?`, 'g');
+  const tokens: Array<{ start: number; end: number; ml?: number; price?: number; currency?: string }> = [];
   for (const found of flat.matchAll(amounts)) {
     if (NOT_THE_PRICE.test(flat.slice(Math.max(0, found.index - 64), found.index))) continue;
-    const raw = found[0].replace(new RegExp(sign, 'g'), '').trim().replace(/[.,] ?[-–—]$/, '');
+    const raw = (found.groups!.prefix ?? found.groups!.suffix).trim().replace(/[.,] ?[-–—]$/, '');
     const decimal = raw.match(/[.,](\d{1,2})$/);
     const whole = decimal ? raw.slice(0, -decimal[0].length) : raw;
     const price = Number(`${whole.replace(/[., ]/g, '')}${decimal ? `.${decimal[1]}` : ''}`);
-    if (!(price > 0 && price < MAX_PRICE) || !priceIn(found[0], price, money)) return [];
-    tokens.push({ start: found.index, end: found.index + found[0].length, price });
+    const markers = ['before', 'after', 'codeBefore', 'codeAfter', 'suffixCode'].flatMap(key => found.groups?.[key] ? [found.groups[key]] : []);
+    const quoted = currencyOf(markers, url);
+    if (!(price > 0 && price < MAX_PRICE) || !quoted || convert(price, quoted, currency, table) === null) return [];
+    tokens.push({ start: found.index, end: found.index + found[0].length, price, currency: quoted });
   }
   // Use the size reader's own pattern and conversions, including shops' rounded ounce labels.
   for (const found of flat.matchAll(SIZE_IN_TEXT)) {
@@ -111,7 +106,7 @@ function quotes(snippet: string, money: readonly string[]): Quote[] {
     if (token.price === undefined) continue;
     const j = nearest(i), size = j === null ? undefined : tokens[j];
     if (j === null || size?.ml === undefined) return [];
-    if (size.ml >= BOTTLE_ML) result.push({ ml: size.ml, price: token.price });
+    if (size.ml >= BOTTLE_ML) result.push({ ml: size.ml, price: token.price, currency: token.currency! });
   }
   return result;
 }
@@ -122,34 +117,41 @@ export function snippetOffers(results: Map<string, SearchEvidence[]>, pages: Sni
   const candidates: Offer[] = [];
   for (const [url, evidence] of results) {
     if (!unread.has(url) || address(url) !== url) continue;
-    const shop = getDomain(url, { allowPrivateDomains: true });
-    if (!shop) continue;
+    if (!getDomain(url, { allowPrivateDomains: true })) continue;
+    const shop = storefront(url);
     for (const { title, snippet } of evidence) {
       if (identity({ names: [title], brands: [ask.sold.house] }, url, ask) !== null) continue;
-      for (const quote of quotes(snippet, marketSearch(ask.market).money)) {
-        const offer = { ...quote, shop, currency: marketCurrency(ask.market), link: url, title: title.slice(0, 200), verified: false as const };
+      for (const quote of quotes(snippet, url, marketCurrency(ask.market), ask.table ?? null)) {
+        const offer = { ...quote, shop, link: url, title: title.slice(0, 200), verified: false as const };
         candidates.push(offer);
       }
     }
   }
-  const sources = retailers(candidates.map(o => ({ shop: getDomainWithoutSuffix(o.shop, { allowPrivateDomains: true })!, url: o.link! })));
+  const preferred = marketOffers(candidates, ask.market, ask.table ?? null);
+  const value = (offer: Offer) => Math.round(convert(offer.price, offer.currency, marketCurrency(ask.market), ask.table ?? null)! * 100);
+  const house = (offer: Offer) => houseShop(offer.link!, ask.sold.house);
+  // The house's own storefronts count alone, each at the price it asks, unless it asks two for one size
+  const official = preferred.filter(o => house(o) && preferred.every(other => other.shop !== o.shop || other.ml !== o.ml || value(other) === value(o)));
+  const pool = [...official, ...preferred.filter(o => !house(o))];
+  const label = (offer: Offer) => getDomainWithoutSuffix(new URL(offer.link!).hostname, { allowPrivateDomains: true })!;
+  const sources = retailers(pool.map(o => ({ shop: label(o), url: o.link! })));
   const sizes = new Map<number, Map<string, Offer | null>>();
-  for (const offer of candidates) {
-    const source = sources.get(getDomainWithoutSuffix(offer.shop, { allowPrivateDomains: true })!)!;
+  for (const offer of pool) {
+    const source = sources.get(label(offer))!;
     const shops = sizes.get(offer.ml) ?? new Map<string, Offer | null>();
     if (!shops.has(source)) shops.set(source, offer);
-    else if (shops.get(source)?.price !== offer.price) shops.set(source, null);
+    else if (shops.get(source) && value(shops.get(source)!) !== value(offer)) shops.set(source, null);
     sizes.set(offer.ml, shops);
   }
-  const kept: Offer[] = [];
+  const kept: Offer[] = [...official];
   for (const shops of sizes.values()) {
-    const offers = [...shops.values()].filter((o): o is Offer => o !== null).sort((a, b) => a.price - b.price || a.shop.localeCompare(b.shop));
+    const offers = [...shops.values()].filter((o): o is Offer => o !== null).sort((a, b) => value(a) - value(b) || a.shop.localeCompare(b.shop));
     let agreed: Offer[] = [];
     for (const [i, low] of offers.entries()) {
-      const group = offers.slice(i).filter(o => Math.round(o.price * 100) * 100 <= Math.round(low.price * 100) * 115);
+      const group = offers.slice(i).filter(o => value(o) * 100 <= value(low) * 115);
       if (group.length > agreed.length) agreed = group;
     }
-    if (agreed.length >= 2) kept.push(...agreed);
+    if (agreed.length >= 2) kept.push(...agreed.filter(o => !house(o)));
   }
-  return kept.sort((a, b) => a.shop.localeCompare(b.shop) || a.ml - b.ml || a.price - b.price);
+  return distinctOffers(kept.sort((a, b) => a.shop.localeCompare(b.shop) || a.ml - b.ml || a.price - b.price));
 }

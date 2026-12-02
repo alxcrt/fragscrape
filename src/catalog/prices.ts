@@ -682,6 +682,7 @@ export function history(id: number, market: Market): PricePoint[] {
 // ---------- the answer ----------
 
 export interface Prices {
+  converted?: true;
   verified?: false;
   id: number;
   /** The currency of every amount here; null when no price is known and none was asked for */
@@ -763,7 +764,7 @@ export function answer(id: number, stored: Held | null, options: { ml?: number; 
     ...(unverified ? { verified: false as const } : {}),
     ...(seen ? { asOf: new Date(seen * 1000).toISOString() } : {}),
     listed: !stored || listedNow(stored),
-    ...(converted && table ? { rateDay: table.day } : {}),
+    ...(converted && table ? { converted: true as const, rateDay: table.day } : {}),
     estimate: found ? rounded(found) : null,
     sizes: sizes.map(rounded),
     offers: priced.map(rounded),

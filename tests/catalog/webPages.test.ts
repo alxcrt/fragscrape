@@ -181,3 +181,10 @@ it.each([401, 500, 503])('treats a robots HTTP %s answer as a refusal rather tha
   expect((await readPages(['https://robots-error.example/a']))[0].status).toBe('unread');
   expect(calls).toEqual(['https://robots-error.example/robots.txt']);
 });
+
+it('treats a successful HTTP response containing the Akamai interstitial as unread', async () => {
+  const wall = '<html><meta http-equiv="refresh" content="5; URL=?bm-verify=challenge"><iframe src="/interstitial/ic.html"></iframe><script>xhr.open("POST", "/_sec/verify?provider=interstitial", false)</script></html>';
+  shopClient.get = async url => { calls.push(url); return url.endsWith('/robots.txt') ? response('', 404) : response(wall); };
+  expect(await readPages(['https://house.example/perfume'])).toEqual([{ status: 'unread', address: 'https://house.example/perfume' }]);
+  expect(calls).toEqual(['https://house.example/robots.txt', 'https://house.example/perfume']);
+});

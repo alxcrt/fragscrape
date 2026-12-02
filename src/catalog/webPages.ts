@@ -85,7 +85,8 @@ async function request(url: string, deadline: number): Promise<PageResponse> {
       const seconds = Math.min(15, Math.floor((deadline - Date.now()) / 1000));
       if (seconds <= 0) throw new Error('page time limit');
       const res = await shopClient.get(url, seconds);
-      if (res.status === 403 || res.status === 429) {
+      const interstitial = res.status === 200 && /<iframe\b[^>]*src=["'][^"']*\/interstitial\/ic\.html["']/i.test(res.body) && res.body.includes('/_sec/verify?provider=interstitial');
+      if (res.status === 403 || res.status === 429 || interstitial) {
         pace.rest('refusal', DAY_MS, DAY_MS);
         throw new Error('host refused');
       }
