@@ -195,9 +195,12 @@ results to the browser. Never ship the API key in client-side code. Images under
   100 ml bottle) is most likely another product too: it is left out of \`sizes\`, and
   its offer stays in \`offers\`. A size above five times the estimate from the other
   sizes is also left out of \`sizes\`, so a mislabeled bottle does not price a sample.
-  When a shop gives several distinct prices for one size, none of those offers counts.
-  This can reduce the shop count or leave a size without a direct quote. The price then
-  comes from the remaining sizes, or is \`null\` when none can price it.
+  When a shop gives several distinct prices for one size, the offers whose shop page
+  names the perfume count and the others are another product. When the pages cannot tell,
+  none of that shop's prices for the size counts; the shop still counts as selling it when
+  the usual bottle is chosen. This can reduce the shop count or leave a size without a
+  direct quote. The price then comes from the remaining sizes, or is \`null\` when none
+  can price it.
 - **\`listed: false\`** means the shops have stopped listing the perfume since: the
   numbers are then the last ones seen, on \`asOf\`. Show them as "last sold for about".
   A perfume that goes out of production keeps its last shop price this way. Shops of
@@ -252,9 +255,10 @@ Changes only **add** fields or endpoints; existing ones keep working, so apps do
 need updating for each release. A breaking change would bump the major version
 (\`info.version\` here, \`apiVersion\` in \`/health\`) and be announced.
 
-- **2.10.2**: prices exclude a shop's conflicting quotes for one size and sizes far
-  above the other sizes' price curve. This corrects sample estimates inflated by bottles
-  labeled as samples. Shop lists now use the same photo ownership check as perfume
+- **2.10.2**: prices exclude a shop's conflicting quotes for one size (unless the
+  shop's own pages tell which is the perfume) and sizes far above the other sizes' price
+  curve. This corrects sample estimates inflated by bottles labeled as samples, and a
+  price taken from another perfume listed by the same shop. Shop lists now use the same photo ownership check as perfume
   pages, including lists with few readable shop addresses. Fields are unchanged.
 - **2.10.1**: answers are unchanged. A reading of shop prices that waits in the
   background and fails for a reason of its own no longer holds up the readings
