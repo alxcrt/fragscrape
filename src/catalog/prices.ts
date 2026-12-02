@@ -286,7 +286,7 @@ export function ownOffers(offers: Offer[], sold: Sold, alone = false): Offer[] {
   // number of the perfume's name, the others are another product (jomashop's "Hersh
   // Lahab" at 56.99 beside "Hersh 2" at 80.74). When the pages cannot tell, all stay and
   // the shop's prices for that size do not count (perShop).
-  const whole = name.filter((part) => !house.includes(part) && !isVariantWord(part));
+  const whole = tokenize(sold.name).filter((part) => !house.includes(part));
   const groups = new Map<string, number[]>();
   offers.forEach((offer, i) => { if (keep[i]) groups.set(`${offer.shop} ${offer.ml}`, [...(groups.get(`${offer.shop} ${offer.ml}`) ?? []), i]); });
   for (const members of groups.values()) {
