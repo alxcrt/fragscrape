@@ -364,6 +364,21 @@ describe('what a search found is not believed as it stands', () => {
   });
 });
 
+describe('offers of one shop on several of its pages', () => {
+  it('are stored once per size and price: the first page found is the link', async () => {
+    const name = 'Web One Shop';
+    const id = unlisted(name);
+    onTheWeb[name] = async () => found(
+      listing('www.dior.example', name, 198, 50, { url: 'https://www.dior.example/de_de/one-shop-C1.html' }),
+      listing('www.dior.example', name, 198, 50, { url: 'https://www.dior.example/fr_fr/one-shop-C1.html' }),
+      listing('other.example', name, 190, 50),
+    );
+    await service.prices(id, { currency: 'EUR' });
+    await until(() => !!webRow(id)?.offers);
+    expect(webRow(id)!.offers!.map((offer) => `${offer.shop} ${offer.ml} ${offer.price}`)).toEqual(['dior.example 50 198', 'other.example 50 190']);
+  });
+});
+
 describe('a search that cannot be made or fails', () => {
   it('for a reason of its own: "no price" stands meanwhile, and it is tried again a day on, then two, then four', async () => {
     const id = unlisted('Web Failing');

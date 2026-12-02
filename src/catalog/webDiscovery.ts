@@ -1,3 +1,4 @@
+import { getDomainWithoutSuffix } from 'tldts';
 import { z } from 'zod';
 import config from '../config/config';
 import logger from '../utils/logger';
@@ -10,6 +11,27 @@ const HOUR = 60 * MINUTE;
 const DAY = 24 * HOUR;
 
 export interface SearchEvidence { title: string; snippet: string }
+/** Pages read of one search at most, and of one retailer: the allowance goes to more shops, not one shop's country pages */
+const MOST_PAGES = 12;
+const PAGES_PER_RETAILER = 2;
+
+/**
+ * Which nominated pages are read, in the order nominated: at most two of one retailer
+ * (its domains by their registrable name: dior.com/de_de and dior.com/fr_fr, notino.de
+ * and notino.fr are one), and at most twelve in all. `truncated` says that pages were cut
+ * by the second rule only: that is a search not read in full.
+ */
+export function choosePages(nominated: readonly string[]): { addresses: string[]; truncated: boolean } {
+  const perRetailer = new Map<string, number>();
+  const kept = nominated.filter((at) => {
+    const retailer = getDomainWithoutSuffix(new URL(at).hostname, { allowPrivateDomains: true }) ?? new URL(at).hostname;
+    const seen = perRetailer.get(retailer) ?? 0;
+    perRetailer.set(retailer, seen + 1);
+    return seen < PAGES_PER_RETAILER;
+  });
+  return { addresses: kept.slice(0, MOST_PAGES), truncated: kept.length > MOST_PAGES };
+}
+
 export interface Searched { addresses: string[]; pages: Map<string, SearchEvidence[]>; searches?: number; tokens?: number; truncated?: boolean }
 export interface WebAsk { sold: Sold; market: Market }
 
@@ -124,9 +146,8 @@ async function askGateway({ sold, market }: WebAsk): Promise<Searched> {
     // An answer from what the model remembers is no search
     if (!searches) throw Object.assign(new Error('the model answered without searching'), { name: 'NoSearchMade' });
     const nominated = [...new Set(result.output.pages.map(address).filter((at): at is string => !!at && pages.has(at)))];
-    const addresses = nominated.slice(0, 12);
     outcome = 'answered';
-    return { addresses, pages, truncated: nominated.length > 12, searches, tokens: tokens ?? undefined };
+    return { ...choosePages(nominated), pages, searches, tokens: tokens ?? undefined };
   } finally {
     logger.info('Price search gateway call', { outcome, searches, tokens });
   }

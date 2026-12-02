@@ -23,6 +23,20 @@ it('keeps each address with its own title and snippet', () => {
 it('rejects malformed or failed tool output instead of reading it as empty', () => {
   for (const output of [{ error: 'rate_limit' }, 'not a result', {}, null]) expect(() => web.readResult(output, new Map())).toThrow(web.SearchFailed);
 });
+describe('the pages chosen from the nominations', () => {
+  const at = (shop: string, page: string) => `https://${shop}/${page}`;
+  it('are at most two of one retailer, in the order nominated, whatever its country domains', () => {
+    // As nominated for Dior Vanilla Diorama on 2 December 2026: twelve pages of dior.com, which gave one shop's price
+    const dior = ['de_de/a-C1', 'de_de/a-C2', 'en_at/a-Y1', 'fr_fr/a-E2'].map((page) => at('www.dior.com', page));
+    const nominated = [...dior, at('www.notino.de', 'a'), at('www.notino.fr', 'a'), at('www.notino.at', 'a'), at('shop-b.example', 'a')];
+    expect(web.choosePages(nominated)).toEqual({ addresses: [dior[0], dior[1], at('www.notino.de', 'a'), at('www.notino.fr', 'a'), at('shop-b.example', 'a')], truncated: false });
+  });
+  it('are at most twelve; only then is the list cut short', () => {
+    const many = Array.from({ length: 14 }, (_, i) => at(`shop-${i}.example`, 'a'));
+    expect(web.choosePages(many)).toEqual({ addresses: many.slice(0, 12), truncated: true });
+    expect(web.choosePages(many.slice(0, 12))).toEqual({ addresses: many.slice(0, 12), truncated: false });
+  });
+});
 describe('without a key for the gateway', () => {
   it('there is no search: none is made, whoever asks for one', async () => {
     const saved = process.env.AI_GATEWAY_API_KEY;
