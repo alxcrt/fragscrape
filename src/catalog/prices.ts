@@ -350,12 +350,21 @@ const COMMON = 0.75;
  * often be the smallest: for one perfume six shops listed 30 ml and five each 60, 100 and
  * 200 ml.) Null when no bottle size is listed.
  */
-export function usualSize(sizes: SizePrice[]): number | null {
+export function usualSize(sizes: SizePrice[], listing?: Map<number, number>): number | null {
+  // A shop whose prices for a size conflict still sells that size (shopsListing)
+  const shops = (s: SizePrice) => listing?.get(s.ml) ?? s.shops;
   const bottles = sizes.filter((s) => s.ml >= BOTTLE_ML);
-  const most = Math.max(0, ...bottles.map((s) => s.shops));
+  const most = Math.max(0, ...bottles.map(shops));
   const far = (s: SizePrice) => Math.abs(Math.log(s.ml / 100));
-  const common = bottles.filter((s) => s.shops >= COMMON * most).sort((a, b) => far(a) - far(b) || b.shops - a.shops || a.ml - b.ml);
+  const common = bottles.filter((s) => shops(s) >= COMMON * most).sort((a, b) => far(a) - far(b) || shops(b) - shops(a) || a.ml - b.ml);
   return common[0]?.ml ?? null;
+}
+
+/** How many shops list each size, whether or not their price for it is clear */
+function shopsListing(offers: Priced[]): Map<number, number> {
+  const shops = new Map<number, Set<string>>();
+  for (const offer of offers) shops.set(offer.ml, (shops.get(offer.ml) ?? new Set<string>()).add(offer.shop));
+  return new Map([...shops].map(([ml, listing]) => [ml, listing.size]));
 }
 
 /**
@@ -638,7 +647,7 @@ export function needsRates(stored: Held | null, currency?: string): boolean {
  */
 export function givesPrice(stored: Held | null, ml: number | undefined): boolean {
   const sizes = bySize(stored?.offers ?? []);
-  const size = ml ?? usualSize(sizes);
+  const size = ml ?? usualSize(sizes, shopsListing(stored?.offers ?? []));
   return size !== null && estimate(sizes, size) !== null;
 }
 
@@ -660,7 +669,7 @@ export function answer(id: number, stored: Held | null, options: { ml?: number; 
     return [{ shop: offer.shop, ml: offer.ml, price }];
   }));
   const sizes = bySize(priced);
-  const ml = options.ml ?? usualSize(sizes);
+  const ml = options.ml ?? usualSize(sizes, shopsListing(offers));
   const found = ml ? estimate(sizes, ml) : null;
   const rounded = <T extends { price: number; low?: number; high?: number }>(value: T): T => ({
     ...value, price: cents(value.price),
