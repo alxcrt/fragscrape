@@ -14,19 +14,27 @@ interface MarketFacts {
   currency: string;
   /** Other currencies whose prices are asked of this market's shops first */
   alsoFirstFor: readonly string[];
+  /**
+   * For a web search of its shops (webPrices.ts): the country the search is made as from,
+   * how its shops are named to the search, and how its currency is written beside a price
+   * (lower case)
+   */
+  search: { country: string; shops: string; money: readonly string[] };
 }
 
 export type Market = 'eu' | 'us';
 
 const FACTS: Record<Market, MarketFacts> = {
-  eu: { currency: 'EUR', alsoFirstFor: [] },
-  us: { currency: 'USD', alsoFirstFor: ['CAD', 'MXN', 'BRL'] },
+  eu: { currency: 'EUR', alsoFirstFor: [], search: { country: 'DE', shops: 'online shops in the European Union', money: ['€', 'eur', 'euro'] } },
+  us: { currency: 'USD', alsoFirstFor: ['CAD', 'MXN', 'BRL'], search: { country: 'US', shops: 'online shops in the United States', money: ['$', 'usd'] } },
 };
 
 export const MARKETS = Object.keys(FACTS) as Market[];
 
 /** What a market's shops ask in */
 export const marketCurrency = (market: Market): string => FACTS[market].currency;
+/** How a market's shops are searched for on the web */
+export const marketSearch = (market: Market): MarketFacts['search'] => FACTS[market].search;
 
 /**
  * A price in a currency that no market is first for is asked of this one: it has by far

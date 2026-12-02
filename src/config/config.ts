@@ -33,6 +33,15 @@ const configSchema = z.object({
     homeMarket: z.enum(MARKETS as [Market, ...Market[]], `OFFERS_HOME_MARKET must be one of ${MARKETS.join(', ')}`),
     proxies: z.record(z.string(), z.string().regex(/^http:\/\/[^\s/@]+:\d+$/, 'a market\'s proxy (OFFERS_EU_PROXY, OFFERS_US_PROXY) must look like http://host:port')),
   }).refine((offers) => !(offers.homeMarket in offers.proxies), 'the home market (OFFERS_HOME_MARKET) is asked directly: it takes no proxy'),
+  /**
+   * Prices by web search, for perfumes no shop list carries (catalog/webPrices.ts):
+   * the key of the Vercel AI Gateway the search is made through (without one there is no
+   * such search), and the model that reads the search results
+   */
+  priceSearch: z.object({
+    key: z.string().min(16, 'AI_GATEWAY_API_KEY is too short to be a key').optional(),
+    model: z.string().regex(/^[a-z0-9-]+\/[a-z0-9.-]+$/, 'PRICE_SEARCH_MODEL must look like provider/model'),
+  }),
 });
 
 export type Config = z.infer<typeof configSchema>;
@@ -79,6 +88,10 @@ const config: Config = {
       const proxy = process.env[`OFFERS_${market.toUpperCase()}_PROXY`]?.trim();
       return proxy ? [[market, proxy]] : [];
     })),
+  },
+  priceSearch: {
+    key: process.env.AI_GATEWAY_API_KEY?.trim() || undefined,
+    model: process.env.PRICE_SEARCH_MODEL?.trim() || 'google/gemini-3.7-flash',
   },
 };
 

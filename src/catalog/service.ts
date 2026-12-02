@@ -21,6 +21,7 @@ import { identityTokens, normalizeText, searchPhrase, photoBelongs } from './nor
 import { Market, MARKETS, marketCurrency, marketOrder } from './markets';
 import * as priceBook from './prices';
 import { ReadingQueue } from './readings';
+import * as webPrices from './webPrices';
 import {
   ListingItem, searchSource, rankingSource, brandSource, parseSimilar, parseDetailExtras, parseBarcode, fetchHtml, routeTo, HOME_MARKET,
   perfumeUrl, imagePathFromSrc, imageUrl, mediaKeyFromSrc, upstream as firstSource,
@@ -591,10 +592,20 @@ const restingFor = (market: Market): number => Math.max(
 /** For tests: forget the readings that wait, and the look set for them. */
 export function forgetQueuedOffers(): void {
   offerQueue.clear();
+  searchQueue.clear();
 }
 
-/** How many readings of shop prices wait as background work, for /health */
-export const offersQueued = (): number => offerQueue.size();
+/** How many readings of prices wait as background work (shop lists and web searches), for /health */
+export const offersQueued = (): number => offerQueue.size() + searchQueue.size();
+
+/**
+ * Whether prices are also looked for on the web, for perfumes no shop list carries, for
+ * /health: `open`, `resting` (the search refused or could not be reached a moment ago, or
+ * its budget is used up), or undefined where no such search is set up.
+ */
+export function priceSearch(): 'open' | 'resting' | undefined {
+  return webPrices.open() ? (webPrices.waitFor() > 0 ? 'resting' : 'open') : undefined;
+}
 
 /**
  * Once, at the first start with markets: what was stored before becomes the home
@@ -700,6 +711,63 @@ const offerQueue = new ReadingQueue<Market>(MARKETS, {
   halts: catalog.databaseBusy,
 });
 
+// ---------- prices found by a web search ----------
+
+const searches = new Map<string, Promise<void>>();
+
+/** Whether a text (the product as a shop's page names it) names this perfume before any other the catalog knows */
+function namesIt(text: string, id: number): boolean {
+  const first = rankLocal(text, 'match', 1)[0];
+  return !!first && first.row.id === id && !first.houseOnly;
+}
+
+/**
+ * Look for a perfume's prices in a market on the web (webPrices.ts) and store what holds:
+ * an empty list when nothing does. One search per perfume and market at a time. Rejects
+ * only when no search can be made now, or the database cannot be written now; any other
+ * failure is remembered, and the search is tried again after a day, then two, then four.
+ */
+function searchOffers(row: CatalogRow, market: Market): Promise<void> {
+  const key = offerKey(row.id, market);
+  let search = searches.get(key);
+  if (!search) {
+    const sold = soldAs(row);
+    search = webPrices.find({ sold, market })
+      .then((answer) => {
+        const kept = webPrices.verified(answer, sold, market, (text) => namesIt(text, row.id));
+        priceBook.store(row.id, kept, market, 'search');
+        logger.info(`Web search for the ${market} price of perfume ${row.id}: ${kept.length} of ${answer.offers.length} offers kept (${answer.searches ?? '?'} searches, ${answer.tokens ?? '?'} tokens)`);
+      })
+      .catch((err) => {
+        if (err instanceof SourceBusyError || catalog.databaseBusy(err)) throw err;
+        logger.warn(`The web search for the ${market} price of perfume ${row.id} failed: ${webPrices.said(err)}`);
+        priceBook.storeUnread(row.id, market, 'search');
+      })
+      .finally(() => searches.delete(key));
+    searches.set(key, search);
+  }
+  return search;
+}
+
+/**
+ * Perfumes whose prices are to be looked for on the web, as background work: never while
+ * a caller waits (a search takes up to half a minute). What cannot be searched now (the
+ * budget used up, the search resting) stays queued for the next look, a minute on.
+ */
+const searchQueue = new ReadingQueue<Market>(MARKETS, {
+  what: 'web prices',
+  max: 200,
+  retryMs: 60 * 1000,
+  read: async (id, market) => {
+    const row = catalog.getById(id);
+    const stored = row ? priceBook.held(id, market, 'search') : null;
+    if (row && (!stored || stored.due)) await searchOffers(row, market);
+  },
+  halts: catalog.databaseBusy,
+});
+/** A search that was just queued is worth asking about again this many seconds on: one takes 7 to 32 */
+const SEARCH_SOON = 45;
+
 export interface PriceOptions {
   /** The bottle size the estimate is for; the usual bottle when left out */
   ml?: number;
@@ -772,7 +840,21 @@ export async function prices(id: number, options: PriceOptions, wait = true): Pr
       lastSeen ??= { market, stored };
     }
   }
-  const from = listed ?? lastSeen ?? withoutPrice;
+  // No shop list gives a price, and each has been asked: shops' own pages are looked for
+  // on the web (webPrices.ts), for the market asked first. A search is never waited for;
+  // until it has been made (or has failed three times running) the answer is not final.
+  let searched: Pick | null = null;
+  if (!toCome && !listed && !lastSeen && webPrices.open()) {
+    const market = order[0];
+    const found = priceBook.held(id, market, 'search');
+    if (!found || found.due) searchQueue.add(id, market);
+    if (!priceBook.settled(found)) {
+      toCome = true;
+      retryAfter = Math.max(found?.retryIn ?? 0, webPrices.waitFor()) || SEARCH_SOON;
+    }
+    if (found?.offers?.length && priceBook.givesPrice(found, options.ml)) searched = { market, stored: found };
+  }
+  const from = listed ?? lastSeen ?? searched ?? withoutPrice;
   const stored = from?.stored ?? null;
   // No currency named: that of the first market asked, whichever answers (a caller from
   // before there were markets reads dollars, and must not be handed euros as such)
@@ -784,7 +866,8 @@ export async function prices(id: number, options: PriceOptions, wait = true): Pr
     // Prices there are, and no rate to give them in the currency of the answer: not "no price"
     toCome = true;
   }
-  return { prices: priceBook.answer(id, stored, { ml: options.ml, currency }, table, from?.market), complete: !toCome, ...(toCome && retryAfter ? { retryAfter } : {}) };
+  const via: priceBook.Via = from !== null && from === searched ? 'search' : 'list';
+  return { prices: priceBook.answer(id, stored, { ml: options.ml, currency }, table, from?.market, via), complete: !toCome, ...(toCome && retryAfter ? { retryAfter } : {}) };
 }
 
 /**

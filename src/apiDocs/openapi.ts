@@ -332,6 +332,7 @@ export const openapiSpec = {
           currency: { type: 'string', nullable: true, example: 'EUR', description: 'The currency of every amount; null only when no price is known and none was asked for' },
           market: { type: 'string', enum: ['eu', 'us'], description: 'Whose shops the prices are from: EU online shops (euros, VAT included) or US online shops (dollars, before sales tax). Absent when no shop lists the perfume' },
           asOf: { type: 'string', format: 'date-time', description: 'When these prices were on the shops\' pages' },
+          via: { type: 'string', enum: ['list', 'search'], description: 'How the prices were found: `list`, on a list of shops that carry the perfume; `search`, on shops\' own pages found by a web search, for a perfume no list carries (fewer shops, and less sure). Absent when no price is known' },
           listed: { type: 'boolean', description: 'False when the shops have stopped listing the perfume since: the prices are then the last ones seen, on `asOf`. Absent when no shop lists the perfume' },
           rateDay: { type: 'string', format: 'date', example: '2026-12-01', description: 'The day of the exchange rate; present only when amounts were converted' },
           estimate: {

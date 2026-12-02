@@ -4,7 +4,7 @@ const mem = new Database(':memory:');
 jest.mock('../../src/database/database', () => ({ __esModule: true, default: { getDb: () => mem } }));
 
 import * as catalog from '../../src/catalog/catalog';
-import { Upstream, SourceBusyError, WayError, transport } from '../../src/catalog/upstream';
+import { Pace, Upstream, SourceBusyError, WayError, transport } from '../../src/catalog/upstream';
 
 const ORIGIN = 'https://source.example';
 const make = (name: string) => new Upstream(name, ORIGIN, { budget: [[60, 4, 2], [3600, 6, 3]], gapMs: 1000, pauseMs: 60000, maxPauseMs: 180000 });
@@ -46,6 +46,57 @@ describe('Upstream budget', () => {
     transport.get = async () => ({ status: 403, body: '', redirect: '' });
     await expect(make('d').get(`${ORIGIN}/1`, 'waiting')).rejects.toThrow(SourceBusyError);
     expect(make('d').paused()).toBe(true);
+  });
+});
+
+describe('a pace by itself (for what is asked otherwise than by a page request)', () => {
+  const now = () => Math.floor(Date.now() / 1000);
+  const made = (name: string, secondsAgo: number) => mem.prepare('INSERT INTO upstream_requests (source, at) VALUES (?, ?)').run(name, now() - secondsAgo);
+
+  it('counts what is spent against each window, and says when the next request can be made', () => {
+    const pace = new Pace('p', [[60, 3, 2], [3600, 5, 4]]);
+    expect(pace.freeIn('background')).toBe(0);
+    pace.spend();
+    expect(pace.budgetLeft('background')).toBe(true);
+    expect(pace.freeIn('background')).toBe(0);
+    pace.spend();
+    // Two in this minute: background work has to wait until the first of them is a minute old; a waiting caller need not
+    expect(pace.budgetLeft('background')).toBe(false);
+    expect(pace.freeIn('background')).toBeGreaterThan(58);
+    expect(pace.freeIn('background')).toBeLessThanOrEqual(60);
+    expect(pace.budgetLeft('waiting')).toBe(true);
+    expect(pace.freeIn('waiting')).toBe(0);
+  });
+
+  it('waits for the request that fills a window to leave it: the longest such wait of all windows', () => {
+    const pace = new Pace('q', [[60, 3, 2], [3600, 5, 4]]);
+    // Four in the last hour, none in the last minute: the hour is full for background work
+    for (const ago of [3000, 2400, 1800, 1200]) made('q', ago);
+    expect(pace.budgetLeft('background')).toBe(false);
+    // ...until the oldest of the four is an hour old: in 600 seconds
+    expect(pace.freeIn('background')).toBeGreaterThan(597);
+    expect(pace.freeIn('background')).toBeLessThanOrEqual(600);
+    expect(pace.freeIn('waiting')).toBe(0);
+    // A fifth: also the hour's total is reached, and a waiting caller waits as long
+    made('q', 30);
+    expect(pace.freeIn('waiting')).toBeGreaterThan(597);
+    // Another pace's requests do not count
+    expect(new Pace('r', [[60, 3, 2]]).freeIn('background')).toBe(0);
+  });
+
+  it('rests for a cause, twice as long with each repeat up to the longest, and from the start again once the cause is over', () => {
+    const pace = new Pace('s', [[60, 3, 2]]);
+    expect(pace.rest('trouble', 60_000, 200_000)).toBe(60_000);
+    expect(pace.paused()).toBe(true);
+    expect(pace.budgetLeft('waiting')).toBe(false);
+    expect(pace.pausedFor()).toBeGreaterThan(58);
+    expect(pace.rest('trouble', 60_000, 200_000)).toBe(120_000);
+    expect(pace.rest('trouble', 60_000, 200_000)).toBe(200_000);
+    // Another cause has its own count
+    expect(pace.rest('other', 60_000, 200_000)).toBe(60_000);
+    pace.over('trouble');
+    expect(pace.rest('trouble', 60_000, 200_000)).toBe(60_000);
+    expect(pace.rest('other', 60_000, 200_000)).toBe(120_000);
   });
 });
 

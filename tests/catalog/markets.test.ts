@@ -142,6 +142,15 @@ describe('a price asked for in euros', () => {
     pages.us['Dior/Nowhere'] = offersPage();
     expect(await service.prices(id, { currency: 'EUR' })).toEqual({ complete: true, prices: { id, currency: 'EUR', estimate: null, sizes: [], offers: [] } });
     expect(asked).toHaveLength(2);
+    // Without a key for it there is no search of the web: "no price" is final at once, and nothing waits
+    expect(service.priceSearch()).toBeUndefined();
+    expect(service.offersQueued()).toBe(0);
+  });
+
+  it('says how the prices were found: on a shop list', async () => {
+    const id = entry('Found On A List');
+    pages.eu['Dior/Found On A List'] = euShops('Found On A List');
+    expect((await service.prices(id, { currency: 'EUR' })).prices).toMatchObject({ market: 'eu', via: 'list' });
   });
 });
 
