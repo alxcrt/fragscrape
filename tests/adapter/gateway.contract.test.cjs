@@ -20,7 +20,7 @@ Object.assign(process.env, { AI_GATEWAY_API_KEY: KEY, PRICE_SEARCH_MODEL: 'googl
 const dist = path.join(__dirname, '..', '..', 'dist');
 const database = require(path.join(dist, 'database', 'database.js')).default;
 const catalog = require(path.join(dist, 'catalog', 'catalog.js'));
-const web = require(path.join(dist, 'catalog', 'webPrices.js'));
+const web = require(path.join(dist, 'catalog', 'webDiscovery.js'));
 const { SourceBusyError } = require(path.join(dist, 'catalog', 'upstream.js'));
 const logger = require(path.join(dist, 'utils', 'logger.js')).default;
 
@@ -34,8 +34,8 @@ const searched = (n, output) => [
   { type: 'tool-result', toolCallId: `call-${n}`, toolName: 'search', result: output, providerExecuted: true },
 ];
 const pageOf = (shop, text) => ({ id: `search-${shop}`, results: [{ title: 'Maison Alhambra Gray Ash Eau de Parfum 100 ml', url: `https://www.${shop}/gray-ash/`, snippet: text, lastUpdated: '2026-11-20' }] });
-const listed = (offers) => ({ type: 'text', text: JSON.stringify({ offers }) });
-const offer = (shop, price) => ({ url: `https://www.${shop}/gray-ash/`, ml: 100, price, currency: 'EUR', evidence: `100 ml ${String(price).replace('.', ',')} €`, kind: 'shop', stock: 'in' });
+const listed = (pages) => ({ type: 'text', text: JSON.stringify({ pages }) });
+const offer = (shop) => `https://www.${shop}/gray-ash/`;
 
 /** Every request the service sent, and the stand-in that answers them */
 let sent = [];
@@ -68,7 +68,7 @@ test.after(() => {
 
 test('one search is one request: the model named, the search tool set for the market\'s country, the question, and a list asked for', async () => {
   answering(() => json({ content: [...searched(1, pageOf('shop.example', '100 ml 20,29 € Auf Lager')), listed([offer('shop.example', 20.29)])], finishReason: stop, usage, warnings: [] }));
-  const answer = await web.finder.find({ sold, market: 'eu' });
+  const answer = await web.finder.leads({ sold, market: 'eu' });
   assert.equal(sent.length, 1);
   const [request] = sent;
   assert.match(request.url, /^https:\/\/ai-gateway\.vercel\.sh\/v\d+\/ai\/language-model$/);
@@ -76,44 +76,41 @@ test('one search is one request: the model named, the search tool set for the ma
   assert.equal(request.headers['ai-language-model-id'], 'google/gemini-3.7-flash');
   assert.deepEqual(request.body.tools, [{ type: 'provider', name: 'search', id: 'gateway.perplexity_search', args: { maxResults: 10, country: 'DE', maxTokensPerPage: 1500 } }]);
   const asked = request.body.prompt.map((message) => message.content.map((part) => part.text).join('')).join('\n');
-  assert.match(asked, /Find what online shops in the European Union charge today for a new bottle of the perfume "Maison Alhambra Gray Ash"/);
+  assert.match(asked, /Find product pages where online shops in the European Union sell a new bottle of the perfume "Maison Alhambra Gray Ash"/);
   assert.equal(request.body.responseFormat.type, 'json');
-  assert.deepEqual(Object.keys(request.body.responseFormat.schema.properties.offers.items.properties).sort(), ['currency', 'evidence', 'kind', 'ml', 'price', 'stock', 'url']);
-  // What comes back: the model's list as it is, the pages under their addresses, and what it cost
-  assert.deepEqual(answer.offers, [offer('shop.example', 20.29)]);
-  assert.deepEqual([...answer.pages], [['shop.example/gray-ash', { title: 'Maison Alhambra Gray Ash Eau de Parfum 100 ml', text: '100 ml 20,29 € Auf Lager', updated: '2026-11-20' }]]);
+  assert.deepEqual(Object.keys(request.body.responseFormat.schema.properties), ['pages']);
+  assert.equal(request.body.responseFormat.schema.properties.pages.items.type, 'string');
+  assert.deepEqual(answer.addresses, [offer('shop.example')]);
   assert.equal(answer.searches, 1);
   assert.equal(answer.tokens, 1280);
-  // ...and it holds as an offer
-  assert.deepEqual(web.verified(answer, sold, 'eu', () => true).map((kept) => [kept.shop, kept.ml, kept.price]), [['shop.example', 100, 20.29]]);
+
 });
 
 test('for the US market the search is made as from the United States', async () => {
   answering(() => json({ content: [...searched(1, { id: 's', results: [] }), listed([])], finishReason: stop, usage, warnings: [] }));
-  const answer = await web.finder.find({ sold, market: 'us' });
+  const answer = await web.finder.leads({ sold, market: 'us' });
   assert.equal(sent[0].body.tools[0].args.country, 'US');
   assert.match(JSON.stringify(sent[0].body.prompt), /online shops in the United States/);
   // A search that found no page is an answer: nothing on the web
   assert.equal(answer.searches, 1);
-  assert.equal(answer.pages.size, 0);
-  assert.deepEqual(answer.offers, []);
+  assert.deepEqual(answer.addresses, []);
 });
 
 test('several searches in one answer are read together', async () => {
   answering(() => json({ content: [...searched(1, pageOf('shop-a.example', '100 ml 20,29 €')), ...searched(2, pageOf('shop-b.example', '100 ml 22,00 €')), listed([offer('shop-a.example', 20.29), offer('shop-b.example', 22)])], finishReason: stop, usage, warnings: [] }));
-  const answer = await web.finder.find({ sold, market: 'eu' });
+  const answer = await web.finder.leads({ sold, market: 'eu' });
   assert.equal(answer.searches, 2);
-  assert.deepEqual([...answer.pages.keys()], ['shop-a.example/gray-ash', 'shop-b.example/gray-ash']);
+  assert.deepEqual(answer.addresses, [offer('shop-a.example'), offer('shop-b.example')]);
   assert.equal(sent.length, 1);
 });
 
 test('a search tool that reports a failure is a failure, though the model answers with an empty list: every search rests', async () => {
   answering(() => json({ content: [...searched(1, { error: 'rate_limit', statusCode: 429, message: 'slow down' }), listed([])], finishReason: stop, usage, warnings: [] }));
-  const raw = await failure(() => web.finder.find({ sold, market: 'eu' }));
+  const raw = await failure(() => web.finder.leads({ sold, market: 'eu' }));
   assert.equal(raw.name, 'SearchFailed');
   assert.equal(raw.kind, 'rate_limit');
   // Through the paced search: nothing is handed on as "none"
-  const paced = await failure(() => web.find({ sold, market: 'eu' }));
+  const paced = await failure(() => web.discover({ sold, market: 'eu' }));
   assert.ok(paced instanceof SourceBusyError);
   assert.ok(web.waitFor() > 9 * 60);
 });
@@ -121,13 +118,13 @@ test('a search tool that reports a failure is a failure, though the model answer
 test('a search the gateway marks as failed is a failure, also beside one that worked: nothing is handed on as "none"', async () => {
   const failed = (n, output) => searched(n, output).map((part) => (part.type === 'tool-result' ? { ...part, isError: true } : part));
   answering(() => json({ content: [...searched(1, pageOf('shop-a.example', '100 ml 20,29 €')), ...failed(2, { error: 'api_error', statusCode: 503, message: 'the search is down' }), listed([])], finishReason: stop, usage, warnings: [] }));
-  const beside = await failure(() => web.finder.find({ sold, market: 'eu' }));
+  const beside = await failure(() => web.finder.leads({ sold, market: 'eu' }));
   assert.equal(beside?.name, 'SearchFailed');
   assert.equal(beside.kind, 'api_error');
   assert.equal(beside.statusCode, 503);
   // The only search failed: that is the tool's trouble, not an answer from memory
   answering(() => json({ content: [...failed(1, { error: 'gateway_rate_limit', message: 'too many' }), listed([])], finishReason: stop, usage, warnings: [] }));
-  const alone = await failure(() => web.find({ sold, market: 'eu' }));
+  const alone = await failure(() => web.discover({ sold, market: 'eu' }));
   assert.ok(alone instanceof SourceBusyError);
   assert.ok(web.waitFor() > 9 * 60);
   assert.match(warnings[0], /SearchFailed.*gateway_rate_limit/);
@@ -135,14 +132,14 @@ test('a search the gateway marks as failed is a failure, also beside one that wo
 
 test('a failed search that says nothing a program can read still fails the search', async () => {
   answering(() => json({ content: [{ type: 'tool-call', toolCallId: 'call-1', toolName: 'search', input: '{"query":"x"}', providerExecuted: true }, { type: 'tool-result', toolCallId: 'call-1', toolName: 'search', result: 'upstream exploded', isError: true, providerExecuted: true }, listed([])], finishReason: stop, usage, warnings: [] }));
-  const err = await failure(() => web.finder.find({ sold, market: 'eu' }));
+  const err = await failure(() => web.finder.leads({ sold, market: 'eu' }));
   assert.equal(err?.name, 'SearchFailed');
   assert.equal(err.kind, 'unreadable');
 });
 
 test('a search that runs out of its time rests every search, and is handed on as that search\'s failure', async () => {
   answering(() => { throw new DOMException('The operation was aborted due to timeout', 'TimeoutError'); });
-  const err = await failure(() => web.find({ sold, market: 'eu' }));
+  const err = await failure(() => web.discover({ sold, market: 'eu' }));
   assert.ok(err && !(err instanceof SourceBusyError));
   assert.ok(web.waitFor() > 9 * 60);
   assert.equal(sent.length, 1);
@@ -150,19 +147,19 @@ test('a search that runs out of its time rests every search, and is handed on as
 
 test('an answer from memory, without a search, is that search\'s own failure', async () => {
   answering(() => json({ content: [listed([offer('shop.example', 20.29)])], finishReason: stop, usage, warnings: [] }));
-  const err = await failure(() => web.find({ sold, market: 'eu' }));
+  const err = await failure(() => web.discover({ sold, market: 'eu' }));
   assert.equal(err.message, 'the model answered without searching');
   assert.equal(web.waitFor(), 0);
 });
 
 test('an answer that is no list is that search\'s own failure', async () => {
   answering(() => json({ content: [...searched(1, pageOf('shop.example', '100 ml 20,29 €')), { type: 'text', text: 'I could not find any offers.' }], finishReason: stop, usage, warnings: [] }));
-  const err = await failure(() => web.find({ sold, market: 'eu' }));
+  const err = await failure(() => web.discover({ sold, market: 'eu' }));
   assert.match(err.name, /NoObjectGenerated|NoOutputGenerated/);
   assert.equal(web.waitFor(), 0);
   // ...and so is a search the gateway handed back unfinished
   answering(() => json({ content: searched(1, pageOf('shop.example', '100 ml 20,29 €')), finishReason: { unified: 'tool-calls', raw: 'tool_calls' }, usage, warnings: [] }));
-  const unfinished = await failure(() => web.find({ sold, market: 'eu' }));
+  const unfinished = await failure(() => web.discover({ sold, market: 'eu' }));
   assert.match(unfinished.name, /NoObjectGenerated|NoOutputGenerated/);
   assert.equal(sent.length, 1);
 });
@@ -176,7 +173,7 @@ for (const [name, reply] of [
 ]) {
   test(`the gateway refusing or failing rests every search, after one request and no second try: ${name}`, async () => {
     answering(reply);
-    const err = await failure(() => web.find({ sold, market: 'eu' }));
+    const err = await failure(() => web.discover({ sold, market: 'eu' }));
     assert.ok(err instanceof SourceBusyError, `${name}: ${err && err.name}`);
     assert.equal(sent.length, 1);
     assert.ok(web.waitFor() > 9 * 60);
@@ -185,7 +182,16 @@ for (const [name, reply] of [
     assert.match(warnings[0], /The price search cannot be asked \(.*\); none for 10 min/);
     assert.ok(!warnings[0].includes(KEY));
     // While it rests nothing is sent
-    await failure(() => web.find({ sold, market: 'eu' }));
+    await failure(() => web.discover({ sold, market: 'eu' }));
     assert.equal(sent.length, 1);
   });
 }
+
+test('nominations must be tool results, preserve path case and query, exclude catalog sources and marketplaces, and stop at twelve', async () => {
+  const urls = Array.from({ length: 14 }, (_, i) => `https://shop.example/Case/${i}?Size=100#part`);
+  const excluded = ['https://www.ebay.de/x', 'https://www.parfumo.com/x', 'https://www.fragrantica.com/x', 'http://shop.example/x', 'https://localhost/x'];
+  answering(() => json({ content: [...searched(1, { results: [...urls, ...excluded].map(url => ({ url })) }), listed(['https://invented.example/x', ...excluded, ...urls])], finishReason: stop, usage, warnings: [] }));
+  const answer = await web.finder.leads({ sold, market: 'eu' });
+  assert.deepEqual(answer.addresses, urls.slice(0, 12).map(u => u.split('#')[0]));
+  assert.equal(answer.truncated, true);
+});
