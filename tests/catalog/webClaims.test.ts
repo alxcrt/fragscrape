@@ -31,6 +31,10 @@ it('does not count country pages or subdomains of one registrable shop as two sh
 });
 it('one shop alone is no agreement', () => { expect(kept([a])).toEqual([]); });
 it('requires agreement separately for each bottle size', () => { expect(kept([a, { ...b, ml: 50 }])).toEqual([]); });
+it('includes the fifteen-percent boundary and excludes figures just beyond it', () => {
+  expect(kept([claim('low.com', 85), claim('middle.com', 100), claim('high.com', 115)])).toHaveLength(3);
+  expect(kept([claim('low.com', 85), claim('middle.com', 100), claim('high.com', 115.01)])).toHaveLength(2);
+});
 it('removes outliers beyond fifteen percent of the median', () => {
   expect(kept([a, b, claim('expensive.com', 200)])).toHaveLength(2);
 });
@@ -49,7 +53,7 @@ it.each([
 it('rejects a figure absent from that address\'s own snippet', () => {
   expect(kept([{ ...a, evidence: [{ title: a.evidence[0].title, snippet: '100 ml 95 EUR' }] }, b])).toEqual([]);
 });
-it.each(['190 EUR', '90.99 EUR', '190,00 EUR'])('does not find the claimed number inside %s', snippet => {
+it.each(['190 EUR', '90.99 EUR', '190,00 EUR', '-90 EUR', '−90 EUR'])('does not find the claimed number inside %s', snippet => {
   expect(kept([{ ...a, evidence: [{ title: a.evidence[0].title, snippet }] }, b])).toEqual([]);
 });
 it.each(['90,00 €', 'EUR 90.00', '90 €'])('reads the number as shops write it in %s', snippet => {

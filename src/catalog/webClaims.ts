@@ -7,8 +7,9 @@ import { identity, JudgeAsk } from './webProducts';
 export interface ClaimPage { url: string; status: 'unread' | 'refused' }
 
 function statesPrice(snippet: string, price: number): boolean {
-  const numbers = snippet.match(/\d+(?:(?:[ \u00a0\u202f]\d{3})+)?(?:[.,]\d+)*/g) ?? [];
+  const numbers = snippet.match(/[-−]?\d+(?:(?:[ \u00a0\u202f]\d{3})+)?(?:[.,]\d+)*/g) ?? [];
   return numbers.some(printed => {
+    if (/^[-−]/.test(printed)) return false;
     const compact = printed.replace(/[ \u00a0\u202f]/g, '');
     const decimal = compact.match(/[.,](\d{1,2})$/);
     const whole = decimal ? compact.slice(0, -decimal[0].length) : compact;
