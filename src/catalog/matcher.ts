@@ -218,8 +218,9 @@ export function scoreDetail(query: string, candidate: Candidate, mode: MatchMode
   const candidateCoverage = 0.7 * name + 0.22 * house + 0.08 * variant;
   const base = 0.7 * candidateCoverage + 0.3 * queryCoverage;
   const brand = houseFound && name >= 0.6 ? 1 : 0;
+  const unexplained = 0.05 * (named - explained);
   // Popularity is only a tie-breaker here
-  const score = round(0.9 * base + 0.08 * brand + 0.02 * popularity);
+  const score = round(Math.max(0, 0.9 * base + 0.08 * brand + 0.02 * popularity - unexplained));
   return { score: otherVersion ? Math.min(score, OTHER_VERSION) : score, houseOnly };
 }
 

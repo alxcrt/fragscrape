@@ -1,8 +1,9 @@
 #!/usr/bin/env node
 const fs = require('node:fs');
 const path = require('node:path');
-const [catalogFile, queriesFile, pagesFile, beforeDir, afterDir, outputDir] = process.argv.slice(2);
+const [catalogFile, queriesFile, pagesFile, beforeDir, afterDir, outputDir, only = 'all'] = process.argv.slice(2);
 if (!outputDir) throw new Error('Expected catalog.jsonl, queries.json, pages.json, before-dist, after-dist and output-folder');
+if (!['all', 'labels', 'autocomplete', 'shops'].includes(only)) throw new Error('Unknown case list');
 fs.mkdirSync(outputDir, { recursive: true });
 const scratch = fs.mkdtempSync(path.join(path.resolve(outputDir), 'catalog-'));
 Object.assign(process.env, { DATABASE_PATH: path.join(scratch, 'catalog.db'), NODE_ENV: 'test', LOG_LEVEL: 'error' });
@@ -47,8 +48,10 @@ const view = ranked => ranked ? { id: ranked.row.id, label: label(ranked.row), s
   const cache = new Map();
   const summary = { catalog: entries.length, lists: {} };
   for (const [kind, cases] of Object.entries(lists)) {
+    if (only !== 'all' && only !== kind) continue;
     let changed = 0, beforeWrong = 0, afterWrong = 0, regressions = 0, worsenedRank = 0;
-    const results = cases.map(test => {
+    const results = cases.map((test, index) => {
+      if (index % 1000 === 0) console.error(JSON.stringify({ kind, processed: index, total: cases.length }));
       const key = `${test.mode}|${test.text}`;
       if (!cache.has(key)) {
         const candidates = catalog.candidates(test.text);
@@ -76,7 +79,7 @@ const view = ranked => ranked ? { id: ranked.row.id, label: label(ranked.row), s
       if (firstBefore?.id !== firstAfter?.id) { changed++; console.log(JSON.stringify({ kind, ...result })); }
       return result;
     });
-    summary.lists[kind] = { total: cases.length, changed, beforeWrong, afterWrong, regressions, worsenedRank };
+    summary.lists[kind] = { total: cases.length, changed, ...(kind === 'labels' ? { beforeWrong, afterWrong, regressions, worsenedRank } : {}) };
     fs.writeFileSync(path.join(outputDir, `${kind}.json`), JSON.stringify(results, null, 2));
     console.error(JSON.stringify({ kind, ...summary.lists[kind] }));
   }

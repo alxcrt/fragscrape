@@ -82,6 +82,10 @@ describe('scoreCandidate', () => {
     expect(scoreCandidate('one million paco', { brand: 'Rabanne', name: '1 Million', votes: 5000 }, 'match')).toBeGreaterThan(0.55);
   });
 
+  it('keeps the score nonnegative when a label has many unexplained words', () => {
+    expect(scoreCandidate('CREED AVENTUS amber cedar rose musk jasmine citrus vanilla leather tobacco oud', aventus, 'match')).toBeGreaterThanOrEqual(0);
+  });
+
   it('gives unrelated text a low score', () => {
     expect(scoreCandidate('asdkjh qwerty', aventus, 'match')).toBeLessThan(0.3);
   });
