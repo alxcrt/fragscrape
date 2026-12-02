@@ -164,8 +164,7 @@ const nowSeconds = () => Math.floor(Date.now() / 1000);
 const MINUTE = 60 * 1000;
 
 export interface UpstreamOptions {
-  /** Allowed requests per rolling window: [window in seconds, total, share usable by background work] */
-  budget: Array<[number, number, number]>;
+  budget: Budget;
   gapMs: number;
   /** First pause after a refusal; doubles with each repeat up to `maxPauseMs` */
   pauseMs: number;
@@ -188,11 +187,17 @@ const CONNECT_SECONDS = 10;
 
 const refusedByDefault = (res: PageResponse) => res.status === 429 || res.status === 403 || (res.status === 200 && isBotCheck(res.body));
 
-export class Upstream {
-  private chain: Promise<unknown> = Promise.resolve();
-  private lastRequest = 0;
+/** Allowed requests per rolling window: [window in seconds, total, share usable by background work] */
+export type Budget = Array<[number, number, number]>;
 
-  constructor(private readonly name: string, private readonly origin: string, private readonly options: UpstreamOptions) {}
+/**
+ * How often something outside may be asked: a budget of requests over rolling windows,
+ * with a share kept free for requests someone is waiting on, and a rest after it refused
+ * or could not be reached (longer after each repeat of the same cause). Both are stored,
+ * so restarts and deploys do not reset them.
+ */
+export class Pace {
+  constructor(protected readonly name: string, private readonly budget: Budget) {}
 
   private state(key: string): number {
     const row = rawDb().prepare('SELECT value FROM upstream_state WHERE key = ?').get(`${this.name}:${key}`) as { value: string } | undefined;
@@ -203,7 +208,7 @@ export class Upstream {
     rawDb().prepare('INSERT OR REPLACE INTO upstream_state (key, value) VALUES (?, ?)').run(`${this.name}:${key}`, String(value));
   }
 
-  /** The source refused us recently, or the way to it failed: no requests until the pause ends. */
+  /** It refused us recently, or the way to it failed: no requests until the rest ends. */
   paused(): boolean {
     return Date.now() < this.state('paused_until');
   }
@@ -218,8 +223,57 @@ export class Upstream {
     if (this.paused()) return false;
     const count = rawDb().prepare('SELECT COUNT(*) AS n FROM upstream_requests WHERE source = ? AND at > ?');
     const now = nowSeconds();
-    return this.options.budget.every(([window, total, background]) =>
+    return this.budget.every(([window, total, background]) =>
       (count.get(this.name, now - window) as { n: number }).n < (urgency === 'waiting' ? total : background));
+  }
+
+  /**
+   * In how many seconds a request may be made again as far as the budget goes (0: now).
+   * A window is free again once the request that fills it has left it.
+   */
+  freeIn(urgency: Urgency): number {
+    const filling = rawDb().prepare('SELECT at FROM upstream_requests WHERE source = ? AND at > ? ORDER BY at DESC LIMIT 1 OFFSET ?');
+    const now = nowSeconds();
+    let wait = 0;
+    for (const [window, total, background] of this.budget) {
+      const allowed = urgency === 'waiting' ? total : background;
+      const row = filling.get(this.name, now - window, Math.max(allowed - 1, 0)) as { at: number } | undefined;
+      if (row) wait = Math.max(wait, row.at + window - now);
+    }
+    return wait;
+  }
+
+  /** Count one request, made now. */
+  spend(): void {
+    const db = rawDb();
+    db.prepare('INSERT INTO upstream_requests (source, at) VALUES (?, ?)').run(this.name, nowSeconds());
+    db.prepare('DELETE FROM upstream_requests WHERE at < ?').run(nowSeconds() - 2 * 24 * 60 * 60);
+  }
+
+  /**
+   * No requests for a while: `first` milliseconds, twice as long with each repeat of the
+   * same `cause` (counted until `over`), `longest` at most. Returns how long.
+   */
+  rest(cause: string, first: number, longest: number): number {
+    const repeats = this.state(cause) + 1;
+    const rest = Math.min(first * 2 ** (repeats - 1), longest);
+    this.setState(cause, repeats);
+    this.setState('paused_until', Date.now() + rest);
+    return rest;
+  }
+
+  /** A cause of rests is over: the next rest for it starts short again. */
+  over(cause: string): void {
+    if (this.state(cause) > 0) this.setState(cause, 0);
+  }
+}
+
+export class Upstream extends Pace {
+  private chain: Promise<unknown> = Promise.resolve();
+  private lastRequest = 0;
+
+  constructor(name: string, private readonly origin: string, private readonly options: UpstreamOptions) {
+    super(name, options.budget);
   }
 
   /**
@@ -232,32 +286,24 @@ export class Upstream {
       if (!this.budgetLeft(urgency)) throw new SourceBusyError();
       const wait = transport.noGap ? 0 : this.lastRequest + this.options.gapMs - Date.now();
       if (wait > 0) await new Promise((r) => setTimeout(r, wait));
-      const db = rawDb();
-      db.prepare('INSERT INTO upstream_requests (source, at) VALUES (?, ?)').run(this.name, nowSeconds());
-      db.prepare('DELETE FROM upstream_requests WHERE at < ?').run(nowSeconds() - 2 * 24 * 60 * 60);
+      this.spend();
       this.lastRequest = Date.now();
       let res: PageResponse;
       try {
         res = await transport.get(url, this.options.proxy ? { ...request, proxy: this.options.proxy } : request);
       } catch (err) {
         if (!(err instanceof WayError)) throw err;
-        const failures = this.state('way_failures') + 1;
-        const rest = Math.min(WAY_REST_MS * 2 ** (failures - 1), WAY_REST_MAX_MS);
-        this.setState('way_failures', failures);
-        this.setState('paused_until', Date.now() + rest);
+        const rest = this.rest('way_failures', WAY_REST_MS, WAY_REST_MAX_MS);
         logger.warn(`The way to source "${this.name}" failed (${(err as Error).message}); no requests on it for ${Math.round(rest / MINUTE)} min`);
         throw new SourceBusyError();
       }
-      if (this.options.proxy && this.state('way_failures') > 0) this.setState('way_failures', 0);
+      if (this.options.proxy) this.over('way_failures');
       if ((this.options.refused ?? refusedByDefault)(res)) {
-        const refusals = this.state('refusals') + 1;
-        const pause = Math.min(this.options.pauseMs * 2 ** (refusals - 1), this.options.maxPauseMs);
-        this.setState('refusals', refusals);
-        this.setState('paused_until', Date.now() + pause);
+        const pause = this.rest('refusals', this.options.pauseMs, this.options.maxPauseMs);
         logger.warn(`Source "${this.name}" refused a request (${res.status}); no requests for ${Math.round(pause / MINUTE)} min`);
         throw new SourceBusyError();
       }
-      if (res.status === 200 && this.state('refusals') > 0) this.setState('refusals', 0);
+      if (res.status === 200) this.over('refusals');
       return res;
     };
     const task = this.chain.then(run, run);

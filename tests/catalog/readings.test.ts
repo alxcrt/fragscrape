@@ -755,3 +755,67 @@ describe('forgetting what waits', () => {
     expect(warned).not.toHaveBeenCalled();
   });
 });
+
+describe('a reading\'s place in the line', () => {
+  it('is how many of its kind are before it, the one being made among them; the same however often it is asked for', async () => {
+    const first = gate();
+    const queue = queueOf(async (id) => { if (id === 1) await first.wait; });
+    expect(queue.add(1, 'a')).toBe(0);
+    expect(queue.add(2, 'a')).toBe(1);
+    expect(queue.add(3, 'a')).toBe(2);
+    expect(queue.add(2, 'a')).toBe(1);
+    // Another kind has a line of its own
+    expect(queue.add(7, 'b')).toBe(0);
+    first.open();
+    await queue.idle();
+    expect(queue.size()).toBe(0);
+  });
+
+  it('is none for one that was not taken because the line is full', async () => {
+    const first = gate();
+    const queue = queueOf(async (id) => { if (id === 1) await first.wait; }, 2);
+    expect([queue.add(1, 'a'), queue.add(2, 'a'), queue.add(3, 'a')]).toEqual([0, 1, null]);
+    // One that waits already keeps its place, full or not
+    expect(queue.add(2, 'a')).toBe(1);
+    first.open();
+    await queue.idle();
+  });
+});
+
+describe('waiting until nothing is being read', () => {
+  it('ends at once when nothing is', async () => {
+    await queueOf(async () => undefined).idle();
+  });
+
+  it('ends only when the pass has ended, and the pass that follows it for what arrived behind it', async () => {
+    const made: string[] = [];
+    const first = gate(), late = gate();
+    const queue = queueOf(async (id, kind) => {
+      made.push(`${kind}:${id}`);
+      if (kind === 'b') await first.wait;
+      if (id === 9) await late.wait;
+    });
+    queue.add(1, 'b');
+    let idle = false;
+    void queue.idle().then(() => { idle = true; });
+    await settle();
+    expect(idle).toBe(false);
+    // Arrives for a kind the pass has been through: read by a pass that follows
+    queue.add(9, 'a');
+    first.open();
+    await settle();
+    expect(made).toEqual(['b:1', 'a:9']);
+    expect(idle).toBe(false);
+    late.open();
+    await settle();
+    expect(idle).toBe(true);
+    expect(queue.size()).toBe(0);
+  });
+
+  it('does not wait for what can only be read at a later look', async () => {
+    const queue = queueOf(async () => { throw new SourceBusyError(); });
+    queue.add(1, 'a');
+    await queue.idle();
+    expect(queue.size()).toBe(1);
+  });
+});

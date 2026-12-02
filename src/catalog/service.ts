@@ -23,6 +23,7 @@ import { identityTokens, normalizeText, searchPhrase, photoBelongs } from './nor
 import { Market, MARKETS, marketCurrency, marketOrder } from './markets';
 import * as priceBook from './prices';
 import { ReadingQueue } from './readings';
+import * as webPrices from './webPrices';
 import {
   ListingItem, searchSource, rankingSource, brandSource, parseSimilar, parseDetailExtras, parseBarcode, fetchHtml, routeTo, HOME_MARKET,
   perfumeUrl, imagePathFromSrc, imageUrl, mediaKeyFromSrc, upstream as firstSource,
@@ -593,10 +594,25 @@ const restingFor = (market: Market): number => Math.max(
 /** For tests: forget the readings that wait, and the look set for them. */
 export function forgetQueuedOffers(): void {
   offerQueue.clear();
+  searchQueue.clear();
 }
 
-/** How many readings of shop prices wait as background work, for /health */
-export const offersQueued = (): number => offerQueue.size();
+/** Resolves once no queued reading or search is being made (readings.idle) */
+export async function offersIdle(): Promise<void> {
+  await Promise.all([offerQueue.idle(), searchQueue.idle()]);
+}
+
+/** How many readings of prices wait as background work (shop lists and web searches), for /health */
+export const offersQueued = (): number => offerQueue.size() + searchQueue.size();
+
+/**
+ * Whether prices are also looked for on the web, for perfumes no shop list carries, for
+ * /health: `open`, `resting` (the search refused or could not be reached a moment ago, or
+ * its budget is used up), or undefined where no such search is set up.
+ */
+export function priceSearch(): 'open' | 'resting' | undefined {
+  return webPrices.open() ? (webPrices.waitFor() > 0 ? 'resting' : 'open') : undefined;
+}
 
 /**
  * Once, at the first start with markets: what was stored before becomes the home
@@ -712,6 +728,75 @@ const offerQueue = new ReadingQueue<Market>(MARKETS, {
   halts: catalog.databaseBusy,
 });
 
+// ---------- prices found by a web search ----------
+
+/** Whether a text (the product as a shop's page names it) names this perfume before any other the catalog knows */
+function namesIt(text: string, id: number): boolean {
+  const first = rankLocal(text, 'match', 1)[0];
+  return !!first && first.row.id === id && !first.houseOnly;
+}
+
+/**
+ * Look for a perfume's prices in a market on the web (webPrices.ts) and store what holds:
+ * an empty list only after readable records were refused or no page was nominated.
+ * Unread pages count as failures. Rejects only when no search can be made now, or the
+ * database cannot be written now; any other failure is remembered, and the search is
+ * tried again after a day, then two, then four.
+ */
+async function searchOffers(row: CatalogRow, market: Market): Promise<void> {
+  const sold = soldAs(row);
+  try {
+    const reading = await webPrices.search({ sold, market,
+      names: (text) => namesIt(text, row.id),
+      knowsHouse: (brand) => catalog.houseAtFirst(brand, true) !== null,
+    });
+    if (reading.status === 'unread') priceBook.storeUnread(row.id, market, 'search');
+    else priceBook.store(row.id, reading.status === 'found' ? reading.offers : [], market, 'search');
+    logger.info(`Web search for the ${market} price of perfume ${row.id}: ${reading.status} (${reading.report.discovered} pages, ${reading.report.unread} unread, ${reading.report.searches ?? '?'} searches, ${reading.report.tokens ?? '?'} tokens)`);
+  } catch (err) {
+    if (err instanceof SourceBusyError || catalog.databaseBusy(err)) throw err;
+    logger.warn(`The web search for the ${market} price of perfume ${row.id} failed: ${webPrices.said(err)}`);
+    priceBook.storeUnread(row.id, market, 'search');
+  }
+}
+
+/**
+ * Whether a perfume's price is still to be looked for on the web: no list gives a price
+ * for its usual bottle. A search may wait for hours behind its budget, and a list may
+ * come to carry the perfume meanwhile: then the money is not spent. (That no search of
+ * the last month is stored is seen to before a search is queued, and a perfume waits in
+ * the queue once: nothing else stores one meanwhile.)
+ */
+function toSearch(id: number): boolean {
+  return !openMarkets().some((listed) => priceBook.givesPrice(priceBook.held(id, listed), undefined));
+}
+
+/**
+ * Perfumes whose prices are to be looked for on the web, as background work: never while
+ * a caller waits (a search takes up to a minute and a half). What cannot be searched now
+ * (the budget used up, the search resting) stays queued for the next look, a minute on.
+ * Only this queue makes searches, one at a time.
+ */
+const searchQueue = new ReadingQueue<Market>(MARKETS, {
+  what: 'web prices',
+  max: 200,
+  retryMs: 60 * 1000,
+  read: async (id, market) => {
+    const row = catalog.getById(id);
+    if (row && toSearch(id)) await searchOffers(row, market);
+  },
+  halts: catalog.databaseBusy,
+});
+/** A search that was just queued is worth asking about again this many seconds on: one took 7 to 32 when tried */
+const SEARCH_SOON = 45;
+/**
+ * A search that can be made within this many seconds is worth an answer that is not
+ * final. One that cannot (it failed and is tried again a day on, or every search rests
+ * for hours) is made when its time comes, and "no price" stands until then: no caller is
+ * kept waiting on a search that may not come.
+ */
+const SEARCH_PATIENCE = 10 * 60;
+
 export interface PriceOptions {
   /** The bottle size the estimate is for; the usual bottle when left out */
   ml?: number;
@@ -784,7 +869,28 @@ export async function prices(id: number, options: PriceOptions, wait = true): Pr
       lastSeen ??= { market, stored };
     }
   }
-  const from = listed ?? lastSeen ?? withoutPrice;
+  // No shop list gives a price: what a web search found for the market asked first
+  // answers (webPrices.ts), also while a list is being read again.
+  let searched: Pick | null = null;
+  if (!listed && !lastSeen && webPrices.open()) {
+    const market = order[0];
+    const found = priceBook.held(id, market, 'search');
+    if (found?.offers?.length && priceBook.givesPrice(found, options.ml)) searched = { market, stored: found };
+    // A search is made only once every list has been asked (it costs money, and a list
+    // may yet give the price), and it is never waited for. While one can be made within
+    // minutes, the answer is not final.
+    if (!toCome) {
+      const before = !found || found.due ? searchQueue.add(id, market) : null;
+      const wait = Math.max(found?.retryIn ?? 0, webPrices.waitFor());
+      // "Not final" promises that asking again soon is worth it: only for a search that is
+      // in the line, with no more before it than can be made in ten minutes
+      if (!priceBook.settled(found) && before !== null && before < webPrices.PER_TEN_MINUTES && wait <= SEARCH_PATIENCE) {
+        toCome = true;
+        retryAfter = Math.max(wait, SEARCH_SOON * (before + 1));
+      }
+    }
+  }
+  const from = listed ?? lastSeen ?? searched ?? withoutPrice;
   const stored = from?.stored ?? null;
   // No currency named: that of the first market asked, whichever answers (a caller from
   // before there were markets reads dollars, and must not be handed euros as such)
@@ -796,7 +902,8 @@ export async function prices(id: number, options: PriceOptions, wait = true): Pr
     // Prices there are, and no rate to give them in the currency of the answer: not "no price"
     toCome = true;
   }
-  return { prices: priceBook.answer(id, stored, { ml: options.ml, currency }, table, from?.market), complete: !toCome, ...(toCome && retryAfter ? { retryAfter } : {}) };
+  const via: priceBook.Via = from !== null && from === searched ? 'search' : 'list';
+  return { prices: priceBook.answer(id, stored, { ml: options.ml, currency }, table, from?.market, via), complete: !toCome, ...(toCome && retryAfter ? { retryAfter } : {}) };
 }
 
 /**

@@ -17,3 +17,7 @@ Label cases use each name with and without its house, plus its catalog variant. 
 An optional final argument selects `labels`, `autocomplete`, or `shops` for a focused rerun. The default runs all three lists.
 
 Autocomplete uses the `autocomplete` mode. Bound shop records use the `match` mode and retain their claimed perfume for review. The script adds the house when the record name does not contain all its words. Those lists have no automatic correctness verdict. Inspect every changed answer against the text and the catalog.
+
+# Validate web prices
+
+[Price-search validation](price-search-validation.md) documents the snippet and record replays, cost limits, connection checks and regression mutation probes. Both replays use saved evidence and the real catalog matcher without contacting shops or the gateway.

@@ -45,6 +45,8 @@ Settings (environment variables):
 | `BG_MODEL_DIR` / `BG_MODEL_THREADS` | Model folder and CPU threads for background removal | `/app/models` / `2` (`4` in `compose.yaml`) |
 | `OFFERS_HOME_MARKET` | The market whose shops this server is shown when it asks for prices by itself: `us` or `eu`. It depends on where the server stands | `us` |
 | `OFFERS_EU_PROXY`, `OFFERS_US_PROXY` | An HTTP proxy in another market (`http://host:port`) that its shops' prices are asked through, so that they are known beside the home market's. It carries the connection only (CONNECT to the one host); requests through it have their own, slower pace, and a proxy that cannot be reached is tried again by itself. Not for the home market | none: the home market only |
+| `AI_GATEWAY_API_KEY` | A key for the Vercel AI Gateway. With it, a perfume no shop list carries is looked for on the web (at most 60 gateway calls a day), and fetched product records supply its prices (`via: "search"`). If no record supplies an offer, agreeing snippet offers from unread pages may answer with `verified: false` for seven days. For the running service only: keep it out of the image build | none: no such search |
+| `PRICE_SEARCH_MODEL` | The gateway model that nominates product pages from search results, as `provider/model` | `google/gemini-3.7-flash` |
 | `SECOND_SOURCE` | `false` turns off the second data source: the background cross-check (links, details, photo upgrades) and the lookup of new perfumes by name; stored data keeps being served | on |
 | `NAME_SEARCH` | `false` turns off only the lookup of new perfumes by name at the second source | on |
 
@@ -244,9 +246,9 @@ results to the browser. Never ship the API key in client-side code. Images under
   `shops`. **`scaled`**: no shop sells this size, and the price is worked out from the
   sizes they do sell (183 estimates on saved shop lists: half were within 11%
   of the listed price, four in five within 24%). Show every price as "about".
-- `estimate` is `null` when neither market can give a usable price for the size:
-  show no money figure for it. The perfume may be unavailable, or its shop quotes may
-  conflict. A collection total can say "9 of 10 bottles priced".
+- `estimate` is `null` when neither market nor a search of the web can give a usable price for
+  the size: show no money figure for it. The perfume may be unavailable, its shop quotes may
+  conflict, or the pages found could not be read. A collection total can say "9 of 10 bottles priced".
 - **Two markets.** Prices are those of one market's shops: **`eu`**, German and other EU
   online shops (euros, VAT included, up to 18 shops for a perfume), or **`us`**, US
   online shops (dollars, before sales tax). The market follows the currency you ask
@@ -259,6 +261,10 @@ results to the browser. Never ship the API key in client-side code. Images under
   `resting` (not for the moment: answers that need a new reading from it are
   `incomplete` until it is back, which is tried by itself). Prices already stored are
   answered regardless. `priceQueue` is how many readings wait.
+- A perfume no shop list carries is searched in the background. Its answer says `via: "search"`; shop-list prices say `via: "list"`. Fetched product records must identify the bottle, its orderable stock and a current price. Explicit non-new conditions and expired or future prices are refused.
+- If no record supplies an offer, code may read size, price and currency from unread pages' search snippets. At least two independent retailers must agree within 15% for each size. Such estimates say `verified: false`, including when scaled or converted, and expire after seven days. Show them as unverified. Answered pages' refusals take precedence.
+- The first answer is `incomplete` with `retryAfter` while a search can run within ten minutes. Retry then. Otherwise "no price" is final for now. Fetched records refresh after a month. Unread pages preserve prices within their lifetime and retry later. `priceSearch` in `/health` reports whether searches are `open` or `resting`.
+- Gateway calls cost money. Limits are six calls per ten minutes, twenty per hour and sixty per day, with 90 seconds per call. The request asks for at most two searches and 600 tokens per result page. Provider-side searches have no hard count or token cap. The largest measured call made nine searches and used about 175,000 tokens. Offline evidence and fetch rules are in [the price-search notes](https://github.com/alxcrt/fragscrape/blob/feat/price-search/tools/price-search-validation.md).
 - The two are never mixed in one figure, and a converted price of one is not the price
   in the other. Measured on 64 bottle sizes of 28 perfumes sold in both,
   at a fixed comparison rate of 1 EUR = 1.09 USD: the US price
@@ -273,7 +279,8 @@ results to the browser. Never ship the API key in client-side code. Images under
   in dollars too, converted.
 - `sizes` lists every size shops sell (a ready size picker), `offers` each shop's price
   per size, and `asOf` when those prices were on the shops' pages. Samples and travel
-  sizes are sizes too, so a decant can be priced: name its `ml`.
+  sizes from shop lists are sizes too. Web offers start at 15 ml; a smaller size can
+  still be estimated from bottles. Name the bottle's own `ml`.
 - What is filed under a perfume and is not its bottle is left out where the shop's
   page address says so: a tester, a refill, a gift set, a deodorant; another edition
   (an "Intense" beside it) when other shops' pages for the perfume do without the
@@ -343,6 +350,7 @@ Changes only **add** fields or endpoints; existing ones keep working, so apps do
 need updating for each release. A breaking change would bump the major version
 (`info.version` here, `apiVersion` in `/health`) and be announced.
 
+- **2.11.0**: perfumes without shop-list prices can get background web prices, marked `via: "search"`. Agreeing snippet offers from unread pages say `verified: false` and expire after seven days. Shop-list prices say `via: "list"`. Retry an `incomplete` answer after `retryAfter` seconds. See section 7.
 - **2.10.2**: prices exclude a shop's conflicting quotes for one size (unless the
   shop's own pages tell which is the perfume) and sizes far above the other sizes' price
   curve. This corrects sample estimates inflated by bottles labeled as samples, and a
@@ -473,7 +481,7 @@ export async function matchLabel(text: string) {
 export async function priceOf(id: number, ml?: number, currency = 'EUR') {
   const res = await fetch(`${BASE}/api/perfumes/${id}/prices?currency=${currency}${ml ? `&ml=${ml}` : ''}`, { headers });
   const { data, incomplete } = await res.json();
-  // No estimate: no shop offers it. With `incomplete`, it has not been read yet: ask again later
+  // No estimate means no usable price is known. With `incomplete`, ask again later.
   return { about: data.estimate as { ml: number; price: number; basis: 'shops' | 'scaled' } | null, currency: data.currency as string, pending: incomplete === true };
 }
 ```

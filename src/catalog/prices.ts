@@ -55,6 +55,7 @@ const cents = (amount: number) => Math.round(amount * 100) / 100;
 // ---------- offers ----------
 
 export interface Offer {
+  verified?: false;
   shop: string;
   /** Bottle size in millilitres */
   ml: number;
@@ -62,6 +63,8 @@ export interface Offer {
   currency: string;
   /** The shop's own page for it, when the offer's link names one */
   link: string | null;
+  /** What that page calls the product, when it was read from the page itself (an offer found by a web search) */
+  title?: string;
 }
 
 /** Every offer of a perfume on one page, whichever size was looked at last. */
@@ -74,7 +77,8 @@ const ML_PER_OZ = 29.5735;
 /** An ounce size is the round millilitre size it stands for when that is this near (3.4 oz is 100 ml) */
 const ROUND_WITHIN = 0.04;
 const MAX_ML = 2000;
-const MAX_PRICE = 100000;
+/** A price of this much or more is no perfume's */
+export const MAX_PRICE = 100000;
 
 /**
  * An amount as a bottle size in millilitres, or null when it is none.
@@ -123,7 +127,7 @@ export function sizeInMl(label: string): number | null {
  * A full stop before the number is a decimal point only after a space (".25 fl oz"), not
  * after a word ("PARFUM.50ML" is 50 ml).
  */
-const SIZE_IN_TEXT = /(?<!\d)(?<!\d[.,])(0[.,]\d{1,3}|(?<!\w)\.\d{1,3}|\d{1,4}[.,]\d{1,2}|\d{1,4})\s*(mls?|cl|(?:u\.?s\.?\s*)?fl\.?\s*oz|oz)(?![a-z])/gi;
+export const SIZE_IN_TEXT = /(?<!\d)(?<!\d[.,])(0[.,]\d{1,3}|(?<!\w)\.\d{1,3}|\d{1,4}[.,]\d{1,2}|\d{1,4})\s*(mls?|cl|(?:u\.?s\.?\s*)?fl\.?\s*oz|oz)(?![a-z])/gi;
 
 /**
  * The bottle size a text names, in millilitres: what a label or a box says beside the
@@ -133,15 +137,25 @@ const SIZE_IN_TEXT = /(?<!\d)(?<!\d[.,])(0[.,]\d{1,3}|(?<!\w)\.\d{1,3}|\d{1,4}[.
  * different ones (a set: "100 ml + 10 ml"), where which one is the bottle cannot be said.
  */
 export function sizeInText(text: string): number | null {
+  const { metric, ounces } = sizesInText(text);
+  const named = metric.size > 0 ? metric : ounces;
+  return named.size === 1 ? [...named][0] : null;
+}
+
+/**
+ * Every size a text names, in millilitres: those written in millilitres or centilitres,
+ * and those written in ounces. With `shopLabel` they are read as a shop prints them
+ * (millilitres).
+ */
+export function sizesInText(text: string, shopLabel = false): { metric: Set<number>; ounces: Set<number> } {
   const metric = new Set<number>();
   const ounces = new Set<number>();
   for (const m of text.matchAll(SIZE_IN_TEXT)) {
     const unit = m[2].toLowerCase();
-    const ml = millilitres(parseFloat(m[1].replace(',', '.')), unit.endsWith('oz') ? 'oz' : unit === 'cl' ? 'cl' : 'ml', decimalsOf(m[1]));
+    const ml = millilitres(parseFloat(m[1].replace(',', '.')), unit.endsWith('oz') ? 'oz' : unit === 'cl' ? 'cl' : 'ml', decimalsOf(m[1]), shopLabel);
     if (ml !== null) (unit.endsWith('oz') ? ounces : metric).add(ml);
   }
-  const named = metric.size > 0 ? metric : ounces;
-  return named.size === 1 ? [...named][0] : null;
+  return { metric, ounces };
 }
 
 /** The shop's own page inside an affiliate link (its `url` or `murl` parameter). */
@@ -179,12 +193,24 @@ export function parseOffers(html: string, market: Market): Offer[] {
   return offers;
 }
 
-/** The words of a shop's own page address for an offer. */
-function pageWords(link: string): string[] {
-  const { pathname } = new URL(link);
-  let page = pathname;
-  try { page = decodeURIComponent(pathname); } catch { /* as it is */ }
-  return tokenize(page.replace(/[-_/+.]/g, ' '));
+/**
+ * What a shop's own page says the offer is: the words of its address, and of its title
+ * when the page itself was read (an offer found by a web search). Null when there is
+ * neither.
+ */
+function pageWords(offer: Offer): string[] | null {
+  let address: string[] = [];
+  if (offer.link) {
+    try {
+      const { pathname } = new URL(offer.link);
+      let page = pathname;
+      try { page = decodeURIComponent(pathname); } catch { /* as it is */ }
+      address = tokenize(page.replace(/[-_/+.]/g, ' '));
+    } catch {
+      if (!offer.title) return null;
+    }
+  }
+  return offer.link || offer.title ? [...tokenize(offer.title ?? ''), ...address] : null;
 }
 
 /** A perfume as shops sell it: its house, its name, and its version when the catalog states one ("Eau de Toilette", "Parfum") */
@@ -222,15 +248,19 @@ export interface Sold { house: string; name: string; version?: string | null }
  * by others (Ultra Mâle). Their "intense" offers are left out too: the same wording is far
  * more often another perfume ("Y Eau de Parfum Intense" beside "Y"), a wrong product in
  * the price is worse than a shop less, and nothing on the page tells the two apart.
+ *
+ * With `alone`, each offer is judged by itself, as one found by a web search has to be:
+ * such offers were not filed under the perfume by anyone, so what the other pages say
+ * proves nothing. A word for another edition or form that is not in the perfume's own
+ * name is then another product, and an edition word of the perfume's name has to be
+ * there, whatever the other offers carry.
  */
-export function ownOffers(offers: Offer[], sold: Sold): Offer[] {
+export function ownOffers(offers: Offer[], sold: Sold, alone = false): Offer[] {
   const house = tokenize(sold.house);
   const name = tokenize(`${sold.name} ${sold.version ?? ''}`);
   const own = (word: string) => [...house, ...name].some((part) => part === word || part === `${word}s`);
   const stated = strength(tokenize(sold.version ?? '').join(' '), true);
-  const pages = offers.map((offer) => {
-    try { return offer.link ? pageWords(offer.link) : null; } catch { return null; }
-  });
+  const pages = offers.map(pageWords);
   const read = pages.filter((words): words is string[] => words !== null);
   const strengths = read.map((words) => strength(words.join(' '))).filter((says) => says !== null);
   /** Every page that says how strong it is says the other strength: what says nothing by an address is not believed */
@@ -239,7 +269,7 @@ export function ownOffers(offers: Offer[], sold: Sold): Offer[] {
   // word for a version), and the edition words of that name that most of them carry
   const telling = name.filter((part) => part.length >= 3 && !house.includes(part) && !isVariantWord(part));
   const naming = read.filter((words) => telling.some((part) => words.includes(part)));
-  const needed = name.filter((part) => otherProduct(part) === 'perhaps' && naming.filter((words) => words.includes(part)).length * 2 > naming.length);
+  const needed = name.filter((part) => otherProduct(part) === 'perhaps' && (alone || naming.filter((words) => words.includes(part)).length * 2 > naming.length));
   const keep = offers.map((_, i) => {
     const words = pages[i];
     if (!words) return !otherThroughout;
@@ -249,7 +279,7 @@ export function ownOffers(offers: Offer[], sold: Sold): Offer[] {
     return !words.some((word) => {
       if (own(word)) return false;
       const kind = otherProduct(word);
-      return kind === 'other' || (kind === 'perhaps' && read.some((page) => !page.includes(word)));
+      return kind === 'other' || (kind === 'perhaps' && (alone || read.some((page) => !page.includes(word))));
     });
   });
   // One shop, one size, several prices: when some of those pages name every word and
@@ -336,7 +366,7 @@ export function bySize(offers: Priced[]): SizePrice[] {
 }
 
 /** Below this many millilitres a size is a sample or a travel spray, priced unlike a bottle */
-const BOTTLE_ML = 15;
+export const BOTTLE_ML = 15;
 /** How a price grows with size: between bottles, and where a sample or travel size is involved */
 const BETWEEN_BOTTLES = 0.55;
 const WITH_SMALL = 0.8;
@@ -467,10 +497,41 @@ export function convert(amount: number, from: string, to: string, table: Rates |
 
 // ---------- storage ----------
 
-/** Stored offers are read again when they are this old */
+/**
+ * How a perfume's offers in a market were found: on the shop list the first source keeps
+ * for the perfume (`list`), or, for a perfume no shop list carries, on shops' own pages
+ * found by a web search (`search`, webPrices.ts).
+ */
+export type Via = 'list' | 'search';
+
+/** Where offers found one way are kept, and for how long */
+interface Kept {
+  table: 'market_offers' | 'web_offers';
+  unverified?: number;
+  /** Stored offers are read again when they are this old */
+  fresh: number;
+  /** ...and a reading that failed is tried again after this long (`failures`: how many failed running) */
+  retry: (failures: number) => number;
+  /** Whether each reading's prices go into the price history */
+  history: boolean;
+  /**
+   * Whether the last offers seen are let go when a second reading running finds none.
+   * A shop list's last offers stay for good (a perfume no longer made keeps the price it
+   * was last sold for). What a search found is noisier, and has no list behind it that
+   * someone keeps: twice nothing, and it is gone.
+   */
+  forgets: boolean;
+}
+
+/** A shop list is read again after a week, and a failed reading tried again after six hours */
 const OFFERS_FRESH = 7 * DAY;
-/** ...and a reading that failed is tried again after this long */
-const OFFERS_RETRY = 6 * HOUR;
+const KEPT: Record<Via, Kept> = {
+  list: { table: 'market_offers', fresh: OFFERS_FRESH, retry: () => 6 * HOUR, history: true, forgets: false },
+  // A search costs money, and what it finds changes slowly: asked again after a month. One
+  // that failed is tried again a day on, then two, four: a perfume the search always
+  // fails on costs one search a month in the end, not one a day.
+  search: { table: 'web_offers', unverified: 7 * DAY, fresh: 30 * DAY, retry: (failures) => Math.min(DAY * 2 ** Math.max(failures - 1, 0), 30 * DAY), history: false, forgets: true },
+};
 
 export interface Held {
   /** Null when the offers were never read (only tried); empty when no shop of the market ever listed it */
@@ -492,14 +553,22 @@ export interface Held {
   retryIn: number;
 }
 
-export function held(id: number, market: Market): Held | null {
-  const row = rawDb().prepare('SELECT offers, seen_at, fetched_at, tried_at, failures FROM market_offers WHERE id = ? AND market = ?').get(id, market) as
+export function held(id: number, market: Market, via: Via = 'list'): Held | null {
+  const kept = KEPT[via];
+  const row = rawDb().prepare(`SELECT offers, seen_at, fetched_at, tried_at, failures FROM ${kept.table} WHERE id = ? AND market = ?`).get(id, market) as
     { offers: string | null; seen_at: number | null; fetched_at: number | null; tried_at: number; failures: number } | undefined;
   if (!row) return null;
-  const retryIn = Math.max(0, OFFERS_RETRY - (now() - row.tried_at));
-  const fresh = now() - (row.fetched_at ?? 0) < OFFERS_FRESH;
+  const retryIn = Math.max(0, kept.retry(row.failures) - (now() - row.tried_at));
+  let offers = row.offers ? JSON.parse(row.offers) as Offer[] : null;
+  const unverified = offers?.some(o => o.verified === false);
+  const expired = unverified && kept.unverified !== undefined && now() - (row.seen_at ?? row.fetched_at ?? 0) >= kept.unverified;
+  if (expired && offers) {
+    offers = offers.filter(o => o.verified !== false);
+    if (!offers.length) offers = null;
+  }
+  const fresh = !expired && now() - (row.fetched_at ?? 0) < kept.fresh;
   return {
-    offers: row.offers ? JSON.parse(row.offers) as Offer[] : null,
+    offers,
     at: row.fetched_at,
     seenAt: row.seen_at,
     fresh,
@@ -537,20 +606,26 @@ export function settled(stored: Held | null): boolean {
  * back empty by mistake wipes nothing.) An empty list where nothing is stored is kept as
  * "no shop of this market offers it". Each size's price is also added to the history.
  */
-export function store(id: number, offers: Offer[], market: Market): void {
+export function store(id: number, offers: Offer[], market: Market, via: Via = 'list'): void {
   const db = rawDb();
+  const kept = KEPT[via];
   const at = now();
   if (offers.length === 0) {
+    // The reading before this one found none either when the offers were last seen before
+    // it was made: `seen_at` earlier than `fetched_at`
     db.prepare(`
-      INSERT INTO market_offers (id, market, offers, fetched_at) VALUES (?, ?, '[]', ?)
-      ON CONFLICT(id, market) DO UPDATE SET offers = COALESCE(NULLIF(offers, '[]'), '[]'), fetched_at = excluded.fetched_at, failures = 0
-    `).run(id, market, at);
+      INSERT INTO ${kept.table} (id, market, offers, fetched_at) VALUES (?, ?, '[]', ?)
+      ON CONFLICT(id, market) DO UPDATE SET
+        offers = CASE WHEN ? AND seen_at IS NOT NULL AND seen_at < fetched_at THEN '[]' ELSE COALESCE(NULLIF(offers, '[]'), '[]') END,
+        fetched_at = excluded.fetched_at, failures = 0
+    `).run(id, market, at, kept.forgets ? 1 : 0);
     return;
   }
   db.prepare(`
-    INSERT INTO market_offers (id, market, offers, seen_at, fetched_at) VALUES (?, ?, ?, ?, ?)
+    INSERT INTO ${kept.table} (id, market, offers, seen_at, fetched_at) VALUES (?, ?, ?, ?, ?)
     ON CONFLICT(id, market) DO UPDATE SET offers = excluded.offers, seen_at = excluded.seen_at, fetched_at = excluded.fetched_at, failures = 0
   `).run(id, market, JSON.stringify(offers), at, at);
+  if (!kept.history) return;
   const day = new Date(at * 1000).toISOString().slice(0, 10);
   const currency = marketCurrency(market);
   const add = db.prepare(`
@@ -563,9 +638,9 @@ export function store(id: number, offers: Offer[], market: Market): void {
 }
 
 /** The offers could not be read: what is stored stays, the failure is counted, and they are not asked for again for a while. */
-export function storeUnread(id: number, market: Market): void {
+export function storeUnread(id: number, market: Market, via: Via = 'list'): void {
   rawDb().prepare(`
-    INSERT INTO market_offers (id, market, tried_at, failures) VALUES (?, ?, ?, 1)
+    INSERT INTO ${KEPT[via].table} (id, market, tried_at, failures) VALUES (?, ?, ?, 1)
     ON CONFLICT(id, market) DO UPDATE SET tried_at = excluded.tried_at, failures = failures + 1
   `).run(id, market, now());
 }
@@ -607,11 +682,14 @@ export function history(id: number, market: Market): PricePoint[] {
 // ---------- the answer ----------
 
 export interface Prices {
+  verified?: false;
   id: number;
   /** The currency of every amount here; null when no price is known and none was asked for */
   currency: string | null;
   /** Whose shops the prices are from; absent when no price is known */
   market?: Market;
+  /** How they were found: on a shop list, or by a web search for a perfume no list carries. Absent when no price is known */
+  via?: Via;
   /** When these prices were on the shops' pages */
   asOf?: string;
   /**
@@ -657,7 +735,7 @@ export function givesPrice(stored: Held | null, ml: number | undefined): boolean
  * bottle). `market` says whose shops they are. Offers whose currency cannot be converted
  * are left out.
  */
-export function answer(id: number, stored: Held | null, options: { ml?: number; currency?: string }, table: Rates | null, market?: Market): Prices {
+export function answer(id: number, stored: Held | null, options: { ml?: number; currency?: string }, table: Rates | null, market?: Market, via: Via = 'list'): Prices {
   const offers = stored?.offers ?? [];
   const currency = options.currency ?? mainCurrency(offers);
   if (!currency || offers.length === 0) return { id, currency: currency ?? null, estimate: null, sizes: [], offers: [] };
@@ -675,11 +753,14 @@ export function answer(id: number, stored: Held | null, options: { ml?: number; 
     ...value, price: cents(value.price),
     ...(value.low !== undefined ? { low: cents(value.low) } : {}), ...(value.high !== undefined ? { high: cents(value.high) } : {}),
   });
+  const from = found ? sizes.filter(s => found.basis === 'shops' ? s.ml === found.ml : found.ml < BOTTLE_ML || s.ml >= BOTTLE_ML) : [];
+  const unverified = offers.some(o => o.verified === false && from.some(s => s.ml === o.ml) && priced.some(p => p.ml === o.ml && p.shop === o.shop));
   const seen = stored?.seenAt ?? stored?.at ?? null;
   return {
     id,
     currency,
-    ...(market ? { market } : {}),
+    ...(market ? { market, via } : {}),
+    ...(unverified ? { verified: false as const } : {}),
     ...(seen ? { asOf: new Date(seen * 1000).toISOString() } : {}),
     listed: !stored || listedNow(stored),
     ...(converted && table ? { rateDay: table.day } : {}),

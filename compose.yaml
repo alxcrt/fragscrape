@@ -39,6 +39,13 @@ services:
       OFFERS_HOME_MARKET: ${OFFERS_HOME_MARKET:-us}
       OFFERS_EU_PROXY: ${OFFERS_EU_PROXY:-}
       OFFERS_US_PROXY: ${OFFERS_US_PROXY:-}
+      # Prices by web search, for perfumes no shop list carries: a key for the Vercel AI
+      # Gateway (none: no such search), and the model that reads the search results. The
+      # key is for the running service only: where a deploy tool hands settings to the
+      # image build (Coolify: "available at build time"), switch that off for it, or it
+      # is stored in the image's history.
+      AI_GATEWAY_API_KEY: ${AI_GATEWAY_API_KEY:-}
+      PRICE_SEARCH_MODEL: ${PRICE_SEARCH_MODEL:-google/gemini-3.7-flash}
       # Read-only root: anything that wants a home or a cache directory gets /tmp
       HOME: /tmp
       XDG_CONFIG_HOME: /tmp/.config

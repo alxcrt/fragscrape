@@ -850,6 +850,69 @@ describe('whether a market has had its say', () => {
   });
 });
 
+describe('offers found by a web search', () => {
+  const DAY = 24 * 60 * 60;
+  const now = () => Math.floor(Date.now() / 1000);
+  const web: Offer[] = [{ shop: 'shop.example', ml: 100, price: 70, currency: 'EUR', link: 'https://shop.example/x', title: 'X 100 ml' }];
+  beforeEach(() => { for (const table of ['market_offers', 'web_offers', 'price_history']) mem.prepare(`DELETE FROM ${table}`).run(); });
+
+  it('are kept apart from a shop list\'s, for the same perfume and market', () => {
+    store(1, web, 'eu', 'search');
+    expect(held(1, 'eu')).toBeNull();
+    expect(held(1, 'eu', 'search')).toMatchObject({ offers: web, fresh: true, due: false, failures: 0 });
+    store(1, [], 'eu');
+    expect(held(1, 'eu')).toMatchObject({ offers: [] });
+    expect(held(1, 'eu', 'search')!.offers).toEqual(web);
+    expect(held(1, 'us', 'search')).toBeNull();
+    // No reading of a shop list: nothing goes into the price history
+    expect(mem.prepare('SELECT COUNT(*) AS n FROM price_history').get()).toEqual({ n: 0 });
+  });
+
+  it('are searched for again after a month, where a shop list is read again after a week', () => {
+    store(2, web, 'eu', 'search');
+    store(2, [{ shop: 'douglas.de', ml: 100, price: 90, currency: 'EUR', link: null }], 'eu');
+    for (const table of ['market_offers', 'web_offers']) mem.prepare(`UPDATE ${table} SET fetched_at = ?`).run(now() - 8 * DAY);
+    expect(held(2, 'eu')).toMatchObject({ fresh: false, due: true });
+    expect(held(2, 'eu', 'search')).toMatchObject({ fresh: true, due: false });
+    mem.prepare('UPDATE web_offers SET fetched_at = ?').run(now() - 30 * DAY - 1);
+    expect(held(2, 'eu', 'search')).toMatchObject({ fresh: false, due: true });
+  });
+
+  it('are the last ones seen after one search that finds nothing, and are let go after a second running; a shop list\'s stay', () => {
+    store(4, web, 'eu', 'search');
+    const seen = now() - 40 * DAY;
+    mem.prepare('UPDATE web_offers SET seen_at = ?, fetched_at = ? WHERE id = 4').run(seen, seen);
+    store(4, [], 'eu', 'search');
+    expect(held(4, 'eu', 'search')).toMatchObject({ offers: web, seenAt: seen, fresh: true });
+    store(4, [], 'eu', 'search');
+    expect(held(4, 'eu', 'search')).toMatchObject({ offers: [], fresh: true });
+    // Found again later: there again, seen now
+    store(4, web, 'eu', 'search');
+    expect(held(4, 'eu', 'search')!.offers).toEqual(web);
+    expect(Math.abs(held(4, 'eu', 'search')!.seenAt! - now())).toBeLessThan(5);
+    // ...and one empty search after that keeps them again: the count is of empty searches running
+    store(4, [], 'eu', 'search');
+    expect(held(4, 'eu', 'search')!.offers).toEqual(web);
+  });
+
+  it('a search that failed is tried again a day on, then two, four, and never later than a month on', () => {
+    const waits: number[] = [];
+    for (let failed = 1; failed <= 8; failed++) {
+      storeUnread(3, 'eu', 'search');
+      waits.push(Math.round(held(3, 'eu', 'search')!.retryIn / DAY));
+    }
+    expect(waits).toEqual([1, 2, 4, 8, 16, 30, 30, 30]);
+    expect(held(3, 'eu', 'search')).toMatchObject({ offers: null, failures: 8, due: false });
+    // A shop list's failed reading keeps its six hours
+    storeUnread(3, 'eu');
+    storeUnread(3, 'eu');
+    expect(held(3, 'eu')!.retryIn).toBeLessThanOrEqual(6 * 60 * 60);
+    // One that works starts over
+    store(3, web, 'eu', 'search');
+    expect(held(3, 'eu', 'search')).toMatchObject({ failures: 0 });
+  });
+});
+
 describe('the price history', () => {
   beforeEach(() => { mem.prepare('DELETE FROM market_offers').run(); mem.prepare('DELETE FROM price_history').run(); });
   const euro = (shop: string, ml: number, price: number, currency = 'EUR'): Offer => ({ shop, ml, price, currency, link: null });
@@ -945,6 +1008,15 @@ describe('the answer', () => {
   const at = Date.UTC(2026, 11, 1, 12) / 1000;
   const stored = { offers, at, seenAt: at, due: false, fresh: true, failures: 0, retryIn: 0 };
   const table = { day: '2026-12-01', perEuro: { EUR: 1, USD: 1.16, RON: 5.09 } };
+
+  it('labels only an estimate that uses unverified offers', () => {
+    const mixed = { ...stored, offers: [...offers, { ...o('claim.com', 200, 200), verified: false as const }] };
+    expect(answer(7, mixed, { ml: 200 }, null).verified).toBe(false);
+    expect(answer(7, mixed, { ml: 75 }, null).verified).toBe(false);
+    expect(answer(7, mixed, { ml: 100 }, null)).not.toHaveProperty('verified');
+    const unconvertible = { ...stored, offers: [...offers, { ...o('claim.com', 100, 100), currency: 'EUR', verified: false as const }] };
+    expect(answer(7, unconvertible, { currency: 'USD' }, null)).not.toHaveProperty('verified');
+  });
 
   it('is in the shops\' currency, for the usual bottle, with every size and offer', () => {
     expect(answer(7, stored, {}, null)).toEqual({

@@ -154,6 +154,8 @@ export function initCatalog(): void {
   // `price_offers` is where the offers were kept before there were markets (API 2.8 and
   // 2.9). Its rows are taken over once (prices.takeOver), and it is left as it is, so the
   // release before this one still finds its data.
+  // `web_offers` holds, in the same form, what a web search found for a perfume no shop
+  // list carries (webPrices.ts).
   db.exec(`
     CREATE TABLE IF NOT EXISTS price_offers (
       id INTEGER PRIMARY KEY,
@@ -162,6 +164,16 @@ export function initCatalog(): void {
       tried_at INTEGER NOT NULL DEFAULT 0
     );
     CREATE TABLE IF NOT EXISTS market_offers (
+      id INTEGER NOT NULL,
+      market TEXT NOT NULL,
+      offers TEXT,
+      seen_at INTEGER,
+      fetched_at INTEGER,
+      tried_at INTEGER NOT NULL DEFAULT 0,
+      failures INTEGER NOT NULL DEFAULT 0,
+      PRIMARY KEY (id, market)
+    ) WITHOUT ROWID;
+    CREATE TABLE IF NOT EXISTS web_offers (
       id INTEGER NOT NULL,
       market TEXT NOT NULL,
       offers TEXT,

@@ -1,0 +1,155 @@
+import { getDomain, getDomainWithoutSuffix } from 'tldts';
+import { address, SearchEvidence } from './webDiscovery';
+import { BOTTLE_ML, MAX_PRICE, Offer, SIZE_IN_TEXT, sizesInText } from './prices';
+import { marketCurrency, marketSearch } from './markets';
+import { normalizeText, otherProduct, tokenize } from './normalize';
+import { identity, JudgeAsk } from './webProducts';
+
+export interface SnippetPage { url: string; status: 'unread' | 'refused' }
+
+const UNAVAILABLE = /(?<![a-zà-ÿ])(?:out of stock|sold out|currently unavailable|not available|no longer available|discontinued|nicht (?:mehr )?(?:lieferbar|verfügbar|vorrätig|auf lager)|ausverkauft|derzeit nicht|vergriffen|épuisé|rupture de stock|indisponible|victime de son succès|esaurito|non disponibile|agotado|no disponible|uitverkocht|niet op voorraad|niet leverbaar)(?![a-zà-ÿ])/i;
+
+/** What a figure is when one of these stands right before it: not the price asked now */
+const NOT_THE_PRICE = /(?<![a-zà-ÿ])(?:uvp|rrp|recommended(?: retail)? price|list price|original price|prix de vente conseillé|prix conseillé|statt|anstatt|instead of|was|war|vorher|ancien prix|au lieu de|gratisversand|versand|versandkosten|free shipping|shipping|delivery|livraison offerte|livraison|spedizione|envío|envio|porto)(?:\s+(?:ab|from|dès|over|à partir de))?\W{0,3}$/;
+
+/** A text as it is compared: lower case, without crossed-out words and the marks of formatting, in one line */
+const plain = (text: string): string => text.toLowerCase().replace(/~~[^~]*~~/g, ' ').replace(/[#*`|]+/g, ' ').replace(/\s+/g, ' ').trim();
+const literal = (text: string): string => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
+/** How an amount is written: the pattern of its figure, by itself (not the tail or the head of a longer one) */
+function amountOf(price: number): string {
+  const cents = Math.round(price * 100);
+  const whole = Math.trunc(cents / 100);
+  const part = cents % 100;
+  // Thousands may be set apart by a point, a comma or a space
+  const digits = String(whole).replace(/\B(?=(\d{3})+(?!\d))/g, '[., ]?');
+  if (part === 0) return `(?<![\\d.,])${digits}(?:[.,]00?|[.,] ?[-–—])?(?![.,]?\\d)`;
+  // "66,50", and "66,5" where a shop leaves the nought out
+  const written = String(part).padStart(2, '0');
+  return `(?<![\\d.,])${digits}[.,]${part % 10 === 0 ? `${written[0]}0?` : written}(?!\\d)`;
+}
+
+/**
+ * Whether `price` stands in `text` as the amount of money asked: the figure by itself,
+ * with the currency's sign or name right before or after it ("94,00 €", "€94",
+ * "EUR 94.-" and "1.299,00 €"),
+ * and not as a recommended, former or shipping price. Not "94 ml", "1994 €" or
+ * "94,95 €". `money`: how the currency is written, lower case.
+ */
+function priceIn(text: string, price: number, money: readonly string[]): boolean {
+  const flat = plain(text);
+  const amount = amountOf(price);
+  const sign = `(?:${money.map(literal).join('|')})`;
+  for (const found of flat.matchAll(new RegExp(`${sign} ?${amount}|${amount} ?${sign}`, 'g'))) {
+    if (!NOT_THE_PRICE.test(flat.slice(Math.max(0, found.index - 64), found.index))) return true;
+  }
+  return false;
+}
+
+function gtin(word: string): boolean {
+  if (!/^(?:\d{8}|\d{12,14})$/.test(word)) return false;
+  const digits = [...word].reverse().map(Number);
+  return digits.reduce((sum, digit, i) => sum + digit * (i % 2 ? 3 : 1), 0) % 10 === 0;
+}
+
+function productIds(url: string): string[] {
+  return (new URL(url).pathname.toLowerCase().match(/[a-z0-9]+/g) ?? [])
+    .filter(word => word.length >= 5 && /\d/.test(word) && !/^\d+(?:ml|cl|oz)$/.test(word) && !gtin(word));
+}
+
+/** The retailer each shop is: domains that share a product id in their addresses are one */
+function retailers(pages: Array<{ shop: string; url: string }>): Map<string, string> {
+  const parent = new Map<string, string>();
+  const find = (x: string): string => { while (parent.get(x) !== x) x = parent.get(x)!; return x; };
+  const join = (x: string, y: string) => { parent.set(find(x), find(y)); };
+  const byId = new Map<string, string>();
+  for (const { shop, url } of pages) {
+    if (!parent.has(shop)) parent.set(shop, shop);
+    for (const id of productIds(url)) {
+      const seen = byId.get(id);
+      if (seen) join(shop, seen); else byId.set(id, shop);
+    }
+  }
+  return new Map([...parent.keys()].map(shop => [shop, find(shop)]));
+}
+
+interface Quote { ml: number; price: number }
+/** An amount pairs with its uniquely nearest adjacent size token. */
+function quotes(snippet: string, money: readonly string[]): Quote[] {
+  if (UNAVAILABLE.test(snippet) || tokenize(snippet).some(w => otherProduct(w) === 'other') || /\b(?:samples?|decants?)\b/.test(normalizeText(snippet))) return [];
+  const sign = `(?:${[...new Set([...money, '€', 'eur', 'euro', '$', 'usd'])].map(literal).join('|')})`;
+  const perMeasure = new RegExp(`(?:(?<!\\d ?)${sign} ?)?\\d[\\d., ]*(?: ?${sign})? ?(?:/|pro|per|je|par|al|por) ?\\d*[.,]?\\d* ?(?:ml|cl|l|liter|litre|litro|oz|fl\\.? ?oz|kg|g)(?![a-z])`, 'g');
+  const flat = plain(snippet).replace(/[\u00a0\u202f]/g, ' ').replace(perMeasure, ' ');
+  const figure = '(?<![\\d.,−-])\\d{1,5}(?:[., ]\\d{3}(?!\\d))*(?:[.,]\\d{1,2}|[.,] ?[-–—])?(?![\\d.,])';
+  const amounts = new RegExp(`${sign} ?${figure}|${figure} ?${sign}(?![a-z])`, 'g');
+  const tokens: Array<{ start: number; end: number; ml?: number; price?: number }> = [];
+  for (const found of flat.matchAll(amounts)) {
+    if (NOT_THE_PRICE.test(flat.slice(Math.max(0, found.index - 64), found.index))) continue;
+    const raw = found[0].replace(new RegExp(sign, 'g'), '').trim().replace(/[.,] ?[-–—]$/, '');
+    const decimal = raw.match(/[.,](\d{1,2})$/);
+    const whole = decimal ? raw.slice(0, -decimal[0].length) : raw;
+    const price = Number(`${whole.replace(/[., ]/g, '')}${decimal ? `.${decimal[1]}` : ''}`);
+    if (!(price > 0 && price < MAX_PRICE) || !priceIn(found[0], price, money)) return [];
+    tokens.push({ start: found.index, end: found.index + found[0].length, price });
+  }
+  // Use the size reader's own pattern and conversions, including shops' rounded ounce labels.
+  for (const found of flat.matchAll(SIZE_IN_TEXT)) {
+    if (tokens.some(t => found.index < t.end && found.index + found[0].length > t.start)) continue;
+    const { metric, ounces } = sizesInText(found[0], true);
+    const ml = [...metric, ...ounces][0];
+    tokens.push({ start: found.index, end: found.index + found[0].length, ml });
+  }
+  tokens.sort((a, b) => a.start - b.start);
+  const nearest = (i: number): number | null => {
+    const before = tokens[i - 1], after = tokens[i + 1];
+    const left = before ? tokens[i].start - before.end : Infinity;
+    const right = after ? after.start - tokens[i].end : Infinity;
+    return left === right ? null : left < right ? i - 1 : i + 1;
+  };
+  const result: Quote[] = [];
+  for (const [i, token] of tokens.entries()) {
+    if (token.price === undefined) continue;
+    const j = nearest(i), size = j === null ? undefined : tokens[j];
+    if (j === null || size?.ml === undefined) return [];
+    if (size.ml >= BOTTLE_ML) result.push({ ml: size.ml, price: token.price });
+  }
+  return result;
+}
+
+export function snippetOffers(results: Map<string, SearchEvidence[]>, pages: SnippetPage[], ask: JudgeAsk): Offer[] {
+  const unread = new Set(pages.filter(p => p.status === 'unread').map(p => p.url));
+  for (const page of pages) if (page.status === 'refused') unread.delete(page.url);
+  const candidates: Offer[] = [];
+  for (const [url, evidence] of results) {
+    if (!unread.has(url) || address(url) !== url) continue;
+    const shop = getDomain(url, { allowPrivateDomains: true });
+    if (!shop) continue;
+    for (const { title, snippet } of evidence) {
+      if (identity({ names: [title], brands: [ask.sold.house] }, url, ask) !== null) continue;
+      for (const quote of quotes(snippet, marketSearch(ask.market).money)) {
+        const offer = { ...quote, shop, currency: marketCurrency(ask.market), link: url, title: title.slice(0, 200), verified: false as const };
+        candidates.push(offer);
+      }
+    }
+  }
+  const sources = retailers(candidates.map(o => ({ shop: getDomainWithoutSuffix(o.shop, { allowPrivateDomains: true })!, url: o.link! })));
+  const sizes = new Map<number, Map<string, Offer | null>>();
+  for (const offer of candidates) {
+    const source = sources.get(getDomainWithoutSuffix(offer.shop, { allowPrivateDomains: true })!)!;
+    const shops = sizes.get(offer.ml) ?? new Map<string, Offer | null>();
+    if (!shops.has(source)) shops.set(source, offer);
+    else if (shops.get(source)?.price !== offer.price) shops.set(source, null);
+    sizes.set(offer.ml, shops);
+  }
+  const kept: Offer[] = [];
+  for (const shops of sizes.values()) {
+    const offers = [...shops.values()].filter((o): o is Offer => o !== null).sort((a, b) => a.price - b.price || a.shop.localeCompare(b.shop));
+    let agreed: Offer[] = [];
+    for (const [i, low] of offers.entries()) {
+      const group = offers.slice(i).filter(o => Math.round(o.price * 100) * 100 <= Math.round(low.price * 100) * 115);
+      if (group.length > agreed.length) agreed = group;
+    }
+    if (agreed.length >= 2) kept.push(...agreed);
+  }
+  return kept.sort((a, b) => a.shop.localeCompare(b.shop) || a.ml - b.ml || a.price - b.price);
+}

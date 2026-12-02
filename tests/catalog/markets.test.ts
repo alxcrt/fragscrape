@@ -77,6 +77,21 @@ beforeEach(() => {
     return typeof answer === 'string' ? { status: 200, body: answer, redirect: '' } : answer;
   };
 });
+/**
+ * Readings a test holds back. Each is let go when its test ends, however it ends, and the
+ * test ends only once nothing is in flight: no reading of one test lands in the next.
+ */
+const held: Array<() => void> = [];
+const heldBack = (): { slow: Promise<void>; letGo: () => void } => {
+  let letGo!: () => void;
+  const slow = new Promise<void>((resolve) => { letGo = resolve; });
+  held.push(letGo);
+  return { slow, letGo };
+};
+afterEach(async () => {
+  for (const letGo of held.splice(0)) letGo();
+  await service.offersIdle();
+});
 afterAll(() => { transport.get = realGet; transport.noGap = false; });
 
 describe('a price asked for in euros', () => {
@@ -142,6 +157,15 @@ describe('a price asked for in euros', () => {
     pages.us['Dior/Nowhere'] = offersPage();
     expect(await service.prices(id, { currency: 'EUR' })).toEqual({ complete: true, prices: { id, currency: 'EUR', estimate: null, sizes: [], offers: [] } });
     expect(asked).toHaveLength(2);
+    // Without a key for it there is no search of the web: "no price" is final at once, and nothing waits
+    expect(service.priceSearch()).toBeUndefined();
+    expect(service.offersQueued()).toBe(0);
+  });
+
+  it('says how the prices were found: on a shop list', async () => {
+    const id = entry('Found On A List');
+    pages.eu['Dior/Found On A List'] = euShops('Found On A List');
+    expect((await service.prices(id, { currency: 'EUR' })).prices).toMatchObject({ market: 'eu', via: 'list' });
   });
 });
 
@@ -566,8 +590,7 @@ describe('a shelf', () => {
     pages.us['Dior/Race Dollar'] = usShops('Race Dollar');
     pages.eu['Dior/Race Euro'] = euShops('Race Euro');
     // The US shops' page is slow: it answers only when let go
-    let letGo!: () => void;
-    const slow = new Promise<void>((resolve) => { letGo = resolve; });
+    const { slow, letGo } = heldBack();
     const answer = transport.get;
     transport.get = async (url: string, request?: PageRequest) => {
       if (url.includes('Race Dollar')) await slow;
