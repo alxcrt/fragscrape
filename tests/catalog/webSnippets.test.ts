@@ -2,6 +2,7 @@ import { snippetOffers, SnippetPage } from '../../src/catalog/webSnippets';
 import type { SearchEvidence } from '../../src/catalog/webDiscovery';
 import { bySize } from '../../src/catalog/prices';
 import { JudgeAsk } from '../../src/catalog/webProducts';
+import { storefront } from '../../src/catalog/webOffers';
 
 const ask: JudgeAsk = {
   sold: { house: 'Dior', name: 'Sauvage', version: 'Eau de Parfum' }, market: 'eu', at: 0,
@@ -106,15 +107,22 @@ it('does not round a fractional-cent agreement limit upward', () => {
 });
 
 const withRates = { ...ask, table: { day: '2026-12-01', perEuro: { EUR: 1, GBP: 0.8, USD: 1.2, CAD: 1.5, SEK: 10, NOK: 12 } } };
-it('accepts the house alone and uses the median of its country prices', () => {
+it('accepts the house alone, each country storefront at the price it asks', () => {
   const zara = { ...ask, sold: { house: 'Zara', name: 'Elegantly Tokyo' }, names: (name: string) => name.includes('Elegantly Tokyo') };
   const country = (code: string, price: number): [string, SearchEvidence[]] => [
-    `https://www.zara.com/${code}/elegantly-tokyo`, [{ title: 'Elegantly Tokyo EDP 100 ml', snippet: `100 ml ${price} EUR` }],
+    `https://www.zara.com/${code}/en/elegantly-tokyo`, [{ title: 'Elegantly Tokyo EDP 100 ml', snippet: `100 ml ${price} EUR` }],
   ];
   const offers = kept([country('es', 29.95), country('ie', 35.95)], undefined, zara);
-  expect(bySize(offers)).toMatchObject([{ ml: 100, price: 32.95, shops: 1 }]);
+  expect(offers.map(o => [o.shop, o.price])).toEqual([['zara.com/es', 29.95], ['zara.com/ie', 35.95]]);
+  expect(bySize(offers)).toMatchObject([{ ml: 100, price: 32.95, low: 29.95, high: 35.95, shops: 2 }]);
   expect(offers.every(o => o.verified === false)).toBe(true);
   expect(kept([result('shop.example')])).toEqual([]);
+});
+it('never answers a house price that no storefront asks', () => {
+  const lush = { ...ask, sold: { house: 'Lush', name: 'Chelsea Morning' }, names: (name: string) => name.includes('Chelsea Morning') };
+  const page = (path: string, snippet: string): [string, SearchEvidence[]] => [`https://www.lush.com/${path}/p/chelsea-morning-perfume`, [{ title: 'Chelsea Morning | Perfume | LUSH', snippet }]];
+  const offers = kept([page('de/de', 'Suche dir eine Größe aus28,00 €28,00 €30ml'), page('ie/en', 'Select size€25.00€25.0030ml')], undefined, lush);
+  expect(offers.map(o => [o.shop, o.ml, o.price])).toEqual([['lush.com/de', 30, 28], ['lush.com/ie', 30, 25]]);
 });
 it.each(['dior.com', 'www.dior.fr'])('lets house shop %s count alone', host => {
   expect(kept([result(host)])).toHaveLength(1);
@@ -175,4 +183,18 @@ it('uses a house as the second agreeing retailer for another shop', () => {
 
 it('does not use letters inside a word as an adjacent currency code', () => {
   expect(kept([result('one.com', '100 ml bogusUSD $90'), result('two.com', '100 ml bogusUSD $95')], undefined, withRates)).toEqual([]);
+});
+
+it.each([
+  ['https://www.lush.com/de/de/p/chelsea-morning-perfume', 'lush.com/de'],
+  ['https://www.zara.com/es/en/elegantly-tokyo-edp-30ml-p20110782.html', 'zara.com/es'],
+  ['https://www.dior.com/fr_fr/beauty/products/sauvage', 'dior.com/fr_fr'],
+  ['https://us.louisvuitton.com/fra-fr/produits/imagination', 'us.louisvuitton.com/fra-fr'],
+  ['https://www.chanel.com/fr/parfums/p/107450/bleu-de-chanel/', 'chanel.com/fr'],
+  ['https://shop.example/men/sauvage', 'shop.example'],
+  ['https://shop.example/pd/12345', 'shop.example'],
+  ['https://shop.example/sauvage-100ml', 'shop.example'],
+  ['https://th.lush.com/en/product/chelsea-morning-perfume', 'th.lush.com/en'],
+])('names the storefront of %s', (url, shop) => {
+  expect(storefront(url)).toBe(shop);
 });

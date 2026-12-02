@@ -2,7 +2,7 @@ import { WebAsk, discover } from './webDiscovery';
 import { readPages } from './webPages';
 import { JudgeAsk, judgeProducts, readProducts } from './webProducts';
 import { Offer, rates } from './prices';
-import { housePrices, marketOffers } from './webOffers';
+import { distinctOffers, marketOffers } from './webOffers';
 import { snippetOffers, SnippetPage } from './webSnippets';
 
 export { open, waitFor, PER_TEN_MINUTES, said, finder, SearchFailed } from './webDiscovery';
@@ -34,10 +34,8 @@ export async function search(ask: WebAsk & Pick<JudgeAsk, 'names' | 'knowsHouse'
   const snippets = snippetOffers(discovered.pages, snippetPages, query);
   const preferred = marketOffers([...offers, ...snippets], ask.market, query.table);
   const records = preferred.filter(o => o.verified !== false);
-  const selected = housePrices(records.length ? records : preferred, ask.sold.house, ask.market, query.table)
-    .sort((a, b) => a.shop.localeCompare(b.shop) || a.ml - b.ml || a.price - b.price || a.currency.localeCompare(b.currency) || (a.link ?? '').localeCompare(b.link ?? ''));
-  const seen = new Set<string>();
-  const distinct = selected.filter((offer) => { const key = `${offer.shop} ${offer.ml} ${offer.price} ${offer.currency}`; return !seen.has(key) && !!seen.add(key); });
+  const selected = (records.length ? records : preferred).sort((a, b) => a.shop.localeCompare(b.shop) || a.ml - b.ml || a.price - b.price || a.currency.localeCompare(b.currency) || (a.link ?? '').localeCompare(b.link ?? ''));
+  const distinct = distinctOffers(selected);
   if (distinct.length) return { status: 'found', offers: [distinct[0], ...distinct.slice(1, 40)], report };
   return { status: report.unread ? 'unread' : 'none', report };
 }

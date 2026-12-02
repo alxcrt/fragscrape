@@ -365,7 +365,7 @@ describe('what a search found is not believed as it stands', () => {
 });
 
 describe('offers of one shop on several of its pages', () => {
-  it('are stored once per size and price: the first page found is the link', async () => {
+  it('are stored once per size and price when its storefronts agree: the first is the link', async () => {
     const name = 'Web One Shop';
     const id = unlisted(name);
     onTheWeb[name] = async () => found(
@@ -375,7 +375,7 @@ describe('offers of one shop on several of its pages', () => {
     );
     await service.prices(id, { currency: 'EUR' });
     await until(() => !!webRow(id)?.offers);
-    expect(webRow(id)!.offers!.map((offer) => `${offer.shop} ${offer.ml} ${offer.price}`)).toEqual(['dior.example 50 198', 'other.example 50 190']);
+    expect(webRow(id)!.offers!.map((offer) => `${offer.shop} ${offer.ml} ${offer.price}`)).toEqual(['dior.example/de_de 50 198', 'other.example 50 190']);
   });
 });
 
@@ -837,13 +837,15 @@ it('stores a GBP house snippet and answers its converted price with the live rat
   expect(webRow(id)?.offers).toMatchObject([{ price: 25, currency: 'GBP', verified: false }]);
   expect((await service.prices(id, { currency: 'EUR' })).prices).toMatchObject({ converted: true, rateDay: '2026-12-01', verified: false, estimate: { ml: 30, price: 29.92 } });
 });
-it('uses a house record alone and takes the median across country pages', async () => {
+it('uses house records alone, each country shop at its own price', async () => {
   const name = 'Web House Record';
   const id = unlisted(name);
   onTheWeb[name] = async () => found(listing('dior.com', name, 80), listing('dior.fr', name, 100));
   await service.prices(id, { currency: 'EUR' });
   await service.offersIdle();
-  expect((await service.prices(id, { currency: 'EUR' })).prices.estimate).toMatchObject({ ml: 100, price: 90, shops: 1 });
+  const { prices } = await service.prices(id, { currency: 'EUR' });
+  expect(prices.offers).toEqual([{ shop: 'dior.com', ml: 100, price: 80 }, { shop: 'dior.fr', ml: 100, price: 100 }]);
+  expect(prices.estimate).toMatchObject({ ml: 100, price: 90, low: 80, high: 100, shops: 2 });
 });
 it('prefers a EUR snippet over a GBP record when the search finds both', async () => {
   const name = 'Web Currency Preference';
@@ -856,4 +858,16 @@ it('prefers a EUR snippet over a GBP record when the search finds both', async (
   await service.prices(id, { currency: 'EUR' });
   await service.offersIdle();
   expect(webRow(id)?.offers).toMatchObject([{ price: 95, currency: 'EUR', verified: false }]);
+});
+it('keeps the different prices of one shop\'s country storefronts, each as asked', async () => {
+  const name = 'Web Storefronts';
+  const id = unlisted(name);
+  onTheWeb[name] = async () => found(
+    listing('www.house.example', name, 28, 30, { url: 'https://www.house.example/de/de/storefronts' }),
+    listing('www.house.example', name, 25, 30, { url: 'https://www.house.example/ie/en/storefronts' }),
+  );
+  await service.prices(id, { currency: 'EUR' });
+  await until(() => !!webRow(id)?.offers);
+  expect(webRow(id)!.offers!.map((offer) => `${offer.shop} ${offer.ml} ${offer.price}`)).toEqual(['house.example/de 30 28', 'house.example/ie 30 25']);
+  expect((await service.prices(id, { currency: 'EUR' })).prices.sizes).toEqual([{ ml: 30, price: 26.5, low: 25, high: 28, shops: 2 }]);
 });

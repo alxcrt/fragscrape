@@ -3,7 +3,7 @@ import * as cheerio from 'cheerio';
 import type { Element } from 'domhandler';
 import { sizesInText, MAX_PRICE, BOTTLE_ML, ownOffers, Offer, Sold, Rates, convert } from './prices';
 import { Market, marketCurrency } from './markets';
-import { marketOffers } from './webOffers';
+import { marketOffers, storefront } from './webOffers';
 import { normalizeText, tokenize, tokenWeight, strength } from './normalize';
 
 const money = z.object({ amount: z.number().positive().lt(MAX_PRICE), currency: z.string().regex(/^[A-Z]{3}$/) });
@@ -273,7 +273,7 @@ export function judgeProducts(products: ShopProduct[], link: string, ask: JudgeA
     const why = p.size !== null && (prices.get(p.size)?.size ?? 0) > 1 ? 'two prices for one size' : null;
     if (why) { refused.push(why); continue; }
     if (p.size !== null && p.price) offers.set(p.size, {
-      shop: new URL(link).hostname.replace(/^www\./, ''), ml: p.size, price: p.price.amount, currency: p.price.currency,
+      shop: storefront(link), ml: p.size, price: p.price.amount, currency: p.price.currency,
       link, title: (p.names.find(n => normalizeText(n)) ?? '').slice(0, 200),
     });
   }

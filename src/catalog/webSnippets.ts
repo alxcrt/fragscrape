@@ -3,7 +3,7 @@ import { address, SearchEvidence } from './webDiscovery';
 import { BOTTLE_ML, MAX_PRICE, Offer, SIZE_IN_TEXT, sizesInText, Rates, convert } from './prices';
 import { marketCurrency } from './markets';
 import { normalizeText, otherProduct, tokenize } from './normalize';
-import { houseShop, housePrices, marketOffers } from './webOffers';
+import { distinctOffers, houseShop, marketOffers, storefront } from './webOffers';
 import { identity, JudgeAsk } from './webProducts';
 
 export interface SnippetPage { url: string; status: 'unread' | 'refused' }
@@ -117,8 +117,8 @@ export function snippetOffers(results: Map<string, SearchEvidence[]>, pages: Sni
   const candidates: Offer[] = [];
   for (const [url, evidence] of results) {
     if (!unread.has(url) || address(url) !== url) continue;
-    const shop = getDomain(url, { allowPrivateDomains: true });
-    if (!shop) continue;
+    if (!getDomain(url, { allowPrivateDomains: true })) continue;
+    const shop = storefront(url);
     for (const { title, snippet } of evidence) {
       if (identity({ names: [title], brands: [ask.sold.house] }, url, ask) !== null) continue;
       for (const quote of quotes(snippet, url, marketCurrency(ask.market), ask.table ?? null)) {
@@ -128,13 +128,16 @@ export function snippetOffers(results: Map<string, SearchEvidence[]>, pages: Sni
     }
   }
   const preferred = marketOffers(candidates, ask.market, ask.table ?? null);
-  const official = housePrices(preferred.filter(o => houseShop(o.link!, ask.sold.house)), ask.sold.house, ask.market, ask.table ?? null);
-  const others = [...official, ...preferred.filter(o => !houseShop(o.link!, ask.sold.house))];
-  const sources = retailers(others.map(o => ({ shop: getDomainWithoutSuffix(o.shop, { allowPrivateDomains: true })!, url: o.link! })));
-  const sizes = new Map<number, Map<string, Offer | null>>();
   const value = (offer: Offer) => Math.round(convert(offer.price, offer.currency, marketCurrency(ask.market), ask.table ?? null)! * 100);
-  for (const offer of others) {
-    const source = sources.get(getDomainWithoutSuffix(offer.shop, { allowPrivateDomains: true })!)!;
+  const house = (offer: Offer) => houseShop(offer.link!, ask.sold.house);
+  // The house's own storefronts count alone, each at the price it asks, unless it asks two for one size
+  const official = preferred.filter(o => house(o) && preferred.every(other => other.shop !== o.shop || other.ml !== o.ml || value(other) === value(o)));
+  const pool = [...official, ...preferred.filter(o => !house(o))];
+  const label = (offer: Offer) => getDomainWithoutSuffix(new URL(offer.link!).hostname, { allowPrivateDomains: true })!;
+  const sources = retailers(pool.map(o => ({ shop: label(o), url: o.link! })));
+  const sizes = new Map<number, Map<string, Offer | null>>();
+  for (const offer of pool) {
+    const source = sources.get(label(offer))!;
     const shops = sizes.get(offer.ml) ?? new Map<string, Offer | null>();
     if (!shops.has(source)) shops.set(source, offer);
     else if (shops.get(source) && value(shops.get(source)!) !== value(offer)) shops.set(source, null);
@@ -148,7 +151,7 @@ export function snippetOffers(results: Map<string, SearchEvidence[]>, pages: Sni
       const group = offers.slice(i).filter(o => value(o) * 100 <= value(low) * 115);
       if (group.length > agreed.length) agreed = group;
     }
-    if (agreed.length >= 2) kept.push(...agreed.filter(o => !houseShop(o.link!, ask.sold.house)));
+    if (agreed.length >= 2) kept.push(...agreed.filter(o => !house(o)));
   }
-  return kept.sort((a, b) => a.shop.localeCompare(b.shop) || a.ml - b.ml || a.price - b.price);
+  return distinctOffers(kept.sort((a, b) => a.shop.localeCompare(b.shop) || a.ml - b.ml || a.price - b.price));
 }
