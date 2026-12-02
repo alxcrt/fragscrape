@@ -650,12 +650,33 @@ describe('which photo is cut out', () => {
     serve(await lone(500), await comingSoon());
     const id = linkedPerfume('c0ffe3', 9103);
     expect(await service.image(id, 'small')).toMatchObject({ final: false });
-    // As if it did not download: the first photo is used and the choice stays open
-    expect(secondSource.linked(id)).toMatchObject({ photo: null });
-    // A perfume with only that graphic has no image
+    // The second source has no photo of it: the first one is the choice
+    expect(secondSource.linked(id)).toMatchObject({ photo: false, noPhoto: true });
+    // A perfume with only that graphic has no image, and says so (no link that fails)
     const only = catalog.insertFromSearch({ name: 'Coming Soon', brand: 'Choice', year: 2026, gender: null });
     secondSource.setLink(only, 9104, '/perfume/Choice/Coming-Soon-9104.html');
+    expect(toItem(catalog.getById(only)!, 'https://h')).toMatchObject({ imageStatus: 'pending' });
     expect(await service.image(only, 'small')).toBeNull();
+    expect(toItem(catalog.getById(only)!, 'https://h')).toMatchObject({ imageStatus: 'none' });
+    expect(toItem(catalog.getById(only)!, 'https://h').image).toBeUndefined();
+  }, 20000);
+
+  it('goes back to the first photo when the chosen second one has become the "coming soon" graphic', async () => {
+    serve(await lone(500), await comingSoon());
+    const id = linkedPerfume('c0ffe5', 9107);
+    mem.prepare('UPDATE second_link SET photo = 1 WHERE id = ?').run(id);
+    expect(await service.image(id, 'small')).toMatchObject({ final: false });
+    expect(secondSource.linked(id)).toMatchObject({ photo: false, noPhoto: true });
+  }, 20000);
+
+  it('looks again a week after the "coming soon" graphic, and shows the photo that is there by then', async () => {
+    serve(null, await lone(800));
+    const later = catalog.insertFromSearch({ name: 'Photo Later', brand: 'Choice', year: 2026, gender: null });
+    secondSource.setLink(later, 9106, '/perfume/Choice/Photo-Later-9106.html');
+    mem.prepare("UPDATE second_link SET photo_none_at = datetime('now', '-8 days') WHERE id = ?").run(later);
+    expect(toItem(catalog.getById(later)!, 'https://h')).toMatchObject({ imageStatus: 'pending' });
+    expect(await service.image(later, 'small')).toMatchObject({ final: false });
+    expect(secondSource.linked(later)).toMatchObject({ noPhoto: false });
   }, 20000);
 
   it('keeps a choice made by hand, also while its photo does not download', async () => {
