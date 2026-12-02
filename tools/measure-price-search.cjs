@@ -54,6 +54,17 @@ const fileOf = (n, item) => path.join(folder, `${String(n).padStart(2, '0')}-${`
     ids.set(`${row.brand}|${row.name}|${row.variant ?? ''}`, catalog.upsertItem({ path: row.path, mediaKey: null, image: null, name: row.name, brand: row.brand, variant: row.variant, year: row.year, gender: row.gender, rating: row.rating, votes: row.votes }));
   }
   const cases = JSON.parse(fs.readFileSync(casesFile, 'utf8'));
+  // What the gateway was sent and what it answered, as it crossed the wire (never the
+  // headers: the key is there). The contract test only assumes this shape.
+  let wire = [];
+  if (!replay) {
+    web.finder.fetch = async (input, init) => {
+      const response = await fetch(input, init);
+      const sent = typeof init?.body === 'string' ? init.body : null;
+      wire.push({ url: String(input?.url ?? input), status: response.status, sent: sent && JSON.parse(sent), answered: await response.clone().text() });
+      return response;
+    };
+  }
   const reasons = {};
   let claims = 0, kept = 0, priced = 0, tokens = 0, searches = 0;
   for (const [n, item] of cases.entries()) {
@@ -69,16 +80,19 @@ const fileOf = (n, item) => path.join(folder, `${String(n).padStart(2, '0')}-${`
       answer = { offers: saved.offers, pages: new Map(saved.pages), searches: saved.searches, tokens: saved.tokens };
     } else {
       const started = Date.now();
+      wire = [];
       try {
         answer = await web.finder.find({ sold, market: MARKET });
       } catch (err) {
         const failed = web.said(err);
         fs.writeFileSync(file, JSON.stringify({ item, failed }, null, 1));
+        fs.writeFileSync(file.replace(/\.json$/, '.wire.json'), JSON.stringify(wire, null, 1));
         console.log(`\n${item.brand} | ${item.name}: FAILED: ${failed}`);
         await sleep(3000);
         continue;
       }
       ms = Date.now() - started;
+      fs.writeFileSync(file.replace(/\.json$/, '.wire.json'), JSON.stringify(wire, null, 1));
       fs.writeFileSync(file, JSON.stringify({ item, market: MARKET, ms, searches: answer.searches, tokens: answer.tokens, offers: answer.offers, pages: [...answer.pages] }, null, 1));
       await sleep(3000);
     }

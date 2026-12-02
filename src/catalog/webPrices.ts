@@ -162,6 +162,12 @@ export class SearchFailed extends Error {
   }
 }
 
+/** What the search tool said when it failed, as a failure: its kind and status where it names them */
+function failed(said: unknown): SearchFailed {
+  const given = (said ?? {}) as { error?: unknown; statusCode?: unknown };
+  return new SearchFailed(typeof given.error === 'string' ? given.error : 'unreadable', typeof given.statusCode === 'number' ? given.statusCode : null);
+}
+
 /**
  * The pages of one result of the search tool, added to `pages` under their addresses.
  * The tool answers `{ results: [{ title, url, snippet, date?, lastUpdated? }] }`, or
@@ -169,9 +175,8 @@ export class SearchFailed extends Error {
  * pages".
  */
 export function readResult(output: unknown, pages: Map<string, Page>): void {
-  const given = (output ?? {}) as { results?: unknown; error?: unknown; statusCode?: unknown };
-  if (typeof given.error === 'string') throw new SearchFailed(given.error, typeof given.statusCode === 'number' ? given.statusCode : null);
-  if (!Array.isArray(given.results)) throw new SearchFailed('unreadable', null);
+  const given = (output ?? {}) as { results?: unknown; error?: unknown };
+  if (typeof given.error === 'string' || !Array.isArray(given.results)) throw failed(output);
   for (const result of given.results as Array<{ title?: unknown; url?: unknown; snippet?: unknown; date?: unknown; lastUpdated?: unknown }>) {
     if (typeof result?.url !== 'string') continue;
     const at = sameAddress(result.url);
@@ -205,13 +210,16 @@ async function askGateway({ sold, market }: WebAsk): Promise<WebAnswer> {
   const pages = new Map<string, Page>();
   let searches = 0;
   for (const step of result.steps) {
-    for (const made of step.toolResults) {
+    for (const part of step.content) {
+      // A search the gateway marks as failed is no result at all: the SDK hands it on as an error of the tool
+      if (part.type === 'tool-error') throw failed(part.error);
+      if (part.type !== 'tool-result') continue;
       searches += 1;
-      readResult((made as { output?: unknown }).output, pages);
+      readResult(part.output, pages);
     }
   }
   // An answer from what the model remembers is no search
-  if (searches === 0) throw new Error('the model answered without searching');
+  if (searches === 0) throw Object.assign(new Error('the model answered without searching'), { name: 'NoSearchMade' });
   return { offers: result.output.offers, pages, searches, tokens: result.totalUsage.totalTokens };
 }
 
@@ -249,37 +257,39 @@ function ofTheGateway(err: unknown, depth = 0): boolean {
   return depth < 4 && inside(err).some((inner) => ofTheGateway(inner, depth + 1));
 }
 
-/** The search tool's own failures that are the tool's trouble, not this question's */
-const TOOL_TROUBLE = new Set(['rate_limit', 'api_error', 'timeout', 'unknown', 'unreadable']);
+/** Whether a search ran out of its time, itself or inside what the SDK made of it */
+function timedOut(err: unknown, depth = 0): boolean {
+  if ((err as { name?: unknown } | null)?.name === 'TimeoutError') return true;
+  return depth < 4 && inside(err).some((inner) => timedOut(inner, depth + 1));
+}
 
 /** Whether a failure says that no search can be made just now, whichever perfume is asked for */
 function everySearch(err: unknown): boolean {
-  if (err instanceof SearchFailed) return TOOL_TROUBLE.has(err.kind);
+  // A question the tool would not take is that search's own; whatever else the tool says, also a kind not known here, is its trouble
+  if (err instanceof SearchFailed) return err.kind !== 'invalid_input';
   // An answer of the gateway, whichever (no credit, a key not accepted, too many requests,
   // a model it does not know, its own failure), or not reaching it
   return statusOf(err) !== null || ofTheGateway(err);
 }
 
 /**
- * What went wrong, for the log: the kind of error, its status, and the start of its
- * message with anything long enough to be a key or a token taken out. A gateway may
- * repeat what it was sent in what it answers.
+ * What went wrong, for the log: the kind of error and its status. Of its message only
+ * what this module wrote itself: a gateway may repeat what it was sent in what it
+ * answers, and the SDK quotes the model's words, which are a page's.
  */
 export function said(err: unknown): string {
   const status = statusOf(err);
-  const name = String((err as { name?: unknown } | null)?.name ?? typeof err);
-  // (The SDK colours some of its messages for a terminal, and spreads them over lines)
-  // eslint-disable-next-line no-control-regex
-  const message = String((err as { message?: unknown } | null)?.message ?? err).replace(/\u001b\[[0-9;]*m/g, '').replace(/\s+/g, ' ').trim()
-    .replace(/[A-Za-z0-9_\-.]{24,}/g, '[…]').slice(0, 160);
-  return `${name}${status === null ? '' : ` (HTTP ${status})`}: ${message}`;
+  const { name, message } = (err ?? {}) as { name?: unknown; message?: unknown };
+  const ours = err instanceof SearchFailed || name === 'NoSearchMade';
+  return `${typeof name === 'string' ? name : typeof err}${status === null ? '' : ` (HTTP ${status})`}${ours ? `: ${String(message)}` : ''}`;
 }
 
 /**
  * One search for a perfume's prices in a market. Throws SourceBusyError when none can be
  * made now: no key, the budget used up, or the gateway or the search tool refusing or
  * out of reach, after which every search rests. Any other failure is this search's own
- * (the model gave no list, never searched, or took too long) and is thrown as it is.
+ * (the model gave no list or never searched) and is thrown as it is; so is a search that
+ * ran out of time, after which every search rests as well.
  */
 export async function find(ask: WebAsk): Promise<WebAnswer> {
   if (!open() || !pace.budgetLeft('background')) throw new SourceBusyError();
@@ -289,10 +299,14 @@ export async function find(ask: WebAsk): Promise<WebAnswer> {
     pace.over('failures');
     return answer;
   } catch (err) {
-    if (!everySearch(err)) throw err;
+    const slow = timedOut(err);
+    if (!slow && !everySearch(err)) throw err;
     const rest = pace.rest('failures', REST_MS, REST_MAX_MS);
     logger.warn(`The price search cannot be asked (${said(err)}); none for ${Math.round(rest / 60000)} min`);
-    throw new SourceBusyError();
+    // A search that ran out of time may be the gateway's slowness or this question's own:
+    // every search rests, and this one is also handed on as failed, so that one perfume
+    // whose search never ends cannot be first in line after every rest
+    throw slow ? err : new SourceBusyError();
   }
 }
 

@@ -340,7 +340,7 @@ describe('a search that cannot be made or fails', () => {
     // While the search is under way the answer is not final
     expect(await service.prices(id, { currency: 'EUR' })).toMatchObject({ complete: false, retryAfter: 45 });
     await until(() => webRow(id)?.failures === 1);
-    expect(warned.mock.calls[0][0]).toMatch(/web search for the eu price of perfume \d+ failed: AI_NoObjectGeneratedError: No object generated/);
+    expect(warned.mock.calls[0][0]).toMatch(/web search for the eu price of perfume \d+ failed: AI_NoObjectGeneratedError$/);
     // It failed: nobody is kept waiting a day for it. The answer is final, and no search is made before its time
     const first = await service.prices(id, { currency: 'EUR' });
     expect(first).toMatchObject({ complete: true, prices: { estimate: null } });

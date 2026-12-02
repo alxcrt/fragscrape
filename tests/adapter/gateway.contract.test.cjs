@@ -118,6 +118,36 @@ test('a search tool that reports a failure is a failure, though the model answer
   assert.ok(web.waitFor() > 9 * 60);
 });
 
+test('a search the gateway marks as failed is a failure, also beside one that worked: nothing is handed on as "none"', async () => {
+  const failed = (n, output) => searched(n, output).map((part) => (part.type === 'tool-result' ? { ...part, isError: true } : part));
+  answering(() => json({ content: [...searched(1, pageOf('shop-a.example', '100 ml 20,29 €')), ...failed(2, { error: 'api_error', statusCode: 503, message: 'the search is down' }), listed([])], finishReason: stop, usage, warnings: [] }));
+  const beside = await failure(() => web.finder.find({ sold, market: 'eu' }));
+  assert.equal(beside?.name, 'SearchFailed');
+  assert.equal(beside.kind, 'api_error');
+  assert.equal(beside.statusCode, 503);
+  // The only search failed: that is the tool's trouble, not an answer from memory
+  answering(() => json({ content: [...failed(1, { error: 'gateway_rate_limit', message: 'too many' }), listed([])], finishReason: stop, usage, warnings: [] }));
+  const alone = await failure(() => web.find({ sold, market: 'eu' }));
+  assert.ok(alone instanceof SourceBusyError);
+  assert.ok(web.waitFor() > 9 * 60);
+  assert.match(warnings[0], /SearchFailed.*gateway_rate_limit/);
+});
+
+test('a failed search that says nothing a program can read still fails the search', async () => {
+  answering(() => json({ content: [{ type: 'tool-call', toolCallId: 'call-1', toolName: 'search', input: '{"query":"x"}', providerExecuted: true }, { type: 'tool-result', toolCallId: 'call-1', toolName: 'search', result: 'upstream exploded', isError: true, providerExecuted: true }, listed([])], finishReason: stop, usage, warnings: [] }));
+  const err = await failure(() => web.finder.find({ sold, market: 'eu' }));
+  assert.equal(err?.name, 'SearchFailed');
+  assert.equal(err.kind, 'unreadable');
+});
+
+test('a search that runs out of its time rests every search, and is handed on as that search\'s failure', async () => {
+  answering(() => { throw new DOMException('The operation was aborted due to timeout', 'TimeoutError'); });
+  const err = await failure(() => web.find({ sold, market: 'eu' }));
+  assert.ok(err && !(err instanceof SourceBusyError));
+  assert.ok(web.waitFor() > 9 * 60);
+  assert.equal(sent.length, 1);
+});
+
 test('an answer from memory, without a search, is that search\'s own failure', async () => {
   answering(() => json({ content: [listed([offer('shop.example', 20.29)])], finishReason: stop, usage, warnings: [] }));
   const err = await failure(() => web.find({ sold, market: 'eu' }));

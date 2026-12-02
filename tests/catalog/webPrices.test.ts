@@ -460,7 +460,7 @@ describe('a search', () => {
     await expect(web.find(ask)).rejects.toBeInstanceOf(SourceBusyError);
     expect(web.waitFor()).toBeGreaterThan(9 * 60);
     expect(web.waitFor()).toBeLessThanOrEqual(10 * 60);
-    expect(warned.mock.calls[0][0]).toMatch(/price search cannot be asked \(GatewayError \(HTTP 402\): Insufficient credit\); none for 10 min/);
+    expect(warned.mock.calls[0][0]).toMatch(/price search cannot be asked \(GatewayError \(HTTP 402\)\); none for 10 min/);
     // While it rests nothing is asked
     await expect(web.find(ask)).rejects.toBeInstanceOf(SourceBusyError);
     expect(web.finder.find).toHaveBeenCalledTimes(1);
@@ -506,7 +506,8 @@ describe('a search', () => {
   });
 
   it('whose search tool says it failed rests every search: the tool\'s trouble is not this perfume\'s', async () => {
-    for (const kind of ['rate_limit', 'api_error', 'timeout', 'unknown', 'unreadable']) {
+    // Also a kind this module has never heard of: whatever the tool says but "I will not take this question" is its trouble
+    for (const kind of ['rate_limit', 'api_error', 'timeout', 'unknown', 'unreadable', 'gateway_rate_limit', 'configuration_error', 'a kind of tomorrow']) {
       mem.prepare('DELETE FROM upstream_state').run();
       mem.prepare('DELETE FROM upstream_requests').run();
       web.finder.find = jest.fn(async () => { throw new web.SearchFailed(kind, kind === 'rate_limit' ? 429 : null); });
@@ -523,24 +524,35 @@ describe('a search', () => {
     expect(web.waitFor()).toBe(0);
   });
 
-  it('that fails for a reason of its own (no list from the model, no search made, too slow) is that search\'s failure: nothing rests', async () => {
-    for (const err of [Object.assign(new Error('No object generated: response did not match schema.'), { name: 'AI_NoObjectGeneratedError' }), new Error('the model answered without searching'), Object.assign(new Error('The operation was aborted due to timeout'), { name: 'TimeoutError' })]) {
+  it('that fails for a reason of its own (no list from the model, no search made) is that search\'s failure: nothing rests', async () => {
+    for (const err of [Object.assign(new Error('No object generated: response did not match schema.'), { name: 'AI_NoObjectGeneratedError' }), Object.assign(new Error('the model answered without searching'), { name: 'NoSearchMade' })]) {
       web.finder.find = jest.fn(async () => { throw err; });
       await expect(web.find(ask)).rejects.toBe(err);
       expect(web.waitFor()).toBe(0);
     }
     expect(warned).not.toHaveBeenCalled();
     // Each was counted against the budget all the same: it was made
-    expect(requests()).toBe(3);
+    expect(requests()).toBe(2);
   });
 
-  it('puts into the log what went wrong without anything long enough to be a key', () => {
-    const said = web.said(Object.assign(new Error('Invalid API key vck_0123456789abcdefghijklmnopqrstuvwxyz provided'), { name: 'GatewayAuthenticationError', statusCode: 401 }));
-    expect(said).toBe('GatewayAuthenticationError (HTTP 401): Invalid API key […] provided');
-    expect(web.said('plain words')).toBe('string: plain words');
-    // The SDK colours some messages for a terminal and spreads them over lines: one plain line in the log
-    expect(web.said(Object.assign(new Error('\u001b[1m\u001b[31mUnauthenticated request to AI Gateway.\u001b[0m\n\nTo authenticate, set the key.'), { name: 'GatewayAuthenticationError' })))
-      .toBe('GatewayAuthenticationError: Unauthenticated request to AI Gateway. To authenticate, set the key.');
-    expect(web.said(new Error('x'.repeat(20) + ' ' + 'word '.repeat(60))).length).toBeLessThan(180);
+  it('that ran out of its time rests every search, and is that search\'s failure too: one perfume whose search never ends is not first in line after every rest', async () => {
+    const slow = Object.assign(new Error('The operation was aborted due to timeout'), { name: 'TimeoutError' });
+    // Also as the SDK hands it on: inside an error of its own
+    for (const err of [slow, Object.assign(new Error('Failed to process successful response'), { name: 'AI_APICallError', cause: slow })]) {
+      mem.prepare('DELETE FROM upstream_state').run();
+      web.finder.find = jest.fn(async () => { throw err; });
+      await expect(web.find(ask)).rejects.toBe(err);
+      expect(web.waitFor()).toBeGreaterThan(9 * 60);
+    }
+    expect(warned.mock.calls[0][0]).toMatch(/price search cannot be asked \(TimeoutError\); none for 10 min/);
+  });
+
+  it('puts into the log the kind of failure and its status, and of its words only this module\'s own', () => {
+    // A gateway may repeat what it was sent, and the SDK quotes the model, whose words are a page's: neither reaches the log
+    expect(web.said(Object.assign(new Error('Invalid API key vck_0123456789abcdefghijklmnopqrstuvwxyz provided'), { name: 'GatewayAuthenticationError', statusCode: 401 }))).toBe('GatewayAuthenticationError (HTTP 401)');
+    expect(web.said(Object.assign(new Error('No object generated: could not parse the response.'), { name: 'AI_NoObjectGeneratedError', text: 'Gray Ash 100 ml 20,29 €' }))).toBe('AI_NoObjectGeneratedError');
+    expect(web.said('plain words')).toBe('string');
+    expect(web.said(new web.SearchFailed('rate_limit', 429))).toBe('SearchFailed (HTTP 429): the search tool failed (rate_limit, HTTP 429)');
+    expect(web.said(Object.assign(new Error('the model answered without searching'), { name: 'NoSearchMade' }))).toBe('NoSearchMade: the model answered without searching');
   });
 });
