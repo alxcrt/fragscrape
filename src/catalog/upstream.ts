@@ -81,17 +81,21 @@ function curlGet(url: string, request: PageRequest = {}): Promise<PageResponse> 
       // The status, the proxy's answer to CONNECT (000 without a proxy, or when none came), a redirect's target
       '--write-out', '\n%{http_code} %{http_connect} %{redirect_url}', url,
     ], { maxBuffer: MAX_PAGE_BYTES + 4096, timeout: (seconds + 5) * 1000, encoding: 'utf8' }, (err, stdout, stderr) => {
+      // curl's last line, when it got to write one: a request cut off from outside (the
+      // answer too large for the buffer, the time limit of this process) ends in a piece of
+      // the page instead, of which nothing is concluded
       const cut = stdout.lastIndexOf('\n');
-      const [status, tunnel, redirect = ''] = stdout.slice(cut + 1).split(' ');
+      const written = stdout.slice(cut + 1).match(/^(\d{3}) (\d{3})(?: (.*))?$/);
       if (err) {
         // curl's own message ("curl: (28) Operation timed out...") says why; the exec error only repeats the command
         const message = `request failed: ${(stderr.trim().split('\n').pop() || `exit ${err.code ?? 'unknown'}`).slice(0, 160)}`;
         // Through a proxy curl also says whether the connection to the source ever stood: the
         // proxy's answer to CONNECT. The same message ("Recv failure: Connection reset by
         // peer", "Connection timed out") comes before and after that point, so only this tells.
-        return reject(request.proxy && tunnel !== undefined && tunnel !== '200' ? new WayError(message) : new Error(message));
+        return reject(request.proxy && written && written[2] !== '200' ? new WayError(message) : new Error(message));
       }
-      resolve({ status: parseInt(status, 10), body: stdout.slice(0, cut), redirect });
+      if (!written) return reject(new Error('request failed: curl ended without a status'));
+      resolve({ status: parseInt(written[1], 10), body: stdout.slice(0, cut), redirect: written[3] ?? '' });
     });
   });
 }

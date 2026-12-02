@@ -579,6 +579,40 @@ describe('a shelf', () => {
     expect(priceBook.held(dollar, 'us')!.offers).toHaveLength(3);
   });
 
+  it('a pass that fails (the database busy) is taken up a minute on, not at once and not again and again', async () => {
+    jest.useFakeTimers({ doNotFake: ['nextTick', 'setImmediate', 'queueMicrotask'] });
+    const real = catalog.getById;
+    let calls = 0;
+    // The request itself reads the catalog twice; every reading of it after that fails until the database is back
+    let busy = true;
+    const lookups = jest.spyOn(catalog, 'getById').mockImplementation((id: number) => {
+      calls += 1;
+      if (busy && calls > 2) throw new Error('SQLITE_BUSY: database is locked');
+      return real(id);
+    });
+    const timers = jest.spyOn(global, 'setTimeout');
+    try {
+      const id = entry('Busy Database');
+      pages.eu['Dior/Busy Database'] = euShops('Busy Database');
+      calls = 0;
+      await service.pricesOf([{ id }], 'EUR');
+      await jest.advanceTimersByTimeAsync(0);
+      // One failed pass, one look set for a minute on, the reading still queued; nothing ran away
+      expect(calls).toBe(3);
+      expect(timers.mock.calls.filter(([, ms]) => ms === 60 * 1000)).toHaveLength(1);
+      expect(service.offersQueued()).toBe(1);
+      expect(of('eu')).toEqual([]);
+      busy = false;
+      await jest.advanceTimersByTimeAsync(60 * 1000);
+      expect(of('eu')).toEqual(['Dior/Busy Database']);
+      expect(service.offersQueued()).toBe(0);
+    } finally {
+      lookups.mockRestore();
+      timers.mockRestore();
+      jest.useRealTimers();
+    }
+  });
+
   it('with the way to the EU resting, the US shops of a dollar shelf are still read', async () => {
     const euro = entry('Queue Euro'), dollar = entry('Queue Dollar');
     pages.eu['Dior/Queue Euro'] = { status: 429, body: '', redirect: '' };

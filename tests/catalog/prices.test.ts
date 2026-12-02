@@ -238,6 +238,8 @@ describe('which offers are the perfume\'s own bottle', () => {
     // A page address that carries the house alone, or only a word for a version, does not name the perfume:
     // it is not held to carry any word
     expect(ownOffers([...offers.slice(0, 4), at('sephora.de', 'dior/p-463219', 100, 172), at('lyko.com', 'dior-eau-de-parfum-100ml', 100, 173)], { house: 'Dior', name: 'Dior Homme Intense' })).toHaveLength(6);
+    // ...also when the perfume's own version has such words: "eau de parfum" in a page address names no perfume
+    expect(ownOffers([...offers.slice(0, 4), at('lyko.com', 'dior-eau-de-parfum-100ml', 100, 173)], { house: 'Dior', name: 'Dior Homme Intense', version: 'Eau de Parfum' })).toHaveLength(5);
     // Dior Homme itself keeps its own and loses the Intense
     expect(shops(ownOffers(offers.slice(3), { house: 'Dior', name: 'Dior Homme' }))).toEqual(['macys.com 142', 'maxaroma.com 135', 'douglas.de 170', 'flaconi.de 171']);
     // Only when most pages that name the perfume carry the word: one page in three is no rule

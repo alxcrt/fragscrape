@@ -80,5 +80,22 @@ describe('a page request', () => {
     expect(await transport.get('https://source.example/a').catch((err: Error) => err)).not.toBeInstanceOf(WayError);
     failed(null, '', '');
     expect(await transport.get('https://source.example/a', via).catch((err: Error) => err)).not.toBeInstanceOf(WayError);
+    // ...nor from a page cut off before curl could write its last line (stopped from outside: too large, or out of time)
+    for (const cutOff of ['<html>\n  <div class="x">', '<html>\n<div>404 000 ', 'x\n000  ', '<html>\n12 000 ']) {
+      failed(null, cutOff, '');
+      const error = await transport.get('https://source.example/a', via).catch((err: Error) => err);
+      expect(error).toBeInstanceOf(Error);
+      expect(error).not.toBeInstanceOf(WayError);
+    }
+  });
+
+  it('is a failure when curl ends well without saying a status', async () => {
+    answered('<html>page</html>');
+    await expect(transport.get('https://source.example/a')).rejects.toThrow('without a status');
+    answered('<html>page</html>\n200');
+    await expect(transport.get('https://source.example/a')).rejects.toThrow('without a status');
+    // A redirect's target is read whole
+    answered('\n302 200 https://source.example/b?c=d%20e');
+    expect(await transport.get('https://source.example/a', { proxy: 'http://100.64.0.9:13128' })).toEqual({ status: 302, body: '', redirect: 'https://source.example/b?c=d%20e' });
   });
 });

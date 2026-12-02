@@ -701,7 +701,10 @@ function loadOffers(row: CatalogRow, market: Market, urgency: Urgency): Promise<
 async function drainOffers(): Promise<void> {
   if (offersDraining) return;
   offersDraining = true;
+  /** A market could not be asked: what is left waits for the next look */
   let waiting = false;
+  /** The pass went through every list (it did not end in an error) */
+  let finished = false;
   try {
     for (const [market, ids] of offerQueue) {
       for (const id of ids) {
@@ -719,18 +722,21 @@ async function drainOffers(): Promise<void> {
         ids.delete(id);
       }
     }
+    finished = true;
   } catch (err) {
     logger.warn(`Reading queued offers failed: ${(err as Error).message}`);
   } finally {
     offersDraining = false;
-    if (waiting) {
+    if (waiting || !finished) {
+      // Stopped, or failed (the database busy, say): a minute on, never at once
       if (!offersRetry) {
         offersRetry = setTimeout(() => { offersRetry = null; void drainOffers(); }, OFFER_QUEUE_RETRY_MS);
         offersRetry.unref();
       }
     } else if (offersQueued() > 0) {
-      // Queued while this pass was reading (a market it had already been through): read now
-      void drainOffers();
+      // Queued while this pass was reading (a market it had already been through): read
+      // next, from the event loop and not from inside this pass
+      setImmediate(() => void drainOffers());
     }
   }
 }
