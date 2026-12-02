@@ -1,0 +1,121 @@
+import dns from 'dns/promises';
+import { BlockList, isIP } from 'net';
+import robotsParser from 'robots-parser';
+import { rawDb, databaseBusy } from './catalog';
+import { DEFAULT_USER_AGENT } from './headers';
+import { Pace, PageResponse, transport } from './upstream';
+import { address } from './webDiscovery';
+
+export type PageReading = { status: 'answered'; address: string; html: string } | { status: 'unread'; address: string };
+export const network = { lookup: (host: string): Promise<Array<{ address: string; family: number }>> => dns.lookup(host, { all: true }) };
+const DAY_MS = 86400000;
+const GAP_MS = 2000;
+const privateV4 = new BlockList();
+for (const [ip, bits] of [['0.0.0.0', 8], ['10.0.0.0', 8], ['100.64.0.0', 10], ['127.0.0.0', 8], ['169.254.0.0', 16], ['172.16.0.0', 12], ['192.0.0.0', 24], ['192.0.2.0', 24], ['192.168.0.0', 16], ['198.18.0.0', 15], ['198.51.100.0', 24], ['203.0.113.0', 24], ['224.0.0.0', 4], ['240.0.0.0', 4]] as const) privateV4.addSubnet(ip, bits);
+const globalV6 = new BlockList();
+globalV6.addSubnet('2000::', 3, 'ipv6');
+const privateV6 = new BlockList();
+privateV6.addSubnet('2001::', 23, 'ipv6');
+privateV6.addSubnet('2001:db8::', 32, 'ipv6');
+privateV6.addSubnet('2002::', 16, 'ipv6');
+const publicIP = (ip: string): boolean => isIP(ip) === 4 ? !privateV4.check(ip) : isIP(ip) === 6 && globalV6.check(ip, 'ipv6') && !privateV6.check(ip, 'ipv6');
+interface HostTurn { tail: Promise<unknown>; ended: number }
+const hosts = new Map<string, HostTurn>();
+async function request(url: string, deadline: number): Promise<PageResponse> {
+  const host = new URL(url).hostname;
+  const turn = hosts.get(host) ?? { tail: Promise.resolve(), ended: 0 };
+  hosts.set(host, turn);
+  const run = turn.tail.then(async () => {
+    const pace = new Pace(`web-page:${host}`, []);
+    if (pace.paused()) throw new Error('host resting');
+    const wait = transport.noGap ? 0 : turn.ended + GAP_MS - Date.now();
+    if (wait > 0) {
+      if (Date.now() + wait >= deadline) throw new Error('page time limit');
+      await new Promise(r => setTimeout(r, wait));
+    }
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    try {
+      const remaining = deadline - Date.now();
+      if (remaining <= 0) throw new Error('page time limit');
+      const addresses = await Promise.race([
+        network.lookup(host),
+        new Promise<never>((_, reject) => { timer = setTimeout(() => reject(new Error('DNS time limit')), remaining); }),
+      ]);
+      if (!addresses.length || !addresses.every(a => publicIP(a.address))) throw new Error('host is not public');
+      const seconds = Math.min(15, Math.floor((deadline - Date.now()) / 1000));
+      if (seconds <= 0) throw new Error('page time limit');
+      const res = await transport.get(url, { timeoutSeconds: seconds });
+      if (res.status === 403 || res.status === 429) {
+        pace.rest('refusal', DAY_MS, DAY_MS);
+        throw new Error('host refused');
+      }
+      return res;
+    } finally {
+      if (timer) clearTimeout(timer);
+      turn.ended = Date.now();
+    }
+  });
+  turn.tail = run.catch(() => undefined);
+  return run;
+}
+interface Robots { at: number; text: string | null }
+const robotLoads = new Map<string, Promise<Robots>>();
+async function robots(url: string, deadline: number): Promise<boolean> {
+  const origin = new URL(url).origin;
+  const key = `web-robots:${new URL(url).hostname}`;
+  const row = rawDb().prepare('SELECT value FROM upstream_state WHERE key = ?').get(key) as { value: string } | undefined;
+  let held: Robots | null = row ? JSON.parse(row.value) as Robots : null;
+  const loading = robotLoads.get(key);
+  if (loading) held = await loading;
+  else if (!held || Date.now() - held.at >= DAY_MS) {
+    const load = async (): Promise<Robots> => {
+      let text: string | null = null;
+      rawDb().prepare('INSERT OR REPLACE INTO upstream_state (key, value) VALUES (?, ?)').run(key, JSON.stringify({ at: Date.now(), text }));
+      let at = `${origin}/robots.txt`;
+      for (let hop = 0; hop <= 3; hop++) {
+        const res = await request(at, deadline);
+        if (res.status >= 300 && res.status < 400) {
+          const next = address(new URL(res.redirect, at).href);
+          if (!next || hop === 3) break;
+          at = next; continue;
+        }
+        text = res.status === 200 ? res.body : res.status === 404 || res.status === 410 ? '' : null;
+        break;
+      }
+      const saved = { at: Date.now(), text };
+      rawDb().prepare('INSERT OR REPLACE INTO upstream_state (key, value) VALUES (?, ?)').run(key, JSON.stringify(saved));
+      return saved;
+    };
+    const pending = load();
+    robotLoads.set(key, pending);
+    try { held = await pending; } finally { robotLoads.delete(key); }
+  }
+  return held.text !== null && robotsParser(`${origin}/robots.txt`, held.text).isAllowed(url, DEFAULT_USER_AGENT) === true;
+}
+async function readPage(start: string): Promise<PageReading> {
+  const deadline = Date.now() + 15000;
+  let at = address(start);
+  try {
+    for (let hop = 0; at && hop <= 3; hop++) {
+      if (!(await robots(at, deadline))) break;
+      const res = await request(at, deadline);
+      if (res.status >= 300 && res.status < 400) { at = address(new URL(res.redirect, at).href); continue; }
+      return res.status === 200 ? { status: 'answered', address: at, html: res.body } : { status: 'unread', address: at };
+    }
+  } catch (err) {
+    if (databaseBusy(err)) throw err;
+  }
+  return { status: 'unread', address: start };
+}
+
+export async function readPages(addresses: readonly string[]): Promise<PageReading[]> {
+  const results: PageReading[] = [];
+  let next = 0;
+  await Promise.all(Array.from({ length: Math.min(3, addresses.length) }, async () => {
+    while (next < addresses.length) {
+      const i = next++;
+      results[i] = await readPage(addresses[i]);
+    }
+  }));
+  return results;
+}
