@@ -2,7 +2,7 @@
  * Integration guide shown at the top of /docs (Markdown) and mirrored in the README.
  */
 /** Bumped on every API change; the major number only for breaking changes. */
-export const API_VERSION = '2.10.0';
+export const API_VERSION = '2.10.1';
 
 export const integrationGuide = `
 ## Integration guide
@@ -248,6 +248,9 @@ Changes only **add** fields or endpoints; existing ones keep working, so apps do
 need updating for each release. A breaking change would bump the major version
 (\`info.version\` here, \`apiVersion\` in \`/health\`) and be announced.
 
+- **2.10.1**: answers are unchanged. A reading of shop prices that waits in the
+  background and fails for a reason of its own no longer holds up the readings
+  behind it.
 - **2.10.0**: prices come from two markets, EU shops and US shops (section 7). With
   \`currency=EUR\`, or any currency other than \`USD\`, \`CAD\`, \`MXN\` and \`BRL\`, the
   numbers are now what EU shops ask, where they used to be US prices converted: expect other figures (the same
