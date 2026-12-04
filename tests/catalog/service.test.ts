@@ -1203,6 +1203,35 @@ describe('a perfume asked for again while its page is being read', () => {
     expect((await later).map((r) => r.status)).toEqual(['fulfilled', 'fulfilled', 'fulfilled', 'fulfilled', 'fulfilled', 'rejected']);
   });
 
+  it('makes the rest of a background reading for someone waiting who joined it: its next request is not refused for the background share', async () => {
+    const id = entry('Promoted', 'ee55fd');
+    // Five of the minute's twelve requests are spent; the warm reading's first request is the sixth, the last of the background share
+    const now = Math.floor(Date.now() / 1000);
+    for (let i = 0; i < 5; i++) mem.prepare('INSERT INTO upstream_requests (source, at) VALUES (?, ?)').run('first', now);
+    let answerBackground!: () => void;
+    let backgroundAsked!: () => void;
+    const answer = new Promise<void>((r) => { answerBackground = r; });
+    const backgroundUnderWay = new Promise<void>((r) => { backgroundAsked = r; });
+    let pages = 0;
+    transport.get = async (url: string) => {
+      asked.push(url);
+      if (url.includes('Creed/Promoted')) {
+        pages++;
+        // Another perfume's page first (asked once more), then an error page, then its own
+        if (pages === 1) { backgroundAsked(); await answer; return { status: 200, body: page('Foreign', '112233'), redirect: '' }; }
+        if (pages === 2) return { status: 500, body: '', redirect: '' };
+      }
+      return { status: 200, body: page('Promoted', 'ee55fd'), redirect: '' };
+    };
+    expect((await match('Creed Promoted', 5))[0]?.row.id).toBe(id);
+    await backgroundUnderWay;
+    const opened = service.detail(id, 'https://h');
+    answerBackground();
+    expect(await opened).toMatchObject({ id, name: 'Promoted' });
+    // The reading's second request is made for them (as background it would be refused), then their own
+    expect(pagesOf('Promoted')).toBe(3);
+  });
+
   it('gives someone waiting who joins a background reading its "not found", without asking again', async () => {
     const id = entry('Nopagejoined', 'ee55fc');
     const { first, releaseHold } = await holdQueueThenWarm('Nopagejoined', (url) => (url.includes('Creed/Nopagejoined')
