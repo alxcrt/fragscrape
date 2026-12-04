@@ -444,7 +444,11 @@ function ownPage(perfume: Pick<Perfume, 'imageUrl' | 'rating'>, path: string, ro
   return fits === 'yes' || (fits === 'partly' && perfume.rating !== undefined && perfume.rating !== null);
 }
 
-/** Fetch and store a detail page: perfume data, similar list, refreshed catalog row. */
+/**
+ * Fetch and store a detail page: perfume data, similar list, refreshed catalog row. `asker` is the
+ * reading (readDetail): its urgency can rise while it waits, and a place held for it is used by its
+ * next request only; the requests after that go to the end of the line.
+ */
 async function fetchDetail(entry: CatalogRow, asker: Asker): Promise<Perfume> {
   if (Date.now() < pagesOffUntil) throw new SourceBusyError();
   const path = await resolvePath(entry, asker);

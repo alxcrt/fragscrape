@@ -296,7 +296,7 @@ export class Pace {
 }
 
 export class Upstream extends Pace {
-  /** Requests are made one at a time, in the order of their turns: those waiting, by `at`. */
+  /** Requests are made one at a time, in the order their turns were taken: the order of `line` (`at` numbers them). */
   private line: Turn[] = [];
   private turns = 0;
   private busy = false;
