@@ -353,7 +353,6 @@ const DETAIL_FRESH_SECONDS = 30 * 24 * 60 * 60;
 const SECOND_WAIT_MS = 2500;
 /** ...and when the first source cannot be asked, so the second source's data is the whole answer. */
 const SECOND_ALONE_WAIT_MS = 8000;
-const refreshing = new Set<number>();
 
 /** The first source has no page for this entry (searched for not long ago): its data is the second source's. */
 class NotAtFirstSource extends NotFoundError {
@@ -491,12 +490,37 @@ async function fetchDetail(entry: CatalogRow, urgency: Urgency = 'waiting'): Pro
   return perfume;
 }
 
+/** The perfume pages being read, by catalog id, and for whom: a second asker joins the reading under way. */
+const detailLoads = new Map<number, { urgency: Urgency; load: Promise<Perfume> }>();
+
+/**
+ * A perfume's page, read once however many ask for it at the same time (fetchDetail): a perfume
+ * warmed by a scan and then opened, or opened on two screens, costs the source one request, not two.
+ * A reading in the background can be refused where one for someone waiting would not (the budget
+ * keeps a share for those), so someone waiting who joined it asks for themselves when it is refused.
+ */
+function readDetail(entry: CatalogRow, urgency: Urgency): Promise<Perfume> {
+  const under = detailLoads.get(entry.id);
+  if (under) {
+    if (under.urgency === 'background' && urgency === 'waiting') {
+      return under.load.catch((err) => {
+        if (err instanceof SourceBusyError) return readDetail(entry, urgency);
+        throw err;
+      });
+    }
+    return under.load;
+  }
+  const load: Promise<Perfume> = fetchDetail(entry, urgency).finally(() => {
+    if (detailLoads.get(entry.id)?.load === load) detailLoads.delete(entry.id);
+  });
+  detailLoads.set(entry.id, { urgency, load });
+  return load;
+}
+
 function refreshInBackground(row: CatalogRow): void {
-  if (refreshing.has(row.id)) return;
-  refreshing.add(row.id);
-  fetchDetail(row, 'background')
-    .catch((err) => { if (!(err instanceof SourceBusyError) && !(err instanceof NotAtFirstSource)) logger.warn(`Background refresh of ${row.id} failed: ${(err as Error).message}`); })
-    .finally(() => refreshing.delete(row.id));
+  if (detailLoads.has(row.id)) return;
+  readDetail(row, 'background')
+    .catch((err) => { if (!(err instanceof SourceBusyError) && !(err instanceof NotAtFirstSource)) logger.warn(`Background refresh of ${row.id} failed: ${(err as Error).message}`); });
 }
 
 /** Fetch details ahead of time so the next request is instant. */
@@ -522,7 +546,7 @@ export async function detail(id: number, baseUrl: string): Promise<Detail> {
     if (cached.ageSeconds > DETAIL_FRESH_SECONDS) refreshInBackground(row);
   } else {
     try {
-      perfume = await fetchDetail(row);
+      perfume = await readDetail(row, 'waiting');
       row = catalog.getById(id)!;
     } catch (err) {
       // The first source cannot be asked now, or does not have this perfume: the second may

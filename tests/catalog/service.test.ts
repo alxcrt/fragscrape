@@ -1025,6 +1025,73 @@ describe('a page that is another perfume\'s under this perfume\'s name', () => {
   });
 });
 
+describe('a perfume asked for again while its page is being read', () => {
+  const realGet = transport.get;
+  let secondDetail: jest.SpiedFunction<typeof secondSource.detailFor>;
+  let asked: string[];
+  let release: () => void;
+  const page = (name: string, key: string) => `<html><head><title>${name} by Creed</title></head><body><div itemscope itemtype="https://schema.org/Product">
+    <h1 class="p_name_h1" itemprop="name">${name} <span itemprop="brand"><span itemprop="name">Creed</span></span></h1>
+    <a class="p_img"><img class="p-main-img" itemprop="image" src="https://media.parfumo.com/perfumes/${key.slice(0, 2)}/${key}_${name.toLowerCase()}-creed_1200.jpg?width=720&aspect_ratio=1:1"></a>
+    </div></body></html>`;
+  /** The source answers each perfume page only once `release` is called: two askers meet while it is being read. */
+  const answerLater = (name: string, key: string) => {
+    const gate = new Promise<void>((r) => { release = r; });
+    transport.get = async (url: string) => { asked.push(url); await gate; return { status: 200, body: page(name, key), redirect: '' }; };
+  };
+  const pagesOf = (name: string) => asked.filter((u) => u.includes(`Creed/${name}`)).length;
+  const settle = () => new Promise((r) => setTimeout(r, 20));
+  const entry = (name: string, key: string) => catalog.upsertItem({
+    path: `Creed/${name}`, mediaKey: key, image: `perfumes/${key.slice(0, 2)}/${key}_${name.toLowerCase()}-creed_1200.jpg`, name, brand: 'Creed', variant: null, year: 2010, gender: 'male', rating: 8.4, votes: 8903,
+  });
+  beforeEach(() => {
+    asked = []; saved.length = 0; service.forgetFakePages(); secondDetail = jest.spyOn(secondSource, 'detailFor').mockResolvedValue(null);
+    for (const table of ['upstream_requests', 'upstream_state']) mem.prepare(`DELETE FROM ${table}`).run();
+  });
+  beforeAll(() => { transport.noGap = true; });
+  afterEach(() => { transport.get = realGet; secondDetail.mockRestore(); service.forgetFakePages(); });
+  afterAll(() => { transport.noGap = false; });
+
+  it('is read from the source once when two open it at the same time, and both get its details', async () => {
+    const id = entry('Opentwice', 'ee55f1');
+    answerLater('Opentwice', 'ee55f1');
+    const both = Promise.all([service.detail(id, 'https://h'), service.detail(id, 'https://h')]);
+    await settle();
+    release();
+    const [one, other] = await both;
+    expect(pagesOf('Opentwice')).toBe(1);
+    expect(saved).toHaveLength(1);
+    for (const d of [one, other]) expect(d).toMatchObject({ id, name: 'Opentwice', brand: 'Creed' });
+  });
+
+  it('joins the reading a scan started ahead of time, when the perfume is then opened', async () => {
+    const id = entry('Scannedfirst', 'ee55f2');
+    answerLater('Scannedfirst', 'ee55f2');
+    // A confident match warms the perfume: its page is read in the background
+    expect((await match('Creed Scannedfirst', 5))[0]?.row.id).toBe(id);
+    const opened = service.detail(id, 'https://h');
+    await settle();
+    release();
+    expect(await opened).toMatchObject({ id, name: 'Scannedfirst' });
+    expect(pagesOf('Scannedfirst')).toBe(1);
+    expect(saved).toHaveLength(1);
+  });
+
+  it('is still read for someone waiting when the background reading it joined is refused for its smaller share', async () => {
+    const id = entry('Sharerefused', 'ee55f3');
+    answerLater('Sharerefused', 'ee55f3');
+    // The minute's background share (6 of 12) is used up; the share kept for someone waiting is not
+    const now = Math.floor(Date.now() / 1000);
+    for (let i = 0; i < 6; i++) mem.prepare('INSERT INTO upstream_requests (source, at) VALUES (?, ?)').run('first', now);
+    expect((await match('Creed Sharerefused', 5))[0]?.row.id).toBe(id);
+    const opened = service.detail(id, 'https://h');
+    await settle();
+    release();
+    expect(await opened).toMatchObject({ id, name: 'Sharerefused' });
+    expect(pagesOf('Sharerefused')).toBe(1);
+  });
+});
+
 describe('what a perfume costs', () => {
   const realGet = transport.get;
   const now = () => Math.floor(Date.now() / 1000);
