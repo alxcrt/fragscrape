@@ -28,7 +28,7 @@ import {
   ListingItem, searchSource, rankingSource, brandSource, parseSimilar, parseDetailExtras, parseBarcode, fetchHtml, routeTo, HOME_MARKET,
   perfumeUrl, imagePathFromSrc, imageUrl, mediaKeyFromSrc, upstream as firstSource,
 } from './source';
-import { Asker, SourceBusyError, Urgency } from './upstream';
+import { Asker, Place, SourceBusyError, Urgency } from './upstream';
 
 type ImageStatus = 'ready' | 'pending' | 'none';
 
@@ -495,7 +495,7 @@ async function fetchDetail(entry: CatalogRow, asker: Asker): Promise<Perfume> {
  * whether it was started in the background, and, once someone waiting joined such a reading, what they all wait for.
  */
 interface DetailLoad {
-  reading: { urgency: Urgency };
+  reading: { urgency: Urgency; place?: Place };
   inBackground: boolean;
   load: Promise<Perfume>;
   forWaiting?: Promise<Perfume>;
@@ -506,27 +506,36 @@ const detailLoads = new Map<number, DetailLoad>();
  * A perfume's page, read once however many ask for it at the same time (fetchDetail): a perfume
  * warmed by a scan and then opened, or opened on two screens, costs the source one request, not two.
  *
- * Someone waiting who joins a reading in the background makes it theirs: its requests still to come
- * are made for someone waiting, in the places they already hold in the source's queue (Upstream
- * reads the urgency when a request's turn comes), so they are not overtaken by requests that came
- * later. Before readings were shared they made a request of their own, so when the reading they
- * joined fails other than by finding no page (an error page, a time-out, a refusal), they still
- * ask for themselves; nothing is spent while the source rests.
+ * Someone waiting who joins a reading in the background makes it theirs, as if they had asked for it
+ * themselves when they came:
+ * - its requests still to come are made for someone waiting (Upstream reads the urgency when a
+ *   request's turn comes), in the places they already hold in the source's line;
+ * - their own place in the line is held for them (Upstream.hold): the reading's next request is made
+ *   there, ahead of requests that came after them;
+ * - when the reading fails other than by finding no page (an error page, a time-out, a refusal),
+ *   they ask for themselves, also from that place. Nothing is spent while the source rests.
+ * Everyone waiting who joined shares that one answer. `place` is a place held for this reading.
  */
-function readDetail(entry: CatalogRow, urgency: Urgency): Promise<Perfume> {
+function readDetail(entry: CatalogRow, urgency: Urgency, place?: Place): Promise<Perfume> {
   const under = detailLoads.get(entry.id);
   if (under) {
+    if (place) firstSource.release(place);
     if (urgency === 'background' || !under.inBackground) return under.load;
     under.reading.urgency = 'waiting';
-    // Every one waiting who joined shares one answer, and so one request of their own if it comes to that
-    under.forWaiting ??= under.load.catch((err) => {
-      if (err instanceof NotFoundError) throw err;
-      return readDetail(catalog.getById(entry.id) ?? entry, urgency);
-    });
+    if (!under.forWaiting) {
+      const held = (under.reading.place = firstSource.hold());
+      under.forWaiting = under.load
+        .catch((err) => {
+          if (err instanceof NotFoundError) throw err;
+          return readDetail(catalog.getById(entry.id) ?? entry, urgency, held);
+        })
+        .finally(() => firstSource.release(held));
+    }
     return under.forWaiting;
   }
-  const reading = { urgency };
+  const reading = { urgency, place };
   const load: Promise<Perfume> = fetchDetail(entry, reading).finally(() => {
+    if (place) firstSource.release(place);
     if (detailLoads.get(entry.id)?.load === load) detailLoads.delete(entry.id);
   });
   detailLoads.set(entry.id, { reading, inBackground: urgency === 'background', load });

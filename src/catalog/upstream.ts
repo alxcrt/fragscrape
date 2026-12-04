@@ -23,11 +23,32 @@ import { rawDb } from './catalog';
 
 export type Urgency = 'waiting' | 'background';
 /**
- * Who a request is for: an urgency, or a reading whose urgency is read when its turn comes, as it can
- * rise while the request waits in the queue (someone came to wait for that reading).
+ * A place in a source's line, held for a request to be made later (Upstream.hold): the line waits there
+ * until a request uses it (made with it as its asker's `place`) or it is given up (Upstream.release).
  */
-export type Asker = Urgency | { readonly urgency: Urgency };
+export interface Place {
+  readonly at: number;
+}
+/**
+ * Who a request is for: an urgency, or a reading whose urgency is read when its turn comes, as it can
+ * rise while the request waits in the line (someone came to wait for that reading). A reading can carry
+ * a place held for it: its next request is made there instead of at the end of the line.
+ */
+export type Asker = Urgency | { readonly urgency: Urgency; place?: Place };
 const urgencyOf = (asker: Asker): Urgency => (typeof asker === 'string' ? asker : asker.urgency);
+
+/** One turn in a source's line: a request to make, or a place held for one (no `work` yet). */
+interface Turn extends Place {
+  work?: () => Promise<void>;
+  given?: boolean;
+  timer?: ReturnType<typeof setTimeout>;
+}
+/**
+ * The longest the line waits at a place held for a request that has not come. It is meant to come within
+ * the same moment (the reading's next step, with no request between); this only keeps a mistake from
+ * stopping a source.
+ */
+const HOLD_MAX_MS = 10_000;
 export interface PageResponse { status: number; body: string; redirect: string }
 /** What to send instead of a plain page request: other headers, a body (which makes it a POST), a shorter time limit. */
 export interface PageRequest {
@@ -275,7 +296,10 @@ export class Pace {
 }
 
 export class Upstream extends Pace {
-  private chain: Promise<unknown> = Promise.resolve();
+  /** Requests are made one at a time, in the order of their turns: those waiting, by `at`. */
+  private line: Turn[] = [];
+  private turns = 0;
+  private busy = false;
   private lastRequest = 0;
 
   constructor(name: string, private readonly origin: string, private readonly options: UpstreamOptions) {
@@ -312,9 +336,61 @@ export class Upstream extends Pace {
       if (res.status === 200) this.over('refusals');
       return res;
     };
-    const task = this.chain.then(run, run);
-    this.chain = task.catch(() => undefined);
-    return task;
+    return new Promise<PageResponse>((resolve, reject) => {
+      const work = () => run().then(resolve, reject);
+      const held = typeof asker === 'string' ? undefined : (asker.place as Turn | undefined);
+      if (typeof asker !== 'string') asker.place = undefined;
+      if (held && !held.given && !held.work && this.line.includes(held)) {
+        held.work = work;
+        clearTimeout(held.timer);
+      } else {
+        this.line.push({ at: this.turns++, work });
+      }
+      void Promise.resolve().then(() => this.next());
+    });
+  }
+
+  /**
+   * A place in the line, now, for a request to be made later: one made with it (as its asker's `place`)
+   * goes there, ahead of requests that came after it. Give it up with `release` once it will not be used.
+   */
+  hold(): Place {
+    const turn: Turn = { at: this.turns++ };
+    this.line.push(turn);
+    return turn;
+  }
+
+  /** A held place will not be used: the line goes on past it. Nothing when it was used. */
+  release(place: Place): void {
+    const turn = place as Turn;
+    if (turn.work || turn.given) return;
+    turn.given = true;
+    clearTimeout(turn.timer);
+    void Promise.resolve().then(() => this.next());
+  }
+
+  /** Makes the next request of the line, unless one is under way or the line waits at a held place. */
+  private next(): void {
+    if (this.busy) return;
+    while (this.line[0]?.given) this.line.shift();
+    const head = this.line[0];
+    if (!head) return;
+    if (!head.work) {
+      if (!head.timer) {
+        head.timer = setTimeout(() => {
+          logger.warn(`Source "${this.name}": a place held in its line was neither used nor given up within ${HOLD_MAX_MS / 1000} s; the line goes on`);
+          this.release(head);
+        }, HOLD_MAX_MS);
+        head.timer.unref?.();
+      }
+      return;
+    }
+    this.line.shift();
+    this.busy = true;
+    void head.work().finally(() => {
+      this.busy = false;
+      this.next();
+    });
   }
 
   /**

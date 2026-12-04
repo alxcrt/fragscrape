@@ -191,6 +191,66 @@ describe('Upstream requests', () => {
   });
 });
 
+describe('a place held in the line', () => {
+  /** The source answers each request when `open` is called, and notes the order it was asked in. */
+  const gated = () => {
+    const order: string[] = [];
+    let open!: () => void;
+    const gate = new Promise<void>((r) => { open = r; });
+    transport.get = async (url: string) => { order.push(url.slice(ORIGIN.length)); await gate; return ok; };
+    return { order, open: () => open() };
+  };
+
+  it('is where a request made with it goes, ahead of requests that came after the place was held', async () => {
+    const source = make('i');
+    const { order, open } = gated();
+    const first = source.get(`${ORIGIN}/first`, 'waiting');
+    const place = source.hold();
+    const later = source.get(`${ORIGIN}/later`, 'waiting');
+    const reading = { urgency: 'waiting' as const, place };
+    const held = source.get(`${ORIGIN}/held`, reading);
+    open();
+    await Promise.all([first, later, held]);
+    expect(order).toEqual(['/first', '/held', '/later']);
+    // The place is used once: the reading's next request goes to the end of the line
+    expect(reading.place).toBeUndefined();
+  });
+
+  it('keeps the line waiting until it is used, and lets it go on once it is given up', async () => {
+    const source = make('j');
+    const { order, open } = gated();
+    open();
+    const place = source.hold();
+    const later = source.get(`${ORIGIN}/later`, 'waiting');
+    await new Promise((r) => setTimeout(r, 20));
+    expect(order).toEqual([]);
+    source.release(place);
+    await later;
+    expect(order).toEqual(['/later']);
+    // A place given up is not used afterwards: a request made with it goes to the end of the line
+    await source.get(`${ORIGIN}/after`, { urgency: 'waiting', place });
+    expect(order).toEqual(['/later', '/after']);
+  });
+
+  it('never stops the line for good: one neither used nor given up is passed after ten seconds', async () => {
+    jest.useFakeTimers({ doNotFake: ['queueMicrotask', 'nextTick', 'setImmediate'] });
+    try {
+      const source = make('k');
+      transport.get = async () => ok;
+      source.hold();
+      let done = false;
+      const later = source.get(`${ORIGIN}/later`, 'waiting').then(() => { done = true; });
+      await jest.advanceTimersByTimeAsync(9_000);
+      expect(done).toBe(false);
+      await jest.advanceTimersByTimeAsync(1_000);
+      await later;
+      expect(done).toBe(true);
+    } finally {
+      jest.useRealTimers();
+    }
+  });
+});
+
 describe('a source asked through a proxy', () => {
   it('sends every request through it, with whatever else the request carries', async () => {
     const source = new Upstream('viaproxy', ORIGIN, { budget: [[60, 9, 9]], gapMs: 0, pauseMs: 60000, maxPauseMs: 60000, proxy: 'http://10.0.0.9:8888' });

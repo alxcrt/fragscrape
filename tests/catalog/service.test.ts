@@ -1172,6 +1172,37 @@ describe('a perfume asked for again while its page is being read', () => {
     expect(pagesOf('Queueplace')).toBe(1);
   });
 
+  it('keeps the place in the queue of someone waiting who joins a background request under way that then gets an error page', async () => {
+    const id = entry('Retryqueue', 'ee55fb');
+    // Five of the minute's twelve requests are spent; the scan's warm reading of the perfume will be the sixth
+    const now = Math.floor(Date.now() / 1000);
+    for (let i = 0; i < 5; i++) mem.prepare('INSERT INTO upstream_requests (source, at) VALUES (?, ?)').run('first', now);
+    let answerBackground!: () => void;
+    let backgroundAsked!: () => void;
+    const answer = new Promise<void>((r) => { answerBackground = r; });
+    const backgroundUnderWay = new Promise<void>((r) => { backgroundAsked = r; });
+    let pages = 0;
+    transport.get = async (url: string) => {
+      asked.push(url);
+      if (url.includes('Creed/Retryqueue') && pages++ === 0) {
+        backgroundAsked();
+        await answer;
+        return { status: 500, body: '', redirect: '' };
+      }
+      return { status: 200, body: page('Retryqueue', 'ee55fb'), redirect: '' };
+    };
+    expect((await match('Creed Retryqueue', 5))[0]?.row.id).toBe(id);
+    await backgroundUnderWay;
+    // Someone opens it while that request is under way; then six more requests for someone waiting would use the rest
+    const opened = service.detail(id, 'https://h').then((value) => ({ value }), (error) => ({ error }));
+    await new Promise((r) => setImmediate(r));
+    const later = Promise.allSettled(Array.from({ length: 6 }, (_, i) => firstUpstream.get(`https://www.parfumo.com/later${i}`, 'waiting')));
+    answerBackground();
+    expect(await opened).toHaveProperty('value.name', 'Retryqueue');
+    // The open's own request came before the six: the last of them is the one refused
+    expect((await later).map((r) => r.status)).toEqual(['fulfilled', 'fulfilled', 'fulfilled', 'fulfilled', 'fulfilled', 'rejected']);
+  });
+
   it('gives every asker the same "not found", and reads the page again for a later asker', async () => {
     const id = entry('Notfoundonce', 'ee55f5');
     let go!: () => void;
