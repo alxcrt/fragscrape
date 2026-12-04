@@ -26,6 +26,7 @@ import { cleanName, opaqueBounds, toItem, IMAGE_VERSION, match, autocomplete } f
 import * as secondSource from '../../src/catalog/second';
 import * as priceBook from '../../src/catalog/prices';
 import { transport, PageRequest } from '../../src/catalog/upstream';
+import { upstream as firstUpstream } from '../../src/catalog/source';
 import { errorCode } from '../../src/utils/apiResponse';
 
 beforeAll(() => catalog.initCatalog());
@@ -1022,6 +1023,260 @@ describe('a page that is another perfume\'s under this perfume\'s name', () => {
     answer(page('49/49a8e0-foxcroft-creed_1200.jpg'));
     await expect(service.detail(id, 'https://h')).rejects.toMatchObject({ statusCode: 503 });
     expect(saved).toHaveLength(0);
+  });
+});
+
+describe('a perfume asked for again while its page is being read', () => {
+  const realGet = transport.get;
+  let secondDetail: jest.SpiedFunction<typeof secondSource.detailFor>;
+  let asked: string[];
+  let release: () => void;
+  const page = (name: string, key: string) => `<html><head><title>${name} by Creed</title></head><body><div itemscope itemtype="https://schema.org/Product">
+    <h1 class="p_name_h1" itemprop="name">${name} <span itemprop="brand"><span itemprop="name">Creed</span></span></h1>
+    <a class="p_img"><img class="p-main-img" itemprop="image" src="https://media.parfumo.com/perfumes/${key.slice(0, 2)}/${key}_${name.toLowerCase()}-creed_1200.jpg?width=720&aspect_ratio=1:1"></a>
+    </div></body></html>`;
+  /** The source answers each perfume page only once `release` is called: two askers meet while it is being read. */
+  const answerLater = (name: string, key: string) => {
+    const gate = new Promise<void>((r) => { release = r; });
+    transport.get = async (url: string) => { asked.push(url); await gate; return { status: 200, body: page(name, key), redirect: '' }; };
+  };
+  const pagesOf = (name: string) => asked.filter((u) => u.includes(`Creed/${name}`)).length;
+  const settle = () => new Promise((r) => setTimeout(r, 20));
+  const entry = (name: string, key: string) => catalog.upsertItem({
+    path: `Creed/${name}`, mediaKey: key, image: `perfumes/${key.slice(0, 2)}/${key}_${name.toLowerCase()}-creed_1200.jpg`, name, brand: 'Creed', variant: null, year: 2010, gender: 'male', rating: 8.4, votes: 8903,
+  });
+  beforeEach(() => {
+    asked = []; saved.length = 0; service.forgetFakePages(); secondDetail = jest.spyOn(secondSource, 'detailFor').mockResolvedValue(null);
+    for (const table of ['upstream_requests', 'upstream_state']) mem.prepare(`DELETE FROM ${table}`).run();
+  });
+  beforeAll(() => { transport.noGap = true; });
+  afterEach(() => { transport.get = realGet; secondDetail.mockRestore(); service.forgetFakePages(); });
+  afterAll(() => { transport.noGap = false; });
+
+  it('is read from the source once when two open it at the same time, and both get its details', async () => {
+    const id = entry('Opentwice', 'ee55f1');
+    answerLater('Opentwice', 'ee55f1');
+    const both = Promise.all([service.detail(id, 'https://h'), service.detail(id, 'https://h')]);
+    await settle();
+    release();
+    const [one, other] = await both;
+    expect(pagesOf('Opentwice')).toBe(1);
+    expect(saved).toHaveLength(1);
+    for (const d of [one, other]) expect(d).toMatchObject({ id, name: 'Opentwice', brand: 'Creed' });
+  });
+
+  it('joins the reading a scan started ahead of time, when the perfume is then opened', async () => {
+    const id = entry('Scannedfirst', 'ee55f2');
+    answerLater('Scannedfirst', 'ee55f2');
+    // A confident match warms the perfume: its page is read in the background
+    expect((await match('Creed Scannedfirst', 5))[0]?.row.id).toBe(id);
+    const opened = service.detail(id, 'https://h');
+    await settle();
+    release();
+    expect(await opened).toMatchObject({ id, name: 'Scannedfirst' });
+    expect(pagesOf('Scannedfirst')).toBe(1);
+    expect(saved).toHaveLength(1);
+  });
+
+  /**
+   * An unrelated request under way holds the source's queue until `release` of it; a scan then warms the perfume, so its
+   * background reading waits in the queue when it is opened.
+   */
+  const holdQueueThenWarm = async (name: string, answer: (url: string) => { status: number; body: string; redirect: string }) => {
+    let releaseHold!: () => void;
+    let held!: () => void;
+    const hold = new Promise<void>((r) => { releaseHold = r; });
+    const holding = new Promise<void>((r) => { held = r; });
+    transport.get = async (url: string) => {
+      asked.push(url);
+      if (url.endsWith('/hold')) { held(); await hold; }
+      return answer(url);
+    };
+    const first = firstUpstream.get('https://www.parfumo.com/hold', 'waiting');
+    await holding;
+    expect((await match(`Creed ${name}`, 5))[0]?.row.id).toBeGreaterThan(0);
+    return { first, releaseHold };
+  };
+
+  it('gets someone waiting who joins a background reading the page when the background share is used up', async () => {
+    const id = entry('Sharerefused', 'ee55f3');
+    // The minute's background share (6 of 12) is used up; the share kept for someone waiting is not
+    const now = Math.floor(Date.now() / 1000);
+    for (let i = 0; i < 6; i++) mem.prepare('INSERT INTO upstream_requests (source, at) VALUES (?, ?)').run('first', now);
+    const { first, releaseHold } = await holdQueueThenWarm('Sharerefused', () => ({ status: 200, body: page('Sharerefused', 'ee55f3'), redirect: '' }));
+    const opened = service.detail(id, 'https://h');
+    releaseHold();
+    await first;
+    expect(await opened).toMatchObject({ id, name: 'Sharerefused' });
+    expect(pagesOf('Sharerefused')).toBe(1);
+  });
+
+  it('gives everyone waiting who joined a background reading that got an error page one request of their own, shared', async () => {
+    const id = entry('Multijoiner', 'ee55fa');
+    let pages = 0;
+    const { first, releaseHold } = await holdQueueThenWarm('Multijoiner', (url) => (url.includes('Creed/Multijoiner') && pages++ === 0
+      ? { status: 500, body: '', redirect: '' }
+      : { status: 200, body: page('Multijoiner', 'ee55fa'), redirect: '' }));
+    const opened = Promise.allSettled([service.detail(id, 'https://h'), service.detail(id, 'https://h'), service.detail(id, 'https://h')]);
+    releaseHold();
+    await first;
+    const outcomes = await opened;
+    expect(outcomes.map((result) => result.status)).toEqual(['fulfilled', 'fulfilled', 'fulfilled']);
+    // The background reading's request, then one for all three
+    expect(pagesOf('Multijoiner')).toBe(2);
+  });
+
+  it('still asks for someone waiting when the background reading they joined gets an error page', async () => {
+    const id = entry('Errorpage', 'ee55f9');
+    let pages = 0;
+    const { first, releaseHold } = await holdQueueThenWarm('Errorpage', (url) => (url.includes('Creed/Errorpage') && pages++ === 0
+      ? { status: 500, body: '', redirect: '' }
+      : { status: 200, body: page('Errorpage', 'ee55f9'), redirect: '' }));
+    const opened = service.detail(id, 'https://h');
+    releaseHold();
+    await first;
+    expect(await opened).toMatchObject({ id, name: 'Errorpage' });
+    // The background reading's request, then their own: as many as before readings were shared
+    expect(pagesOf('Errorpage')).toBe(2);
+  });
+
+  it('keeps its place in the queue for someone waiting who joins a background reading (later requests do not take the budget first)', async () => {
+    const id = entry('Queueplace', 'ee55f4');
+    // Nine of the minute's twelve requests are spent: past the background share (six), three left for someone waiting
+    const now = Math.floor(Date.now() / 1000);
+    for (let i = 0; i < 9; i++) mem.prepare('INSERT INTO upstream_requests (source, at) VALUES (?, ?)').run('first', now);
+    let releaseHold!: () => void;
+    let held!: () => void;
+    const hold = new Promise<void>((r) => { releaseHold = r; });
+    const holding = new Promise<void>((r) => { held = r; });
+    transport.get = async (url: string) => {
+      asked.push(url);
+      if (url.endsWith('/hold')) { held(); await hold; }
+      return { status: 200, body: page('Queueplace', 'ee55f4'), redirect: '' };
+    };
+    // An unrelated request is under way (the tenth); the scan's warm reading of the perfume queues behind it
+    const first = firstUpstream.get('https://www.parfumo.com/hold', 'waiting');
+    await holding;
+    expect((await match('Creed Queueplace', 5))[0]?.row.id).toBe(id);
+    // Someone opens the perfume; then two more requests for someone waiting arrive
+    const opened = service.detail(id, 'https://h').then((value) => ({ value }), (error) => ({ error }));
+    await new Promise((r) => setImmediate(r));
+    const later = Promise.allSettled([
+      firstUpstream.get('https://www.parfumo.com/later1', 'waiting'),
+      firstUpstream.get('https://www.parfumo.com/later2', 'waiting'),
+    ]);
+    releaseHold();
+    await first;
+    expect(await opened).toHaveProperty('value.name', 'Queueplace');
+    await later;
+    expect(pagesOf('Queueplace')).toBe(1);
+  });
+
+  it('keeps the place in the queue of someone waiting who joins a background request under way that then gets an error page', async () => {
+    const id = entry('Retryqueue', 'ee55fb');
+    // Five of the minute's twelve requests are spent; the scan's warm reading of the perfume will be the sixth
+    const now = Math.floor(Date.now() / 1000);
+    for (let i = 0; i < 5; i++) mem.prepare('INSERT INTO upstream_requests (source, at) VALUES (?, ?)').run('first', now);
+    let answerBackground!: () => void;
+    let backgroundAsked!: () => void;
+    const answer = new Promise<void>((r) => { answerBackground = r; });
+    const backgroundUnderWay = new Promise<void>((r) => { backgroundAsked = r; });
+    let pages = 0;
+    transport.get = async (url: string) => {
+      asked.push(url);
+      if (url.includes('Creed/Retryqueue') && pages++ === 0) {
+        backgroundAsked();
+        await answer;
+        return { status: 500, body: '', redirect: '' };
+      }
+      return { status: 200, body: page('Retryqueue', 'ee55fb'), redirect: '' };
+    };
+    expect((await match('Creed Retryqueue', 5))[0]?.row.id).toBe(id);
+    await backgroundUnderWay;
+    // Someone opens it while that request is under way; then six more requests for someone waiting would use the rest
+    const opened = service.detail(id, 'https://h').then((value) => ({ value }), (error) => ({ error }));
+    await new Promise((r) => setImmediate(r));
+    const later = Promise.allSettled(Array.from({ length: 6 }, (_, i) => firstUpstream.get(`https://www.parfumo.com/later${i}`, 'waiting')));
+    answerBackground();
+    expect(await opened).toHaveProperty('value.name', 'Retryqueue');
+    // The open's own request came before the six: the last of them is the one refused
+    expect((await later).map((r) => r.status)).toEqual(['fulfilled', 'fulfilled', 'fulfilled', 'fulfilled', 'fulfilled', 'rejected']);
+  });
+
+  it('makes the rest of a background reading for someone waiting who joined it: its next request is not refused for the background share', async () => {
+    const id = entry('Promoted', 'ee55fd');
+    // Five of the minute's twelve requests are spent; the warm reading's first request is the sixth, the last of the background share
+    const now = Math.floor(Date.now() / 1000);
+    for (let i = 0; i < 5; i++) mem.prepare('INSERT INTO upstream_requests (source, at) VALUES (?, ?)').run('first', now);
+    let answerBackground!: () => void;
+    let backgroundAsked!: () => void;
+    const answer = new Promise<void>((r) => { answerBackground = r; });
+    const backgroundUnderWay = new Promise<void>((r) => { backgroundAsked = r; });
+    let pages = 0;
+    transport.get = async (url: string) => {
+      asked.push(url);
+      if (url.includes('Creed/Promoted')) {
+        pages++;
+        // Another perfume's page first (asked once more), then an error page, then its own
+        if (pages === 1) { backgroundAsked(); await answer; return { status: 200, body: page('Foreign', '112233'), redirect: '' }; }
+        if (pages === 2) return { status: 500, body: '', redirect: '' };
+      }
+      return { status: 200, body: page('Promoted', 'ee55fd'), redirect: '' };
+    };
+    expect((await match('Creed Promoted', 5))[0]?.row.id).toBe(id);
+    await backgroundUnderWay;
+    const opened = service.detail(id, 'https://h');
+    answerBackground();
+    expect(await opened).toMatchObject({ id, name: 'Promoted' });
+    // The reading's second request is made for them (as background it would be refused), then their own
+    expect(pagesOf('Promoted')).toBe(3);
+  });
+
+  it('gives someone waiting who joins a background reading its "not found", without asking again', async () => {
+    const id = entry('Nopagejoined', 'ee55fc');
+    const { first, releaseHold } = await holdQueueThenWarm('Nopagejoined', (url) => (url.includes('Creed/Nopagejoined')
+      ? { status: 404, body: '', redirect: '' }
+      : { status: 200, body: '', redirect: '' }));
+    const opened = service.detail(id, 'https://h');
+    releaseHold();
+    await first;
+    await expect(opened).rejects.toMatchObject({ statusCode: 404 });
+    expect(pagesOf('Nopagejoined')).toBe(1);
+  });
+
+  it('gives every asker the same "not found", and reads the page again for a later asker', async () => {
+    const id = entry('Notfoundonce', 'ee55f5');
+    let go!: () => void;
+    const gate = new Promise<void>((r) => { go = r; });
+    transport.get = async (url: string) => { asked.push(url); await gate; return { status: 404, body: '', redirect: '' }; };
+    const outcomes = Promise.allSettled([service.detail(id, 'https://h'), service.detail(id, 'https://h')]);
+    await settle();
+    go();
+    for (const result of await outcomes) expect(result).toMatchObject({ status: 'rejected', reason: { statusCode: 404 } });
+    expect(pagesOf('Notfoundonce')).toBe(1);
+    answerLater('Notfoundonce', 'ee55f5');
+    const next = service.detail(id, 'https://h');
+    await settle();
+    release();
+    expect(await next).toMatchObject({ name: 'Notfoundonce' });
+    expect(pagesOf('Notfoundonce')).toBe(2);
+  });
+
+  it('gives every asker the refusal of another perfume\'s page, stores nothing, and keeps perfume pages resting', async () => {
+    const id = entry('Fakeforboth', 'ee55f8');
+    let go!: () => void;
+    const gate = new Promise<void>((r) => { go = r; });
+    transport.get = async (url: string) => { asked.push(url); await gate; return { status: 200, body: page('Foreign', '112233'), redirect: '' }; };
+    expect((await match('Creed Fakeforboth', 5))[0]?.row.id).toBe(id);
+    const outcomes = Promise.allSettled([service.detail(id, 'https://h'), service.detail(id, 'https://h')]);
+    await settle();
+    go();
+    for (const result of await outcomes) expect(result).toMatchObject({ status: 'rejected', reason: { statusCode: 503 } });
+    expect(saved).toHaveLength(0);
+    // Asked twice in all (once more, as a foreign page is), and not again while perfume pages rest
+    expect(pagesOf('Fakeforboth')).toBe(2);
+    await expect(service.detail(id, 'https://h')).rejects.toMatchObject({ statusCode: 503 });
+    expect(pagesOf('Fakeforboth')).toBe(2);
   });
 });
 

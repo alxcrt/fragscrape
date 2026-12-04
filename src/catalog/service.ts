@@ -28,7 +28,7 @@ import {
   ListingItem, searchSource, rankingSource, brandSource, parseSimilar, parseDetailExtras, parseBarcode, fetchHtml, routeTo, HOME_MARKET,
   perfumeUrl, imagePathFromSrc, imageUrl, mediaKeyFromSrc, upstream as firstSource,
 } from './source';
-import { SourceBusyError, Urgency } from './upstream';
+import { Asker, Place, SourceBusyError, Urgency } from './upstream';
 
 type ImageStatus = 'ready' | 'pending' | 'none';
 
@@ -353,7 +353,6 @@ const DETAIL_FRESH_SECONDS = 30 * 24 * 60 * 60;
 const SECOND_WAIT_MS = 2500;
 /** ...and when the first source cannot be asked, so the second source's data is the whole answer. */
 const SECOND_ALONE_WAIT_MS = 8000;
-const refreshing = new Set<number>();
 
 /** The first source has no page for this entry (searched for not long ago): its data is the second source's. */
 class NotAtFirstSource extends NotFoundError {
@@ -379,7 +378,7 @@ const findsAlone = (name: string) => identityTokens(name).length >= 2 || name.le
  * catalog, and the entry it describes takes the page (catalog.upsertItem). An entry the
  * first source does not have is remembered, so it is not searched for on every view.
  */
-async function resolvePath(row: CatalogRow, urgency: Urgency): Promise<string> {
+async function resolvePath(row: CatalogRow, asker: Asker): Promise<string> {
   if (row.path) return row.path;
   if (catalog.missingAtFirst(row.id)) throw new NotAtFirstSource(row.id);
   const sameEntry = (i: ListingItem) => (!!row.media_key && i.mediaKey === row.media_key)
@@ -392,7 +391,7 @@ async function resolvePath(row: CatalogRow, urgency: Urgency): Promise<string> {
   const search = async (phrase: string): Promise<string | null> => {
     // Asked not long ago: what it lists is in the catalog already
     if (catalog.recentlyQueried(phrase)) return found([]);
-    const items = await searchSource(normalizeText(phrase), urgency);
+    const items = await searchSource(normalizeText(phrase), asker);
     catalog.upsertItems(items);
     catalog.markQueried(phrase, items.length);
     return found(items);
@@ -402,7 +401,7 @@ async function resolvePath(row: CatalogRow, urgency: Urgency): Promise<string> {
   let path = await search(`${name} ${house?.name ?? row.brand}`);
   if (!path && findsAlone(name)) path = await search(name);
   if (!path && house) {
-    const items = await brandSource(house.name, 1, urgency, house.slug);
+    const items = await brandSource(house.name, 1, asker, house.slug);
     catalog.upsertItems(items);
     path = found(items);
   }
@@ -445,21 +444,25 @@ function ownPage(perfume: Pick<Perfume, 'imageUrl' | 'rating'>, path: string, ro
   return fits === 'yes' || (fits === 'partly' && perfume.rating !== undefined && perfume.rating !== null);
 }
 
-/** Fetch and store a detail page: perfume data, similar list, refreshed catalog row. */
-async function fetchDetail(entry: CatalogRow, urgency: Urgency = 'waiting'): Promise<Perfume> {
+/**
+ * Fetch and store a detail page: perfume data, similar list, refreshed catalog row. `asker` is the
+ * reading (readDetail): its urgency can rise while it waits, and a place held for it is used by its
+ * next request only; the requests after that go to the end of the line.
+ */
+async function fetchDetail(entry: CatalogRow, asker: Asker): Promise<Perfume> {
   if (Date.now() < pagesOffUntil) throw new SourceBusyError();
-  const path = await resolvePath(entry, urgency);
+  const path = await resolvePath(entry, asker);
   // Finding its page may have given the entry the first source's name and house for it
   const row = catalog.getById(entry.id) ?? entry;
   const url = perfumeUrl(path);
   // Every perfume page has this heading (ratings are missing on perfumes nobody rated yet)
-  let html = await fetchHtml(url, 'p_name_h1', urgency);
+  let html = await fetchHtml(url, 'p_name_h1', asker);
   if (!html) throw new NotFoundError(`Perfume ${row.id}`);
   let perfume = parfumoScraper.parseDetailsHtml(html, url);
   if (!ownPage(perfume, path, row)) {
     const foreign = perfume.imageUrl?.split('/').pop()?.split('?')[0];
     // Once more: the next request most likely leaves from an address that is not marked
-    html = await fetchHtml(url, 'p_name_h1', urgency);
+    html = await fetchHtml(url, 'p_name_h1', asker);
     perfume = html ? parfumoScraper.parseDetailsHtml(html, url) : perfume;
     if (!html || !ownPage(perfume, path, row)) {
       // Nothing of it is kept: what is stored for this perfume stays as it is
@@ -491,12 +494,62 @@ async function fetchDetail(entry: CatalogRow, urgency: Urgency = 'waiting'): Pro
   return perfume;
 }
 
+/**
+ * The perfume pages being read, by catalog id: for whom now (`reading`, read by Upstream when a request's turn comes),
+ * whether it was started in the background, and, once someone waiting joined such a reading, what they all wait for.
+ */
+interface DetailLoad {
+  reading: { urgency: Urgency; place?: Place };
+  inBackground: boolean;
+  load: Promise<Perfume>;
+  forWaiting?: Promise<Perfume>;
+}
+const detailLoads = new Map<number, DetailLoad>();
+
+/**
+ * A perfume's page, read once however many ask for it at the same time (fetchDetail): a perfume
+ * warmed by a scan and then opened, or opened on two screens, costs the source one request, not two.
+ *
+ * Someone waiting who joins a reading in the background makes it theirs, as if they had asked for it
+ * themselves when they came:
+ * - its requests still to come are made for someone waiting (Upstream reads the urgency when a
+ *   request's turn comes), in the places they already hold in the source's line;
+ * - their own place in the line is held for them (Upstream.hold): the reading's next request is made
+ *   there, ahead of requests that came after them;
+ * - when the reading fails other than by finding no page (an error page, a time-out, a refusal),
+ *   they ask for themselves, also from that place. Nothing is spent while the source rests.
+ * Everyone waiting who joined shares that one answer. `place` is a place held for this reading.
+ */
+function readDetail(entry: CatalogRow, urgency: Urgency, place?: Place): Promise<Perfume> {
+  const under = detailLoads.get(entry.id);
+  if (under) {
+    if (place) firstSource.release(place);
+    if (urgency === 'background' || !under.inBackground) return under.load;
+    under.reading.urgency = 'waiting';
+    if (!under.forWaiting) {
+      const held = (under.reading.place = firstSource.hold());
+      under.forWaiting = under.load
+        .catch((err) => {
+          if (err instanceof NotFoundError) throw err;
+          return readDetail(catalog.getById(entry.id) ?? entry, urgency, held);
+        })
+        .finally(() => firstSource.release(held));
+    }
+    return under.forWaiting;
+  }
+  const reading = { urgency, place };
+  const load: Promise<Perfume> = fetchDetail(entry, reading).finally(() => {
+    if (place) firstSource.release(place);
+    if (detailLoads.get(entry.id)?.load === load) detailLoads.delete(entry.id);
+  });
+  detailLoads.set(entry.id, { reading, inBackground: urgency === 'background', load });
+  return load;
+}
+
 function refreshInBackground(row: CatalogRow): void {
-  if (refreshing.has(row.id)) return;
-  refreshing.add(row.id);
-  fetchDetail(row, 'background')
-    .catch((err) => { if (!(err instanceof SourceBusyError) && !(err instanceof NotAtFirstSource)) logger.warn(`Background refresh of ${row.id} failed: ${(err as Error).message}`); })
-    .finally(() => refreshing.delete(row.id));
+  if (detailLoads.has(row.id)) return;
+  readDetail(row, 'background')
+    .catch((err) => { if (!(err instanceof SourceBusyError) && !(err instanceof NotAtFirstSource)) logger.warn(`Background refresh of ${row.id} failed: ${(err as Error).message}`); });
 }
 
 /** Fetch details ahead of time so the next request is instant. */
@@ -522,7 +575,7 @@ export async function detail(id: number, baseUrl: string): Promise<Detail> {
     if (cached.ageSeconds > DETAIL_FRESH_SECONDS) refreshInBackground(row);
   } else {
     try {
-      perfume = await fetchDetail(row);
+      perfume = await readDetail(row, 'waiting');
       row = catalog.getById(id)!;
     } catch (err) {
       // The first source cannot be asked now, or does not have this perfume: the second may

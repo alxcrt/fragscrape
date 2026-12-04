@@ -1,7 +1,7 @@
 import * as cheerio from 'cheerio';
 import config from '../config/config';
 import { Market } from './markets';
-import { Upstream, Urgency } from './upstream';
+import { Asker, Upstream, Urgency } from './upstream';
 import { sameBrand } from './names';
 
 /** A perfume as listed on search, brand, ranking or "similar" cards. */
@@ -68,8 +68,8 @@ export const routeTo = (market: Market): Upstream | null => (market === HOME_MAR
  * outside the pace limit, and it never got past a refusal anyway. `from` is the way the
  * request takes: this server's own, or one through another country (routeTo).
  */
-export async function fetchHtml(url: string, needs?: string, urgency: Urgency = 'waiting', from: Upstream = upstream): Promise<string> {
-  const res = await from.page(url, urgency);
+export async function fetchHtml(url: string, needs?: string, asker: Asker = 'waiting', from: Upstream = upstream): Promise<string> {
+  const res = await from.page(url, asker);
   if (res.status === 404) return '';
   if (res.status !== 200) throw new Error(`HTTP ${res.status}`);
   const html = res.body;
@@ -194,9 +194,9 @@ export function parseSimilar(html: string): ListingItem[] {
   return items;
 }
 
-export async function searchSource(query: string, urgency: Urgency = 'waiting'): Promise<ListingItem[]> {
+export async function searchSource(query: string, asker: Asker = 'waiting'): Promise<ListingItem[]> {
   const url = `${config.scraper.baseUrl}/s_perfumes_x.php?in=1&order=&filter=${encodeURIComponent(query)}`;
-  return parseListing(await fetchHtml(url, undefined, urgency));
+  return parseListing(await fetchHtml(url, undefined, asker));
 }
 
 const GENDER_PARAMS: Record<string, string> = { mens: 'g_m', womens: 'g_f', unisex: 'g_u' };
@@ -215,9 +215,9 @@ export async function rankingSource(category: string, page: number, production =
 }
 
 /** A house's perfumes. `slug` is the house's part of its page address, when known; else it is made from the name. */
-export async function brandSource(brand: string, page: number, urgency: Urgency = 'waiting', slug?: string | null): Promise<ListingItem[]> {
+export async function brandSource(brand: string, page: number, asker: Asker = 'waiting', slug?: string | null): Promise<ListingItem[]> {
   slug = slug && /^[^/?#\s]+$/.test(slug) ? slug : encodeURIComponent(brand.trim().replace(/\s+/g, '_'));
-  return parseListing(await fetchHtml(`${config.scraper.baseUrl}/Perfumes/${slug}?page=${page}`, undefined, urgency));
+  return parseListing(await fetchHtml(`${config.scraper.baseUrl}/Perfumes/${slug}?page=${page}`, undefined, asker));
 }
 
 /**
