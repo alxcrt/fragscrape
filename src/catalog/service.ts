@@ -445,7 +445,7 @@ function ownPage(perfume: Pick<Perfume, 'imageUrl' | 'rating'>, path: string, ro
 }
 
 /** Fetch and store a detail page: perfume data, similar list, refreshed catalog row. */
-async function fetchDetail(entry: CatalogRow, urgency: Asker = 'waiting'): Promise<Perfume> {
+async function fetchDetail(entry: CatalogRow, urgency: Asker): Promise<Perfume> {
   if (Date.now() < pagesOffUntil) throw new SourceBusyError();
   const path = await resolvePath(entry, urgency);
   // Finding its page may have given the entry the first source's name and house for it
@@ -500,8 +500,9 @@ const detailLoads = new Map<number, { reading: { urgency: Urgency }; load: Promi
  * Someone waiting who joins a reading in the background makes it theirs: its requests still to come
  * are made for someone waiting, in the places they already hold in the source's queue (Upstream
  * reads the urgency when a request's turn comes), so they are not overtaken by requests that came
- * later. A request already refused for the background's smaller share before they came is asked
- * again for them.
+ * later. Before readings were shared they made a request of their own, so when the reading they
+ * joined fails other than by finding no page (an error page, a time-out, a refusal), they still
+ * ask for themselves; nothing is spent while the source rests.
  */
 function readDetail(entry: CatalogRow, urgency: Urgency): Promise<Perfume> {
   const under = detailLoads.get(entry.id);
@@ -509,8 +510,8 @@ function readDetail(entry: CatalogRow, urgency: Urgency): Promise<Perfume> {
     if (under.reading.urgency === 'background' && urgency === 'waiting') {
       under.reading.urgency = 'waiting';
       return under.load.catch((err) => {
-        if (err instanceof SourceBusyError) return readDetail(entry, urgency);
-        throw err;
+        if (err instanceof NotFoundError) throw err;
+        return readDetail(catalog.getById(entry.id) ?? entry, urgency);
       });
     }
     return under.load;

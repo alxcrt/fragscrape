@@ -1078,18 +1078,51 @@ describe('a perfume asked for again while its page is being read', () => {
     expect(saved).toHaveLength(1);
   });
 
-  it('is still read for someone waiting when the background reading it joined is refused for its smaller share', async () => {
+  /**
+   * An unrelated request under way holds the source's queue until `release` of it; a scan then warms the perfume, so its
+   * background reading waits in the queue when it is opened.
+   */
+  const holdQueueThenWarm = async (name: string, answer: (url: string) => { status: number; body: string; redirect: string }) => {
+    let releaseHold!: () => void;
+    let held!: () => void;
+    const hold = new Promise<void>((r) => { releaseHold = r; });
+    const holding = new Promise<void>((r) => { held = r; });
+    transport.get = async (url: string) => {
+      asked.push(url);
+      if (url.endsWith('/hold')) { held(); await hold; }
+      return answer(url);
+    };
+    const first = firstUpstream.get('https://www.parfumo.com/hold', 'waiting');
+    await holding;
+    expect((await match(`Creed ${name}`, 5))[0]?.row.id).toBeGreaterThan(0);
+    return { first, releaseHold };
+  };
+
+  it('uses the share kept for someone waiting once someone waiting joins a background reading', async () => {
     const id = entry('Sharerefused', 'ee55f3');
-    answerLater('Sharerefused', 'ee55f3');
     // The minute's background share (6 of 12) is used up; the share kept for someone waiting is not
     const now = Math.floor(Date.now() / 1000);
     for (let i = 0; i < 6; i++) mem.prepare('INSERT INTO upstream_requests (source, at) VALUES (?, ?)').run('first', now);
-    expect((await match('Creed Sharerefused', 5))[0]?.row.id).toBe(id);
+    const { first, releaseHold } = await holdQueueThenWarm('Sharerefused', () => ({ status: 200, body: page('Sharerefused', 'ee55f3'), redirect: '' }));
     const opened = service.detail(id, 'https://h');
-    await settle();
-    release();
+    releaseHold();
+    await first;
     expect(await opened).toMatchObject({ id, name: 'Sharerefused' });
     expect(pagesOf('Sharerefused')).toBe(1);
+  });
+
+  it('still asks for someone waiting when the background reading they joined gets an error page', async () => {
+    const id = entry('Errorpage', 'ee55f9');
+    let pages = 0;
+    const { first, releaseHold } = await holdQueueThenWarm('Errorpage', (url) => (url.includes('Creed/Errorpage') && pages++ === 0
+      ? { status: 500, body: '', redirect: '' }
+      : { status: 200, body: page('Errorpage', 'ee55f9'), redirect: '' }));
+    const opened = service.detail(id, 'https://h');
+    releaseHold();
+    await first;
+    expect(await opened).toMatchObject({ id, name: 'Errorpage' });
+    // The background reading's request, then their own: as many as before readings were shared
+    expect(pagesOf('Errorpage')).toBe(2);
   });
 
   it('keeps its place in the queue for someone waiting who joins a background reading (later requests do not take the budget first)', async () => {
