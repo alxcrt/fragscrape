@@ -1098,7 +1098,7 @@ describe('a perfume asked for again while its page is being read', () => {
     return { first, releaseHold };
   };
 
-  it('uses the share kept for someone waiting once someone waiting joins a background reading', async () => {
+  it('gets someone waiting who joins a background reading the page when the background share is used up', async () => {
     const id = entry('Sharerefused', 'ee55f3');
     // The minute's background share (6 of 12) is used up; the share kept for someone waiting is not
     const now = Math.floor(Date.now() / 1000);

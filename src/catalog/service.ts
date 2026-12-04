@@ -378,7 +378,7 @@ const findsAlone = (name: string) => identityTokens(name).length >= 2 || name.le
  * catalog, and the entry it describes takes the page (catalog.upsertItem). An entry the
  * first source does not have is remembered, so it is not searched for on every view.
  */
-async function resolvePath(row: CatalogRow, urgency: Asker): Promise<string> {
+async function resolvePath(row: CatalogRow, asker: Asker): Promise<string> {
   if (row.path) return row.path;
   if (catalog.missingAtFirst(row.id)) throw new NotAtFirstSource(row.id);
   const sameEntry = (i: ListingItem) => (!!row.media_key && i.mediaKey === row.media_key)
@@ -391,7 +391,7 @@ async function resolvePath(row: CatalogRow, urgency: Asker): Promise<string> {
   const search = async (phrase: string): Promise<string | null> => {
     // Asked not long ago: what it lists is in the catalog already
     if (catalog.recentlyQueried(phrase)) return found([]);
-    const items = await searchSource(normalizeText(phrase), urgency);
+    const items = await searchSource(normalizeText(phrase), asker);
     catalog.upsertItems(items);
     catalog.markQueried(phrase, items.length);
     return found(items);
@@ -401,7 +401,7 @@ async function resolvePath(row: CatalogRow, urgency: Asker): Promise<string> {
   let path = await search(`${name} ${house?.name ?? row.brand}`);
   if (!path && findsAlone(name)) path = await search(name);
   if (!path && house) {
-    const items = await brandSource(house.name, 1, urgency, house.slug);
+    const items = await brandSource(house.name, 1, asker, house.slug);
     catalog.upsertItems(items);
     path = found(items);
   }
@@ -445,20 +445,20 @@ function ownPage(perfume: Pick<Perfume, 'imageUrl' | 'rating'>, path: string, ro
 }
 
 /** Fetch and store a detail page: perfume data, similar list, refreshed catalog row. */
-async function fetchDetail(entry: CatalogRow, urgency: Asker): Promise<Perfume> {
+async function fetchDetail(entry: CatalogRow, asker: Asker): Promise<Perfume> {
   if (Date.now() < pagesOffUntil) throw new SourceBusyError();
-  const path = await resolvePath(entry, urgency);
+  const path = await resolvePath(entry, asker);
   // Finding its page may have given the entry the first source's name and house for it
   const row = catalog.getById(entry.id) ?? entry;
   const url = perfumeUrl(path);
   // Every perfume page has this heading (ratings are missing on perfumes nobody rated yet)
-  let html = await fetchHtml(url, 'p_name_h1', urgency);
+  let html = await fetchHtml(url, 'p_name_h1', asker);
   if (!html) throw new NotFoundError(`Perfume ${row.id}`);
   let perfume = parfumoScraper.parseDetailsHtml(html, url);
   if (!ownPage(perfume, path, row)) {
     const foreign = perfume.imageUrl?.split('/').pop()?.split('?')[0];
     // Once more: the next request most likely leaves from an address that is not marked
-    html = await fetchHtml(url, 'p_name_h1', urgency);
+    html = await fetchHtml(url, 'p_name_h1', asker);
     perfume = html ? parfumoScraper.parseDetailsHtml(html, url) : perfume;
     if (!html || !ownPage(perfume, path, row)) {
       // Nothing of it is kept: what is stored for this perfume stays as it is
