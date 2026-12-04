@@ -490,8 +490,17 @@ async function fetchDetail(entry: CatalogRow, urgency: Asker): Promise<Perfume> 
   return perfume;
 }
 
-/** The perfume pages being read, by catalog id, and for whom: a second asker joins the reading under way. */
-const detailLoads = new Map<number, { reading: { urgency: Urgency }; load: Promise<Perfume> }>();
+/**
+ * The perfume pages being read, by catalog id: for whom now (`reading`, read by Upstream when a request's turn comes),
+ * whether it was started in the background, and, once someone waiting joined such a reading, what they all wait for.
+ */
+interface DetailLoad {
+  reading: { urgency: Urgency };
+  inBackground: boolean;
+  load: Promise<Perfume>;
+  forWaiting?: Promise<Perfume>;
+}
+const detailLoads = new Map<number, DetailLoad>();
 
 /**
  * A perfume's page, read once however many ask for it at the same time (fetchDetail): a perfume
@@ -507,20 +516,20 @@ const detailLoads = new Map<number, { reading: { urgency: Urgency }; load: Promi
 function readDetail(entry: CatalogRow, urgency: Urgency): Promise<Perfume> {
   const under = detailLoads.get(entry.id);
   if (under) {
-    if (under.reading.urgency === 'background' && urgency === 'waiting') {
-      under.reading.urgency = 'waiting';
-      return under.load.catch((err) => {
-        if (err instanceof NotFoundError) throw err;
-        return readDetail(catalog.getById(entry.id) ?? entry, urgency);
-      });
-    }
-    return under.load;
+    if (urgency === 'background' || !under.inBackground) return under.load;
+    under.reading.urgency = 'waiting';
+    // Every one waiting who joined shares one answer, and so one request of their own if it comes to that
+    under.forWaiting ??= under.load.catch((err) => {
+      if (err instanceof NotFoundError) throw err;
+      return readDetail(catalog.getById(entry.id) ?? entry, urgency);
+    });
+    return under.forWaiting;
   }
   const reading = { urgency };
   const load: Promise<Perfume> = fetchDetail(entry, reading).finally(() => {
     if (detailLoads.get(entry.id)?.load === load) detailLoads.delete(entry.id);
   });
-  detailLoads.set(entry.id, { reading, load });
+  detailLoads.set(entry.id, { reading, inBackground: urgency === 'background', load });
   return load;
 }
 

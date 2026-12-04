@@ -1111,6 +1111,21 @@ describe('a perfume asked for again while its page is being read', () => {
     expect(pagesOf('Sharerefused')).toBe(1);
   });
 
+  it('gives everyone waiting who joined a background reading that got an error page one request of their own, shared', async () => {
+    const id = entry('Multijoiner', 'ee55fa');
+    let pages = 0;
+    const { first, releaseHold } = await holdQueueThenWarm('Multijoiner', (url) => (url.includes('Creed/Multijoiner') && pages++ === 0
+      ? { status: 500, body: '', redirect: '' }
+      : { status: 200, body: page('Multijoiner', 'ee55fa'), redirect: '' }));
+    const opened = Promise.allSettled([service.detail(id, 'https://h'), service.detail(id, 'https://h'), service.detail(id, 'https://h')]);
+    releaseHold();
+    await first;
+    const outcomes = await opened;
+    expect(outcomes.map((result) => result.status)).toEqual(['fulfilled', 'fulfilled', 'fulfilled']);
+    // The background reading's request, then one for all three
+    expect(pagesOf('Multijoiner')).toBe(2);
+  });
+
   it('still asks for someone waiting when the background reading they joined gets an error page', async () => {
     const id = entry('Errorpage', 'ee55f9');
     let pages = 0;
