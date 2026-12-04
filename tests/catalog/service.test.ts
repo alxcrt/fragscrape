@@ -1203,6 +1203,18 @@ describe('a perfume asked for again while its page is being read', () => {
     expect((await later).map((r) => r.status)).toEqual(['fulfilled', 'fulfilled', 'fulfilled', 'fulfilled', 'fulfilled', 'rejected']);
   });
 
+  it('gives someone waiting who joins a background reading its "not found", without asking again', async () => {
+    const id = entry('Nopagejoined', 'ee55fc');
+    const { first, releaseHold } = await holdQueueThenWarm('Nopagejoined', (url) => (url.includes('Creed/Nopagejoined')
+      ? { status: 404, body: '', redirect: '' }
+      : { status: 200, body: '', redirect: '' }));
+    const opened = service.detail(id, 'https://h');
+    releaseHold();
+    await first;
+    await expect(opened).rejects.toMatchObject({ statusCode: 404 });
+    expect(pagesOf('Nopagejoined')).toBe(1);
+  });
+
   it('gives every asker the same "not found", and reads the page again for a later asker', async () => {
     const id = entry('Notfoundonce', 'ee55f5');
     let go!: () => void;
