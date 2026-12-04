@@ -22,6 +22,12 @@ import { DEFAULT_USER_AGENT, DEFAULT_HEADERS } from './headers';
 import { rawDb } from './catalog';
 
 export type Urgency = 'waiting' | 'background';
+/**
+ * Who a request is for: an urgency, or a reading whose urgency is read when its turn comes, as it can
+ * rise while the request waits in the queue (someone came to wait for that reading).
+ */
+export type Asker = Urgency | { readonly urgency: Urgency };
+const urgencyOf = (asker: Asker): Urgency => (typeof asker === 'string' ? asker : asker.urgency);
 export interface PageResponse { status: number; body: string; redirect: string }
 /** What to send instead of a plain page request: other headers, a body (which makes it a POST), a shorter time limit. */
 export interface PageRequest {
@@ -280,10 +286,10 @@ export class Upstream extends Pace {
    * Fetch one page of this source. Throws SourceBusyError when the budget is used up or
    * the source refuses; other failures (timeouts, server errors) throw a plain Error.
    */
-  get(url: string, urgency: Urgency, request?: PageRequest): Promise<PageResponse> {
+  get(url: string, asker: Asker, request?: PageRequest): Promise<PageResponse> {
     const run = async (): Promise<PageResponse> => {
       if (new URL(url).origin !== this.origin) throw new Error('request outside the source');
-      if (!this.budgetLeft(urgency)) throw new SourceBusyError();
+      if (!this.budgetLeft(urgencyOf(asker))) throw new SourceBusyError();
       const wait = transport.noGap ? 0 : this.lastRequest + this.options.gapMs - Date.now();
       if (wait > 0) await new Promise((r) => setTimeout(r, wait));
       this.spend();
@@ -316,13 +322,13 @@ export class Upstream extends Pace {
    * `follow` accepts the target. Any other redirect reads as "not found" (status 404).
    * `url` in the result is the page actually read.
    */
-  async page(url: string, urgency: Urgency, follow: (next: URL) => boolean = () => true): Promise<PageResponse & { url: string }> {
-    const res = await this.get(url, urgency);
+  async page(url: string, asker: Asker, follow: (next: URL) => boolean = () => true): Promise<PageResponse & { url: string }> {
+    const res = await this.get(url, asker);
     if (res.status < 300 || res.status >= 400) return { ...res, url };
     let next: URL | null = null;
     try { next = new URL(res.redirect, url); } catch { /* unreadable target */ }
     if (!next || next.origin !== this.origin || !follow(next)) return { status: 404, body: '', redirect: '', url };
-    const second = await this.get(next.href, urgency);
+    const second = await this.get(next.href, asker);
     return second.status >= 300 && second.status < 400 ? { status: 404, body: '', redirect: '', url } : { ...second, url: next.href };
   }
 }

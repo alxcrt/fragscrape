@@ -28,7 +28,7 @@ import {
   ListingItem, searchSource, rankingSource, brandSource, parseSimilar, parseDetailExtras, parseBarcode, fetchHtml, routeTo, HOME_MARKET,
   perfumeUrl, imagePathFromSrc, imageUrl, mediaKeyFromSrc, upstream as firstSource,
 } from './source';
-import { SourceBusyError, Urgency } from './upstream';
+import { Asker, SourceBusyError, Urgency } from './upstream';
 
 type ImageStatus = 'ready' | 'pending' | 'none';
 
@@ -378,7 +378,7 @@ const findsAlone = (name: string) => identityTokens(name).length >= 2 || name.le
  * catalog, and the entry it describes takes the page (catalog.upsertItem). An entry the
  * first source does not have is remembered, so it is not searched for on every view.
  */
-async function resolvePath(row: CatalogRow, urgency: Urgency): Promise<string> {
+async function resolvePath(row: CatalogRow, urgency: Asker): Promise<string> {
   if (row.path) return row.path;
   if (catalog.missingAtFirst(row.id)) throw new NotAtFirstSource(row.id);
   const sameEntry = (i: ListingItem) => (!!row.media_key && i.mediaKey === row.media_key)
@@ -445,7 +445,7 @@ function ownPage(perfume: Pick<Perfume, 'imageUrl' | 'rating'>, path: string, ro
 }
 
 /** Fetch and store a detail page: perfume data, similar list, refreshed catalog row. */
-async function fetchDetail(entry: CatalogRow, urgency: Urgency = 'waiting'): Promise<Perfume> {
+async function fetchDetail(entry: CatalogRow, urgency: Asker = 'waiting'): Promise<Perfume> {
   if (Date.now() < pagesOffUntil) throw new SourceBusyError();
   const path = await resolvePath(entry, urgency);
   // Finding its page may have given the entry the first source's name and house for it
@@ -491,18 +491,23 @@ async function fetchDetail(entry: CatalogRow, urgency: Urgency = 'waiting'): Pro
 }
 
 /** The perfume pages being read, by catalog id, and for whom: a second asker joins the reading under way. */
-const detailLoads = new Map<number, { urgency: Urgency; load: Promise<Perfume> }>();
+const detailLoads = new Map<number, { reading: { urgency: Urgency }; load: Promise<Perfume> }>();
 
 /**
  * A perfume's page, read once however many ask for it at the same time (fetchDetail): a perfume
  * warmed by a scan and then opened, or opened on two screens, costs the source one request, not two.
- * A reading in the background can be refused where one for someone waiting would not (the budget
- * keeps a share for those), so someone waiting who joined it asks for themselves when it is refused.
+ *
+ * Someone waiting who joins a reading in the background makes it theirs: its requests still to come
+ * are made for someone waiting, in the places they already hold in the source's queue (Upstream
+ * reads the urgency when a request's turn comes), so they are not overtaken by requests that came
+ * later. A request already refused for the background's smaller share before they came is asked
+ * again for them.
  */
 function readDetail(entry: CatalogRow, urgency: Urgency): Promise<Perfume> {
   const under = detailLoads.get(entry.id);
   if (under) {
-    if (under.urgency === 'background' && urgency === 'waiting') {
+    if (under.reading.urgency === 'background' && urgency === 'waiting') {
+      under.reading.urgency = 'waiting';
       return under.load.catch((err) => {
         if (err instanceof SourceBusyError) return readDetail(entry, urgency);
         throw err;
@@ -510,10 +515,11 @@ function readDetail(entry: CatalogRow, urgency: Urgency): Promise<Perfume> {
     }
     return under.load;
   }
-  const load: Promise<Perfume> = fetchDetail(entry, urgency).finally(() => {
+  const reading = { urgency };
+  const load: Promise<Perfume> = fetchDetail(entry, reading).finally(() => {
     if (detailLoads.get(entry.id)?.load === load) detailLoads.delete(entry.id);
   });
-  detailLoads.set(entry.id, { urgency, load });
+  detailLoads.set(entry.id, { reading, load });
   return load;
 }
 

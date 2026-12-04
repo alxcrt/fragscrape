@@ -26,6 +26,7 @@ import { cleanName, opaqueBounds, toItem, IMAGE_VERSION, match, autocomplete } f
 import * as secondSource from '../../src/catalog/second';
 import * as priceBook from '../../src/catalog/prices';
 import { transport, PageRequest } from '../../src/catalog/upstream';
+import { upstream as firstUpstream } from '../../src/catalog/source';
 import { errorCode } from '../../src/utils/apiResponse';
 
 beforeAll(() => catalog.initCatalog());
@@ -1089,6 +1090,73 @@ describe('a perfume asked for again while its page is being read', () => {
     release();
     expect(await opened).toMatchObject({ id, name: 'Sharerefused' });
     expect(pagesOf('Sharerefused')).toBe(1);
+  });
+
+  it('keeps its place in the queue for someone waiting who joins a background reading (later requests do not take the budget first)', async () => {
+    const id = entry('Queueplace', 'ee55f4');
+    // Nine of the minute's twelve requests are spent: past the background share (six), three left for someone waiting
+    const now = Math.floor(Date.now() / 1000);
+    for (let i = 0; i < 9; i++) mem.prepare('INSERT INTO upstream_requests (source, at) VALUES (?, ?)').run('first', now);
+    let releaseHold!: () => void;
+    let held!: () => void;
+    const hold = new Promise<void>((r) => { releaseHold = r; });
+    const holding = new Promise<void>((r) => { held = r; });
+    transport.get = async (url: string) => {
+      asked.push(url);
+      if (url.endsWith('/hold')) { held(); await hold; }
+      return { status: 200, body: page('Queueplace', 'ee55f4'), redirect: '' };
+    };
+    // An unrelated request is under way (the tenth); the scan's warm reading of the perfume queues behind it
+    const first = firstUpstream.get('https://www.parfumo.com/hold', 'waiting');
+    await holding;
+    expect((await match('Creed Queueplace', 5))[0]?.row.id).toBe(id);
+    // Someone opens the perfume; then two more requests for someone waiting arrive
+    const opened = service.detail(id, 'https://h').then((value) => ({ value }), (error) => ({ error }));
+    await new Promise((r) => setImmediate(r));
+    const later = Promise.allSettled([
+      firstUpstream.get('https://www.parfumo.com/later1', 'waiting'),
+      firstUpstream.get('https://www.parfumo.com/later2', 'waiting'),
+    ]);
+    releaseHold();
+    await first;
+    expect(await opened).toHaveProperty('value.name', 'Queueplace');
+    await later;
+    expect(pagesOf('Queueplace')).toBe(1);
+  });
+
+  it('gives every asker the same "not found", and reads the page again for a later asker', async () => {
+    const id = entry('Notfoundonce', 'ee55f5');
+    let go!: () => void;
+    const gate = new Promise<void>((r) => { go = r; });
+    transport.get = async (url: string) => { asked.push(url); await gate; return { status: 404, body: '', redirect: '' }; };
+    const outcomes = Promise.allSettled([service.detail(id, 'https://h'), service.detail(id, 'https://h')]);
+    await settle();
+    go();
+    for (const result of await outcomes) expect(result).toMatchObject({ status: 'rejected', reason: { statusCode: 404 } });
+    expect(pagesOf('Notfoundonce')).toBe(1);
+    answerLater('Notfoundonce', 'ee55f5');
+    const next = service.detail(id, 'https://h');
+    await settle();
+    release();
+    expect(await next).toMatchObject({ name: 'Notfoundonce' });
+    expect(pagesOf('Notfoundonce')).toBe(2);
+  });
+
+  it('gives every asker the refusal of another perfume\'s page, stores nothing, and keeps perfume pages resting', async () => {
+    const id = entry('Fakeforboth', 'ee55f8');
+    let go!: () => void;
+    const gate = new Promise<void>((r) => { go = r; });
+    transport.get = async (url: string) => { asked.push(url); await gate; return { status: 200, body: page('Foreign', '112233'), redirect: '' }; };
+    expect((await match('Creed Fakeforboth', 5))[0]?.row.id).toBe(id);
+    const outcomes = Promise.allSettled([service.detail(id, 'https://h'), service.detail(id, 'https://h')]);
+    await settle();
+    go();
+    for (const result of await outcomes) expect(result).toMatchObject({ status: 'rejected', reason: { statusCode: 503 } });
+    expect(saved).toHaveLength(0);
+    // Asked twice in all (once more, as a foreign page is), and not again while perfume pages rest
+    expect(pagesOf('Fakeforboth')).toBe(2);
+    await expect(service.detail(id, 'https://h')).rejects.toMatchObject({ statusCode: 503 });
+    expect(pagesOf('Fakeforboth')).toBe(2);
   });
 });
 
