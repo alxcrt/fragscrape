@@ -102,17 +102,25 @@ async function mapLimit<T, R>(items: T[], concurrency: number, fn: (item: T) => 
   return out;
 }
 
+/** What a batch answer can carry beyond the basic records */
+const BATCH_INCLUDES = ['notes'] as const;
 const idsQuery = z.object({
   ids: z.string().regex(/^\d+(,\d+)*$/, 'ids must be comma-separated numbers')
     .transform((v) => [...new Set(v.split(',').map(Number))])
     .refine((v) => v.length <= 50, 'at most 50 ids'),
+  include: z.string().optional()
+    .transform((v) => (v ?? '').split(',').map((part) => part.trim()).filter(Boolean))
+    .pipe(z.array(z.enum(BATCH_INCLUDES, `include must be one of ${BATCH_INCLUDES.join(', ')}`))),
 });
 
-/** GET /api/perfumes?ids=1,2,3 (up to 50): basic records with image state, in the order given */
+/** How soon a batch answer with notes still to be read is worth asking for again */
+const NOTES_RETRY_SECONDS = 60;
+
+/** GET /api/perfumes?ids=1,2,3 (up to 50)[&include=notes]: basic records with image state, in the order given */
 router.get('/perfumes', validate({ query: idsQuery }), asyncHandler(async (req: Request, res: Response) => {
-  const { ids } = req.query as unknown as { ids: number[] };
-  const base = baseUrl(req);
-  return sendSuccess(res, service.byIds(ids).map((r) => service.toItem(r, base)));
+  const { ids, include } = req.query as unknown as z.infer<typeof idsQuery>;
+  const { items, pending } = service.batch(ids, baseUrl(req), include.includes('notes'));
+  return sendSuccess(res, items, 200, pending ? { incomplete: true, retryAfter: NOTES_RETRY_SECONDS } : {});
 }));
 
 /** GET /api/perfumes/:id */

@@ -12,6 +12,7 @@ import { IMAGE_SIZES, ImageSize, aspectOf, encode, opaqueBounds } from './cutout
 import { STALE_MODEL } from './pinned';
 import * as second from './second';
 import { mergeAccords, mergeNotes, mergePerfumers, mergeRating } from './merge';
+import type { Notes } from './merge';
 import { maskNeedsRefine, modelId } from './imageAi';
 import { matteInWorker, sealInWorker } from './imageWorkerClient';
 import { Variant, photoBox, remember, remembered, renderVariant, variantKey, CONTENT_TYPES } from './imageVariant';
@@ -562,6 +563,103 @@ function warm(id: number | undefined): void {
   void second.detailFor(row, 0);
 }
 
+/** A perfume's notes from the two sources' details, as its full answer and a batch answer give them. */
+function notesFrom(id: number, perfume: Perfume | null, extra: second.SecondDetail | null): Notes | undefined {
+  return mergeNotes(
+    perfume?.notes ? { top: perfume.notes.top ?? [], heart: perfume.notes.heart ?? [], base: perfume.notes.base ?? [] } : undefined,
+    extra, catalog.notesEstimated(id),
+  );
+}
+
+/** A record of a batch answer: with `include=notes`, the perfume's notes, or `notesPending` while its details are still to be read. */
+export interface BatchItem extends Item {
+  notes?: Notes;
+  notesPending?: true;
+}
+
+/**
+ * At most this many perfumes are read ahead for batch answers at a time, however many calls come: the rest come with
+ * later calls. Reading ahead is background work within the sources' budgets, and a burst of it would queue in front
+ * of people waiting. A perfume whose reading failed after asking (its page is gone, the source did not answer) is
+ * not read ahead again for this long; one the budget or a pause held back is read at the next call.
+ */
+const BATCH_READ_AHEAD = 3;
+const READ_AHEAD_AGAIN_MS = 15 * 60 * 1000;
+const readingAhead = new Map<number, Promise<void>>();
+const readAheadFailedAt = new Map<number, number>();
+
+/** For tests: forget which readings ahead failed. */
+export function forgetReadAhead(): void {
+  readAheadFailedAt.clear();
+}
+
+/** For tests: resolves once no perfume page is being read, ahead or otherwise. */
+export async function detailsIdle(): Promise<void> {
+  while (detailLoads.size > 0 || readingAhead.size > 0) {
+    await Promise.allSettled([...[...detailLoads.values()].map((under): Promise<unknown> => under.load), ...readingAhead.values()]);
+  }
+}
+
+/**
+ * Basic records for several ids, in the order given (unknown ids left out). With `withNotes`, each perfume's notes
+ * from its stored details, the same notes its full answer gives, and no request made while the caller waits. A
+ * perfume whose details have not been read yet has `notesPending` and no notes; a few are read in the background
+ * at a time, so asking again later finds them. `pending`: whether any is.
+ */
+export function batch(ids: number[], baseUrl: string, withNotes: boolean): { items: BatchItem[]; pending: boolean } {
+  const rows = catalog.getByIds(ids);
+  if (!withNotes) return { items: rows.map((row) => toItem(row, baseUrl)), pending: false };
+  const now = Date.now();
+  // Only a source that can be asked in the background now is read from: a perfume waiting for one that cannot (it
+  // rests, or its background share is used up) takes no place from the ones after it, and starts no reading a
+  // person's request for the same perfume would join and fail with
+  const askable = new Map<'first' | 'second', boolean>();
+  const canAsk = (from: 'first' | 'second') => {
+    if (!askable.has(from)) askable.set(from, from === 'first' ? now >= pagesOffUntil && firstSource.budgetLeft('background') : second.upstream.budgetLeft('background'));
+    return askable.get(from)!;
+  };
+  const items = rows.map((row): BatchItem => {
+    const item: BatchItem = toItem(row, baseUrl);
+    const known = storedNotes(row);
+    if (known !== 'first' && known !== 'second') {
+      if (known) item.notes = known;
+      return item;
+    }
+    item.notesPending = true;
+    if (readingAhead.size < BATCH_READ_AHEAD && !readingAhead.has(row.id) && !detailLoads.has(row.id)
+      && now - (readAheadFailedAt.get(row.id) ?? -Infinity) >= READ_AHEAD_AGAIN_MS && canAsk(known)) readAhead(row, known);
+    return item;
+  });
+  if (readAheadFailedAt.size > 5000) for (const [id, at] of readAheadFailedAt) if (now - at >= READ_AHEAD_AGAIN_MS) readAheadFailedAt.delete(id);
+  return { items, pending: items.some((item) => item.notesPending) };
+}
+
+/** Read in the background the one source a perfume's notes wait for. */
+function readAhead(row: CatalogRow, from: 'first' | 'second'): void {
+  const reading: Promise<unknown> = from === 'first' ? readDetail(row, 'background') : second.fetchDetail(row, 'background');
+  const settled = reading.then(() => undefined, (err: unknown) => {
+    // Nothing was asked (the budget, a pause), or the first source turned out to have no page: the next call goes on
+    if (err instanceof SourceBusyError || err instanceof NotAtFirstSource) return;
+    readAheadFailedAt.set(row.id, Date.now());
+    logger.warn(`Reading ahead the details of ${row.id} failed: ${(err as Error).message}`);
+  }).finally(() => readingAhead.delete(row.id));
+  readingAhead.set(row.id, settled);
+}
+
+/**
+ * A perfume's notes from stored details only, decided as its full answer decides them: undefined when the sources
+ * list none; while its details are still to be read, which source they wait for.
+ */
+function storedNotes(row: CatalogRow): Notes | undefined | 'first' | 'second' {
+  const cached = row.path ? database.getPerfumeByUrlAnyAge(perfumeUrl(row.path)) : null;
+  const extra = second.knownDetail(row.id);
+  if (cached) return notesFrom(row.id, cached.perfume, extra);
+  // The first source has no page for it: the second source's details are the whole answer, once they are read or
+  // when it has none
+  if (row.path || !catalog.missingAtFirst(row.id)) return 'first';
+  return extra || second.storedDetail(row.id) || second.linked(row.id) === null ? notesFrom(row.id, null, extra) : 'second';
+}
+
 /** Full details for a catalog id: served from storage, refreshed in the background when old. */
 export async function detail(id: number, baseUrl: string): Promise<Detail> {
   let row = catalog.getById(id);
@@ -606,10 +704,7 @@ export async function detail(id: number, baseUrl: string): Promise<Detail> {
   if (perfume.description) out.description = perfume.description;
   const perfumer = mergePerfumers(perfume.perfumer, extra?.perfumers);
   if (perfumer) out.perfumer = perfumer;
-  const notes = mergeNotes(
-    perfume.notes ? { top: perfume.notes.top ?? [], heart: perfume.notes.heart ?? [], base: perfume.notes.base ?? [] } : undefined,
-    extra, catalog.notesEstimated(id),
-  );
+  const notes = notesFrom(id, perfume, extra);
   if (notes) out.notes = notes;
   const accords = mergeAccords(perfume.accords, extra?.accords);
   if (accords.length) out.accords = accords;
@@ -1605,11 +1700,6 @@ function startEnrichment(): void {
     setTimeout(() => void tick(), delay).unref();
   };
   setTimeout(() => void tick(), 20000).unref();
-}
-
-/** Basic records for several ids (in the order given; unknown ids are left out). */
-export function byIds(ids: number[]): CatalogRow[] {
-  return catalog.getByIds(ids);
 }
 
 /** Fill an empty catalog with the most popular perfumes, slowly, in the background. */
