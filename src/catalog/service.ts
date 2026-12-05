@@ -610,6 +610,14 @@ export function batch(ids: number[], baseUrl: string, withNotes: boolean): { ite
   const rows = catalog.getByIds(ids);
   if (!withNotes) return { items: rows.map((row) => toItem(row, baseUrl)), pending: false };
   const now = Date.now();
+  // Only a source that can be asked in the background now is read from: a perfume waiting for one that cannot (it
+  // rests, or its background share is used up) takes no place from the ones after it, and starts no reading a
+  // person's request for the same perfume would join and fail with
+  const askable = new Map<'first' | 'second', boolean>();
+  const canAsk = (from: 'first' | 'second') => {
+    if (!askable.has(from)) askable.set(from, from === 'first' ? now >= pagesOffUntil && firstSource.budgetLeft('background') : second.upstream.budgetLeft('background'));
+    return askable.get(from)!;
+  };
   const items = rows.map((row): BatchItem => {
     const item: BatchItem = toItem(row, baseUrl);
     const known = storedNotes(row);
@@ -619,7 +627,7 @@ export function batch(ids: number[], baseUrl: string, withNotes: boolean): { ite
     }
     item.notesPending = true;
     if (readingAhead.size < BATCH_READ_AHEAD && !readingAhead.has(row.id) && !detailLoads.has(row.id)
-      && now - (readAheadFailedAt.get(row.id) ?? -Infinity) >= READ_AHEAD_AGAIN_MS) readAhead(row, known);
+      && now - (readAheadFailedAt.get(row.id) ?? -Infinity) >= READ_AHEAD_AGAIN_MS && canAsk(known)) readAhead(row, known);
     return item;
   });
   if (readAheadFailedAt.size > 5000) for (const [id, at] of readAheadFailedAt) if (now - at >= READ_AHEAD_AGAIN_MS) readAheadFailedAt.delete(id);

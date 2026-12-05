@@ -172,6 +172,46 @@ describe('GET /api/perfumes?ids=', () => {
     expect(asked).toEqual([perfumeUrl(catalog.getById(id)!.path!)]);
   });
 
+  /** A second-source page the details are read from */
+  const secondPage = '<h1>Fig <span>for women and men</span></h1><span itemprop="ratingValue">4.1</span><span itemprop="ratingCount" content="900">900</span>'
+    + '<pyramid-level-new notes="top"><span class="pyramid-note-label">Fig</span></pyramid-level-new>';
+  /** Known from a search only, not at the first source, linked to its second-source page */
+  const secondOnly = (sid: number) => {
+    const id = catalog.insertFromSearch({ name: `Second ${sid}`, brand: 'Batch', year: 2024, gender: null });
+    catalog.markMissingAtFirst(id);
+    secondSource.setLink(id, sid, `/perfume/Batch/Second-${sid}.html`);
+    return id;
+  };
+  const spent = (source: string, n: number) => {
+    const used = mem.prepare('INSERT INTO upstream_requests (source, at) VALUES (?, ?)');
+    for (let i = 0; i < n; i++) used.run(source, Math.floor(Date.now() / 1000) - 5);
+  };
+
+  it('gives no place to perfumes waiting for a source that cannot be asked now', async () => {
+    transport.get = async (url: string) => { asked.push(url); return url.includes('/perfume/Batch/') ? { status: 200, body: secondPage, redirect: '' } : { status: 404, body: '', redirect: '' }; };
+    // The first source's background share is used up; the second source can be asked
+    spent('first', 6);
+    const waitingOnFirst = [perfume(), perfume(), perfume()];
+    const readable = secondOnly(5004);
+    await get(`/api/perfumes?ids=${[...waitingOnFirst, readable].join(',')}&include=notes`);
+    await service.detailsIdle();
+    expect(asked).toEqual([expect.stringMatching(/\/perfume\/Batch\/Second-5004\.html$/)]);
+    // ...and the next call has its notes
+    const next = await get(`/api/perfumes?ids=${readable}&include=notes`);
+    expect(next.body.data[0]).toMatchObject({ notes: { top: ['Fig'] } });
+    expect(next.body.incomplete).toBeUndefined();
+  });
+
+  it('starts no reading ahead that a person\'s request for the same perfume would join and fail with', async () => {
+    transport.get = async (url: string) => { asked.push(url); return url.includes('/perfume/Batch/') ? { status: 200, body: secondPage, redirect: '' } : { status: 404, body: '', redirect: '' }; };
+    // The second source's background share is used up; what is kept for people waiting is not
+    spent('second', 4);
+    const id = secondOnly(5005);
+    service.batch([id], base, true);
+    const opened = await service.detail(id, base);
+    expect(opened.notes).toEqual({ top: ['Fig'], heart: [], base: [] });
+  });
+
   it('settles a perfume the first source has no page for once the second source has been asked', async () => {
     // Known from a search only, not at the first source: no notes at all, and none to wait for
     const none = catalog.insertFromSearch({ name: 'Nowhere', brand: 'Batch', year: 2024, gender: null });
