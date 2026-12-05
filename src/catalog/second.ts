@@ -400,23 +400,37 @@ function storeUnreadable(id: number): void {
   else storeDetail(id, { accords: [], perfumers: [], empty: true });
 }
 
-const detailLoads = new Map<number, Promise<SecondDetail | null>>();
+const detailLoads = new Map<number, { urgency: Urgency; load: Promise<SecondDetail | null> }>();
 
-/** Link the perfume and fetch its details from the second source (stored for a month). One load per perfume at a time. */
+/**
+ * Link the perfume and fetch its details from the second source (stored for a month). One load per perfume at a
+ * time. Someone waiting who joins a background load the background share then stops (SourceBusyError) asks for
+ * themselves, from the share kept for people waiting.
+ */
 export function fetchDetail(row: CatalogRow, urgency: Urgency): Promise<SecondDetail | null> {
-  let load = detailLoads.get(row.id);
-  if (!load) {
-    load = (async () => {
-      await Promise.resolve(); // let the load be registered (below) before any work
-      try {
-        return await loadDetail(row, urgency);
-      } finally {
-        detailLoads.delete(row.id);
-      }
-    })();
-    detailLoads.set(row.id, load);
-  }
-  return load;
+  const under = detailLoads.get(row.id);
+  if (!under) return startDetail(row, urgency);
+  if (urgency === 'background' || under.urgency === 'waiting') return under.load;
+  return under.load.catch((err: unknown) => {
+    if (!(err instanceof SourceBusyError)) throw err;
+    const again = detailLoads.get(row.id);
+    return again?.urgency === 'waiting' ? again.load : startDetail(row, 'waiting');
+  });
+}
+
+function startDetail(row: CatalogRow, urgency: Urgency): Promise<SecondDetail | null> {
+  const entry: { urgency: Urgency; load: Promise<SecondDetail | null> } = { urgency, load: Promise.resolve(null) };
+  entry.load = (async () => {
+    await Promise.resolve(); // let the load be registered (below) before any work
+    try {
+      return await loadDetail(row, urgency);
+    } finally {
+      // A later load of the same perfume (someone waiting, after this one was stopped) stays registered
+      if (detailLoads.get(row.id) === entry) detailLoads.delete(row.id);
+    }
+  })();
+  detailLoads.set(row.id, entry);
+  return entry.load;
 }
 
 async function loadDetail(row: CatalogRow, urgency: Urgency): Promise<SecondDetail | null> {

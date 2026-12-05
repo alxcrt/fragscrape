@@ -212,6 +212,19 @@ describe('GET /api/perfumes?ids=', () => {
     expect(opened.notes).toEqual({ top: ['Fig'], heart: [], base: [] });
   });
 
+  it('lets a person who joins a reading ahead the background share then stops read it for themselves', async () => {
+    transport.get = async (url: string) => { asked.push(url); return url.includes('/perfume/Batch/') ? { status: 200, body: secondPage, redirect: '' } : { status: 404, body: '', redirect: '' }; };
+    // One request of the second source's background share is left: two perfumes are read ahead, the first takes it
+    spent('second', 3);
+    const [a, b] = [secondOnly(5008), secondOnly(5009)];
+    service.batch([a, b], base, true);
+    // Someone opens the second meanwhile: its reading ahead is stopped by the share, and they read it themselves
+    const opened = await service.detail(b, base);
+    expect(opened.notes).toEqual({ top: ['Fig'], heart: [], base: [] });
+    await service.detailsIdle();
+    expect(asked.filter((url) => /Second-500[89]\.html$/.test(url))).toHaveLength(2);
+  });
+
   it('settles a perfume the first source has no page for once the second source has been asked', async () => {
     // Known from a search only, not at the first source: no notes at all, and none to wait for
     const none = catalog.insertFromSearch({ name: 'Nowhere', brand: 'Batch', year: 2024, gender: null });
