@@ -11,11 +11,13 @@
  * API never depends on this source being reachable.
  */
 import * as cheerio from 'cheerio';
+import { Parser } from 'htmlparser2';
 import logger from '../utils/logger';
 import { brandKey, sameBrand, matchEntry, nameKey } from './names';
 import type { Entry } from './names';
 import { rawDb } from './catalog';
 import { Upstream, SourceBusyError, Urgency } from './upstream';
+import type { PageRequest } from './upstream';
 import type { CatalogRow } from './catalog';
 
 const HOST = 'https://www.fragrantica.com';
@@ -25,6 +27,12 @@ const BRAND_FRESH_DAYS = 14;
 const DETAIL_FRESH_DAYS = 30;
 const EMPTY_DETAIL_DAYS = 3; // a page that could not be read is tried again after this
 const MAX_BRAND_ENTRIES = 5000;
+/**
+ * A brand listing is one page with every perfume of the house, 6 to 8 KB each: measured on
+ * 5 December 2026, Zara (1,337 perfumes) 10.0 MB and The Dua Brand (3,490, the largest) 21.8 MB.
+ * Room for MAX_BRAND_ENTRIES.
+ */
+const LISTING_MAX_BYTES = 48 * 1024 * 1024;
 const RECHECK_DAYS = 14; // perfumes without a counterpart are looked up again after this
 
 export { nameKey, sameBrand, matchEntry };
@@ -60,8 +68,8 @@ export const upstream = new Upstream('second', HOST, {
  * Fetch one page; null when it does not exist. The source redirects brand names to their
  * current spelling, and unknown names to its front page (which is "not found").
  */
-async function fetchPage(url: string, urgency: Urgency): Promise<{ html: string; url: string } | null> {
-  const res = await upstream.page(url, urgency, (next) => next.pathname !== '/');
+async function fetchPage(url: string, urgency: Urgency, request?: PageRequest): Promise<{ html: string; url: string } | null> {
+  const res = await upstream.page(url, urgency, (next) => next.pathname !== '/', request);
   if (res.status === 404) return null;
   if (res.status !== 200) throw new Error(`second source HTTP ${res.status}`);
   return { html: res.body, url: res.url };
@@ -76,35 +84,46 @@ function brandUrl(brand: string): string {
 /**
  * Perfumes on a brand page. With `slug` (the brand's name in the page address), links to
  * other brands' perfumes on the same page (side bars, "popular" strips) are left out.
+ *
+ * The page is read as a stream of tags, never built as a document: the largest houses'
+ * pages are over 20 MB (LISTING_MAX_BYTES), and building one took the service 1.1 to 1.4 s,
+ * during which it answered nobody, and 1 GB of memory (The Dua Brand on the server,
+ * 5 December 2026); reading its tags takes 0.23 s and 33 MB.
  */
 export function parseBrandPage(html: string, slug?: string): Entry[] {
-  const $ = cheerio.load(html);
   const entries = new Map<number, Entry>();
-  $('a[href^="/perfume/"][title]').each((_, el) => {
-    const href = $(el).attr('href') ?? '';
-    const m = href.match(/^\/perfume\/([A-Za-z0-9%_.~-]+)\/([A-Za-z0-9%_.~-]+)-(\d{1,9})\.html$/);
-    if (!m || (slug && m[1].toLowerCase() !== slug.toLowerCase())) return;
-    const sid = parseInt(m[3], 10);
-    if (entries.has(sid)) return;
-    // Title: "<brand> <name> <unisex|female|male> <year>"
-    const title = ($(el).attr('title') ?? '').replace(/\u00a0/g, ' ').trim();
-    const t = title.match(/^(.*?)\s+(unisex|female|male)\s*((?:19|20)\d{2})?\s*$/);
-    const words = (t ? t[1] : '').split(/\s+/).filter(Boolean);
-    // Drop the brand from the front of the title
-    const brand = brandKey(m[1].replace(/-/g, ' '));
-    let name = '';
-    for (let i = 1; i < words.length; i++) {
-      if (brandKey(words.slice(0, i).join(' ')) === brand) {
-        name = words.slice(i).join(' ');
-        break;
-      }
-    }
-    entries.set(sid, {
-      sid, path: href, name: (name || m[2].replace(/-/g, ' ')).slice(0, 200),
-      year: t?.[3] ? parseInt(t[3], 10) : null, gender: t?.[2] ?? null,
-    });
+  const parser = new Parser({
+    onopentag(tag, attrs) {
+      if (tag === 'a' && attrs.title !== undefined && attrs.href?.startsWith('/perfume/')) addEntry(entries, attrs.href, attrs.title, slug);
+    },
   });
+  parser.end(html);
   return [...entries.values()].slice(0, MAX_BRAND_ENTRIES);
+}
+
+/** One link of a brand page, with its address and title as written (entities decoded). */
+function addEntry(entries: Map<number, Entry>, href: string, linkTitle: string, slug?: string): void {
+  const m = href.match(/^\/perfume\/([A-Za-z0-9%_.~-]+)\/([A-Za-z0-9%_.~-]+)-(\d{1,9})\.html$/);
+  if (!m || (slug && m[1].toLowerCase() !== slug.toLowerCase())) return;
+  const sid = parseInt(m[3], 10);
+  if (entries.has(sid)) return;
+  // Title: "<brand> <name> <unisex|female|male> <year>"
+  const title = linkTitle.replace(/\u00a0/g, ' ').trim();
+  const t = title.match(/^(.*?)\s+(unisex|female|male)\s*((?:19|20)\d{2})?\s*$/);
+  const words = (t ? t[1] : '').split(/\s+/).filter(Boolean);
+  // Drop the brand from the front of the title
+  const brand = brandKey(m[1].replace(/-/g, ' '));
+  let name = '';
+  for (let i = 1; i < words.length; i++) {
+    if (brandKey(words.slice(0, i).join(' ')) === brand) {
+      name = words.slice(i).join(' ');
+      break;
+    }
+  }
+  entries.set(sid, {
+    sid, path: href, name: (name || m[2].replace(/-/g, ' ')).slice(0, 200),
+    year: t?.[3] ? parseInt(t[3], 10) : null, gender: t?.[2] ?? null,
+  });
 }
 
 const ageDays = (at: string) => (Date.now() - Date.parse(at.replace(' ', 'T') + 'Z')) / 86400000;
@@ -159,7 +178,7 @@ async function brandEntries(brand: string, urgency: Urgency): Promise<Entry[]> {
       const db = rawDb();
       let page: { html: string; url: string } | null;
       try {
-        page = await fetchPage(brandUrl(brand), urgency);
+        page = await fetchPage(brandUrl(brand), urgency, { maxBytes: LISTING_MAX_BYTES });
       } catch (err) {
         if (!(err instanceof SourceBusyError)) {
           logger.warn(`Second source listing for "${brand}" failed: ${(err as Error).message}`);

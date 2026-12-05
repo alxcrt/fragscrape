@@ -59,6 +59,8 @@ export interface PageRequest {
   keptOpen?: boolean;
   /** An HTTP proxy the request leaves through ("http://host:port"), for a page asked from another country */
   proxy?: string;
+  /** The largest page this request takes, in bytes as read (unpacked); MAX_PAGE_BYTES when not given */
+  maxBytes?: number;
 }
 
 /** The source cannot be asked right now (budget used up, or it refused us recently). */
@@ -70,7 +72,8 @@ export class SourceBusyError extends AppError {
   }
 }
 
-const MAX_PAGE_BYTES = 6 * 1024 * 1024;
+const MB = 1024 * 1024;
+const MAX_PAGE_BYTES = 6 * MB;
 
 /**
  * A request through a proxy failed before the source was reached: the proxy could not be
@@ -94,6 +97,9 @@ export class WayError extends Error {
  */
 function curlGet(url: string, request: PageRequest = {}): Promise<PageResponse> {
   const seconds = request.timeoutSeconds ?? 25;
+  // curl's own limit counts the bytes that arrive, packed; the page it writes out is unpacked
+  // (a brand listing: 22 times larger), and only the buffer below holds that to the limit
+  const limit = request.maxBytes ?? MAX_PAGE_BYTES;
   // What curl writes after the page starts with a word made for this request, so that no
   // piece of a page can be taken for it
   const mark = randomBytes(8).toString('hex');
@@ -104,7 +110,7 @@ function curlGet(url: string, request: PageRequest = {}): Promise<PageResponse> 
       // IPv6 first, with IPv4 only if it cannot connect within 2 s: an address the source
       // has flagged in one family must not answer by winning a connection race
       '--happy-eyeballs-timeout-ms', '2000',
-      '--max-filesize', String(MAX_PAGE_BYTES), '--user-agent', DEFAULT_USER_AGENT,
+      '--max-filesize', String(limit), '--user-agent', DEFAULT_USER_AGENT,
       ...Object.entries(request.headers ?? DEFAULT_HEADERS).flatMap(([k, v]) => ['--header', `${k}: ${v}`]),
       ...(request.body === undefined ? [] : ['--data-raw', request.body]),
       // The proxy only carries the connection (CONNECT): the page is still asked for by this curl, over TLS
@@ -112,7 +118,7 @@ function curlGet(url: string, request: PageRequest = {}): Promise<PageResponse> 
       // After the page, on a line of its own: the mark, the status, the proxy's answer to
       // CONNECT (000 without a proxy, or when none came), a redirect's target
       '--write-out', `\n${mark} %{http_code} %{http_connect} %{redirect_url}`, url,
-    ], { maxBuffer: MAX_PAGE_BYTES + 4096, timeout: (seconds + 5) * 1000, encoding: 'utf8' }, (err, stdout, stderr) => {
+    ], { maxBuffer: limit + 4096, timeout: (seconds + 5) * 1000, encoding: 'utf8' }, (err, stdout, stderr) => {
       // curl's last line, when it got to write one: a request cut off from outside (the
       // answer too large for the buffer, the time limit of this process) ends in a piece of
       // the page instead, of which nothing is concluded. Only a line that starts with this
@@ -121,8 +127,11 @@ function curlGet(url: string, request: PageRequest = {}): Promise<PageResponse> 
       const last = stdout.slice(cut + 1);
       const written = last.startsWith(`${mark} `) ? last.slice(mark.length + 1).match(/^(\d{3}) (\d{3})(?: (.*))?$/) : null;
       if (err) {
-        // curl's own message ("curl: (28) Operation timed out...") says why; the exec error only repeats the command
-        const message = `request failed: ${(stderr.trim().split('\n').pop() || `exit ${err.code ?? 'unknown'}`).slice(0, 160)}`;
+        // curl's own message ("curl: (28) Operation timed out...") says why; the exec error only repeats the
+        // command. A page larger than the buffer is stopped from here, and curl says nothing about that
+        const message = err.code === 'ERR_CHILD_PROCESS_STDIO_MAXBUFFER'
+          ? `request failed: the page is larger than ${Math.round(limit / MB)} MB`
+          : `request failed: ${(stderr.trim().split('\n').pop() || `exit ${err.code ?? 'unknown'}`).slice(0, 160)}`;
         // Through a proxy curl also says whether the connection to the source ever stood: the
         // proxy's answer to CONNECT. The same message ("Recv failure: Connection reset by
         // peer", "Connection timed out") comes before and after that point, so only this tells.
@@ -158,7 +167,7 @@ function keptOpenGet(url: string, request: PageRequest, again = true): Promise<P
       let size = 0;
       res.on('data', (chunk: Buffer) => {
         size += chunk.length;
-        if (size > MAX_PAGE_BYTES) req.destroy(new Error('answer too large'));
+        if (size > (request.maxBytes ?? MAX_PAGE_BYTES)) req.destroy(new Error('answer too large'));
         else chunks.push(chunk);
       });
       res.on('end', () => resolve({ status: res.statusCode ?? 0, body: Buffer.concat(chunks).toString('utf8'), redirect: String(res.headers.location ?? '') }));
@@ -396,15 +405,15 @@ export class Upstream extends Pace {
   /**
    * Fetch a page, following one redirect, and only to this source's own host and only if
    * `follow` accepts the target. Any other redirect reads as "not found" (status 404).
-   * `url` in the result is the page actually read.
+   * `url` in the result is the page actually read. `request` applies to both requests.
    */
-  async page(url: string, asker: Asker, follow: (next: URL) => boolean = () => true): Promise<PageResponse & { url: string }> {
-    const res = await this.get(url, asker);
+  async page(url: string, asker: Asker, follow: (next: URL) => boolean = () => true, request?: PageRequest): Promise<PageResponse & { url: string }> {
+    const res = await this.get(url, asker, request);
     if (res.status < 300 || res.status >= 400) return { ...res, url };
     let next: URL | null = null;
     try { next = new URL(res.redirect, url); } catch { /* unreadable target */ }
     if (!next || next.origin !== this.origin || !follow(next)) return { status: 404, body: '', redirect: '', url };
-    const second = await this.get(next.href, asker);
+    const second = await this.get(next.href, asker, request);
     return second.status >= 300 && second.status < 400 ? { status: 404, body: '', redirect: '', url } : { ...second, url: next.href };
   }
 }

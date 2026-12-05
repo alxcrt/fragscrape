@@ -299,6 +299,12 @@ export function upsertItem(listed: ListingItem): number {
       WHERE id = ?
     `).run(item.path, mediaKey, item.image, item.name, item.brand, item.variant, item.year,
       item.gender, item.rating, item.votes, searchText(item), target.id);
+    // A perfume found through the second source's search gets its cut-out before it has a photo
+    // here, and its choice between the two photos is then noted as tried (with nothing to choose
+    // from) for a day: with the first photo come, it is chosen at the next background step
+    if (!target.image && item.image) {
+      db.prepare('UPDATE second_link SET photo_tried_at = NULL WHERE id = ? AND photo IS NULL').run(target.id);
+    }
     return target.id;
   }
   const result = db.prepare(`

@@ -205,6 +205,31 @@ describe('fetching through the budgeted queue', () => {
     expect(calls).toHaveLength(3);
   });
 
+  it('reads the listing of a house as large as the largest one, through a redirect', async () => {
+    // The Dua Brand, 5 December 2026: 3,490 perfumes on one 21.8 MB page, each in a card of about
+    // 6 KB and linked twice (grid and list). Its listing had failed every day at the 6 MB a page may have
+    const card = (n: number) => `<a href="/perfume/The-Dua-Brand/Scent-${n}-${200000 + n}.html" title="The Dua Brand Scent ${n} unisex 2024">`
+      + `<div class="tw-gridlist-card-base">${'<source type="image/avif" srcset="https://fimgs.net/mdimg/perfume-thumbs/dark-270x270.1.avif 1x">'.repeat(60)}</div></a>`
+      + `<a href="/perfume/The-Dua-Brand/Scent-${n}-${200000 + n}.html" title="The Dua Brand Scent ${n} unisex 2024">Scent ${n}</a>`;
+    const page = Array.from({ length: 3490 }, (_, i) => card(i + 1)).join('\n');
+    expect(Buffer.byteLength(page)).toBeGreaterThan(20 * 1024 * 1024);
+    const limits: Array<number | undefined> = [];
+    transport.get = async (url, request) => {
+      calls.push(url);
+      limits.push(request?.maxBytes);
+      if (url.endsWith('/designers/Dua-Brand.html')) return { status: 301, body: '', redirect: '/designers/The-Dua-Brand.html' };
+      // As curl does: a page larger than the request takes (6 MB unless it says more) is a failure
+      if (Buffer.byteLength(page) > (request?.maxBytes ?? 6 * 1024 * 1024)) throw new Error('request failed: the page is larger than the request takes');
+      return { status: 200, body: page, redirect: '' };
+    };
+    const id = item('The_Dua_Brand/scent-3490', 'Scent 3490', 'Dua Brand');
+    expect(await second.link(catalog.getById(id)!, 'background')).toMatchObject({ sid: 203490 });
+    expect(calls.map((u) => new URL(u).pathname)).toEqual(['/designers/Dua-Brand.html', '/designers/The-Dua-Brand.html']);
+    expect(limits[0]).toBe(limits[1]);
+    const stored = mem.prepare("SELECT failed, json_array_length(entries) AS n FROM second_brand WHERE key = 'duabrand'").get();
+    expect(stored).toEqual({ failed: 0, n: 3490 });
+  });
+
   it('never follows a redirect to another host, and treats the front page as "no such brand"', async () => {
     transport.get = async (url) => {
       calls.push(url);
@@ -296,6 +321,27 @@ describe('photo choice for perfumes that already have a cut-out', () => {
     mem.prepare("UPDATE second_link SET photo_tried_at = datetime('now', '-2 days') WHERE id = ?").run(id);
     expect(await second.enrichStep(async (row) => { asked.push(row.id); second.setPhotoChoice(row.id, true); })).toBe('chose');
     expect(second.linked(id)).toMatchObject({ photo: true });
+  });
+
+  it('chooses for a perfume found through the search as soon as it has a photo of the first source, not a day later', async () => {
+    transport.get = async () => ({ status: 404, body: '', redirect: '' });
+    // Found through the search: its cut-out is made from the second photo, the only one, and the
+    // choice is noted as tried with nothing to choose from (as on 5 December 2026: 7 perfumes)
+    const id = catalog.insertFromSearch({ name: 'Leite Cafe', brand: 'Sol de Janeiro', year: 2025, gender: 'unisex' });
+    second.setLink(id, 6482, '/perfume/Sol-de-Janeiro/Leite-Cafe-6482.html');
+    mem.prepare("INSERT INTO image_meta (id, bounds, model, source) VALUES (?, NULL, 'bria+glass3', 'second')").run(id);
+    second.setPhotoChoice(id, null);
+    // Its page at the first source is found when it is opened: the listing brings the first photo
+    expect(catalog.upsertItem({ path: 'Sol_de_Janeiro/leite-cafe', mediaKey: 'e4e4e4', image: 'perfumes/e4/e4e4e4_leite-cafe-sol-de-janeiro_1200.jpg', name: 'Leite Cafe', brand: 'Sol de Janeiro', variant: null, year: 2025, gender: 'unisex', rating: 8, votes: 999999999 })).toBe(id);
+    const asked: number[] = [];
+    expect(await second.enrichStep(async (row) => { asked.push(row.id); second.setPhotoChoice(row.id, false); })).toBe('chose');
+    expect(asked).toEqual([id]);
+    expect(second.linked(id)).toMatchObject({ photo: false });
+    // A photo that comes again later, or a choice already made, changes nothing
+    catalog.upsertItem({ path: 'Sol_de_Janeiro/leite-cafe', mediaKey: 'e4e4e4', image: 'perfumes/e4/e4e4e4_leite-cafe-sol-de-janeiro_1200.jpg', name: 'Leite Cafe', brand: 'Sol de Janeiro', variant: null, year: 2025, gender: 'unisex', rating: 8, votes: 999999999 });
+    expect(mem.prepare('SELECT photo, photo_tried_at IS NOT NULL AS tried FROM second_link WHERE id = ?').get(id)).toEqual({ photo: 0, tried: 1 });
+    // Gone again: with a page now, it would have details due for the other tests' background steps
+    for (const table of ['second_link', 'image_meta', 'catalog']) mem.prepare(`DELETE FROM ${table} WHERE id = ?`).run(id);
   });
 });
 
