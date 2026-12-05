@@ -680,6 +680,35 @@ describe('which photo is cut out', () => {
     expect(secondSource.linked(later)).toMatchObject({ noPhoto: false });
   }, 20000);
 
+  it('chooses for a perfume found through the search once its first photo comes, also when it comes during the download', async () => {
+    const photo = await lone(500);
+    let release!: () => void;
+    const downloading = new Promise<void>((resolve) => { release = resolve; });
+    global.fetch = (async (url: string) => {
+      requested.push(String(url));
+      if (String(url).includes('fimgs.net')) await downloading;
+      return respond(photo, String(url));
+    }) as unknown as typeof fetch;
+    const id = catalog.insertFromSearch({ name: 'Leite Cafe', brand: 'Choice', year: 2025, gender: null });
+    secondSource.setLink(id, 9108, '/perfume/Choice/Leite-Cafe-9108.html');
+    // Its image is asked for: only the second source has a photo of it, and that is downloading
+    const shown = service.image(id, 'small');
+    let passes = 0;
+    while (!requested.includes('https://fimgs.net/mdimg/perfume/o.9108.jpg') && passes < 100) { passes++; await new Promise((r) => setImmediate(r)); }
+    expect(passes).toBeLessThan(100);
+    // Meanwhile it is opened and its page at the first source is found: the first photo comes
+    expect(catalog.upsertItem({ path: 'Choice/leite-cafe', mediaKey: 'c0ffe6', image: 'perfumes/c0/c0ffe6_leite-cafe-choice_1200.jpg', name: 'Leite Cafe', brand: 'Choice', variant: null, year: 2025, gender: null, rating: 8, votes: 999999999 })).toBe(id);
+    release();
+    expect(await shown).toMatchObject({ final: false });
+    // Shown from the second photo for now, with the choice open and not noted as tried: the next
+    // background step makes it, not one a day later (5 December 2026: seven perfumes waited a day)
+    expect(mem.prepare('SELECT photo, photo_tried_at FROM second_link WHERE id = ?').get(id)).toEqual({ photo: null, photo_tried_at: null });
+    mem.prepare("INSERT INTO image_meta (id, bounds, model, source) VALUES (?, NULL, 'bria+glass3', 'second')").run(id);
+    const asked: number[] = [];
+    expect(await secondSource.enrichStep(async (row) => { asked.push(row.id); })).toBe('chose');
+    expect(asked).toEqual([id]);
+  }, 20000);
+
   it('keeps a choice made by hand, also while its photo does not download', async () => {
     serve(await lone(2400), null);
     const id = linkedPerfume('c0ffe4', 9105);

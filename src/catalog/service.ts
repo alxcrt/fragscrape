@@ -1099,7 +1099,9 @@ async function pickPhoto(row: CatalogRow): Promise<Original | null> {
     return a;
   }
   if (!a || !b) {
-    second.setPhotoChoice(row.id, null);
+    // A photo did not download: tried again a day later. A perfume found through the search has
+    // no first photo yet, which is no try: the choice is made once that photo comes
+    if (row.image) second.setPhotoChoice(row.id, null);
     return a ?? (b ? { body: b, source: 'second' } : null);
   }
   const [statsA, statsB] = await Promise.all([photoStats(a.body).catch(() => null), photoStats(b).catch(() => null)]);

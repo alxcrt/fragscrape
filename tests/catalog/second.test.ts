@@ -322,27 +322,6 @@ describe('photo choice for perfumes that already have a cut-out', () => {
     expect(await second.enrichStep(async (row) => { asked.push(row.id); second.setPhotoChoice(row.id, true); })).toBe('chose');
     expect(second.linked(id)).toMatchObject({ photo: true });
   });
-
-  it('chooses for a perfume found through the search as soon as it has a photo of the first source, not a day later', async () => {
-    transport.get = async () => ({ status: 404, body: '', redirect: '' });
-    // Found through the search: its cut-out is made from the second photo, the only one, and the
-    // choice is noted as tried with nothing to choose from (as on 5 December 2026: 7 perfumes)
-    const id = catalog.insertFromSearch({ name: 'Leite Cafe', brand: 'Sol de Janeiro', year: 2025, gender: 'unisex' });
-    second.setLink(id, 6482, '/perfume/Sol-de-Janeiro/Leite-Cafe-6482.html');
-    mem.prepare("INSERT INTO image_meta (id, bounds, model, source) VALUES (?, NULL, 'bria+glass3', 'second')").run(id);
-    second.setPhotoChoice(id, null);
-    // Its page at the first source is found when it is opened: the listing brings the first photo
-    expect(catalog.upsertItem({ path: 'Sol_de_Janeiro/leite-cafe', mediaKey: 'e4e4e4', image: 'perfumes/e4/e4e4e4_leite-cafe-sol-de-janeiro_1200.jpg', name: 'Leite Cafe', brand: 'Sol de Janeiro', variant: null, year: 2025, gender: 'unisex', rating: 8, votes: 999999999 })).toBe(id);
-    const asked: number[] = [];
-    expect(await second.enrichStep(async (row) => { asked.push(row.id); second.setPhotoChoice(row.id, false); })).toBe('chose');
-    expect(asked).toEqual([id]);
-    expect(second.linked(id)).toMatchObject({ photo: false });
-    // A photo that comes again later, or a choice already made, changes nothing
-    catalog.upsertItem({ path: 'Sol_de_Janeiro/leite-cafe', mediaKey: 'e4e4e4', image: 'perfumes/e4/e4e4e4_leite-cafe-sol-de-janeiro_1200.jpg', name: 'Leite Cafe', brand: 'Sol de Janeiro', variant: null, year: 2025, gender: 'unisex', rating: 8, votes: 999999999 });
-    expect(mem.prepare('SELECT photo, photo_tried_at IS NOT NULL AS tried FROM second_link WHERE id = ?').get(id)).toEqual({ photo: 0, tried: 1 });
-    // Gone again: with a page now, it would have details due for the other tests' background steps
-    for (const table of ['second_link', 'image_meta', 'catalog']) mem.prepare(`DELETE FROM ${table} WHERE id = ?`).run(id);
-  });
 });
 
 describe('photo choices made by hand', () => {
