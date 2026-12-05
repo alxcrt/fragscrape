@@ -127,6 +127,51 @@ describe('GET /api/perfumes?ids=', () => {
     expect(firstPages()).toEqual([]);
   });
 
+  it('reads ahead at most three perfumes at a time, however many calls overlap', async () => {
+    let open!: () => void;
+    const gate = new Promise<void>((resolve) => { open = resolve; });
+    transport.get = async (url: string) => {
+      asked.push(url);
+      if (url.includes('/Perfumes/')) await gate;
+      return { status: 404, body: '', redirect: '' };
+    };
+    const unread = Array.from({ length: 9 }, () => perfume());
+    // Three calls while the first readings are still under way
+    for (let i = 0; i < 9; i += 3) await get(`/api/perfumes?ids=${unread.slice(i, i + 3).join(',')}&include=notes`);
+    open();
+    await service.detailsIdle();
+    expect(firstPages()).toEqual(unread.slice(0, 3).map((id) => perfumeUrl(catalog.getById(id)!.path!)));
+  });
+
+  it('reads a perfume the budget held back at the next call, not a quarter of an hour later', async () => {
+    const id = perfume();
+    // The first source's background share of the minute is used up
+    const used = mem.prepare('INSERT INTO upstream_requests (source, at) VALUES (?, ?)');
+    for (let i = 0; i < 6; i++) used.run('first', Math.floor(Date.now() / 1000) - 5);
+    expect(await get(`/api/perfumes?ids=${id}&include=notes`)).toMatchObject({ body: { incomplete: true } });
+    await service.detailsIdle();
+    expect(firstPages()).toEqual([]);
+    mem.prepare('DELETE FROM upstream_requests').run();
+    await get(`/api/perfumes?ids=${id}&include=notes`);
+    await service.detailsIdle();
+    expect(firstPages()).toEqual([perfumeUrl(catalog.getById(id)!.path!)]);
+  });
+
+  it('reads only the source a perfume\'s notes wait for: not the second source\'s stored details again', async () => {
+    const id = perfume();
+    mem.prepare("INSERT INTO second_link (id, sid, path, photo, checked_at) VALUES (?, 5003, '/perfume/Batch/Three-5003.html', 0, datetime('now'))").run(id);
+    // The second source's details are stored, old enough to be refreshed by a full answer
+    mem.prepare("INSERT INTO second_detail (id, data, fetched_at) VALUES (?, ?, datetime('now', '-40 days'))")
+      .run(id, JSON.stringify({ accords: [], perfumers: [], notes: { top: ['Lime'], heart: [], base: [] } }));
+    await get(`/api/perfumes?ids=${id}&include=notes`);
+    await service.detailsIdle();
+    // A request to the second source would come within a few turns of the event loop: give it many
+    let passes = 0;
+    while (passes < 50 && !asked.some((url) => url.includes('/perfume/Batch/'))) { passes++; await new Promise((resolve) => setImmediate(resolve)); }
+    expect(passes).toBe(50);
+    expect(asked).toEqual([perfumeUrl(catalog.getById(id)!.path!)]);
+  });
+
   it('settles a perfume the first source has no page for once the second source has been asked', async () => {
     // Known from a search only, not at the first source: no notes at all, and none to wait for
     const none = catalog.insertFromSearch({ name: 'Nowhere', brand: 'Batch', year: 2024, gender: null });
