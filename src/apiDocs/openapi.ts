@@ -29,6 +29,26 @@ const errors = {
 };
 
 const item = { $ref: '#/components/schemas/Perfume' };
+/** A perfume's notes, from the top of the pyramid to its base */
+const notes = {
+  type: 'object',
+  properties: {
+    top: { type: 'array', items: { type: 'string' }, example: ['Saffron', 'Bitter almond'] },
+    heart: { type: 'array', items: { type: 'string' }, example: ['Jasmine'] },
+    base: { type: 'array', items: { type: 'string' }, example: ['Ambergris', 'Cedarwood', 'Musk'] },
+    other: { type: 'array', items: { type: 'string' }, description: 'Notes known without a level; present only when no pyramid is known' },
+  },
+};
+/** A record of a batch answer (`GET /api/perfumes?ids=`) */
+const batchItem = {
+  allOf: [item, {
+    type: 'object',
+    properties: {
+      notes: { ...notes, description: 'With `include=notes`: the notes the perfume\'s own answer (`GET /api/perfumes/{id}`) gives. Absent without `notesPending` when the sources list none' },
+      notesPending: { type: 'boolean', description: 'With `include=notes`, present (true) only while the perfume\'s details are still to be read: "no notes yet", not "no notes"' },
+    },
+  }],
+};
 /** Beside `data` on a prices answer that is not final yet */
 const notYet = {
   incomplete: { type: 'boolean', description: 'Present (true) only when the answer is not final: prices are still to be read, so a missing estimate is not "no price", and an estimate that is there may be the other market\'s for now' },
@@ -137,9 +157,18 @@ export const openapiSpec = {
       get: {
         tags: ['Perfumes'],
         summary: 'Several perfumes at once',
-        description: 'Basic records with image state for up to 50 ids, in the order given; unknown ids are left out. Cheap way to check pending images.',
-        parameters: [{ name: 'ids', in: 'query', required: true, schema: { type: 'string', example: '1,2,3' }, description: 'Comma-separated ids (up to 50)' }],
-        responses: { 200: ok({ type: 'array', items: item }), ...errors },
+        description: 'Basic records with image state for up to 50 ids, in the order given; unknown ids are left out. Cheap way to check pending images. With `include=notes`, each perfume also has its notes, the same as its own answer gives, read from what is stored: the answer never waits for a source. A perfume whose details are still to be read has `notesPending: true` and no notes; a few of those are read in the background with each call, and `incomplete` with `retryAfter` says to send the same request again.',
+        parameters: [
+          { name: 'ids', in: 'query', required: true, schema: { type: 'string', example: '1,2,3' }, description: 'Comma-separated ids (up to 50)' },
+          { name: 'include', in: 'query', schema: { type: 'string', enum: ['notes'] }, description: 'What to add to each record: `notes`' },
+        ],
+        responses: {
+          200: ok({ type: 'array', items: batchItem }, 'Success', {
+            incomplete: { type: 'boolean', description: 'With `include=notes`, present (true) only when some perfume\'s notes are still to be read (`notesPending`)' },
+            retryAfter: { type: 'integer', description: 'With `incomplete`: seconds after which the same request is worth sending again', example: 60 },
+          }),
+          ...errors,
+        },
       },
     },
     '/api/perfumes/{id}': {
@@ -434,15 +463,7 @@ export const openapiSpec = {
               imageTrimmedXl: { type: 'string', example: 'https://fragrance.alexcretu.com/images/42.webp?fit=trim&size=xl&v=7&t=1795830000', description: 'The bottle alone, up to 1440 px (never upscaled beyond the source)' },
               description: { type: 'string' },
               perfumer: { type: 'string', example: 'Francis Kurkdjian' },
-              notes: {
-                type: 'object',
-                properties: {
-                  top: { type: 'array', items: { type: 'string' }, example: ['Saffron', 'Bitter almond'] },
-                  heart: { type: 'array', items: { type: 'string' }, example: ['Jasmine'] },
-                  base: { type: 'array', items: { type: 'string' }, example: ['Ambergris', 'Cedarwood', 'Musk'] },
-                  other: { type: 'array', items: { type: 'string' }, description: 'Notes known without a level; present only when no pyramid is known' },
-                },
-              },
+              notes,
               accords: { type: 'array', items: { type: 'string' }, example: ['Sweet', 'Woody', 'Spicy'] },
               longevity: { type: 'number', description: '0-10' },
               sillage: { type: 'number', description: '0-10' },

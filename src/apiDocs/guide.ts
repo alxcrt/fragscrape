@@ -2,7 +2,7 @@
  * Integration guide shown at the top of /docs (Markdown) and mirrored in the README.
  */
 /** Bumped on every API change; the major number only for breaking changes. */
-export const API_VERSION = '2.11.7';
+export const API_VERSION = '2.12.0';
 
 export const integrationGuide = `
 ## Integration guide
@@ -43,6 +43,13 @@ results to the browser. Never ship the API key in client-side code. Images under
   everyone who voted (\`votes\` is the total). The second check is added in the
   background, so a perfume opened for the first time can gain notes, accords or votes
   on a later call. Refresh details you store from time to time (e.g. weekly).
+- **Notes for a whole list in one call**: \`GET /api/perfumes?ids=…&include=notes\` (up to 50)
+  gives each perfume its notes, the same as \`GET /api/perfumes/{id}\` gives, from what is
+  stored, at once. A perfume whose details have not been read yet has \`notesPending: true\`
+  and no notes ("no notes yet", not "no notes"); a few are read in the background with
+  each call, and the answer then carries \`incomplete: true\` with \`retryAfter\` (60 s): send
+  the same request again then. Use it instead of one details call per perfume whenever many
+  perfumes' notes are needed at once.
 - A perfume only one source knows is a result like any other, with fewer fields: no
   \`rating\` in lists until it has been opened, and its details can lack \`description\`,
   \`similar\` and the detailed ratings. Treat every field except \`id\`, \`name\`, \`brand\`
@@ -261,6 +268,7 @@ Changes only **add** fields or endpoints; existing ones keep working, so apps do
 need updating for each release. A breaking change would bump the major version
 (\`info.version\` here, \`apiVersion\` in \`/health\`) and be announced.
 
+- **2.12.0**: \`GET /api/perfumes?ids=…&include=notes\` adds each perfume's notes to the batch answer, the same notes its own answer gives, from what is stored; a perfume whose details are still to be read has \`notesPending: true\`, and the answer \`incomplete\` with \`retryAfter\`. Without \`include\` the answer is unchanged.
 - **2.11.7**: perfumes of the five largest houses (The Dua Brand, Avon, Zara, Victoria's Secret, Bath & Body Works) are now matched with the second source, which confirms and fills their notes, accords and votes and offers a second photo: each house's listing had been too large to read. A perfume first found by search has its photo chosen (and its cut-out made again, if the other photo wins) as soon as its page is found, not a day later. Answers keep their shape.
 - **2.11.6**: a perfume opened while its page is already being read (opened on two screens at once, or warmed by a scan or search and then opened) waits for that one reading instead of asking the source a second time. Answers are unchanged.
 - **2.11.5**: a snippet price is not read with a size that opens a new section after it (a size list cut short).

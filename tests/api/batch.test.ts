@@ -1,0 +1,153 @@
+import Database from 'better-sqlite3';
+import http from 'http';
+import type { AddressInfo } from 'net';
+import express from 'express';
+
+const mem = new Database(':memory:');
+/** First-source details stored for a perfume page, by its address: the only ones that count as read */
+const stored = new Map<string, unknown>();
+jest.mock('../../src/database/database', () => ({
+  __esModule: true,
+  default: {
+    getDb: () => mem,
+    getPerfumeByUrlAnyAge: (url: string) => (stored.has(url) ? { ageSeconds: 0, perfume: stored.get(url) } : null),
+    savePerfume: () => undefined,
+  },
+}));
+jest.mock('../../src/catalog/imageWorkerClient', () => ({ matteInWorker: async () => null, sealInWorker: async () => null, stopImageWorker: () => undefined }));
+
+import * as catalog from '../../src/catalog/catalog';
+import * as service from '../../src/catalog/service';
+import * as secondSource from '../../src/catalog/second';
+import { perfumeUrl } from '../../src/catalog/source';
+import { transport } from '../../src/catalog/upstream';
+import { errorHandler } from '../../src/api/middleware/errorHandler';
+import router from '../../src/api/routes/simple';
+import type { ApiResponse } from '../../src/types';
+
+let server: http.Server;
+let base: string;
+/** Pages asked of the sources (none answers: a reading read ahead finds nothing) */
+let asked: string[];
+const realGet = transport.get;
+
+type Batch = Omit<ApiResponse<unknown>, 'data'> & { data: service.BatchItem[] };
+const get = async (path: string) => { const res = await fetch(`${base}${path}`); return { status: res.status, body: await res.json() as Batch }; };
+const firstPages = () => asked.filter((url) => url.includes('/Perfumes/'));
+
+let n = 0;
+/** A perfume with a first-source page; `notes` stores its details as read */
+const perfume = (notes?: { top: string[]; heart: string[]; base: string[] }) => {
+  n++;
+  const path = `Batch/perfume-${n}`;
+  const id = catalog.upsertItem({ path, name: `Perfume ${n}`, brand: 'Batch', mediaKey: null, image: null, variant: null, year: 2020, gender: null, rating: null, votes: null });
+  if (notes) stored.set(perfumeUrl(path), { name: `Perfume ${n}`, brand: 'Batch', url: perfumeUrl(path), notes });
+  return id;
+};
+
+beforeAll(async () => {
+  catalog.initCatalog();
+  server = express().use(express.json()).use('/api', router).use(errorHandler).listen(0);
+  await new Promise((resolve) => server.once('listening', resolve));
+  base = `http://127.0.0.1:${(server.address() as AddressInfo).port}`;
+  transport.noGap = true;
+});
+afterAll(async () => {
+  transport.get = realGet;
+  transport.noGap = false;
+  await new Promise((resolve) => server.close(resolve));
+});
+beforeEach(() => {
+  asked = [];
+  service.forgetReadAhead();
+  for (const table of ['upstream_requests', 'upstream_state']) mem.prepare(`DELETE FROM ${table}`).run();
+  transport.get = async (url: string) => { asked.push(url); return { status: 404, body: '', redirect: '' }; };
+});
+
+describe('GET /api/perfumes?ids=', () => {
+  it('answers as before without include: no notes, nothing pending, nothing read', async () => {
+    const a = perfume({ top: ['Bergamot'], heart: ['Rose'], base: ['Musk'] });
+    const b = perfume();
+    const res = await get(`/api/perfumes?ids=${b},${a}`);
+    expect(res.status).toBe(200);
+    expect(res.body.data.map((item) => item.id)).toEqual([b, a]);
+    for (const item of res.body.data) {
+      expect(item).not.toHaveProperty('notes');
+      expect(item).not.toHaveProperty('notesPending');
+    }
+    expect(res.body.incomplete).toBeUndefined();
+    expect(asked).toEqual([]);
+  });
+
+  it('with include=notes gives each perfume the notes its own answer gives, from both sources\' stored details', async () => {
+    const id = perfume({ top: ['Bergamot', 'Pink Pepper'], heart: ['Rose'], base: ['Musk'] });
+    // The second source's details, read earlier: they confirm and add to the first's
+    mem.prepare("INSERT INTO second_link (id, sid, path, photo, checked_at) VALUES (?, 5001, '/perfume/Batch/One-5001.html', 0, datetime('now'))").run(id);
+    mem.prepare("INSERT INTO second_detail (id, data, fetched_at) VALUES (?, ?, datetime('now'))")
+      .run(id, JSON.stringify({ accords: [], perfumers: [], notes: { top: ['Bergamot'], heart: ['Rose', 'Jasmine'], base: ['Musk', 'Amber'] } }));
+    catalog.setSimilar(id, []);
+    const res = await get(`/api/perfumes?ids=${id}&include=notes`);
+    expect(res.status).toBe(200);
+    const single = await fetch(`${base}/api/perfumes/${id}`).then((r) => r.json()) as { data: { notes?: unknown } };
+    expect(single.data.notes).toBeDefined();
+    expect(res.body.data[0].notes).toEqual(single.data.notes);
+    expect(res.body.data[0].notes!.heart).toEqual(expect.arrayContaining(['Rose', 'Jasmine']));
+    expect(res.body.data[0]).not.toHaveProperty('notesPending');
+    expect(res.body.incomplete).toBeUndefined();
+    expect(firstPages()).toEqual([]);
+  });
+
+  it('says which perfumes\' notes are still to be read, reads a few of them ahead, and the same one not again soon', async () => {
+    const known = perfume({ top: ['Lemon'], heart: [], base: ['Vetiver'] });
+    const unread = [perfume(), perfume(), perfume(), perfume(), perfume()];
+    const ids = [known, ...unread].join(',');
+    const first = await get(`/api/perfumes?ids=${ids}&include=notes`);
+    expect(first.status).toBe(200);
+    expect(first.body.incomplete).toBe(true);
+    expect(first.body.retryAfter).toBe(60);
+    expect(first.body.data[0]).toMatchObject({ id: known, notes: { top: ['Lemon'], base: ['Vetiver'] } });
+    expect(first.body.data[0]).not.toHaveProperty('notesPending');
+    for (const item of first.body.data.slice(1)) {
+      expect(item).toMatchObject({ notesPending: true });
+      expect(item).not.toHaveProperty('notes');
+    }
+    // The answer waited for nothing; three readings went to the background, in the order given
+    await service.detailsIdle();
+    const readFirst = firstPages();
+    expect(readFirst).toHaveLength(3);
+    expect(readFirst).toEqual(unread.slice(0, 3).map((id) => perfumeUrl(catalog.getById(id)!.path!)));
+    // Asked again: the other two are read ahead; the first three not again within a quarter of an hour
+    asked = [];
+    await get(`/api/perfumes?ids=${ids}&include=notes`);
+    await service.detailsIdle();
+    expect(firstPages()).toEqual(unread.slice(3).map((id) => perfumeUrl(catalog.getById(id)!.path!)));
+    asked = [];
+    await get(`/api/perfumes?ids=${ids}&include=notes`);
+    await service.detailsIdle();
+    expect(firstPages()).toEqual([]);
+  });
+
+  it('settles a perfume the first source has no page for once the second source has been asked', async () => {
+    // Known from a search only, not at the first source: no notes at all, and none to wait for
+    const none = catalog.insertFromSearch({ name: 'Nowhere', brand: 'Batch', year: 2024, gender: null });
+    catalog.markMissingAtFirst(none);
+    mem.prepare("INSERT INTO second_link (id, sid, path, checked_at) VALUES (?, NULL, NULL, datetime('now'))").run(none);
+    // ...or with the second source's notes as the whole answer
+    const onlySecond = catalog.insertFromSearch({ name: 'Second Only', brand: 'Batch', year: 2024, gender: null });
+    catalog.markMissingAtFirst(onlySecond);
+    secondSource.setLink(onlySecond, 5002, '/perfume/Batch/Second-Only-5002.html');
+    mem.prepare("INSERT INTO second_detail (id, data, fetched_at) VALUES (?, ?, datetime('now'))")
+      .run(onlySecond, JSON.stringify({ accords: [], perfumers: [], flatNotes: ['Fig', 'Cedar'] }));
+    const res = await get(`/api/perfumes?ids=${none},${onlySecond}&include=notes`);
+    expect(res.body.incomplete).toBeUndefined();
+    expect(res.body.data[0]).not.toHaveProperty('notes');
+    expect(res.body.data[0]).not.toHaveProperty('notesPending');
+    expect(res.body.data[1].notes).toEqual({ top: [], heart: [], base: [], other: ['Fig', 'Cedar'] });
+  });
+
+  it('refuses what it cannot include, naming the field', async () => {
+    const res = await get(`/api/perfumes?ids=1&include=notes,prices`);
+    expect(res.status).toBe(400);
+    expect(JSON.stringify(res.body)).toContain('include');
+  });
+});
