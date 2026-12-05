@@ -96,6 +96,26 @@ describe('a page request', () => {
     }
   });
 
+  it('takes a page up to the size the request allows, counted unpacked, and says when one is larger', async () => {
+    const MB = 1024 * 1024;
+    answered('page', '200 000 ');
+    await transport.get('https://source.example/a');
+    await transport.get('https://source.example/a', { maxBytes: 48 * MB });
+    const [usual, large] = execFile.mock.calls as Array<[string, string[], { maxBuffer: number }]>;
+    expect(usual[1][usual[1].indexOf('--max-filesize') + 1]).toBe(String(6 * MB));
+    // curl counts the packed bytes that arrive; the page it writes out is held to the limit by the buffer
+    expect(usual[2].maxBuffer).toBeGreaterThanOrEqual(6 * MB);
+    expect(usual[2].maxBuffer).toBeLessThan(7 * MB);
+    expect(large[1][large[1].indexOf('--max-filesize') + 1]).toBe(String(48 * MB));
+    expect(large[2].maxBuffer).toBeGreaterThanOrEqual(48 * MB);
+    expect(large[2].maxBuffer).toBeLessThan(49 * MB);
+    // Node stops curl when the page outgrows the buffer: curl itself says nothing, and the page is cut off
+    execFile.mockImplementation((_cmd: string, _args: string[], _options: unknown, done: Done) =>
+      done(Object.assign(new Error('stdout maxBuffer length exceeded'), { code: 'ERR_CHILD_PROCESS_STDIO_MAXBUFFER' }), '<html>\n<div class="card">', ''));
+    await expect(transport.get('https://source.example/a', { maxBytes: 48 * MB })).rejects.toThrow('request failed: the page is larger than 48 MB');
+    await expect(transport.get('https://source.example/a')).rejects.toThrow('request failed: the page is larger than 6 MB');
+  });
+
   it('marks its last line with a word made for the one request', async () => {
     answered('page', '200 000 ');
     await transport.get('https://source.example/a');

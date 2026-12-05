@@ -361,6 +361,7 @@ Changes only **add** fields or endpoints; existing ones keep working, so apps do
 need updating for each release. A breaking change would bump the major version
 (`info.version` here, `apiVersion` in `/health`) and be announced.
 
+- **2.11.7**: perfumes of the five largest houses (The Dua Brand, Avon, Zara, Victoria's Secret, Bath & Body Works) are now matched with the second source, which confirms and fills their notes, accords and votes and offers a second photo: each house's listing had been too large to read. A perfume first found by search has its photo chosen (and its cut-out made again, if the other photo wins) as soon as its page is found, not a day later. Answers keep their shape.
 - **2.11.6**: a perfume opened while its page is already being read (opened on two screens at once, or warmed by a scan or search and then opened) waits for that one reading instead of asking the source a second time. Answers are unchanged.
 - **2.11.5**: a snippet price is not read with a size that opens a new section after it (a size list cut short).
 - **2.11.4**: snippet prices are read more strictly: a "from" price or a free-delivery threshold is no bottle's price, and a price followed by a list of sizes (the page's selected size, which the text does not name) is not read.

@@ -205,6 +205,31 @@ describe('fetching through the budgeted queue', () => {
     expect(calls).toHaveLength(3);
   });
 
+  it('reads the listing of a house as large as the largest one, through a redirect', async () => {
+    // The Dua Brand, 5 December 2026: 3,490 perfumes on one 21.8 MB page, each in a card of about
+    // 6 KB and linked twice (grid and list). Its listing had failed every day at the 6 MB a page may have
+    const card = (n: number) => `<a href="/perfume/The-Dua-Brand/Scent-${n}-${200000 + n}.html" title="The Dua Brand Scent ${n} unisex 2024">`
+      + `<div class="tw-gridlist-card-base">${'<source type="image/avif" srcset="https://fimgs.net/mdimg/perfume-thumbs/dark-270x270.1.avif 1x">'.repeat(60)}</div></a>`
+      + `<a href="/perfume/The-Dua-Brand/Scent-${n}-${200000 + n}.html" title="The Dua Brand Scent ${n} unisex 2024">Scent ${n}</a>`;
+    const page = Array.from({ length: 3490 }, (_, i) => card(i + 1)).join('\n');
+    expect(Buffer.byteLength(page)).toBeGreaterThan(20 * 1024 * 1024);
+    const limits: Array<number | undefined> = [];
+    transport.get = async (url, request) => {
+      calls.push(url);
+      limits.push(request?.maxBytes);
+      if (url.endsWith('/designers/Dua-Brand.html')) return { status: 301, body: '', redirect: '/designers/The-Dua-Brand.html' };
+      // As curl does: a page larger than the request takes (6 MB unless it says more) is a failure
+      if (Buffer.byteLength(page) > (request?.maxBytes ?? 6 * 1024 * 1024)) throw new Error('request failed: the page is larger than the request takes');
+      return { status: 200, body: page, redirect: '' };
+    };
+    const id = item('The_Dua_Brand/scent-3490', 'Scent 3490', 'Dua Brand');
+    expect(await second.link(catalog.getById(id)!, 'background')).toMatchObject({ sid: 203490 });
+    expect(calls.map((u) => new URL(u).pathname)).toEqual(['/designers/Dua-Brand.html', '/designers/The-Dua-Brand.html']);
+    expect(limits[0]).toBe(limits[1]);
+    const stored = mem.prepare("SELECT failed, json_array_length(entries) AS n FROM second_brand WHERE key = 'duabrand'").get();
+    expect(stored).toEqual({ failed: 0, n: 3490 });
+  });
+
   it('never follows a redirect to another host, and treats the front page as "no such brand"', async () => {
     transport.get = async (url) => {
       calls.push(url);
