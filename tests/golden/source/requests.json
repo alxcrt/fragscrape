@@ -1,0 +1,6578 @@
+[
+ {
+  "input": {
+   "fn": "searchSource",
+   "query": "aventus"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&order=&filter=aventus"
+ },
+ {
+  "input": {
+   "fn": "searchSource",
+   "query": "creed aventus"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&order=&filter=creed%20aventus"
+ },
+ {
+  "input": {
+   "fn": "searchSource",
+   "query": ""
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&order=&filter="
+ },
+ {
+  "input": {
+   "fn": "searchSource",
+   "query": " "
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&order=&filter=%20"
+ },
+ {
+  "input": {
+   "fn": "searchSource",
+   "query": "tom ford oud wood"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&order=&filter=tom%20ford%20oud%20wood"
+ },
+ {
+  "input": {
+   "fn": "searchSource",
+   "query": "chanel n°5"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&order=&filter=chanel%20n%C2%B05"
+ },
+ {
+  "input": {
+   "fn": "searchSource",
+   "query": "l'artisan parfumeur"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&order=&filter=l'artisan%20parfumeur"
+ },
+ {
+  "input": {
+   "fn": "searchSource",
+   "query": "dolce & gabbana"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&order=&filter=dolce%20%26%20gabbana"
+ },
+ {
+  "input": {
+   "fn": "searchSource",
+   "query": "a+b=c"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&order=&filter=a%2Bb%3Dc"
+ },
+ {
+  "input": {
+   "fn": "searchSource",
+   "query": "50% off?"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&order=&filter=50%25%20off%3F"
+ },
+ {
+  "input": {
+   "fn": "searchSource",
+   "query": "x/y#z"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&order=&filter=x%2Fy%23z"
+ },
+ {
+  "input": {
+   "fn": "searchSource",
+   "query": "é ü ñ ß"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&order=&filter=%C3%A9%20%C3%BC%20%C3%B1%20%C3%9F"
+ },
+ {
+  "input": {
+   "fn": "searchSource",
+   "query": "香水"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&order=&filter=%E9%A6%99%E6%B0%B4"
+ },
+ {
+  "input": {
+   "fn": "searchSource",
+   "query": "🧴"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&order=&filter=%F0%9F%A7%B4"
+ },
+ {
+  "input": {
+   "fn": "searchSource",
+   "query": "!'()*"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&order=&filter=!'()*"
+ },
+ {
+  "input": {
+   "fn": "searchSource",
+   "query": "-_.~"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&order=&filter=-_.~"
+ },
+ {
+  "input": {
+   "fn": "searchSource",
+   "query": ";,/?:@&=+$"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&order=&filter=%3B%2C%2F%3F%3A%40%26%3D%2B%24"
+ },
+ {
+  "input": {
+   "fn": "searchSource",
+   "query": "tab\there"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&order=&filter=tab%09here"
+ },
+ {
+  "input": {
+   "fn": "searchSource",
+   "query": "line\nbreak"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&order=&filter=line%0Abreak"
+ },
+ {
+  "input": {
+   "fn": "searchSource",
+   "query": "\"quoted\""
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&order=&filter=%22quoted%22"
+ },
+ {
+  "input": {
+   "fn": "searchSource",
+   "query": "<b>"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&order=&filter=%3Cb%3E"
+ },
+ {
+  "input": {
+   "fn": "searchSource",
+   "query": " "
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&order=&filter=%C2%A0"
+ },
+ {
+  "input": {
+   "fn": "searchSource",
+   "query": "İstanbul"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&order=&filter=%C4%B0stanbul"
+ },
+ {
+  "input": {
+   "fn": "searchSource",
+   "query": "a%20b"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&order=&filter=a%2520b"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "mens",
+   "page": 0,
+   "production": "all",
+   "edition": "all"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&g_m=1&o=nr_desc"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "mens",
+   "page": 1,
+   "production": "all",
+   "edition": "all"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&g_m=1&o=nr_desc"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "mens",
+   "page": 2,
+   "production": "all",
+   "edition": "all"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&g_m=1&o=nr_desc&current_page=2"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "mens",
+   "page": 17,
+   "production": "all",
+   "edition": "all"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&g_m=1&o=nr_desc&current_page=17"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "mens",
+   "page": 0,
+   "production": "all",
+   "edition": "regular"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&g_m=1&e_0=1&o=nr_desc"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "mens",
+   "page": 1,
+   "production": "all",
+   "edition": "regular"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&g_m=1&e_0=1&o=nr_desc"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "mens",
+   "page": 2,
+   "production": "all",
+   "edition": "regular"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&g_m=1&e_0=1&o=nr_desc&current_page=2"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "mens",
+   "page": 17,
+   "production": "all",
+   "edition": "regular"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&g_m=1&e_0=1&o=nr_desc&current_page=17"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "mens",
+   "page": 0,
+   "production": "all",
+   "edition": "limited"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&g_m=1&e_1=1&o=nr_desc"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "mens",
+   "page": 1,
+   "production": "all",
+   "edition": "limited"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&g_m=1&e_1=1&o=nr_desc"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "mens",
+   "page": 2,
+   "production": "all",
+   "edition": "limited"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&g_m=1&e_1=1&o=nr_desc&current_page=2"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "mens",
+   "page": 17,
+   "production": "all",
+   "edition": "limited"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&g_m=1&e_1=1&o=nr_desc&current_page=17"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "mens",
+   "page": 0,
+   "production": "all",
+   "edition": "collectors"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&g_m=1&e_2=1&o=nr_desc"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "mens",
+   "page": 1,
+   "production": "all",
+   "edition": "collectors"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&g_m=1&e_2=1&o=nr_desc"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "mens",
+   "page": 2,
+   "production": "all",
+   "edition": "collectors"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&g_m=1&e_2=1&o=nr_desc&current_page=2"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "mens",
+   "page": 17,
+   "production": "all",
+   "edition": "collectors"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&g_m=1&e_2=1&o=nr_desc&current_page=17"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "mens",
+   "page": 0,
+   "production": "all",
+   "edition": "other"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&g_m=1&o=nr_desc"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "mens",
+   "page": 1,
+   "production": "all",
+   "edition": "other"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&g_m=1&o=nr_desc"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "mens",
+   "page": 2,
+   "production": "all",
+   "edition": "other"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&g_m=1&o=nr_desc&current_page=2"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "mens",
+   "page": 17,
+   "production": "all",
+   "edition": "other"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&g_m=1&o=nr_desc&current_page=17"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "mens",
+   "page": 0,
+   "production": "in-production",
+   "edition": "all"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&g_m=1&s_0=1&o=nr_desc"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "mens",
+   "page": 1,
+   "production": "in-production",
+   "edition": "all"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&g_m=1&s_0=1&o=nr_desc"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "mens",
+   "page": 2,
+   "production": "in-production",
+   "edition": "all"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&g_m=1&s_0=1&o=nr_desc&current_page=2"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "mens",
+   "page": 17,
+   "production": "in-production",
+   "edition": "all"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&g_m=1&s_0=1&o=nr_desc&current_page=17"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "mens",
+   "page": 0,
+   "production": "in-production",
+   "edition": "regular"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&g_m=1&s_0=1&e_0=1&o=nr_desc"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "mens",
+   "page": 1,
+   "production": "in-production",
+   "edition": "regular"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&g_m=1&s_0=1&e_0=1&o=nr_desc"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "mens",
+   "page": 2,
+   "production": "in-production",
+   "edition": "regular"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&g_m=1&s_0=1&e_0=1&o=nr_desc&current_page=2"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "mens",
+   "page": 17,
+   "production": "in-production",
+   "edition": "regular"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&g_m=1&s_0=1&e_0=1&o=nr_desc&current_page=17"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "mens",
+   "page": 0,
+   "production": "in-production",
+   "edition": "limited"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&g_m=1&s_0=1&e_1=1&o=nr_desc"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "mens",
+   "page": 1,
+   "production": "in-production",
+   "edition": "limited"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&g_m=1&s_0=1&e_1=1&o=nr_desc"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "mens",
+   "page": 2,
+   "production": "in-production",
+   "edition": "limited"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&g_m=1&s_0=1&e_1=1&o=nr_desc&current_page=2"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "mens",
+   "page": 17,
+   "production": "in-production",
+   "edition": "limited"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&g_m=1&s_0=1&e_1=1&o=nr_desc&current_page=17"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "mens",
+   "page": 0,
+   "production": "in-production",
+   "edition": "collectors"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&g_m=1&s_0=1&e_2=1&o=nr_desc"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "mens",
+   "page": 1,
+   "production": "in-production",
+   "edition": "collectors"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&g_m=1&s_0=1&e_2=1&o=nr_desc"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "mens",
+   "page": 2,
+   "production": "in-production",
+   "edition": "collectors"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&g_m=1&s_0=1&e_2=1&o=nr_desc&current_page=2"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "mens",
+   "page": 17,
+   "production": "in-production",
+   "edition": "collectors"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&g_m=1&s_0=1&e_2=1&o=nr_desc&current_page=17"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "mens",
+   "page": 0,
+   "production": "in-production",
+   "edition": "other"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&g_m=1&s_0=1&o=nr_desc"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "mens",
+   "page": 1,
+   "production": "in-production",
+   "edition": "other"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&g_m=1&s_0=1&o=nr_desc"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "mens",
+   "page": 2,
+   "production": "in-production",
+   "edition": "other"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&g_m=1&s_0=1&o=nr_desc&current_page=2"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "mens",
+   "page": 17,
+   "production": "in-production",
+   "edition": "other"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&g_m=1&s_0=1&o=nr_desc&current_page=17"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "mens",
+   "page": 0,
+   "production": "discontinued",
+   "edition": "all"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&g_m=1&s_1=1&o=nr_desc"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "mens",
+   "page": 1,
+   "production": "discontinued",
+   "edition": "all"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&g_m=1&s_1=1&o=nr_desc"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "mens",
+   "page": 2,
+   "production": "discontinued",
+   "edition": "all"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&g_m=1&s_1=1&o=nr_desc&current_page=2"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "mens",
+   "page": 17,
+   "production": "discontinued",
+   "edition": "all"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&g_m=1&s_1=1&o=nr_desc&current_page=17"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "mens",
+   "page": 0,
+   "production": "discontinued",
+   "edition": "regular"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&g_m=1&s_1=1&e_0=1&o=nr_desc"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "mens",
+   "page": 1,
+   "production": "discontinued",
+   "edition": "regular"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&g_m=1&s_1=1&e_0=1&o=nr_desc"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "mens",
+   "page": 2,
+   "production": "discontinued",
+   "edition": "regular"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&g_m=1&s_1=1&e_0=1&o=nr_desc&current_page=2"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "mens",
+   "page": 17,
+   "production": "discontinued",
+   "edition": "regular"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&g_m=1&s_1=1&e_0=1&o=nr_desc&current_page=17"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "mens",
+   "page": 0,
+   "production": "discontinued",
+   "edition": "limited"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&g_m=1&s_1=1&e_1=1&o=nr_desc"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "mens",
+   "page": 1,
+   "production": "discontinued",
+   "edition": "limited"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&g_m=1&s_1=1&e_1=1&o=nr_desc"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "mens",
+   "page": 2,
+   "production": "discontinued",
+   "edition": "limited"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&g_m=1&s_1=1&e_1=1&o=nr_desc&current_page=2"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "mens",
+   "page": 17,
+   "production": "discontinued",
+   "edition": "limited"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&g_m=1&s_1=1&e_1=1&o=nr_desc&current_page=17"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "mens",
+   "page": 0,
+   "production": "discontinued",
+   "edition": "collectors"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&g_m=1&s_1=1&e_2=1&o=nr_desc"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "mens",
+   "page": 1,
+   "production": "discontinued",
+   "edition": "collectors"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&g_m=1&s_1=1&e_2=1&o=nr_desc"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "mens",
+   "page": 2,
+   "production": "discontinued",
+   "edition": "collectors"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&g_m=1&s_1=1&e_2=1&o=nr_desc&current_page=2"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "mens",
+   "page": 17,
+   "production": "discontinued",
+   "edition": "collectors"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&g_m=1&s_1=1&e_2=1&o=nr_desc&current_page=17"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "mens",
+   "page": 0,
+   "production": "discontinued",
+   "edition": "other"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&g_m=1&s_1=1&o=nr_desc"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "mens",
+   "page": 1,
+   "production": "discontinued",
+   "edition": "other"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&g_m=1&s_1=1&o=nr_desc"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "mens",
+   "page": 2,
+   "production": "discontinued",
+   "edition": "other"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&g_m=1&s_1=1&o=nr_desc&current_page=2"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "mens",
+   "page": 17,
+   "production": "discontinued",
+   "edition": "other"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&g_m=1&s_1=1&o=nr_desc&current_page=17"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "mens",
+   "page": 0,
+   "production": "other",
+   "edition": "all"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&g_m=1&o=nr_desc"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "mens",
+   "page": 1,
+   "production": "other",
+   "edition": "all"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&g_m=1&o=nr_desc"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "mens",
+   "page": 2,
+   "production": "other",
+   "edition": "all"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&g_m=1&o=nr_desc&current_page=2"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "mens",
+   "page": 17,
+   "production": "other",
+   "edition": "all"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&g_m=1&o=nr_desc&current_page=17"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "mens",
+   "page": 0,
+   "production": "other",
+   "edition": "regular"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&g_m=1&e_0=1&o=nr_desc"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "mens",
+   "page": 1,
+   "production": "other",
+   "edition": "regular"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&g_m=1&e_0=1&o=nr_desc"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "mens",
+   "page": 2,
+   "production": "other",
+   "edition": "regular"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&g_m=1&e_0=1&o=nr_desc&current_page=2"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "mens",
+   "page": 17,
+   "production": "other",
+   "edition": "regular"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&g_m=1&e_0=1&o=nr_desc&current_page=17"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "mens",
+   "page": 0,
+   "production": "other",
+   "edition": "limited"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&g_m=1&e_1=1&o=nr_desc"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "mens",
+   "page": 1,
+   "production": "other",
+   "edition": "limited"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&g_m=1&e_1=1&o=nr_desc"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "mens",
+   "page": 2,
+   "production": "other",
+   "edition": "limited"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&g_m=1&e_1=1&o=nr_desc&current_page=2"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "mens",
+   "page": 17,
+   "production": "other",
+   "edition": "limited"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&g_m=1&e_1=1&o=nr_desc&current_page=17"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "mens",
+   "page": 0,
+   "production": "other",
+   "edition": "collectors"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&g_m=1&e_2=1&o=nr_desc"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "mens",
+   "page": 1,
+   "production": "other",
+   "edition": "collectors"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&g_m=1&e_2=1&o=nr_desc"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "mens",
+   "page": 2,
+   "production": "other",
+   "edition": "collectors"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&g_m=1&e_2=1&o=nr_desc&current_page=2"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "mens",
+   "page": 17,
+   "production": "other",
+   "edition": "collectors"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&g_m=1&e_2=1&o=nr_desc&current_page=17"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "mens",
+   "page": 0,
+   "production": "other",
+   "edition": "other"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&g_m=1&o=nr_desc"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "mens",
+   "page": 1,
+   "production": "other",
+   "edition": "other"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&g_m=1&o=nr_desc"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "mens",
+   "page": 2,
+   "production": "other",
+   "edition": "other"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&g_m=1&o=nr_desc&current_page=2"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "mens",
+   "page": 17,
+   "production": "other",
+   "edition": "other"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&g_m=1&o=nr_desc&current_page=17"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "womens",
+   "page": 0,
+   "production": "all",
+   "edition": "all"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&g_f=1&o=nr_desc"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "womens",
+   "page": 1,
+   "production": "all",
+   "edition": "all"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&g_f=1&o=nr_desc"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "womens",
+   "page": 2,
+   "production": "all",
+   "edition": "all"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&g_f=1&o=nr_desc&current_page=2"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "womens",
+   "page": 17,
+   "production": "all",
+   "edition": "all"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&g_f=1&o=nr_desc&current_page=17"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "womens",
+   "page": 0,
+   "production": "all",
+   "edition": "regular"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&g_f=1&e_0=1&o=nr_desc"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "womens",
+   "page": 1,
+   "production": "all",
+   "edition": "regular"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&g_f=1&e_0=1&o=nr_desc"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "womens",
+   "page": 2,
+   "production": "all",
+   "edition": "regular"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&g_f=1&e_0=1&o=nr_desc&current_page=2"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "womens",
+   "page": 17,
+   "production": "all",
+   "edition": "regular"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&g_f=1&e_0=1&o=nr_desc&current_page=17"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "womens",
+   "page": 0,
+   "production": "all",
+   "edition": "limited"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&g_f=1&e_1=1&o=nr_desc"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "womens",
+   "page": 1,
+   "production": "all",
+   "edition": "limited"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&g_f=1&e_1=1&o=nr_desc"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "womens",
+   "page": 2,
+   "production": "all",
+   "edition": "limited"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&g_f=1&e_1=1&o=nr_desc&current_page=2"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "womens",
+   "page": 17,
+   "production": "all",
+   "edition": "limited"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&g_f=1&e_1=1&o=nr_desc&current_page=17"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "womens",
+   "page": 0,
+   "production": "all",
+   "edition": "collectors"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&g_f=1&e_2=1&o=nr_desc"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "womens",
+   "page": 1,
+   "production": "all",
+   "edition": "collectors"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&g_f=1&e_2=1&o=nr_desc"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "womens",
+   "page": 2,
+   "production": "all",
+   "edition": "collectors"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&g_f=1&e_2=1&o=nr_desc&current_page=2"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "womens",
+   "page": 17,
+   "production": "all",
+   "edition": "collectors"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&g_f=1&e_2=1&o=nr_desc&current_page=17"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "womens",
+   "page": 0,
+   "production": "all",
+   "edition": "other"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&g_f=1&o=nr_desc"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "womens",
+   "page": 1,
+   "production": "all",
+   "edition": "other"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&g_f=1&o=nr_desc"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "womens",
+   "page": 2,
+   "production": "all",
+   "edition": "other"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&g_f=1&o=nr_desc&current_page=2"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "womens",
+   "page": 17,
+   "production": "all",
+   "edition": "other"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&g_f=1&o=nr_desc&current_page=17"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "womens",
+   "page": 0,
+   "production": "in-production",
+   "edition": "all"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&g_f=1&s_0=1&o=nr_desc"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "womens",
+   "page": 1,
+   "production": "in-production",
+   "edition": "all"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&g_f=1&s_0=1&o=nr_desc"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "womens",
+   "page": 2,
+   "production": "in-production",
+   "edition": "all"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&g_f=1&s_0=1&o=nr_desc&current_page=2"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "womens",
+   "page": 17,
+   "production": "in-production",
+   "edition": "all"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&g_f=1&s_0=1&o=nr_desc&current_page=17"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "womens",
+   "page": 0,
+   "production": "in-production",
+   "edition": "regular"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&g_f=1&s_0=1&e_0=1&o=nr_desc"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "womens",
+   "page": 1,
+   "production": "in-production",
+   "edition": "regular"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&g_f=1&s_0=1&e_0=1&o=nr_desc"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "womens",
+   "page": 2,
+   "production": "in-production",
+   "edition": "regular"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&g_f=1&s_0=1&e_0=1&o=nr_desc&current_page=2"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "womens",
+   "page": 17,
+   "production": "in-production",
+   "edition": "regular"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&g_f=1&s_0=1&e_0=1&o=nr_desc&current_page=17"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "womens",
+   "page": 0,
+   "production": "in-production",
+   "edition": "limited"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&g_f=1&s_0=1&e_1=1&o=nr_desc"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "womens",
+   "page": 1,
+   "production": "in-production",
+   "edition": "limited"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&g_f=1&s_0=1&e_1=1&o=nr_desc"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "womens",
+   "page": 2,
+   "production": "in-production",
+   "edition": "limited"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&g_f=1&s_0=1&e_1=1&o=nr_desc&current_page=2"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "womens",
+   "page": 17,
+   "production": "in-production",
+   "edition": "limited"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&g_f=1&s_0=1&e_1=1&o=nr_desc&current_page=17"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "womens",
+   "page": 0,
+   "production": "in-production",
+   "edition": "collectors"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&g_f=1&s_0=1&e_2=1&o=nr_desc"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "womens",
+   "page": 1,
+   "production": "in-production",
+   "edition": "collectors"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&g_f=1&s_0=1&e_2=1&o=nr_desc"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "womens",
+   "page": 2,
+   "production": "in-production",
+   "edition": "collectors"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&g_f=1&s_0=1&e_2=1&o=nr_desc&current_page=2"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "womens",
+   "page": 17,
+   "production": "in-production",
+   "edition": "collectors"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&g_f=1&s_0=1&e_2=1&o=nr_desc&current_page=17"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "womens",
+   "page": 0,
+   "production": "in-production",
+   "edition": "other"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&g_f=1&s_0=1&o=nr_desc"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "womens",
+   "page": 1,
+   "production": "in-production",
+   "edition": "other"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&g_f=1&s_0=1&o=nr_desc"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "womens",
+   "page": 2,
+   "production": "in-production",
+   "edition": "other"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&g_f=1&s_0=1&o=nr_desc&current_page=2"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "womens",
+   "page": 17,
+   "production": "in-production",
+   "edition": "other"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&g_f=1&s_0=1&o=nr_desc&current_page=17"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "womens",
+   "page": 0,
+   "production": "discontinued",
+   "edition": "all"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&g_f=1&s_1=1&o=nr_desc"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "womens",
+   "page": 1,
+   "production": "discontinued",
+   "edition": "all"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&g_f=1&s_1=1&o=nr_desc"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "womens",
+   "page": 2,
+   "production": "discontinued",
+   "edition": "all"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&g_f=1&s_1=1&o=nr_desc&current_page=2"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "womens",
+   "page": 17,
+   "production": "discontinued",
+   "edition": "all"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&g_f=1&s_1=1&o=nr_desc&current_page=17"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "womens",
+   "page": 0,
+   "production": "discontinued",
+   "edition": "regular"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&g_f=1&s_1=1&e_0=1&o=nr_desc"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "womens",
+   "page": 1,
+   "production": "discontinued",
+   "edition": "regular"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&g_f=1&s_1=1&e_0=1&o=nr_desc"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "womens",
+   "page": 2,
+   "production": "discontinued",
+   "edition": "regular"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&g_f=1&s_1=1&e_0=1&o=nr_desc&current_page=2"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "womens",
+   "page": 17,
+   "production": "discontinued",
+   "edition": "regular"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&g_f=1&s_1=1&e_0=1&o=nr_desc&current_page=17"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "womens",
+   "page": 0,
+   "production": "discontinued",
+   "edition": "limited"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&g_f=1&s_1=1&e_1=1&o=nr_desc"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "womens",
+   "page": 1,
+   "production": "discontinued",
+   "edition": "limited"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&g_f=1&s_1=1&e_1=1&o=nr_desc"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "womens",
+   "page": 2,
+   "production": "discontinued",
+   "edition": "limited"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&g_f=1&s_1=1&e_1=1&o=nr_desc&current_page=2"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "womens",
+   "page": 17,
+   "production": "discontinued",
+   "edition": "limited"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&g_f=1&s_1=1&e_1=1&o=nr_desc&current_page=17"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "womens",
+   "page": 0,
+   "production": "discontinued",
+   "edition": "collectors"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&g_f=1&s_1=1&e_2=1&o=nr_desc"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "womens",
+   "page": 1,
+   "production": "discontinued",
+   "edition": "collectors"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&g_f=1&s_1=1&e_2=1&o=nr_desc"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "womens",
+   "page": 2,
+   "production": "discontinued",
+   "edition": "collectors"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&g_f=1&s_1=1&e_2=1&o=nr_desc&current_page=2"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "womens",
+   "page": 17,
+   "production": "discontinued",
+   "edition": "collectors"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&g_f=1&s_1=1&e_2=1&o=nr_desc&current_page=17"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "womens",
+   "page": 0,
+   "production": "discontinued",
+   "edition": "other"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&g_f=1&s_1=1&o=nr_desc"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "womens",
+   "page": 1,
+   "production": "discontinued",
+   "edition": "other"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&g_f=1&s_1=1&o=nr_desc"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "womens",
+   "page": 2,
+   "production": "discontinued",
+   "edition": "other"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&g_f=1&s_1=1&o=nr_desc&current_page=2"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "womens",
+   "page": 17,
+   "production": "discontinued",
+   "edition": "other"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&g_f=1&s_1=1&o=nr_desc&current_page=17"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "womens",
+   "page": 0,
+   "production": "other",
+   "edition": "all"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&g_f=1&o=nr_desc"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "womens",
+   "page": 1,
+   "production": "other",
+   "edition": "all"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&g_f=1&o=nr_desc"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "womens",
+   "page": 2,
+   "production": "other",
+   "edition": "all"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&g_f=1&o=nr_desc&current_page=2"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "womens",
+   "page": 17,
+   "production": "other",
+   "edition": "all"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&g_f=1&o=nr_desc&current_page=17"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "womens",
+   "page": 0,
+   "production": "other",
+   "edition": "regular"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&g_f=1&e_0=1&o=nr_desc"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "womens",
+   "page": 1,
+   "production": "other",
+   "edition": "regular"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&g_f=1&e_0=1&o=nr_desc"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "womens",
+   "page": 2,
+   "production": "other",
+   "edition": "regular"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&g_f=1&e_0=1&o=nr_desc&current_page=2"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "womens",
+   "page": 17,
+   "production": "other",
+   "edition": "regular"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&g_f=1&e_0=1&o=nr_desc&current_page=17"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "womens",
+   "page": 0,
+   "production": "other",
+   "edition": "limited"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&g_f=1&e_1=1&o=nr_desc"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "womens",
+   "page": 1,
+   "production": "other",
+   "edition": "limited"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&g_f=1&e_1=1&o=nr_desc"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "womens",
+   "page": 2,
+   "production": "other",
+   "edition": "limited"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&g_f=1&e_1=1&o=nr_desc&current_page=2"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "womens",
+   "page": 17,
+   "production": "other",
+   "edition": "limited"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&g_f=1&e_1=1&o=nr_desc&current_page=17"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "womens",
+   "page": 0,
+   "production": "other",
+   "edition": "collectors"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&g_f=1&e_2=1&o=nr_desc"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "womens",
+   "page": 1,
+   "production": "other",
+   "edition": "collectors"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&g_f=1&e_2=1&o=nr_desc"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "womens",
+   "page": 2,
+   "production": "other",
+   "edition": "collectors"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&g_f=1&e_2=1&o=nr_desc&current_page=2"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "womens",
+   "page": 17,
+   "production": "other",
+   "edition": "collectors"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&g_f=1&e_2=1&o=nr_desc&current_page=17"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "womens",
+   "page": 0,
+   "production": "other",
+   "edition": "other"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&g_f=1&o=nr_desc"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "womens",
+   "page": 1,
+   "production": "other",
+   "edition": "other"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&g_f=1&o=nr_desc"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "womens",
+   "page": 2,
+   "production": "other",
+   "edition": "other"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&g_f=1&o=nr_desc&current_page=2"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "womens",
+   "page": 17,
+   "production": "other",
+   "edition": "other"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&g_f=1&o=nr_desc&current_page=17"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "unisex",
+   "page": 0,
+   "production": "all",
+   "edition": "all"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&g_u=1&o=nr_desc"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "unisex",
+   "page": 1,
+   "production": "all",
+   "edition": "all"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&g_u=1&o=nr_desc"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "unisex",
+   "page": 2,
+   "production": "all",
+   "edition": "all"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&g_u=1&o=nr_desc&current_page=2"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "unisex",
+   "page": 17,
+   "production": "all",
+   "edition": "all"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&g_u=1&o=nr_desc&current_page=17"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "unisex",
+   "page": 0,
+   "production": "all",
+   "edition": "regular"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&g_u=1&e_0=1&o=nr_desc"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "unisex",
+   "page": 1,
+   "production": "all",
+   "edition": "regular"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&g_u=1&e_0=1&o=nr_desc"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "unisex",
+   "page": 2,
+   "production": "all",
+   "edition": "regular"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&g_u=1&e_0=1&o=nr_desc&current_page=2"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "unisex",
+   "page": 17,
+   "production": "all",
+   "edition": "regular"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&g_u=1&e_0=1&o=nr_desc&current_page=17"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "unisex",
+   "page": 0,
+   "production": "all",
+   "edition": "limited"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&g_u=1&e_1=1&o=nr_desc"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "unisex",
+   "page": 1,
+   "production": "all",
+   "edition": "limited"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&g_u=1&e_1=1&o=nr_desc"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "unisex",
+   "page": 2,
+   "production": "all",
+   "edition": "limited"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&g_u=1&e_1=1&o=nr_desc&current_page=2"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "unisex",
+   "page": 17,
+   "production": "all",
+   "edition": "limited"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&g_u=1&e_1=1&o=nr_desc&current_page=17"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "unisex",
+   "page": 0,
+   "production": "all",
+   "edition": "collectors"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&g_u=1&e_2=1&o=nr_desc"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "unisex",
+   "page": 1,
+   "production": "all",
+   "edition": "collectors"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&g_u=1&e_2=1&o=nr_desc"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "unisex",
+   "page": 2,
+   "production": "all",
+   "edition": "collectors"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&g_u=1&e_2=1&o=nr_desc&current_page=2"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "unisex",
+   "page": 17,
+   "production": "all",
+   "edition": "collectors"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&g_u=1&e_2=1&o=nr_desc&current_page=17"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "unisex",
+   "page": 0,
+   "production": "all",
+   "edition": "other"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&g_u=1&o=nr_desc"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "unisex",
+   "page": 1,
+   "production": "all",
+   "edition": "other"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&g_u=1&o=nr_desc"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "unisex",
+   "page": 2,
+   "production": "all",
+   "edition": "other"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&g_u=1&o=nr_desc&current_page=2"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "unisex",
+   "page": 17,
+   "production": "all",
+   "edition": "other"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&g_u=1&o=nr_desc&current_page=17"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "unisex",
+   "page": 0,
+   "production": "in-production",
+   "edition": "all"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&g_u=1&s_0=1&o=nr_desc"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "unisex",
+   "page": 1,
+   "production": "in-production",
+   "edition": "all"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&g_u=1&s_0=1&o=nr_desc"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "unisex",
+   "page": 2,
+   "production": "in-production",
+   "edition": "all"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&g_u=1&s_0=1&o=nr_desc&current_page=2"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "unisex",
+   "page": 17,
+   "production": "in-production",
+   "edition": "all"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&g_u=1&s_0=1&o=nr_desc&current_page=17"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "unisex",
+   "page": 0,
+   "production": "in-production",
+   "edition": "regular"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&g_u=1&s_0=1&e_0=1&o=nr_desc"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "unisex",
+   "page": 1,
+   "production": "in-production",
+   "edition": "regular"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&g_u=1&s_0=1&e_0=1&o=nr_desc"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "unisex",
+   "page": 2,
+   "production": "in-production",
+   "edition": "regular"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&g_u=1&s_0=1&e_0=1&o=nr_desc&current_page=2"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "unisex",
+   "page": 17,
+   "production": "in-production",
+   "edition": "regular"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&g_u=1&s_0=1&e_0=1&o=nr_desc&current_page=17"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "unisex",
+   "page": 0,
+   "production": "in-production",
+   "edition": "limited"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&g_u=1&s_0=1&e_1=1&o=nr_desc"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "unisex",
+   "page": 1,
+   "production": "in-production",
+   "edition": "limited"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&g_u=1&s_0=1&e_1=1&o=nr_desc"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "unisex",
+   "page": 2,
+   "production": "in-production",
+   "edition": "limited"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&g_u=1&s_0=1&e_1=1&o=nr_desc&current_page=2"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "unisex",
+   "page": 17,
+   "production": "in-production",
+   "edition": "limited"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&g_u=1&s_0=1&e_1=1&o=nr_desc&current_page=17"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "unisex",
+   "page": 0,
+   "production": "in-production",
+   "edition": "collectors"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&g_u=1&s_0=1&e_2=1&o=nr_desc"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "unisex",
+   "page": 1,
+   "production": "in-production",
+   "edition": "collectors"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&g_u=1&s_0=1&e_2=1&o=nr_desc"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "unisex",
+   "page": 2,
+   "production": "in-production",
+   "edition": "collectors"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&g_u=1&s_0=1&e_2=1&o=nr_desc&current_page=2"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "unisex",
+   "page": 17,
+   "production": "in-production",
+   "edition": "collectors"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&g_u=1&s_0=1&e_2=1&o=nr_desc&current_page=17"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "unisex",
+   "page": 0,
+   "production": "in-production",
+   "edition": "other"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&g_u=1&s_0=1&o=nr_desc"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "unisex",
+   "page": 1,
+   "production": "in-production",
+   "edition": "other"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&g_u=1&s_0=1&o=nr_desc"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "unisex",
+   "page": 2,
+   "production": "in-production",
+   "edition": "other"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&g_u=1&s_0=1&o=nr_desc&current_page=2"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "unisex",
+   "page": 17,
+   "production": "in-production",
+   "edition": "other"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&g_u=1&s_0=1&o=nr_desc&current_page=17"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "unisex",
+   "page": 0,
+   "production": "discontinued",
+   "edition": "all"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&g_u=1&s_1=1&o=nr_desc"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "unisex",
+   "page": 1,
+   "production": "discontinued",
+   "edition": "all"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&g_u=1&s_1=1&o=nr_desc"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "unisex",
+   "page": 2,
+   "production": "discontinued",
+   "edition": "all"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&g_u=1&s_1=1&o=nr_desc&current_page=2"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "unisex",
+   "page": 17,
+   "production": "discontinued",
+   "edition": "all"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&g_u=1&s_1=1&o=nr_desc&current_page=17"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "unisex",
+   "page": 0,
+   "production": "discontinued",
+   "edition": "regular"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&g_u=1&s_1=1&e_0=1&o=nr_desc"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "unisex",
+   "page": 1,
+   "production": "discontinued",
+   "edition": "regular"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&g_u=1&s_1=1&e_0=1&o=nr_desc"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "unisex",
+   "page": 2,
+   "production": "discontinued",
+   "edition": "regular"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&g_u=1&s_1=1&e_0=1&o=nr_desc&current_page=2"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "unisex",
+   "page": 17,
+   "production": "discontinued",
+   "edition": "regular"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&g_u=1&s_1=1&e_0=1&o=nr_desc&current_page=17"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "unisex",
+   "page": 0,
+   "production": "discontinued",
+   "edition": "limited"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&g_u=1&s_1=1&e_1=1&o=nr_desc"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "unisex",
+   "page": 1,
+   "production": "discontinued",
+   "edition": "limited"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&g_u=1&s_1=1&e_1=1&o=nr_desc"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "unisex",
+   "page": 2,
+   "production": "discontinued",
+   "edition": "limited"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&g_u=1&s_1=1&e_1=1&o=nr_desc&current_page=2"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "unisex",
+   "page": 17,
+   "production": "discontinued",
+   "edition": "limited"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&g_u=1&s_1=1&e_1=1&o=nr_desc&current_page=17"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "unisex",
+   "page": 0,
+   "production": "discontinued",
+   "edition": "collectors"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&g_u=1&s_1=1&e_2=1&o=nr_desc"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "unisex",
+   "page": 1,
+   "production": "discontinued",
+   "edition": "collectors"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&g_u=1&s_1=1&e_2=1&o=nr_desc"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "unisex",
+   "page": 2,
+   "production": "discontinued",
+   "edition": "collectors"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&g_u=1&s_1=1&e_2=1&o=nr_desc&current_page=2"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "unisex",
+   "page": 17,
+   "production": "discontinued",
+   "edition": "collectors"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&g_u=1&s_1=1&e_2=1&o=nr_desc&current_page=17"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "unisex",
+   "page": 0,
+   "production": "discontinued",
+   "edition": "other"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&g_u=1&s_1=1&o=nr_desc"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "unisex",
+   "page": 1,
+   "production": "discontinued",
+   "edition": "other"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&g_u=1&s_1=1&o=nr_desc"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "unisex",
+   "page": 2,
+   "production": "discontinued",
+   "edition": "other"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&g_u=1&s_1=1&o=nr_desc&current_page=2"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "unisex",
+   "page": 17,
+   "production": "discontinued",
+   "edition": "other"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&g_u=1&s_1=1&o=nr_desc&current_page=17"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "unisex",
+   "page": 0,
+   "production": "other",
+   "edition": "all"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&g_u=1&o=nr_desc"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "unisex",
+   "page": 1,
+   "production": "other",
+   "edition": "all"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&g_u=1&o=nr_desc"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "unisex",
+   "page": 2,
+   "production": "other",
+   "edition": "all"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&g_u=1&o=nr_desc&current_page=2"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "unisex",
+   "page": 17,
+   "production": "other",
+   "edition": "all"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&g_u=1&o=nr_desc&current_page=17"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "unisex",
+   "page": 0,
+   "production": "other",
+   "edition": "regular"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&g_u=1&e_0=1&o=nr_desc"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "unisex",
+   "page": 1,
+   "production": "other",
+   "edition": "regular"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&g_u=1&e_0=1&o=nr_desc"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "unisex",
+   "page": 2,
+   "production": "other",
+   "edition": "regular"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&g_u=1&e_0=1&o=nr_desc&current_page=2"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "unisex",
+   "page": 17,
+   "production": "other",
+   "edition": "regular"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&g_u=1&e_0=1&o=nr_desc&current_page=17"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "unisex",
+   "page": 0,
+   "production": "other",
+   "edition": "limited"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&g_u=1&e_1=1&o=nr_desc"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "unisex",
+   "page": 1,
+   "production": "other",
+   "edition": "limited"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&g_u=1&e_1=1&o=nr_desc"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "unisex",
+   "page": 2,
+   "production": "other",
+   "edition": "limited"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&g_u=1&e_1=1&o=nr_desc&current_page=2"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "unisex",
+   "page": 17,
+   "production": "other",
+   "edition": "limited"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&g_u=1&e_1=1&o=nr_desc&current_page=17"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "unisex",
+   "page": 0,
+   "production": "other",
+   "edition": "collectors"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&g_u=1&e_2=1&o=nr_desc"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "unisex",
+   "page": 1,
+   "production": "other",
+   "edition": "collectors"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&g_u=1&e_2=1&o=nr_desc"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "unisex",
+   "page": 2,
+   "production": "other",
+   "edition": "collectors"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&g_u=1&e_2=1&o=nr_desc&current_page=2"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "unisex",
+   "page": 17,
+   "production": "other",
+   "edition": "collectors"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&g_u=1&e_2=1&o=nr_desc&current_page=17"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "unisex",
+   "page": 0,
+   "production": "other",
+   "edition": "other"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&g_u=1&o=nr_desc"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "unisex",
+   "page": 1,
+   "production": "other",
+   "edition": "other"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&g_u=1&o=nr_desc"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "unisex",
+   "page": 2,
+   "production": "other",
+   "edition": "other"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&g_u=1&o=nr_desc&current_page=2"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "unisex",
+   "page": 17,
+   "production": "other",
+   "edition": "other"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&g_u=1&o=nr_desc&current_page=17"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "all",
+   "page": 0,
+   "production": "all",
+   "edition": "all"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&undefined=1&o=nr_desc"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "all",
+   "page": 1,
+   "production": "all",
+   "edition": "all"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&undefined=1&o=nr_desc"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "all",
+   "page": 2,
+   "production": "all",
+   "edition": "all"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&undefined=1&o=nr_desc&current_page=2"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "all",
+   "page": 17,
+   "production": "all",
+   "edition": "all"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&undefined=1&o=nr_desc&current_page=17"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "all",
+   "page": 0,
+   "production": "all",
+   "edition": "regular"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&undefined=1&e_0=1&o=nr_desc"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "all",
+   "page": 1,
+   "production": "all",
+   "edition": "regular"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&undefined=1&e_0=1&o=nr_desc"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "all",
+   "page": 2,
+   "production": "all",
+   "edition": "regular"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&undefined=1&e_0=1&o=nr_desc&current_page=2"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "all",
+   "page": 17,
+   "production": "all",
+   "edition": "regular"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&undefined=1&e_0=1&o=nr_desc&current_page=17"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "all",
+   "page": 0,
+   "production": "all",
+   "edition": "limited"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&undefined=1&e_1=1&o=nr_desc"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "all",
+   "page": 1,
+   "production": "all",
+   "edition": "limited"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&undefined=1&e_1=1&o=nr_desc"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "all",
+   "page": 2,
+   "production": "all",
+   "edition": "limited"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&undefined=1&e_1=1&o=nr_desc&current_page=2"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "all",
+   "page": 17,
+   "production": "all",
+   "edition": "limited"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&undefined=1&e_1=1&o=nr_desc&current_page=17"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "all",
+   "page": 0,
+   "production": "all",
+   "edition": "collectors"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&undefined=1&e_2=1&o=nr_desc"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "all",
+   "page": 1,
+   "production": "all",
+   "edition": "collectors"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&undefined=1&e_2=1&o=nr_desc"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "all",
+   "page": 2,
+   "production": "all",
+   "edition": "collectors"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&undefined=1&e_2=1&o=nr_desc&current_page=2"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "all",
+   "page": 17,
+   "production": "all",
+   "edition": "collectors"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&undefined=1&e_2=1&o=nr_desc&current_page=17"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "all",
+   "page": 0,
+   "production": "all",
+   "edition": "other"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&undefined=1&o=nr_desc"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "all",
+   "page": 1,
+   "production": "all",
+   "edition": "other"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&undefined=1&o=nr_desc"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "all",
+   "page": 2,
+   "production": "all",
+   "edition": "other"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&undefined=1&o=nr_desc&current_page=2"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "all",
+   "page": 17,
+   "production": "all",
+   "edition": "other"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&undefined=1&o=nr_desc&current_page=17"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "all",
+   "page": 0,
+   "production": "in-production",
+   "edition": "all"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&undefined=1&s_0=1&o=nr_desc"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "all",
+   "page": 1,
+   "production": "in-production",
+   "edition": "all"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&undefined=1&s_0=1&o=nr_desc"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "all",
+   "page": 2,
+   "production": "in-production",
+   "edition": "all"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&undefined=1&s_0=1&o=nr_desc&current_page=2"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "all",
+   "page": 17,
+   "production": "in-production",
+   "edition": "all"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&undefined=1&s_0=1&o=nr_desc&current_page=17"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "all",
+   "page": 0,
+   "production": "in-production",
+   "edition": "regular"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&undefined=1&s_0=1&e_0=1&o=nr_desc"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "all",
+   "page": 1,
+   "production": "in-production",
+   "edition": "regular"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&undefined=1&s_0=1&e_0=1&o=nr_desc"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "all",
+   "page": 2,
+   "production": "in-production",
+   "edition": "regular"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&undefined=1&s_0=1&e_0=1&o=nr_desc&current_page=2"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "all",
+   "page": 17,
+   "production": "in-production",
+   "edition": "regular"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&undefined=1&s_0=1&e_0=1&o=nr_desc&current_page=17"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "all",
+   "page": 0,
+   "production": "in-production",
+   "edition": "limited"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&undefined=1&s_0=1&e_1=1&o=nr_desc"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "all",
+   "page": 1,
+   "production": "in-production",
+   "edition": "limited"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&undefined=1&s_0=1&e_1=1&o=nr_desc"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "all",
+   "page": 2,
+   "production": "in-production",
+   "edition": "limited"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&undefined=1&s_0=1&e_1=1&o=nr_desc&current_page=2"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "all",
+   "page": 17,
+   "production": "in-production",
+   "edition": "limited"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&undefined=1&s_0=1&e_1=1&o=nr_desc&current_page=17"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "all",
+   "page": 0,
+   "production": "in-production",
+   "edition": "collectors"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&undefined=1&s_0=1&e_2=1&o=nr_desc"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "all",
+   "page": 1,
+   "production": "in-production",
+   "edition": "collectors"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&undefined=1&s_0=1&e_2=1&o=nr_desc"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "all",
+   "page": 2,
+   "production": "in-production",
+   "edition": "collectors"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&undefined=1&s_0=1&e_2=1&o=nr_desc&current_page=2"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "all",
+   "page": 17,
+   "production": "in-production",
+   "edition": "collectors"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&undefined=1&s_0=1&e_2=1&o=nr_desc&current_page=17"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "all",
+   "page": 0,
+   "production": "in-production",
+   "edition": "other"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&undefined=1&s_0=1&o=nr_desc"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "all",
+   "page": 1,
+   "production": "in-production",
+   "edition": "other"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&undefined=1&s_0=1&o=nr_desc"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "all",
+   "page": 2,
+   "production": "in-production",
+   "edition": "other"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&undefined=1&s_0=1&o=nr_desc&current_page=2"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "all",
+   "page": 17,
+   "production": "in-production",
+   "edition": "other"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&undefined=1&s_0=1&o=nr_desc&current_page=17"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "all",
+   "page": 0,
+   "production": "discontinued",
+   "edition": "all"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&undefined=1&s_1=1&o=nr_desc"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "all",
+   "page": 1,
+   "production": "discontinued",
+   "edition": "all"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&undefined=1&s_1=1&o=nr_desc"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "all",
+   "page": 2,
+   "production": "discontinued",
+   "edition": "all"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&undefined=1&s_1=1&o=nr_desc&current_page=2"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "all",
+   "page": 17,
+   "production": "discontinued",
+   "edition": "all"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&undefined=1&s_1=1&o=nr_desc&current_page=17"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "all",
+   "page": 0,
+   "production": "discontinued",
+   "edition": "regular"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&undefined=1&s_1=1&e_0=1&o=nr_desc"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "all",
+   "page": 1,
+   "production": "discontinued",
+   "edition": "regular"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&undefined=1&s_1=1&e_0=1&o=nr_desc"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "all",
+   "page": 2,
+   "production": "discontinued",
+   "edition": "regular"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&undefined=1&s_1=1&e_0=1&o=nr_desc&current_page=2"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "all",
+   "page": 17,
+   "production": "discontinued",
+   "edition": "regular"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&undefined=1&s_1=1&e_0=1&o=nr_desc&current_page=17"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "all",
+   "page": 0,
+   "production": "discontinued",
+   "edition": "limited"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&undefined=1&s_1=1&e_1=1&o=nr_desc"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "all",
+   "page": 1,
+   "production": "discontinued",
+   "edition": "limited"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&undefined=1&s_1=1&e_1=1&o=nr_desc"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "all",
+   "page": 2,
+   "production": "discontinued",
+   "edition": "limited"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&undefined=1&s_1=1&e_1=1&o=nr_desc&current_page=2"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "all",
+   "page": 17,
+   "production": "discontinued",
+   "edition": "limited"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&undefined=1&s_1=1&e_1=1&o=nr_desc&current_page=17"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "all",
+   "page": 0,
+   "production": "discontinued",
+   "edition": "collectors"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&undefined=1&s_1=1&e_2=1&o=nr_desc"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "all",
+   "page": 1,
+   "production": "discontinued",
+   "edition": "collectors"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&undefined=1&s_1=1&e_2=1&o=nr_desc"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "all",
+   "page": 2,
+   "production": "discontinued",
+   "edition": "collectors"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&undefined=1&s_1=1&e_2=1&o=nr_desc&current_page=2"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "all",
+   "page": 17,
+   "production": "discontinued",
+   "edition": "collectors"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&undefined=1&s_1=1&e_2=1&o=nr_desc&current_page=17"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "all",
+   "page": 0,
+   "production": "discontinued",
+   "edition": "other"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&undefined=1&s_1=1&o=nr_desc"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "all",
+   "page": 1,
+   "production": "discontinued",
+   "edition": "other"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&undefined=1&s_1=1&o=nr_desc"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "all",
+   "page": 2,
+   "production": "discontinued",
+   "edition": "other"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&undefined=1&s_1=1&o=nr_desc&current_page=2"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "all",
+   "page": 17,
+   "production": "discontinued",
+   "edition": "other"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&undefined=1&s_1=1&o=nr_desc&current_page=17"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "all",
+   "page": 0,
+   "production": "other",
+   "edition": "all"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&undefined=1&o=nr_desc"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "all",
+   "page": 1,
+   "production": "other",
+   "edition": "all"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&undefined=1&o=nr_desc"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "all",
+   "page": 2,
+   "production": "other",
+   "edition": "all"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&undefined=1&o=nr_desc&current_page=2"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "all",
+   "page": 17,
+   "production": "other",
+   "edition": "all"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&undefined=1&o=nr_desc&current_page=17"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "all",
+   "page": 0,
+   "production": "other",
+   "edition": "regular"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&undefined=1&e_0=1&o=nr_desc"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "all",
+   "page": 1,
+   "production": "other",
+   "edition": "regular"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&undefined=1&e_0=1&o=nr_desc"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "all",
+   "page": 2,
+   "production": "other",
+   "edition": "regular"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&undefined=1&e_0=1&o=nr_desc&current_page=2"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "all",
+   "page": 17,
+   "production": "other",
+   "edition": "regular"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&undefined=1&e_0=1&o=nr_desc&current_page=17"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "all",
+   "page": 0,
+   "production": "other",
+   "edition": "limited"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&undefined=1&e_1=1&o=nr_desc"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "all",
+   "page": 1,
+   "production": "other",
+   "edition": "limited"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&undefined=1&e_1=1&o=nr_desc"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "all",
+   "page": 2,
+   "production": "other",
+   "edition": "limited"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&undefined=1&e_1=1&o=nr_desc&current_page=2"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "all",
+   "page": 17,
+   "production": "other",
+   "edition": "limited"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&undefined=1&e_1=1&o=nr_desc&current_page=17"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "all",
+   "page": 0,
+   "production": "other",
+   "edition": "collectors"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&undefined=1&e_2=1&o=nr_desc"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "all",
+   "page": 1,
+   "production": "other",
+   "edition": "collectors"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&undefined=1&e_2=1&o=nr_desc"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "all",
+   "page": 2,
+   "production": "other",
+   "edition": "collectors"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&undefined=1&e_2=1&o=nr_desc&current_page=2"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "all",
+   "page": 17,
+   "production": "other",
+   "edition": "collectors"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&undefined=1&e_2=1&o=nr_desc&current_page=17"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "all",
+   "page": 0,
+   "production": "other",
+   "edition": "other"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&undefined=1&o=nr_desc"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "all",
+   "page": 1,
+   "production": "other",
+   "edition": "other"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&undefined=1&o=nr_desc"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "all",
+   "page": 2,
+   "production": "other",
+   "edition": "other"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&undefined=1&o=nr_desc&current_page=2"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "all",
+   "page": 17,
+   "production": "other",
+   "edition": "other"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&undefined=1&o=nr_desc&current_page=17"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "",
+   "page": 0,
+   "production": "all",
+   "edition": "all"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&undefined=1&o=nr_desc"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "",
+   "page": 1,
+   "production": "all",
+   "edition": "all"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&undefined=1&o=nr_desc"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "",
+   "page": 2,
+   "production": "all",
+   "edition": "all"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&undefined=1&o=nr_desc&current_page=2"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "",
+   "page": 17,
+   "production": "all",
+   "edition": "all"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&undefined=1&o=nr_desc&current_page=17"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "",
+   "page": 0,
+   "production": "all",
+   "edition": "regular"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&undefined=1&e_0=1&o=nr_desc"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "",
+   "page": 1,
+   "production": "all",
+   "edition": "regular"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&undefined=1&e_0=1&o=nr_desc"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "",
+   "page": 2,
+   "production": "all",
+   "edition": "regular"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&undefined=1&e_0=1&o=nr_desc&current_page=2"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "",
+   "page": 17,
+   "production": "all",
+   "edition": "regular"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&undefined=1&e_0=1&o=nr_desc&current_page=17"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "",
+   "page": 0,
+   "production": "all",
+   "edition": "limited"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&undefined=1&e_1=1&o=nr_desc"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "",
+   "page": 1,
+   "production": "all",
+   "edition": "limited"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&undefined=1&e_1=1&o=nr_desc"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "",
+   "page": 2,
+   "production": "all",
+   "edition": "limited"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&undefined=1&e_1=1&o=nr_desc&current_page=2"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "",
+   "page": 17,
+   "production": "all",
+   "edition": "limited"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&undefined=1&e_1=1&o=nr_desc&current_page=17"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "",
+   "page": 0,
+   "production": "all",
+   "edition": "collectors"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&undefined=1&e_2=1&o=nr_desc"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "",
+   "page": 1,
+   "production": "all",
+   "edition": "collectors"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&undefined=1&e_2=1&o=nr_desc"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "",
+   "page": 2,
+   "production": "all",
+   "edition": "collectors"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&undefined=1&e_2=1&o=nr_desc&current_page=2"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "",
+   "page": 17,
+   "production": "all",
+   "edition": "collectors"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&undefined=1&e_2=1&o=nr_desc&current_page=17"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "",
+   "page": 0,
+   "production": "all",
+   "edition": "other"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&undefined=1&o=nr_desc"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "",
+   "page": 1,
+   "production": "all",
+   "edition": "other"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&undefined=1&o=nr_desc"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "",
+   "page": 2,
+   "production": "all",
+   "edition": "other"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&undefined=1&o=nr_desc&current_page=2"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "",
+   "page": 17,
+   "production": "all",
+   "edition": "other"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&undefined=1&o=nr_desc&current_page=17"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "",
+   "page": 0,
+   "production": "in-production",
+   "edition": "all"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&undefined=1&s_0=1&o=nr_desc"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "",
+   "page": 1,
+   "production": "in-production",
+   "edition": "all"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&undefined=1&s_0=1&o=nr_desc"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "",
+   "page": 2,
+   "production": "in-production",
+   "edition": "all"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&undefined=1&s_0=1&o=nr_desc&current_page=2"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "",
+   "page": 17,
+   "production": "in-production",
+   "edition": "all"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&undefined=1&s_0=1&o=nr_desc&current_page=17"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "",
+   "page": 0,
+   "production": "in-production",
+   "edition": "regular"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&undefined=1&s_0=1&e_0=1&o=nr_desc"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "",
+   "page": 1,
+   "production": "in-production",
+   "edition": "regular"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&undefined=1&s_0=1&e_0=1&o=nr_desc"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "",
+   "page": 2,
+   "production": "in-production",
+   "edition": "regular"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&undefined=1&s_0=1&e_0=1&o=nr_desc&current_page=2"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "",
+   "page": 17,
+   "production": "in-production",
+   "edition": "regular"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&undefined=1&s_0=1&e_0=1&o=nr_desc&current_page=17"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "",
+   "page": 0,
+   "production": "in-production",
+   "edition": "limited"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&undefined=1&s_0=1&e_1=1&o=nr_desc"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "",
+   "page": 1,
+   "production": "in-production",
+   "edition": "limited"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&undefined=1&s_0=1&e_1=1&o=nr_desc"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "",
+   "page": 2,
+   "production": "in-production",
+   "edition": "limited"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&undefined=1&s_0=1&e_1=1&o=nr_desc&current_page=2"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "",
+   "page": 17,
+   "production": "in-production",
+   "edition": "limited"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&undefined=1&s_0=1&e_1=1&o=nr_desc&current_page=17"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "",
+   "page": 0,
+   "production": "in-production",
+   "edition": "collectors"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&undefined=1&s_0=1&e_2=1&o=nr_desc"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "",
+   "page": 1,
+   "production": "in-production",
+   "edition": "collectors"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&undefined=1&s_0=1&e_2=1&o=nr_desc"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "",
+   "page": 2,
+   "production": "in-production",
+   "edition": "collectors"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&undefined=1&s_0=1&e_2=1&o=nr_desc&current_page=2"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "",
+   "page": 17,
+   "production": "in-production",
+   "edition": "collectors"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&undefined=1&s_0=1&e_2=1&o=nr_desc&current_page=17"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "",
+   "page": 0,
+   "production": "in-production",
+   "edition": "other"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&undefined=1&s_0=1&o=nr_desc"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "",
+   "page": 1,
+   "production": "in-production",
+   "edition": "other"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&undefined=1&s_0=1&o=nr_desc"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "",
+   "page": 2,
+   "production": "in-production",
+   "edition": "other"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&undefined=1&s_0=1&o=nr_desc&current_page=2"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "",
+   "page": 17,
+   "production": "in-production",
+   "edition": "other"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&undefined=1&s_0=1&o=nr_desc&current_page=17"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "",
+   "page": 0,
+   "production": "discontinued",
+   "edition": "all"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&undefined=1&s_1=1&o=nr_desc"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "",
+   "page": 1,
+   "production": "discontinued",
+   "edition": "all"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&undefined=1&s_1=1&o=nr_desc"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "",
+   "page": 2,
+   "production": "discontinued",
+   "edition": "all"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&undefined=1&s_1=1&o=nr_desc&current_page=2"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "",
+   "page": 17,
+   "production": "discontinued",
+   "edition": "all"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&undefined=1&s_1=1&o=nr_desc&current_page=17"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "",
+   "page": 0,
+   "production": "discontinued",
+   "edition": "regular"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&undefined=1&s_1=1&e_0=1&o=nr_desc"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "",
+   "page": 1,
+   "production": "discontinued",
+   "edition": "regular"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&undefined=1&s_1=1&e_0=1&o=nr_desc"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "",
+   "page": 2,
+   "production": "discontinued",
+   "edition": "regular"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&undefined=1&s_1=1&e_0=1&o=nr_desc&current_page=2"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "",
+   "page": 17,
+   "production": "discontinued",
+   "edition": "regular"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&undefined=1&s_1=1&e_0=1&o=nr_desc&current_page=17"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "",
+   "page": 0,
+   "production": "discontinued",
+   "edition": "limited"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&undefined=1&s_1=1&e_1=1&o=nr_desc"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "",
+   "page": 1,
+   "production": "discontinued",
+   "edition": "limited"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&undefined=1&s_1=1&e_1=1&o=nr_desc"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "",
+   "page": 2,
+   "production": "discontinued",
+   "edition": "limited"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&undefined=1&s_1=1&e_1=1&o=nr_desc&current_page=2"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "",
+   "page": 17,
+   "production": "discontinued",
+   "edition": "limited"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&undefined=1&s_1=1&e_1=1&o=nr_desc&current_page=17"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "",
+   "page": 0,
+   "production": "discontinued",
+   "edition": "collectors"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&undefined=1&s_1=1&e_2=1&o=nr_desc"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "",
+   "page": 1,
+   "production": "discontinued",
+   "edition": "collectors"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&undefined=1&s_1=1&e_2=1&o=nr_desc"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "",
+   "page": 2,
+   "production": "discontinued",
+   "edition": "collectors"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&undefined=1&s_1=1&e_2=1&o=nr_desc&current_page=2"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "",
+   "page": 17,
+   "production": "discontinued",
+   "edition": "collectors"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&undefined=1&s_1=1&e_2=1&o=nr_desc&current_page=17"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "",
+   "page": 0,
+   "production": "discontinued",
+   "edition": "other"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&undefined=1&s_1=1&o=nr_desc"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "",
+   "page": 1,
+   "production": "discontinued",
+   "edition": "other"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&undefined=1&s_1=1&o=nr_desc"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "",
+   "page": 2,
+   "production": "discontinued",
+   "edition": "other"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&undefined=1&s_1=1&o=nr_desc&current_page=2"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "",
+   "page": 17,
+   "production": "discontinued",
+   "edition": "other"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&undefined=1&s_1=1&o=nr_desc&current_page=17"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "",
+   "page": 0,
+   "production": "other",
+   "edition": "all"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&undefined=1&o=nr_desc"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "",
+   "page": 1,
+   "production": "other",
+   "edition": "all"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&undefined=1&o=nr_desc"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "",
+   "page": 2,
+   "production": "other",
+   "edition": "all"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&undefined=1&o=nr_desc&current_page=2"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "",
+   "page": 17,
+   "production": "other",
+   "edition": "all"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&undefined=1&o=nr_desc&current_page=17"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "",
+   "page": 0,
+   "production": "other",
+   "edition": "regular"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&undefined=1&e_0=1&o=nr_desc"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "",
+   "page": 1,
+   "production": "other",
+   "edition": "regular"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&undefined=1&e_0=1&o=nr_desc"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "",
+   "page": 2,
+   "production": "other",
+   "edition": "regular"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&undefined=1&e_0=1&o=nr_desc&current_page=2"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "",
+   "page": 17,
+   "production": "other",
+   "edition": "regular"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&undefined=1&e_0=1&o=nr_desc&current_page=17"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "",
+   "page": 0,
+   "production": "other",
+   "edition": "limited"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&undefined=1&e_1=1&o=nr_desc"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "",
+   "page": 1,
+   "production": "other",
+   "edition": "limited"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&undefined=1&e_1=1&o=nr_desc"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "",
+   "page": 2,
+   "production": "other",
+   "edition": "limited"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&undefined=1&e_1=1&o=nr_desc&current_page=2"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "",
+   "page": 17,
+   "production": "other",
+   "edition": "limited"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&undefined=1&e_1=1&o=nr_desc&current_page=17"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "",
+   "page": 0,
+   "production": "other",
+   "edition": "collectors"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&undefined=1&e_2=1&o=nr_desc"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "",
+   "page": 1,
+   "production": "other",
+   "edition": "collectors"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&undefined=1&e_2=1&o=nr_desc"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "",
+   "page": 2,
+   "production": "other",
+   "edition": "collectors"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&undefined=1&e_2=1&o=nr_desc&current_page=2"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "",
+   "page": 17,
+   "production": "other",
+   "edition": "collectors"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&undefined=1&e_2=1&o=nr_desc&current_page=17"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "",
+   "page": 0,
+   "production": "other",
+   "edition": "other"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&undefined=1&o=nr_desc"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "",
+   "page": 1,
+   "production": "other",
+   "edition": "other"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&undefined=1&o=nr_desc"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "",
+   "page": 2,
+   "production": "other",
+   "edition": "other"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&undefined=1&o=nr_desc&current_page=2"
+ },
+ {
+  "input": {
+   "fn": "rankingSource",
+   "category": "",
+   "page": 17,
+   "production": "other",
+   "edition": "other"
+  },
+  "output": "https://www.parfumo.com/s_perfumes_x.php?in=1&undefined=1&o=nr_desc&current_page=17"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "Creed",
+   "page": 1,
+   "slug": null
+  },
+  "output": "https://www.parfumo.com/Perfumes/Creed?page=1"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "Creed",
+   "page": 2,
+   "slug": null
+  },
+  "output": "https://www.parfumo.com/Perfumes/Creed?page=2"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "Creed",
+   "page": 0,
+   "slug": null
+  },
+  "output": "https://www.parfumo.com/Perfumes/Creed?page=0"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "Creed",
+   "page": 1,
+   "slug": null,
+   "noSlug": true
+  },
+  "output": "https://www.parfumo.com/Perfumes/Creed?page=1"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "Creed",
+   "page": 1,
+   "slug": ""
+  },
+  "output": "https://www.parfumo.com/Perfumes/Creed?page=1"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "Creed",
+   "page": 1,
+   "slug": "maison-tahite"
+  },
+  "output": "https://www.parfumo.com/Perfumes/maison-tahite?page=1"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "Creed",
+   "page": 2,
+   "slug": "maison-tahite"
+  },
+  "output": "https://www.parfumo.com/Perfumes/maison-tahite?page=2"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "Creed",
+   "page": 0,
+   "slug": "maison-tahite"
+  },
+  "output": "https://www.parfumo.com/Perfumes/maison-tahite?page=0"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "Creed",
+   "page": 1,
+   "slug": "Tom_Ford"
+  },
+  "output": "https://www.parfumo.com/Perfumes/Tom_Ford?page=1"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "Creed",
+   "page": 1,
+   "slug": "L%27Artisan_Parfumeur"
+  },
+  "output": "https://www.parfumo.com/Perfumes/L%27Artisan_Parfumeur?page=1"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "Creed",
+   "page": 1,
+   "slug": "Hermès"
+  },
+  "output": "https://www.parfumo.com/Perfumes/Hermès?page=1"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "Creed",
+   "page": 1,
+   "slug": "with space"
+  },
+  "output": "https://www.parfumo.com/Perfumes/Creed?page=1"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "Creed",
+   "page": 1,
+   "slug": "with/slash"
+  },
+  "output": "https://www.parfumo.com/Perfumes/Creed?page=1"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "Creed",
+   "page": 1,
+   "slug": "with?query"
+  },
+  "output": "https://www.parfumo.com/Perfumes/Creed?page=1"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "Creed",
+   "page": 1,
+   "slug": "with#hash"
+  },
+  "output": "https://www.parfumo.com/Perfumes/Creed?page=1"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "Creed",
+   "page": 1,
+   "slug": "tab\there"
+  },
+  "output": "https://www.parfumo.com/Perfumes/Creed?page=1"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "Creed",
+   "page": 1,
+   "slug": "nbsp here"
+  },
+  "output": "https://www.parfumo.com/Perfumes/Creed?page=1"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "Creed",
+   "page": 1,
+   "slug": "%"
+  },
+  "output": "https://www.parfumo.com/Perfumes/%?page=1"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "Creed",
+   "page": 1,
+   "slug": "-"
+  },
+  "output": "https://www.parfumo.com/Perfumes/-?page=1"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "Tom Ford",
+   "page": 1,
+   "slug": null
+  },
+  "output": "https://www.parfumo.com/Perfumes/Tom_Ford?page=1"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "Tom Ford",
+   "page": 2,
+   "slug": null
+  },
+  "output": "https://www.parfumo.com/Perfumes/Tom_Ford?page=2"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "Tom Ford",
+   "page": 0,
+   "slug": null
+  },
+  "output": "https://www.parfumo.com/Perfumes/Tom_Ford?page=0"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "Tom Ford",
+   "page": 1,
+   "slug": null,
+   "noSlug": true
+  },
+  "output": "https://www.parfumo.com/Perfumes/Tom_Ford?page=1"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "Tom Ford",
+   "page": 1,
+   "slug": ""
+  },
+  "output": "https://www.parfumo.com/Perfumes/Tom_Ford?page=1"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "Tom Ford",
+   "page": 1,
+   "slug": "maison-tahite"
+  },
+  "output": "https://www.parfumo.com/Perfumes/maison-tahite?page=1"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "Tom Ford",
+   "page": 2,
+   "slug": "maison-tahite"
+  },
+  "output": "https://www.parfumo.com/Perfumes/maison-tahite?page=2"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "Tom Ford",
+   "page": 0,
+   "slug": "maison-tahite"
+  },
+  "output": "https://www.parfumo.com/Perfumes/maison-tahite?page=0"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "Tom Ford",
+   "page": 1,
+   "slug": "Tom_Ford"
+  },
+  "output": "https://www.parfumo.com/Perfumes/Tom_Ford?page=1"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "Tom Ford",
+   "page": 1,
+   "slug": "L%27Artisan_Parfumeur"
+  },
+  "output": "https://www.parfumo.com/Perfumes/L%27Artisan_Parfumeur?page=1"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "Tom Ford",
+   "page": 1,
+   "slug": "Hermès"
+  },
+  "output": "https://www.parfumo.com/Perfumes/Hermès?page=1"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "Tom Ford",
+   "page": 1,
+   "slug": "with space"
+  },
+  "output": "https://www.parfumo.com/Perfumes/Tom_Ford?page=1"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "Tom Ford",
+   "page": 1,
+   "slug": "with/slash"
+  },
+  "output": "https://www.parfumo.com/Perfumes/Tom_Ford?page=1"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "Tom Ford",
+   "page": 1,
+   "slug": "with?query"
+  },
+  "output": "https://www.parfumo.com/Perfumes/Tom_Ford?page=1"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "Tom Ford",
+   "page": 1,
+   "slug": "with#hash"
+  },
+  "output": "https://www.parfumo.com/Perfumes/Tom_Ford?page=1"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "Tom Ford",
+   "page": 1,
+   "slug": "tab\there"
+  },
+  "output": "https://www.parfumo.com/Perfumes/Tom_Ford?page=1"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "Tom Ford",
+   "page": 1,
+   "slug": "nbsp here"
+  },
+  "output": "https://www.parfumo.com/Perfumes/Tom_Ford?page=1"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "Tom Ford",
+   "page": 1,
+   "slug": "%"
+  },
+  "output": "https://www.parfumo.com/Perfumes/%?page=1"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "Tom Ford",
+   "page": 1,
+   "slug": "-"
+  },
+  "output": "https://www.parfumo.com/Perfumes/-?page=1"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "  Tom   Ford  ",
+   "page": 1,
+   "slug": null
+  },
+  "output": "https://www.parfumo.com/Perfumes/Tom_Ford?page=1"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "  Tom   Ford  ",
+   "page": 2,
+   "slug": null
+  },
+  "output": "https://www.parfumo.com/Perfumes/Tom_Ford?page=2"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "  Tom   Ford  ",
+   "page": 0,
+   "slug": null
+  },
+  "output": "https://www.parfumo.com/Perfumes/Tom_Ford?page=0"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "  Tom   Ford  ",
+   "page": 1,
+   "slug": null,
+   "noSlug": true
+  },
+  "output": "https://www.parfumo.com/Perfumes/Tom_Ford?page=1"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "  Tom   Ford  ",
+   "page": 1,
+   "slug": ""
+  },
+  "output": "https://www.parfumo.com/Perfumes/Tom_Ford?page=1"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "  Tom   Ford  ",
+   "page": 1,
+   "slug": "maison-tahite"
+  },
+  "output": "https://www.parfumo.com/Perfumes/maison-tahite?page=1"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "  Tom   Ford  ",
+   "page": 2,
+   "slug": "maison-tahite"
+  },
+  "output": "https://www.parfumo.com/Perfumes/maison-tahite?page=2"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "  Tom   Ford  ",
+   "page": 0,
+   "slug": "maison-tahite"
+  },
+  "output": "https://www.parfumo.com/Perfumes/maison-tahite?page=0"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "  Tom   Ford  ",
+   "page": 1,
+   "slug": "Tom_Ford"
+  },
+  "output": "https://www.parfumo.com/Perfumes/Tom_Ford?page=1"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "  Tom   Ford  ",
+   "page": 1,
+   "slug": "L%27Artisan_Parfumeur"
+  },
+  "output": "https://www.parfumo.com/Perfumes/L%27Artisan_Parfumeur?page=1"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "  Tom   Ford  ",
+   "page": 1,
+   "slug": "Hermès"
+  },
+  "output": "https://www.parfumo.com/Perfumes/Hermès?page=1"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "  Tom   Ford  ",
+   "page": 1,
+   "slug": "with space"
+  },
+  "output": "https://www.parfumo.com/Perfumes/Tom_Ford?page=1"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "  Tom   Ford  ",
+   "page": 1,
+   "slug": "with/slash"
+  },
+  "output": "https://www.parfumo.com/Perfumes/Tom_Ford?page=1"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "  Tom   Ford  ",
+   "page": 1,
+   "slug": "with?query"
+  },
+  "output": "https://www.parfumo.com/Perfumes/Tom_Ford?page=1"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "  Tom   Ford  ",
+   "page": 1,
+   "slug": "with#hash"
+  },
+  "output": "https://www.parfumo.com/Perfumes/Tom_Ford?page=1"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "  Tom   Ford  ",
+   "page": 1,
+   "slug": "tab\there"
+  },
+  "output": "https://www.parfumo.com/Perfumes/Tom_Ford?page=1"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "  Tom   Ford  ",
+   "page": 1,
+   "slug": "nbsp here"
+  },
+  "output": "https://www.parfumo.com/Perfumes/Tom_Ford?page=1"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "  Tom   Ford  ",
+   "page": 1,
+   "slug": "%"
+  },
+  "output": "https://www.parfumo.com/Perfumes/%?page=1"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "  Tom   Ford  ",
+   "page": 1,
+   "slug": "-"
+  },
+  "output": "https://www.parfumo.com/Perfumes/-?page=1"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "Dolce & Gabbana",
+   "page": 1,
+   "slug": null
+  },
+  "output": "https://www.parfumo.com/Perfumes/Dolce_%26_Gabbana?page=1"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "Dolce & Gabbana",
+   "page": 2,
+   "slug": null
+  },
+  "output": "https://www.parfumo.com/Perfumes/Dolce_%26_Gabbana?page=2"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "Dolce & Gabbana",
+   "page": 0,
+   "slug": null
+  },
+  "output": "https://www.parfumo.com/Perfumes/Dolce_%26_Gabbana?page=0"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "Dolce & Gabbana",
+   "page": 1,
+   "slug": null,
+   "noSlug": true
+  },
+  "output": "https://www.parfumo.com/Perfumes/Dolce_%26_Gabbana?page=1"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "Dolce & Gabbana",
+   "page": 1,
+   "slug": ""
+  },
+  "output": "https://www.parfumo.com/Perfumes/Dolce_%26_Gabbana?page=1"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "Dolce & Gabbana",
+   "page": 1,
+   "slug": "maison-tahite"
+  },
+  "output": "https://www.parfumo.com/Perfumes/maison-tahite?page=1"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "Dolce & Gabbana",
+   "page": 2,
+   "slug": "maison-tahite"
+  },
+  "output": "https://www.parfumo.com/Perfumes/maison-tahite?page=2"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "Dolce & Gabbana",
+   "page": 0,
+   "slug": "maison-tahite"
+  },
+  "output": "https://www.parfumo.com/Perfumes/maison-tahite?page=0"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "Dolce & Gabbana",
+   "page": 1,
+   "slug": "Tom_Ford"
+  },
+  "output": "https://www.parfumo.com/Perfumes/Tom_Ford?page=1"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "Dolce & Gabbana",
+   "page": 1,
+   "slug": "L%27Artisan_Parfumeur"
+  },
+  "output": "https://www.parfumo.com/Perfumes/L%27Artisan_Parfumeur?page=1"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "Dolce & Gabbana",
+   "page": 1,
+   "slug": "Hermès"
+  },
+  "output": "https://www.parfumo.com/Perfumes/Hermès?page=1"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "Dolce & Gabbana",
+   "page": 1,
+   "slug": "with space"
+  },
+  "output": "https://www.parfumo.com/Perfumes/Dolce_%26_Gabbana?page=1"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "Dolce & Gabbana",
+   "page": 1,
+   "slug": "with/slash"
+  },
+  "output": "https://www.parfumo.com/Perfumes/Dolce_%26_Gabbana?page=1"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "Dolce & Gabbana",
+   "page": 1,
+   "slug": "with?query"
+  },
+  "output": "https://www.parfumo.com/Perfumes/Dolce_%26_Gabbana?page=1"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "Dolce & Gabbana",
+   "page": 1,
+   "slug": "with#hash"
+  },
+  "output": "https://www.parfumo.com/Perfumes/Dolce_%26_Gabbana?page=1"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "Dolce & Gabbana",
+   "page": 1,
+   "slug": "tab\there"
+  },
+  "output": "https://www.parfumo.com/Perfumes/Dolce_%26_Gabbana?page=1"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "Dolce & Gabbana",
+   "page": 1,
+   "slug": "nbsp here"
+  },
+  "output": "https://www.parfumo.com/Perfumes/Dolce_%26_Gabbana?page=1"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "Dolce & Gabbana",
+   "page": 1,
+   "slug": "%"
+  },
+  "output": "https://www.parfumo.com/Perfumes/%?page=1"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "Dolce & Gabbana",
+   "page": 1,
+   "slug": "-"
+  },
+  "output": "https://www.parfumo.com/Perfumes/-?page=1"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "L'Artisan Parfumeur",
+   "page": 1,
+   "slug": null
+  },
+  "output": "https://www.parfumo.com/Perfumes/L'Artisan_Parfumeur?page=1"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "L'Artisan Parfumeur",
+   "page": 2,
+   "slug": null
+  },
+  "output": "https://www.parfumo.com/Perfumes/L'Artisan_Parfumeur?page=2"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "L'Artisan Parfumeur",
+   "page": 0,
+   "slug": null
+  },
+  "output": "https://www.parfumo.com/Perfumes/L'Artisan_Parfumeur?page=0"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "L'Artisan Parfumeur",
+   "page": 1,
+   "slug": null,
+   "noSlug": true
+  },
+  "output": "https://www.parfumo.com/Perfumes/L'Artisan_Parfumeur?page=1"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "L'Artisan Parfumeur",
+   "page": 1,
+   "slug": ""
+  },
+  "output": "https://www.parfumo.com/Perfumes/L'Artisan_Parfumeur?page=1"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "L'Artisan Parfumeur",
+   "page": 1,
+   "slug": "maison-tahite"
+  },
+  "output": "https://www.parfumo.com/Perfumes/maison-tahite?page=1"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "L'Artisan Parfumeur",
+   "page": 2,
+   "slug": "maison-tahite"
+  },
+  "output": "https://www.parfumo.com/Perfumes/maison-tahite?page=2"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "L'Artisan Parfumeur",
+   "page": 0,
+   "slug": "maison-tahite"
+  },
+  "output": "https://www.parfumo.com/Perfumes/maison-tahite?page=0"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "L'Artisan Parfumeur",
+   "page": 1,
+   "slug": "Tom_Ford"
+  },
+  "output": "https://www.parfumo.com/Perfumes/Tom_Ford?page=1"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "L'Artisan Parfumeur",
+   "page": 1,
+   "slug": "L%27Artisan_Parfumeur"
+  },
+  "output": "https://www.parfumo.com/Perfumes/L%27Artisan_Parfumeur?page=1"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "L'Artisan Parfumeur",
+   "page": 1,
+   "slug": "Hermès"
+  },
+  "output": "https://www.parfumo.com/Perfumes/Hermès?page=1"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "L'Artisan Parfumeur",
+   "page": 1,
+   "slug": "with space"
+  },
+  "output": "https://www.parfumo.com/Perfumes/L'Artisan_Parfumeur?page=1"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "L'Artisan Parfumeur",
+   "page": 1,
+   "slug": "with/slash"
+  },
+  "output": "https://www.parfumo.com/Perfumes/L'Artisan_Parfumeur?page=1"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "L'Artisan Parfumeur",
+   "page": 1,
+   "slug": "with?query"
+  },
+  "output": "https://www.parfumo.com/Perfumes/L'Artisan_Parfumeur?page=1"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "L'Artisan Parfumeur",
+   "page": 1,
+   "slug": "with#hash"
+  },
+  "output": "https://www.parfumo.com/Perfumes/L'Artisan_Parfumeur?page=1"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "L'Artisan Parfumeur",
+   "page": 1,
+   "slug": "tab\there"
+  },
+  "output": "https://www.parfumo.com/Perfumes/L'Artisan_Parfumeur?page=1"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "L'Artisan Parfumeur",
+   "page": 1,
+   "slug": "nbsp here"
+  },
+  "output": "https://www.parfumo.com/Perfumes/L'Artisan_Parfumeur?page=1"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "L'Artisan Parfumeur",
+   "page": 1,
+   "slug": "%"
+  },
+  "output": "https://www.parfumo.com/Perfumes/%?page=1"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "L'Artisan Parfumeur",
+   "page": 1,
+   "slug": "-"
+  },
+  "output": "https://www.parfumo.com/Perfumes/-?page=1"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "Hermès",
+   "page": 1,
+   "slug": null
+  },
+  "output": "https://www.parfumo.com/Perfumes/Herm%C3%A8s?page=1"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "Hermès",
+   "page": 2,
+   "slug": null
+  },
+  "output": "https://www.parfumo.com/Perfumes/Herm%C3%A8s?page=2"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "Hermès",
+   "page": 0,
+   "slug": null
+  },
+  "output": "https://www.parfumo.com/Perfumes/Herm%C3%A8s?page=0"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "Hermès",
+   "page": 1,
+   "slug": null,
+   "noSlug": true
+  },
+  "output": "https://www.parfumo.com/Perfumes/Herm%C3%A8s?page=1"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "Hermès",
+   "page": 1,
+   "slug": ""
+  },
+  "output": "https://www.parfumo.com/Perfumes/Herm%C3%A8s?page=1"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "Hermès",
+   "page": 1,
+   "slug": "maison-tahite"
+  },
+  "output": "https://www.parfumo.com/Perfumes/maison-tahite?page=1"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "Hermès",
+   "page": 2,
+   "slug": "maison-tahite"
+  },
+  "output": "https://www.parfumo.com/Perfumes/maison-tahite?page=2"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "Hermès",
+   "page": 0,
+   "slug": "maison-tahite"
+  },
+  "output": "https://www.parfumo.com/Perfumes/maison-tahite?page=0"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "Hermès",
+   "page": 1,
+   "slug": "Tom_Ford"
+  },
+  "output": "https://www.parfumo.com/Perfumes/Tom_Ford?page=1"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "Hermès",
+   "page": 1,
+   "slug": "L%27Artisan_Parfumeur"
+  },
+  "output": "https://www.parfumo.com/Perfumes/L%27Artisan_Parfumeur?page=1"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "Hermès",
+   "page": 1,
+   "slug": "Hermès"
+  },
+  "output": "https://www.parfumo.com/Perfumes/Hermès?page=1"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "Hermès",
+   "page": 1,
+   "slug": "with space"
+  },
+  "output": "https://www.parfumo.com/Perfumes/Herm%C3%A8s?page=1"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "Hermès",
+   "page": 1,
+   "slug": "with/slash"
+  },
+  "output": "https://www.parfumo.com/Perfumes/Herm%C3%A8s?page=1"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "Hermès",
+   "page": 1,
+   "slug": "with?query"
+  },
+  "output": "https://www.parfumo.com/Perfumes/Herm%C3%A8s?page=1"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "Hermès",
+   "page": 1,
+   "slug": "with#hash"
+  },
+  "output": "https://www.parfumo.com/Perfumes/Herm%C3%A8s?page=1"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "Hermès",
+   "page": 1,
+   "slug": "tab\there"
+  },
+  "output": "https://www.parfumo.com/Perfumes/Herm%C3%A8s?page=1"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "Hermès",
+   "page": 1,
+   "slug": "nbsp here"
+  },
+  "output": "https://www.parfumo.com/Perfumes/Herm%C3%A8s?page=1"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "Hermès",
+   "page": 1,
+   "slug": "%"
+  },
+  "output": "https://www.parfumo.com/Perfumes/%?page=1"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "Hermès",
+   "page": 1,
+   "slug": "-"
+  },
+  "output": "https://www.parfumo.com/Perfumes/-?page=1"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "Maison Tahité",
+   "page": 1,
+   "slug": null
+  },
+  "output": "https://www.parfumo.com/Perfumes/Maison_Tahit%C3%A9?page=1"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "Maison Tahité",
+   "page": 2,
+   "slug": null
+  },
+  "output": "https://www.parfumo.com/Perfumes/Maison_Tahit%C3%A9?page=2"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "Maison Tahité",
+   "page": 0,
+   "slug": null
+  },
+  "output": "https://www.parfumo.com/Perfumes/Maison_Tahit%C3%A9?page=0"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "Maison Tahité",
+   "page": 1,
+   "slug": null,
+   "noSlug": true
+  },
+  "output": "https://www.parfumo.com/Perfumes/Maison_Tahit%C3%A9?page=1"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "Maison Tahité",
+   "page": 1,
+   "slug": ""
+  },
+  "output": "https://www.parfumo.com/Perfumes/Maison_Tahit%C3%A9?page=1"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "Maison Tahité",
+   "page": 1,
+   "slug": "maison-tahite"
+  },
+  "output": "https://www.parfumo.com/Perfumes/maison-tahite?page=1"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "Maison Tahité",
+   "page": 2,
+   "slug": "maison-tahite"
+  },
+  "output": "https://www.parfumo.com/Perfumes/maison-tahite?page=2"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "Maison Tahité",
+   "page": 0,
+   "slug": "maison-tahite"
+  },
+  "output": "https://www.parfumo.com/Perfumes/maison-tahite?page=0"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "Maison Tahité",
+   "page": 1,
+   "slug": "Tom_Ford"
+  },
+  "output": "https://www.parfumo.com/Perfumes/Tom_Ford?page=1"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "Maison Tahité",
+   "page": 1,
+   "slug": "L%27Artisan_Parfumeur"
+  },
+  "output": "https://www.parfumo.com/Perfumes/L%27Artisan_Parfumeur?page=1"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "Maison Tahité",
+   "page": 1,
+   "slug": "Hermès"
+  },
+  "output": "https://www.parfumo.com/Perfumes/Hermès?page=1"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "Maison Tahité",
+   "page": 1,
+   "slug": "with space"
+  },
+  "output": "https://www.parfumo.com/Perfumes/Maison_Tahit%C3%A9?page=1"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "Maison Tahité",
+   "page": 1,
+   "slug": "with/slash"
+  },
+  "output": "https://www.parfumo.com/Perfumes/Maison_Tahit%C3%A9?page=1"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "Maison Tahité",
+   "page": 1,
+   "slug": "with?query"
+  },
+  "output": "https://www.parfumo.com/Perfumes/Maison_Tahit%C3%A9?page=1"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "Maison Tahité",
+   "page": 1,
+   "slug": "with#hash"
+  },
+  "output": "https://www.parfumo.com/Perfumes/Maison_Tahit%C3%A9?page=1"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "Maison Tahité",
+   "page": 1,
+   "slug": "tab\there"
+  },
+  "output": "https://www.parfumo.com/Perfumes/Maison_Tahit%C3%A9?page=1"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "Maison Tahité",
+   "page": 1,
+   "slug": "nbsp here"
+  },
+  "output": "https://www.parfumo.com/Perfumes/Maison_Tahit%C3%A9?page=1"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "Maison Tahité",
+   "page": 1,
+   "slug": "%"
+  },
+  "output": "https://www.parfumo.com/Perfumes/%?page=1"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "Maison Tahité",
+   "page": 1,
+   "slug": "-"
+  },
+  "output": "https://www.parfumo.com/Perfumes/-?page=1"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "D.S. & Durga",
+   "page": 1,
+   "slug": null
+  },
+  "output": "https://www.parfumo.com/Perfumes/D.S._%26_Durga?page=1"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "D.S. & Durga",
+   "page": 2,
+   "slug": null
+  },
+  "output": "https://www.parfumo.com/Perfumes/D.S._%26_Durga?page=2"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "D.S. & Durga",
+   "page": 0,
+   "slug": null
+  },
+  "output": "https://www.parfumo.com/Perfumes/D.S._%26_Durga?page=0"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "D.S. & Durga",
+   "page": 1,
+   "slug": null,
+   "noSlug": true
+  },
+  "output": "https://www.parfumo.com/Perfumes/D.S._%26_Durga?page=1"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "D.S. & Durga",
+   "page": 1,
+   "slug": ""
+  },
+  "output": "https://www.parfumo.com/Perfumes/D.S._%26_Durga?page=1"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "D.S. & Durga",
+   "page": 1,
+   "slug": "maison-tahite"
+  },
+  "output": "https://www.parfumo.com/Perfumes/maison-tahite?page=1"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "D.S. & Durga",
+   "page": 2,
+   "slug": "maison-tahite"
+  },
+  "output": "https://www.parfumo.com/Perfumes/maison-tahite?page=2"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "D.S. & Durga",
+   "page": 0,
+   "slug": "maison-tahite"
+  },
+  "output": "https://www.parfumo.com/Perfumes/maison-tahite?page=0"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "D.S. & Durga",
+   "page": 1,
+   "slug": "Tom_Ford"
+  },
+  "output": "https://www.parfumo.com/Perfumes/Tom_Ford?page=1"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "D.S. & Durga",
+   "page": 1,
+   "slug": "L%27Artisan_Parfumeur"
+  },
+  "output": "https://www.parfumo.com/Perfumes/L%27Artisan_Parfumeur?page=1"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "D.S. & Durga",
+   "page": 1,
+   "slug": "Hermès"
+  },
+  "output": "https://www.parfumo.com/Perfumes/Hermès?page=1"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "D.S. & Durga",
+   "page": 1,
+   "slug": "with space"
+  },
+  "output": "https://www.parfumo.com/Perfumes/D.S._%26_Durga?page=1"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "D.S. & Durga",
+   "page": 1,
+   "slug": "with/slash"
+  },
+  "output": "https://www.parfumo.com/Perfumes/D.S._%26_Durga?page=1"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "D.S. & Durga",
+   "page": 1,
+   "slug": "with?query"
+  },
+  "output": "https://www.parfumo.com/Perfumes/D.S._%26_Durga?page=1"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "D.S. & Durga",
+   "page": 1,
+   "slug": "with#hash"
+  },
+  "output": "https://www.parfumo.com/Perfumes/D.S._%26_Durga?page=1"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "D.S. & Durga",
+   "page": 1,
+   "slug": "tab\there"
+  },
+  "output": "https://www.parfumo.com/Perfumes/D.S._%26_Durga?page=1"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "D.S. & Durga",
+   "page": 1,
+   "slug": "nbsp here"
+  },
+  "output": "https://www.parfumo.com/Perfumes/D.S._%26_Durga?page=1"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "D.S. & Durga",
+   "page": 1,
+   "slug": "%"
+  },
+  "output": "https://www.parfumo.com/Perfumes/%?page=1"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "D.S. & Durga",
+   "page": 1,
+   "slug": "-"
+  },
+  "output": "https://www.parfumo.com/Perfumes/-?page=1"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "4711",
+   "page": 1,
+   "slug": null
+  },
+  "output": "https://www.parfumo.com/Perfumes/4711?page=1"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "4711",
+   "page": 2,
+   "slug": null
+  },
+  "output": "https://www.parfumo.com/Perfumes/4711?page=2"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "4711",
+   "page": 0,
+   "slug": null
+  },
+  "output": "https://www.parfumo.com/Perfumes/4711?page=0"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "4711",
+   "page": 1,
+   "slug": null,
+   "noSlug": true
+  },
+  "output": "https://www.parfumo.com/Perfumes/4711?page=1"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "4711",
+   "page": 1,
+   "slug": ""
+  },
+  "output": "https://www.parfumo.com/Perfumes/4711?page=1"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "4711",
+   "page": 1,
+   "slug": "maison-tahite"
+  },
+  "output": "https://www.parfumo.com/Perfumes/maison-tahite?page=1"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "4711",
+   "page": 2,
+   "slug": "maison-tahite"
+  },
+  "output": "https://www.parfumo.com/Perfumes/maison-tahite?page=2"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "4711",
+   "page": 0,
+   "slug": "maison-tahite"
+  },
+  "output": "https://www.parfumo.com/Perfumes/maison-tahite?page=0"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "4711",
+   "page": 1,
+   "slug": "Tom_Ford"
+  },
+  "output": "https://www.parfumo.com/Perfumes/Tom_Ford?page=1"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "4711",
+   "page": 1,
+   "slug": "L%27Artisan_Parfumeur"
+  },
+  "output": "https://www.parfumo.com/Perfumes/L%27Artisan_Parfumeur?page=1"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "4711",
+   "page": 1,
+   "slug": "Hermès"
+  },
+  "output": "https://www.parfumo.com/Perfumes/Hermès?page=1"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "4711",
+   "page": 1,
+   "slug": "with space"
+  },
+  "output": "https://www.parfumo.com/Perfumes/4711?page=1"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "4711",
+   "page": 1,
+   "slug": "with/slash"
+  },
+  "output": "https://www.parfumo.com/Perfumes/4711?page=1"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "4711",
+   "page": 1,
+   "slug": "with?query"
+  },
+  "output": "https://www.parfumo.com/Perfumes/4711?page=1"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "4711",
+   "page": 1,
+   "slug": "with#hash"
+  },
+  "output": "https://www.parfumo.com/Perfumes/4711?page=1"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "4711",
+   "page": 1,
+   "slug": "tab\there"
+  },
+  "output": "https://www.parfumo.com/Perfumes/4711?page=1"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "4711",
+   "page": 1,
+   "slug": "nbsp here"
+  },
+  "output": "https://www.parfumo.com/Perfumes/4711?page=1"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "4711",
+   "page": 1,
+   "slug": "%"
+  },
+  "output": "https://www.parfumo.com/Perfumes/%?page=1"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "4711",
+   "page": 1,
+   "slug": "-"
+  },
+  "output": "https://www.parfumo.com/Perfumes/-?page=1"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "a/b?c#d",
+   "page": 1,
+   "slug": null
+  },
+  "output": "https://www.parfumo.com/Perfumes/a%2Fb%3Fc%23d?page=1"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "a/b?c#d",
+   "page": 2,
+   "slug": null
+  },
+  "output": "https://www.parfumo.com/Perfumes/a%2Fb%3Fc%23d?page=2"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "a/b?c#d",
+   "page": 0,
+   "slug": null
+  },
+  "output": "https://www.parfumo.com/Perfumes/a%2Fb%3Fc%23d?page=0"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "a/b?c#d",
+   "page": 1,
+   "slug": null,
+   "noSlug": true
+  },
+  "output": "https://www.parfumo.com/Perfumes/a%2Fb%3Fc%23d?page=1"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "a/b?c#d",
+   "page": 1,
+   "slug": ""
+  },
+  "output": "https://www.parfumo.com/Perfumes/a%2Fb%3Fc%23d?page=1"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "a/b?c#d",
+   "page": 1,
+   "slug": "maison-tahite"
+  },
+  "output": "https://www.parfumo.com/Perfumes/maison-tahite?page=1"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "a/b?c#d",
+   "page": 2,
+   "slug": "maison-tahite"
+  },
+  "output": "https://www.parfumo.com/Perfumes/maison-tahite?page=2"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "a/b?c#d",
+   "page": 0,
+   "slug": "maison-tahite"
+  },
+  "output": "https://www.parfumo.com/Perfumes/maison-tahite?page=0"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "a/b?c#d",
+   "page": 1,
+   "slug": "Tom_Ford"
+  },
+  "output": "https://www.parfumo.com/Perfumes/Tom_Ford?page=1"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "a/b?c#d",
+   "page": 1,
+   "slug": "L%27Artisan_Parfumeur"
+  },
+  "output": "https://www.parfumo.com/Perfumes/L%27Artisan_Parfumeur?page=1"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "a/b?c#d",
+   "page": 1,
+   "slug": "Hermès"
+  },
+  "output": "https://www.parfumo.com/Perfumes/Hermès?page=1"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "a/b?c#d",
+   "page": 1,
+   "slug": "with space"
+  },
+  "output": "https://www.parfumo.com/Perfumes/a%2Fb%3Fc%23d?page=1"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "a/b?c#d",
+   "page": 1,
+   "slug": "with/slash"
+  },
+  "output": "https://www.parfumo.com/Perfumes/a%2Fb%3Fc%23d?page=1"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "a/b?c#d",
+   "page": 1,
+   "slug": "with?query"
+  },
+  "output": "https://www.parfumo.com/Perfumes/a%2Fb%3Fc%23d?page=1"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "a/b?c#d",
+   "page": 1,
+   "slug": "with#hash"
+  },
+  "output": "https://www.parfumo.com/Perfumes/a%2Fb%3Fc%23d?page=1"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "a/b?c#d",
+   "page": 1,
+   "slug": "tab\there"
+  },
+  "output": "https://www.parfumo.com/Perfumes/a%2Fb%3Fc%23d?page=1"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "a/b?c#d",
+   "page": 1,
+   "slug": "nbsp here"
+  },
+  "output": "https://www.parfumo.com/Perfumes/a%2Fb%3Fc%23d?page=1"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "a/b?c#d",
+   "page": 1,
+   "slug": "%"
+  },
+  "output": "https://www.parfumo.com/Perfumes/%?page=1"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "a/b?c#d",
+   "page": 1,
+   "slug": "-"
+  },
+  "output": "https://www.parfumo.com/Perfumes/-?page=1"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "",
+   "page": 1,
+   "slug": null
+  },
+  "output": "https://www.parfumo.com/Perfumes/?page=1"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "",
+   "page": 2,
+   "slug": null
+  },
+  "output": "https://www.parfumo.com/Perfumes/?page=2"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "",
+   "page": 0,
+   "slug": null
+  },
+  "output": "https://www.parfumo.com/Perfumes/?page=0"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "",
+   "page": 1,
+   "slug": null,
+   "noSlug": true
+  },
+  "output": "https://www.parfumo.com/Perfumes/?page=1"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "",
+   "page": 1,
+   "slug": ""
+  },
+  "output": "https://www.parfumo.com/Perfumes/?page=1"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "",
+   "page": 1,
+   "slug": "maison-tahite"
+  },
+  "output": "https://www.parfumo.com/Perfumes/maison-tahite?page=1"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "",
+   "page": 2,
+   "slug": "maison-tahite"
+  },
+  "output": "https://www.parfumo.com/Perfumes/maison-tahite?page=2"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "",
+   "page": 0,
+   "slug": "maison-tahite"
+  },
+  "output": "https://www.parfumo.com/Perfumes/maison-tahite?page=0"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "",
+   "page": 1,
+   "slug": "Tom_Ford"
+  },
+  "output": "https://www.parfumo.com/Perfumes/Tom_Ford?page=1"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "",
+   "page": 1,
+   "slug": "L%27Artisan_Parfumeur"
+  },
+  "output": "https://www.parfumo.com/Perfumes/L%27Artisan_Parfumeur?page=1"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "",
+   "page": 1,
+   "slug": "Hermès"
+  },
+  "output": "https://www.parfumo.com/Perfumes/Hermès?page=1"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "",
+   "page": 1,
+   "slug": "with space"
+  },
+  "output": "https://www.parfumo.com/Perfumes/?page=1"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "",
+   "page": 1,
+   "slug": "with/slash"
+  },
+  "output": "https://www.parfumo.com/Perfumes/?page=1"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "",
+   "page": 1,
+   "slug": "with?query"
+  },
+  "output": "https://www.parfumo.com/Perfumes/?page=1"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "",
+   "page": 1,
+   "slug": "with#hash"
+  },
+  "output": "https://www.parfumo.com/Perfumes/?page=1"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "",
+   "page": 1,
+   "slug": "tab\there"
+  },
+  "output": "https://www.parfumo.com/Perfumes/?page=1"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "",
+   "page": 1,
+   "slug": "nbsp here"
+  },
+  "output": "https://www.parfumo.com/Perfumes/?page=1"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "",
+   "page": 1,
+   "slug": "%"
+  },
+  "output": "https://www.parfumo.com/Perfumes/%?page=1"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "",
+   "page": 1,
+   "slug": "-"
+  },
+  "output": "https://www.parfumo.com/Perfumes/-?page=1"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "日本 香水",
+   "page": 1,
+   "slug": null
+  },
+  "output": "https://www.parfumo.com/Perfumes/%E6%97%A5%E6%9C%AC_%E9%A6%99%E6%B0%B4?page=1"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "日本 香水",
+   "page": 2,
+   "slug": null
+  },
+  "output": "https://www.parfumo.com/Perfumes/%E6%97%A5%E6%9C%AC_%E9%A6%99%E6%B0%B4?page=2"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "日本 香水",
+   "page": 0,
+   "slug": null
+  },
+  "output": "https://www.parfumo.com/Perfumes/%E6%97%A5%E6%9C%AC_%E9%A6%99%E6%B0%B4?page=0"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "日本 香水",
+   "page": 1,
+   "slug": null,
+   "noSlug": true
+  },
+  "output": "https://www.parfumo.com/Perfumes/%E6%97%A5%E6%9C%AC_%E9%A6%99%E6%B0%B4?page=1"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "日本 香水",
+   "page": 1,
+   "slug": ""
+  },
+  "output": "https://www.parfumo.com/Perfumes/%E6%97%A5%E6%9C%AC_%E9%A6%99%E6%B0%B4?page=1"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "日本 香水",
+   "page": 1,
+   "slug": "maison-tahite"
+  },
+  "output": "https://www.parfumo.com/Perfumes/maison-tahite?page=1"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "日本 香水",
+   "page": 2,
+   "slug": "maison-tahite"
+  },
+  "output": "https://www.parfumo.com/Perfumes/maison-tahite?page=2"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "日本 香水",
+   "page": 0,
+   "slug": "maison-tahite"
+  },
+  "output": "https://www.parfumo.com/Perfumes/maison-tahite?page=0"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "日本 香水",
+   "page": 1,
+   "slug": "Tom_Ford"
+  },
+  "output": "https://www.parfumo.com/Perfumes/Tom_Ford?page=1"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "日本 香水",
+   "page": 1,
+   "slug": "L%27Artisan_Parfumeur"
+  },
+  "output": "https://www.parfumo.com/Perfumes/L%27Artisan_Parfumeur?page=1"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "日本 香水",
+   "page": 1,
+   "slug": "Hermès"
+  },
+  "output": "https://www.parfumo.com/Perfumes/Hermès?page=1"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "日本 香水",
+   "page": 1,
+   "slug": "with space"
+  },
+  "output": "https://www.parfumo.com/Perfumes/%E6%97%A5%E6%9C%AC_%E9%A6%99%E6%B0%B4?page=1"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "日本 香水",
+   "page": 1,
+   "slug": "with/slash"
+  },
+  "output": "https://www.parfumo.com/Perfumes/%E6%97%A5%E6%9C%AC_%E9%A6%99%E6%B0%B4?page=1"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "日本 香水",
+   "page": 1,
+   "slug": "with?query"
+  },
+  "output": "https://www.parfumo.com/Perfumes/%E6%97%A5%E6%9C%AC_%E9%A6%99%E6%B0%B4?page=1"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "日本 香水",
+   "page": 1,
+   "slug": "with#hash"
+  },
+  "output": "https://www.parfumo.com/Perfumes/%E6%97%A5%E6%9C%AC_%E9%A6%99%E6%B0%B4?page=1"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "日本 香水",
+   "page": 1,
+   "slug": "tab\there"
+  },
+  "output": "https://www.parfumo.com/Perfumes/%E6%97%A5%E6%9C%AC_%E9%A6%99%E6%B0%B4?page=1"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "日本 香水",
+   "page": 1,
+   "slug": "nbsp here"
+  },
+  "output": "https://www.parfumo.com/Perfumes/%E6%97%A5%E6%9C%AC_%E9%A6%99%E6%B0%B4?page=1"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "日本 香水",
+   "page": 1,
+   "slug": "%"
+  },
+  "output": "https://www.parfumo.com/Perfumes/%?page=1"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "日本 香水",
+   "page": 1,
+   "slug": "-"
+  },
+  "output": "https://www.parfumo.com/Perfumes/-?page=1"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "Tab\tand\nline",
+   "page": 1,
+   "slug": null
+  },
+  "output": "https://www.parfumo.com/Perfumes/Tab_and_line?page=1"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "Tab\tand\nline",
+   "page": 2,
+   "slug": null
+  },
+  "output": "https://www.parfumo.com/Perfumes/Tab_and_line?page=2"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "Tab\tand\nline",
+   "page": 0,
+   "slug": null
+  },
+  "output": "https://www.parfumo.com/Perfumes/Tab_and_line?page=0"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "Tab\tand\nline",
+   "page": 1,
+   "slug": null,
+   "noSlug": true
+  },
+  "output": "https://www.parfumo.com/Perfumes/Tab_and_line?page=1"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "Tab\tand\nline",
+   "page": 1,
+   "slug": ""
+  },
+  "output": "https://www.parfumo.com/Perfumes/Tab_and_line?page=1"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "Tab\tand\nline",
+   "page": 1,
+   "slug": "maison-tahite"
+  },
+  "output": "https://www.parfumo.com/Perfumes/maison-tahite?page=1"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "Tab\tand\nline",
+   "page": 2,
+   "slug": "maison-tahite"
+  },
+  "output": "https://www.parfumo.com/Perfumes/maison-tahite?page=2"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "Tab\tand\nline",
+   "page": 0,
+   "slug": "maison-tahite"
+  },
+  "output": "https://www.parfumo.com/Perfumes/maison-tahite?page=0"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "Tab\tand\nline",
+   "page": 1,
+   "slug": "Tom_Ford"
+  },
+  "output": "https://www.parfumo.com/Perfumes/Tom_Ford?page=1"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "Tab\tand\nline",
+   "page": 1,
+   "slug": "L%27Artisan_Parfumeur"
+  },
+  "output": "https://www.parfumo.com/Perfumes/L%27Artisan_Parfumeur?page=1"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "Tab\tand\nline",
+   "page": 1,
+   "slug": "Hermès"
+  },
+  "output": "https://www.parfumo.com/Perfumes/Hermès?page=1"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "Tab\tand\nline",
+   "page": 1,
+   "slug": "with space"
+  },
+  "output": "https://www.parfumo.com/Perfumes/Tab_and_line?page=1"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "Tab\tand\nline",
+   "page": 1,
+   "slug": "with/slash"
+  },
+  "output": "https://www.parfumo.com/Perfumes/Tab_and_line?page=1"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "Tab\tand\nline",
+   "page": 1,
+   "slug": "with?query"
+  },
+  "output": "https://www.parfumo.com/Perfumes/Tab_and_line?page=1"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "Tab\tand\nline",
+   "page": 1,
+   "slug": "with#hash"
+  },
+  "output": "https://www.parfumo.com/Perfumes/Tab_and_line?page=1"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "Tab\tand\nline",
+   "page": 1,
+   "slug": "tab\there"
+  },
+  "output": "https://www.parfumo.com/Perfumes/Tab_and_line?page=1"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "Tab\tand\nline",
+   "page": 1,
+   "slug": "nbsp here"
+  },
+  "output": "https://www.parfumo.com/Perfumes/Tab_and_line?page=1"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "Tab\tand\nline",
+   "page": 1,
+   "slug": "%"
+  },
+  "output": "https://www.parfumo.com/Perfumes/%?page=1"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "Tab\tand\nline",
+   "page": 1,
+   "slug": "-"
+  },
+  "output": "https://www.parfumo.com/Perfumes/-?page=1"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "100%",
+   "page": 1,
+   "slug": null
+  },
+  "output": "https://www.parfumo.com/Perfumes/100%25?page=1"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "100%",
+   "page": 2,
+   "slug": null
+  },
+  "output": "https://www.parfumo.com/Perfumes/100%25?page=2"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "100%",
+   "page": 0,
+   "slug": null
+  },
+  "output": "https://www.parfumo.com/Perfumes/100%25?page=0"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "100%",
+   "page": 1,
+   "slug": null,
+   "noSlug": true
+  },
+  "output": "https://www.parfumo.com/Perfumes/100%25?page=1"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "100%",
+   "page": 1,
+   "slug": ""
+  },
+  "output": "https://www.parfumo.com/Perfumes/100%25?page=1"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "100%",
+   "page": 1,
+   "slug": "maison-tahite"
+  },
+  "output": "https://www.parfumo.com/Perfumes/maison-tahite?page=1"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "100%",
+   "page": 2,
+   "slug": "maison-tahite"
+  },
+  "output": "https://www.parfumo.com/Perfumes/maison-tahite?page=2"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "100%",
+   "page": 0,
+   "slug": "maison-tahite"
+  },
+  "output": "https://www.parfumo.com/Perfumes/maison-tahite?page=0"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "100%",
+   "page": 1,
+   "slug": "Tom_Ford"
+  },
+  "output": "https://www.parfumo.com/Perfumes/Tom_Ford?page=1"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "100%",
+   "page": 1,
+   "slug": "L%27Artisan_Parfumeur"
+  },
+  "output": "https://www.parfumo.com/Perfumes/L%27Artisan_Parfumeur?page=1"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "100%",
+   "page": 1,
+   "slug": "Hermès"
+  },
+  "output": "https://www.parfumo.com/Perfumes/Hermès?page=1"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "100%",
+   "page": 1,
+   "slug": "with space"
+  },
+  "output": "https://www.parfumo.com/Perfumes/100%25?page=1"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "100%",
+   "page": 1,
+   "slug": "with/slash"
+  },
+  "output": "https://www.parfumo.com/Perfumes/100%25?page=1"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "100%",
+   "page": 1,
+   "slug": "with?query"
+  },
+  "output": "https://www.parfumo.com/Perfumes/100%25?page=1"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "100%",
+   "page": 1,
+   "slug": "with#hash"
+  },
+  "output": "https://www.parfumo.com/Perfumes/100%25?page=1"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "100%",
+   "page": 1,
+   "slug": "tab\there"
+  },
+  "output": "https://www.parfumo.com/Perfumes/100%25?page=1"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "100%",
+   "page": 1,
+   "slug": "nbsp here"
+  },
+  "output": "https://www.parfumo.com/Perfumes/100%25?page=1"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "100%",
+   "page": 1,
+   "slug": "%"
+  },
+  "output": "https://www.parfumo.com/Perfumes/%?page=1"
+ },
+ {
+  "input": {
+   "fn": "brandSource",
+   "brand": "100%",
+   "page": 1,
+   "slug": "-"
+  },
+  "output": "https://www.parfumo.com/Perfumes/-?page=1"
+ }
+]

@@ -1,0 +1,6978 @@
+[
+ {
+  "input": "Le Mâle Élixir 125ml",
+  "output": "le male elixir"
+ },
+ {
+  "input": "L'Homme 3.4 fl oz",
+  "output": "lhomme"
+ },
+ {
+  "input": "Chanel N°5",
+  "output": "chanel no 5"
+ },
+ {
+  "input": "chanel no 5",
+  "output": "chanel no 5"
+ },
+ {
+  "input": "No.5",
+  "output": "no 5"
+ },
+ {
+  "input": "Sauvage EDT",
+  "output": "sauvage"
+ },
+ {
+  "input": "CK One",
+  "output": "ck one"
+ },
+ {
+  "input": "Not a Perfume",
+  "output": "not a perfume"
+ },
+ {
+  "input": "CREED AVENTUS eau de parfum 100ml vaporisateur spray",
+  "output": "creed aventus"
+ },
+ {
+  "input": "One Million",
+  "output": "one million"
+ },
+ {
+  "input": "Mon Paris",
+  "output": "mon paris"
+ },
+ {
+  "input": "bacc",
+  "output": "bacc"
+ },
+ {
+  "input": "creed av",
+  "output": "creed av"
+ },
+ {
+  "input": "CREED AVNETUS eau de parfum 100ml vaporisateur spray",
+  "output": "creed avnetus"
+ },
+ {
+  "input": "MAISON FRANCIS KURKDJIAN PARIS BACCARAT ROUGE 540 EXTRAIT DE PARFUM 70ml",
+  "output": "maison francis kurkdjian paris baccarat rouge 540"
+ },
+ {
+  "input": "maison francis kurkdjian baccaratrouge 540",
+  "output": "maison francis kurkdjian baccaratrouge 540"
+ },
+ {
+  "input": "mon paris",
+  "output": "mon paris"
+ },
+ {
+  "input": "one million paco",
+  "output": "one million paco"
+ },
+ {
+  "input": "CREED AVENTUS amber cedar rose musk jasmine citrus vanilla leather tobacco oud",
+  "output": "creed aventus amber cedar rose musk jasmine citrus vanilla leather tobacco oud"
+ },
+ {
+  "input": "asdkjh qwerty",
+  "output": "asdkjh qwerty"
+ },
+ {
+  "input": "Loren",
+  "output": "loren"
+ },
+ {
+  "input": "Al Ambra Loren",
+  "output": "al ambra loren"
+ },
+ {
+  "input": "Oud & Roses",
+  "output": "oud and roses"
+ },
+ {
+  "input": "OUD & ROSES EXTRAIT DE PARFUM 60 ml",
+  "output": "oud and roses"
+ },
+ {
+  "input": "Bade'e Al Oud Honor & Glory",
+  "output": "badee al oud honor and glory"
+ },
+ {
+  "input": "Al Anbar Loren",
+  "output": "al anbar loren"
+ },
+ {
+  "input": "Al Jazeera Perfumes Loren",
+  "output": "al jazeera perfumes loren"
+ },
+ {
+  "input": "Mortal Skin",
+  "output": "mortal skin"
+ },
+ {
+  "input": "Al Amber Black Forest",
+  "output": "al amber black forest"
+ },
+ {
+  "input": "YSL Y",
+  "output": "ysl y"
+ },
+ {
+  "input": "Rayhaan Reef",
+  "output": "rayhaan reef"
+ },
+ {
+  "input": "Rayhaan",
+  "output": "rayhaan"
+ },
+ {
+  "input": "Al Jazeera Perfumes Zzyzx",
+  "output": "al jazeera perfumes zzyzx"
+ },
+ {
+  "input": "Valentino",
+  "output": "valentino"
+ },
+ {
+  "input": "Jean Paul Gaultier",
+  "output": "jean paul gaultier"
+ },
+ {
+  "input": "Escentric Molecules",
+  "output": "escentric molecules"
+ },
+ {
+  "input": "Dubai Musk",
+  "output": "dubai musk"
+ },
+ {
+  "input": "Divine",
+  "output": "divine"
+ },
+ {
+  "input": "Divine Cherry",
+  "output": "divine cherry"
+ },
+ {
+  "input": "Reef 33",
+  "output": "reef 33"
+ },
+ {
+  "input": "Bleu de Chanel",
+  "output": "bleu de chanel"
+ },
+ {
+  "input": "Dior Homme Intense",
+  "output": "dior homme intense"
+ },
+ {
+  "input": "Dior Eau Sauvage Eau de Toilette",
+  "output": "dior eau sauvage"
+ },
+ {
+  "input": "Dior Sauvage Eau de Toilette",
+  "output": "dior sauvage"
+ },
+ {
+  "input": "Eau Sauvage",
+  "output": "eau sauvage"
+ },
+ {
+  "input": "Sauvage Parfum",
+  "output": "sauvage parfum"
+ },
+ {
+  "input": "Dior Sauvage Elixir",
+  "output": "dior sauvage elixir"
+ },
+ {
+  "input": "Dior Sauvage Eau de Parfum",
+  "output": "dior sauvage"
+ },
+ {
+  "input": "CREED AVENTUS eau de parfum 100ml",
+  "output": "creed aventus"
+ },
+ {
+  "input": "Creed Aventus Absolu",
+  "output": "creed aventus absolu"
+ },
+ {
+  "input": "Tom Ford noir exrteme",
+  "output": "tom ford noir exrteme"
+ },
+ {
+  "input": "loren",
+  "output": "loren"
+ },
+ {
+  "input": "lorenzo villoresi",
+  "output": "lorenzo villoresi"
+ },
+ {
+  "input": "Reef",
+  "output": "reef"
+ },
+ {
+  "input": "Zafira",
+  "output": "zafira"
+ },
+ {
+  "input": "Armani Code Profumo 110 ml edp",
+  "output": "armani code profumo"
+ },
+ {
+  "input": "Giorgio Armani Armani Code Profumo 110 ml edp",
+  "output": "giorgio armani armani code profumo"
+ },
+ {
+  "input": "GIORGIO ARMANI Code Homme Profumo - Eau de Parfum 110 ml",
+  "output": "giorgio armani code homme profumo"
+ },
+ {
+  "input": "Giorgio Armani Code Profumo",
+  "output": "giorgio armani code profumo"
+ },
+ {
+  "input": "avnetus",
+  "output": "avnetus"
+ },
+ {
+  "input": "cr",
+  "output": "cr"
+ },
+ {
+  "input": "Aventus",
+  "output": "aventus"
+ },
+ {
+  "input": "aventus",
+  "output": "aventus"
+ },
+ {
+  "input": "sauvage",
+  "output": "sauvage"
+ },
+ {
+  "input": "suavage",
+  "output": "suavage"
+ },
+ {
+  "input": "Sauvage Eau de Parfum",
+  "output": "sauvage"
+ },
+ {
+  "input": "Sauvage Elixir (2021)",
+  "output": "sauvage elixir 2021"
+ },
+ {
+  "input": "Concentra Eau de Parfum",
+  "output": "concentra"
+ },
+ {
+  "input": "Something Else",
+  "output": "something else"
+ },
+ {
+  "input": "Reflection Woman",
+  "output": "reflection woman"
+ },
+ {
+  "input": "Reflection Man",
+  "output": "reflection man"
+ },
+ {
+  "input": "Reflection 45 Man",
+  "output": "reflection 45 man"
+ },
+ {
+  "input": "Reflection 45",
+  "output": "reflection 45"
+ },
+ {
+  "input": "Philosykos Eau de Parfum",
+  "output": "philosykos"
+ },
+ {
+  "input": "Philosykos",
+  "output": "philosykos"
+ },
+ {
+  "input": "Relance",
+  "output": "relance"
+ },
+ {
+  "input": "Dylan Turquoise",
+  "output": "dylan turquoise"
+ },
+ {
+  "input": "Twin Note",
+  "output": "twin note"
+ },
+ {
+  "input": "Vanextasy",
+  "output": "vanextasy"
+ },
+ {
+  "input": "Vanexstasy",
+  "output": "vanexstasy"
+ },
+ {
+  "input": "Azzure Oud",
+  "output": "azzure oud"
+ },
+ {
+  "input": "Azzure Aoud",
+  "output": "azzure aoud"
+ },
+ {
+  "input": "Roses Elixir",
+  "output": "roses elixir"
+ },
+ {
+  "input": "Rose Elixir",
+  "output": "rose elixir"
+ },
+ {
+  "input": "Fiori d'Ambra",
+  "output": "fiori dambra"
+ },
+ {
+  "input": "Fiore d'Ambra",
+  "output": "fiore dambra"
+ },
+ {
+  "input": "Lui",
+  "output": "lui"
+ },
+ {
+  "input": "Liu",
+  "output": "liu"
+ },
+ {
+  "input": "iDiva",
+  "output": "idiva"
+ },
+ {
+  "input": "iDivo",
+  "output": "idivo"
+ },
+ {
+  "input": "Hersh No 2",
+  "output": "hersh no 2"
+ },
+ {
+  "input": "Hersh No 1",
+  "output": "hersh no 1"
+ },
+ {
+  "input": "The Only One 2",
+  "output": "the only one 2"
+ },
+ {
+  "input": "The Only One",
+  "output": "the only one"
+ },
+ {
+  "input": "Vanextazy",
+  "output": "vanextazy"
+ },
+ {
+  "input": "Maison Tahité – Officine Creative Profumi",
+  "output": "maison tahite officine creative profumi"
+ },
+ {
+  "input": "Maison Tahité",
+  "output": "maison tahite"
+ },
+ {
+  "input": "D.S. & Durga",
+  "output": "d s and durga"
+ },
+ {
+  "input": "DS&Durga",
+  "output": "ds and durga"
+ },
+ {
+  "input": "Le Labo",
+  "output": "le labo"
+ },
+ {
+  "input": "Lab",
+  "output": "lab"
+ },
+ {
+  "input": "Dior",
+  "output": "dior"
+ },
+ {
+  "input": "Diptyque",
+  "output": "diptyque"
+ },
+ {
+  "input": "Baccarat Rouge 540 Scented Hair Mist",
+  "output": "baccarat rouge 540 scented hair mist"
+ },
+ {
+  "input": "Baccarat Rouge 540",
+  "output": "baccarat rouge 540"
+ },
+ {
+  "input": "Philosykos Solid Perfume",
+  "output": "philosykos solid perfume"
+ },
+ {
+  "input": "Debaser Pocket Perfume",
+  "output": "debaser pocket perfume"
+ },
+ {
+  "input": "Debaser",
+  "output": "debaser"
+ },
+ {
+  "input": "Aventus Oil",
+  "output": "aventus oil"
+ },
+ {
+  "input": "Not a Perfume Hair & Body Mist",
+  "output": "not a perfume hair and body mist"
+ },
+ {
+  "input": "Sauvage Elixir",
+  "output": "sauvage elixir"
+ },
+ {
+  "input": "Aventus Cologne",
+  "output": "aventus cologne"
+ },
+ {
+  "input": "Philosykos Limited Edition",
+  "output": "philosykos limited edition"
+ },
+ {
+  "input": "Oil Fiction",
+  "output": "oil fiction"
+ },
+ {
+  "input": "Oil",
+  "output": "oil"
+ },
+ {
+  "input": "Body Kouros",
+  "output": "body kouros"
+ },
+ {
+  "input": "Kouros",
+  "output": "kouros"
+ },
+ {
+  "input": "Ambrette seed absolute",
+  "output": "ambrette seed absolute"
+ },
+ {
+  "input": "Ambrette (Musk Mallow)",
+  "output": "ambrette musk mallow"
+ },
+ {
+  "input": "Helvetolide®",
+  "output": "helvetolide"
+ },
+ {
+  "input": "Jasmine",
+  "output": "jasmine"
+ },
+ {
+  "input": "Jasmine Sambac",
+  "output": "jasmine sambac"
+ },
+ {
+  "input": "Bergamot",
+  "output": "bergamot"
+ },
+ {
+  "input": "Pear",
+  "output": "pear"
+ },
+ {
+  "input": "Musk",
+  "output": "musk"
+ },
+ {
+  "input": "Moss",
+  "output": "moss"
+ },
+ {
+  "input": "Citruses",
+  "output": "citruses"
+ },
+ {
+  "input": "Cedar",
+  "output": "cedar"
+ },
+ {
+  "input": "Vetiver",
+  "output": "vetiver"
+ },
+ {
+  "input": "Musky",
+  "output": "musky"
+ },
+ {
+  "input": "Amber",
+  "output": "amber"
+ },
+ {
+  "input": "Woody",
+  "output": "woody"
+ },
+ {
+  "input": "Fruity",
+  "output": "fruity"
+ },
+ {
+  "input": "Powdery",
+  "output": "powdery"
+ },
+ {
+  "input": "Synthetic",
+  "output": "synthetic"
+ },
+ {
+  "input": "Fresh",
+  "output": "fresh"
+ },
+ {
+  "input": "Spicy",
+  "output": "spicy"
+ },
+ {
+  "input": "Sweet",
+  "output": "sweet"
+ },
+ {
+  "input": "Nathalie Lorson",
+  "output": "nathalie lorson"
+ },
+ {
+  "input": "Jane Doe",
+  "output": "jane doe"
+ },
+ {
+  "input": "I_Ristretto",
+  "output": "i ristretto"
+ },
+ {
+  "input": "Sel_Vanille",
+  "output": "sel vanille"
+ },
+ {
+  "input": "Maison Inconnue",
+  "output": "maison inconnue"
+ },
+ {
+  "input": "Emporio Armani",
+  "output": "emporio armani"
+ },
+ {
+  "input": "Giorgio Armani",
+  "output": "giorgio armani"
+ },
+ {
+  "input": "Armani",
+  "output": "armani"
+ },
+ {
+  "input": "Privé",
+  "output": "prive"
+ },
+ {
+  "input": "Club de Nuit Intense Man",
+  "output": "club de nuit intense man"
+ },
+ {
+  "input": "Chergui",
+  "output": "chergui"
+ },
+ {
+  "input": "CHERGUI",
+  "output": "chergui"
+ },
+ {
+  "input": "Serge  Lutens",
+  "output": "serge lutens"
+ },
+ {
+  "input": "Black Orchid",
+  "output": "black orchid"
+ },
+ {
+  "input": "Tonka 25",
+  "output": "tonka 25"
+ },
+ {
+  "input": "Own Photo",
+  "output": "own photo"
+ },
+ {
+  "input": "No Photo Yet",
+  "output": "no photo yet"
+ },
+ {
+  "input": "ippi patchouli",
+  "output": "ippi patchouli"
+ },
+ {
+  "input": "Fix Me",
+  "output": "fix me"
+ },
+ {
+  "input": "",
+  "output": ""
+ },
+ {
+  "input": " ",
+  "output": ""
+ },
+ {
+  "input": "   ",
+  "output": ""
+ },
+ {
+  "input": "\t",
+  "output": ""
+ },
+ {
+  "input": "\n",
+  "output": ""
+ },
+ {
+  "input": " \t\n\r ",
+  "output": ""
+ },
+ {
+  "input": " ",
+  "output": ""
+ },
+ {
+  "input": "  ",
+  "output": ""
+ },
+ {
+  "input": "﻿",
+  "output": ""
+ },
+ {
+  "input": " ",
+  "output": ""
+ },
+ {
+  "input": "᠎",
+  "output": ""
+ },
+ {
+  "input": "​",
+  "output": ""
+ },
+ {
+  "input": " ",
+  "output": ""
+ },
+ {
+  "input": " ",
+  "output": ""
+ },
+ {
+  "input": "　",
+  "output": ""
+ },
+ {
+  "input": "a",
+  "output": "a"
+ },
+ {
+  "input": "A",
+  "output": "a"
+ },
+ {
+  "input": "é",
+  "output": "e"
+ },
+ {
+  "input": "É",
+  "output": "e"
+ },
+ {
+  "input": "ß",
+  "output": ""
+ },
+ {
+  "input": "ẞ",
+  "output": ""
+ },
+ {
+  "input": "ı",
+  "output": ""
+ },
+ {
+  "input": "İ",
+  "output": "i"
+ },
+ {
+  "input": "İstanbul",
+  "output": "istanbul"
+ },
+ {
+  "input": "ǅ",
+  "output": "dz"
+ },
+ {
+  "input": "ﬁ",
+  "output": "fi"
+ },
+ {
+  "input": "ﬃ",
+  "output": "ffi"
+ },
+ {
+  "input": "Ǆ",
+  "output": "dz"
+ },
+ {
+  "input": "ſ",
+  "output": "s"
+ },
+ {
+  "input": "K",
+  "output": "k"
+ },
+ {
+  "input": "Å",
+  "output": "a"
+ },
+ {
+  "input": "Ω",
+  "output": ""
+ },
+ {
+  "input": "µ",
+  "output": ""
+ },
+ {
+  "input": "ª",
+  "output": "a"
+ },
+ {
+  "input": "º",
+  "output": "o"
+ },
+ {
+  "input": "°",
+  "output": ""
+ },
+ {
+  "input": "№",
+  "output": "no"
+ },
+ {
+  "input": "№5",
+  "output": "no5"
+ },
+ {
+  "input": "℡",
+  "output": "tel"
+ },
+ {
+  "input": "™",
+  "output": "tm"
+ },
+ {
+  "input": "®",
+  "output": ""
+ },
+ {
+  "input": "©",
+  "output": ""
+ },
+ {
+  "input": "N°5",
+  "output": "no 5"
+ },
+ {
+  "input": "N° 5",
+  "output": "no 5"
+ },
+ {
+  "input": "N °5",
+  "output": "no 5"
+ },
+ {
+  "input": "N ° 5",
+  "output": "no 5"
+ },
+ {
+  "input": "n°5",
+  "output": "no 5"
+ },
+ {
+  "input": "Nº5",
+  "output": "no 5"
+ },
+ {
+  "input": "Nº 5",
+  "output": "no 5"
+ },
+ {
+  "input": "nº5",
+  "output": "no 5"
+ },
+ {
+  "input": "N°",
+  "output": "no"
+ },
+ {
+  "input": "N°°5",
+  "output": "no 5"
+ },
+ {
+  "input": "N° º 5",
+  "output": "no o 5"
+ },
+ {
+  "input": "xN°5",
+  "output": "xn 5"
+ },
+ {
+  "input": "x N°5",
+  "output": "x no 5"
+ },
+ {
+  "input": "5N°5",
+  "output": "5n 5"
+ },
+ {
+  "input": "_N°5",
+  "output": "n 5"
+ },
+ {
+  "input": "éN°5",
+  "output": "eno 5"
+ },
+ {
+  "input": "N ° 5",
+  "output": "no 5"
+ },
+ {
+  "input": "N\t°\n5",
+  "output": "no 5"
+ },
+ {
+  "input": "No. 5",
+  "output": "no 5"
+ },
+ {
+  "input": "NO.5",
+  "output": "no 5"
+ },
+ {
+  "input": "no.5",
+  "output": "no 5"
+ },
+ {
+  "input": "No.",
+  "output": "no"
+ },
+ {
+  "input": "No.x",
+  "output": "no x"
+ },
+ {
+  "input": "No.  5",
+  "output": "no 5"
+ },
+ {
+  "input": "no.\t5",
+  "output": "no 5"
+ },
+ {
+  "input": "xno.5",
+  "output": "xno 5"
+ },
+ {
+  "input": "x no.5",
+  "output": "x no 5"
+ },
+ {
+  "input": "No.5ml",
+  "output": "no"
+ },
+ {
+  "input": "No..5",
+  "output": "no 5"
+ },
+ {
+  "input": "No5",
+  "output": "no5"
+ },
+ {
+  "input": "No 5",
+  "output": "no 5"
+ },
+ {
+  "input": "No,5",
+  "output": "no 5"
+ },
+ {
+  "input": "N°5 L'Eau",
+  "output": "no 5 leau"
+ },
+ {
+  "input": "Nº 19 Poudré",
+  "output": "no 19 poudre"
+ },
+ {
+  "input": "No.22",
+  "output": "no 22"
+ },
+ {
+  "input": "Numéro 5",
+  "output": "numero 5"
+ },
+ {
+  "input": "n ° 5 n º 6 no.7",
+  "output": "no 5 no 6 no 7"
+ },
+ {
+  "input": "Chanel N°5 Eau de Parfum 100 ml",
+  "output": "chanel no 5"
+ },
+ {
+  "input": "n°",
+  "output": "no"
+ },
+ {
+  "input": "no.",
+  "output": "no"
+ },
+ {
+  "input": "no.5no.6",
+  "output": "no 5no 6"
+ },
+ {
+  "input": "N°N°5",
+  "output": "no no 5"
+ },
+ {
+  "input": "Ｎ°５",
+  "output": "n 5"
+ },
+ {
+  "input": "N˚5",
+  "output": "n 5"
+ },
+ {
+  "input": "N⁰5",
+  "output": "n05"
+ },
+ {
+  "input": "n̊5",
+  "output": "n5"
+ },
+ {
+  "input": "No.٥",
+  "output": "no"
+ },
+ {
+  "input": "No.５",
+  "output": "no 5"
+ },
+ {
+  "input": "L'Homme",
+  "output": "lhomme"
+ },
+ {
+  "input": "L’Homme",
+  "output": "lhomme"
+ },
+ {
+  "input": "L`Homme",
+  "output": "lhomme"
+ },
+ {
+  "input": "L´Homme",
+  "output": "l homme"
+ },
+ {
+  "input": "L''Homme",
+  "output": "lhomme"
+ },
+ {
+  "input": "l ' homme",
+  "output": "l homme"
+ },
+ {
+  "input": "'",
+  "output": ""
+ },
+ {
+  "input": "’",
+  "output": ""
+ },
+ {
+  "input": "`",
+  "output": ""
+ },
+ {
+  "input": "´",
+  "output": ""
+ },
+ {
+  "input": "''",
+  "output": ""
+ },
+ {
+  "input": "J'adore",
+  "output": "jadore"
+ },
+ {
+  "input": "d'Hermès",
+  "output": "dhermes"
+ },
+ {
+  "input": "Penhaligon's",
+  "output": "penhaligons"
+ },
+ {
+  "input": "Dolce & Gabbana",
+  "output": "dolce and gabbana"
+ },
+ {
+  "input": "Dolce&Gabbana",
+  "output": "dolce and gabbana"
+ },
+ {
+  "input": "D&G",
+  "output": "d and g"
+ },
+ {
+  "input": "&",
+  "output": "and"
+ },
+ {
+  "input": "&&",
+  "output": "and and"
+ },
+ {
+  "input": " & ",
+  "output": "and"
+ },
+ {
+  "input": "a&b",
+  "output": "a and b"
+ },
+ {
+  "input": "A & B & C",
+  "output": "a and b and c"
+ },
+ {
+  "input": "＆",
+  "output": "and"
+ },
+ {
+  "input": "Viktor&Rolf",
+  "output": "viktor and rolf"
+ },
+ {
+  "input": "Hair & Body Mist",
+  "output": "hair and body mist"
+ },
+ {
+  "input": "and",
+  "output": "and"
+ },
+ {
+  "input": "AND",
+  "output": "and"
+ },
+ {
+  "input": "100ml",
+  "output": ""
+ },
+ {
+  "input": "100 ml",
+  "output": ""
+ },
+ {
+  "input": "100ML",
+  "output": ""
+ },
+ {
+  "input": "100 mL",
+  "output": ""
+ },
+ {
+  "input": "100mls",
+  "output": ""
+ },
+ {
+  "input": "100 MLS",
+  "output": ""
+ },
+ {
+  "input": "3.4 fl oz",
+  "output": ""
+ },
+ {
+  "input": "3.4fl oz",
+  "output": ""
+ },
+ {
+  "input": "3.4 fl. oz",
+  "output": ""
+ },
+ {
+  "input": "3,4 FL.OZ.",
+  "output": ""
+ },
+ {
+  "input": "3.4 fl.oz",
+  "output": ""
+ },
+ {
+  "input": "3.4 floz",
+  "output": ""
+ },
+ {
+  "input": "3.4 fl  oz",
+  "output": ""
+ },
+ {
+  "input": "1.7oz",
+  "output": ""
+ },
+ {
+  "input": "1.7 oz",
+  "output": ""
+ },
+ {
+  "input": "50cl",
+  "output": ""
+ },
+ {
+  "input": "50 cl",
+  "output": ""
+ },
+ {
+  "input": "5g",
+  "output": ""
+ },
+ {
+  "input": "5 g",
+  "output": ""
+ },
+ {
+  "input": "5 G",
+  "output": ""
+ },
+ {
+  "input": "100 m l",
+  "output": "100 m l"
+ },
+ {
+  "input": "100ml.",
+  "output": ""
+ },
+ {
+  "input": "100ml)",
+  "output": ""
+ },
+ {
+  "input": "(100ml)",
+  "output": ""
+ },
+ {
+  "input": "100mlx",
+  "output": "100mlx"
+ },
+ {
+  "input": "x100ml",
+  "output": "x100ml"
+ },
+ {
+  "input": "_100ml",
+  "output": "100ml"
+ },
+ {
+  "input": "100ml_",
+  "output": "100ml"
+ },
+ {
+  "input": "1.2.3ml",
+  "output": "1"
+ },
+ {
+  "input": "1,5ml",
+  "output": ""
+ },
+ {
+  "input": "1.ml",
+  "output": "1"
+ },
+ {
+  "input": ".5ml",
+  "output": ""
+ },
+ {
+  "input": "0ml",
+  "output": ""
+ },
+ {
+  "input": "00100ml",
+  "output": ""
+ },
+ {
+  "input": "100 000 ml",
+  "output": "100"
+ },
+ {
+  "input": "5'g",
+  "output": ""
+ },
+ {
+  "input": "100 ml",
+  "output": ""
+ },
+ {
+  "input": "100 ml",
+  "output": ""
+ },
+ {
+  "input": "100\tml",
+  "output": ""
+ },
+ {
+  "input": "100\nml",
+  "output": ""
+ },
+ {
+  "input": "2x50ml",
+  "output": "2x50ml"
+ },
+ {
+  "input": "2 x 50 ml",
+  "output": "2 x"
+ },
+ {
+  "input": "50ml+50ml",
+  "output": ""
+ },
+ {
+  "input": "100ml/3.4oz",
+  "output": ""
+ },
+ {
+  "input": "100 ml / 3.4 fl. oz.",
+  "output": ""
+ },
+ {
+  "input": "100ML EDP",
+  "output": ""
+ },
+ {
+  "input": "EDP100ML",
+  "output": "edp100ml"
+ },
+ {
+  "input": "100мл",
+  "output": "100"
+ },
+ {
+  "input": "100 مل",
+  "output": "100"
+ },
+ {
+  "input": "100ml100ml",
+  "output": "100ml100ml"
+ },
+ {
+  "input": "12 g",
+  "output": ""
+ },
+ {
+  "input": "12g gold",
+  "output": "gold"
+ },
+ {
+  "input": "g",
+  "output": "g"
+ },
+ {
+  "input": "ml",
+  "output": ""
+ },
+ {
+  "input": "oz",
+  "output": ""
+ },
+ {
+  "input": "fl oz",
+  "output": ""
+ },
+ {
+  "input": "fl. oz",
+  "output": ""
+ },
+ {
+  "input": "cl",
+  "output": "cl"
+ },
+ {
+  "input": "9pm",
+  "output": "9pm"
+ },
+ {
+  "input": "9 pm",
+  "output": "9 pm"
+ },
+ {
+  "input": "24 Faubourg",
+  "output": "24 faubourg"
+ },
+ {
+  "input": "212 VIP",
+  "output": "212 vip"
+ },
+ {
+  "input": "1 Million",
+  "output": "1 million"
+ },
+ {
+  "input": "1.000.000",
+  "output": "1 000 000"
+ },
+ {
+  "input": "1,000,000",
+  "output": "1 000 000"
+ },
+ {
+  "input": "4711",
+  "output": "4711"
+ },
+ {
+  "input": "27 87",
+  "output": "27 87"
+ },
+ {
+  "input": "540",
+  "output": "540"
+ },
+ {
+  "input": "01",
+  "output": "01"
+ },
+ {
+  "input": "007",
+  "output": "007"
+ },
+ {
+  "input": "1881",
+  "output": "1881"
+ },
+ {
+  "input": "1957",
+  "output": "1957"
+ },
+ {
+  "input": "31 Rue Cambon",
+  "output": "31 rue cambon"
+ },
+ {
+  "input": "Baccarat Rouge 540 70ml",
+  "output": "baccarat rouge 540"
+ },
+ {
+  "input": "5 oz gold",
+  "output": "gold"
+ },
+ {
+  "input": "10 cl 5 g 3 oz 2 ml 1 fl oz",
+  "output": ""
+ },
+ {
+  "input": "½",
+  "output": "1 2"
+ },
+ {
+  "input": "²",
+  "output": "2"
+ },
+ {
+  "input": "³",
+  "output": "3"
+ },
+ {
+  "input": "¼",
+  "output": "1 4"
+ },
+ {
+  "input": "①",
+  "output": "1"
+ },
+ {
+  "input": "⑩",
+  "output": "10"
+ },
+ {
+  "input": "Ⅳ",
+  "output": "iv"
+ },
+ {
+  "input": "ⅷ",
+  "output": "viii"
+ },
+ {
+  "input": "²⁰²⁴",
+  "output": "2024"
+ },
+ {
+  "input": "Gaultier² (2005)",
+  "output": "gaultier2 2005"
+ },
+ {
+  "input": "x²",
+  "output": "x2"
+ },
+ {
+  "input": "1²ml",
+  "output": ""
+ },
+ {
+  "input": "٣",
+  "output": ""
+ },
+ {
+  "input": "１２３",
+  "output": "123"
+ },
+ {
+  "input": "१२३",
+  "output": ""
+ },
+ {
+  "input": "๑๒๓",
+  "output": ""
+ },
+ {
+  "input": "5ml５ml",
+  "output": "5ml5ml"
+ },
+ {
+  "input": "EDP",
+  "output": ""
+ },
+ {
+  "input": "edp",
+  "output": ""
+ },
+ {
+  "input": "E.D.P.",
+  "output": "e d p"
+ },
+ {
+  "input": "E D P",
+  "output": "e d p"
+ },
+ {
+  "input": "EdP",
+  "output": ""
+ },
+ {
+  "input": "EDT",
+  "output": ""
+ },
+ {
+  "input": "edt",
+  "output": ""
+ },
+ {
+  "input": "EDC",
+  "output": ""
+ },
+ {
+  "input": "edc",
+  "output": ""
+ },
+ {
+  "input": "Eau de Parfum",
+  "output": ""
+ },
+ {
+  "input": "EAU DE PARFUM",
+  "output": ""
+ },
+ {
+  "input": "eau de parfum",
+  "output": ""
+ },
+ {
+  "input": "Eau De Toilette",
+  "output": ""
+ },
+ {
+  "input": "Eau de Cologne",
+  "output": ""
+ },
+ {
+  "input": "Extrait de Parfum",
+  "output": ""
+ },
+ {
+  "input": "Extrait",
+  "output": "extrait"
+ },
+ {
+  "input": "Parfum",
+  "output": "parfum"
+ },
+ {
+  "input": "Parfum Intense",
+  "output": ""
+ },
+ {
+  "input": "Eau Fraîche",
+  "output": ""
+ },
+ {
+  "input": "Eau Fraiche",
+  "output": ""
+ },
+ {
+  "input": "Elixir",
+  "output": "elixir"
+ },
+ {
+  "input": "Élixir",
+  "output": "elixir"
+ },
+ {
+  "input": "Absolu",
+  "output": "absolu"
+ },
+ {
+  "input": "Concentrée",
+  "output": "concentree"
+ },
+ {
+  "input": "Concentré",
+  "output": "concentre"
+ },
+ {
+  "input": "Intense",
+  "output": "intense"
+ },
+ {
+  "input": "Hair Mist",
+  "output": "hair mist"
+ },
+ {
+  "input": "Brume Cheveux",
+  "output": "brume cheveux"
+ },
+ {
+  "input": "Body Lotion",
+  "output": "body lotion"
+ },
+ {
+  "input": "Perfume Oil",
+  "output": "perfume oil"
+ },
+ {
+  "input": "Deodorant",
+  "output": "deodorant"
+ },
+ {
+  "input": "After Shave",
+  "output": "after shave"
+ },
+ {
+  "input": "Aftershave",
+  "output": "aftershave"
+ },
+ {
+  "input": "Limited Edition",
+  "output": "limited edition"
+ },
+ {
+  "input": "Collector's Edition",
+  "output": "collectors edition"
+ },
+ {
+  "input": "Tester",
+  "output": ""
+ },
+ {
+  "input": "Refill",
+  "output": "refill"
+ },
+ {
+  "input": "Recharge",
+  "output": "recharge"
+ },
+ {
+  "input": "Nachfüllung",
+  "output": "nachfullung"
+ },
+ {
+  "input": "Nachfuellung",
+  "output": "nachfuellung"
+ },
+ {
+  "input": "Gift Set",
+  "output": "gift set"
+ },
+ {
+  "input": "Coffret",
+  "output": "coffret"
+ },
+ {
+  "input": "Geschenkset",
+  "output": "geschenkset"
+ },
+ {
+  "input": "Reiseset",
+  "output": "reiseset"
+ },
+ {
+  "input": "Shower Gel",
+  "output": "shower gel"
+ },
+ {
+  "input": "Deo Stick",
+  "output": "deo stick"
+ },
+ {
+  "input": "Soap",
+  "output": "soap"
+ },
+ {
+  "input": "Cream",
+  "output": "cream"
+ },
+ {
+  "input": "Balm",
+  "output": "balm"
+ },
+ {
+  "input": "(2011)",
+  "output": "2011"
+ },
+ {
+  "input": "2011",
+  "output": "2011"
+ },
+ {
+  "input": "Valentina (2011)",
+  "output": "valentina 2011"
+ },
+ {
+  "input": "Valentina 2011",
+  "output": "valentina 2011"
+ },
+ {
+  "input": "Valentina (1899)",
+  "output": "valentina 1899"
+ },
+ {
+  "input": "Valentina (2100)",
+  "output": "valentina 2100"
+ },
+ {
+  "input": "Valentina (201)",
+  "output": "valentina 201"
+ },
+ {
+  "input": "Valentina (20111)",
+  "output": "valentina 20111"
+ },
+ {
+  "input": "1999",
+  "output": "1999"
+ },
+ {
+  "input": "2024 Edition",
+  "output": "2024 edition"
+ },
+ {
+  "input": "Edition 2024",
+  "output": "edition 2024"
+ },
+ {
+  "input": "Armani Code (2021) Eau de Parfum",
+  "output": "armani code 2021"
+ },
+ {
+  "input": "Sauvage 2015",
+  "output": "sauvage 2015"
+ },
+ {
+  "input": "Sauvage (2015",
+  "output": "sauvage 2015"
+ },
+ {
+  "input": "2015 Sauvage",
+  "output": "2015 sauvage"
+ },
+ {
+  "input": "2000 2001",
+  "output": "2000 2001"
+ },
+ {
+  "input": "one",
+  "output": "one"
+ },
+ {
+  "input": "One",
+  "output": "one"
+ },
+ {
+  "input": "ONE",
+  "output": "one"
+ },
+ {
+  "input": "two",
+  "output": "two"
+ },
+ {
+  "input": "three",
+  "output": "three"
+ },
+ {
+  "input": "four",
+  "output": "four"
+ },
+ {
+  "input": "five",
+  "output": "five"
+ },
+ {
+  "input": "six",
+  "output": "six"
+ },
+ {
+  "input": "seven",
+  "output": "seven"
+ },
+ {
+  "input": "eight",
+  "output": "eight"
+ },
+ {
+  "input": "nine",
+  "output": "nine"
+ },
+ {
+  "input": "ten",
+  "output": "ten"
+ },
+ {
+  "input": "eleven",
+  "output": "eleven"
+ },
+ {
+  "input": "One Two Three",
+  "output": "one two three"
+ },
+ {
+  "input": "ones",
+  "output": "ones"
+ },
+ {
+  "input": "tone",
+  "output": "tone"
+ },
+ {
+  "input": "constructo",
+  "output": "constructo"
+ },
+ {
+  "input": "constructors",
+  "output": "constructors"
+ },
+ {
+  "input": "prototype",
+  "output": "prototype"
+ },
+ {
+  "input": "tostring",
+  "output": "tostring"
+ },
+ {
+  "input": "valueof",
+  "output": "valueof"
+ },
+ {
+  "input": "hasownproperty",
+  "output": "hasownproperty"
+ },
+ {
+  "input": "__proto__",
+  "output": "proto"
+ },
+ {
+  "input": "toString",
+  "output": "tostring"
+ },
+ {
+  "input": "length",
+  "output": "length"
+ },
+ {
+  "input": "null",
+  "output": "null"
+ },
+ {
+  "input": "undefined",
+  "output": "undefined"
+ },
+ {
+  "input": "ΟΔΥΣΣΕΥΣ",
+  "output": ""
+ },
+ {
+  "input": "Οδυσσέας",
+  "output": ""
+ },
+ {
+  "input": "ΑΣ",
+  "output": ""
+ },
+ {
+  "input": "ς",
+  "output": ""
+ },
+ {
+  "input": "Σ",
+  "output": ""
+ },
+ {
+  "input": "Москва",
+  "output": ""
+ },
+ {
+  "input": "Красная Москва",
+  "output": ""
+ },
+ {
+  "input": "КРАСНАЯ МОСКВА",
+  "output": ""
+ },
+ {
+  "input": "ё",
+  "output": ""
+ },
+ {
+  "input": "Й",
+  "output": ""
+ },
+ {
+  "input": "عود",
+  "output": ""
+ },
+ {
+  "input": "عود ملكي",
+  "output": ""
+ },
+ {
+  "input": "العربية للعود",
+  "output": ""
+ },
+ {
+  "input": "אהבה",
+  "output": ""
+ },
+ {
+  "input": "香水",
+  "output": ""
+ },
+ {
+  "input": "香奈儿五号",
+  "output": ""
+ },
+ {
+  "input": "シャネル",
+  "output": ""
+ },
+ {
+  "input": "ｼｬﾈﾙ",
+  "output": ""
+ },
+ {
+  "input": "ガブリエル",
+  "output": ""
+ },
+ {
+  "input": "샤넬",
+  "output": ""
+ },
+ {
+  "input": "샤넬 No.5",
+  "output": "no 5"
+ },
+ {
+  "input": "น้ำหอม",
+  "output": ""
+ },
+ {
+  "input": "इत्र",
+  "output": ""
+ },
+ {
+  "input": "Chanel 香奈儿 N°5",
+  "output": "chanel no 5"
+ },
+ {
+  "input": "Dior ディオール Sauvage",
+  "output": "dior sauvage"
+ },
+ {
+  "input": "😀",
+  "output": ""
+ },
+ {
+  "input": "😀😀",
+  "output": ""
+ },
+ {
+  "input": "a😀b",
+  "output": "a b"
+ },
+ {
+  "input": "Aventus 😀",
+  "output": "aventus"
+ },
+ {
+  "input": "👨‍👩‍👧‍👦",
+  "output": ""
+ },
+ {
+  "input": "🇫🇷",
+  "output": ""
+ },
+ {
+  "input": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
+  "output": ""
+ },
+ {
+  "input": "é",
+  "output": "e"
+ },
+ {
+  "input": "É",
+  "output": "e"
+ },
+ {
+  "input": "à́̂",
+  "output": "a"
+ },
+ {
+  "input": "́",
+  "output": ""
+ },
+ {
+  "input": "́a",
+  "output": "a"
+ },
+ {
+  "input": "ȫ",
+  "output": "o"
+ },
+ {
+  "input": "ñ",
+  "output": "n"
+ },
+ {
+  "input": "Ñ",
+  "output": "n"
+ },
+ {
+  "input": "ö",
+  "output": "o"
+ },
+ {
+  "input": "Ö",
+  "output": "o"
+ },
+ {
+  "input": "ø",
+  "output": ""
+ },
+ {
+  "input": "Ø",
+  "output": ""
+ },
+ {
+  "input": "æ",
+  "output": ""
+ },
+ {
+  "input": "Æ",
+  "output": ""
+ },
+ {
+  "input": "œ",
+  "output": ""
+ },
+ {
+  "input": "Œ",
+  "output": ""
+ },
+ {
+  "input": "đ",
+  "output": ""
+ },
+ {
+  "input": "Đ",
+  "output": ""
+ },
+ {
+  "input": "ł",
+  "output": ""
+ },
+ {
+  "input": "Ł",
+  "output": ""
+ },
+ {
+  "input": "þ",
+  "output": ""
+ },
+ {
+  "input": "ð",
+  "output": ""
+ },
+ {
+  "input": "ñ",
+  "output": "n"
+ },
+ {
+  "input": "Ñ",
+  "output": "n"
+ },
+ {
+  "input": "ç",
+  "output": "c"
+ },
+ {
+  "input": "Ç",
+  "output": "c"
+ },
+ {
+  "input": "ą",
+  "output": "a"
+ },
+ {
+  "input": "ę",
+  "output": "e"
+ },
+ {
+  "input": "ő",
+  "output": "o"
+ },
+ {
+  "input": "ű",
+  "output": "u"
+ },
+ {
+  "input": "ș",
+  "output": "s"
+ },
+ {
+  "input": "ț",
+  "output": "t"
+ },
+ {
+  "input": "Hermès",
+  "output": "hermes"
+ },
+ {
+  "input": "HERMÈS",
+  "output": "hermes"
+ },
+ {
+  "input": "Lancôme",
+  "output": "lancome"
+ },
+ {
+  "input": "Chloé",
+  "output": "chloe"
+ },
+ {
+  "input": "Estée Lauder",
+  "output": "estee lauder"
+ },
+ {
+  "input": "Frédéric Malle",
+  "output": "frederic malle"
+ },
+ {
+  "input": "Comme des Garçons",
+  "output": "comme des garcons"
+ },
+ {
+  "input": "Orphéon",
+  "output": "orpheon"
+ },
+ {
+  "input": "Égoïste",
+  "output": "egoiste"
+ },
+ {
+  "input": "Trésor",
+  "output": "tresor"
+ },
+ {
+  "input": "Ô",
+  "output": "o"
+ },
+ {
+  "input": "Ô de Lancôme",
+  "output": "o de lancome"
+ },
+ {
+  "input": "Sì",
+  "output": "si"
+ },
+ {
+  "input": "Khän",
+  "output": "khan"
+ },
+ {
+  "input": "Koublaï Khän",
+  "output": "koublai khan"
+ },
+ {
+  "input": "Straße",
+  "output": "stra e"
+ },
+ {
+  "input": "STRASSE",
+  "output": "strasse"
+ },
+ {
+  "input": "Müller",
+  "output": "muller"
+ },
+ {
+  "input": "MÜLLER",
+  "output": "muller"
+ },
+ {
+  "input": "Zoë",
+  "output": "zoe"
+ },
+ {
+  "input": "Señor",
+  "output": "senor"
+ },
+ {
+  "input": "Ångström",
+  "output": "angstrom"
+ },
+ {
+  "input": "Ａｖｅｎｔｕｓ",
+  "output": "aventus"
+ },
+ {
+  "input": "ＡＢＣ ＆ ﬁ",
+  "output": "abc and fi"
+ },
+ {
+  "input": "𝐀𝐯𝐞𝐧𝐭𝐮𝐬",
+  "output": "aventus"
+ },
+ {
+  "input": "𝒞𝓇𝑒𝑒𝒹",
+  "output": "creed"
+ },
+ {
+  "input": "ⓐⓑⓒ",
+  "output": "abc"
+ },
+ {
+  "input": "㏄",
+  "output": "cc"
+ },
+ {
+  "input": "㎖",
+  "output": ""
+ },
+ {
+  "input": "100㎖",
+  "output": ""
+ },
+ {
+  "input": "㍑",
+  "output": ""
+ },
+ {
+  "input": "℮",
+  "output": ""
+ },
+ {
+  "input": "ℓ",
+  "output": "l"
+ },
+ {
+  "input": "100ℓ",
+  "output": "100l"
+ },
+ {
+  "input": "ǈ",
+  "output": "lj"
+ },
+ {
+  "input": "ŉ",
+  "output": "n"
+ },
+ {
+  "input": "ẚ",
+  "output": "a"
+ },
+ {
+  "input": ".",
+  "output": ""
+ },
+ {
+  "input": ",",
+  "output": ""
+ },
+ {
+  "input": "-",
+  "output": ""
+ },
+ {
+  "input": "_",
+  "output": ""
+ },
+ {
+  "input": "--",
+  "output": ""
+ },
+ {
+  "input": "__",
+  "output": ""
+ },
+ {
+  "input": "...",
+  "output": ""
+ },
+ {
+  "input": "!",
+  "output": ""
+ },
+ {
+  "input": "?",
+  "output": ""
+ },
+ {
+  "input": "/",
+  "output": ""
+ },
+ {
+  "input": "\\",
+  "output": ""
+ },
+ {
+  "input": "|",
+  "output": ""
+ },
+ {
+  "input": "(",
+  "output": ""
+ },
+ {
+  "input": ")",
+  "output": ""
+ },
+ {
+  "input": "()",
+  "output": ""
+ },
+ {
+  "input": "[]",
+  "output": ""
+ },
+ {
+  "input": "{}",
+  "output": ""
+ },
+ {
+  "input": "<>",
+  "output": ""
+ },
+ {
+  "input": "\"",
+  "output": ""
+ },
+ {
+  "input": "“”",
+  "output": ""
+ },
+ {
+  "input": "«»",
+  "output": ""
+ },
+ {
+  "input": "#",
+  "output": ""
+ },
+ {
+  "input": "%",
+  "output": ""
+ },
+ {
+  "input": "*",
+  "output": ""
+ },
+ {
+  "input": "+",
+  "output": ""
+ },
+ {
+  "input": "=",
+  "output": ""
+ },
+ {
+  "input": "~",
+  "output": ""
+ },
+ {
+  "input": "^",
+  "output": ""
+ },
+ {
+  "input": "$",
+  "output": ""
+ },
+ {
+  "input": "€",
+  "output": ""
+ },
+ {
+  "input": "£",
+  "output": ""
+ },
+ {
+  "input": "@",
+  "output": ""
+ },
+ {
+  "input": ":",
+  "output": ""
+ },
+ {
+  "input": ";",
+  "output": ""
+ },
+ {
+  "input": "a.b",
+  "output": "a b"
+ },
+ {
+  "input": "a,b",
+  "output": "a b"
+ },
+ {
+  "input": "a-b",
+  "output": "a b"
+ },
+ {
+  "input": "a_b",
+  "output": "a b"
+ },
+ {
+  "input": "a/b",
+  "output": "a b"
+ },
+ {
+  "input": "a\\b",
+  "output": "a b"
+ },
+ {
+  "input": "a|b",
+  "output": "a b"
+ },
+ {
+  "input": "a+b",
+  "output": "a b"
+ },
+ {
+  "input": "a=b",
+  "output": "a b"
+ },
+ {
+  "input": "a.b.c",
+  "output": "a b c"
+ },
+ {
+  "input": "A.B.C.",
+  "output": "a b c"
+ },
+ {
+  "input": "a  b",
+  "output": "a b"
+ },
+ {
+  "input": " a b ",
+  "output": "a b"
+ },
+ {
+  "input": "a\tb",
+  "output": "a b"
+ },
+ {
+  "input": "a\nb",
+  "output": "a b"
+ },
+ {
+  "input": "a b",
+  "output": "a b"
+ },
+ {
+  "input": "a b",
+  "output": "a b"
+ },
+ {
+  "input": "a​b",
+  "output": "a b"
+ },
+ {
+  "input": "a﻿b",
+  "output": "a b"
+ },
+ {
+  "input": "a­b",
+  "output": "a b"
+ },
+ {
+  "input": "a⁠b",
+  "output": "a b"
+ },
+ {
+  "input": "-a-",
+  "output": "a"
+ },
+ {
+  "input": "_a_",
+  "output": "a"
+ },
+ {
+  "input": "(a)",
+  "output": "a"
+ },
+ {
+  "input": "Maison Tahité — Officine",
+  "output": "maison tahite officine"
+ },
+ {
+  "input": "Maison Tahité - Officine",
+  "output": "maison tahite officine"
+ },
+ {
+  "input": "Jean-Paul Gaultier",
+  "output": "jean paul gaultier"
+ },
+ {
+  "input": "Al-Jazeera",
+  "output": "al jazeera"
+ },
+ {
+  "input": "Al‑Jazeera",
+  "output": "al jazeera"
+ },
+ {
+  "input": "Al–Jazeera",
+  "output": "al jazeera"
+ },
+ {
+  "input": "Al_Jazeera",
+  "output": "al jazeera"
+ },
+ {
+  "input": "CK ONE",
+  "output": "ck one"
+ },
+ {
+  "input": "ck one",
+  "output": "ck one"
+ },
+ {
+  "input": "cK oNe",
+  "output": "ck one"
+ },
+ {
+  "input": "Kelvin K",
+  "output": "kelvin k"
+ },
+ {
+  "input": "the",
+  "output": "the"
+ },
+ {
+  "input": "The",
+  "output": "the"
+ },
+ {
+  "input": "de la",
+  "output": "de la"
+ },
+ {
+  "input": "of the",
+  "output": "of the"
+ },
+ {
+  "input": "pour homme",
+  "output": "pour homme"
+ },
+ {
+  "input": "Pour Femme",
+  "output": "pour femme"
+ },
+ {
+  "input": "for men",
+  "output": "for men"
+ },
+ {
+  "input": "For Her",
+  "output": "for her"
+ },
+ {
+  "input": "by",
+  "output": "by"
+ },
+ {
+  "input": "an",
+  "output": "an"
+ },
+ {
+  "input": "et",
+  "output": "et"
+ },
+ {
+  "input": "en",
+  "output": "en"
+ },
+ {
+  "input": "du",
+  "output": "du"
+ },
+ {
+  "input": "des",
+  "output": "des"
+ },
+ {
+  "input": "les",
+  "output": "les"
+ },
+ {
+  "input": "l",
+  "output": "l"
+ },
+ {
+  "input": "d",
+  "output": "d"
+ },
+ {
+  "input": "The One",
+  "output": "the one"
+ },
+ {
+  "input": "Him",
+  "output": "him"
+ },
+ {
+  "input": "Her",
+  "output": "her"
+ },
+ {
+  "input": "Man",
+  "output": "man"
+ },
+ {
+  "input": "Woman",
+  "output": "woman"
+ },
+ {
+  "input": "Men",
+  "output": "men"
+ },
+ {
+  "input": "Women",
+  "output": "women"
+ },
+ {
+  "input": "New York",
+  "output": "new york"
+ },
+ {
+  "input": "London",
+  "output": "london"
+ },
+ {
+  "input": "Paris",
+  "output": "paris"
+ },
+ {
+  "input": "Parfums",
+  "output": "parfums"
+ },
+ {
+  "input": "x",
+  "output": "x"
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "output": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "output": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "output": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "output": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+ },
+ {
+  "input": "ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ",
+  "output": "ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab"
+ },
+ {
+  "input": "éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé",
+  "output": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+ },
+ {
+  "input": "😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀",
+  "output": ""
+ },
+ {
+  "input": "Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus ",
+  "output": "aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus aventus"
+ },
+ {
+  "input": "100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml ",
+  "output": ""
+ },
+ {
+  "input": "N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 ",
+  "output": "no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5 no 5"
+ },
+ {
+  "input": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+  "output": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+ },
+ {
+  "input": "1111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111",
+  "output": "1111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111"
+ },
+ {
+  "input": "999999999999999999999999999999ml",
+  "output": ""
+ },
+ {
+  "input": "999999999999999999999999999999.999999999999999999999999999999 fl oz",
+  "output": ""
+ },
+ {
+  "input": "&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&",
+  "output": "and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and"
+ },
+ {
+  "input": "''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''",
+  "output": ""
+ },
+ {
+  "input": "Creed Aventus",
+  "output": "creed aventus"
+ },
+ {
+  "input": "Creed",
+  "output": "creed"
+ },
+ {
+  "input": "Creed Aventus 100 ml edt",
+  "output": "creed aventus"
+ },
+ {
+  "input": "Aventus 100 ml edt",
+  "output": "aventus"
+ },
+ {
+  "input": "CREED AVENTUS",
+  "output": "creed aventus"
+ },
+ {
+  "input": "creed aventus",
+  "output": "creed aventus"
+ },
+ {
+  "input": "areed Aventus",
+  "output": "areed aventus"
+ },
+ {
+  "input": "Avntus",
+  "output": "avntus"
+ },
+ {
+  "input": "Creed Aventus edt perfume",
+  "output": "creed aventus perfume"
+ },
+ {
+  "input": "refill Aventus pour femme",
+  "output": "refill aventus pour femme"
+ },
+ {
+  "input": "CreedAventus",
+  "output": "creedaventus"
+ },
+ {
+  "input": "Aventus Creed",
+  "output": "aventus creed"
+ },
+ {
+  "input": "C Aventus",
+  "output": "c aventus"
+ },
+ {
+  "input": "Nasomatto Aventus",
+  "output": "nasomatto aventus"
+ },
+ {
+  "input": "Creed Not",
+  "output": "creed not"
+ },
+ {
+  "input": "c",
+  "output": "c"
+ },
+ {
+  "input": "ave",
+  "output": "ave"
+ },
+ {
+  "input": "Creed Aventus Cologne",
+  "output": "creed aventus cologne"
+ },
+ {
+  "input": "Creed Aventus Cologne 100 ml edt",
+  "output": "creed aventus cologne"
+ },
+ {
+  "input": "Aventus Cologne 100 ml edt",
+  "output": "aventus cologne"
+ },
+ {
+  "input": "CREED AVENTUS COLOGNE",
+  "output": "creed aventus cologne"
+ },
+ {
+  "input": "creed aventus cologne",
+  "output": "creed aventus cologne"
+ },
+ {
+  "input": "Creed ventus Cologne",
+  "output": "creed ventus cologne"
+ },
+ {
+  "input": "Aevntus Cologne",
+  "output": "aevntus cologne"
+ },
+ {
+  "input": "Creed Aventus Cologne for her tester",
+  "output": "creed aventus cologne for her"
+ },
+ {
+  "input": "fragrance Aventus Cologne 3,4 FL.OZ.",
+  "output": "fragrance aventus cologne"
+ },
+ {
+  "input": "CreedAventus Cologne",
+  "output": "creedaventus cologne"
+ },
+ {
+  "input": "Cologne Aventus",
+  "output": "cologne aventus"
+ },
+ {
+  "input": "Aventus Cologne Creed",
+  "output": "aventus cologne creed"
+ },
+ {
+  "input": "C Aventus Cologne",
+  "output": "c aventus cologne"
+ },
+ {
+  "input": "Maison Francis Kurkdjian Aventus Cologne",
+  "output": "maison francis kurkdjian aventus cologne"
+ },
+ {
+  "input": "Creed Jazz",
+  "output": "creed jazz"
+ },
+ {
+  "input": "av",
+  "output": "av"
+ },
+ {
+  "input": "Maison Francis Kurkdjian Baccarat Rouge 540 Eau de Parfum",
+  "output": "maison francis kurkdjian baccarat rouge 540"
+ },
+ {
+  "input": "Baccarat Rouge 540 Eau de Parfum",
+  "output": "baccarat rouge 540"
+ },
+ {
+  "input": "Maison Francis Kurkdjian Baccarat Rouge 540",
+  "output": "maison francis kurkdjian baccarat rouge 540"
+ },
+ {
+  "input": "Maison Francis Kurkdjian",
+  "output": "maison francis kurkdjian"
+ },
+ {
+  "input": "Maison Francis Kurkdjian Baccarat Rouge 540 100 ml edp",
+  "output": "maison francis kurkdjian baccarat rouge 540"
+ },
+ {
+  "input": "Baccarat Rouge 540 100 ml edp",
+  "output": "baccarat rouge 540"
+ },
+ {
+  "input": "MAISON FRANCIS KURKDJIAN BACCARAT ROUGE 540 EAU DE PARFUM",
+  "output": "maison francis kurkdjian baccarat rouge 540"
+ },
+ {
+  "input": "maison francis kurkdjian baccarat rouge 540 eau de parfum",
+  "output": "maison francis kurkdjian baccarat rouge 540"
+ },
+ {
+  "input": "Maison Francis Kurkdjian Baccarat Rouge 450 Eau de Parfum",
+  "output": "maison francis kurkdjian baccarat rouge 450"
+ },
+ {
+  "input": "Baccarat RRouge 540",
+  "output": "baccarat rrouge 540"
+ },
+ {
+  "input": "Maison Francis Kurkdjian Baccarat Rouge 540 Eau de Parfum 5 g 75ml",
+  "output": "maison francis kurkdjian baccarat rouge 540"
+ },
+ {
+  "input": "125 mL Baccarat Rouge 540 EDP",
+  "output": "baccarat rouge 540"
+ },
+ {
+  "input": "MaisonFrancis Kurkdjian Baccarat Rouge 540 Eau de Parfum",
+  "output": "maisonfrancis kurkdjian baccarat rouge 540"
+ },
+ {
+  "input": "540 Rouge Baccarat",
+  "output": "540 rouge baccarat"
+ },
+ {
+  "input": "Baccarat Rouge 540 Maison Francis Kurkdjian",
+  "output": "baccarat rouge 540 maison francis kurkdjian"
+ },
+ {
+  "input": "MFK Baccarat Rouge 540",
+  "output": "mfk baccarat rouge 540"
+ },
+ {
+  "input": "Kilian Baccarat Rouge 540",
+  "output": "kilian baccarat rouge 540"
+ },
+ {
+  "input": "Maison Francis Kurkdjian Tweed",
+  "output": "maison francis kurkdjian tweed"
+ },
+ {
+  "input": "maison francis kurkdjian bacca",
+  "output": "maison francis kurkdjian bacca"
+ },
+ {
+  "input": "Maison Francis Kurkdjian Baccarat Rouge 540 Extrait de Parfum",
+  "output": "maison francis kurkdjian baccarat rouge 540"
+ },
+ {
+  "input": "Baccarat Rouge 540 Extrait de Parfum",
+  "output": "baccarat rouge 540"
+ },
+ {
+  "input": "Maison Francis Kurkdjian Baccarat Rouge 540 100 ml Extrait de Parfum",
+  "output": "maison francis kurkdjian baccarat rouge 540"
+ },
+ {
+  "input": "Baccarat Rouge 540 100 ml Extrait de Parfum",
+  "output": "baccarat rouge 540"
+ },
+ {
+  "input": "MAISON FRANCIS KURKDJIAN BACCARAT ROUGE 540 EXTRAIT DE PARFUM",
+  "output": "maison francis kurkdjian baccarat rouge 540"
+ },
+ {
+  "input": "maison francis kurkdjian baccarat rouge 540 extrait de parfum",
+  "output": "maison francis kurkdjian baccarat rouge 540"
+ },
+ {
+  "input": "Maison Francis Kurkdjian Bxccarat Rouge 540 Extrait de Parfum",
+  "output": "maison francis kurkdjian bxccarat rouge 540"
+ },
+ {
+  "input": "Baccarat Rougge 540",
+  "output": "baccarat rougge 540"
+ },
+ {
+  "input": "Maison Francis Kurkdjian Baccarat Rouge 540 Extrait de Parfum 1.7 oz coffret",
+  "output": "maison francis kurkdjian baccarat rouge 540 coffret"
+ },
+ {
+  "input": "London Baccarat Rouge 540 perfume",
+  "output": "london baccarat rouge 540 perfume"
+ },
+ {
+  "input": "MaisonFrancis Kurkdjian Baccarat Rouge 540 Extrait de Parfum",
+  "output": "maisonfrancis kurkdjian baccarat rouge 540"
+ },
+ {
+  "input": "Gucci Baccarat Rouge 540",
+  "output": "gucci baccarat rouge 540"
+ },
+ {
+  "input": "Maison Francis Kurkdjian Relance",
+  "output": "maison francis kurkdjian relance"
+ },
+ {
+  "input": "maison francis kurkdjia",
+  "output": "maison francis kurkdjia"
+ },
+ {
+  "input": "bac",
+  "output": "bac"
+ },
+ {
+  "input": "Alkemia Baccante",
+  "output": "alkemia baccante"
+ },
+ {
+  "input": "Baccante",
+  "output": "baccante"
+ },
+ {
+  "input": "Alkemia",
+  "output": "alkemia"
+ },
+ {
+  "input": "Alkemia Baccante 100 ml edp",
+  "output": "alkemia baccante"
+ },
+ {
+  "input": "Baccante 100 ml edp",
+  "output": "baccante"
+ },
+ {
+  "input": "ALKEMIA BACCANTE",
+  "output": "alkemia baccante"
+ },
+ {
+  "input": "alkemia baccante",
+  "output": "alkemia baccante"
+ },
+ {
+  "input": "Alkemia Bcacante",
+  "output": "alkemia bcacante"
+ },
+ {
+  "input": "Baccatne",
+  "output": "baccatne"
+ },
+ {
+  "input": "Alkemia Baccante for men for him",
+  "output": "alkemia baccante for men for him"
+ },
+ {
+  "input": "edt Baccante for women",
+  "output": "baccante for women"
+ },
+ {
+  "input": "AlkemiaBaccante",
+  "output": "alkemiabaccante"
+ },
+ {
+  "input": "Baccante Alkemia",
+  "output": "baccante alkemia"
+ },
+ {
+  "input": "A Baccante",
+  "output": "a baccante"
+ },
+ {
+  "input": "Creed Baccante",
+  "output": "creed baccante"
+ },
+ {
+  "input": "Alkemia Molecule",
+  "output": "alkemia molecule"
+ },
+ {
+  "input": "alkemia baccan",
+  "output": "alkemia baccan"
+ },
+ {
+  "input": "Yves Saint Laurent Mon Paris",
+  "output": "yves saint laurent mon paris"
+ },
+ {
+  "input": "Yves Saint Laurent",
+  "output": "yves saint laurent"
+ },
+ {
+  "input": "Yves Saint Laurent Mon Paris 100 ml edp",
+  "output": "yves saint laurent mon paris"
+ },
+ {
+  "input": "Mon Paris 100 ml edp",
+  "output": "mon paris"
+ },
+ {
+  "input": "YVES SAINT LAURENT MON PARIS",
+  "output": "yves saint laurent mon paris"
+ },
+ {
+  "input": "yves saint laurent mon paris",
+  "output": "yves saint laurent mon paris"
+ },
+ {
+  "input": "YYves Saint Laurent Mon Paris",
+  "output": "yyves saint laurent mon paris"
+ },
+ {
+  "input": "ion Paris",
+  "output": "ion paris"
+ },
+ {
+  "input": "Yves Saint Laurent Mon Paris 30 ml for men",
+  "output": "yves saint laurent mon paris for men"
+ },
+ {
+  "input": "for men Mon Paris perfume",
+  "output": "for men mon paris perfume"
+ },
+ {
+  "input": "YvesSaint Laurent Mon Paris",
+  "output": "yvessaint laurent mon paris"
+ },
+ {
+  "input": "Paris Mon",
+  "output": "paris mon"
+ },
+ {
+  "input": "Mon Paris Yves Saint Laurent",
+  "output": "mon paris yves saint laurent"
+ },
+ {
+  "input": "YSL Mon Paris",
+  "output": "ysl mon paris"
+ },
+ {
+  "input": "Carrement Belle Mon Paris",
+  "output": "carrement belle mon paris"
+ },
+ {
+  "input": "Yves Saint Laurent Vanille",
+  "output": "yves saint laurent vanille"
+ },
+ {
+  "input": "mon ",
+  "output": "mon"
+ },
+ {
+  "input": "Guerlain Mon Guerlain",
+  "output": "guerlain mon guerlain"
+ },
+ {
+  "input": "Mon Guerlain",
+  "output": "mon guerlain"
+ },
+ {
+  "input": "Guerlain",
+  "output": "guerlain"
+ },
+ {
+  "input": "Guerlain Mon Guerlain 100 ml edt",
+  "output": "guerlain mon guerlain"
+ },
+ {
+  "input": "Mon Guerlain 100 ml edp",
+  "output": "mon guerlain"
+ },
+ {
+  "input": "GUERLAIN MON GUERLAIN",
+  "output": "guerlain mon guerlain"
+ },
+ {
+  "input": "guerlain mon guerlain",
+  "output": "guerlain mon guerlain"
+ },
+ {
+  "input": "Guerlain Mon Guerlin",
+  "output": "guerlain mon guerlin"
+ },
+ {
+  "input": "Mon Guerlaiin",
+  "output": "mon guerlaiin"
+ },
+ {
+  "input": "Guerlain Mon Guerlain refill 50 ML",
+  "output": "guerlain mon guerlain refill"
+ },
+ {
+  "input": "vaporisateur Mon Guerlain 2 x 50 ml",
+  "output": "mon guerlain 2 x"
+ },
+ {
+  "input": "GuerlainMon Guerlain",
+  "output": "guerlainmon guerlain"
+ },
+ {
+  "input": "Guerlain Mon",
+  "output": "guerlain mon"
+ },
+ {
+  "input": "Mon Guerlain Guerlain",
+  "output": "mon guerlain guerlain"
+ },
+ {
+  "input": "G Mon Guerlain",
+  "output": "g mon guerlain"
+ },
+ {
+  "input": "Risingwave Mon Guerlain",
+  "output": "risingwave mon guerlain"
+ },
+ {
+  "input": "Guerlain Leather",
+  "output": "guerlain leather"
+ },
+ {
+  "input": "guerlain mon gu",
+  "output": "guerlain mon gu"
+ },
+ {
+  "input": "mon g",
+  "output": "mon g"
+ },
+ {
+  "input": "Rabanne 1 Million",
+  "output": "rabanne 1 million"
+ },
+ {
+  "input": "Rabanne",
+  "output": "rabanne"
+ },
+ {
+  "input": "Rabanne 1 Million 100 ml edt",
+  "output": "rabanne 1 million"
+ },
+ {
+  "input": "1 Million 100 ml edp",
+  "output": "1 million"
+ },
+ {
+  "input": "RABANNE 1 MILLION",
+  "output": "rabanne 1 million"
+ },
+ {
+  "input": "rabanne 1 million",
+  "output": "rabanne 1 million"
+ },
+ {
+  "input": "Rabanne 1 Millon",
+  "output": "rabanne 1 millon"
+ },
+ {
+  "input": "1 Millon",
+  "output": "1 millon"
+ },
+ {
+  "input": "Rabanne 1 Million edc for her",
+  "output": "rabanne 1 million for her"
+ },
+ {
+  "input": "coffret 1 Million spray",
+  "output": "coffret 1 million"
+ },
+ {
+  "input": "Rabanne1 Million",
+  "output": "rabanne1 million"
+ },
+ {
+  "input": "Million 1",
+  "output": "million 1"
+ },
+ {
+  "input": "1 Million Rabanne",
+  "output": "1 million rabanne"
+ },
+ {
+  "input": "R 1 Million",
+  "output": "r 1 million"
+ },
+ {
+  "input": "Solstice Scents 1 Million",
+  "output": "solstice scents 1 million"
+ },
+ {
+  "input": "Rabanne Naxos",
+  "output": "rabanne naxos"
+ },
+ {
+  "input": "rabann",
+  "output": "rabann"
+ },
+ {
+  "input": "1 mil",
+  "output": "1 mil"
+ },
+ {
+  "input": "Al Ambra",
+  "output": "al ambra"
+ },
+ {
+  "input": "Al Ambra Loren 100 ml edp",
+  "output": "al ambra loren"
+ },
+ {
+  "input": "Loren 100 ml edt",
+  "output": "loren"
+ },
+ {
+  "input": "AL AMBRA LOREN",
+  "output": "al ambra loren"
+ },
+ {
+  "input": "al ambra loren",
+  "output": "al ambra loren"
+ },
+ {
+  "input": "Al Ammbra Loren",
+  "output": "al ammbra loren"
+ },
+ {
+  "input": "Loen",
+  "output": "loen"
+ },
+ {
+  "input": "Al Ambra Loren 5 g 50 ML",
+  "output": "al ambra loren"
+ },
+ {
+  "input": "5 g Loren for him",
+  "output": "loren for him"
+ },
+ {
+  "input": "AlAmbra Loren",
+  "output": "alambra loren"
+ },
+ {
+  "input": "Loren Al Ambra",
+  "output": "loren al ambra"
+ },
+ {
+  "input": "AA Loren",
+  "output": "aa loren"
+ },
+ {
+  "input": "Fragrance World Loren",
+  "output": "fragrance world loren"
+ },
+ {
+  "input": "Al Ambra Now",
+  "output": "al ambra now"
+ },
+ {
+  "input": "al ambra lor",
+  "output": "al ambra lor"
+ },
+ {
+  "input": "lo",
+  "output": "lo"
+ },
+ {
+  "input": "Ahmed Al Maghribi Oud & Roses Eau de Parfum",
+  "output": "ahmed al maghribi oud and roses"
+ },
+ {
+  "input": "Oud & Roses Eau de Parfum",
+  "output": "oud and roses"
+ },
+ {
+  "input": "Ahmed Al Maghribi Oud & Roses",
+  "output": "ahmed al maghribi oud and roses"
+ },
+ {
+  "input": "Ahmed Al Maghribi",
+  "output": "ahmed al maghribi"
+ },
+ {
+  "input": "Ahmed Al Maghribi Oud & Roses 100 ml edp",
+  "output": "ahmed al maghribi oud and roses"
+ },
+ {
+  "input": "Oud & Roses 100 ml edp",
+  "output": "oud and roses"
+ },
+ {
+  "input": "AHMED AL MAGHRIBI OUD & ROSES EAU DE PARFUM",
+  "output": "ahmed al maghribi oud and roses"
+ },
+ {
+  "input": "ahmed al maghribi oud & roses eau de parfum",
+  "output": "ahmed al maghribi oud and roses"
+ },
+ {
+  "input": "Ahmed Al Maghribi Oud & Roses Eau e Parfum",
+  "output": "ahmed al maghribi oud and roses eau e parfum"
+ },
+ {
+  "input": "Oud & Roes",
+  "output": "oud and roes"
+ },
+ {
+  "input": "Ahmed Al Maghribi Oud & Roses Eau de Parfum 3,4 FL.OZ. fragrance",
+  "output": "ahmed al maghribi oud and roses fragrance"
+ },
+ {
+  "input": "coffret Oud & Roses for her",
+  "output": "coffret oud and roses for her"
+ },
+ {
+  "input": "AhmedAl Maghribi Oud & Roses Eau de Parfum",
+  "output": "ahmedal maghribi oud and roses"
+ },
+ {
+  "input": "Roses & Oud",
+  "output": "roses and oud"
+ },
+ {
+  "input": "Oud & Roses Ahmed Al Maghribi",
+  "output": "oud and roses ahmed al maghribi"
+ },
+ {
+  "input": "AAM Oud & Roses",
+  "output": "aam oud and roses"
+ },
+ {
+  "input": "Armaf Oud & Roses",
+  "output": "armaf oud and roses"
+ },
+ {
+  "input": "Ahmed Al Maghribi Emeer",
+  "output": "ahmed al maghribi emeer"
+ },
+ {
+  "input": "ahmed al maghribi ",
+  "output": "ahmed al maghribi"
+ },
+ {
+  "input": "oud ",
+  "output": "oud"
+ },
+ {
+  "input": "Roses are Roses Roses & Oud",
+  "output": "roses are roses roses and oud"
+ },
+ {
+  "input": "Roses are Roses",
+  "output": "roses are roses"
+ },
+ {
+  "input": "Roses are Roses Roses & Oud 100 ml edt",
+  "output": "roses are roses roses and oud"
+ },
+ {
+  "input": "Roses & Oud 100 ml edp",
+  "output": "roses and oud"
+ },
+ {
+  "input": "ROSES ARE ROSES ROSES & OUD",
+  "output": "roses are roses roses and oud"
+ },
+ {
+  "input": "roses are roses roses & oud",
+  "output": "roses are roses roses and oud"
+ },
+ {
+  "input": "Roses re Roses Roses & Oud",
+  "output": "roses re roses roses and oud"
+ },
+ {
+  "input": "Roses & uOd",
+  "output": "roses and uod"
+ },
+ {
+  "input": "Roses are Roses Roses & Oud London coffret",
+  "output": "roses are roses roses and oud london coffret"
+ },
+ {
+  "input": "10 ml Roses & Oud pour homme",
+  "output": "roses and oud pour homme"
+ },
+ {
+  "input": "Rosesare Roses Roses & Oud",
+  "output": "rosesare roses roses and oud"
+ },
+ {
+  "input": "Roses & Oud Roses are Roses",
+  "output": "roses and oud roses are roses"
+ },
+ {
+  "input": "RAR Roses & Oud",
+  "output": "rar roses and oud"
+ },
+ {
+  "input": "Juliette Has a Gun Roses & Oud",
+  "output": "juliette has a gun roses and oud"
+ },
+ {
+  "input": "Roses are Roses Olympéa",
+  "output": "roses are roses olympea"
+ },
+ {
+  "input": "roses are roses ",
+  "output": "roses are roses"
+ },
+ {
+  "input": "ros",
+  "output": "ros"
+ },
+ {
+  "input": "Lattafa Honor & Glory",
+  "output": "lattafa honor and glory"
+ },
+ {
+  "input": "Honor & Glory",
+  "output": "honor and glory"
+ },
+ {
+  "input": "Lattafa",
+  "output": "lattafa"
+ },
+ {
+  "input": "Lattafa Honor & Glory 100 ml edt",
+  "output": "lattafa honor and glory"
+ },
+ {
+  "input": "Honor & Glory 100 ml edp",
+  "output": "honor and glory"
+ },
+ {
+  "input": "LATTAFA HONOR & GLORY",
+  "output": "lattafa honor and glory"
+ },
+ {
+  "input": "lattafa honor & glory",
+  "output": "lattafa honor and glory"
+ },
+ {
+  "input": "Lattafa oonor & Glory",
+  "output": "lattafa oonor and glory"
+ },
+ {
+  "input": "Hoor & Glory",
+  "output": "hoor and glory"
+ },
+ {
+  "input": "Lattafa Honor & Glory pour homme 1.7 oz",
+  "output": "lattafa honor and glory pour homme"
+ },
+ {
+  "input": "Paris Honor & Glory Paris",
+  "output": "paris honor and glory paris"
+ },
+ {
+  "input": "LattafaHonor & Glory",
+  "output": "lattafahonor and glory"
+ },
+ {
+  "input": "Glory & Honor",
+  "output": "glory and honor"
+ },
+ {
+  "input": "Honor & Glory Lattafa",
+  "output": "honor and glory lattafa"
+ },
+ {
+  "input": "L Honor & Glory",
+  "output": "l honor and glory"
+ },
+ {
+  "input": "Byredo Honor & Glory",
+  "output": "byredo honor and glory"
+ },
+ {
+  "input": "Lattafa Ambre",
+  "output": "lattafa ambre"
+ },
+ {
+  "input": "lattafa honor & ",
+  "output": "lattafa honor and"
+ },
+ {
+  "input": "hon",
+  "output": "hon"
+ },
+ {
+  "input": "Lattafa Oud for Glory",
+  "output": "lattafa oud for glory"
+ },
+ {
+  "input": "Oud for Glory",
+  "output": "oud for glory"
+ },
+ {
+  "input": "Lattafa Oud for Glory 100 ml edp",
+  "output": "lattafa oud for glory"
+ },
+ {
+  "input": "Oud for Glory 100 ml edt",
+  "output": "oud for glory"
+ },
+ {
+  "input": "LATTAFA OUD FOR GLORY",
+  "output": "lattafa oud for glory"
+ },
+ {
+  "input": "lattafa oud for glory",
+  "output": "lattafa oud for glory"
+ },
+ {
+  "input": "Lattafa ud for Glory",
+  "output": "lattafa ud for glory"
+ },
+ {
+  "input": "Oud ofr Glory",
+  "output": "oud ofr glory"
+ },
+ {
+  "input": "Lattafa Oud for Glory fragrance for him",
+  "output": "lattafa oud for glory fragrance for him"
+ },
+ {
+  "input": "200ml Oud for Glory 100 ml",
+  "output": "oud for glory"
+ },
+ {
+  "input": "LattafaOud for Glory",
+  "output": "lattafaoud for glory"
+ },
+ {
+  "input": "Glory for Oud",
+  "output": "glory for oud"
+ },
+ {
+  "input": "Oud for Glory Lattafa",
+  "output": "oud for glory lattafa"
+ },
+ {
+  "input": "L Oud for Glory",
+  "output": "l oud for glory"
+ },
+ {
+  "input": "Clive Christian Oud for Glory",
+  "output": "clive christian oud for glory"
+ },
+ {
+  "input": "Lattafa Mountain",
+  "output": "lattafa mountain"
+ },
+ {
+  "input": "lattafa oud f",
+  "output": "lattafa oud f"
+ },
+ {
+  "input": "Al-Muhib",
+  "output": "al muhib"
+ },
+ {
+  "input": "al-muhib anbar",
+  "output": "al muhib anbar"
+ },
+ {
+  "input": "30 ml Anbar 10 ml",
+  "output": "anbar"
+ },
+ {
+  "input": "Maison Margiela Anbar",
+  "output": "maison margiela anbar"
+ },
+ {
+  "input": "Al-Jazeera Malachite",
+  "output": "al jazeera malachite"
+ },
+ {
+  "input": "AL-JAZEERA MALACHITE",
+  "output": "al jazeera malachite"
+ },
+ {
+  "input": "Al-Jazeera Malachite 1.7 oz 0.33 oz",
+  "output": "al jazeera malachite"
+ },
+ {
+  "input": "AJ Malachite",
+  "output": "aj malachite"
+ },
+ {
+  "input": "ma",
+  "output": "ma"
+ },
+ {
+  "input": "Montale Skin 100 ml edp",
+  "output": "montale skin"
+ },
+ {
+  "input": "Moneale Skin",
+  "output": "moneale skin"
+ },
+ {
+  "input": "MontaleSkin",
+  "output": "montaleskin"
+ },
+ {
+  "input": "Montale Est",
+  "output": "montale est"
+ },
+ {
+  "input": "Black Forest",
+  "output": "black forest"
+ },
+ {
+  "input": "al ambra black forest",
+  "output": "al ambra black forest"
+ },
+ {
+  "input": "spray Black Forest edp",
+  "output": "black forest"
+ },
+ {
+  "input": "AA Black Forest",
+  "output": "aa black forest"
+ },
+ {
+  "input": "Yves Saint Laurent Y Eau de Parfum",
+  "output": "yves saint laurent y"
+ },
+ {
+  "input": "Yves Saint Laurent Y 100 ml edp",
+  "output": "yves saint laurent y"
+ },
+ {
+  "input": "Yves Saint Laurent Yx Eau de Parfum",
+  "output": "yves saint laurent yx"
+ },
+ {
+  "input": "YvesSaint Laurent Y Eau de Parfum",
+  "output": "yvessaint laurent y"
+ },
+ {
+  "input": "yves saint laurent y eau de pa",
+  "output": "yves saint laurent y eau de pa"
+ },
+ {
+  "input": "rayhaan",
+  "output": "rayhaan"
+ },
+ {
+  "input": "rayhaan rayhaan elixir",
+  "output": "rayhaan rayhaan elixir"
+ },
+ {
+  "input": "edc Rayhaan Elixir EDT",
+  "output": "rayhaan elixir"
+ },
+ {
+  "input": "R Rayhaan Elixir",
+  "output": "r rayhaan elixir"
+ },
+ {
+  "input": "ray",
+  "output": "ray"
+ },
+ {
+  "input": "Aquatica 100 ml edp",
+  "output": "aquatica"
+ },
+ {
+  "input": "Aquatia",
+  "output": "aquatia"
+ },
+ {
+  "input": "Aquatica rayhaan",
+  "output": "aquatica rayhaan"
+ },
+ {
+  "input": "aqu",
+  "output": "aqu"
+ },
+ {
+  "input": "Sidra 100 ml edt",
+  "output": "sidra"
+ },
+ {
+  "input": "idra",
+  "output": "idra"
+ },
+ {
+  "input": "Sidra Al-Jazeera",
+  "output": "sidra al jazeera"
+ },
+ {
+  "input": "al-jaz",
+  "output": "al jaz"
+ },
+ {
+  "input": "Valentino Valentina 100 ml edt",
+  "output": "valentino valentina"
+ },
+ {
+  "input": "Valnetino Valentina",
+  "output": "valnetino valentina"
+ },
+ {
+  "input": "ValentinoValentina",
+  "output": "valentinovalentina"
+ },
+ {
+  "input": "Valentino Aqua",
+  "output": "valentino aqua"
+ },
+ {
+  "input": "Gaultier²",
+  "output": "gaultier2"
+ },
+ {
+  "input": "jean paul gaultier gaultier²",
+  "output": "jean paul gaultier gaultier2"
+ },
+ {
+  "input": "perfume Gaultier² 125 mL",
+  "output": "perfume gaultier2"
+ },
+ {
+  "input": "Mancera Gaultier²",
+  "output": "mancera gaultier2"
+ },
+ {
+  "input": "Escentric Molecules Molecule 01",
+  "output": "escentric molecules molecule 01"
+ },
+ {
+  "input": "ESCENTRIC MOLECULES MOLECULE 01",
+  "output": "escentric molecules molecule 01"
+ },
+ {
+  "input": "Escentric Molecules Molecule 01 vapo 30 ml",
+  "output": "escentric molecules molecule 01"
+ },
+ {
+  "input": "Molecule 01 Escentric Molecules",
+  "output": "molecule 01 escentric molecules"
+ },
+ {
+  "input": "escentric molec",
+  "output": "escentric molec"
+ },
+ {
+  "input": "Dubai Musk 100 ml edt",
+  "output": "dubai musk"
+ },
+ {
+  "input": "Dubai Muusk",
+  "output": "dubai muusk"
+ },
+ {
+  "input": "Musk Dubai",
+  "output": "musk dubai"
+ },
+ {
+  "input": "Al Ambra White",
+  "output": "al ambra white"
+ },
+ {
+  "input": "Sense Dubai Musk 100 ml edt",
+  "output": "sense dubai musk"
+ },
+ {
+  "input": "Sense Dubi Musk",
+  "output": "sense dubi musk"
+ },
+ {
+  "input": "SenseDubai Musk",
+  "output": "sensedubai musk"
+ },
+ {
+  "input": "Sense Dubai Cambon",
+  "output": "sense dubai cambon"
+ },
+ {
+  "input": "Divine Eau de Parfum",
+  "output": "divine"
+ },
+ {
+  "input": "DIVINE DIVINE EAU DE PARFUM",
+  "output": "divine divine"
+ },
+ {
+  "input": "Divine Divine Eau de Parfum natural spray edt",
+  "output": "divine divine"
+ },
+ {
+  "input": "Ajmal Divine",
+  "output": "ajmal divine"
+ },
+ {
+  "input": "Hamidi Oud & Perfumes Divine Cherry",
+  "output": "hamidi oud and perfumes divine cherry"
+ },
+ {
+  "input": "HAMIDI OUD & PERFUMES DIVINE CHERRY",
+  "output": "hamidi oud and perfumes divine cherry"
+ },
+ {
+  "input": "Hamidi Oud & Perfumes Divine Cherry EDP for him",
+  "output": "hamidi oud and perfumes divine cherry for him"
+ },
+ {
+  "input": "Divine Cherry Hamidi Oud & Perfumes",
+  "output": "divine cherry hamidi oud and perfumes"
+ },
+ {
+  "input": "hamidi oud & perfumes ",
+  "output": "hamidi oud and perfumes"
+ },
+ {
+  "input": "Reef Reef 33",
+  "output": "reef reef 33"
+ },
+ {
+  "input": "reef reef 33 eau de parfum",
+  "output": "reef reef 33"
+ },
+ {
+  "input": "London Reef 33 200ml",
+  "output": "london reef 33"
+ },
+ {
+  "input": "R Reef 33",
+  "output": "r reef 33"
+ },
+ {
+  "input": "reef ",
+  "output": "reef"
+ },
+ {
+  "input": "Chanel",
+  "output": "chanel"
+ },
+ {
+  "input": "chanel bleu de chanel eau de parfum",
+  "output": "chanel bleu de chanel"
+ },
+ {
+  "input": "100 ml Bleu de Chanel natural spray",
+  "output": "bleu de chanel"
+ },
+ {
+  "input": "C Bleu de Chanel",
+  "output": "c bleu de chanel"
+ },
+ {
+  "input": "ble",
+  "output": "ble"
+ },
+ {
+  "input": "Dior Sauvage 100 ml edt",
+  "output": "dior sauvage"
+ },
+ {
+  "input": "Dior Sauvage Eau de Toiette",
+  "output": "dior sauvage eau de toiette"
+ },
+ {
+  "input": "DiorSauvage Eau de Toilette",
+  "output": "diorsauvage"
+ },
+ {
+  "input": "Dior Rush",
+  "output": "dior rush"
+ },
+ {
+  "input": "Dior Eau Sauvage",
+  "output": "dior eau sauvage"
+ },
+ {
+  "input": "dior eau sauvage eau de toilette",
+  "output": "dior eau sauvage"
+ },
+ {
+  "input": "for him Eau Sauvage edp",
+  "output": "for him eau sauvage"
+ },
+ {
+  "input": "D Eau Sauvage",
+  "output": "d eau sauvage"
+ },
+ {
+  "input": "ea",
+  "output": "ea"
+ },
+ {
+  "input": "DIOR DIOR HOMME INTENSE",
+  "output": "dior dior homme intense"
+ },
+ {
+  "input": "Dior Dior Homme Intense 30 ml 125 mL",
+  "output": "dior dior homme intense"
+ },
+ {
+  "input": "Dior Homme Intense Dior",
+  "output": "dior homme intense dior"
+ },
+ {
+  "input": "Dior Terre",
+  "output": "dior terre"
+ },
+ {
+  "input": "Dior Sauvage Parfum 100 ml edp",
+  "output": "dior sauvage parfum"
+ },
+ {
+  "input": "Dior Sauvaage Parfum",
+  "output": "dior sauvaage parfum"
+ },
+ {
+  "input": "DiorSauvage Parfum",
+  "output": "diorsauvage parfum"
+ },
+ {
+  "input": "Viktor&Rolf Sauvage Parfum",
+  "output": "viktor and rolf sauvage parfum"
+ },
+ {
+  "input": "Dior Sauvage 100 ml edp",
+  "output": "dior sauvage"
+ },
+ {
+  "input": "Dior Savuage Eau de Parfum",
+  "output": "dior savuage"
+ },
+ {
+  "input": "DiorSauvage Eau de Parfum",
+  "output": "diorsauvage"
+ },
+ {
+  "input": "sau",
+  "output": "sau"
+ },
+ {
+  "input": "Noir Extreme",
+  "output": "noir extreme"
+ },
+ {
+  "input": "TOM FORD NOIR EXTREME EAU DE PARFUM",
+  "output": "tom ford noir extreme"
+ },
+ {
+  "input": "Tom Ford Noir Extreme Eau de Parfum pour homme 100 ml",
+  "output": "tom ford noir extreme pour homme"
+ },
+ {
+  "input": "Noir Extreme Tom Ford",
+  "output": "noir extreme tom ford"
+ },
+ {
+  "input": "tom ford noir extreme ",
+  "output": "tom ford noir extreme"
+ },
+ {
+  "input": "Tom Ford Noir",
+  "output": "tom ford noir"
+ },
+ {
+  "input": "TOM FORD NOIR EAU DE PARFUM",
+  "output": "tom ford noir"
+ },
+ {
+  "input": "Tom Ford Noir Eau de Parfum 30 ml refill",
+  "output": "tom ford noir refill"
+ },
+ {
+  "input": "TF Noir",
+  "output": "tf noir"
+ },
+ {
+  "input": "noir",
+  "output": "noir"
+ },
+ {
+  "input": "Teint de Neige",
+  "output": "teint de neige"
+ },
+ {
+  "input": "LORENZO VILLORESI TEINT DE NEIGE EAU DE TOILETTE",
+  "output": "lorenzo villoresi teint de neige"
+ },
+ {
+  "input": "Lorenzo Villoresi Teint de Neige Eau de Toilette pour homme 100ml",
+  "output": "lorenzo villoresi teint de neige pour homme"
+ },
+ {
+  "input": "Teint de Neige Lorenzo Villoresi",
+  "output": "teint de neige lorenzo villoresi"
+ },
+ {
+  "input": "lorenzo villoresi teint de neige eau d",
+  "output": "lorenzo villoresi teint de neige eau d"
+ },
+ {
+  "input": "Lorenzo Villoresi Yerbamate 100 ml edt",
+  "output": "lorenzo villoresi yerbamate"
+ },
+ {
+  "input": "Lorenzo Villoresi Yerbaoate",
+  "output": "lorenzo villoresi yerbaoate"
+ },
+ {
+  "input": "LorenzoVilloresi Yerbamate",
+  "output": "lorenzovilloresi yerbamate"
+ },
+ {
+  "input": "Lorenzo Villoresi Fucking",
+  "output": "lorenzo villoresi fucking"
+ },
+ {
+  "input": "reef reef 33",
+  "output": "reef reef 33"
+ },
+ {
+  "input": "ReefReef 33",
+  "output": "reefreef 33"
+ },
+ {
+  "input": "ree",
+  "output": "ree"
+ },
+ {
+  "input": "Reef 21 100 ml edt",
+  "output": "reef 21"
+ },
+ {
+  "input": "Reef 12",
+  "output": "reef 12"
+ },
+ {
+  "input": "21 Reef",
+  "output": "21 reef"
+ },
+ {
+  "input": "Reef Colonia",
+  "output": "reef colonia"
+ },
+ {
+  "input": "Reef Reef 29 100 ml edt",
+  "output": "reef reef 29"
+ },
+ {
+  "input": "ieef Reef 29",
+  "output": "ieef reef 29"
+ },
+ {
+  "input": "ReefReef 29",
+  "output": "reefreef 29"
+ },
+ {
+  "input": "Kenzo Reef 29",
+  "output": "kenzo reef 29"
+ },
+ {
+  "input": "Reef Reef 19 100 ml edp",
+  "output": "reef reef 19"
+ },
+ {
+  "input": "Reef 119",
+  "output": "reef 119"
+ },
+ {
+  "input": "19 Reef",
+  "output": "19 reef"
+ },
+ {
+  "input": "Reef Noir",
+  "output": "reef noir"
+ },
+ {
+  "input": "Reef Reef 31 100 ml edt",
+  "output": "reef reef 31"
+ },
+ {
+  "input": "Reef Reef 1",
+  "output": "reef reef 1"
+ },
+ {
+  "input": "ReefReef 31",
+  "output": "reefreef 31"
+ },
+ {
+  "input": "Hugo Boss Reef 31",
+  "output": "hugo boss reef 31"
+ },
+ {
+  "input": "Reef 11",
+  "output": "reef 11"
+ },
+ {
+  "input": "reef reef 11",
+  "output": "reef reef 11"
+ },
+ {
+  "input": "11 Reef",
+  "output": "11 reef"
+ },
+ {
+  "input": "Reef Eau",
+  "output": "reef eau"
+ },
+ {
+  "input": "Afnan Perfumes",
+  "output": "afnan perfumes"
+ },
+ {
+  "input": "afnan perfumes rare reef",
+  "output": "afnan perfumes rare reef"
+ },
+ {
+  "input": "15 cl Rare Reef for men",
+  "output": "rare reef for men"
+ },
+ {
+  "input": "AP Rare Reef",
+  "output": "ap rare reef"
+ },
+ {
+  "input": "rare ",
+  "output": "rare"
+ },
+ {
+  "input": "Coral Blue Reef Lagoon Water 100 ml edp",
+  "output": "coral blue reef lagoon water"
+ },
+ {
+  "input": "Coral Boue Reef Lagoon Water",
+  "output": "coral boue reef lagoon water"
+ },
+ {
+  "input": "CoralBlue Reef Lagoon Water",
+  "output": "coralblue reef lagoon water"
+ },
+ {
+  "input": "Rasasi Blue Reef Lagoon Water",
+  "output": "rasasi blue reef lagoon water"
+ },
+ {
+  "input": "Atoll Night Reef Garden Mist",
+  "output": "atoll night reef garden mist"
+ },
+ {
+  "input": "Night Reef Garden Mist 100 ml edp",
+  "output": "night reef garden mist"
+ },
+ {
+  "input": "Night Reef Garxen Mist",
+  "output": "night reef garxen mist"
+ },
+ {
+  "input": "Mist Garden Reef Night",
+  "output": "mist garden reef night"
+ },
+ {
+  "input": "Atoll Bergamote",
+  "output": "atoll bergamote"
+ },
+ {
+  "input": "Atelier A",
+  "output": "atelier a"
+ },
+ {
+  "input": "atelier a zafira",
+  "output": "atelier a zafira"
+ },
+ {
+  "input": "for her Zafira gift set",
+  "output": "for her zafira gift set"
+ },
+ {
+  "input": "4711 Zafira",
+  "output": "4711 zafira"
+ },
+ {
+  "input": "Atelier B Zafira",
+  "output": "atelier b zafira"
+ },
+ {
+  "input": "atelier b zafira",
+  "output": "atelier b zafira"
+ },
+ {
+  "input": "vaporisateur Zafira 75ml",
+  "output": "zafira"
+ },
+ {
+  "input": "Gucci Zafira",
+  "output": "gucci zafira"
+ },
+ {
+  "input": "Atelier C Zafira 100 ml edp",
+  "output": "atelier c zafira"
+ },
+ {
+  "input": "Zafra",
+  "output": "zafra"
+ },
+ {
+  "input": "Zafira Atelier C",
+  "output": "zafira atelier c"
+ },
+ {
+  "input": "atelier ",
+  "output": "atelier"
+ },
+ {
+  "input": "Atelier D Zafira 100 ml edt",
+  "output": "atelier d zafira"
+ },
+ {
+  "input": "Atelier D afira",
+  "output": "atelier d afira"
+ },
+ {
+  "input": "AtelierD Zafira",
+  "output": "atelierd zafira"
+ },
+ {
+  "input": "Atelier D d'une",
+  "output": "atelier d dune"
+ },
+ {
+  "input": "Armani Code Eau de Toilette",
+  "output": "armani code"
+ },
+ {
+  "input": "Armani Code 100 ml edt",
+  "output": "armani code"
+ },
+ {
+  "input": "Armnai Code",
+  "output": "armnai code"
+ },
+ {
+  "input": "Code Armani",
+  "output": "code armani"
+ },
+ {
+  "input": "Chloé Armani Code",
+  "output": "chloe armani code"
+ },
+ {
+  "input": "Giorgio Armani Armani Code Eau de Parfum",
+  "output": "giorgio armani armani code"
+ },
+ {
+  "input": "GIORGIO ARMANI ARMANI CODE EAU DE PARFUM",
+  "output": "giorgio armani armani code"
+ },
+ {
+  "input": "Giorgio Armani Armani Code Eau de Parfum for men pour femme",
+  "output": "giorgio armani armani code for men pour femme"
+ },
+ {
+  "input": "Roja Parfums Armani Code",
+  "output": "roja parfums armani code"
+ },
+ {
+  "input": "Giorgio Armani Armani Code Eau de Pafum",
+  "output": "giorgio armani armani code eau de pafum"
+ },
+ {
+  "input": "Armani Code (2024)",
+  "output": "armani code 2024"
+ },
+ {
+  "input": "Giorgio Armani Armani Code Profumo",
+  "output": "giorgio armani armani code profumo"
+ },
+ {
+  "input": "GIORGIO ARMANI ARMANI CODE PROFUMO",
+  "output": "giorgio armani armani code profumo"
+ },
+ {
+  "input": "Giorgio Armani Armani Code Profumo fragrance gift set",
+  "output": "giorgio armani armani code profumo fragrance gift set"
+ },
+ {
+  "input": "Armani Code Profumo Giorgio Armani",
+  "output": "armani code profumo giorgio armani"
+ },
+ {
+  "input": "giorgio armani a",
+  "output": "giorgio armani a"
+ },
+ {
+  "input": "Serge Lutens",
+  "output": "serge lutens"
+ },
+ {
+  "input": "serge lutens chergui limited edition",
+  "output": "serge lutens chergui limited edition"
+ },
+ {
+  "input": "pour homme Chergui 200ml",
+  "output": "pour homme chergui"
+ },
+ {
+  "input": "Ajmal Chergui",
+  "output": "ajmal chergui"
+ },
+ {
+  "input": "Tom Ford Black Orchid Parfum",
+  "output": "tom ford black orchid parfum"
+ },
+ {
+  "input": "Black Orchid 100 ml Parfum",
+  "output": "black orchid parfum"
+ },
+ {
+  "input": "Black Orcihd",
+  "output": "black orcihd"
+ },
+ {
+  "input": "Orchid Black",
+  "output": "orchid black"
+ },
+ {
+  "input": "Tom Ford Opus",
+  "output": "tom ford opus"
+ },
+ {
+  "input": "Tonka 25 Perfume Oil",
+  "output": "tonka 25 perfume oil"
+ },
+ {
+  "input": "LE LABO TONKA 25 PERFUME OIL",
+  "output": "le labo tonka 25 perfume oil"
+ },
+ {
+  "input": "Le Labo Tonka 25 Perfume Oil fragrance for her",
+  "output": "le labo tonka 25 perfume oil fragrance for her"
+ },
+ {
+  "input": "Tonka 25 Le Labo",
+  "output": "tonka 25 le labo"
+ },
+ {
+  "input": "le labo ",
+  "output": "le labo"
+ },
+ {
+  "input": "Armaf Club de Nuit Intense Man 100 ml edt",
+  "output": "armaf club de nuit intense man"
+ },
+ {
+  "input": "Armaf Club ue Nuit Intense Man",
+  "output": "armaf club ue nuit intense man"
+ },
+ {
+  "input": "ArmafClub de Nuit Intense Man",
+  "output": "armafclub de nuit intense man"
+ },
+ {
+  "input": "Atelier Cologne Club de Nuit Intense Man",
+  "output": "atelier cologne club de nuit intense man"
+ },
+ {
+  "input": "Maison Tahité I_Ristretto 100 ml edt",
+  "output": "maison tahite i ristretto"
+ },
+ {
+  "input": "Maison Tahiité I_Ristretto",
+  "output": "maison tahiite i ristretto"
+ },
+ {
+  "input": "MaisonTahité I_Ristretto",
+  "output": "maisontahite i ristretto"
+ },
+ {
+  "input": "Maison Tahité Aura",
+  "output": "maison tahite aura"
+ },
+ {
+  "input": "Delina",
+  "output": "delina"
+ },
+ {
+  "input": "PARFUMS DE MARLY DELINA",
+  "output": "parfums de marly delina"
+ },
+ {
+  "input": "Parfums de Marly Delina for women for her",
+  "output": "parfums de marly delina for women for her"
+ },
+ {
+  "input": "PDM Delina",
+  "output": "pdm delina"
+ },
+ {
+  "input": "deli",
+  "output": "deli"
+ },
+ {
+  "input": "Byredo Gypsy Water 100 ml edt",
+  "output": "byredo gypsy water"
+ },
+ {
+  "input": "Byrexo Gypsy Water",
+  "output": "byrexo gypsy water"
+ },
+ {
+  "input": "ByredoGypsy Water",
+  "output": "byredogypsy water"
+ },
+ {
+  "input": "Ralph Lauren Gypsy Water",
+  "output": "ralph lauren gypsy water"
+ },
+ {
+  "input": "Solstice Scents Black Forest",
+  "output": "solstice scents black forest"
+ },
+ {
+  "input": "SOLSTICE SCENTS BLACK FOREST",
+  "output": "solstice scents black forest"
+ },
+ {
+  "input": "Solstice Scents Black Forest edp new",
+  "output": "solstice scents black forest new"
+ },
+ {
+  "input": "SS Black Forest",
+  "output": "ss black forest"
+ },
+ {
+  "input": "Paris Corner Rifaaqat Ume",
+  "output": "paris corner rifaaqat ume"
+ },
+ {
+  "input": "Rifaaqat Ume 100 ml edp",
+  "output": "rifaaqat ume"
+ },
+ {
+  "input": "Rifaaqat UUme",
+  "output": "rifaaqat uume"
+ },
+ {
+  "input": "Ume Rifaaqat",
+  "output": "ume rifaaqat"
+ },
+ {
+  "input": "Paris Corner Fahrenheit",
+  "output": "paris corner fahrenheit"
+ },
+ {
+  "input": "Diptyque Orphéon 100 ml edp",
+  "output": "diptyque orpheon"
+ },
+ {
+  "input": "Diptyque Orphoén",
+  "output": "diptyque orphoen"
+ },
+ {
+  "input": "DiptyqueOrphéon",
+  "output": "diptyqueorpheon"
+ },
+ {
+  "input": "Diptyque Honor",
+  "output": "diptyque honor"
+ },
+ {
+  "input": "La Nuit de L'Homme",
+  "output": "la nuit de lhomme"
+ },
+ {
+  "input": "yves saint laurent la nuit de l'homme",
+  "output": "yves saint laurent la nuit de lhomme"
+ },
+ {
+  "input": "for her La Nuit de L'Homme 15 cl",
+  "output": "for her la nuit de lhomme"
+ },
+ {
+  "input": "YSL La Nuit de L'Homme",
+  "output": "ysl la nuit de lhomme"
+ },
+ {
+  "input": "la n",
+  "output": "la n"
+ },
+ {
+  "input": "Tobacco Vanille 100 ml edp",
+  "output": "tobacco vanille"
+ },
+ {
+  "input": "Tobaccco Vanille",
+  "output": "tobaccco vanille"
+ },
+ {
+  "input": "Vanille Tobacco",
+  "output": "vanille tobacco"
+ },
+ {
+  "input": "Tom Ford Velvet",
+  "output": "tom ford velvet"
+ },
+ {
+  "input": "Giorgio Armani Armani eode Profumo",
+  "output": "giorgio armani armani eode profumo"
+ },
+ {
+  "input": "Lattafa Armani Code Profumo",
+  "output": "lattafa armani code profumo"
+ },
+ {
+  "input": "Yves Saint Laurent La Nuit de L'Homme Bleu Électrique",
+  "output": "yves saint laurent la nuit de lhomme bleu electrique"
+ },
+ {
+  "input": "YVES SAINT LAURENT LA NUIT DE L'HOMME BLEU ÉLECTRIQUE",
+  "output": "yves saint laurent la nuit de lhomme bleu electrique"
+ },
+ {
+  "input": "Yves Saint Laurent La Nuit de L'Homme Bleu Électrique 5 g fragrance",
+  "output": "yves saint laurent la nuit de lhomme bleu electrique fragrance"
+ },
+ {
+  "input": "La Nuit de L'Homme Bleu Électrique Yves Saint Laurent",
+  "output": "la nuit de lhomme bleu electrique yves saint laurent"
+ },
+ {
+  "input": "yves saint laurent la nuit de l'homme bleu électriqu",
+  "output": "yves saint laurent la nuit de lhomme bleu electriqu"
+ },
+ {
+  "input": "Zara",
+  "output": "zara"
+ },
+ {
+  "input": "zara n°06 elegantly tokyo",
+  "output": "zara no 06 elegantly tokyo"
+ },
+ {
+  "input": "125 mL N°06 Elegantly Tokyo gift set",
+  "output": "no 06 elegantly tokyo gift set"
+ },
+ {
+  "input": "Z N°06 Elegantly Tokyo",
+  "output": "z no 06 elegantly tokyo"
+ },
+ {
+  "input": "n°0",
+  "output": "no 0"
+ },
+ {
+  "input": "Chelsea Morning",
+  "output": "chelsea morning"
+ },
+ {
+  "input": "LUSH CHELSEA MORNING PERFUME",
+  "output": "lush chelsea morning perfume"
+ },
+ {
+  "input": "Lush Chelsea Morning Perfume for him gift set",
+  "output": "lush chelsea morning perfume for him gift set"
+ },
+ {
+  "input": "Chelsea Morning Lush",
+  "output": "chelsea morning lush"
+ },
+ {
+  "input": "lush chel",
+  "output": "lush chel"
+ },
+ {
+  "input": "Maison Alhambra",
+  "output": "maison alhambra"
+ },
+ {
+  "input": "maison alhambra gray ash",
+  "output": "maison alhambra gray ash"
+ },
+ {
+  "input": "125 mL Gray Ash Paris",
+  "output": "gray ash paris"
+ },
+ {
+  "input": "MA Gray Ash",
+  "output": "ma gray ash"
+ },
+ {
+  "input": "gr",
+  "output": "gr"
+ },
+ {
+  "input": "APOM Homme 100 ml edt",
+  "output": "apom homme"
+ },
+ {
+  "input": "APM Homme",
+  "output": "apm homme"
+ },
+ {
+  "input": "Homme APOM",
+  "output": "homme apom"
+ },
+ {
+  "input": "Maison Francis Kurkdjian Memoir",
+  "output": "maison francis kurkdjian memoir"
+ },
+ {
+  "input": "Chanel Bleu de Chanel Eau de Parfum edc 0.33 oz",
+  "output": "chanel bleu de chanel"
+ },
+ {
+  "input": "Chanel Bleu de Chanel Eau de Toilette",
+  "output": "chanel bleu de chanel"
+ },
+ {
+  "input": "CHANEL BLEU DE CHANEL EAU DE TOILETTE",
+  "output": "chanel bleu de chanel"
+ },
+ {
+  "input": "Chanel Bleu de Chanel Eau de Toilette 100 ml gift set",
+  "output": "chanel bleu de chanel gift set"
+ },
+ {
+  "input": "Chanel Club",
+  "output": "chanel club"
+ },
+ {
+  "input": "Ahmed Al Maghribi Oud & Roses Eau de Parfum for him edt",
+  "output": "ahmed al maghribi oud and roses for him"
+ },
+ {
+  "input": "ahmed al maghribi oud & ",
+  "output": "ahmed al maghribi oud and"
+ },
+ {
+  "input": "French Avenue",
+  "output": "french avenue"
+ },
+ {
+  "input": "french avenue shadow",
+  "output": "french avenue shadow"
+ },
+ {
+  "input": "spray Shadow 75ml",
+  "output": "shadow"
+ },
+ {
+  "input": "Rasasi Shadow",
+  "output": "rasasi shadow"
+ },
+ {
+  "input": "Essential Parfums Bois Impérial Eau de Parfum",
+  "output": "essential parfums bois imperial"
+ },
+ {
+  "input": "Essential Parfums",
+  "output": "essential parfums"
+ },
+ {
+  "input": "essential parfums bois impérial eau de parfum",
+  "output": "essential parfums bois imperial"
+ },
+ {
+  "input": "30 ml Bois Impérial coffret",
+  "output": "bois imperial coffret"
+ },
+ {
+  "input": "EP Bois Impérial",
+  "output": "ep bois imperial"
+ },
+ {
+  "input": "bois",
+  "output": "bois"
+ },
+ {
+  "input": "Bon Parfumeur 403 Myrrh Shadow 100 ml edp",
+  "output": "bon parfumeur 403 myrrh shadow"
+ },
+ {
+  "input": "Bon Parfumeur 403 Myrrh Sahdow",
+  "output": "bon parfumeur 403 myrrh sahdow"
+ },
+ {
+  "input": "BonParfumeur 403 Myrrh Shadow",
+  "output": "bonparfumeur 403 myrrh shadow"
+ },
+ {
+  "input": "Kilian 403 Myrrh Shadow",
+  "output": "kilian 403 myrrh shadow"
+ },
+ {
+  "input": "Mancera Cedrat Boise",
+  "output": "mancera cedrat boise"
+ },
+ {
+  "input": "Cedrat Boise 100 ml edp",
+  "output": "cedrat boise"
+ },
+ {
+  "input": "Cedrt Boise",
+  "output": "cedrt boise"
+ },
+ {
+  "input": "Boise Cedrat",
+  "output": "boise cedrat"
+ },
+ {
+  "input": "Mancera Opus",
+  "output": "mancera opus"
+ },
+ {
+  "input": "Le Mâle Elixir",
+  "output": "le male elixir"
+ },
+ {
+  "input": "jean paul gaultier le mâle elixir",
+  "output": "jean paul gaultier le male elixir"
+ },
+ {
+  "input": "1.7 oz Le Mâle Elixir 5 g",
+  "output": "le male elixir"
+ },
+ {
+  "input": "JPG Le Mâle Elixir",
+  "output": "jpg le male elixir"
+ },
+ {
+  "input": "le m",
+  "output": "le m"
+ },
+ {
+  "input": "Layton 100 ml edp",
+  "output": "layton"
+ },
+ {
+  "input": "Laytin",
+  "output": "laytin"
+ },
+ {
+  "input": "Layton Parfums de Marly",
+  "output": "layton parfums de marly"
+ },
+ {
+  "input": "parfums de marly la",
+  "output": "parfums de marly la"
+ },
+ {
+  "input": "Xerjoff",
+  "output": "xerjoff"
+ },
+ {
+  "input": "xerjoff naxos",
+  "output": "xerjoff naxos"
+ },
+ {
+  "input": "50 ML Naxos 3,4 FL.OZ.",
+  "output": "naxos"
+ },
+ {
+  "input": "Maison Tahité – Officine Creative Profumi Naxos",
+  "output": "maison tahite officine creative profumi naxos"
+ },
+ {
+  "input": "Lattafa Khamrah",
+  "output": "lattafa khamrah"
+ },
+ {
+  "input": "LATTAFA KHAMRAH",
+  "output": "lattafa khamrah"
+ },
+ {
+  "input": "Lattafa Khamrah natural spray refill",
+  "output": "lattafa khamrah refill"
+ },
+ {
+  "input": "L Khamrah",
+  "output": "l khamrah"
+ },
+ {
+  "input": "kha",
+  "output": "kha"
+ },
+ {
+  "input": "DIPTYQUE ORPHÉON EAU DE PARFUM",
+  "output": "diptyque orpheon"
+ },
+ {
+  "input": "Diptyque Orphéon Eau de Parfum 5 g tester",
+  "output": "diptyque orpheon"
+ },
+ {
+  "input": "Diptyque Ani",
+  "output": "diptyque ani"
+ },
+ {
+  "input": "Dior Sauvage Eau de Toilette EDP tester",
+  "output": "dior sauvage"
+ },
+ {
+  "input": "dior sauvage eau de t",
+  "output": "dior sauvage eau de t"
+ },
+ {
+  "input": "Creed Aventus perfume vapo",
+  "output": "creed aventus perfume"
+ },
+ {
+  "input": "creed ",
+  "output": "creed"
+ },
+ {
+  "input": "Yara La",
+  "output": "yara la"
+ },
+ {
+  "input": "THIERRY MUGLER YARA LA LIMITED EDITION",
+  "output": "thierry mugler yara la limited edition"
+ },
+ {
+  "input": "Thierry Mugler Yara La Limited Edition refill for women",
+  "output": "thierry mugler yara la limited edition refill for women"
+ },
+ {
+  "input": "Yara La Thierry Mugler",
+  "output": "yara la thierry mugler"
+ },
+ {
+  "input": "thierry mugler yara la limite",
+  "output": "thierry mugler yara la limite"
+ },
+ {
+  "input": "Risingwave Al Woman Sycomore",
+  "output": "risingwave al woman sycomore"
+ },
+ {
+  "input": "Al Woman Sycomore 100 ml Eau Fraîche",
+  "output": "al woman sycomore"
+ },
+ {
+  "input": "AAl Woman Sycomore",
+  "output": "aal woman sycomore"
+ },
+ {
+  "input": "Sycomore Woman Al",
+  "output": "sycomore woman al"
+ },
+ {
+  "input": "Risingwave Fille",
+  "output": "risingwave fille"
+ },
+ {
+  "input": "Cuir Man Limited Edition",
+  "output": "cuir man limited edition"
+ },
+ {
+  "input": "Cuir Man 100 ml Limited Edition",
+  "output": "cuir man limited edition"
+ },
+ {
+  "input": "Curi Man",
+  "output": "curi man"
+ },
+ {
+  "input": "Man Cuir",
+  "output": "man cuir"
+ },
+ {
+  "input": "Penhaligon's No",
+  "output": "penhaligons no"
+ },
+ {
+  "input": "Tendre XXV 19 Absolu",
+  "output": "tendre xxv 19 absolu"
+ },
+ {
+  "input": "Tendre XXV 19 100 ml Absolu",
+  "output": "tendre xxv 19 absolu"
+ },
+ {
+  "input": "Tendre XxV 19",
+  "output": "tendre xxv 19"
+ },
+ {
+  "input": "19 XXV Tendre",
+  "output": "19 xxv tendre"
+ },
+ {
+  "input": "Le Labo Royal",
+  "output": "le labo royal"
+ },
+ {
+  "input": "Molecule",
+  "output": "molecule"
+ },
+ {
+  "input": "KILIAN MOLECULE",
+  "output": "kilian molecule"
+ },
+ {
+  "input": "Kilian Molecule 10 ml edc",
+  "output": "kilian molecule"
+ },
+ {
+  "input": "K Molecule",
+  "output": "k molecule"
+ },
+ {
+  "input": "mol",
+  "output": "mol"
+ },
+ {
+  "input": "Issey Miyake Sycomore It's 100 ml edt",
+  "output": "issey miyake sycomore its"
+ },
+ {
+  "input": "Sycomore I'ts",
+  "output": "sycomore its"
+ },
+ {
+  "input": "It's Sycomore",
+  "output": "its sycomore"
+ },
+ {
+  "input": "Issey Miyake Fire",
+  "output": "issey miyake fire"
+ },
+ {
+  "input": "Water 1957 Lost",
+  "output": "water 1957 lost"
+ },
+ {
+  "input": "reef water 1957 lost",
+  "output": "reef water 1957 lost"
+ },
+ {
+  "input": "for him Water 1957 Lost for him",
+  "output": "for him water 1957 lost for him"
+ },
+ {
+  "input": "R Water 1957 Lost",
+  "output": "r water 1957 lost"
+ },
+ {
+  "input": "4711 Man Lady 540 Parfum",
+  "output": "4711 man lady 540 parfum"
+ },
+ {
+  "input": "4711 Man Lady 540 100 ml Parfum",
+  "output": "4711 man lady 540 parfum"
+ },
+ {
+  "input": "471 Man Lady 540 Parfum",
+  "output": "471 man lady 540 parfum"
+ },
+ {
+  "input": "4711Man Lady 540 Parfum",
+  "output": "4711man lady 540 parfum"
+ },
+ {
+  "input": "Parfum d'Empire Man Lady 540",
+  "output": "parfum dempire man lady 540"
+ },
+ {
+  "input": "Chergui With Eau de Parfum Intense",
+  "output": "chergui with intense"
+ },
+ {
+  "input": "Carolina Herrera Chergui With 100 ml edp Intense",
+  "output": "carolina herrera chergui with intense"
+ },
+ {
+  "input": "aarolina Herrera Chergui With Eau de Parfum Intense",
+  "output": "aarolina herrera chergui with intense"
+ },
+ {
+  "input": "CarolinaHerrera Chergui With Eau de Parfum Intense",
+  "output": "carolinaherrera chergui with intense"
+ },
+ {
+  "input": "Nishane Chergui With",
+  "output": "nishane chergui with"
+ },
+ {
+  "input": "Penhaligon's Vetiver Poison 100 ml edt",
+  "output": "penhaligons vetiver poison"
+ },
+ {
+  "input": "Penhaligon's Vetiver Pooison",
+  "output": "penhaligons vetiver pooison"
+ },
+ {
+  "input": "Penhaligon'sVetiver Poison",
+  "output": "penhaligonsvetiver poison"
+ },
+ {
+  "input": "P Vetiver Poison",
+  "output": "p vetiver poison"
+ },
+ {
+  "input": "vetiv",
+  "output": "vetiv"
+ },
+ {
+  "input": "Labdanum Îles",
+  "output": "labdanum iles"
+ },
+ {
+  "input": "creed labdanum îles eau fraîche",
+  "output": "creed labdanum iles"
+ },
+ {
+  "input": "perfume Labdanum Îles EDT",
+  "output": "perfume labdanum iles"
+ },
+ {
+  "input": "C Labdanum Îles",
+  "output": "c labdanum iles"
+ },
+ {
+  "input": "lab",
+  "output": "lab"
+ },
+ {
+  "input": "Ard Al Zaafaran Royal 100 ml edp",
+  "output": "ard al zaafaran royal"
+ },
+ {
+  "input": "rAd Al Zaafaran Royal",
+  "output": "rad al zaafaran royal"
+ },
+ {
+  "input": "ArdAl Zaafaran Royal",
+  "output": "ardal zaafaran royal"
+ },
+ {
+  "input": "Ard Al Zaafaran Suede",
+  "output": "ard al zaafaran suede"
+ },
+ {
+  "input": "Carrement Belle",
+  "output": "carrement belle"
+ },
+ {
+  "input": "carrement belle miracle rush man",
+  "output": "carrement belle miracle rush man"
+ },
+ {
+  "input": "edp Miracle Rush Man 15 cl",
+  "output": "miracle rush man"
+ },
+ {
+  "input": "CB Miracle Rush Man",
+  "output": "cb miracle rush man"
+ },
+ {
+  "input": "mirac",
+  "output": "mirac"
+ },
+ {
+  "input": "Fraîche Vanextasy Code",
+  "output": "fraiche vanextasy code"
+ },
+ {
+  "input": "chloé fraîche vanextasy code eau de cologne",
+  "output": "chloe fraiche vanextasy code"
+ },
+ {
+  "input": "coffret Fraîche Vanextasy Code vaporisateur",
+  "output": "coffret fraiche vanextasy code"
+ },
+ {
+  "input": "C Fraîche Vanextasy Code",
+  "output": "c fraiche vanextasy code"
+ },
+ {
+  "input": "fraîc",
+  "output": "fraic"
+ },
+ {
+  "input": "Fragrance World Ameer Ultraviolet Boundless 100 ml edt",
+  "output": "fragrance world ameer ultraviolet boundless"
+ },
+ {
+  "input": "Fragracne World Ameer Ultraviolet Boundless",
+  "output": "fragracne world ameer ultraviolet boundless"
+ },
+ {
+  "input": "FragranceWorld Ameer Ultraviolet Boundless",
+  "output": "fragranceworld ameer ultraviolet boundless"
+ },
+ {
+  "input": "Chanel Ameer Ultraviolet Boundless",
+  "output": "chanel ameer ultraviolet boundless"
+ },
+ {
+  "input": "Gucci Equipage Perfume Oil",
+  "output": "gucci equipage perfume oil"
+ },
+ {
+  "input": "Gucci",
+  "output": "gucci"
+ },
+ {
+  "input": "gucci equipage perfume oil",
+  "output": "gucci equipage perfume oil"
+ },
+ {
+  "input": "100ml Equipage edt",
+  "output": "equipage"
+ },
+ {
+  "input": "Juliette Has a Gun Equipage",
+  "output": "juliette has a gun equipage"
+ },
+ {
+  "input": "Signature Concentra 45",
+  "output": "signature concentra 45"
+ },
+ {
+  "input": "MONTBLANC SIGNATURE CONCENTRA 45",
+  "output": "montblanc signature concentra 45"
+ },
+ {
+  "input": "Montblanc Signature Concentra 45 for her 0.33 oz",
+  "output": "montblanc signature concentra 45 for her"
+ },
+ {
+  "input": "Signature Concentra 45 Montblanc",
+  "output": "signature concentra 45 montblanc"
+ },
+ {
+  "input": "montblanc signature concent",
+  "output": "montblanc signature concent"
+ },
+ {
+  "input": "Hermès iDiva Guidance Equipage",
+  "output": "hermes idiva guidance equipage"
+ },
+ {
+  "input": "HERMÈS IDIVA GUIDANCE EQUIPAGE EAU DE COLOGNE",
+  "output": "hermes idiva guidance equipage"
+ },
+ {
+  "input": "Hermès iDiva Guidance Equipage Eau de Cologne Paris fragrance",
+  "output": "hermes idiva guidance equipage paris fragrance"
+ },
+ {
+  "input": "iDiva Guidance Equipage Hermès",
+  "output": "idiva guidance equipage hermes"
+ },
+ {
+  "input": "hermès idiva guidance equipage",
+  "output": "hermes idiva guidance equipage"
+ },
+ {
+  "input": "Paris Corner Signature d'Hermès 100 ml edp",
+  "output": "paris corner signature dhermes"
+ },
+ {
+  "input": "Paris Corner Signature d'ermès",
+  "output": "paris corner signature dermes"
+ },
+ {
+  "input": "ParisCorner Signature d'Hermès",
+  "output": "pariscorner signature dhermes"
+ },
+ {
+  "input": "BDK Parfums Signature d'Hermès",
+  "output": "bdk parfums signature dhermes"
+ },
+ {
+  "input": "XXV",
+  "output": "xxv"
+ },
+ {
+  "input": "ATELIER COLOGNE XXV",
+  "output": "atelier cologne xxv"
+ },
+ {
+  "input": "Atelier Cologne XXV edt 5 g",
+  "output": "atelier cologne xxv"
+ },
+ {
+  "input": "AC XXV",
+  "output": "ac xxv"
+ },
+ {
+  "input": "xxv",
+  "output": "xxv"
+ },
+ {
+  "input": "du Misia",
+  "output": "du misia"
+ },
+ {
+  "input": "al ambra du misia extrait de parfum",
+  "output": "al ambra du misia"
+ },
+ {
+  "input": "Paris du Misia 200ml",
+  "output": "paris du misia"
+ },
+ {
+  "input": "AA du Misia",
+  "output": "aa du misia"
+ },
+ {
+  "input": "Mugler Outlands Perfume Oil",
+  "output": "mugler outlands perfume oil"
+ },
+ {
+  "input": "Mugler",
+  "output": "mugler"
+ },
+ {
+  "input": "mugler outlands perfume oil",
+  "output": "mugler outlands perfume oil"
+ },
+ {
+  "input": "3.4 fl oz Outlands Paris",
+  "output": "outlands paris"
+ },
+ {
+  "input": "M Outlands",
+  "output": "m outlands"
+ },
+ {
+  "input": "outl",
+  "output": "outl"
+ },
+ {
+  "input": "Moschino Gorgeous Îles Maahir 100 ml edt",
+  "output": "moschino gorgeous iles maahir"
+ },
+ {
+  "input": "Moscchino Gorgeous Îles Maahir",
+  "output": "moscchino gorgeous iles maahir"
+ },
+ {
+  "input": "MoschinoGorgeous Îles Maahir",
+  "output": "moschinogorgeous iles maahir"
+ },
+ {
+  "input": "By Kilian Gorgeous Îles Maahir",
+  "output": "by kilian gorgeous iles maahir"
+ },
+ {
+  "input": "French Avenue Wood Voyage Because",
+  "output": "french avenue wood voyage because"
+ },
+ {
+  "input": "FRENCH AVENUE WOOD VOYAGE BECAUSE",
+  "output": "french avenue wood voyage because"
+ },
+ {
+  "input": "French Avenue Wood Voyage Because for women pour femme",
+  "output": "french avenue wood voyage because for women pour femme"
+ },
+ {
+  "input": "Wood Voyage Because French Avenue",
+  "output": "wood voyage because french avenue"
+ },
+ {
+  "input": "fr",
+  "output": "fr"
+ },
+ {
+  "input": "Montale Ana Hypnotic",
+  "output": "montale ana hypnotic"
+ },
+ {
+  "input": "MONTALE ANA HYPNOTIC PERFUME OIL",
+  "output": "montale ana hypnotic perfume oil"
+ },
+ {
+  "input": "Montale Ana Hypnotic Perfume Oil 100ml 100ml",
+  "output": "montale ana hypnotic perfume oil"
+ },
+ {
+  "input": "Ana Hypnotic Montale",
+  "output": "ana hypnotic montale"
+ },
+ {
+  "input": "montale ",
+  "output": "montale"
+ },
+ {
+  "input": "Arab Oui Purpose 100 ml edp",
+  "output": "arab oui purpose"
+ },
+ {
+  "input": "Arab Oui Puopose",
+  "output": "arab oui puopose"
+ },
+ {
+  "input": "Purpose Oui Arab",
+  "output": "purpose oui arab"
+ },
+ {
+  "input": "Al-Jazeera Overture",
+  "output": "al jazeera overture"
+ },
+ {
+  "input": "Tobacco Brûlant Sì",
+  "output": "tobacco brulant si"
+ },
+ {
+  "input": "JO MALONE LONDON TOBACCO BRÛLANT SÌ",
+  "output": "jo malone london tobacco brulant si"
+ },
+ {
+  "input": "Jo Malone London Tobacco Brûlant Sì for her 2 x 50 ml",
+  "output": "jo malone london tobacco brulant si for her 2 x"
+ },
+ {
+  "input": "Tobacco Brûlant Sì Jo Malone London",
+  "output": "tobacco brulant si jo malone london"
+ },
+ {
+  "input": "jo malone london tobacco br",
+  "output": "jo malone london tobacco br"
+ },
+ {
+  "input": "Kajal Ume",
+  "output": "kajal ume"
+ },
+ {
+  "input": "Ume 100 ml Extrait",
+  "output": "ume extrait"
+ },
+ {
+  "input": "me",
+  "output": "me"
+ },
+ {
+  "input": "Ume Kajal",
+  "output": "ume kajal"
+ },
+ {
+  "input": "kajal ume",
+  "output": "kajal ume"
+ },
+ {
+  "input": "Ex Nihilo Ejaazi Hacivat",
+  "output": "ex nihilo ejaazi hacivat"
+ },
+ {
+  "input": "Ejaazi Hacivat 100 ml edp",
+  "output": "ejaazi hacivat"
+ },
+ {
+  "input": "Ejaazi Haciat",
+  "output": "ejaazi haciat"
+ },
+ {
+  "input": "Hacivat Ejaazi",
+  "output": "hacivat ejaazi"
+ },
+ {
+  "input": "Ex Nihilo You",
+  "output": "ex nihilo you"
+ },
+ {
+  "input": "Penhaligon's Absolu 100 ml edp",
+  "output": "penhaligons absolu"
+ },
+ {
+  "input": "Penaligon's Absolu",
+  "output": "penaligons absolu"
+ },
+ {
+  "input": "Penhaligon'sAbsolu",
+  "output": "penhaligonsabsolu"
+ },
+ {
+  "input": "Montblanc Absolu",
+  "output": "montblanc absolu"
+ },
+ {
+  "input": "Les Parfums de Rosine Lost Al Portrayal",
+  "output": "les parfums de rosine lost al portrayal"
+ },
+ {
+  "input": "Lost Al Portrayal 100 ml edp",
+  "output": "lost al portrayal"
+ },
+ {
+  "input": "Lost AAl Portrayal",
+  "output": "lost aal portrayal"
+ },
+ {
+  "input": "Portrayal Al Lost",
+  "output": "portrayal al lost"
+ },
+ {
+  "input": "Les Parfums de Rosine Voyage",
+  "output": "les parfums de rosine voyage"
+ },
+ {
+  "input": "Givenchy 45",
+  "output": "givenchy 45"
+ },
+ {
+  "input": "45 100 ml edt",
+  "output": "45"
+ },
+ {
+  "input": "54",
+  "output": "54"
+ },
+ {
+  "input": "45 Givenchy",
+  "output": "45 givenchy"
+ },
+ {
+  "input": "Givenchy Sycomore",
+  "output": "givenchy sycomore"
+ },
+ {
+  "input": "Divine Invictus Raghba 100 ml edt",
+  "output": "divine invictus raghba"
+ },
+ {
+  "input": "Divine Inviutus Raghba",
+  "output": "divine inviutus raghba"
+ },
+ {
+  "input": "DivineInvictus Raghba",
+  "output": "divineinvictus raghba"
+ },
+ {
+  "input": "Lancôme Invictus Raghba",
+  "output": "lancome invictus raghba"
+ },
+ {
+  "input": "Emporio Armani Search",
+  "output": "emporio armani search"
+ },
+ {
+  "input": "EMPORIO ARMANI SEARCH",
+  "output": "emporio armani search"
+ },
+ {
+  "input": "Emporio Armani Search for him EDT",
+  "output": "emporio armani search for him"
+ },
+ {
+  "input": "EA Search",
+  "output": "ea search"
+ },
+ {
+  "input": "sea",
+  "output": "sea"
+ },
+ {
+  "input": "Concentra Supremacy",
+  "output": "concentra supremacy"
+ },
+ {
+  "input": "al ambra concentra supremacy eau de toilette",
+  "output": "al ambra concentra supremacy"
+ },
+ {
+  "input": "30 ml Concentra Supremacy 30 ml",
+  "output": "concentra supremacy"
+ },
+ {
+  "input": "AA Concentra Supremacy",
+  "output": "aa concentra supremacy"
+ },
+ {
+  "input": "conce",
+  "output": "conce"
+ },
+ {
+  "input": "Teriaq",
+  "output": "teriaq"
+ },
+ {
+  "input": "armaf teriaq absolu",
+  "output": "armaf teriaq absolu"
+ },
+ {
+  "input": "15 cl Teriaq refill",
+  "output": "teriaq refill"
+ },
+ {
+  "input": "Juliette Has a Gun Teriaq",
+  "output": "juliette has a gun teriaq"
+ },
+ {
+  "input": "Mojave Eau de Cologne",
+  "output": "mojave"
+ },
+ {
+  "input": "Acqua di Parma Mojave 100 ml edc",
+  "output": "acqua di parma mojave"
+ },
+ {
+  "input": "Acqua di Parma Mojave Eau dde Cologne",
+  "output": "acqua di parma mojave eau dde cologne"
+ },
+ {
+  "input": "Acquadi Parma Mojave Eau de Cologne",
+  "output": "acquadi parma mojave"
+ },
+ {
+  "input": "Acqua di Parma Orphéon",
+  "output": "acqua di parma orpheon"
+ },
+ {
+  "input": "Sunshine Thé Eau de Cologne",
+  "output": "sunshine the"
+ },
+ {
+  "input": "Sunshine Thé 100 ml edc",
+  "output": "sunshine the"
+ },
+ {
+  "input": "Sunshiue Thé",
+  "output": "sunshiue the"
+ },
+ {
+  "input": "Thé Sunshine",
+  "output": "the sunshine"
+ },
+ {
+  "input": "Acqua di Parma Fraîche",
+  "output": "acqua di parma fraiche"
+ },
+ {
+  "input": "Tam Leather 31",
+  "output": "tam leather 31"
+ },
+ {
+  "input": "mancera tam leather 31",
+  "output": "mancera tam leather 31"
+ },
+ {
+  "input": "3,4 FL.OZ. Tam Leather 31 for women",
+  "output": "tam leather 31 for women"
+ },
+ {
+  "input": "M Tam Leather 31",
+  "output": "m tam leather 31"
+ },
+ {
+  "input": "ta",
+  "output": "ta"
+ },
+ {
+  "input": "Night",
+  "output": "night"
+ },
+ {
+  "input": "MAISON MARGIELA NIGHT ELIXIR",
+  "output": "maison margiela night elixir"
+ },
+ {
+  "input": "Maison Margiela Night Elixir 200ml 100ml",
+  "output": "maison margiela night elixir"
+ },
+ {
+  "input": "MM Night",
+  "output": "mm night"
+ },
+ {
+  "input": "Lush Ô Figment Cologne",
+  "output": "lush o figment cologne"
+ },
+ {
+  "input": "Lush Ô Figment 100 ml Cologne",
+  "output": "lush o figment cologne"
+ },
+ {
+  "input": "Lush Ôx Figment Cologne",
+  "output": "lush ox figment cologne"
+ },
+ {
+  "input": "LushÔ Figment Cologne",
+  "output": "lusho figment cologne"
+ },
+ {
+  "input": "Goldfield & Banks Ô Figment",
+  "output": "goldfield and banks o figment"
+ },
+ {
+  "input": "Creed Viking iDiva 19",
+  "output": "creed viking idiva 19"
+ },
+ {
+  "input": "CREED VIKING IDIVA 19",
+  "output": "creed viking idiva 19"
+ },
+ {
+  "input": "Creed Viking iDiva 19 50 ML 200ml",
+  "output": "creed viking idiva 19"
+ },
+ {
+  "input": "Viking iDiva 19 Creed",
+  "output": "viking idiva 19 creed"
+ },
+ {
+  "input": "vikin",
+  "output": "vikin"
+ },
+ {
+  "input": "Stéphane Humbert Lucas 777 Angham Gypsy 01 100 ml edt",
+  "output": "stephane humbert lucas 777 angham gypsy 01"
+ },
+ {
+  "input": "Stéphane Humbert Lucas 777 Angham Gypsy 001",
+  "output": "stephane humbert lucas 777 angham gypsy 001"
+ },
+ {
+  "input": "StéphaneHumbert Lucas 777 Angham Gypsy 01",
+  "output": "stephanehumbert lucas 777 angham gypsy 01"
+ },
+ {
+  "input": "Montblanc Angham Gypsy 01",
+  "output": "montblanc angham gypsy 01"
+ },
+ {
+  "input": "Frédéric Malle Lavande White Belle Eau de Cologne",
+  "output": "frederic malle lavande white belle"
+ },
+ {
+  "input": "Frédéric Malle Lavande White Belle 100 ml edc",
+  "output": "frederic malle lavande white belle"
+ },
+ {
+  "input": "Frédéric Malle Lavande White Bellle Eau de Cologne",
+  "output": "frederic malle lavande white bellle"
+ },
+ {
+  "input": "FrédéricMalle Lavande White Belle Eau de Cologne",
+  "output": "fredericmalle lavande white belle"
+ },
+ {
+  "input": "Afnan Perfumes Lavande White Belle",
+  "output": "afnan perfumes lavande white belle"
+ },
+ {
+  "input": "Estée Lauder Fame Ami Flame",
+  "output": "estee lauder fame ami flame"
+ },
+ {
+  "input": "ESTÉE LAUDER FAME AMI FLAME",
+  "output": "estee lauder fame ami flame"
+ },
+ {
+  "input": "Estée Lauder Fame Ami Flame spray 75ml",
+  "output": "estee lauder fame ami flame"
+ },
+ {
+  "input": "Fame Ami Flame Estée Lauder",
+  "output": "fame ami flame estee lauder"
+ },
+ {
+  "input": "estée lauder fame ami",
+  "output": "estee lauder fame ami"
+ },
+ {
+  "input": "Kenzo Scandal Lys Day",
+  "output": "kenzo scandal lys day"
+ },
+ {
+  "input": "Scandal Lys Day 100 ml Limited Edition",
+  "output": "scandal lys day limited edition"
+ },
+ {
+  "input": "Scandal Lys Daay",
+  "output": "scandal lys daay"
+ },
+ {
+  "input": "Day Lys Scandal",
+  "output": "day lys scandal"
+ },
+ {
+  "input": "Kenzo 33",
+  "output": "kenzo 33"
+ },
+ {
+  "input": "sur",
+  "output": "sur"
+ },
+ {
+  "input": "armani sur",
+  "output": "armani sur"
+ },
+ {
+  "input": "200ml sur EDP",
+  "output": "sur"
+ },
+ {
+  "input": "Al Ambra sur",
+  "output": "al ambra sur"
+ },
+ {
+  "input": "Goldfield & Banks Fraîche Honor Ice",
+  "output": "goldfield and banks fraiche honor ice"
+ },
+ {
+  "input": "Fraîche Honor Ice 100 ml edp",
+  "output": "fraiche honor ice"
+ },
+ {
+  "input": "Fraîche Honnor Ice",
+  "output": "fraiche honnor ice"
+ },
+ {
+  "input": "Ice Honor Fraîche",
+  "output": "ice honor fraiche"
+ },
+ {
+  "input": "Goldfield & Banks Baie",
+  "output": "goldfield and banks baie"
+ },
+ {
+  "input": "Twin Cologne",
+  "output": "twin cologne"
+ },
+ {
+  "input": "Loewe Twin 100 ml Cologne",
+  "output": "loewe twin cologne"
+ },
+ {
+  "input": "Loewe Twin Cologie",
+  "output": "loewe twin cologie"
+ },
+ {
+  "input": "LoeweTwin Cologne",
+  "output": "loewetwin cologne"
+ },
+ {
+  "input": "Cartier Twin",
+  "output": "cartier twin"
+ },
+ {
+  "input": "Rasasi Note Angham",
+  "output": "rasasi note angham"
+ },
+ {
+  "input": "Note Angham 100 ml edt",
+  "output": "note angham"
+ },
+ {
+  "input": "Noet Angham",
+  "output": "noet angham"
+ },
+ {
+  "input": "Angham Note",
+  "output": "angham note"
+ },
+ {
+  "input": "Rasasi Phantom",
+  "output": "rasasi phantom"
+ },
+ {
+  "input": "Pegasus Rave di Cologne",
+  "output": "pegasus rave di cologne"
+ },
+ {
+  "input": "Abdul Samad Al Qurashi Pegasus Rave di 100 ml Cologne",
+  "output": "abdul samad al qurashi pegasus rave di cologne"
+ },
+ {
+  "input": "Abdul Samad Al Qurashi Pegasus Rave i Cologne",
+  "output": "abdul samad al qurashi pegasus rave i cologne"
+ },
+ {
+  "input": "AbdulSamad Al Qurashi Pegasus Rave di Cologne",
+  "output": "abdulsamad al qurashi pegasus rave di cologne"
+ },
+ {
+  "input": "Goldfield & Banks Pegasus Rave di",
+  "output": "goldfield and banks pegasus rave di"
+ },
+ {
+  "input": "Al Ambra Absolu Club Lover",
+  "output": "al ambra absolu club lover"
+ },
+ {
+  "input": "AL AMBRA ABSOLU CLUB LOVER",
+  "output": "al ambra absolu club lover"
+ },
+ {
+  "input": "Al Ambra Absolu Club Lover edt London",
+  "output": "al ambra absolu club lover london"
+ },
+ {
+  "input": "Absolu Club Lover Al Ambra",
+  "output": "absolu club lover al ambra"
+ },
+ {
+  "input": "Al Ambra Relance",
+  "output": "al ambra relance"
+ },
+ {
+  "input": "Hermès Leather pour Femme 100 ml edp",
+  "output": "hermes leather pour femme"
+ },
+ {
+  "input": "Lether pour Femme",
+  "output": "lether pour femme"
+ },
+ {
+  "input": "Femme pour Leather",
+  "output": "femme pour leather"
+ },
+ {
+  "input": "Hermès Twin",
+  "output": "hermes twin"
+ },
+ {
+  "input": "Azzurra Aiguilles",
+  "output": "azzurra aiguilles"
+ },
+ {
+  "input": "al-jazeera azzurra aiguilles",
+  "output": "al jazeera azzurra aiguilles"
+ },
+ {
+  "input": "for men Azzurra Aiguilles vaporisateur",
+  "output": "for men azzurra aiguilles"
+ },
+ {
+  "input": "AJ Azzurra Aiguilles",
+  "output": "aj azzurra aiguilles"
+ },
+ {
+  "input": "azzu",
+  "output": "azzu"
+ },
+ {
+  "input": "24 Epic",
+  "output": "24 epic"
+ },
+ {
+  "input": "essential parfums 24 epic parfum",
+  "output": "essential parfums 24 epic parfum"
+ },
+ {
+  "input": "5 g 24 Epic natural spray",
+  "output": "24 epic"
+ },
+ {
+  "input": "24 Epic (2002)",
+  "output": "24 epic 2002"
+ },
+ {
+  "input": "essential parfums 24 ep",
+  "output": "essential parfums 24 ep"
+ },
+ {
+  "input": "Armani Tonka",
+  "output": "armani tonka"
+ },
+ {
+  "input": "ARMANI TONKA EAU DE PARFUM INTENSE",
+  "output": "armani tonka intense"
+ },
+ {
+  "input": "Armani Tonka Eau de Parfum Intense 100 ml 5 g",
+  "output": "armani tonka intense"
+ },
+ {
+  "input": "A Tonka",
+  "output": "a tonka"
+ },
+ {
+  "input": "tonk",
+  "output": "tonk"
+ },
+ {
+  "input": "Coco 100 ml edt",
+  "output": "coco"
+ },
+ {
+  "input": "oCco",
+  "output": "occo"
+ },
+ {
+  "input": "Coco Parfums de Marly",
+  "output": "coco parfums de marly"
+ },
+ {
+  "input": "Parfums de Marly di",
+  "output": "parfums de marly di"
+ },
+ {
+  "input": "Man Boy Limited Edition",
+  "output": "man boy limited edition"
+ },
+ {
+  "input": "Man Boy 100 ml Limited Edition",
+  "output": "man boy limited edition"
+ },
+ {
+  "input": "uan Boy",
+  "output": "uan boy"
+ },
+ {
+  "input": "Boy Man",
+  "output": "boy man"
+ },
+ {
+  "input": "Rabanne Nil",
+  "output": "rabanne nil"
+ },
+ {
+  "input": "Ombré Koublaï 01",
+  "output": "ombre koublai 01"
+ },
+ {
+  "input": "mugler ombré koublaï 01",
+  "output": "mugler ombre koublai 01"
+ },
+ {
+  "input": "100 ml Ombré Koublaï 01 200ml",
+  "output": "ombre koublai 01"
+ },
+ {
+  "input": "M Ombré Koublaï 01",
+  "output": "m ombre koublai 01"
+ },
+ {
+  "input": "om",
+  "output": "om"
+ },
+ {
+  "input": "Al Haramain Lumière 45 100 ml edp",
+  "output": "al haramain lumiere 45"
+ },
+ {
+  "input": "Al Haramain Lumière o5",
+  "output": "al haramain lumiere o5"
+ },
+ {
+  "input": "AlHaramain Lumière 45",
+  "output": "alharamain lumiere 45"
+ },
+ {
+  "input": "Le Labo Lumière 45",
+  "output": "le labo lumiere 45"
+ },
+ {
+  "input": "Paco Rabanne",
+  "output": "paco rabanne"
+ },
+ {
+  "input": "Burberry",
+  "output": "burberry"
+ },
+ {
+  "input": "Nishane",
+  "output": "nishane"
+ },
+ {
+  "input": "Etat Libre d'Orange",
+  "output": "etat libre dorange"
+ },
+ {
+  "input": "Hugo Boss",
+  "output": "hugo boss"
+ },
+ {
+  "input": "Davidoff",
+  "output": "davidoff"
+ },
+ {
+  "input": "Salvatore Ferragamo",
+  "output": "salvatore ferragamo"
+ },
+ {
+  "input": "Tiziana Terenzi",
+  "output": "tiziana terenzi"
+ },
+ {
+  "input": "Imaginary Authors",
+  "output": "imaginary authors"
+ },
+ {
+  "input": "Nº 1 Parfums",
+  "output": "no 1 parfums"
+ },
+ {
+  "input": "The Different Company",
+  "output": "the different company"
+ },
+ {
+  "input": "Ibraheem Al Qurashi",
+  "output": "ibraheem al qurashi"
+ },
+ {
+  "input": "Bleu",
+  "output": "bleu"
+ },
+ {
+  "input": "Rose",
+  "output": "rose"
+ },
+ {
+  "input": "Baccarat",
+  "output": "baccarat"
+ },
+ {
+  "input": "Eros",
+  "output": "eros"
+ },
+ {
+  "input": "Gio",
+  "output": "gio"
+ },
+ {
+  "input": "Black",
+  "output": "black"
+ },
+ {
+  "input": "Santal",
+  "output": "santal"
+ },
+ {
+  "input": "Gypsy",
+  "output": "gypsy"
+ },
+ {
+  "input": "Dao",
+  "output": "dao"
+ },
+ {
+  "input": "La",
+  "output": "la"
+ },
+ {
+  "input": "Terre",
+  "output": "terre"
+ },
+ {
+  "input": "Erba",
+  "output": "erba"
+ },
+ {
+  "input": "Side",
+  "output": "side"
+ },
+ {
+  "input": "Red",
+  "output": "red"
+ },
+ {
+  "input": "Supremacy",
+  "output": "supremacy"
+ },
+ {
+  "input": "Sunday",
+  "output": "sunday"
+ },
+ {
+  "input": "Not",
+  "output": "not"
+ },
+ {
+  "input": "Aura",
+  "output": "aura"
+ },
+ {
+  "input": "Fahrenheit",
+  "output": "fahrenheit"
+ },
+ {
+  "input": "Day",
+  "output": "day"
+ },
+ {
+  "input": "Gold",
+  "output": "gold"
+ },
+ {
+  "input": "Millésime",
+  "output": "millesime"
+ },
+ {
+  "input": "Tweed",
+  "output": "tweed"
+ },
+ {
+  "input": "Leather",
+  "output": "leather"
+ },
+ {
+  "input": "Portofino",
+  "output": "portofino"
+ },
+ {
+  "input": "Cherry",
+  "output": "cherry"
+ },
+ {
+  "input": "Vetyver",
+  "output": "vetyver"
+ },
+ {
+  "input": "Brûlant",
+  "output": "brulant"
+ },
+ {
+  "input": "Amalfi",
+  "output": "amalfi"
+ },
+ {
+  "input": "Intensa",
+  "output": "intensa"
+ },
+ {
+  "input": "Fame",
+  "output": "fame"
+ },
+ {
+  "input": "Classique",
+  "output": "classique"
+ },
+ {
+  "input": "Garden",
+  "output": "garden"
+ },
+ {
+  "input": "Voyage",
+  "output": "voyage"
+ },
+ {
+  "input": "Kelly",
+  "output": "kelly"
+ },
+ {
+  "input": "Faubourg",
+  "output": "faubourg"
+ },
+ {
+  "input": "Idôle",
+  "output": "idole"
+ },
+ {
+  "input": "Belle",
+  "output": "belle"
+ },
+ {
+  "input": "Noire",
+  "output": "noire"
+ },
+ {
+  "input": "You",
+  "output": "you"
+ },
+ {
+  "input": "It's",
+  "output": "its"
+ },
+ {
+  "input": "Blossom",
+  "output": "blossom"
+ },
+ {
+  "input": "Gorgeous",
+  "output": "gorgeous"
+ },
+ {
+  "input": "Odeur",
+  "output": "odeur"
+ },
+ {
+  "input": "Reflection",
+  "output": "reflection"
+ },
+ {
+  "input": "Memoir",
+  "output": "memoir"
+ },
+ {
+  "input": "Beloved",
+  "output": "beloved"
+ },
+ {
+  "input": "Opus",
+  "output": "opus"
+ },
+ {
+  "input": "Bracken",
+  "output": "bracken"
+ },
+ {
+  "input": "Boundless",
+  "output": "boundless"
+ },
+ {
+  "input": "Material",
+  "output": "material"
+ },
+ {
+  "input": "Honor",
+  "output": "honor"
+ },
+ {
+  "input": "Yara",
+  "output": "yara"
+ },
+ {
+  "input": "Arab",
+  "output": "arab"
+ },
+ {
+  "input": "Abiyedh",
+  "output": "abiyedh"
+ },
+ {
+  "input": "Nebras",
+  "output": "nebras"
+ },
+ {
+  "input": "Angham",
+  "output": "angham"
+ },
+ {
+  "input": "Radio",
+  "output": "radio"
+ },
+ {
+  "input": "Hawas",
+  "output": "hawas"
+ },
+ {
+  "input": "Daarej",
+  "output": "daarej"
+ },
+ {
+  "input": "29",
+  "output": "29"
+ },
+ {
+  "input": "41",
+  "output": "41"
+ },
+ {
+  "input": "19",
+  "output": "19"
+ },
+ {
+  "input": "d'Oranger",
+  "output": "doranger"
+ },
+ {
+  "input": "Citron",
+  "output": "citron"
+ },
+ {
+  "input": "Fiori",
+  "output": "fiori"
+ },
+ {
+  "input": "Concentra",
+  "output": "concentra"
+ },
+ {
+  "input": "Only",
+  "output": "only"
+ },
+ {
+  "input": "Tendre",
+  "output": "tendre"
+ },
+ {
+  "input": "Antaeus",
+  "output": "antaeus"
+ },
+ {
+  "input": "Sycomore",
+  "output": "sycomore"
+ },
+ {
+  "input": "Cambon",
+  "output": "cambon"
+ },
+ {
+  "input": "1932",
+  "output": "1932"
+ },
+ {
+  "input": "Îles",
+  "output": "iles"
+ },
+ {
+  "input": "Lavande",
+  "output": "lavande"
+ },
+ {
+  "input": "Aiguilles",
+  "output": "aiguilles"
+ },
+ {
+  "input": "Daim",
+  "output": "daim"
+ },
+ {
+  "input": "Iris",
+  "output": "iris"
+ },
+ {
+  "input": "Eau de Parfum Intense",
+  "output": "intense"
+ },
+ {
+  "input": "125 mL",
+  "output": ""
+ },
+ {
+  "input": "vaporisateur",
+  "output": ""
+ },
+ {
+  "input": "tester",
+  "output": ""
+ },
+ {
+  "input": "for her",
+  "output": "for her"
+ },
+ {
+  "input": "new",
+  "output": "new"
+ },
+ {
+  "input": "15 cl",
+  "output": ""
+ },
+ {
+  "input": "F😀S eau de parfumж5 3uzæ(Xß́fr",
+  "output": "f s 5 3uz x fr"
+ },
+ {
+  "input": "CJ-&R",
+  "output": "cj and r"
+ },
+ {
+  "input": "kqn°ièd2Lº 😀ßN5",
+  "output": "kqn ied2lo n5"
+ },
+ {
+  "input": "kEø ml)\tｌVk0NUhLnâ",
+  "output": "ke lvk0nuhlna"
+ },
+ {
+  "input": "po",
+  "output": "po"
+ },
+ {
+  "input": "C1Uﬁu  gWcXö 8Mc)Kozff",
+  "output": "c1ufiu gwcxo 8mc kozff"
+ },
+ {
+  "input": "3lrC ̈4R\tBz5_mlx°Éç ",
+  "output": "3lrc 4r bz5 mlx ec"
+ },
+ {
+  "input": "n°CMâ16P mlUx１x№º ̈ö2",
+  "output": "no cma16p mlux1xnoo o2"
+ },
+ {
+  "input": "92clü9V́cl IO",
+  "output": "92clu9vcl io"
+ },
+ {
+  "input": ",RclN😀1èö̈L eau de parfumCe",
+  "output": "rcln 1eol eau de parfumce"
+ },
+ {
+  "input": "a- عlmH eau de parfumjclfC6GNxZºéz",
+  "output": "a lmh eau de parfumjclfc6gnxzoez"
+ },
+ {
+  "input": " Gœön°",
+  "output": "g ono"
+ },
+ {
+  "input": "2gÉmtÉ1ns g'",
+  "output": "2gemte1ns g"
+ },
+ {
+  "input": " ezX²½9  dN香g fl.\t",
+  "output": "ezx21 29 dn g"
+ },
+ {
+  "input": "LOW№ é4f5ºogh香®№\t  a0c",
+  "output": "lowno e4f5oogh no a0c"
+ },
+ {
+  "input": "１ Içc™ lgü/éEİ gn°№😀",
+  "output": "1 icctm lgu eei gn no"
+ },
+ {
+  "input": "vıml１Bع",
+  "output": "v ml1b"
+ },
+ {
+  "input": "X gzmgG/ 4L²c7q eau de parfumw",
+  "output": "x gzmgg 4l2c7q eau de parfumw"
+ },
+ {
+  "input": "Acl0 ç\n tHü)N \t4F™øto",
+  "output": "acl0 c thu n 4ftm to"
+ },
+ {
+  "input": "1GCIRXF´oz' Y5é8J_",
+  "output": "1gcirxf y5e8j"
+ },
+ {
+  "input": "̈àlin,d",
+  "output": "alin d"
+ },
+ {
+  "input": "qßNQ9fl.çziE😀sIP",
+  "output": "q nq9fl czie sip"
+ },
+ {
+  "input": "１86ocl,ß  âRXC_f_ 'ml😀",
+  "output": "186ocl arxc f"
+ },
+ {
+  "input": "Iø L\t\t ™LzPñ6üö",
+  "output": "i l tmlzpn6uo"
+ },
+ {
+  "input": " eau de parfumqẌ",
+  "output": "eau de parfumqx"
+ },
+ {
+  "input": "ö4Y796a ßfl.Xt)",
+  "output": "o4y796a xt"
+ },
+ {
+  "input": "vºİ3M g&dSｍN º ",
+  "output": "voi3m g and dsmno"
+ },
+ {
+  "input": "kn0´OçlG(l_m.e\t’",
+  "output": "kn0 oclg l m e"
+ },
+ {
+  "input": "9İDGfnèGıno.  2²N№½ Se½1Oｌ",
+  "output": "9idgfneg no 22nno1 2 se1 21ol"
+ },
+ {
+  "input": "  6Iwn°ZoN º  g",
+  "output": "6iwn zon o g"
+ },
+ {
+  "input": " ´İS\n",
+  "output": "is"
+ },
+ {
+  "input": "edpLDZø _Lef ºloｌzt",
+  "output": "edpldz lef ololzt"
+ },
+ {
+  "input": ",cLG7v7M°k3øç̈3MW",
+  "output": "clg7v7m k3 c3mw"
+ },
+ {
+  "input": "№OfF&By7",
+  "output": "nooff and by7"
+ },
+ {
+  "input": "0443° B9mlY`fl.V",
+  "output": "0443 b9mlyfl v"
+ },
+ {
+  "input": "zIFÉ0&èCİfozp½f",
+  "output": "zife0 and ecifozp1 2f"
+ },
+ {
+  "input": "7́odAc😀香fgNW ,é '²8aع",
+  "output": "7odac fgnw e 28a"
+ },
+ {
+  "input": "3lcSжgO ̈Zu",
+  "output": "3lcs go zu"
+ },
+ {
+  "input": "kUf香âcºrgI'K ZNC™8&7",
+  "output": "kuf acorgik znctm8 and 7"
+ },
+ {
+  "input": "&1ej3GP１ mlﬁ°äJ",
+  "output": "and 1ej3gp1 mlfi aj"
+ },
+ {
+  "input": "fl.",
+  "output": ""
+ },
+ {
+  "input": "Y1cæ _n°4Z",
+  "output": "y1c n 4z"
+ },
+ {
+  "input": "ÉжO0866çjEc2 fl oz№F",
+  "output": "e o0866cjec2 oznof"
+ },
+ {
+  "input": "JUUcя,6P b3",
+  "output": "juuc 6p b3"
+ },
+ {
+  "input": " eau de parfum",
+  "output": ""
+ },
+ {
+  "input": "`4z97 kä2F mläı²9j",
+  "output": "4z97 ka2f mla 29j"
+ },
+ {
+  "input": "ül",
+  "output": "ul"
+ },
+ {
+  "input": "77Rfææuu&toBhno. èG™ g",
+  "output": "77rf uu and tobhno egtm g"
+ },
+ {
+  "input": "ö3عBcﬁKعZçaoz²eo`8oL fl ozämy",
+  "output": "o3 bcfik zcaoz2eo8ol ozamy"
+ },
+ {
+  "input": "öMR²ßñж’jno.7 яoiQ",
+  "output": "omr2 n jno 7 oiq"
+ },
+ {
+  "input": "S",
+  "output": "s"
+ },
+ {
+  "input": "9™C6",
+  "output": "9tmc6"
+ },
+ {
+  "input": " fl ozv')ﬁ́İF6S5 eau de parfumFgl",
+  "output": "ozv fiif6s5 eau de parfumfgl"
+ },
+ {
+  "input": "œ BMçc8Fxno.C, №.g3RnMv9",
+  "output": "bmcc8fxno c no g3rnmv9"
+ },
+ {
+  "input": " xxn°\t p\t",
+  "output": "xxn p"
+ },
+ {
+  "input": "è́ıQJ8ｍIяxJL)",
+  "output": "e qj8mi xjl"
+ },
+ {
+  "input": "Q3 Q’",
+  "output": "q3 q"
+ },
+ {
+  "input": "ć fl ozlæ½_",
+  "output": "c ozl 1 2"
+ },
+ {
+  "input": "Aıfl.i p'™öN º ",
+  "output": "a i ptmono"
+ },
+ {
+  "input": "°J0'",
+  "output": "j0"
+ },
+ {
+  "input": "AFzI gL",
+  "output": "afzi gl"
+ },
+ {
+  "input": "GNlmHX poz😀.9\n",
+  "output": "gnlmhx poz 9"
+ },
+ {
+  "input": "h",
+  "output": "h"
+ },
+ {
+  "input": "pG8JG½N \tKoos/cMnHN",
+  "output": "pg8jg1 2n koos cmnhn"
+ },
+ {
+  "input": "s½3mämX yn°WlußnS Vlz",
+  "output": "s1 23mamx yn wlu ns vlz"
+ },
+ {
+  "input": " °3°y ²fl.&9E",
+  "output": "3 y 2fl and 9e"
+ },
+ {
+  "input": " mloZñ fl ozfmlø1no.5k0rяUG香cnd0Sü",
+  "output": "mlozn ozfml 1no 5k0r ug cnd0su"
+ },
+ {
+  "input": "ø´ mlc51dPRü-eøCedpNz",
+  "output": "mlc51dpru e cedpnz"
+ },
+ {
+  "input": "_ez YIm5z)On",
+  "output": "ez yim5z on"
+ },
+ {
+  "input": "no.😀cCGä3°un°9 ",
+  "output": "no ccga3 un 9"
+ },
+ {
+  "input": "fº-uedpéf78`fzG½™n96/5B²SN",
+  "output": "fo uedpef78fzg1 2tmn96 5b2sn"
+ },
+ {
+  "input": "O’eclºclSOعs😀 34`X½",
+  "output": "oecloclso s 34x1 2"
+ },
+ {
+  "input": " g 0 æäLº6😀`a2cf& öV9 ml",
+  "output": "g 0 alo6 a2cf and ov9"
+ },
+ {
+  "input": "daæ½zml´çeCRdİGrhzçİI ",
+  "output": "da 1 2zml cecrdigrhzcii"
+ },
+ {
+  "input": "ozF`,n",
+  "output": "ozf n"
+ },
+ {
+  "input": "’YâI'C´lZFEQ4ıNnr香àw 2h",
+  "output": "yaic lzfeq4 nnr aw 2h"
+ },
+ {
+  "input": " CcoFedpqS®noß°8عÉO8N º YQLmı",
+  "output": "ccofedpqs no 8 eo8n o yqlm"
+ },
+ {
+  "input": "t mLHN º ",
+  "output": "t mlhn o"
+ },
+ {
+  "input": "edp香R(5１´b²Mｌ- fl oz Lsw6,ç№",
+  "output": "r 51 b2ml lsw6 cno"
+ },
+ {
+  "input": "Q1香9 g  Bfwz6́gİT ml®",
+  "output": "q1 bfwz6git"
+ },
+ {
+  "input": "ö½o vı gedpİHя",
+  "output": "o1 2o v gedpih"
+ },
+ {
+  "input": "c4²)",
+  "output": "c42"
+ },
+ {
+  "input": "q4l’G)´ ml№K 2ｌJD eau de parfum9'N º  eau de parfumcl",
+  "output": "q4lg mlnok 2ljd eau de parfum9no eau de parfumcl"
+ },
+ {
+  "input": "3W Q Cj 88aN º T",
+  "output": "3w q cj 88an o t"
+ },
+ {
+  "input": "2'FgUع `lz\n ml-_X7ø 0 3",
+  "output": "2fgu lz x7 0 3"
+ },
+ {
+  "input": "1øoz I/C№JmﬁHºZ&",
+  "output": "1 i cnojmfihoz and"
+ },
+ {
+  "input": "âçn°G½no.œeéN º (U8Xｌmz&O\n",
+  "output": "acno g1 2no eeno u8xlmz and o"
+ },
+ {
+  "input": "bMfl.HrecU\ncE\t/Za/̈ºo jn\ny",
+  "output": "bmfl hrecu ce za oo jn y"
+ },
+ {
+  "input": ")Sà香ж 4 ̈ñ",
+  "output": "sa 4 n"
+ },
+ {
+  "input": " 8QYø1ﬁlZß.lyJñ̈X9F\t°",
+  "output": "8qy 1filz lyjnx9f"
+ },
+ {
+  "input": "R",
+  "output": "r"
+ },
+ {
+  "input": "à5œ’l_j4ﬁｌWk ö èr4/p",
+  "output": "a5 l j4filwk o er4 p"
+ },
+ {
+  "input": "5 ’à１3NAOla😀",
+  "output": "5 a13naola"
+ },
+ {
+  "input": "ozA æpäUCT’",
+  "output": "oza pauct"
+ },
+ {
+  "input": "gâd.ﬁ°œ.ｌ7v Tḉ,lE® g\tz",
+  "output": "gad fi l7v tc le g z"
+ },
+ {
+  "input": "üfN º j",
+  "output": "ufn o j"
+ },
+ {
+  "input": "  cl3 gà eau de parfumev香pmlb99 3gﬁжü😀",
+  "output": "cl3 ga eau de parfumev pmlb99 3gfi u"
+ },
+ {
+  "input": "f6œgONın°aTt6o  fl ozı 0ñ  3øedp",
+  "output": "f6 gon no att6o 0n 3"
+ },
+ {
+  "input": "RmZｌzManf\t😀яcÉBfäBfmCàw",
+  "output": "rmzlzmanf cebfabfmcaw"
+ },
+ {
+  "input": "n°’́)edp1",
+  "output": "no edp1"
+ },
+ {
+  "input": "oL ",
+  "output": "ol"
+ },
+ {
+  "input": "yZG)C\n１VN º '",
+  "output": "yzg c 1vn o"
+ },
+ {
+  "input": "M gàh`7no.ıZC J",
+  "output": "m gah7no zc j"
+ },
+ {
+  "input": "Y2 ml 95 whN\nLQ香",
+  "output": "y2 95 whn lq"
+ },
+ {
+  "input": "p̈fl.̈E 0h",
+  "output": "pfl e 0h"
+ },
+ {
+  "input": "9😀 iI`z8́²HC7я1",
+  "output": "9 iiz82hc7 1"
+ },
+ {
+  "input": "rV`é™FXg’ RTF",
+  "output": "rvetmfxg rtf"
+ },
+ {
+  "input": "0tml.Dm fl ozl3à7gEh45C5Gz",
+  "output": "0tml dm ozl3a7geh45c5gz"
+ },
+ {
+  "input": "xef",
+  "output": "xef"
+ },
+ {
+  "input": " köo A no.æ_NFK '0/oz².bB05",
+  "output": "koo a no nfk 0 oz2 bb05"
+ },
+ {
+  "input": "ü05１ß",
+  "output": "u051"
+ },
+ {
+  "input": "C.eİcl̈x`rf",
+  "output": "c eiclxrf"
+ },
+ {
+  "input": "®à",
+  "output": "a"
+ },
+ {
+  "input": "Vocｍ eau de parfum1mñ2H",
+  "output": "vocm eau de parfum1mn2h"
+ },
+ {
+  "input": "̈g1KI ml香YF",
+  "output": "g1ki yf"
+ },
+ {
+  "input": "dg１féLWGeRıeèèU",
+  "output": "dg1felwger eeeu"
+ },
+ {
+  "input": "Mv",
+  "output": "mv"
+ },
+ {
+  "input": "İQq7no.vtJ'edplN9tDCfiø",
+  "output": "iqq7no vtjedpln9tdcfi"
+ },
+ {
+  "input": "6KüDoßml a g,ı1`\tX😀ıâ N º f",
+  "output": "6kudo a g 1 x a no f"
+ },
+ {
+  "input": "iø Fb-mSœcTt😀 fl ozsx",
+  "output": "i fb ms ctt ozsx"
+ },
+ {
+  "input": "LGj",
+  "output": "lgj"
+ },
+ {
+  "input": " fl ozM dœǵUC gPñ",
+  "output": "ozm d guc gpn"
+ },
+ {
+  "input": "JTrCèvdH/ MgQ4itüqćml ",
+  "output": "jtrcevdh mgq4ituqcml"
+ },
+ {
+  "input": "aC,6ü１çc gжPJ😀1WæUyn ",
+  "output": "ac 6u1cc g pj 1w uyn"
+ },
+ {
+  "input": "Go  c’ XıüI8",
+  "output": "go c x ui8"
+ },
+ {
+  "input": "3M o gC’S ",
+  "output": "3m o gcs"
+ },
+ {
+  "input": " wozä№omljVeLhfd",
+  "output": "wozanoomljvelhfd"
+ },
+ {
+  "input": "nâLn°EpN º è",
+  "output": "naln epn o e"
+ },
+ {
+  "input": " oж6fn° ü Q ,5-я",
+  "output": "o 6fn u q 5"
+ },
+ {
+  "input": "Czｍ´2_4 eau de parfumJ3xdchdf67",
+  "output": "czm 2 4 eau de parfumj3xdchdf67"
+ },
+ {
+  "input": "öe\t6ö7V c\tçæİ Y",
+  "output": "oe 6o7v c c i y"
+ },
+ {
+  "input": "30´ Fع²à",
+  "output": "30 f 2a"
+ },
+ {
+  "input": ")ıs 6öяяzgfCY.M",
+  "output": "s 6o zgfcy m"
+ },
+ {
+  "input": "4u/3 g№",
+  "output": "4u 3 gno"
+ },
+ {
+  "input": "4ºñä ’2O ",
+  "output": "4ona 2o"
+ },
+ {
+  "input": "b1uNF ml",
+  "output": "b1unf"
+ },
+ {
+  "input": " ml½)'EC 5ｌN™q´É",
+  "output": "ml1 2 ec 5lntmq e"
+ },
+ {
+  "input": "²-no香s Fclqbｌ75b6Gc6éOw",
+  "output": "2 no s fclqbl75b6gc6eow"
+ },
+ {
+  "input": "7K",
+  "output": "7k"
+ },
+ {
+  "input": "я.香oød vnяy",
+  "output": "o d vn y"
+ },
+ {
+  "input": "âP06 fl ozO1№́Z lävXwml eau de parfum",
+  "output": "ap06 ozo1noz lavxwml"
+ },
+ {
+  "input": "y F&t5 yBöｍä’kà ml`â gı",
+  "output": "y f and t5 ybomaka mla g"
+ },
+ {
+  "input": "wC",
+  "output": "wc"
+ },
+ {
+  "input": "m77NｌLüOp RpP\n°æY",
+  "output": "m77nlluop rpp y"
+ },
+ {
+  "input": "üâLyDno.",
+  "output": "ualydno"
+ },
+ {
+  "input": "& gﬁH7Y",
+  "output": "and gfih7y"
+ },
+ {
+  "input": ")à香mx3`æJà １ｍ4UºzG",
+  "output": "a mx3 ja 1m4uozg"
+ },
+ {
+  "input": "a)",
+  "output": "a"
+ }
+]

@@ -54,7 +54,7 @@ services:
       - fragscrape-data:/app/data
     # Outgoing IPv6 as well as IPv4, like the host itself. One data source challenged
     # this server's IPv4 address on 28 Nov after a burst of lookups, while it still
-    # answers over IPv6. Page requests try IPv6 first (see upstream.ts).
+    # answers over IPv6. Page requests try IPv6 first (see src/catalog/upstream.rs).
     networks:
       - egress
 volumes:

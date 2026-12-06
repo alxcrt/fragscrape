@@ -1,0 +1,3967 @@
+[
+ {
+  "name": "nothing",
+  "input": "",
+  "output": {
+   "items": []
+  }
+ },
+ {
+  "name": "jest: the strip of a detail page",
+  "input": "<div class=\"sim_item\"><img src=\"https://media.parfumo.com/perfumes/f7/f7f71f-club-de-nuit-intense-man-eau-de-toilette-armaf_1200.jpg?width=120\" alt=\"Club de Nuit Intense Man (Eau de Toilette) by Armaf\">\n      <span class=\"fill\" data-percentage=\"81.1\"></span>\n      <div class=\"text-xs grey mt-0-5\">Club de Nuit Intense Man <span class=\"text-2xs\">Eau de Toilette</span></div></div>",
+  "output": {
+   "items": [
+    {
+     "path": null,
+     "mediaKey": "f7f71f",
+     "image": "perfumes/f7/f7f71f-club-de-nuit-intense-man-eau-de-toilette-armaf_1200.jpg",
+     "name": "Club de Nuit Intense Man",
+     "brand": "Armaf",
+     "variant": "Eau de Toilette",
+     "year": null,
+     "gender": null,
+     "rating": null,
+     "votes": null,
+     "similarity": 0.81
+    }
+   ]
+  }
+ },
+ {
+  "name": "the share stands on the item itself",
+  "input": "<div class=\"sim_item\" data-percentage=\"55\"><img alt=\"Own Share by House\"></div>",
+  "output": {
+   "items": [
+    {
+     "path": null,
+     "mediaKey": null,
+     "image": null,
+     "name": "Own Share",
+     "brand": "House",
+     "variant": null,
+     "year": null,
+     "gender": null,
+     "rating": null,
+     "votes": null
+    }
+   ]
+  }
+ },
+ {
+  "name": "an item inside an item",
+  "input": "<div class=\"sim_item\"><img alt=\"Outer by House\"><div class=\"sim_item\"><img alt=\"Inner by House\"><i data-percentage=\"12\"></i></div></div>",
+  "output": {
+   "items": [
+    {
+     "path": null,
+     "mediaKey": null,
+     "image": null,
+     "name": "Outer",
+     "brand": "House",
+     "variant": null,
+     "year": null,
+     "gender": null,
+     "rating": null,
+     "votes": null,
+     "similarity": 0.12
+    },
+    {
+     "path": null,
+     "mediaKey": null,
+     "image": null,
+     "name": "Inner",
+     "brand": "House",
+     "variant": null,
+     "year": null,
+     "gender": null,
+     "rating": null,
+     "votes": null,
+     "similarity": 0.12
+    }
+   ]
+  }
+ },
+ {
+  "name": "the same perfume twice",
+  "input": "<div class=\"sim_item\"><img alt=\"Twin by House\"></div><div class=\"sim_item\"><img alt=\"Twin by House\"></div>",
+  "output": {
+   "items": [
+    {
+     "path": null,
+     "mediaKey": null,
+     "image": null,
+     "name": "Twin",
+     "brand": "House",
+     "variant": null,
+     "year": null,
+     "gender": null,
+     "rating": null,
+     "votes": null
+    },
+    {
+     "path": null,
+     "mediaKey": null,
+     "image": null,
+     "name": "Twin",
+     "brand": "House",
+     "variant": null,
+     "year": null,
+     "gender": null,
+     "rating": null,
+     "votes": null
+    }
+   ]
+  }
+ },
+ {
+  "name": "an entity in the name",
+  "input": "<div class=\"sim_item\"><img alt=\"N&deg;5 &amp; Co (Eau de Parfum) by D&amp;G\"><div class=\"text-xs\">N&deg;5 &amp; Co <span>Eau de Parfum</span></div></div>",
+  "output": {
+   "items": [
+    {
+     "path": null,
+     "mediaKey": null,
+     "image": null,
+     "name": "N°5 & Co",
+     "brand": "D&G",
+     "variant": "Eau de Parfum",
+     "year": null,
+     "gender": null,
+     "rating": null,
+     "votes": null
+    }
+   ]
+  }
+ },
+ {
+  "name": "drawn 0",
+  "input": "<div class=\"sim_item\"><img src=\"https://media.parfumo.com/perfumes/66/66dd48_aventus-creed_1200.jpg\" alt=\"Émoji 🧴 (Extrait) by Maison Tahité\"><img src=\"https://media.parfumo.com/perfumes/00/000000_second.jpg\" alt=\"Second by Image\">\n      <span class=\"fill\" data-percentage=\"2.5\"></span>\n      </div>",
+  "output": {
+   "items": [
+    {
+     "path": null,
+     "mediaKey": "66dd48",
+     "image": "perfumes/66/66dd48_aventus-creed_1200.jpg",
+     "name": "Émoji 🧴",
+     "brand": "Maison Tahité",
+     "variant": null,
+     "year": null,
+     "gender": null,
+     "rating": null,
+     "votes": null,
+     "similarity": 0.03
+    }
+   ]
+  }
+ },
+ {
+  "name": "drawn 1",
+  "input": "<div class=\"sim_item\"><img src=\"https://media.parfumo.com/nopic.png\" alt=\"Aventus by   \">\n      <span class=\"fill\" data-percentage=\"33.335\"></span>\n      <div class=\"text-xss\">Not the class <span>x</span></div></div>\n<a class=\"sim_item small\" href=\"#\"><img src=\"https://media.parfumo.com/nopic.png\" alt=\"Stand by Me by Hermès\"><span class=\"fill\" data-percentage=\"100\"></span><div class=\"text-xss\">Not the class <span>x</span></div></a>\n<a class=\"sim_item small\" href=\"#\"><img src=\"https://media.parfumo.com/perfumes/f7/f7f71f-club-de-nuit-intense-man-eau-de-toilette-armaf_1200.jpg?width=120\" alt=\"by\"><div class=\"text-xs\"><span>Only A Variant</span></div></a>",
+  "output": {
+   "items": [
+    {
+     "path": null,
+     "mediaKey": null,
+     "image": "nopic.png",
+     "name": "Stand by Me",
+     "brand": "Hermès",
+     "variant": null,
+     "year": null,
+     "gender": null,
+     "rating": null,
+     "votes": null,
+     "similarity": 1
+    }
+   ]
+  }
+ },
+ {
+  "name": "drawn 2",
+  "input": "<a class=\"sim_item small\" href=\"#\"><img src=\"https://media.parfumo.com/nopic.png\" alt=\"No house at all\"><span class=\"fill\" data-percentage=\"\"></span><div class=\"text-xss\">Not the class <span>x</span></div></a>\n<div class=\"sim_item\"><div><span class=\"text-xs\">The label is a span <span>inside</span></span></div><span class=\"fill\" data-percentage=\"abc\"></span><a><img src=\"https://media.parfumo.com/nopic.png\" alt=\" by \"></a></div>\n<div class=\"sim_item\"><img src=\"https://media.parfumo.com/perfumes/AB/ABCDEF_UPPER.jpg?x\" alt=\"Brackets (in the house) by J (K)\">\n      <span class=\"fill\" data-percent=\"81\"></span>\n      <div class=\"text-xs\">Two spans <span>Eau de</span><span> Parfum</span></div></div>",
+  "output": {
+   "items": [
+    {
+     "path": null,
+     "mediaKey": "abcdef",
+     "image": "perfumes/AB/ABCDEF_UPPER.jpg",
+     "name": "Two spans",
+     "brand": "J (K)",
+     "variant": "Eau de Parfum",
+     "year": null,
+     "gender": null,
+     "rating": null,
+     "votes": null
+    }
+   ]
+  }
+ },
+ {
+  "name": "drawn 3",
+  "input": "<div class=\"sim_item\"><img src=\"\">\n      <span class=\"fill\" data-percentage=\"0\"></span>\n      <div class=\"text-xs\"><span>Only A Variant</span></div></div>",
+  "output": {
+   "items": []
+  }
+ },
+ {
+  "name": "drawn 4",
+  "input": "<div class=\"sim_item\"><span class=\"fill\" data-percentage=\"81.1\"></span></div>\n<div class=\"sim_item\"><img src=\"https://evil.example/perfumes/50/50639a-x.jpg\">\n      <span class=\"fill\" data-percent=\"81\"></span>\n      <div class=\"text-xss\">Not the class <span>x</span></div></div>",
+  "output": {
+   "items": []
+  }
+ },
+ {
+  "name": "drawn 5",
+  "input": "<div class=\"sim_item\">\n      <span data-percentage=\"7\"></span><span data-percentage=\"70\"></span>\n      <div class=\"text-xss\">Not the class <span>x</span></div></div>\n<div class=\"sim_item\"><div class=\"text-xs grey mt-0-5\">Club de Nuit Intense Man <span class=\"text-2xs\">Eau de Toilette</span></div><span class=\"fill\" data-percentage=\"33.335\"></span><img src=\"https://media.parfumo.com/perfumes/AB/ABCDEF_UPPER.jpg?x\" alt=\"A (b (c)) by D\"></div>",
+  "output": {
+   "items": [
+    {
+     "path": null,
+     "mediaKey": "abcdef",
+     "image": "perfumes/AB/ABCDEF_UPPER.jpg",
+     "name": "Club de Nuit Intense Man",
+     "brand": "D",
+     "variant": "Eau de Toilette",
+     "year": null,
+     "gender": null,
+     "rating": null,
+     "votes": null,
+     "similarity": 0.33
+    }
+   ]
+  }
+ },
+ {
+  "name": "drawn 6",
+  "input": "<div class=\"sim_item\">\n      <span class=\"fill\" data-percentage=\"50 %\"></span>\n      <div class=\"text-xs\"> Labelled Name <span>Eau de Parfum</span> </div></div>",
+  "output": {
+   "items": []
+  }
+ },
+ {
+  "name": "drawn 7",
+  "input": "<div class=\"sim_item\">\n      <span class=\"fill\" data-percentage=\"81.1\"></span>\n      <div class=\"text-xs\"></div></div>",
+  "output": {
+   "items": []
+  }
+ },
+ {
+  "name": "drawn 8",
+  "input": "<div class=\"sim_item\"><a><img src=\"https://media.parfumo.com/perfumes/f7/f7f71f-club-de-nuit-intense-man-eau-de-toilette-armaf_1200.jpg?width=120\" alt=\"A (b (c)) by D\"></a>\n      <span class=\"fill\" data-percentage=\"99.5\"></span>\n      <div class=\"text-xss\">Not the class <span>x</span></div></div>\n<div class=\"sim_item\"><img src=\"https://media.parfumo.com/perfumes/66/66dd48_aventus-creed_1200.jpg\" alt=\"\"><img src=\"https://media.parfumo.com/perfumes/00/000000_second.jpg\" alt=\"Second by Image\">\n      <span class=\"fill\" data-percentage=\"abc\"></span>\n      <div class=\"text-xs grey mt-0-5\">Club de Nuit Intense Man <span class=\"text-2xs\">Eau de Toilette</span></div></div>\n<div class=\"sim_items\"><img src=\"https://media.parfumo.com/perfumes/AB/ABCDEF_UPPER.jpg?x\" alt=\"Spaces (Eau de Parfum)   by G\"><img src=\"https://media.parfumo.com/perfumes/00/000000_second.jpg\" alt=\"Second by Image\"><span class=\"fill\" data-percentage=\"2.5\"></span><div class=\"text-xs\"> Labelled Name <span>Eau de Parfum</span> </div></div>",
+  "output": {
+   "items": [
+    {
+     "path": null,
+     "mediaKey": "f7f71f",
+     "image": "perfumes/f7/f7f71f-club-de-nuit-intense-man-eau-de-toilette-armaf_1200.jpg",
+     "name": "A (b (c))",
+     "brand": "D",
+     "variant": null,
+     "year": null,
+     "gender": null,
+     "rating": null,
+     "votes": null,
+     "similarity": 1
+    }
+   ]
+  }
+ },
+ {
+  "name": "drawn 9",
+  "input": "<a class=\"sim_item small\" href=\"#\"><img src=\"https://media.parfumo.com/nopic.png\" alt=\" by \"><span class=\"fill\" data-percentage=\"33.335\"></span><div class=\"text-xs\"><span>Only A Variant</span></div></a>",
+  "output": {
+   "items": []
+  }
+ },
+ {
+  "name": "drawn 10",
+  "input": "<a class=\"sim_item small\" href=\"#\"><a><img src=\"https://evil.example/perfumes/50/50639a-x.jpg\" alt=\"Spaces (Eau de Parfum)   by G\"></a><span class=\"fill\" data-percentage=\".4\"></span><div class=\"text-xss\">Not the class <span>x</span></div></a>",
+  "output": {
+   "items": []
+  }
+ },
+ {
+  "name": "drawn 11",
+  "input": "<div class=\"sim_items\"><img src=\"\" alt=\"Club de Nuit Intense Man (Eau de Toilette) by Armaf\"><span class=\"fill\" data-percentage=\"1e2\"></span><div class=\"text-xss\">Not the class <span>x</span></div></div>",
+  "output": {
+   "items": []
+  }
+ },
+ {
+  "name": "drawn 12",
+  "input": "<div class=\"sim_item\"><img src=\"\" alt=\"Spaces (Eau de Parfum)   by G\">\n      <span class=\"fill\" data-percentage=\"100\"></span>\n      </div>",
+  "output": {
+   "items": [
+    {
+     "path": null,
+     "mediaKey": null,
+     "image": null,
+     "name": "Spaces",
+     "brand": "G",
+     "variant": null,
+     "year": null,
+     "gender": null,
+     "rating": null,
+     "votes": null,
+     "similarity": 1
+    }
+   ]
+  }
+ },
+ {
+  "name": "drawn 13",
+  "input": "<a class=\"sim_item small\" href=\"#\"><img src=\"https://media.parfumo.com/nopic.png\" alt=\"by\"><span class=\"fill\" data-percentage=\"33.335\"></span><div class=\"text-xs grey mt-0-5\">Club de Nuit Intense Man <span class=\"text-2xs\">Eau de Toilette</span></div></a>",
+  "output": {
+   "items": []
+  }
+ },
+ {
+  "name": "drawn 14",
+  "input": "<div class=\"sim_item\"><span class=\"fill\" data-percentage=\"2.5\"></span><img src=\"https://evil.example/perfumes/50/50639a-x.jpg\" alt=\"A (x) (y) by B\"></div>\n<div class=\"sim_item\"><a><img></a>\n      <span class=\"fill\" data-percentage=\".4\"></span>\n      <div class=\"text-xss\">Not the class <span>x</span></div></div>\n<div class=\"sim_item\"><div class=\"text-xs\"><b>Bold</b> label <span>   </span></div><img src=\"https://media.parfumo.com/perfumes/66/66dd48_aventus-creed_1200.jpg\" alt=\" by Creed\"><img src=\"https://media.parfumo.com/perfumes/00/000000_second.jpg\" alt=\"Second by Image\"></div>",
+  "output": {
+   "items": [
+    {
+     "path": null,
+     "mediaKey": "50639a",
+     "image": null,
+     "name": "A (x)",
+     "brand": "B",
+     "variant": null,
+     "year": null,
+     "gender": null,
+     "rating": null,
+     "votes": null,
+     "similarity": 0.03
+    },
+    {
+     "path": null,
+     "mediaKey": "66dd48",
+     "image": "perfumes/66/66dd48_aventus-creed_1200.jpg",
+     "name": "Bold label",
+     "brand": "Creed",
+     "variant": null,
+     "year": null,
+     "gender": null,
+     "rating": null,
+     "votes": null
+    }
+   ]
+  }
+ },
+ {
+  "name": "drawn 15",
+  "input": "<div class=\"sim_item\"><img src=\"https://media.parfumo.com/perfumes/66/66dd48_aventus-creed_1200.jpg\" alt=\"No house at all\">\n      <span class=\"fill\" data-percent=\"81\"></span>\n      <div class=\"text-xs grey mt-0-5\">Club de Nuit Intense Man <span class=\"text-2xs\">Eau de Toilette</span></div></div>\n<div class=\"sim_item\"><img src=\"https://media.parfumo.com/perfumes/f7/f7f71f-club-de-nuit-intense-man-eau-de-toilette-armaf_1200.jpg?width=120\" alt=\"Aventus by   \">\n      <span class=\"fill\" data-percentage=\"abc\"></span>\n      </div>",
+  "output": {
+   "items": []
+  }
+ },
+ {
+  "name": "drawn 16",
+  "input": "<div class=\"sim_items\"><img src=\"https://media.parfumo.com/perfumes/f7/f7f71f-club-de-nuit-intense-man-eau-de-toilette-armaf_1200.jpg?width=120\" alt=\" by \"><span class=\"fill\" data-percentage=\"12,5\"></span><div class=\"text-xs\"><span>Only A Variant</span></div></div>",
+  "output": {
+   "items": []
+  }
+ },
+ {
+  "name": "drawn 17",
+  "input": "<div class=\"sim_item\"><img src=\"https://media.parfumo.com/nopic.png\" alt=\"Aventus (2010) by Creed\"><img src=\"https://media.parfumo.com/perfumes/00/000000_second.jpg\" alt=\"Second by Image\">\n      <span class=\"fill\" data-percentage=\"33.335\"></span>\n      <div class=\"text-xs\"><span>Only A Variant</span></div></div>",
+  "output": {
+   "items": [
+    {
+     "path": null,
+     "mediaKey": null,
+     "image": "nopic.png",
+     "name": "Aventus",
+     "brand": "Creed",
+     "variant": "Only A Variant",
+     "year": null,
+     "gender": null,
+     "rating": null,
+     "votes": null,
+     "similarity": 0.33
+    }
+   ]
+  }
+ },
+ {
+  "name": "drawn 18",
+  "input": "<div class=\"sim_items\"><img src=\"https://media.parfumo.com/perfumes/66/66dd48_aventus-creed_1200.jpg\" alt=\"(Only brackets) by H\"><span class=\"fill\" data-percentage=\"100\"></span><div class=\"text-xs\"><span>Only A Variant</span></div></div>",
+  "output": {
+   "items": []
+  }
+ },
+ {
+  "name": "drawn 19",
+  "input": "<div class=\"sim_item\"><div class=\"text-xs\"> Labelled Name <span>Eau de Parfum</span> </div><span class=\"fill\" data-percentage=\"1e2\"></span><img src=\"https://media.parfumo.com/nopic.png\" alt=\"Club de Nuit Intense Man (Eau de Toilette) by Armaf\"></div>\n<div class=\"sim_item\"><img src=\"https://media.parfumo.com/perfumes/f7/f7f71f-club-de-nuit-intense-man-eau-de-toilette-armaf_1200.jpg?width=120\" alt=\"No house at all\">\n      \n      <div class=\"text-xs\"></div></div>",
+  "output": {
+   "items": [
+    {
+     "path": null,
+     "mediaKey": null,
+     "image": "nopic.png",
+     "name": "Labelled Name",
+     "brand": "Armaf",
+     "variant": "Eau de Parfum",
+     "year": null,
+     "gender": null,
+     "rating": null,
+     "votes": null,
+     "similarity": 0.12
+    }
+   ]
+  }
+ },
+ {
+  "name": "drawn 20",
+  "input": "<div class=\"sim_items\"><img src=\"https://media.parfumo.com/nopic.png\" alt=\"Club de Nuit Intense Man (Eau de Toilette) by Armaf\"><img src=\"https://media.parfumo.com/perfumes/00/000000_second.jpg\" alt=\"Second by Image\"><span class=\"fill\" data-percentage=\"2.5\"></span></div>\n<div class=\"sim_item\"><img src=\"https://evil.example/perfumes/50/50639a-x.jpg\" alt=\"Stand by Me by Hermès\">\n      <span class=\"fill\" data-percentage=\"0.5\"></span>\n      <div class=\"text-xs grey mt-0-5\">Club de Nuit Intense Man <span class=\"text-2xs\">Eau de Toilette</span></div></div>\n<div class=\"sim_item\"><img src=\"https://evil.example/perfumes/50/50639a-x.jpg\" alt=\"Many (a) words (b) after by I\">\n      <span class=\"fill\" data-percentage=\"50 %\"></span>\n      <div class=\"text-xs\"><b>Bold</b> label <span>   </span></div></div>",
+  "output": {
+   "items": [
+    {
+     "path": null,
+     "mediaKey": "50639a",
+     "image": null,
+     "name": "Club de Nuit Intense Man",
+     "brand": "Hermès",
+     "variant": "Eau de Toilette",
+     "year": null,
+     "gender": null,
+     "rating": null,
+     "votes": null,
+     "similarity": 0.01
+    },
+    {
+     "path": null,
+     "mediaKey": "50639a",
+     "image": null,
+     "name": "Bold label",
+     "brand": "I",
+     "variant": null,
+     "year": null,
+     "gender": null,
+     "rating": null,
+     "votes": null,
+     "similarity": 0.5
+    }
+   ]
+  }
+ },
+ {
+  "name": "drawn 21",
+  "input": "<div class=\"sim_item\"><a><img src=\"https://media.parfumo.com/perfumes/AB/ABCDEF_UPPER.jpg?x\" alt=\"Aventus by \"></a>\n      <span class=\"fill\" data-percentage=\"50 %\"></span>\n      <p class=\"grey text-xs\"> Nbsp label <span> Extrait </span></p></div>\n<a class=\"sim_item small\" href=\"#\"><img src=\"https://media.parfumo.com/perfumes/f7/f7f71f-club-de-nuit-intense-man-eau-de-toilette-armaf_1200.jpg?width=120\" alt=\"Aventus by \"><span class=\"fill\" data-percentage=\"1e2\"></span><div class=\"text-xs\"><span>Only A Variant</span></div></a>\n<div class=\"sim_item\"><div class=\"text-xs\">Nested <span>outer <span>inner</span></span></div><span class=\"fill\" data-percentage=\"33.335\"></span><img src=\"https://media.parfumo.com/nopic.png\" alt=\"Stand by Me by Hermès\"></div>",
+  "output": {
+   "items": [
+    {
+     "path": null,
+     "mediaKey": null,
+     "image": "nopic.png",
+     "name": "Nested",
+     "brand": "Hermès",
+     "variant": "outer innerinner",
+     "year": null,
+     "gender": null,
+     "rating": null,
+     "votes": null,
+     "similarity": 0.33
+    }
+   ]
+  }
+ },
+ {
+  "name": "drawn 22",
+  "input": "<div class=\"sim_item\"><img alt=\"Club de Nuit Intense Man (Eau de Toilette) by Armaf\"><img src=\"https://media.parfumo.com/perfumes/00/000000_second.jpg\" alt=\"Second by Image\">\n      <span class=\"fill\" data-percentage=\"2.5\"></span>\n      </div>",
+  "output": {
+   "items": [
+    {
+     "path": null,
+     "mediaKey": null,
+     "image": null,
+     "name": "Club de Nuit Intense Man",
+     "brand": "Armaf",
+     "variant": null,
+     "year": null,
+     "gender": null,
+     "rating": null,
+     "votes": null,
+     "similarity": 0.03
+    }
+   ]
+  }
+ },
+ {
+  "name": "drawn 23",
+  "input": "<div class=\"sim_items\"><img src=\"\" alt=\"Open (bracket by E\"><span class=\"fill\" data-percentage=\"abc\"></span><p class=\"grey text-xs\"> Nbsp label <span> Extrait </span></p></div>\n<div class=\"sim_items\"><img src=\"https://media.parfumo.com/nopic.png\" alt=\"Aventus by \"><span class=\"fill\" data-percentage=\"33.335\"></span><div class=\"text-xs\">Two spans <span>Eau de</span><span> Parfum</span></div></div>\n<div class=\"sim_items\"><a><img alt=\"Close) bracket by F\"></a><span class=\"fill\" data-percentage=\"2.5\"></span><div><span class=\"text-xs\">The label is a span <span>inside</span></span></div></div>",
+  "output": {
+   "items": []
+  }
+ },
+ {
+  "name": "drawn 24",
+  "input": "<div class=\"sim_items\"><img src=\"https://media.parfumo.com/perfumes/f7/f7f71f-club-de-nuit-intense-man-eau-de-toilette-armaf_1200.jpg?width=120\" alt=\"Aventus (2010) by Creed\"><span class=\"fill\" data-percentage=\"\"></span><div class=\"text-xss\">Not the class <span>x</span></div></div>\n<a class=\"sim_item small\" href=\"#\"><img src=\"https://media.parfumo.com/nopic.png\" alt=\"Aventus (2010) by Creed\"><img src=\"https://media.parfumo.com/perfumes/00/000000_second.jpg\" alt=\"Second by Image\"><span class=\"fill\" data-percentage=\"1.2.3\"></span><div class=\"text-xs\"><b>Bold</b> label <span>   </span></div></a>",
+  "output": {
+   "items": [
+    {
+     "path": null,
+     "mediaKey": null,
+     "image": "nopic.png",
+     "name": "Bold label",
+     "brand": "Creed",
+     "variant": null,
+     "year": null,
+     "gender": null,
+     "rating": null,
+     "votes": null,
+     "similarity": 0.01
+    }
+   ]
+  }
+ },
+ {
+  "name": "drawn 25",
+  "input": "<div class=\"sim_item\"><span class=\"fill\" data-percentage=\"99.5\"></span><a><img src=\"https://media.parfumo.com/perfumes/AB/ABCDEF_UPPER.jpg?x\" alt=\"Brackets (in the house) by J (K)\"></a></div>",
+  "output": {
+   "items": [
+    {
+     "path": null,
+     "mediaKey": "abcdef",
+     "image": "perfumes/AB/ABCDEF_UPPER.jpg",
+     "name": "Brackets",
+     "brand": "J (K)",
+     "variant": null,
+     "year": null,
+     "gender": null,
+     "rating": null,
+     "votes": null,
+     "similarity": 1
+    }
+   ]
+  }
+ },
+ {
+  "name": "drawn 26",
+  "input": "<div class=\"sim_item\"><div class=\"text-xss\">Not the class <span>x</span></div><span class=\"fill\" data-percentage=\"1.2.3\"></span><img src=\"https://media.parfumo.com/perfumes/AB/ABCDEF_UPPER.jpg?x\" alt=\" by \"></div>",
+  "output": {
+   "items": []
+  }
+ },
+ {
+  "name": "drawn 27",
+  "input": "<div class=\"sim_item\"><img src=\"https://media.parfumo.com/perfumes/66/66dd48_aventus-creed_1200.jpg\" alt=\"Aventus by   \">\n      <span class=\"fill\" data-percentage=\"81.5\"></span>\n      <p class=\"grey text-xs\"> Nbsp label <span> Extrait </span></p></div>",
+  "output": {
+   "items": []
+  }
+ },
+ {
+  "name": "drawn 28",
+  "input": "<div class=\"sim_item\"><img alt=\"Brackets (in the house) by J (K)\"><img src=\"https://media.parfumo.com/perfumes/00/000000_second.jpg\" alt=\"Second by Image\">\n      <span class=\"fill\" data-percentage=\"9999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999\"></span>\n      </div>",
+  "output": {
+   "items": [
+    {
+     "path": null,
+     "mediaKey": null,
+     "image": null,
+     "name": "Brackets",
+     "brand": "J (K)",
+     "variant": null,
+     "year": null,
+     "gender": null,
+     "rating": null,
+     "votes": null
+    }
+   ]
+  }
+ },
+ {
+  "name": "drawn 29",
+  "input": "<div class=\"sim_item\"><img src=\"https://evil.example/perfumes/50/50639a-x.jpg\" alt=\" by Creed\">\n      <span class=\"fill\" data-percentage=\"0.5\"></span>\n      <div class=\"text-xs\">Nested <span>outer <span>inner</span></span></div></div>",
+  "output": {
+   "items": [
+    {
+     "path": null,
+     "mediaKey": "50639a",
+     "image": null,
+     "name": "Nested",
+     "brand": "Creed",
+     "variant": "outer innerinner",
+     "year": null,
+     "gender": null,
+     "rating": null,
+     "votes": null,
+     "similarity": 0.01
+    }
+   ]
+  }
+ },
+ {
+  "name": "drawn 30",
+  "input": "<a class=\"sim_item small\" href=\"#\"><a><img src=\"https://media.parfumo.com/perfumes/AB/ABCDEF_UPPER.jpg?x\" alt=\"Aventus by Creed\"></a><span class=\"fill\" data-percentage=\"\"></span><p class=\"grey text-xs\"> Nbsp label <span> Extrait </span></p></a>\n<a class=\"sim_item small\" href=\"#\"><img alt=\"Spaces (Eau de Parfum)   by G\"></a>\n<div class=\"sim_item\"><img src=\"https://media.parfumo.com/perfumes/AB/ABCDEF_UPPER.jpg?x\" alt=\" by \"><img src=\"https://media.parfumo.com/perfumes/00/000000_second.jpg\" alt=\"Second by Image\">\n      <span class=\"fill\" data-percentage=\"33.335\"></span>\n      <div class=\"text-xs\">Aventus</div></div>",
+  "output": {
+   "items": [
+    {
+     "path": null,
+     "mediaKey": null,
+     "image": null,
+     "name": "Spaces",
+     "brand": "G",
+     "variant": null,
+     "year": null,
+     "gender": null,
+     "rating": null,
+     "votes": null
+    }
+   ]
+  }
+ },
+ {
+  "name": "drawn 31",
+  "input": "<div class=\"sim_items\"><img src=\"https://media.parfumo.com/perfumes/AB/ABCDEF_UPPER.jpg?x\" alt=\"by\"><span class=\"fill\" data-percentage=\"9999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999\"></span><div class=\"text-xs\">First <span>one</span></div><div class=\"text-xs\">Second <span>two</span></div></div>",
+  "output": {
+   "items": []
+  }
+ },
+ {
+  "name": "drawn 32",
+  "input": "<div class=\"sim_item\"><img src=\"https://media.parfumo.com/perfumes/66/66dd48_aventus-creed_1200.jpg\" alt=\"Aventus by \">\n      <span class=\"fill\" data-percentage=\"0\"></span>\n      <p class=\"grey text-xs\"> Nbsp label <span> Extrait </span></p></div>",
+  "output": {
+   "items": []
+  }
+ },
+ {
+  "name": "drawn 33",
+  "input": "<div class=\"sim_item\"><span class=\"fill\" data-percentage=\"50 %\"></span><a><img alt=\"Aventus by   \"></a></div>\n<div class=\"sim_item\"><a><img src=\"https://media.parfumo.com/nopic.png\" alt=\"No house at all\"></a>\n      <span class=\"fill\" data-percentage=\"1e2\"></span>\n      <div class=\"text-xs\">Aventus</div></div>\n<div class=\"sim_item\"><span class=\"fill\" data-percentage></span><img src=\"https://media.parfumo.com/perfumes/66/66dd48_aventus-creed_1200.jpg\" alt=\"Stand by Me by Hermès\"><img src=\"https://media.parfumo.com/perfumes/00/000000_second.jpg\" alt=\"Second by Image\"></div>",
+  "output": {
+   "items": [
+    {
+     "path": null,
+     "mediaKey": "66dd48",
+     "image": "perfumes/66/66dd48_aventus-creed_1200.jpg",
+     "name": "Stand by Me",
+     "brand": "Hermès",
+     "variant": null,
+     "year": null,
+     "gender": null,
+     "rating": null,
+     "votes": null
+    }
+   ]
+  }
+ },
+ {
+  "name": "drawn 34",
+  "input": "<div class=\"sim_item\"><img src=\"\" alt=\"Spaces (Eau de Parfum)   by G\">\n      <span class=\"fill\" data-percentage=\"1e2\"></span>\n      <div class=\"text-xss\">Not the class <span>x</span></div></div>",
+  "output": {
+   "items": [
+    {
+     "path": null,
+     "mediaKey": null,
+     "image": null,
+     "name": "Spaces",
+     "brand": "G",
+     "variant": null,
+     "year": null,
+     "gender": null,
+     "rating": null,
+     "votes": null,
+     "similarity": 0.12
+    }
+   ]
+  }
+ },
+ {
+  "name": "drawn 35",
+  "input": "<div class=\"sim_item\"><img alt=\"Aventus (2010) by Creed\">\n      <span class=\"fill\" data-percentage=\"0.5\"></span>\n      </div>",
+  "output": {
+   "items": [
+    {
+     "path": null,
+     "mediaKey": null,
+     "image": null,
+     "name": "Aventus",
+     "brand": "Creed",
+     "variant": null,
+     "year": null,
+     "gender": null,
+     "rating": null,
+     "votes": null,
+     "similarity": 0.01
+    }
+   ]
+  }
+ },
+ {
+  "name": "drawn 36",
+  "input": "<a class=\"sim_item small\" href=\"#\"><span data-percentage=\"7\"></span><span data-percentage=\"70\"></span><div class=\"text-xss\">Not the class <span>x</span></div></a>",
+  "output": {
+   "items": []
+  }
+ },
+ {
+  "name": "drawn 37",
+  "input": "<div class=\"sim_item\"><img src=\"https://media.parfumo.com/nopic.png\" alt=\"No house at all\">\n      \n      <div class=\"text-xs\">Aventus</div></div>\n<div class=\"sim_item\"><img src=\"https://media.parfumo.com/perfumes/AB/ABCDEF_UPPER.jpg?x\" alt=\"Club de Nuit Intense Man (Eau de Toilette) by Armaf\">\n      <span class=\"fill\" data-percentage=\"12,5\"></span>\n      <div class=\"text-xss\">Not the class <span>x</span></div></div>",
+  "output": {
+   "items": [
+    {
+     "path": null,
+     "mediaKey": "abcdef",
+     "image": "perfumes/AB/ABCDEF_UPPER.jpg",
+     "name": "Club de Nuit Intense Man",
+     "brand": "Armaf",
+     "variant": null,
+     "year": null,
+     "gender": null,
+     "rating": null,
+     "votes": null,
+     "similarity": 1.25
+    }
+   ]
+  }
+ },
+ {
+  "name": "drawn 38",
+  "input": "<div class=\"sim_item\">\n      <span class=\"fill\" data-percentage=\"0.49\"></span>\n      <div><span class=\"text-xs\">The label is a span <span>inside</span></span></div></div>\n<div class=\"sim_item\"><a><img src=\"https://media.parfumo.com/perfumes/f7/f7f71f-club-de-nuit-intense-man-eau-de-toilette-armaf_1200.jpg?width=120\" alt=\"A (b (c)) by D\"></a>\n      <span data-percentage=\"7\"></span><span data-percentage=\"70\"></span>\n      <div class=\"text-xs\"><span>Only A Variant</span></div></div>\n<div class=\"sim_items\"><img src=\"https://media.parfumo.com/nopic.png\" alt=\"Tab\tby\tHouse\"><span class=\"fill\" data-percentage=\"1.2.3\"></span><div class=\"text-xss\">Not the class <span>x</span></div></div>",
+  "output": {
+   "items": [
+    {
+     "path": null,
+     "mediaKey": "f7f71f",
+     "image": "perfumes/f7/f7f71f-club-de-nuit-intense-man-eau-de-toilette-armaf_1200.jpg",
+     "name": "A (b (c))",
+     "brand": "D",
+     "variant": "Only A Variant",
+     "year": null,
+     "gender": null,
+     "rating": null,
+     "votes": null,
+     "similarity": 0.07
+    }
+   ]
+  }
+ },
+ {
+  "name": "drawn 39",
+  "input": "<a class=\"sim_item small\" href=\"#\"><img src=\"https://media.parfumo.com/perfumes/66/66dd48_aventus-creed_1200.jpg\" alt=\"Aventus by Creed\"><span data-percentage=\"7\"></span><span data-percentage=\"70\"></span><p class=\"grey text-xs\"> Nbsp label <span> Extrait </span></p></a>",
+  "output": {
+   "items": []
+  }
+ },
+ {
+  "name": "drawn 40",
+  "input": "<div class=\"sim_item\">\n      <span class=\"fill\" data-percentage=\"0\"></span>\n      <div class=\"text-xs\"><b>Bold</b> label <span>   </span></div></div>\n<div class=\"sim_items\"><img alt=\" by \"><span class=\"fill\" data-percentage=\"-5\"></span></div>",
+  "output": {
+   "items": []
+  }
+ },
+ {
+  "name": "drawn 41",
+  "input": "<div class=\"sim_item\"><div><span class=\"text-xs\">The label is a span <span>inside</span></span></div><span data-percentage=\"7\"></span><span data-percentage=\"70\"></span><img src=\"https://evil.example/perfumes/50/50639a-x.jpg\" alt=\"Brackets (in the house) by J (K)\"><img src=\"https://media.parfumo.com/perfumes/00/000000_second.jpg\" alt=\"Second by Image\"></div>",
+  "output": {
+   "items": [
+    {
+     "path": null,
+     "mediaKey": "50639a",
+     "image": null,
+     "name": "The label is a span",
+     "brand": "J (K)",
+     "variant": "inside",
+     "year": null,
+     "gender": null,
+     "rating": null,
+     "votes": null,
+     "similarity": 0.07
+    }
+   ]
+  }
+ },
+ {
+  "name": "drawn 42",
+  "input": "<div class=\"sim_items\"><img alt=\"Close) bracket by F\"><span class=\"fill\" data-percentage></span><div class=\"text-xs\">Aventus</div></div>\n<a class=\"sim_item small\" href=\"#\"><img src=\"https://media.parfumo.com/perfumes/66/66dd48_aventus-creed_1200.jpg\" alt=\"Aventus by Creed\"><span class=\"fill\" data-percentage=\"0.5\"></span><div class=\"text-xs\">Aventus</div></a>",
+  "output": {
+   "items": [
+    {
+     "path": null,
+     "mediaKey": "66dd48",
+     "image": "perfumes/66/66dd48_aventus-creed_1200.jpg",
+     "name": "Aventus",
+     "brand": "Creed",
+     "variant": null,
+     "year": null,
+     "gender": null,
+     "rating": null,
+     "votes": null,
+     "similarity": 0.01
+    }
+   ]
+  }
+ },
+ {
+  "name": "drawn 43",
+  "input": "<div class=\"sim_item\"><img src=\"https://media.parfumo.com/nopic.png\" alt=\"Club de Nuit Intense Man (Eau de Toilette) by Armaf\"><img src=\"https://media.parfumo.com/perfumes/00/000000_second.jpg\" alt=\"Second by Image\">\n      <span class=\"fill\" data-percentage=\"1.2.3\"></span>\n      <div class=\"text-xs\"></div></div>\n<a class=\"sim_item small\" href=\"#\"><a><img src=\"\" alt=\"A (x) (y) by B\"></a><span class=\"fill\" data-percentage=\"1e2\"></span><p class=\"grey text-xs\"> Nbsp label <span> Extrait </span></p></a>",
+  "output": {
+   "items": [
+    {
+     "path": null,
+     "mediaKey": null,
+     "image": "nopic.png",
+     "name": "Club de Nuit Intense Man",
+     "brand": "Armaf",
+     "variant": null,
+     "year": null,
+     "gender": null,
+     "rating": null,
+     "votes": null,
+     "similarity": 0.01
+    }
+   ]
+  }
+ },
+ {
+  "name": "drawn 44",
+  "input": "<div class=\"sim_item\"><img src=\"https://evil.example/perfumes/50/50639a-x.jpg\" alt=\" by \"><img src=\"https://media.parfumo.com/perfumes/00/000000_second.jpg\" alt=\"Second by Image\">\n      <span class=\"fill\" data-percentage></span>\n      <p class=\"grey text-xs\"> Nbsp label <span> Extrait </span></p></div>\n<div class=\"sim_items\"><span class=\"fill\" data-percentage=\"33.335\"></span><div class=\"text-xs\"> Labelled Name <span>Eau de Parfum</span> </div></div>",
+  "output": {
+   "items": []
+  }
+ },
+ {
+  "name": "drawn 45",
+  "input": "<div class=\"sim_item\"><img src=\"https://media.parfumo.com/perfumes/AB/ABCDEF_UPPER.jpg?x\" alt=\"A (b (c)) by D\">\n      <span class=\"fill\" data-percentage=\"\"></span>\n      <p class=\"grey text-xs\"> Nbsp label <span> Extrait </span></p></div>\n<div class=\"sim_items\"><img alt=\"Spaces (Eau de Parfum)   by G\"><span class=\"fill\" data-percentage=\"50 %\"></span><div class=\"text-xs\"><span>Only A Variant</span></div></div>",
+  "output": {
+   "items": [
+    {
+     "path": null,
+     "mediaKey": "abcdef",
+     "image": "perfumes/AB/ABCDEF_UPPER.jpg",
+     "name": "Nbsp label",
+     "brand": "D",
+     "variant": "Extrait",
+     "year": null,
+     "gender": null,
+     "rating": null,
+     "votes": null
+    }
+   ]
+  }
+ },
+ {
+  "name": "drawn 46",
+  "input": "<div class=\"sim_items\"><img alt=\"(Only brackets) by H\"><span data-percentage=\"7\"></span><span data-percentage=\"70\"></span></div>\n<div class=\"sim_items\"><img src=\"https://media.parfumo.com/perfumes/66/66dd48_aventus-creed_1200.jpg\" alt=\"Aventus by   \"><span class=\"fill\" data-percentage></span><div class=\"text-xs\">Two spans <span>Eau de</span><span> Parfum</span></div></div>",
+  "output": {
+   "items": []
+  }
+ },
+ {
+  "name": "drawn 47",
+  "input": "<a class=\"sim_item small\" href=\"#\"><img src=\"https://media.parfumo.com/perfumes/66/66dd48_aventus-creed_1200.jpg\" alt=\"Many (a) words (b) after by I\"><span data-percentage=\"7\"></span><span data-percentage=\"70\"></span><div class=\"text-xs\"> Labelled Name <span>Eau de Parfum</span> </div></a>\n<div class=\"sim_items\"><img src=\"https://media.parfumo.com/nopic.png\" alt=\"Aventus (2010) by Creed\"><img src=\"https://media.parfumo.com/perfumes/00/000000_second.jpg\" alt=\"Second by Image\"><span class=\"fill\" data-percentage></span><div class=\"text-xs\">Nested <span>outer <span>inner</span></span></div></div>",
+  "output": {
+   "items": [
+    {
+     "path": null,
+     "mediaKey": "66dd48",
+     "image": "perfumes/66/66dd48_aventus-creed_1200.jpg",
+     "name": "Labelled Name",
+     "brand": "I",
+     "variant": "Eau de Parfum",
+     "year": null,
+     "gender": null,
+     "rating": null,
+     "votes": null,
+     "similarity": 0.07
+    }
+   ]
+  }
+ },
+ {
+  "name": "drawn 48",
+  "input": "<div class=\"sim_item\"><div class=\"text-xs\">Two spans <span>Eau de</span><span> Parfum</span></div><span class=\"fill\" data-percentage=\"1.2.3\"></span><img src=\"https://evil.example/perfumes/50/50639a-x.jpg\" alt=\"A (x) (y) by B\"><img src=\"https://media.parfumo.com/perfumes/00/000000_second.jpg\" alt=\"Second by Image\"></div>",
+  "output": {
+   "items": [
+    {
+     "path": null,
+     "mediaKey": "50639a",
+     "image": null,
+     "name": "Two spans",
+     "brand": "B",
+     "variant": "Eau de Parfum",
+     "year": null,
+     "gender": null,
+     "rating": null,
+     "votes": null,
+     "similarity": 0.01
+    }
+   ]
+  }
+ },
+ {
+  "name": "drawn 49",
+  "input": "<div class=\"sim_item\"><div class=\"text-xs\"> Labelled Name <span>Eau de Parfum</span> </div><span class=\"fill\" data-percentage=\"50 %\"></span><img src=\"\" alt=\"by\"></div>",
+  "output": {
+   "items": []
+  }
+ },
+ {
+  "name": "drawn 50",
+  "input": "<div class=\"sim_items\"><img src=\"https://media.parfumo.com/perfumes/66/66dd48_aventus-creed_1200.jpg\" alt=\"Close) bracket by F\"><span class=\"fill\" data-percentage=\"0.49\"></span><div class=\"text-xs\"></div></div>\n<div class=\"sim_item\"><div class=\"text-xs\"><span>Only A Variant</span></div><span class=\"fill\" data-percentage=\"0\"></span><a><img src=\"https://media.parfumo.com/perfumes/f7/f7f71f-club-de-nuit-intense-man-eau-de-toilette-armaf_1200.jpg?width=120\"></a></div>\n<div class=\"sim_items\"><img src=\"https://media.parfumo.com/perfumes/f7/f7f71f-club-de-nuit-intense-man-eau-de-toilette-armaf_1200.jpg?width=120\" alt=\"Aventus by \"><img src=\"https://media.parfumo.com/perfumes/00/000000_second.jpg\" alt=\"Second by Image\"><span class=\"fill\" data-percentage=\"abc\"></span><div class=\"text-xs\"><span>Only A Variant</span></div></div>",
+  "output": {
+   "items": []
+  }
+ },
+ {
+  "name": "drawn 51",
+  "input": "<div class=\"sim_item\"><img src=\"https://evil.example/perfumes/50/50639a-x.jpg\" alt=\"Close) bracket by F\">\n      <span class=\"fill\" data-percentage=\"81.5\"></span>\n      <div class=\"text-xss\">Not the class <span>x</span></div></div>\n<div class=\"sim_item\"><img src=\"https://media.parfumo.com/perfumes/66/66dd48_aventus-creed_1200.jpg\" alt=\"No house at all\">\n      <span class=\"fill\" data-percentage=\"12,5\"></span>\n      <div class=\"text-xss\">Not the class <span>x</span></div></div>\n<div class=\"sim_item\"><img src=\"https://media.parfumo.com/perfumes/f7/f7f71f-club-de-nuit-intense-man-eau-de-toilette-armaf_1200.jpg?width=120\" alt=\" by Creed\">\n      <span class=\"fill\" data-percentage=\"abc\"></span>\n      </div>",
+  "output": {
+   "items": [
+    {
+     "path": null,
+     "mediaKey": "50639a",
+     "image": null,
+     "name": "Close) bracket",
+     "brand": "F",
+     "variant": null,
+     "year": null,
+     "gender": null,
+     "rating": null,
+     "votes": null,
+     "similarity": 0.82
+    }
+   ]
+  }
+ },
+ {
+  "name": "drawn 52",
+  "input": "<div class=\"sim_item\"><div class=\"text-xs\">Aventus</div><span class=\"fill\" data-percentage=\"\"></span><a><img src=\"https://media.parfumo.com/perfumes/66/66dd48_aventus-creed_1200.jpg\" alt=\"Many (a) words (b) after by I\"></a></div>",
+  "output": {
+   "items": [
+    {
+     "path": null,
+     "mediaKey": "66dd48",
+     "image": "perfumes/66/66dd48_aventus-creed_1200.jpg",
+     "name": "Aventus",
+     "brand": "I",
+     "variant": null,
+     "year": null,
+     "gender": null,
+     "rating": null,
+     "votes": null
+    }
+   ]
+  }
+ },
+ {
+  "name": "drawn 53",
+  "input": "<div class=\"sim_item\"><img src=\"https://evil.example/perfumes/50/50639a-x.jpg\" alt=\"Aventus by   \"><img src=\"https://media.parfumo.com/perfumes/00/000000_second.jpg\" alt=\"Second by Image\">\n      <span class=\"fill\" data-percentage=\".4\"></span>\n      <div class=\"text-xs\">Nested <span>outer <span>inner</span></span></div></div>\n<div class=\"sim_item\"><div class=\"text-xss\">Not the class <span>x</span></div><span class=\"fill\" data-percentage=\"81.5\"></span><img src=\"https://media.parfumo.com/nopic.png\" alt=\"Open (bracket by E\"></div>",
+  "output": {
+   "items": [
+    {
+     "path": null,
+     "mediaKey": null,
+     "image": "nopic.png",
+     "name": "Open (bracket",
+     "brand": "E",
+     "variant": null,
+     "year": null,
+     "gender": null,
+     "rating": null,
+     "votes": null,
+     "similarity": 0.82
+    }
+   ]
+  }
+ },
+ {
+  "name": "drawn 54",
+  "input": "<a class=\"sim_item small\" href=\"#\"><img alt=\"Aventus By Creed\"><span class=\"fill\" data-percentage=\"0.5\"></span><div class=\"text-xs\">Aventus</div></a>\n<a class=\"sim_item small\" href=\"#\"><img src=\"https://evil.example/perfumes/50/50639a-x.jpg\" alt=\"Tab\tby\tHouse\"><span class=\"fill\" data-percentage=\"2.5\"></span><div class=\"text-xs\"></div></a>",
+  "output": {
+   "items": []
+  }
+ },
+ {
+  "name": "drawn 55",
+  "input": "<div class=\"sim_item\">\n      <span class=\"fill\" data-percentage=\"0.5\"></span>\n      <div class=\"text-xs\">Nested <span>outer <span>inner</span></span></div></div>\n<div class=\"sim_item\"><div class=\"text-xs\"></div><span class=\"fill\" data-percentage=\"12,5\"></span><img src=\"\" alt=\"\"></div>\n<div class=\"sim_item\">\n      <span data-percentage=\"7\"></span><span data-percentage=\"70\"></span>\n      <div class=\"text-xs\"><b>Bold</b> label <span>   </span></div></div>",
+  "output": {
+   "items": []
+  }
+ },
+ {
+  "name": "drawn 56",
+  "input": "<div class=\"sim_item\"><div class=\"text-xss\">Not the class <span>x</span></div><span class=\"fill\" data-percentage=\"0\"></span><img src=\"\" alt=\"Aventus by Creed\"><img src=\"https://media.parfumo.com/perfumes/00/000000_second.jpg\" alt=\"Second by Image\"></div>\n<div class=\"sim_items\"><p class=\"grey text-xs\"> Nbsp label <span> Extrait </span></p></div>\n<div class=\"sim_item\"><img src=\"https://media.parfumo.com/perfumes/AB/ABCDEF_UPPER.jpg?x\" alt=\"Aventus by   \">\n      <span data-percentage=\"7\"></span><span data-percentage=\"70\"></span>\n      <div class=\"text-xs\"> Labelled Name <span>Eau de Parfum</span> </div></div>",
+  "output": {
+   "items": [
+    {
+     "path": null,
+     "mediaKey": null,
+     "image": null,
+     "name": "Aventus",
+     "brand": "Creed",
+     "variant": null,
+     "year": null,
+     "gender": null,
+     "rating": null,
+     "votes": null,
+     "similarity": 0
+    }
+   ]
+  }
+ },
+ {
+  "name": "drawn 57",
+  "input": "<div class=\"sim_item\"><img src=\"https://evil.example/perfumes/50/50639a-x.jpg\" alt=\"Aventus by   \">\n      <span class=\"fill\" data-percentage=\"1e2\"></span>\n      <div class=\"text-xs\"></div></div>",
+  "output": {
+   "items": []
+  }
+ },
+ {
+  "name": "drawn 58",
+  "input": "<div class=\"sim_item\"><img src=\"https://media.parfumo.com/perfumes/f7/f7f71f-club-de-nuit-intense-man-eau-de-toilette-armaf_1200.jpg?width=120\" alt=\"Brackets (in the house) by J (K)\">\n      <span class=\"fill\" data-percentage=\"-5\"></span>\n      <div class=\"text-xs\">Nested <span>outer <span>inner</span></span></div></div>\n<a class=\"sim_item small\" href=\"#\"><span class=\"fill\" data-percentage=\"9999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999\"></span><div><span class=\"text-xs\">The label is a span <span>inside</span></span></div></a>\n<div class=\"sim_item\">\n      <span class=\"fill\" data-percentage=\"33.335\"></span>\n      <div class=\"text-xs\">Nested <span>outer <span>inner</span></span></div></div>",
+  "output": {
+   "items": [
+    {
+     "path": null,
+     "mediaKey": "f7f71f",
+     "image": "perfumes/f7/f7f71f-club-de-nuit-intense-man-eau-de-toilette-armaf_1200.jpg",
+     "name": "Nested",
+     "brand": "J (K)",
+     "variant": "outer innerinner",
+     "year": null,
+     "gender": null,
+     "rating": null,
+     "votes": null,
+     "similarity": 0.05
+    }
+   ]
+  }
+ },
+ {
+  "name": "drawn 59",
+  "input": "<div class=\"sim_item\"><img alt=\"No house at all\">\n      <span class=\"fill\" data-percentage=\"-5\"></span>\n      <div class=\"text-xs\"></div></div>",
+  "output": {
+   "items": []
+  }
+ },
+ {
+  "name": "drawn 60",
+  "input": "<div class=\"sim_item\">\n      <span class=\"fill\" data-percentage=\"-5\"></span>\n      <div class=\"text-xs\"><b>Bold</b> label <span>   </span></div></div>\n<div class=\"sim_item\"><a><img alt=\"Spaces (Eau de Parfum)   by G\"></a>\n      <span class=\"fill\" data-percentage=\"33.335\"></span>\n      <div class=\"text-xs\">Nested <span>outer <span>inner</span></span></div></div>\n<div class=\"sim_item\">\n      <span class=\"fill\" data-percentage=\"50 %\"></span>\n      <div class=\"text-xs\">Nested <span>outer <span>inner</span></span></div></div>",
+  "output": {
+   "items": [
+    {
+     "path": null,
+     "mediaKey": null,
+     "image": null,
+     "name": "Nested",
+     "brand": "G",
+     "variant": "outer innerinner",
+     "year": null,
+     "gender": null,
+     "rating": null,
+     "votes": null,
+     "similarity": 0.33
+    }
+   ]
+  }
+ },
+ {
+  "name": "drawn 61",
+  "input": "<div class=\"sim_item\"><div class=\"text-xs\">Two spans <span>Eau de</span><span> Parfum</span></div><span class=\"fill\" data-percentage=\"50 %\"></span><img src=\"https://media.parfumo.com/perfumes/66/66dd48_aventus-creed_1200.jpg\" alt=\"(Only brackets) by H\"></div>",
+  "output": {
+   "items": [
+    {
+     "path": null,
+     "mediaKey": "66dd48",
+     "image": "perfumes/66/66dd48_aventus-creed_1200.jpg",
+     "name": "Two spans",
+     "brand": "H",
+     "variant": "Eau de Parfum",
+     "year": null,
+     "gender": null,
+     "rating": null,
+     "votes": null,
+     "similarity": 0.5
+    }
+   ]
+  }
+ },
+ {
+  "name": "drawn 62",
+  "input": "<div class=\"sim_items\"><img src=\"https://media.parfumo.com/perfumes/AB/ABCDEF_UPPER.jpg?x\" alt=\"\"><span data-percentage=\"7\"></span><span data-percentage=\"70\"></span><div class=\"text-xs\">Nested <span>outer <span>inner</span></span></div></div>\n<div class=\"sim_items\"><img src=\"https://media.parfumo.com/nopic.png\" alt=\"Close) bracket by F\"><span class=\"fill\" data-percent=\"81\"></span><div class=\"text-xs\"> Labelled Name <span>Eau de Parfum</span> </div></div>",
+  "output": {
+   "items": []
+  }
+ },
+ {
+  "name": "drawn 63",
+  "input": "<div class=\"sim_item\"><img src=\"https://media.parfumo.com/perfumes/66/66dd48_aventus-creed_1200.jpg\" alt=\"by\"><img src=\"https://media.parfumo.com/perfumes/00/000000_second.jpg\" alt=\"Second by Image\">\n      <span class=\"fill\" data-percentage=\".4\"></span>\n      <div><span class=\"text-xs\">The label is a span <span>inside</span></span></div></div>\n<a class=\"sim_item small\" href=\"#\"><img src=\"https://evil.example/perfumes/50/50639a-x.jpg\" alt=\"Aventus by Creed\"><img src=\"https://media.parfumo.com/perfumes/00/000000_second.jpg\" alt=\"Second by Image\"><span class=\"fill\" data-percentage=\"0.49\"></span><div class=\"text-xs\">Two spans <span>Eau de</span><span> Parfum</span></div></a>",
+  "output": {
+   "items": []
+  }
+ },
+ {
+  "name": "drawn 64",
+  "input": "<div class=\"sim_item\"><a><img src=\"https://media.parfumo.com/perfumes/AB/ABCDEF_UPPER.jpg?x\" alt=\"Aventus by \"></a></div>",
+  "output": {
+   "items": []
+  }
+ },
+ {
+  "name": "drawn 65",
+  "input": "<div class=\"sim_items\"><img src=\"https://media.parfumo.com/perfumes/f7/f7f71f-club-de-nuit-intense-man-eau-de-toilette-armaf_1200.jpg?width=120\" alt=\"Aventus by Creed\"><div><span class=\"text-xs\">The label is a span <span>inside</span></span></div></div>",
+  "output": {
+   "items": []
+  }
+ },
+ {
+  "name": "drawn 66",
+  "input": "<div class=\"sim_items\"><img src=\"https://media.parfumo.com/nopic.png\" alt=\" by \"><span class=\"fill\" data-percentage=\"33.335\"></span><div class=\"text-xs grey mt-0-5\">Club de Nuit Intense Man <span class=\"text-2xs\">Eau de Toilette</span></div></div>",
+  "output": {
+   "items": []
+  }
+ },
+ {
+  "name": "drawn 67",
+  "input": "<div class=\"sim_items\"><img src=\"https://media.parfumo.com/perfumes/f7/f7f71f-club-de-nuit-intense-man-eau-de-toilette-armaf_1200.jpg?width=120\" alt=\"by\"><img src=\"https://media.parfumo.com/perfumes/00/000000_second.jpg\" alt=\"Second by Image\"><span class=\"fill\" data-percentage></span><p class=\"grey text-xs\"> Nbsp label <span> Extrait </span></p></div>",
+  "output": {
+   "items": []
+  }
+ },
+ {
+  "name": "drawn 68",
+  "input": "<div class=\"sim_item\">\n      <span class=\"fill\" data-percentage=\"abc\"></span>\n      <div class=\"text-xs\">Aventus</div></div>",
+  "output": {
+   "items": []
+  }
+ },
+ {
+  "name": "drawn 69",
+  "input": "<div class=\"sim_items\"><img src=\"\" alt=\"Brackets (in the house) by J (K)\"><img src=\"https://media.parfumo.com/perfumes/00/000000_second.jpg\" alt=\"Second by Image\"><span class=\"fill\" data-percentage=\"-5\"></span><div class=\"text-xs\"> Labelled Name <span>Eau de Parfum</span> </div></div>\n<a class=\"sim_item small\" href=\"#\"><img alt=\"A (x) (y) by B\"><img src=\"https://media.parfumo.com/perfumes/00/000000_second.jpg\" alt=\"Second by Image\"><span class=\"fill\" data-percentage=\"1e2\"></span><div class=\"text-xs\"><span>Only A Variant</span></div></a>\n<div class=\"sim_item\"><div class=\"text-xs\">First <span>one</span></div><div class=\"text-xs\">Second <span>two</span></div><span data-percentage=\"7\"></span><span data-percentage=\"70\"></span><img src=\"https://media.parfumo.com/perfumes/f7/f7f71f-club-de-nuit-intense-man-eau-de-toilette-armaf_1200.jpg?width=120\" alt=\"A (b (c)) by D\"></div>",
+  "output": {
+   "items": [
+    {
+     "path": null,
+     "mediaKey": null,
+     "image": null,
+     "name": "A (x)",
+     "brand": "B",
+     "variant": "Only A Variant",
+     "year": null,
+     "gender": null,
+     "rating": null,
+     "votes": null,
+     "similarity": 0.12
+    },
+    {
+     "path": null,
+     "mediaKey": "f7f71f",
+     "image": "perfumes/f7/f7f71f-club-de-nuit-intense-man-eau-de-toilette-armaf_1200.jpg",
+     "name": "First",
+     "brand": "D",
+     "variant": "onetwo",
+     "year": null,
+     "gender": null,
+     "rating": null,
+     "votes": null,
+     "similarity": 0.07
+    }
+   ]
+  }
+ },
+ {
+  "name": "drawn 70",
+  "input": "<div class=\"sim_item\"><img src=\"https://media.parfumo.com/perfumes/f7/f7f71f-club-de-nuit-intense-man-eau-de-toilette-armaf_1200.jpg?width=120\" alt=\"Line\n(break)\n by House\">\n      <span class=\"fill\" data-percentage=\"99.5\"></span>\n      <div class=\"text-xs\">First <span>one</span></div><div class=\"text-xs\">Second <span>two</span></div></div>",
+  "output": {
+   "items": [
+    {
+     "path": null,
+     "mediaKey": "f7f71f",
+     "image": "perfumes/f7/f7f71f-club-de-nuit-intense-man-eau-de-toilette-armaf_1200.jpg",
+     "name": "First",
+     "brand": "House",
+     "variant": "onetwo",
+     "year": null,
+     "gender": null,
+     "rating": null,
+     "votes": null,
+     "similarity": 1
+    }
+   ]
+  }
+ },
+ {
+  "name": "drawn 71",
+  "input": "<div class=\"sim_item\"><a><img src=\"https://media.parfumo.com/perfumes/AB/ABCDEF_UPPER.jpg?x\" alt=\"Aventus by Creed\"></a>\n      <span class=\"fill\" data-percentage=\"\"></span>\n      <div class=\"text-xs\"></div></div>\n<div class=\"sim_item\"><span class=\"fill\" data-percentage=\"-5\"></span><img src=\"https://media.parfumo.com/perfumes/AB/ABCDEF_UPPER.jpg?x\" alt=\"Trailing (x)  by Nbsp\"></div>\n<div class=\"sim_item\"><div class=\"text-xs\">First <span>one</span></div><div class=\"text-xs\">Second <span>two</span></div><span class=\"fill\" data-percentage=\"0\"></span><img src=\"https://media.parfumo.com/perfumes/AB/ABCDEF_UPPER.jpg?x\" alt=\"Stand by Me by Hermès\"></div>",
+  "output": {
+   "items": [
+    {
+     "path": null,
+     "mediaKey": "abcdef",
+     "image": "perfumes/AB/ABCDEF_UPPER.jpg",
+     "name": "Aventus",
+     "brand": "Creed",
+     "variant": null,
+     "year": null,
+     "gender": null,
+     "rating": null,
+     "votes": null
+    },
+    {
+     "path": null,
+     "mediaKey": "abcdef",
+     "image": "perfumes/AB/ABCDEF_UPPER.jpg",
+     "name": "Trailing",
+     "brand": "Nbsp",
+     "variant": null,
+     "year": null,
+     "gender": null,
+     "rating": null,
+     "votes": null,
+     "similarity": 0.05
+    },
+    {
+     "path": null,
+     "mediaKey": "abcdef",
+     "image": "perfumes/AB/ABCDEF_UPPER.jpg",
+     "name": "First",
+     "brand": "Hermès",
+     "variant": "onetwo",
+     "year": null,
+     "gender": null,
+     "rating": null,
+     "votes": null,
+     "similarity": 0
+    }
+   ]
+  }
+ },
+ {
+  "name": "drawn 72",
+  "input": "<a class=\"sim_item small\" href=\"#\"><span class=\"fill\" data-percentage=\"9999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999\"></span><div class=\"text-xs\">Aventus</div></a>",
+  "output": {
+   "items": []
+  }
+ },
+ {
+  "name": "drawn 73",
+  "input": "<a class=\"sim_item small\" href=\"#\"><span class=\"fill\" data-percentage=\".4\"></span><div class=\"text-xs\">Aventus</div></a>\n<div class=\"sim_item\"><img src=\"\" alt=\"Aventus by Creed\"><img src=\"https://media.parfumo.com/perfumes/00/000000_second.jpg\" alt=\"Second by Image\">\n      <span class=\"fill\" data-percentage=\"81.1\"></span>\n      <div class=\"text-xs\">First <span>one</span></div><div class=\"text-xs\">Second <span>two</span></div></div>",
+  "output": {
+   "items": [
+    {
+     "path": null,
+     "mediaKey": null,
+     "image": null,
+     "name": "First",
+     "brand": "Creed",
+     "variant": "onetwo",
+     "year": null,
+     "gender": null,
+     "rating": null,
+     "votes": null,
+     "similarity": 0.81
+    }
+   ]
+  }
+ },
+ {
+  "name": "drawn 74",
+  "input": "<div class=\"sim_item\">\n      <span class=\"fill\" data-percentage=\"1e2\"></span>\n      <div class=\"text-xs\">First <span>one</span></div><div class=\"text-xs\">Second <span>two</span></div></div>",
+  "output": {
+   "items": []
+  }
+ },
+ {
+  "name": "drawn 75",
+  "input": "<div class=\"sim_item\"><div class=\"text-xss\">Not the class <span>x</span></div><span class=\"fill\" data-percentage=\"-5\"></span><img src=\"\" alt=\"Line\n(break)\n by House\"><img src=\"https://media.parfumo.com/perfumes/00/000000_second.jpg\" alt=\"Second by Image\"></div>\n<div class=\"sim_item\"><img alt=\"Aventus By Creed\">\n      <span class=\"fill\" data-percentage=\"\"></span>\n      <div class=\"text-xss\">Not the class <span>x</span></div></div>\n<a class=\"sim_item small\" href=\"#\"><img src=\"https://media.parfumo.com/nopic.png\" alt=\"Close) bracket by F\"><span class=\"fill\" data-percentage=\"2.5\"></span><p class=\"grey text-xs\"> Nbsp label <span> Extrait </span></p></a>",
+  "output": {
+   "items": [
+    {
+     "path": null,
+     "mediaKey": null,
+     "image": null,
+     "name": "Line",
+     "brand": "House",
+     "variant": null,
+     "year": null,
+     "gender": null,
+     "rating": null,
+     "votes": null,
+     "similarity": 0.05
+    },
+    {
+     "path": null,
+     "mediaKey": null,
+     "image": "nopic.png",
+     "name": "Nbsp label",
+     "brand": "F",
+     "variant": "Extrait",
+     "year": null,
+     "gender": null,
+     "rating": null,
+     "votes": null,
+     "similarity": 0.03
+    }
+   ]
+  }
+ },
+ {
+  "name": "drawn 76",
+  "input": "<a class=\"sim_item small\" href=\"#\"><img src=\"https://media.parfumo.com/nopic.png\" alt=\"Aventus by \"><span class=\"fill\" data-percentage=\"9999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999\"></span></a>\n<div class=\"sim_item\"><img alt=\"Spaces (Eau de Parfum)   by G\">\n      <span class=\"fill\" data-percentage=\"33.335\"></span>\n      </div>\n<div class=\"sim_item\"><a><img src=\"https://media.parfumo.com/perfumes/AB/ABCDEF_UPPER.jpg?x\" alt=\"Many (a) words (b) after by I\"></a>\n      <span class=\"fill\" data-percentage=\"12,5\"></span>\n      <div class=\"text-xs\">First <span>one</span></div><div class=\"text-xs\">Second <span>two</span></div></div>",
+  "output": {
+   "items": [
+    {
+     "path": null,
+     "mediaKey": null,
+     "image": null,
+     "name": "Spaces",
+     "brand": "G",
+     "variant": null,
+     "year": null,
+     "gender": null,
+     "rating": null,
+     "votes": null,
+     "similarity": 0.33
+    },
+    {
+     "path": null,
+     "mediaKey": "abcdef",
+     "image": "perfumes/AB/ABCDEF_UPPER.jpg",
+     "name": "First",
+     "brand": "I",
+     "variant": "onetwo",
+     "year": null,
+     "gender": null,
+     "rating": null,
+     "votes": null,
+     "similarity": 1.25
+    }
+   ]
+  }
+ },
+ {
+  "name": "drawn 77",
+  "input": "<div class=\"sim_item\"><div><span class=\"text-xs\">The label is a span <span>inside</span></span></div><span class=\"fill\" data-percentage=\"abc\"></span></div>\n<a class=\"sim_item small\" href=\"#\"><img src=\"https://media.parfumo.com/perfumes/AB/ABCDEF_UPPER.jpg?x\" alt=\" by Creed\"><img src=\"https://media.parfumo.com/perfumes/00/000000_second.jpg\" alt=\"Second by Image\"><span class=\"fill\" data-percentage=\"0\"></span></a>\n<div class=\"sim_item\"><img src=\"https://evil.example/perfumes/50/50639a-x.jpg\" alt=\"Open (bracket by E\">\n      <span class=\"fill\" data-percentage=\"\"></span>\n      <div class=\"text-xs\">Nested <span>outer <span>inner</span></span></div></div>",
+  "output": {
+   "items": [
+    {
+     "path": null,
+     "mediaKey": "50639a",
+     "image": null,
+     "name": "Nested",
+     "brand": "E",
+     "variant": "outer innerinner",
+     "year": null,
+     "gender": null,
+     "rating": null,
+     "votes": null
+    }
+   ]
+  }
+ },
+ {
+  "name": "drawn 78",
+  "input": "<div class=\"sim_item\"><img src=\"https://media.parfumo.com/perfumes/AB/ABCDEF_UPPER.jpg?x\" alt=\"Many (a) words (b) after by I\">\n      <span class=\"fill\" data-percentage=\"abc\"></span>\n      <p class=\"grey text-xs\"> Nbsp label <span> Extrait </span></p></div>",
+  "output": {
+   "items": [
+    {
+     "path": null,
+     "mediaKey": "abcdef",
+     "image": "perfumes/AB/ABCDEF_UPPER.jpg",
+     "name": "Nbsp label",
+     "brand": "I",
+     "variant": "Extrait",
+     "year": null,
+     "gender": null,
+     "rating": null,
+     "votes": null
+    }
+   ]
+  }
+ },
+ {
+  "name": "drawn 79",
+  "input": "<div class=\"sim_item\"><img src=\"\" alt=\"Aventus By Creed\">\n      <span class=\"fill\" data-percentage=\"81.5\"></span>\n      <div class=\"text-xs\"><span>Only A Variant</span></div></div>",
+  "output": {
+   "items": []
+  }
+ },
+ {
+  "name": "drawn 80",
+  "input": "<div class=\"sim_item\"><a><img alt=\"Many (a) words (b) after by I\"></a>\n      <span class=\"fill\" data-percent=\"81\"></span>\n      <div class=\"text-xs\">Aventus</div></div>",
+  "output": {
+   "items": [
+    {
+     "path": null,
+     "mediaKey": null,
+     "image": null,
+     "name": "Aventus",
+     "brand": "I",
+     "variant": null,
+     "year": null,
+     "gender": null,
+     "rating": null,
+     "votes": null
+    }
+   ]
+  }
+ },
+ {
+  "name": "drawn 81",
+  "input": "<a class=\"sim_item small\" href=\"#\"><img src=\"https://media.parfumo.com/perfumes/f7/f7f71f-club-de-nuit-intense-man-eau-de-toilette-armaf_1200.jpg?width=120\" alt=\"Aventus (2010) by Creed\"><img src=\"https://media.parfumo.com/perfumes/00/000000_second.jpg\" alt=\"Second by Image\"><span class=\"fill\" data-percentage=\"50 %\"></span><div class=\"text-xs\">Nested <span>outer <span>inner</span></span></div></a>\n<div class=\"sim_item\"><img src=\"https://evil.example/perfumes/50/50639a-x.jpg\" alt=\"Open (bracket by E\"><img src=\"https://media.parfumo.com/perfumes/00/000000_second.jpg\" alt=\"Second by Image\">\n      <span class=\"fill\" data-percentage=\"100\"></span>\n      <div><span class=\"text-xs\">The label is a span <span>inside</span></span></div></div>\n<div class=\"sim_item\"><img src=\"https://media.parfumo.com/perfumes/AB/ABCDEF_UPPER.jpg?x\" alt=\"A (x) (y) by B\">\n      <span class=\"fill\" data-percentage=\"0.49\"></span>\n      <div class=\"text-xss\">Not the class <span>x</span></div></div>",
+  "output": {
+   "items": [
+    {
+     "path": null,
+     "mediaKey": "f7f71f",
+     "image": "perfumes/f7/f7f71f-club-de-nuit-intense-man-eau-de-toilette-armaf_1200.jpg",
+     "name": "Nested",
+     "brand": "Creed",
+     "variant": "outer innerinner",
+     "year": null,
+     "gender": null,
+     "rating": null,
+     "votes": null,
+     "similarity": 0.5
+    },
+    {
+     "path": null,
+     "mediaKey": "50639a",
+     "image": null,
+     "name": "The label is a span",
+     "brand": "E",
+     "variant": "inside",
+     "year": null,
+     "gender": null,
+     "rating": null,
+     "votes": null,
+     "similarity": 1
+    },
+    {
+     "path": null,
+     "mediaKey": "abcdef",
+     "image": "perfumes/AB/ABCDEF_UPPER.jpg",
+     "name": "A (x)",
+     "brand": "B",
+     "variant": null,
+     "year": null,
+     "gender": null,
+     "rating": null,
+     "votes": null,
+     "similarity": 0
+    }
+   ]
+  }
+ },
+ {
+  "name": "drawn 82",
+  "input": "<a class=\"sim_item small\" href=\"#\"><img src=\"\" alt=\"Aventus by Creed\"><span class=\"fill\" data-percentage=\"0.5\"></span><div class=\"text-xs grey mt-0-5\">Club de Nuit Intense Man <span class=\"text-2xs\">Eau de Toilette</span></div></a>\n<a class=\"sim_item small\" href=\"#\"><span class=\"fill\" data-percentage=\"100\"></span><div class=\"text-xs\"></div></a>\n<div class=\"sim_item\"><img src=\"\" alt=\"Close) bracket by F\">\n      <span class=\"fill\" data-percentage=\"0.49\"></span>\n      <div class=\"text-xs\">Aventus</div></div>",
+  "output": {
+   "items": [
+    {
+     "path": null,
+     "mediaKey": null,
+     "image": null,
+     "name": "Club de Nuit Intense Man",
+     "brand": "Creed",
+     "variant": "Eau de Toilette",
+     "year": null,
+     "gender": null,
+     "rating": null,
+     "votes": null,
+     "similarity": 0.01
+    },
+    {
+     "path": null,
+     "mediaKey": null,
+     "image": null,
+     "name": "Aventus",
+     "brand": "F",
+     "variant": null,
+     "year": null,
+     "gender": null,
+     "rating": null,
+     "votes": null,
+     "similarity": 0
+    }
+   ]
+  }
+ },
+ {
+  "name": "drawn 83",
+  "input": "<div class=\"sim_item\"><a><img src=\"https://media.parfumo.com/perfumes/f7/f7f71f-club-de-nuit-intense-man-eau-de-toilette-armaf_1200.jpg?width=120\" alt=\"Trailing (x)  by Nbsp\"></a>\n      <span class=\"fill\" data-percentage=\"2.5\"></span>\n      <div class=\"text-xs\">Aventus</div></div>",
+  "output": {
+   "items": [
+    {
+     "path": null,
+     "mediaKey": "f7f71f",
+     "image": "perfumes/f7/f7f71f-club-de-nuit-intense-man-eau-de-toilette-armaf_1200.jpg",
+     "name": "Aventus",
+     "brand": "Nbsp",
+     "variant": null,
+     "year": null,
+     "gender": null,
+     "rating": null,
+     "votes": null,
+     "similarity": 0.03
+    }
+   ]
+  }
+ },
+ {
+  "name": "drawn 84",
+  "input": "<div class=\"sim_item\"><div class=\"text-xs\">Nested <span>outer <span>inner</span></span></div><span class=\"fill\" data-percentage=\"100\"></span><a><img src=\"\" alt=\"Aventus by Creed\"></a></div>\n<div class=\"sim_item\"><img src=\"https://media.parfumo.com/perfumes/AB/ABCDEF_UPPER.jpg?x\" alt=\"Close) bracket by F\">\n      <span class=\"fill\" data-percentage=\"81.5\"></span>\n      <div class=\"text-xs\"><b>Bold</b> label <span>   </span></div></div>",
+  "output": {
+   "items": [
+    {
+     "path": null,
+     "mediaKey": null,
+     "image": null,
+     "name": "Nested",
+     "brand": "Creed",
+     "variant": "outer innerinner",
+     "year": null,
+     "gender": null,
+     "rating": null,
+     "votes": null,
+     "similarity": 1
+    },
+    {
+     "path": null,
+     "mediaKey": "abcdef",
+     "image": "perfumes/AB/ABCDEF_UPPER.jpg",
+     "name": "Bold label",
+     "brand": "F",
+     "variant": null,
+     "year": null,
+     "gender": null,
+     "rating": null,
+     "votes": null,
+     "similarity": 0.82
+    }
+   ]
+  }
+ },
+ {
+  "name": "drawn 85",
+  "input": "<div class=\"sim_items\"><a><img src=\"https://media.parfumo.com/perfumes/AB/ABCDEF_UPPER.jpg?x\" alt=\"A (x) (y) by B\"></a><span class=\"fill\" data-percentage=\"\"></span><div class=\"text-xs\">Aventus</div></div>\n<div class=\"sim_item\">\n      <span class=\"fill\" data-percentage=\"1.2.3\"></span>\n      <div class=\"text-xs\"><span>Only A Variant</span></div></div>",
+  "output": {
+   "items": []
+  }
+ },
+ {
+  "name": "drawn 86",
+  "input": "<div class=\"sim_item\"><img src=\"https://media.parfumo.com/perfumes/AB/ABCDEF_UPPER.jpg?x\" alt=\"Trailing (x)  by Nbsp\">\n      <span class=\"fill\" data-percentage=\"2.5\"></span>\n      </div>",
+  "output": {
+   "items": [
+    {
+     "path": null,
+     "mediaKey": "abcdef",
+     "image": "perfumes/AB/ABCDEF_UPPER.jpg",
+     "name": "Trailing",
+     "brand": "Nbsp",
+     "variant": null,
+     "year": null,
+     "gender": null,
+     "rating": null,
+     "votes": null,
+     "similarity": 0.03
+    }
+   ]
+  }
+ },
+ {
+  "name": "drawn 87",
+  "input": "<div class=\"sim_item\"><img src=\"\" alt=\"A (x) (y) by B\">\n      <span class=\"fill\" data-percentage=\"81.5\"></span>\n      <div class=\"text-xs\">Two spans <span>Eau de</span><span> Parfum</span></div></div>\n<div class=\"sim_item\"><img src=\"https://media.parfumo.com/perfumes/66/66dd48_aventus-creed_1200.jpg\" alt=\"Club de Nuit Intense Man (Eau de Toilette) by Armaf\">\n      <span class=\"fill\" data-percentage=\"81.5\"></span>\n      <div class=\"text-xs\">Aventus</div></div>\n<div class=\"sim_item\"><div class=\"text-xs\"><span>Only A Variant</span></div><img src=\"https://evil.example/perfumes/50/50639a-x.jpg\" alt=\"Émoji 🧴 (Extrait) by Maison Tahité\"></div>",
+  "output": {
+   "items": [
+    {
+     "path": null,
+     "mediaKey": null,
+     "image": null,
+     "name": "Two spans",
+     "brand": "B",
+     "variant": "Eau de Parfum",
+     "year": null,
+     "gender": null,
+     "rating": null,
+     "votes": null,
+     "similarity": 0.82
+    },
+    {
+     "path": null,
+     "mediaKey": "66dd48",
+     "image": "perfumes/66/66dd48_aventus-creed_1200.jpg",
+     "name": "Aventus",
+     "brand": "Armaf",
+     "variant": null,
+     "year": null,
+     "gender": null,
+     "rating": null,
+     "votes": null,
+     "similarity": 0.82
+    },
+    {
+     "path": null,
+     "mediaKey": "50639a",
+     "image": null,
+     "name": "Émoji 🧴",
+     "brand": "Maison Tahité",
+     "variant": "Only A Variant",
+     "year": null,
+     "gender": null,
+     "rating": null,
+     "votes": null
+    }
+   ]
+  }
+ },
+ {
+  "name": "drawn 88",
+  "input": "<div class=\"sim_item\"><img src=\"https://media.parfumo.com/perfumes/66/66dd48_aventus-creed_1200.jpg\" alt=\"Close) bracket by F\"><img src=\"https://media.parfumo.com/perfumes/00/000000_second.jpg\" alt=\"Second by Image\">\n      <span class=\"fill\" data-percentage=\"2.5\"></span>\n      <p class=\"grey text-xs\"> Nbsp label <span> Extrait </span></p></div>",
+  "output": {
+   "items": [
+    {
+     "path": null,
+     "mediaKey": "66dd48",
+     "image": "perfumes/66/66dd48_aventus-creed_1200.jpg",
+     "name": "Nbsp label",
+     "brand": "F",
+     "variant": "Extrait",
+     "year": null,
+     "gender": null,
+     "rating": null,
+     "votes": null,
+     "similarity": 0.03
+    }
+   ]
+  }
+ },
+ {
+  "name": "drawn 89",
+  "input": "<div class=\"sim_items\"><span class=\"fill\" data-percentage=\"1e2\"></span><div class=\"text-xs grey mt-0-5\">Club de Nuit Intense Man <span class=\"text-2xs\">Eau de Toilette</span></div></div>\n<div class=\"sim_item\"><a><img src=\"https://media.parfumo.com/perfumes/66/66dd48_aventus-creed_1200.jpg\" alt=\"Aventus by Creed\"></a>\n      <span class=\"fill\" data-percentage=\".4\"></span>\n      <div class=\"text-xs\">Two spans <span>Eau de</span><span> Parfum</span></div></div>\n<div class=\"sim_item\">\n      <span class=\"fill\" data-percentage=\"81.1\"></span>\n      <div class=\"text-xs\"></div></div>",
+  "output": {
+   "items": [
+    {
+     "path": null,
+     "mediaKey": "66dd48",
+     "image": "perfumes/66/66dd48_aventus-creed_1200.jpg",
+     "name": "Two spans",
+     "brand": "Creed",
+     "variant": "Eau de Parfum",
+     "year": null,
+     "gender": null,
+     "rating": null,
+     "votes": null,
+     "similarity": 0
+    }
+   ]
+  }
+ },
+ {
+  "name": "drawn 90",
+  "input": "<div class=\"sim_item\"><a><img src=\"https://evil.example/perfumes/50/50639a-x.jpg\" alt=\"Trailing (x)  by Nbsp\"></a>\n      <span class=\"fill\" data-percentage=\".4\"></span>\n      <div class=\"text-xss\">Not the class <span>x</span></div></div>\n<div class=\"sim_item\"><img src=\"https://media.parfumo.com/perfumes/66/66dd48_aventus-creed_1200.jpg\" alt=\"Spaces (Eau de Parfum)   by G\">\n      <span class=\"fill\" data-percentage></span>\n      <div class=\"text-xs\"></div></div>",
+  "output": {
+   "items": [
+    {
+     "path": null,
+     "mediaKey": "50639a",
+     "image": null,
+     "name": "Trailing",
+     "brand": "Nbsp",
+     "variant": null,
+     "year": null,
+     "gender": null,
+     "rating": null,
+     "votes": null,
+     "similarity": 0
+    },
+    {
+     "path": null,
+     "mediaKey": "66dd48",
+     "image": "perfumes/66/66dd48_aventus-creed_1200.jpg",
+     "name": "Spaces",
+     "brand": "G",
+     "variant": null,
+     "year": null,
+     "gender": null,
+     "rating": null,
+     "votes": null
+    }
+   ]
+  }
+ },
+ {
+  "name": "drawn 91",
+  "input": "<a class=\"sim_item small\" href=\"#\"><img src=\"https://media.parfumo.com/perfumes/AB/ABCDEF_UPPER.jpg?x\" alt=\"Aventus by \"><span class=\"fill\" data-percentage=\"33.335\"></span><div class=\"text-xs\"></div></a>\n<div class=\"sim_item\"><img src=\"https://media.parfumo.com/perfumes/66/66dd48_aventus-creed_1200.jpg\" alt=\"Open (bracket by E\">\n      <span class=\"fill\" data-percentage=\"33.335\"></span>\n      <div class=\"text-xs\"> Labelled Name <span>Eau de Parfum</span> </div></div>",
+  "output": {
+   "items": [
+    {
+     "path": null,
+     "mediaKey": "66dd48",
+     "image": "perfumes/66/66dd48_aventus-creed_1200.jpg",
+     "name": "Labelled Name",
+     "brand": "E",
+     "variant": "Eau de Parfum",
+     "year": null,
+     "gender": null,
+     "rating": null,
+     "votes": null,
+     "similarity": 0.33
+    }
+   ]
+  }
+ },
+ {
+  "name": "drawn 92",
+  "input": "<a class=\"sim_item small\" href=\"#\"><img src=\"https://media.parfumo.com/nopic.png\" alt=\"Aventus (2010) by Creed\"><img src=\"https://media.parfumo.com/perfumes/00/000000_second.jpg\" alt=\"Second by Image\"><span class=\"fill\" data-percentage></span><div class=\"text-xs\">Nested <span>outer <span>inner</span></span></div></a>\n<div class=\"sim_items\"><img src=\"https://media.parfumo.com/perfumes/66/66dd48_aventus-creed_1200.jpg\" alt=\"Aventus (2010) by Creed\"><div class=\"text-xs grey mt-0-5\">Club de Nuit Intense Man <span class=\"text-2xs\">Eau de Toilette</span></div></div>\n<a class=\"sim_item small\" href=\"#\"><img src=\"https://media.parfumo.com/nopic.png\" alt=\"(Only brackets) by H\"><span class=\"fill\" data-percentage=\"50 %\"></span></a>",
+  "output": {
+   "items": [
+    {
+     "path": null,
+     "mediaKey": null,
+     "image": "nopic.png",
+     "name": "Nested",
+     "brand": "Creed",
+     "variant": "outer innerinner",
+     "year": null,
+     "gender": null,
+     "rating": null,
+     "votes": null
+    }
+   ]
+  }
+ },
+ {
+  "name": "drawn 93",
+  "input": "<div class=\"sim_items\"><span class=\"fill\" data-percentage=\"1.2.3\"></span><div class=\"text-xss\">Not the class <span>x</span></div></div>\n<div class=\"sim_item\">\n      <span class=\"fill\" data-percentage=\"2.5\"></span>\n      <div class=\"text-xs\"> Labelled Name <span>Eau de Parfum</span> </div></div>\n<a class=\"sim_item small\" href=\"#\"><img src=\"https://media.parfumo.com/nopic.png\" alt=\" by \"><img src=\"https://media.parfumo.com/perfumes/00/000000_second.jpg\" alt=\"Second by Image\"><span class=\"fill\" data-percentage=\"\"></span><div class=\"text-xs\"><span>Only A Variant</span></div></a>",
+  "output": {
+   "items": []
+  }
+ },
+ {
+  "name": "drawn 94",
+  "input": "<div class=\"sim_item\"><img alt=\"Aventus by   \">\n      <span class=\"fill\" data-percentage></span>\n      <div class=\"text-xss\">Not the class <span>x</span></div></div>\n<div class=\"sim_item\"><img src=\"https://media.parfumo.com/nopic.png\" alt=\"Émoji 🧴 (Extrait) by Maison Tahité\">\n      <span class=\"fill\" data-percentage=\"0.5\"></span>\n      </div>",
+  "output": {
+   "items": [
+    {
+     "path": null,
+     "mediaKey": null,
+     "image": "nopic.png",
+     "name": "Émoji 🧴",
+     "brand": "Maison Tahité",
+     "variant": null,
+     "year": null,
+     "gender": null,
+     "rating": null,
+     "votes": null,
+     "similarity": 0.01
+    }
+   ]
+  }
+ },
+ {
+  "name": "drawn 95",
+  "input": "<div class=\"sim_item\"><div class=\"text-xs grey mt-0-5\">Club de Nuit Intense Man <span class=\"text-2xs\">Eau de Toilette</span></div><span class=\"fill\" data-percentage=\"50 %\"></span></div>\n<div class=\"sim_item\"><span class=\"fill\" data-percentage=\"50 %\"></span><img src=\"https://evil.example/perfumes/50/50639a-x.jpg\" alt=\"Line\n(break)\n by House\"><img src=\"https://media.parfumo.com/perfumes/00/000000_second.jpg\" alt=\"Second by Image\"></div>\n<div class=\"sim_item\"><img src=\"https://media.parfumo.com/perfumes/AB/ABCDEF_UPPER.jpg?x\" alt=\"No house at all\"><img src=\"https://media.parfumo.com/perfumes/00/000000_second.jpg\" alt=\"Second by Image\">\n      <span class=\"fill\" data-percentage=\"100\"></span>\n      <p class=\"grey text-xs\"> Nbsp label <span> Extrait </span></p></div>",
+  "output": {
+   "items": [
+    {
+     "path": null,
+     "mediaKey": "50639a",
+     "image": null,
+     "name": "Line",
+     "brand": "House",
+     "variant": null,
+     "year": null,
+     "gender": null,
+     "rating": null,
+     "votes": null,
+     "similarity": 0.5
+    }
+   ]
+  }
+ },
+ {
+  "name": "drawn 96",
+  "input": "<div class=\"sim_items\"><span class=\"fill\" data-percentage></span><div class=\"text-xs\">Nested <span>outer <span>inner</span></span></div></div>",
+  "output": {
+   "items": []
+  }
+ },
+ {
+  "name": "drawn 97",
+  "input": "<div class=\"sim_item\"><a><img src=\"https://media.parfumo.com/nopic.png\" alt=\"Stand by Me by Hermès\"></a>\n      <span class=\"fill\" data-percentage></span>\n      <p class=\"grey text-xs\"> Nbsp label <span> Extrait </span></p></div>\n<div class=\"sim_item\"><div class=\"text-xs\">Nested <span>outer <span>inner</span></span></div><span class=\"fill\" data-percentage=\"100\"></span><img src=\"https://media.parfumo.com/perfumes/f7/f7f71f-club-de-nuit-intense-man-eau-de-toilette-armaf_1200.jpg?width=120\" alt=\"Aventus by   \"></div>",
+  "output": {
+   "items": [
+    {
+     "path": null,
+     "mediaKey": null,
+     "image": "nopic.png",
+     "name": "Nbsp label",
+     "brand": "Hermès",
+     "variant": "Extrait",
+     "year": null,
+     "gender": null,
+     "rating": null,
+     "votes": null
+    }
+   ]
+  }
+ },
+ {
+  "name": "drawn 98",
+  "input": "<div class=\"sim_item\"><a><img src=\"https://media.parfumo.com/perfumes/f7/f7f71f-club-de-nuit-intense-man-eau-de-toilette-armaf_1200.jpg?width=120\" alt=\"Spaces (Eau de Parfum)   by G\"></a>\n      <span class=\"fill\" data-percentage=\"12,5\"></span>\n      <div class=\"text-xss\">Not the class <span>x</span></div></div>\n<div class=\"sim_items\"><img alt=\"Aventus by \"><span class=\"fill\" data-percentage=\"33.335\"></span><div class=\"text-xs\">First <span>one</span></div><div class=\"text-xs\">Second <span>two</span></div></div>\n<div class=\"sim_item\">\n      <span class=\"fill\" data-percentage=\"50 %\"></span>\n      <div><span class=\"text-xs\">The label is a span <span>inside</span></span></div></div>",
+  "output": {
+   "items": [
+    {
+     "path": null,
+     "mediaKey": "f7f71f",
+     "image": "perfumes/f7/f7f71f-club-de-nuit-intense-man-eau-de-toilette-armaf_1200.jpg",
+     "name": "Spaces",
+     "brand": "G",
+     "variant": null,
+     "year": null,
+     "gender": null,
+     "rating": null,
+     "votes": null,
+     "similarity": 1.25
+    }
+   ]
+  }
+ },
+ {
+  "name": "drawn 99",
+  "input": "<a class=\"sim_item small\" href=\"#\"><img src=\"https://media.parfumo.com/perfumes/f7/f7f71f-club-de-nuit-intense-man-eau-de-toilette-armaf_1200.jpg?width=120\" alt=\"Brackets (in the house) by J (K)\"><span class=\"fill\" data-percentage=\"9999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999\"></span><div class=\"text-xs\"><b>Bold</b> label <span>   </span></div></a>\n<div class=\"sim_items\"><img src=\"https://media.parfumo.com/perfumes/AB/ABCDEF_UPPER.jpg?x\" alt=\" by Creed\"><img src=\"https://media.parfumo.com/perfumes/00/000000_second.jpg\" alt=\"Second by Image\"><span class=\"fill\" data-percentage=\"-5\"></span></div>",
+  "output": {
+   "items": [
+    {
+     "path": null,
+     "mediaKey": "f7f71f",
+     "image": "perfumes/f7/f7f71f-club-de-nuit-intense-man-eau-de-toilette-armaf_1200.jpg",
+     "name": "Bold label",
+     "brand": "J (K)",
+     "variant": null,
+     "year": null,
+     "gender": null,
+     "rating": null,
+     "votes": null
+    }
+   ]
+  }
+ },
+ {
+  "name": "drawn 100",
+  "input": "<div class=\"sim_item\"><div class=\"text-xs\"></div><span class=\"fill\" data-percentage=\"100\"></span><img src=\"https://media.parfumo.com/perfumes/AB/ABCDEF_UPPER.jpg?x\" alt=\" by Creed\"></div>\n<a class=\"sim_item small\" href=\"#\"><a><img src=\"https://media.parfumo.com/nopic.png\" alt=\"Aventus by Creed\"></a><span class=\"fill\" data-percentage=\".4\"></span><div class=\"text-xs\"> Labelled Name <span>Eau de Parfum</span> </div></a>\n<a class=\"sim_item small\" href=\"#\"><a><img alt=\"Many (a) words (b) after by I\"></a><span class=\"fill\" data-percentage=\"50 %\"></span></a>",
+  "output": {
+   "items": []
+  }
+ },
+ {
+  "name": "drawn 101",
+  "input": "<div class=\"sim_item\"><a><img src=\"\" alt=\"A (b (c)) by D\"></a>\n      \n      <div class=\"text-xs grey mt-0-5\">Club de Nuit Intense Man <span class=\"text-2xs\">Eau de Toilette</span></div></div>\n<div class=\"sim_item\"><img alt=\"A (b (c)) by D\">\n      <span class=\"fill\" data-percentage=\"9999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999\"></span>\n      <div class=\"text-xs\">Aventus</div></div>",
+  "output": {
+   "items": [
+    {
+     "path": null,
+     "mediaKey": null,
+     "image": null,
+     "name": "Club de Nuit Intense Man",
+     "brand": "D",
+     "variant": "Eau de Toilette",
+     "year": null,
+     "gender": null,
+     "rating": null,
+     "votes": null
+    },
+    {
+     "path": null,
+     "mediaKey": null,
+     "image": null,
+     "name": "Aventus",
+     "brand": "D",
+     "variant": null,
+     "year": null,
+     "gender": null,
+     "rating": null,
+     "votes": null
+    }
+   ]
+  }
+ },
+ {
+  "name": "drawn 102",
+  "input": "<div class=\"sim_item\"><img src=\"https://media.parfumo.com/perfumes/66/66dd48_aventus-creed_1200.jpg\" alt=\"A (x) (y) by B\"><img src=\"https://media.parfumo.com/perfumes/00/000000_second.jpg\" alt=\"Second by Image\">\n      <span class=\"fill\" data-percentage=\"1e2\"></span>\n      <div class=\"text-xs\"><span>Only A Variant</span></div></div>",
+  "output": {
+   "items": [
+    {
+     "path": null,
+     "mediaKey": "66dd48",
+     "image": "perfumes/66/66dd48_aventus-creed_1200.jpg",
+     "name": "A (x)",
+     "brand": "B",
+     "variant": "Only A Variant",
+     "year": null,
+     "gender": null,
+     "rating": null,
+     "votes": null,
+     "similarity": 0.12
+    }
+   ]
+  }
+ },
+ {
+  "name": "drawn 103",
+  "input": "<div class=\"sim_item\"><img src=\"https://media.parfumo.com/perfumes/66/66dd48_aventus-creed_1200.jpg\" alt=\"Aventus by \">\n      <span class=\"fill\" data-percentage=\"33.335\"></span>\n      <div class=\"text-xss\">Not the class <span>x</span></div></div>\n<div class=\"sim_items\"><span class=\"fill\" data-percentage=\"100\"></span><div class=\"text-xs grey mt-0-5\">Club de Nuit Intense Man <span class=\"text-2xs\">Eau de Toilette</span></div></div>",
+  "output": {
+   "items": []
+  }
+ },
+ {
+  "name": "drawn 104",
+  "input": "<div class=\"sim_item\"><img src=\"https://media.parfumo.com/perfumes/AB/ABCDEF_UPPER.jpg?x\" alt=\" by \"><img src=\"https://media.parfumo.com/perfumes/00/000000_second.jpg\" alt=\"Second by Image\">\n      <span class=\"fill\" data-percentage=\"0\"></span>\n      <div class=\"text-xs\"></div></div>",
+  "output": {
+   "items": []
+  }
+ },
+ {
+  "name": "drawn 105",
+  "input": "<div class=\"sim_item\"><img src=\"https://media.parfumo.com/nopic.png\" alt=\"\">\n      <span class=\"fill\" data-percentage=\"0.5\"></span>\n      </div>",
+  "output": {
+   "items": []
+  }
+ },
+ {
+  "name": "drawn 106",
+  "input": "<div class=\"sim_items\"><span class=\"fill\" data-percentage=\"100\"></span><div class=\"text-xs\">Aventus</div></div>\n<a class=\"sim_item small\" href=\"#\"><span class=\"fill\" data-percentage=\"12,5\"></span><div class=\"text-xss\">Not the class <span>x</span></div></a>\n<div class=\"sim_item\"><img src=\"https://media.parfumo.com/perfumes/66/66dd48_aventus-creed_1200.jpg\" alt=\" by Creed\"><img src=\"https://media.parfumo.com/perfumes/00/000000_second.jpg\" alt=\"Second by Image\">\n      <span class=\"fill\" data-percentage=\"100\"></span>\n      <div class=\"text-xs\"><b>Bold</b> label <span>   </span></div></div>",
+  "output": {
+   "items": [
+    {
+     "path": null,
+     "mediaKey": "66dd48",
+     "image": "perfumes/66/66dd48_aventus-creed_1200.jpg",
+     "name": "Bold label",
+     "brand": "Creed",
+     "variant": null,
+     "year": null,
+     "gender": null,
+     "rating": null,
+     "votes": null,
+     "similarity": 1
+    }
+   ]
+  }
+ },
+ {
+  "name": "drawn 107",
+  "input": "<div class=\"sim_item\"><img src=\"https://media.parfumo.com/perfumes/66/66dd48_aventus-creed_1200.jpg\" alt=\" by \">\n      <span class=\"fill\" data-percentage=\"0\"></span>\n      <div class=\"text-xss\">Not the class <span>x</span></div></div>",
+  "output": {
+   "items": []
+  }
+ },
+ {
+  "name": "drawn 108",
+  "input": "<div class=\"sim_item\"><img src=\"https://media.parfumo.com/perfumes/AB/ABCDEF_UPPER.jpg?x\" alt=\"\">\n      \n      <div class=\"text-xs\"> Labelled Name <span>Eau de Parfum</span> </div></div>\n<div class=\"sim_item\">\n      <span class=\"fill\" data-percentage=\"-5\"></span>\n      <div class=\"text-xs\">Nested <span>outer <span>inner</span></span></div></div>",
+  "output": {
+   "items": []
+  }
+ },
+ {
+  "name": "drawn 109",
+  "input": "<div class=\"sim_item\"><img src=\"https://media.parfumo.com/perfumes/AB/ABCDEF_UPPER.jpg?x\" alt=\"Spaces (Eau de Parfum)   by G\"><img src=\"https://media.parfumo.com/perfumes/00/000000_second.jpg\" alt=\"Second by Image\">\n      <span class=\"fill\" data-percentage=\".4\"></span>\n      <div class=\"text-xs grey mt-0-5\">Club de Nuit Intense Man <span class=\"text-2xs\">Eau de Toilette</span></div></div>\n<div class=\"sim_items\"><img src=\"https://media.parfumo.com/perfumes/AB/ABCDEF_UPPER.jpg?x\" alt=\"Aventus by   \"><span class=\"fill\" data-percentage=\"0.5\"></span><div class=\"text-xs\">Two spans <span>Eau de</span><span> Parfum</span></div></div>",
+  "output": {
+   "items": [
+    {
+     "path": null,
+     "mediaKey": "abcdef",
+     "image": "perfumes/AB/ABCDEF_UPPER.jpg",
+     "name": "Club de Nuit Intense Man",
+     "brand": "G",
+     "variant": "Eau de Toilette",
+     "year": null,
+     "gender": null,
+     "rating": null,
+     "votes": null,
+     "similarity": 0
+    }
+   ]
+  }
+ },
+ {
+  "name": "drawn 110",
+  "input": "<div class=\"sim_item\"><img src=\"\" alt=\"\">\n      <span class=\"fill\" data-percentage=\"1e2\"></span>\n      <div class=\"text-xs\">First <span>one</span></div><div class=\"text-xs\">Second <span>two</span></div></div>\n<div class=\"sim_item\"><div class=\"text-xs\"> Labelled Name <span>Eau de Parfum</span> </div><span class=\"fill\" data-percentage=\"9999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999\"></span><img src=\"\"><img src=\"https://media.parfumo.com/perfumes/00/000000_second.jpg\" alt=\"Second by Image\"></div>\n<div class=\"sim_item\"><a><img src=\"https://media.parfumo.com/nopic.png\" alt=\"Close) bracket by F\"></a>\n      <span class=\"fill\" data-percentage=\"1e2\"></span>\n      <div class=\"text-xs\">Nested <span>outer <span>inner</span></span></div></div>",
+  "output": {
+   "items": [
+    {
+     "path": null,
+     "mediaKey": null,
+     "image": "nopic.png",
+     "name": "Nested",
+     "brand": "F",
+     "variant": "outer innerinner",
+     "year": null,
+     "gender": null,
+     "rating": null,
+     "votes": null,
+     "similarity": 0.12
+    }
+   ]
+  }
+ },
+ {
+  "name": "drawn 111",
+  "input": "<div class=\"sim_item\"><img alt=\"Many (a) words (b) after by I\"><img src=\"https://media.parfumo.com/perfumes/00/000000_second.jpg\" alt=\"Second by Image\">\n      <span class=\"fill\" data-percentage=\"1.2.3\"></span>\n      </div>",
+  "output": {
+   "items": [
+    {
+     "path": null,
+     "mediaKey": null,
+     "image": null,
+     "name": "Many (a) words (b) after",
+     "brand": "I",
+     "variant": null,
+     "year": null,
+     "gender": null,
+     "rating": null,
+     "votes": null,
+     "similarity": 0.01
+    }
+   ]
+  }
+ },
+ {
+  "name": "drawn 112",
+  "input": "<div class=\"sim_item\"><img src=\"https://media.parfumo.com/perfumes/AB/ABCDEF_UPPER.jpg?x\" alt=\"A (x) (y) by B\">\n      <span data-percentage=\"7\"></span><span data-percentage=\"70\"></span>\n      <div class=\"text-xs\"></div></div>",
+  "output": {
+   "items": [
+    {
+     "path": null,
+     "mediaKey": "abcdef",
+     "image": "perfumes/AB/ABCDEF_UPPER.jpg",
+     "name": "A (x)",
+     "brand": "B",
+     "variant": null,
+     "year": null,
+     "gender": null,
+     "rating": null,
+     "votes": null,
+     "similarity": 0.07
+    }
+   ]
+  }
+ },
+ {
+  "name": "drawn 113",
+  "input": "<div class=\"sim_item\"><img src=\"https://media.parfumo.com/perfumes/AB/ABCDEF_UPPER.jpg?x\" alt=\"Open (bracket by E\">\n      <span class=\"fill\" data-percentage=\"50 %\"></span>\n      </div>\n<div class=\"sim_items\"><img src=\"https://media.parfumo.com/nopic.png\" alt=\"Trailing (x)  by Nbsp\"><img src=\"https://media.parfumo.com/perfumes/00/000000_second.jpg\" alt=\"Second by Image\"><span class=\"fill\" data-percentage=\"1e2\"></span><div class=\"text-xs\"></div></div>\n<div class=\"sim_items\"><a><img src=\"https://evil.example/perfumes/50/50639a-x.jpg\" alt=\"Aventus by Creed\"></a><span class=\"fill\" data-percentage=\"abc\"></span><div class=\"text-xs\"><span>Only A Variant</span></div></div>",
+  "output": {
+   "items": [
+    {
+     "path": null,
+     "mediaKey": "abcdef",
+     "image": "perfumes/AB/ABCDEF_UPPER.jpg",
+     "name": "Open (bracket",
+     "brand": "E",
+     "variant": null,
+     "year": null,
+     "gender": null,
+     "rating": null,
+     "votes": null,
+     "similarity": 0.5
+    }
+   ]
+  }
+ },
+ {
+  "name": "drawn 114",
+  "input": "<div class=\"sim_items\"><img src=\"https://evil.example/perfumes/50/50639a-x.jpg\" alt=\"Tab\tby\tHouse\"><img src=\"https://media.parfumo.com/perfumes/00/000000_second.jpg\" alt=\"Second by Image\"><span class=\"fill\" data-percentage=\"0.5\"></span><div class=\"text-xss\">Not the class <span>x</span></div></div>\n<div class=\"sim_item\"><div class=\"text-xss\">Not the class <span>x</span></div><span class=\"fill\" data-percentage=\"0\"></span><img src=\"https://media.parfumo.com/perfumes/f7/f7f71f-club-de-nuit-intense-man-eau-de-toilette-armaf_1200.jpg?width=120\" alt=\"by\"><img src=\"https://media.parfumo.com/perfumes/00/000000_second.jpg\" alt=\"Second by Image\"></div>",
+  "output": {
+   "items": []
+  }
+ },
+ {
+  "name": "drawn 115",
+  "input": "<div class=\"sim_item\"><img src=\"\" alt=\"Brackets (in the house) by J (K)\">\n      <span class=\"fill\" data-percentage=\"-5\"></span>\n      <div class=\"text-xs\"><span>Only A Variant</span></div></div>",
+  "output": {
+   "items": [
+    {
+     "path": null,
+     "mediaKey": null,
+     "image": null,
+     "name": "Brackets",
+     "brand": "J (K)",
+     "variant": "Only A Variant",
+     "year": null,
+     "gender": null,
+     "rating": null,
+     "votes": null,
+     "similarity": 0.05
+    }
+   ]
+  }
+ },
+ {
+  "name": "drawn 116",
+  "input": "<a class=\"sim_item small\" href=\"#\"><img src=\"https://media.parfumo.com/perfumes/AB/ABCDEF_UPPER.jpg?x\" alt=\"by\"><span class=\"fill\" data-percentage=\"99.5\"></span><div class=\"text-xs\"><b>Bold</b> label <span>   </span></div></a>",
+  "output": {
+   "items": []
+  }
+ },
+ {
+  "name": "drawn 117",
+  "input": "<a class=\"sim_item small\" href=\"#\"><img src=\"https://evil.example/perfumes/50/50639a-x.jpg\" alt=\"Many (a) words (b) after by I\"><span class=\"fill\" data-percentage=\"0.49\"></span><div class=\"text-xs\">Aventus</div></a>\n<a class=\"sim_item small\" href=\"#\"><a><img src=\"https://media.parfumo.com/nopic.png\" alt=\"No house at all\"></a><span class=\"fill\" data-percentage=\"0\"></span><div class=\"text-xs\"><b>Bold</b> label <span>   </span></div></a>\n<div class=\"sim_item\"><img alt=\"A (x) (y) by B\">\n      <span class=\"fill\" data-percentage=\"\"></span>\n      <p class=\"grey text-xs\"> Nbsp label <span> Extrait </span></p></div>",
+  "output": {
+   "items": [
+    {
+     "path": null,
+     "mediaKey": "50639a",
+     "image": null,
+     "name": "Aventus",
+     "brand": "I",
+     "variant": null,
+     "year": null,
+     "gender": null,
+     "rating": null,
+     "votes": null,
+     "similarity": 0
+    },
+    {
+     "path": null,
+     "mediaKey": null,
+     "image": null,
+     "name": "Nbsp label",
+     "brand": "B",
+     "variant": "Extrait",
+     "year": null,
+     "gender": null,
+     "rating": null,
+     "votes": null
+    }
+   ]
+  }
+ },
+ {
+  "name": "drawn 118",
+  "input": "<div class=\"sim_item\"><a><img src=\"https://media.parfumo.com/perfumes/66/66dd48_aventus-creed_1200.jpg\" alt=\"No house at all\"></a>\n      <span data-percentage=\"7\"></span><span data-percentage=\"70\"></span>\n      <div class=\"text-xs\"> Labelled Name <span>Eau de Parfum</span> </div></div>\n<div class=\"sim_item\"><img alt=\"Aventus by \">\n      \n      <div class=\"text-xs\">Two spans <span>Eau de</span><span> Parfum</span></div></div>",
+  "output": {
+   "items": []
+  }
+ },
+ {
+  "name": "drawn 119",
+  "input": "<div class=\"sim_items\"><img src=\"\"><span class=\"fill\" data-percentage=\"0.5\"></span><div class=\"text-xs\"></div></div>\n<div class=\"sim_item\"><a><img src=\"https://media.parfumo.com/perfumes/f7/f7f71f-club-de-nuit-intense-man-eau-de-toilette-armaf_1200.jpg?width=120\" alt=\"Aventus by Creed\"></a>\n      <span class=\"fill\" data-percentage=\"9999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999\"></span>\n      </div>",
+  "output": {
+   "items": []
+  }
+ },
+ {
+  "name": "drawn 120",
+  "input": "<a class=\"sim_item small\" href=\"#\"><span class=\"fill\" data-percentage=\"99.5\"></span><div class=\"text-xss\">Not the class <span>x</span></div></a>\n<div class=\"sim_item\"><img src=\"\" alt=\"Tab\tby\tHouse\">\n      \n      <p class=\"grey text-xs\"> Nbsp label <span> Extrait </span></p></div>",
+  "output": {
+   "items": []
+  }
+ },
+ {
+  "name": "drawn 121",
+  "input": "<div class=\"sim_items\"><img src=\"https://media.parfumo.com/perfumes/f7/f7f71f-club-de-nuit-intense-man-eau-de-toilette-armaf_1200.jpg?width=120\" alt=\"No house at all\"><span class=\"fill\" data-percentage=\".4\"></span><div class=\"text-xs\">Aventus</div></div>",
+  "output": {
+   "items": []
+  }
+ },
+ {
+  "name": "drawn 122",
+  "input": "<div class=\"sim_item\"><div class=\"text-xs\">Two spans <span>Eau de</span><span> Parfum</span></div><a><img alt=\"No house at all\"></a></div>",
+  "output": {
+   "items": []
+  }
+ },
+ {
+  "name": "drawn 123",
+  "input": "<div class=\"sim_item\"><img src=\"https://media.parfumo.com/nopic.png\" alt=\"Aventus by   \"><img src=\"https://media.parfumo.com/perfumes/00/000000_second.jpg\" alt=\"Second by Image\">\n      <span class=\"fill\" data-percentage=\"9999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999\"></span>\n      </div>",
+  "output": {
+   "items": []
+  }
+ },
+ {
+  "name": "drawn 124",
+  "input": "<div class=\"sim_items\"><span class=\"fill\" data-percentage=\"50 %\"></span><div class=\"text-xss\">Not the class <span>x</span></div></div>",
+  "output": {
+   "items": []
+  }
+ },
+ {
+  "name": "drawn 125",
+  "input": "<div class=\"sim_item\">\n      <span class=\"fill\" data-percentage=\"0.5\"></span>\n      <p class=\"grey text-xs\"> Nbsp label <span> Extrait </span></p></div>",
+  "output": {
+   "items": []
+  }
+ },
+ {
+  "name": "drawn 126",
+  "input": "<div class=\"sim_items\"><img src=\"https://media.parfumo.com/perfumes/66/66dd48_aventus-creed_1200.jpg\" alt=\"Spaces (Eau de Parfum)   by G\"><span class=\"fill\" data-percentage=\"12,5\"></span><div class=\"text-xs\"><span>Only A Variant</span></div></div>",
+  "output": {
+   "items": []
+  }
+ },
+ {
+  "name": "drawn 127",
+  "input": "<div class=\"sim_item\"><a><img src=\"https://media.parfumo.com/perfumes/f7/f7f71f-club-de-nuit-intense-man-eau-de-toilette-armaf_1200.jpg?width=120\" alt=\"Aventus By Creed\"></a>\n      <span class=\"fill\" data-percentage=\"12,5\"></span>\n      <div class=\"text-xs\"><span>Only A Variant</span></div></div>",
+  "output": {
+   "items": []
+  }
+ },
+ {
+  "name": "drawn 128",
+  "input": "<div class=\"sim_item\"><img src=\"https://media.parfumo.com/perfumes/AB/ABCDEF_UPPER.jpg?x\" alt=\"Spaces (Eau de Parfum)   by G\">\n      \n      <div class=\"text-xs\"></div></div>\n<a class=\"sim_item small\" href=\"#\"><img src=\"\" alt=\"Aventus By Creed\"><span class=\"fill\" data-percentage=\"12,5\"></span></a>",
+  "output": {
+   "items": [
+    {
+     "path": null,
+     "mediaKey": "abcdef",
+     "image": "perfumes/AB/ABCDEF_UPPER.jpg",
+     "name": "Spaces",
+     "brand": "G",
+     "variant": null,
+     "year": null,
+     "gender": null,
+     "rating": null,
+     "votes": null
+    }
+   ]
+  }
+ },
+ {
+  "name": "drawn 129",
+  "input": "<div class=\"sim_item\"><div class=\"text-xs\"></div><span class=\"fill\" data-percentage=\"0.49\"></span></div>",
+  "output": {
+   "items": []
+  }
+ },
+ {
+  "name": "drawn 130",
+  "input": "<div class=\"sim_item\"><img src=\"https://media.parfumo.com/nopic.png\" alt=\"Émoji 🧴 (Extrait) by Maison Tahité\">\n      <span class=\"fill\" data-percentage=\"abc\"></span>\n      <div class=\"text-xs\"><span>Only A Variant</span></div></div>",
+  "output": {
+   "items": [
+    {
+     "path": null,
+     "mediaKey": null,
+     "image": "nopic.png",
+     "name": "Émoji 🧴",
+     "brand": "Maison Tahité",
+     "variant": "Only A Variant",
+     "year": null,
+     "gender": null,
+     "rating": null,
+     "votes": null
+    }
+   ]
+  }
+ },
+ {
+  "name": "drawn 131",
+  "input": "<div class=\"sim_items\"><img src=\"https://evil.example/perfumes/50/50639a-x.jpg\" alt=\"Club de Nuit Intense Man (Eau de Toilette) by Armaf\"><span data-percentage=\"7\"></span><span data-percentage=\"70\"></span><div><span class=\"text-xs\">The label is a span <span>inside</span></span></div></div>\n<div class=\"sim_items\"><img src=\"https://media.parfumo.com/nopic.png\" alt=\"Aventus by Creed\"><span class=\"fill\" data-percent=\"81\"></span></div>\n<div class=\"sim_item\"><img src=\"https://media.parfumo.com/perfumes/AB/ABCDEF_UPPER.jpg?x\" alt=\"A (b (c)) by D\">\n      <span class=\"fill\" data-percentage=\"12,5\"></span>\n      <div class=\"text-xs\"></div></div>",
+  "output": {
+   "items": [
+    {
+     "path": null,
+     "mediaKey": "abcdef",
+     "image": "perfumes/AB/ABCDEF_UPPER.jpg",
+     "name": "A (b (c))",
+     "brand": "D",
+     "variant": null,
+     "year": null,
+     "gender": null,
+     "rating": null,
+     "votes": null,
+     "similarity": 1.25
+    }
+   ]
+  }
+ },
+ {
+  "name": "drawn 132",
+  "input": "<div class=\"sim_items\"><img src=\"https://media.parfumo.com/perfumes/f7/f7f71f-club-de-nuit-intense-man-eau-de-toilette-armaf_1200.jpg?width=120\" alt=\"Aventus by Creed\"><img src=\"https://media.parfumo.com/perfumes/00/000000_second.jpg\" alt=\"Second by Image\"><span class=\"fill\" data-percentage=\"0.5\"></span><div class=\"text-xss\">Not the class <span>x</span></div></div>",
+  "output": {
+   "items": []
+  }
+ },
+ {
+  "name": "drawn 133",
+  "input": "<div class=\"sim_item\"><img src=\"\" alt=\"Aventus By Creed\">\n      <span class=\"fill\" data-percentage=\"50 %\"></span>\n      <p class=\"grey text-xs\"> Nbsp label <span> Extrait </span></p></div>",
+  "output": {
+   "items": []
+  }
+ },
+ {
+  "name": "drawn 134",
+  "input": "<div class=\"sim_item\"><img src=\"https://evil.example/perfumes/50/50639a-x.jpg\" alt=\"Aventus By Creed\">\n      <span class=\"fill\" data-percentage></span>\n      <div class=\"text-xs\"> Labelled Name <span>Eau de Parfum</span> </div></div>",
+  "output": {
+   "items": []
+  }
+ },
+ {
+  "name": "drawn 135",
+  "input": "<div class=\"sim_items\"><img src=\"https://media.parfumo.com/perfumes/66/66dd48_aventus-creed_1200.jpg\" alt=\"by\"><span class=\"fill\" data-percentage=\"50 %\"></span></div>\n<div class=\"sim_items\"><img src=\"https://media.parfumo.com/perfumes/AB/ABCDEF_UPPER.jpg?x\" alt=\"Spaces (Eau de Parfum)   by G\"><span class=\"fill\" data-percentage=\"1.2.3\"></span><div><span class=\"text-xs\">The label is a span <span>inside</span></span></div></div>",
+  "output": {
+   "items": []
+  }
+ },
+ {
+  "name": "drawn 136",
+  "input": "<div class=\"sim_item\"><img alt=\"by\"><img src=\"https://media.parfumo.com/perfumes/00/000000_second.jpg\" alt=\"Second by Image\">\n      <span class=\"fill\" data-percentage=\"1e2\"></span>\n      <div class=\"text-xs grey mt-0-5\">Club de Nuit Intense Man <span class=\"text-2xs\">Eau de Toilette</span></div></div>\n<div class=\"sim_item\"><div class=\"text-xs\">Two spans <span>Eau de</span><span> Parfum</span></div><span class=\"fill\" data-percentage=\"0\"></span><a><img src=\"https://media.parfumo.com/perfumes/66/66dd48_aventus-creed_1200.jpg\" alt=\"Aventus by Creed\"></a></div>",
+  "output": {
+   "items": [
+    {
+     "path": null,
+     "mediaKey": "66dd48",
+     "image": "perfumes/66/66dd48_aventus-creed_1200.jpg",
+     "name": "Two spans",
+     "brand": "Creed",
+     "variant": "Eau de Parfum",
+     "year": null,
+     "gender": null,
+     "rating": null,
+     "votes": null,
+     "similarity": 0
+    }
+   ]
+  }
+ },
+ {
+  "name": "drawn 137",
+  "input": "<div class=\"sim_items\"><img src=\"https://evil.example/perfumes/50/50639a-x.jpg\" alt=\"Close) bracket by F\"><span class=\"fill\" data-percentage=\"33.335\"></span><div class=\"text-xs\">First <span>one</span></div><div class=\"text-xs\">Second <span>two</span></div></div>",
+  "output": {
+   "items": []
+  }
+ },
+ {
+  "name": "drawn 138",
+  "input": "<div class=\"sim_item\"><img src=\"https://media.parfumo.com/nopic.png\" alt=\"Many (a) words (b) after by I\">\n      <span class=\"fill\" data-percentage=\"9999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999\"></span>\n      <div class=\"text-xs\">Aventus</div></div>",
+  "output": {
+   "items": [
+    {
+     "path": null,
+     "mediaKey": null,
+     "image": "nopic.png",
+     "name": "Aventus",
+     "brand": "I",
+     "variant": null,
+     "year": null,
+     "gender": null,
+     "rating": null,
+     "votes": null
+    }
+   ]
+  }
+ },
+ {
+  "name": "drawn 139",
+  "input": "<div class=\"sim_item\"><img src=\"https://media.parfumo.com/nopic.png\" alt=\"\">\n      <span class=\"fill\" data-percentage=\"\"></span>\n      <div class=\"text-xss\">Not the class <span>x</span></div></div>\n<div class=\"sim_items\"><img src=\"https://media.parfumo.com/perfumes/f7/f7f71f-club-de-nuit-intense-man-eau-de-toilette-armaf_1200.jpg?width=120\" alt=\"Line\n(break)\n by House\"><span class=\"fill\" data-percentage=\"abc\"></span><p class=\"grey text-xs\"> Nbsp label <span> Extrait </span></p></div>",
+  "output": {
+   "items": []
+  }
+ },
+ {
+  "name": "drawn 140",
+  "input": "<div class=\"sim_item\"><div class=\"text-xss\">Not the class <span>x</span></div><span class=\"fill\" data-percentage=\"99.5\"></span><img alt=\"Aventus by Creed\"><img src=\"https://media.parfumo.com/perfumes/00/000000_second.jpg\" alt=\"Second by Image\"></div>",
+  "output": {
+   "items": []
+  }
+ },
+ {
+  "name": "drawn 141",
+  "input": "<div class=\"sim_items\"><img src=\"https://media.parfumo.com/perfumes/AB/ABCDEF_UPPER.jpg?x\" alt=\"Brackets (in the house) by J (K)\"><img src=\"https://media.parfumo.com/perfumes/00/000000_second.jpg\" alt=\"Second by Image\"><span class=\"fill\" data-percentage=\"0.5\"></span><p class=\"grey text-xs\"> Nbsp label <span> Extrait </span></p></div>\n<div class=\"sim_item\">\n      <span class=\"fill\" data-percentage></span>\n      <div class=\"text-xs\">First <span>one</span></div><div class=\"text-xs\">Second <span>two</span></div></div>\n<div class=\"sim_item\"><img src=\"https://media.parfumo.com/nopic.png\" alt=\"Tab\tby\tHouse\">\n      <span class=\"fill\" data-percentage=\"0.5\"></span>\n      <div class=\"text-xs\">Aventus</div></div>",
+  "output": {
+   "items": []
+  }
+ },
+ {
+  "name": "drawn 142",
+  "input": "<div class=\"sim_item\"><div><span class=\"text-xs\">The label is a span <span>inside</span></span></div><span class=\"fill\" data-percentage=\"9999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999\"></span></div>",
+  "output": {
+   "items": []
+  }
+ },
+ {
+  "name": "drawn 143",
+  "input": "<a class=\"sim_item small\" href=\"#\"><img src=\"https://media.parfumo.com/perfumes/f7/f7f71f-club-de-nuit-intense-man-eau-de-toilette-armaf_1200.jpg?width=120\" alt=\" by Creed\"><span class=\"fill\" data-percentage=\"33.335\"></span><div class=\"text-xs grey mt-0-5\">Club de Nuit Intense Man <span class=\"text-2xs\">Eau de Toilette</span></div></a>",
+  "output": {
+   "items": [
+    {
+     "path": null,
+     "mediaKey": "f7f71f",
+     "image": "perfumes/f7/f7f71f-club-de-nuit-intense-man-eau-de-toilette-armaf_1200.jpg",
+     "name": "Club de Nuit Intense Man",
+     "brand": "Creed",
+     "variant": "Eau de Toilette",
+     "year": null,
+     "gender": null,
+     "rating": null,
+     "votes": null,
+     "similarity": 0.33
+    }
+   ]
+  }
+ },
+ {
+  "name": "drawn 144",
+  "input": "<div class=\"sim_items\"><span class=\"fill\" data-percentage=\"100\"></span><div class=\"text-xs\">Aventus</div></div>\n<a class=\"sim_item small\" href=\"#\"><img src=\"https://media.parfumo.com/perfumes/f7/f7f71f-club-de-nuit-intense-man-eau-de-toilette-armaf_1200.jpg?width=120\" alt=\"\"><span class=\"fill\" data-percentage=\"-5\"></span></a>",
+  "output": {
+   "items": []
+  }
+ },
+ {
+  "name": "drawn 145",
+  "input": "<div class=\"sim_item\">\n      <span class=\"fill\" data-percentage=\"100\"></span>\n      <div class=\"text-xs\"><b>Bold</b> label <span>   </span></div></div>\n<div class=\"sim_items\"><a><img src=\"\" alt=\"(Only brackets) by H\"></a><span class=\"fill\" data-percentage=\"50 %\"></span><div class=\"text-xs\"> Labelled Name <span>Eau de Parfum</span> </div></div>\n<div class=\"sim_item\">\n      <span class=\"fill\" data-percentage></span>\n      <div class=\"text-xss\">Not the class <span>x</span></div></div>",
+  "output": {
+   "items": []
+  }
+ },
+ {
+  "name": "drawn 146",
+  "input": "<div class=\"sim_item\"><img src=\"\" alt=\"Tab\tby\tHouse\">\n      <span class=\"fill\" data-percentage=\"0.49\"></span>\n      <div class=\"text-xss\">Not the class <span>x</span></div></div>\n<a class=\"sim_item small\" href=\"#\"><img src=\"https://evil.example/perfumes/50/50639a-x.jpg\" alt=\"Open (bracket by E\"><span class=\"fill\" data-percentage=\"0.49\"></span><div class=\"text-xs\">Nested <span>outer <span>inner</span></span></div></a>",
+  "output": {
+   "items": [
+    {
+     "path": null,
+     "mediaKey": "50639a",
+     "image": null,
+     "name": "Nested",
+     "brand": "E",
+     "variant": "outer innerinner",
+     "year": null,
+     "gender": null,
+     "rating": null,
+     "votes": null,
+     "similarity": 0
+    }
+   ]
+  }
+ },
+ {
+  "name": "drawn 147",
+  "input": "<div class=\"sim_item\"><a><img alt=\"Spaces (Eau de Parfum)   by G\"></a>\n      <span class=\"fill\" data-percentage=\"33.335\"></span>\n      <div class=\"text-xs\"></div></div>",
+  "output": {
+   "items": [
+    {
+     "path": null,
+     "mediaKey": null,
+     "image": null,
+     "name": "Spaces",
+     "brand": "G",
+     "variant": null,
+     "year": null,
+     "gender": null,
+     "rating": null,
+     "votes": null,
+     "similarity": 0.33
+    }
+   ]
+  }
+ },
+ {
+  "name": "drawn 148",
+  "input": "<a class=\"sim_item small\" href=\"#\"><a><img src=\"https://media.parfumo.com/nopic.png\" alt=\"Aventus by   \"></a><span class=\"fill\" data-percentage=\".4\"></span><div class=\"text-xs grey mt-0-5\">Club de Nuit Intense Man <span class=\"text-2xs\">Eau de Toilette</span></div></a>\n<a class=\"sim_item small\" href=\"#\"><img src=\"https://media.parfumo.com/perfumes/66/66dd48_aventus-creed_1200.jpg\" alt=\"Many (a) words (b) after by I\"><span data-percentage=\"7\"></span><span data-percentage=\"70\"></span><div class=\"text-xss\">Not the class <span>x</span></div></a>",
+  "output": {
+   "items": [
+    {
+     "path": null,
+     "mediaKey": "66dd48",
+     "image": "perfumes/66/66dd48_aventus-creed_1200.jpg",
+     "name": "Many (a) words (b) after",
+     "brand": "I",
+     "variant": null,
+     "year": null,
+     "gender": null,
+     "rating": null,
+     "votes": null,
+     "similarity": 0.07
+    }
+   ]
+  }
+ },
+ {
+  "name": "drawn 149",
+  "input": "<div class=\"sim_items\"><img src=\"\" alt=\"(Only brackets) by H\"><img src=\"https://media.parfumo.com/perfumes/00/000000_second.jpg\" alt=\"Second by Image\"><span class=\"fill\" data-percentage></span><div class=\"text-xss\">Not the class <span>x</span></div></div>\n<div class=\"sim_item\"><img src=\"https://media.parfumo.com/perfumes/AB/ABCDEF_UPPER.jpg?x\" alt=\"Émoji 🧴 (Extrait) by Maison Tahité\">\n      <span class=\"fill\" data-percentage=\"100\"></span>\n      <div class=\"text-xss\">Not the class <span>x</span></div></div>\n<div class=\"sim_item\">\n      <span class=\"fill\" data-percentage></span>\n      <div><span class=\"text-xs\">The label is a span <span>inside</span></span></div></div>",
+  "output": {
+   "items": [
+    {
+     "path": null,
+     "mediaKey": "abcdef",
+     "image": "perfumes/AB/ABCDEF_UPPER.jpg",
+     "name": "Émoji 🧴",
+     "brand": "Maison Tahité",
+     "variant": null,
+     "year": null,
+     "gender": null,
+     "rating": null,
+     "votes": null,
+     "similarity": 1
+    }
+   ]
+  }
+ },
+ {
+  "name": "drawn 150",
+  "input": "<div class=\"sim_item\">\n      <span class=\"fill\" data-percentage=\"0.49\"></span>\n      <div class=\"text-xs\">Nested <span>outer <span>inner</span></span></div></div>\n<div class=\"sim_item\"><div class=\"text-xs\">Aventus</div><span class=\"fill\" data-percentage=\"12,5\"></span><a><img src=\"https://media.parfumo.com/nopic.png\" alt=\"(Only brackets) by H\"></a></div>",
+  "output": {
+   "items": [
+    {
+     "path": null,
+     "mediaKey": null,
+     "image": "nopic.png",
+     "name": "Aventus",
+     "brand": "H",
+     "variant": null,
+     "year": null,
+     "gender": null,
+     "rating": null,
+     "votes": null,
+     "similarity": 1.25
+    }
+   ]
+  }
+ },
+ {
+  "name": "drawn 151",
+  "input": "<a class=\"sim_item small\" href=\"#\"><img src=\"https://media.parfumo.com/nopic.png\" alt=\"Close) bracket by F\"><span class=\"fill\" data-percentage=\"12,5\"></span><div><span class=\"text-xs\">The label is a span <span>inside</span></span></div></a>\n<div class=\"sim_item\"><img src=\"\" alt=\"Tab\tby\tHouse\">\n      \n      <p class=\"grey text-xs\"> Nbsp label <span> Extrait </span></p></div>\n<div class=\"sim_item\"><img src=\"https://media.parfumo.com/perfumes/AB/ABCDEF_UPPER.jpg?x\" alt=\"A (b (c)) by D\">\n      <span class=\"fill\" data-percentage=\"33.335\"></span>\n      <div class=\"text-xs grey mt-0-5\">Club de Nuit Intense Man <span class=\"text-2xs\">Eau de Toilette</span></div></div>",
+  "output": {
+   "items": [
+    {
+     "path": null,
+     "mediaKey": null,
+     "image": "nopic.png",
+     "name": "The label is a span",
+     "brand": "F",
+     "variant": "inside",
+     "year": null,
+     "gender": null,
+     "rating": null,
+     "votes": null,
+     "similarity": 1.25
+    },
+    {
+     "path": null,
+     "mediaKey": "abcdef",
+     "image": "perfumes/AB/ABCDEF_UPPER.jpg",
+     "name": "Club de Nuit Intense Man",
+     "brand": "D",
+     "variant": "Eau de Toilette",
+     "year": null,
+     "gender": null,
+     "rating": null,
+     "votes": null,
+     "similarity": 0.33
+    }
+   ]
+  }
+ },
+ {
+  "name": "drawn 152",
+  "input": "<div class=\"sim_items\"><img src=\"https://media.parfumo.com/perfumes/66/66dd48_aventus-creed_1200.jpg\" alt=\"Brackets (in the house) by J (K)\"><img src=\"https://media.parfumo.com/perfumes/00/000000_second.jpg\" alt=\"Second by Image\"><div><span class=\"text-xs\">The label is a span <span>inside</span></span></div></div>",
+  "output": {
+   "items": []
+  }
+ },
+ {
+  "name": "drawn 153",
+  "input": "<div class=\"sim_items\"><span class=\"fill\" data-percentage=\"\"></span><div class=\"text-xs\">First <span>one</span></div><div class=\"text-xs\">Second <span>two</span></div></div>\n<div class=\"sim_item\"><div><span class=\"text-xs\">The label is a span <span>inside</span></span></div><span class=\"fill\" data-percentage=\"0.49\"></span><img src=\"https://media.parfumo.com/perfumes/66/66dd48_aventus-creed_1200.jpg\" alt=\"A (x) (y) by B\"><img src=\"https://media.parfumo.com/perfumes/00/000000_second.jpg\" alt=\"Second by Image\"></div>\n<div class=\"sim_item\"><div class=\"text-xs\"></div><span class=\"fill\" data-percentage=\"81.1\"></span><a><img alt=\"Aventus by Creed\"></a></div>",
+  "output": {
+   "items": [
+    {
+     "path": null,
+     "mediaKey": "66dd48",
+     "image": "perfumes/66/66dd48_aventus-creed_1200.jpg",
+     "name": "The label is a span",
+     "brand": "B",
+     "variant": "inside",
+     "year": null,
+     "gender": null,
+     "rating": null,
+     "votes": null,
+     "similarity": 0
+    }
+   ]
+  }
+ },
+ {
+  "name": "drawn 154",
+  "input": "<div class=\"sim_item\"><a><img src=\"https://media.parfumo.com/perfumes/AB/ABCDEF_UPPER.jpg?x\" alt=\"Club de Nuit Intense Man (Eau de Toilette) by Armaf\"></a>\n      \n      <div class=\"text-xs\"><span>Only A Variant</span></div></div>\n<div class=\"sim_item\">\n      <span class=\"fill\" data-percentage=\"0.49\"></span>\n      </div>",
+  "output": {
+   "items": [
+    {
+     "path": null,
+     "mediaKey": "abcdef",
+     "image": "perfumes/AB/ABCDEF_UPPER.jpg",
+     "name": "Club de Nuit Intense Man",
+     "brand": "Armaf",
+     "variant": "Only A Variant",
+     "year": null,
+     "gender": null,
+     "rating": null,
+     "votes": null
+    }
+   ]
+  }
+ },
+ {
+  "name": "drawn 155",
+  "input": "<div class=\"sim_item\"><img alt=\"Aventus by Creed\">\n      <span class=\"fill\" data-percentage=\"1e2\"></span>\n      </div>\n<div class=\"sim_item\"><img alt=\" by \"><img src=\"https://media.parfumo.com/perfumes/00/000000_second.jpg\" alt=\"Second by Image\">\n      <span class=\"fill\" data-percentage=\"0\"></span>\n      <div class=\"text-xs\">Nested <span>outer <span>inner</span></span></div></div>\n<div class=\"sim_item\"><img src=\"https://evil.example/perfumes/50/50639a-x.jpg\" alt=\"Aventus (2010) by Creed\"><img src=\"https://media.parfumo.com/perfumes/00/000000_second.jpg\" alt=\"Second by Image\">\n      <span data-percentage=\"7\"></span><span data-percentage=\"70\"></span>\n      <div><span class=\"text-xs\">The label is a span <span>inside</span></span></div></div>",
+  "output": {
+   "items": [
+    {
+     "path": null,
+     "mediaKey": "50639a",
+     "image": null,
+     "name": "The label is a span",
+     "brand": "Creed",
+     "variant": "inside",
+     "year": null,
+     "gender": null,
+     "rating": null,
+     "votes": null,
+     "similarity": 0.07
+    }
+   ]
+  }
+ },
+ {
+  "name": "drawn 156",
+  "input": "<div class=\"sim_item\"><a><img src=\"https://media.parfumo.com/perfumes/f7/f7f71f-club-de-nuit-intense-man-eau-de-toilette-armaf_1200.jpg?width=120\" alt=\"A (b (c)) by D\"></a>\n      <span class=\"fill\" data-percentage=\".4\"></span>\n      <div><span class=\"text-xs\">The label is a span <span>inside</span></span></div></div>",
+  "output": {
+   "items": [
+    {
+     "path": null,
+     "mediaKey": "f7f71f",
+     "image": "perfumes/f7/f7f71f-club-de-nuit-intense-man-eau-de-toilette-armaf_1200.jpg",
+     "name": "The label is a span",
+     "brand": "D",
+     "variant": "inside",
+     "year": null,
+     "gender": null,
+     "rating": null,
+     "votes": null,
+     "similarity": 0
+    }
+   ]
+  }
+ },
+ {
+  "name": "drawn 157",
+  "input": "<a class=\"sim_item small\" href=\"#\"><a><img src=\"\" alt=\"No house at all\"></a><span class=\"fill\" data-percentage=\"-5\"></span><div class=\"text-xs grey mt-0-5\">Club de Nuit Intense Man <span class=\"text-2xs\">Eau de Toilette</span></div></a>\n<div class=\"sim_item\"><div class=\"text-xs\"><span>Only A Variant</span></div><span class=\"fill\" data-percentage=\"50 %\"></span></div>\n<div class=\"sim_items\"><img src=\"https://media.parfumo.com/perfumes/f7/f7f71f-club-de-nuit-intense-man-eau-de-toilette-armaf_1200.jpg?width=120\" alt=\"A (b (c)) by D\"><span class=\"fill\" data-percentage=\"81.1\"></span><div class=\"text-xs\"></div></div>",
+  "output": {
+   "items": []
+  }
+ },
+ {
+  "name": "drawn 158",
+  "input": "<div class=\"sim_item\"><div class=\"text-xs\"></div><span class=\"fill\" data-percentage=\".4\"></span><a><img src=\"\" alt=\"A (x) (y) by B\"></a></div>",
+  "output": {
+   "items": [
+    {
+     "path": null,
+     "mediaKey": null,
+     "image": null,
+     "name": "A (x)",
+     "brand": "B",
+     "variant": null,
+     "year": null,
+     "gender": null,
+     "rating": null,
+     "votes": null,
+     "similarity": 0
+    }
+   ]
+  }
+ },
+ {
+  "name": "drawn 159",
+  "input": "<div class=\"sim_item\"><img src=\"https://evil.example/perfumes/50/50639a-x.jpg\" alt=\"Aventus by Creed\">\n      <span class=\"fill\" data-percentage=\"0.5\"></span>\n      <div class=\"text-xs\">Nested <span>outer <span>inner</span></span></div></div>",
+  "output": {
+   "items": []
+  }
+ },
+ {
+  "name": "drawn 160",
+  "input": "<div class=\"sim_items\"><img src=\"\" alt=\"Aventus by Creed\"><span class=\"fill\" data-percent=\"81\"></span></div>",
+  "output": {
+   "items": []
+  }
+ },
+ {
+  "name": "drawn 161",
+  "input": "<div class=\"sim_item\"><a><img src=\"\" alt=\"Close) bracket by F\"></a>\n      <span data-percentage=\"7\"></span><span data-percentage=\"70\"></span>\n      <div class=\"text-xs\">First <span>one</span></div><div class=\"text-xs\">Second <span>two</span></div></div>\n<div class=\"sim_item\"><a><img src=\"https://media.parfumo.com/nopic.png\" alt=\"No house at all\"></a>\n      <span class=\"fill\" data-percentage></span>\n      <div class=\"text-xs\">First <span>one</span></div><div class=\"text-xs\">Second <span>two</span></div></div>",
+  "output": {
+   "items": [
+    {
+     "path": null,
+     "mediaKey": null,
+     "image": null,
+     "name": "First",
+     "brand": "F",
+     "variant": "onetwo",
+     "year": null,
+     "gender": null,
+     "rating": null,
+     "votes": null,
+     "similarity": 0.07
+    }
+   ]
+  }
+ },
+ {
+  "name": "drawn 162",
+  "input": "<div class=\"sim_item\">\n      <span data-percentage=\"7\"></span><span data-percentage=\"70\"></span>\n      <div class=\"text-xss\">Not the class <span>x</span></div></div>\n<div class=\"sim_item\"><a><img src=\"https://media.parfumo.com/perfumes/66/66dd48_aventus-creed_1200.jpg\" alt=\"Aventus by \"></a>\n      <span class=\"fill\" data-percentage=\"1e2\"></span>\n      <div><span class=\"text-xs\">The label is a span <span>inside</span></span></div></div>\n<div class=\"sim_item\"><img src=\"https://media.parfumo.com/perfumes/66/66dd48_aventus-creed_1200.jpg\" alt=\"No house at all\"><img src=\"https://media.parfumo.com/perfumes/00/000000_second.jpg\" alt=\"Second by Image\">\n      <span class=\"fill\" data-percentage=\"0.5\"></span>\n      <div class=\"text-xss\">Not the class <span>x</span></div></div>",
+  "output": {
+   "items": []
+  }
+ },
+ {
+  "name": "drawn 163",
+  "input": "<div class=\"sim_item\">\n      <span class=\"fill\" data-percent=\"81\"></span>\n      <p class=\"grey text-xs\"> Nbsp label <span> Extrait </span></p></div>",
+  "output": {
+   "items": []
+  }
+ },
+ {
+  "name": "drawn 164",
+  "input": "<div class=\"sim_item\"><a><img src=\"https://media.parfumo.com/nopic.png\" alt=\"Open (bracket by E\"></a>\n      <span class=\"fill\" data-percentage=\"-5\"></span>\n      <p class=\"grey text-xs\"> Nbsp label <span> Extrait </span></p></div>\n<div class=\"sim_item\"><img src=\"https://media.parfumo.com/perfumes/f7/f7f71f-club-de-nuit-intense-man-eau-de-toilette-armaf_1200.jpg?width=120\" alt=\"\">\n      <span data-percentage=\"7\"></span><span data-percentage=\"70\"></span>\n      <div class=\"text-xs grey mt-0-5\">Club de Nuit Intense Man <span class=\"text-2xs\">Eau de Toilette</span></div></div>",
+  "output": {
+   "items": [
+    {
+     "path": null,
+     "mediaKey": null,
+     "image": "nopic.png",
+     "name": "Nbsp label",
+     "brand": "E",
+     "variant": "Extrait",
+     "year": null,
+     "gender": null,
+     "rating": null,
+     "votes": null,
+     "similarity": 0.05
+    }
+   ]
+  }
+ },
+ {
+  "name": "drawn 165",
+  "input": "<div class=\"sim_item\"><div class=\"text-xs\">First <span>one</span></div><div class=\"text-xs\">Second <span>two</span></div><span class=\"fill\" data-percentage=\".4\"></span><img src=\"https://media.parfumo.com/perfumes/f7/f7f71f-club-de-nuit-intense-man-eau-de-toilette-armaf_1200.jpg?width=120\"></div>",
+  "output": {
+   "items": []
+  }
+ },
+ {
+  "name": "drawn 166",
+  "input": "<div class=\"sim_item\"><img src=\"https://evil.example/perfumes/50/50639a-x.jpg\" alt=\"Close) bracket by F\">\n      <span class=\"fill\" data-percentage=\"-5\"></span>\n      </div>\n<div class=\"sim_item\"><img src=\"https://media.parfumo.com/perfumes/f7/f7f71f-club-de-nuit-intense-man-eau-de-toilette-armaf_1200.jpg?width=120\" alt=\"Aventus by Creed\">\n      <span class=\"fill\" data-percentage></span>\n      <div class=\"text-xs\"><span>Only A Variant</span></div></div>",
+  "output": {
+   "items": [
+    {
+     "path": null,
+     "mediaKey": "50639a",
+     "image": null,
+     "name": "Close) bracket",
+     "brand": "F",
+     "variant": null,
+     "year": null,
+     "gender": null,
+     "rating": null,
+     "votes": null,
+     "similarity": 0.05
+    },
+    {
+     "path": null,
+     "mediaKey": "f7f71f",
+     "image": "perfumes/f7/f7f71f-club-de-nuit-intense-man-eau-de-toilette-armaf_1200.jpg",
+     "name": "Aventus",
+     "brand": "Creed",
+     "variant": "Only A Variant",
+     "year": null,
+     "gender": null,
+     "rating": null,
+     "votes": null
+    }
+   ]
+  }
+ },
+ {
+  "name": "drawn 167",
+  "input": "<div class=\"sim_item\"><a><img alt=\"Line\n(break)\n by House\"></a>\n      <span class=\"fill\" data-percentage=\"-5\"></span>\n      <div class=\"text-xs\">Two spans <span>Eau de</span><span> Parfum</span></div></div>",
+  "output": {
+   "items": [
+    {
+     "path": null,
+     "mediaKey": null,
+     "image": null,
+     "name": "Two spans",
+     "brand": "House",
+     "variant": "Eau de Parfum",
+     "year": null,
+     "gender": null,
+     "rating": null,
+     "votes": null,
+     "similarity": 0.05
+    }
+   ]
+  }
+ },
+ {
+  "name": "drawn 168",
+  "input": "<div class=\"sim_item\">\n      <span class=\"fill\" data-percentage=\"1e2\"></span>\n      <div class=\"text-xs\"> Labelled Name <span>Eau de Parfum</span> </div></div>",
+  "output": {
+   "items": []
+  }
+ },
+ {
+  "name": "drawn 169",
+  "input": "<div class=\"sim_item\"><div class=\"text-xss\">Not the class <span>x</span></div><span class=\"fill\" data-percentage=\"0\"></span></div>",
+  "output": {
+   "items": []
+  }
+ },
+ {
+  "name": "drawn 170",
+  "input": "<div class=\"sim_item\"><div class=\"text-xs\"> Labelled Name <span>Eau de Parfum</span> </div><span class=\"fill\" data-percentage=\"50 %\"></span></div>\n<div class=\"sim_item\"><div class=\"text-xs\"><span>Only A Variant</span></div><span class=\"fill\" data-percentage=\"0\"></span><a><img src=\"\" alt=\"Brackets (in the house) by J (K)\"></a></div>",
+  "output": {
+   "items": [
+    {
+     "path": null,
+     "mediaKey": null,
+     "image": null,
+     "name": "Brackets",
+     "brand": "J (K)",
+     "variant": "Only A Variant",
+     "year": null,
+     "gender": null,
+     "rating": null,
+     "votes": null,
+     "similarity": 0
+    }
+   ]
+  }
+ },
+ {
+  "name": "drawn 171",
+  "input": "<div class=\"sim_item\"><img src=\"https://media.parfumo.com/nopic.png\"><img src=\"https://media.parfumo.com/perfumes/00/000000_second.jpg\" alt=\"Second by Image\">\n      <span data-percentage=\"7\"></span><span data-percentage=\"70\"></span>\n      <div class=\"text-xs\">First <span>one</span></div><div class=\"text-xs\">Second <span>two</span></div></div>\n<div class=\"sim_item\"><span data-percentage=\"7\"></span><span data-percentage=\"70\"></span><a><img src=\"\" alt=\"Aventus by Creed\"></a></div>\n<div class=\"sim_item\"><img alt=\"Émoji 🧴 (Extrait) by Maison Tahité\">\n      <span class=\"fill\" data-percentage=\"100\"></span>\n      <div class=\"text-xs\">Nested <span>outer <span>inner</span></span></div></div>",
+  "output": {
+   "items": [
+    {
+     "path": null,
+     "mediaKey": null,
+     "image": null,
+     "name": "Aventus",
+     "brand": "Creed",
+     "variant": null,
+     "year": null,
+     "gender": null,
+     "rating": null,
+     "votes": null,
+     "similarity": 0.07
+    },
+    {
+     "path": null,
+     "mediaKey": null,
+     "image": null,
+     "name": "Nested",
+     "brand": "Maison Tahité",
+     "variant": "outer innerinner",
+     "year": null,
+     "gender": null,
+     "rating": null,
+     "votes": null,
+     "similarity": 1
+    }
+   ]
+  }
+ },
+ {
+  "name": "drawn 172",
+  "input": "<div class=\"sim_item\"><img src=\"https://evil.example/perfumes/50/50639a-x.jpg\" alt=\"Open (bracket by E\">\n      <span class=\"fill\" data-percentage=\"9999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999\"></span>\n      <div class=\"text-xs\"></div></div>\n<div class=\"sim_item\"><img src=\"https://media.parfumo.com/nopic.png\" alt=\" by Creed\">\n      <span class=\"fill\" data-percentage=\"50 %\"></span>\n      </div>\n<div class=\"sim_item\"><img alt=\"\">\n      <span class=\"fill\" data-percentage=\"9999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999\"></span>\n      </div>",
+  "output": {
+   "items": [
+    {
+     "path": null,
+     "mediaKey": "50639a",
+     "image": null,
+     "name": "Open (bracket",
+     "brand": "E",
+     "variant": null,
+     "year": null,
+     "gender": null,
+     "rating": null,
+     "votes": null
+    }
+   ]
+  }
+ },
+ {
+  "name": "drawn 173",
+  "input": "<a class=\"sim_item small\" href=\"#\"><span class=\"fill\" data-percentage=\"0.49\"></span><div class=\"text-xs\">First <span>one</span></div><div class=\"text-xs\">Second <span>two</span></div></a>\n<div class=\"sim_item\"><img src=\"https://media.parfumo.com/nopic.png\" alt=\"Trailing (x)  by Nbsp\">\n      <span class=\"fill\" data-percentage=\"81.1\"></span>\n      <div class=\"text-xs\"><span>Only A Variant</span></div></div>\n<div class=\"sim_item\">\n      <span class=\"fill\" data-percentage=\".4\"></span>\n      <div class=\"text-xs\"><span>Only A Variant</span></div></div>",
+  "output": {
+   "items": [
+    {
+     "path": null,
+     "mediaKey": null,
+     "image": "nopic.png",
+     "name": "Trailing",
+     "brand": "Nbsp",
+     "variant": "Only A Variant",
+     "year": null,
+     "gender": null,
+     "rating": null,
+     "votes": null,
+     "similarity": 0.81
+    }
+   ]
+  }
+ },
+ {
+  "name": "drawn 174",
+  "input": "<a class=\"sim_item small\" href=\"#\"><img src=\"https://media.parfumo.com/perfumes/AB/ABCDEF_UPPER.jpg?x\" alt=\"No house at all\"><span class=\"fill\" data-percentage=\"0.5\"></span><div class=\"text-xs\">Nested <span>outer <span>inner</span></span></div></a>\n<a class=\"sim_item small\" href=\"#\"><a><img src=\"https://media.parfumo.com/nopic.png\" alt=\"Tab\tby\tHouse\"></a><span class=\"fill\" data-percentage=\"0.5\"></span><div class=\"text-xss\">Not the class <span>x</span></div></a>",
+  "output": {
+   "items": []
+  }
+ },
+ {
+  "name": "drawn 175",
+  "input": "<div class=\"sim_item\"><img src=\"https://media.parfumo.com/perfumes/AB/ABCDEF_UPPER.jpg?x\" alt=\"Club de Nuit Intense Man (Eau de Toilette) by Armaf\">\n      <span class=\"fill\" data-percentage></span>\n      <p class=\"grey text-xs\"> Nbsp label <span> Extrait </span></p></div>",
+  "output": {
+   "items": [
+    {
+     "path": null,
+     "mediaKey": "abcdef",
+     "image": "perfumes/AB/ABCDEF_UPPER.jpg",
+     "name": "Nbsp label",
+     "brand": "Armaf",
+     "variant": "Extrait",
+     "year": null,
+     "gender": null,
+     "rating": null,
+     "votes": null
+    }
+   ]
+  }
+ },
+ {
+  "name": "drawn 176",
+  "input": "<div class=\"sim_item\">\n      <span class=\"fill\" data-percentage=\"0.5\"></span>\n      <div><span class=\"text-xs\">The label is a span <span>inside</span></span></div></div>\n<div class=\"sim_item\"><img src=\"https://media.parfumo.com/nopic.png\" alt=\"\"><img src=\"https://media.parfumo.com/perfumes/00/000000_second.jpg\" alt=\"Second by Image\">\n      <span class=\"fill\" data-percentage=\"-5\"></span>\n      <div class=\"text-xs\">Two spans <span>Eau de</span><span> Parfum</span></div></div>\n<div class=\"sim_items\"><img src=\"https://evil.example/perfumes/50/50639a-x.jpg\" alt=\"Close) bracket by F\"><span class=\"fill\" data-percentage=\"\"></span><div class=\"text-xs\"><span>Only A Variant</span></div></div>",
+  "output": {
+   "items": []
+  }
+ },
+ {
+  "name": "drawn 177",
+  "input": "<div class=\"sim_items\"><span class=\"fill\" data-percentage=\"1.2.3\"></span><div><span class=\"text-xs\">The label is a span <span>inside</span></span></div></div>\n<div class=\"sim_item\"><img src=\"\" alt=\"\">\n      <span class=\"fill\" data-percentage=\"81.5\"></span>\n      <div class=\"text-xss\">Not the class <span>x</span></div></div>",
+  "output": {
+   "items": []
+  }
+ },
+ {
+  "name": "drawn 178",
+  "input": "<div class=\"sim_item\"><img src=\"https://media.parfumo.com/perfumes/66/66dd48_aventus-creed_1200.jpg\" alt=\"No house at all\">\n      <span class=\"fill\" data-percentage=\"81.5\"></span>\n      <div class=\"text-xs\"><b>Bold</b> label <span>   </span></div></div>\n<div class=\"sim_item\"><span class=\"fill\" data-percentage=\"99.5\"></span><a><img src=\"https://media.parfumo.com/perfumes/AB/ABCDEF_UPPER.jpg?x\" alt=\"A (b (c)) by D\"></a></div>\n<a class=\"sim_item small\" href=\"#\"><img alt=\"Aventus by Creed\"><img src=\"https://media.parfumo.com/perfumes/00/000000_second.jpg\" alt=\"Second by Image\"><span class=\"fill\" data-percentage=\"abc\"></span><div><span class=\"text-xs\">The label is a span <span>inside</span></span></div></a>",
+  "output": {
+   "items": [
+    {
+     "path": null,
+     "mediaKey": "abcdef",
+     "image": "perfumes/AB/ABCDEF_UPPER.jpg",
+     "name": "A (b (c))",
+     "brand": "D",
+     "variant": null,
+     "year": null,
+     "gender": null,
+     "rating": null,
+     "votes": null,
+     "similarity": 1
+    },
+    {
+     "path": null,
+     "mediaKey": null,
+     "image": null,
+     "name": "The label is a span",
+     "brand": "Creed",
+     "variant": "inside",
+     "year": null,
+     "gender": null,
+     "rating": null,
+     "votes": null
+    }
+   ]
+  }
+ },
+ {
+  "name": "drawn 179",
+  "input": "<div class=\"sim_item\"><img alt=\"Close) bracket by F\">\n      <span class=\"fill\" data-percentage=\"12,5\"></span>\n      </div>\n<div class=\"sim_item\"><img src=\"https://media.parfumo.com/perfumes/AB/ABCDEF_UPPER.jpg?x\" alt=\"Brackets (in the house) by J (K)\">\n      <span class=\"fill\" data-percentage=\"-5\"></span>\n      <div><span class=\"text-xs\">The label is a span <span>inside</span></span></div></div>\n<a class=\"sim_item small\" href=\"#\"><img src=\"https://media.parfumo.com/perfumes/AB/ABCDEF_UPPER.jpg?x\" alt=\"by\"><img src=\"https://media.parfumo.com/perfumes/00/000000_second.jpg\" alt=\"Second by Image\"><span class=\"fill\" data-percentage=\"\"></span><div class=\"text-xs grey mt-0-5\">Club de Nuit Intense Man <span class=\"text-2xs\">Eau de Toilette</span></div></a>",
+  "output": {
+   "items": [
+    {
+     "path": null,
+     "mediaKey": null,
+     "image": null,
+     "name": "Close) bracket",
+     "brand": "F",
+     "variant": null,
+     "year": null,
+     "gender": null,
+     "rating": null,
+     "votes": null,
+     "similarity": 1.25
+    },
+    {
+     "path": null,
+     "mediaKey": "abcdef",
+     "image": "perfumes/AB/ABCDEF_UPPER.jpg",
+     "name": "The label is a span",
+     "brand": "J (K)",
+     "variant": "inside",
+     "year": null,
+     "gender": null,
+     "rating": null,
+     "votes": null,
+     "similarity": 0.05
+    }
+   ]
+  }
+ },
+ {
+  "name": "drawn 180",
+  "input": "<div class=\"sim_item\"><img src=\"https://media.parfumo.com/nopic.png\" alt=\"Aventus by \"><img src=\"https://media.parfumo.com/perfumes/00/000000_second.jpg\" alt=\"Second by Image\">\n      <span class=\"fill\" data-percentage=\"1.2.3\"></span>\n      <div class=\"text-xs\">Two spans <span>Eau de</span><span> Parfum</span></div></div>",
+  "output": {
+   "items": []
+  }
+ },
+ {
+  "name": "drawn 181",
+  "input": "<div class=\"sim_item\">\n      <span class=\"fill\" data-percentage=\"9999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999\"></span>\n      <div class=\"text-xs\"></div></div>\n<div class=\"sim_item\"><img alt=\"Club de Nuit Intense Man (Eau de Toilette) by Armaf\">\n      <span class=\"fill\" data-percentage=\"abc\"></span>\n      <div class=\"text-xs\"><b>Bold</b> label <span>   </span></div></div>",
+  "output": {
+   "items": [
+    {
+     "path": null,
+     "mediaKey": null,
+     "image": null,
+     "name": "Bold label",
+     "brand": "Armaf",
+     "variant": null,
+     "year": null,
+     "gender": null,
+     "rating": null,
+     "votes": null
+    }
+   ]
+  }
+ },
+ {
+  "name": "drawn 182",
+  "input": "<div class=\"sim_items\"><span class=\"fill\" data-percentage=\"1.2.3\"></span></div>",
+  "output": {
+   "items": []
+  }
+ },
+ {
+  "name": "drawn 183",
+  "input": "<div class=\"sim_item\"><a><img src=\"https://media.parfumo.com/perfumes/AB/ABCDEF_UPPER.jpg?x\" alt=\"Tab\tby\tHouse\"></a>\n      <span class=\"fill\" data-percentage=\".4\"></span>\n      <div class=\"text-xs grey mt-0-5\">Club de Nuit Intense Man <span class=\"text-2xs\">Eau de Toilette</span></div></div>\n<div class=\"sim_item\"><img alt=\" by Creed\">\n      <span class=\"fill\" data-percentage=\"100\"></span>\n      <div class=\"text-xs\">First <span>one</span></div><div class=\"text-xs\">Second <span>two</span></div></div>",
+  "output": {
+   "items": [
+    {
+     "path": null,
+     "mediaKey": null,
+     "image": null,
+     "name": "First",
+     "brand": "Creed",
+     "variant": "onetwo",
+     "year": null,
+     "gender": null,
+     "rating": null,
+     "votes": null,
+     "similarity": 1
+    }
+   ]
+  }
+ },
+ {
+  "name": "drawn 184",
+  "input": "<a class=\"sim_item small\" href=\"#\"><a><img src=\"https://evil.example/perfumes/50/50639a-x.jpg\" alt=\"Aventus (2010) by Creed\"></a><span class=\"fill\" data-percentage=\"12,5\"></span><div class=\"text-xs grey mt-0-5\">Club de Nuit Intense Man <span class=\"text-2xs\">Eau de Toilette</span></div></a>\n<div class=\"sim_item\"><a><img src=\"https://media.parfumo.com/perfumes/f7/f7f71f-club-de-nuit-intense-man-eau-de-toilette-armaf_1200.jpg?width=120\" alt=\"Aventus by   \"></a>\n      <span class=\"fill\" data-percentage=\"12,5\"></span>\n      <div class=\"text-xs\"></div></div>\n<a class=\"sim_item small\" href=\"#\"><a><img src=\"https://media.parfumo.com/nopic.png\" alt=\" by Creed\"></a><span class=\"fill\" data-percent=\"81\"></span><div class=\"text-xs grey mt-0-5\">Club de Nuit Intense Man <span class=\"text-2xs\">Eau de Toilette</span></div></a>",
+  "output": {
+   "items": []
+  }
+ },
+ {
+  "name": "drawn 185",
+  "input": "<div class=\"sim_item\"><img src=\"https://evil.example/perfumes/50/50639a-x.jpg\" alt=\"No house at all\"><img src=\"https://media.parfumo.com/perfumes/00/000000_second.jpg\" alt=\"Second by Image\">\n      <span class=\"fill\" data-percentage=\"9999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999\"></span>\n      <div class=\"text-xs\">Two spans <span>Eau de</span><span> Parfum</span></div></div>\n<div class=\"sim_item\"><div class=\"text-xs\"><span>Only A Variant</span></div><span class=\"fill\" data-percentage=\"\"></span></div>",
+  "output": {
+   "items": []
+  }
+ },
+ {
+  "name": "drawn 186",
+  "input": "<div class=\"sim_item\"><a><img src=\"https://evil.example/perfumes/50/50639a-x.jpg\" alt=\"Close) bracket by F\"></a>\n      <span class=\"fill\" data-percentage=\"9999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999\"></span>\n      <div class=\"text-xs\"><span>Only A Variant</span></div></div>",
+  "output": {
+   "items": [
+    {
+     "path": null,
+     "mediaKey": "50639a",
+     "image": null,
+     "name": "Close) bracket",
+     "brand": "F",
+     "variant": "Only A Variant",
+     "year": null,
+     "gender": null,
+     "rating": null,
+     "votes": null
+    }
+   ]
+  }
+ },
+ {
+  "name": "drawn 187",
+  "input": "<div class=\"sim_item\"><img src=\"https://evil.example/perfumes/50/50639a-x.jpg\" alt=\"Émoji 🧴 (Extrait) by Maison Tahité\">\n      <span class=\"fill\" data-percentage=\"81.1\"></span>\n      <div class=\"text-xs\"> Labelled Name <span>Eau de Parfum</span> </div></div>",
+  "output": {
+   "items": [
+    {
+     "path": null,
+     "mediaKey": "50639a",
+     "image": null,
+     "name": "Labelled Name",
+     "brand": "Maison Tahité",
+     "variant": "Eau de Parfum",
+     "year": null,
+     "gender": null,
+     "rating": null,
+     "votes": null,
+     "similarity": 0.81
+    }
+   ]
+  }
+ },
+ {
+  "name": "drawn 188",
+  "input": "<div class=\"sim_item\"><img src=\"https://media.parfumo.com/perfumes/66/66dd48_aventus-creed_1200.jpg\" alt=\"Trailing (x)  by Nbsp\">\n      <span class=\"fill\" data-percent=\"81\"></span>\n      <div class=\"text-xs\"></div></div>",
+  "output": {
+   "items": [
+    {
+     "path": null,
+     "mediaKey": "66dd48",
+     "image": "perfumes/66/66dd48_aventus-creed_1200.jpg",
+     "name": "Trailing",
+     "brand": "Nbsp",
+     "variant": null,
+     "year": null,
+     "gender": null,
+     "rating": null,
+     "votes": null
+    }
+   ]
+  }
+ },
+ {
+  "name": "drawn 189",
+  "input": "<a class=\"sim_item small\" href=\"#\"><a><img src=\"https://media.parfumo.com/perfumes/AB/ABCDEF_UPPER.jpg?x\" alt=\"(Only brackets) by H\"></a><span class=\"fill\" data-percentage=\"12,5\"></span><div class=\"text-xs\">Aventus</div></a>\n<div class=\"sim_item\"><a><img src=\"https://media.parfumo.com/perfumes/AB/ABCDEF_UPPER.jpg?x\" alt=\"(Only brackets) by H\"></a>\n      <span class=\"fill\" data-percentage=\"33.335\"></span>\n      <div class=\"text-xs\">Aventus</div></div>",
+  "output": {
+   "items": [
+    {
+     "path": null,
+     "mediaKey": "abcdef",
+     "image": "perfumes/AB/ABCDEF_UPPER.jpg",
+     "name": "Aventus",
+     "brand": "H",
+     "variant": null,
+     "year": null,
+     "gender": null,
+     "rating": null,
+     "votes": null,
+     "similarity": 0.33
+    }
+   ]
+  }
+ },
+ {
+  "name": "drawn 190",
+  "input": "<div class=\"sim_item\"><div class=\"text-xs\"><b>Bold</b> label <span>   </span></div><span class=\"fill\" data-percentage=\"9999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999\"></span><img alt=\" by \"></div>",
+  "output": {
+   "items": []
+  }
+ },
+ {
+  "name": "drawn 191",
+  "input": "<div class=\"sim_item\">\n      <span class=\"fill\" data-percentage=\"81.1\"></span>\n      <div class=\"text-xs\">Aventus</div></div>",
+  "output": {
+   "items": []
+  }
+ },
+ {
+  "name": "drawn 192",
+  "input": "<div class=\"sim_item\"><div class=\"text-xs\">Aventus</div><span class=\"fill\" data-percentage=\"2.5\"></span></div>",
+  "output": {
+   "items": []
+  }
+ },
+ {
+  "name": "drawn 193",
+  "input": "<a class=\"sim_item small\" href=\"#\"><img src=\"https://media.parfumo.com/perfumes/AB/ABCDEF_UPPER.jpg?x\" alt=\"\"><span class=\"fill\" data-percentage=\"0.49\"></span><div class=\"text-xs\">Two spans <span>Eau de</span><span> Parfum</span></div></a>\n<div class=\"sim_item\"><img alt=\"Brackets (in the house) by J (K)\">\n      <span class=\"fill\" data-percentage=\"33.335\"></span>\n      <div class=\"text-xs\">Nested <span>outer <span>inner</span></span></div></div>",
+  "output": {
+   "items": [
+    {
+     "path": null,
+     "mediaKey": null,
+     "image": null,
+     "name": "Nested",
+     "brand": "J (K)",
+     "variant": "outer innerinner",
+     "year": null,
+     "gender": null,
+     "rating": null,
+     "votes": null,
+     "similarity": 0.33
+    }
+   ]
+  }
+ },
+ {
+  "name": "drawn 194",
+  "input": "<div class=\"sim_items\"><img src=\"https://media.parfumo.com/perfumes/AB/ABCDEF_UPPER.jpg?x\" alt=\"Aventus (2010) by Creed\"><img src=\"https://media.parfumo.com/perfumes/00/000000_second.jpg\" alt=\"Second by Image\"><span class=\"fill\" data-percentage=\"0\"></span><div class=\"text-xs\"><span>Only A Variant</span></div></div>",
+  "output": {
+   "items": []
+  }
+ },
+ {
+  "name": "drawn 195",
+  "input": "<div class=\"sim_item\"><div class=\"text-xss\">Not the class <span>x</span></div><span class=\"fill\" data-percentage=\"33.335\"></span><img src=\"https://media.parfumo.com/perfumes/66/66dd48_aventus-creed_1200.jpg\" alt=\"Aventus by Creed\"></div>",
+  "output": {
+   "items": [
+    {
+     "path": null,
+     "mediaKey": "66dd48",
+     "image": "perfumes/66/66dd48_aventus-creed_1200.jpg",
+     "name": "Aventus",
+     "brand": "Creed",
+     "variant": null,
+     "year": null,
+     "gender": null,
+     "rating": null,
+     "votes": null,
+     "similarity": 0.33
+    }
+   ]
+  }
+ },
+ {
+  "name": "drawn 196",
+  "input": "<div class=\"sim_item\"><img alt=\"Close) bracket by F\">\n      <span class=\"fill\" data-percentage=\"1e2\"></span>\n      </div>",
+  "output": {
+   "items": [
+    {
+     "path": null,
+     "mediaKey": null,
+     "image": null,
+     "name": "Close) bracket",
+     "brand": "F",
+     "variant": null,
+     "year": null,
+     "gender": null,
+     "rating": null,
+     "votes": null,
+     "similarity": 0.12
+    }
+   ]
+  }
+ },
+ {
+  "name": "drawn 197",
+  "input": "<div class=\"sim_item\"><img src=\"https://media.parfumo.com/perfumes/AB/ABCDEF_UPPER.jpg?x\" alt=\"No house at all\">\n      <span class=\"fill\" data-percentage=\"1e2\"></span>\n      <div class=\"text-xss\">Not the class <span>x</span></div></div>",
+  "output": {
+   "items": []
+  }
+ },
+ {
+  "name": "drawn 198",
+  "input": "<a class=\"sim_item small\" href=\"#\"><img src=\"https://evil.example/perfumes/50/50639a-x.jpg\" alt=\"Aventus By Creed\"><img src=\"https://media.parfumo.com/perfumes/00/000000_second.jpg\" alt=\"Second by Image\"><span class=\"fill\" data-percentage=\"1e2\"></span></a>\n<div class=\"sim_item\"><a><img src=\"https://media.parfumo.com/nopic.png\" alt=\"Aventus by Creed\"></a>\n      <span class=\"fill\" data-percentage=\"9999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999\"></span>\n      <div class=\"text-xs\"><span>Only A Variant</span></div></div>",
+  "output": {
+   "items": []
+  }
+ },
+ {
+  "name": "drawn 199",
+  "input": "<div class=\"sim_item\">\n      <span class=\"fill\" data-percentage=\"1e2\"></span>\n      </div>\n<div class=\"sim_item\"><div class=\"text-xs\">First <span>one</span></div><div class=\"text-xs\">Second <span>two</span></div><span class=\"fill\" data-percentage=\"\"></span><img src=\"\" alt=\"Aventus by \"></div>\n<div class=\"sim_item\"><img src=\"\" alt=\"Line\n(break)\n by House\">\n      <span data-percentage=\"7\"></span><span data-percentage=\"70\"></span>\n      <div class=\"text-xs\"></div></div>",
+  "output": {
+   "items": [
+    {
+     "path": null,
+     "mediaKey": null,
+     "image": null,
+     "name": "Line",
+     "brand": "House",
+     "variant": null,
+     "year": null,
+     "gender": null,
+     "rating": null,
+     "votes": null,
+     "similarity": 0.07
+    }
+   ]
+  }
+ },
+ {
+  "name": "drawn 200",
+  "input": "<div class=\"sim_item\">\n      <span data-percentage=\"7\"></span><span data-percentage=\"70\"></span>\n      <div class=\"text-xss\">Not the class <span>x</span></div></div>\n<div class=\"sim_item\"><span class=\"fill\" data-percentage=\"99.5\"></span></div>",
+  "output": {
+   "items": []
+  }
+ },
+ {
+  "name": "drawn 201",
+  "input": "<div class=\"sim_item\"><img src=\"\" alt=\"Trailing (x)  by Nbsp\">\n      <span class=\"fill\" data-percentage=\".4\"></span>\n      <div><span class=\"text-xs\">The label is a span <span>inside</span></span></div></div>",
+  "output": {
+   "items": [
+    {
+     "path": null,
+     "mediaKey": null,
+     "image": null,
+     "name": "The label is a span",
+     "brand": "Nbsp",
+     "variant": "inside",
+     "year": null,
+     "gender": null,
+     "rating": null,
+     "votes": null,
+     "similarity": 0
+    }
+   ]
+  }
+ },
+ {
+  "name": "drawn 202",
+  "input": "<div class=\"sim_item\"><a><img alt=\"Many (a) words (b) after by I\"></a>\n      <span class=\"fill\" data-percentage=\"12,5\"></span>\n      <div class=\"text-xs\"> Labelled Name <span>Eau de Parfum</span> </div></div>\n<div class=\"sim_item\">\n      <span class=\"fill\" data-percent=\"81\"></span>\n      <div class=\"text-xs\">Aventus</div></div>\n<div class=\"sim_item\"><img src=\"\" alt=\"\">\n      <span class=\"fill\" data-percentage=\"12,5\"></span>\n      <div class=\"text-xs\">First <span>one</span></div><div class=\"text-xs\">Second <span>two</span></div></div>",
+  "output": {
+   "items": [
+    {
+     "path": null,
+     "mediaKey": null,
+     "image": null,
+     "name": "Labelled Name",
+     "brand": "I",
+     "variant": "Eau de Parfum",
+     "year": null,
+     "gender": null,
+     "rating": null,
+     "votes": null,
+     "similarity": 1.25
+    }
+   ]
+  }
+ },
+ {
+  "name": "drawn 203",
+  "input": "<div class=\"sim_item\"><img src=\"https://media.parfumo.com/perfumes/66/66dd48_aventus-creed_1200.jpg\" alt=\"Line\n(break)\n by House\"><img src=\"https://media.parfumo.com/perfumes/00/000000_second.jpg\" alt=\"Second by Image\">\n      <span class=\"fill\" data-percent=\"81\"></span>\n      <div class=\"text-xs\"></div></div>",
+  "output": {
+   "items": [
+    {
+     "path": null,
+     "mediaKey": "66dd48",
+     "image": "perfumes/66/66dd48_aventus-creed_1200.jpg",
+     "name": "Line",
+     "brand": "House",
+     "variant": null,
+     "year": null,
+     "gender": null,
+     "rating": null,
+     "votes": null
+    }
+   ]
+  }
+ },
+ {
+  "name": "drawn 204",
+  "input": "<div class=\"sim_item\"><img alt=\"Spaces (Eau de Parfum)   by G\">\n      <span class=\"fill\" data-percentage=\"100\"></span>\n      <div><span class=\"text-xs\">The label is a span <span>inside</span></span></div></div>",
+  "output": {
+   "items": [
+    {
+     "path": null,
+     "mediaKey": null,
+     "image": null,
+     "name": "The label is a span",
+     "brand": "G",
+     "variant": "inside",
+     "year": null,
+     "gender": null,
+     "rating": null,
+     "votes": null,
+     "similarity": 1
+    }
+   ]
+  }
+ },
+ {
+  "name": "drawn 205",
+  "input": "<div class=\"sim_item\"><div class=\"text-xs\"><b>Bold</b> label <span>   </span></div><span class=\"fill\" data-percentage=\"-5\"></span><img src=\"https://media.parfumo.com/perfumes/f7/f7f71f-club-de-nuit-intense-man-eau-de-toilette-armaf_1200.jpg?width=120\" alt=\"Aventus (2010) by Creed\"></div>",
+  "output": {
+   "items": [
+    {
+     "path": null,
+     "mediaKey": "f7f71f",
+     "image": "perfumes/f7/f7f71f-club-de-nuit-intense-man-eau-de-toilette-armaf_1200.jpg",
+     "name": "Bold label",
+     "brand": "Creed",
+     "variant": null,
+     "year": null,
+     "gender": null,
+     "rating": null,
+     "votes": null,
+     "similarity": 0.05
+    }
+   ]
+  }
+ },
+ {
+  "name": "drawn 206",
+  "input": "<div class=\"sim_item\">\n      <span class=\"fill\" data-percentage=\".4\"></span>\n      <div class=\"text-xs\"><b>Bold</b> label <span>   </span></div></div>\n<div class=\"sim_item\">\n      <span class=\"fill\" data-percent=\"81\"></span>\n      </div>",
+  "output": {
+   "items": []
+  }
+ },
+ {
+  "name": "drawn 207",
+  "input": "<div class=\"sim_item\"><img src=\"https://media.parfumo.com/nopic.png\" alt=\"Tab\tby\tHouse\">\n      <span class=\"fill\" data-percentage=\"100\"></span>\n      </div>\n<div class=\"sim_item\"><img src=\"https://media.parfumo.com/perfumes/f7/f7f71f-club-de-nuit-intense-man-eau-de-toilette-armaf_1200.jpg?width=120\" alt=\"Line\n(break)\n by House\"><img src=\"https://media.parfumo.com/perfumes/00/000000_second.jpg\" alt=\"Second by Image\">\n      <span class=\"fill\" data-percentage=\"1.2.3\"></span>\n      <p class=\"grey text-xs\"> Nbsp label <span> Extrait </span></p></div>",
+  "output": {
+   "items": [
+    {
+     "path": null,
+     "mediaKey": "f7f71f",
+     "image": "perfumes/f7/f7f71f-club-de-nuit-intense-man-eau-de-toilette-armaf_1200.jpg",
+     "name": "Nbsp label",
+     "brand": "House",
+     "variant": "Extrait",
+     "year": null,
+     "gender": null,
+     "rating": null,
+     "votes": null,
+     "similarity": 0.01
+    }
+   ]
+  }
+ },
+ {
+  "name": "drawn 208",
+  "input": "<div class=\"sim_item\"><img alt=\"Aventus by   \"><img src=\"https://media.parfumo.com/perfumes/00/000000_second.jpg\" alt=\"Second by Image\">\n      <span class=\"fill\" data-percentage=\"33.335\"></span>\n      <p class=\"grey text-xs\"> Nbsp label <span> Extrait </span></p></div>\n<a class=\"sim_item small\" href=\"#\"><img src=\"https://media.parfumo.com/perfumes/f7/f7f71f-club-de-nuit-intense-man-eau-de-toilette-armaf_1200.jpg?width=120\" alt=\"Émoji 🧴 (Extrait) by Maison Tahité\"><span class=\"fill\" data-percentage=\"50 %\"></span></a>\n<div class=\"sim_item\"><a><img src=\"https://media.parfumo.com/perfumes/66/66dd48_aventus-creed_1200.jpg\" alt=\"Open (bracket by E\"></a>\n      <span class=\"fill\" data-percentage=\"81.1\"></span>\n      <div class=\"text-xs\"><b>Bold</b> label <span>   </span></div></div>",
+  "output": {
+   "items": [
+    {
+     "path": null,
+     "mediaKey": "f7f71f",
+     "image": "perfumes/f7/f7f71f-club-de-nuit-intense-man-eau-de-toilette-armaf_1200.jpg",
+     "name": "Émoji 🧴",
+     "brand": "Maison Tahité",
+     "variant": null,
+     "year": null,
+     "gender": null,
+     "rating": null,
+     "votes": null,
+     "similarity": 0.5
+    },
+    {
+     "path": null,
+     "mediaKey": "66dd48",
+     "image": "perfumes/66/66dd48_aventus-creed_1200.jpg",
+     "name": "Bold label",
+     "brand": "E",
+     "variant": null,
+     "year": null,
+     "gender": null,
+     "rating": null,
+     "votes": null,
+     "similarity": 0.81
+    }
+   ]
+  }
+ },
+ {
+  "name": "drawn 209",
+  "input": "<div class=\"sim_item\"><img src=\"https://media.parfumo.com/perfumes/66/66dd48_aventus-creed_1200.jpg\" alt=\"Open (bracket by E\">\n      <span class=\"fill\" data-percent=\"81\"></span>\n      <div class=\"text-xs\">Nested <span>outer <span>inner</span></span></div></div>",
+  "output": {
+   "items": [
+    {
+     "path": null,
+     "mediaKey": "66dd48",
+     "image": "perfumes/66/66dd48_aventus-creed_1200.jpg",
+     "name": "Nested",
+     "brand": "E",
+     "variant": "outer innerinner",
+     "year": null,
+     "gender": null,
+     "rating": null,
+     "votes": null
+    }
+   ]
+  }
+ },
+ {
+  "name": "drawn 210",
+  "input": "<div class=\"sim_item\"><a><img alt=\"Club de Nuit Intense Man (Eau de Toilette) by Armaf\"></a>\n      \n      <div class=\"text-xs grey mt-0-5\">Club de Nuit Intense Man <span class=\"text-2xs\">Eau de Toilette</span></div></div>",
+  "output": {
+   "items": [
+    {
+     "path": null,
+     "mediaKey": null,
+     "image": null,
+     "name": "Club de Nuit Intense Man",
+     "brand": "Armaf",
+     "variant": "Eau de Toilette",
+     "year": null,
+     "gender": null,
+     "rating": null,
+     "votes": null
+    }
+   ]
+  }
+ },
+ {
+  "name": "drawn 211",
+  "input": "<div class=\"sim_item\"><img src=\"\" alt=\"Tab\tby\tHouse\"><img src=\"https://media.parfumo.com/perfumes/00/000000_second.jpg\" alt=\"Second by Image\">\n      <span class=\"fill\" data-percentage=\"81.5\"></span>\n      </div>",
+  "output": {
+   "items": []
+  }
+ },
+ {
+  "name": "drawn 212",
+  "input": "<div class=\"sim_items\"><img src=\"https://media.parfumo.com/perfumes/66/66dd48_aventus-creed_1200.jpg\" alt=\" by Creed\"><img src=\"https://media.parfumo.com/perfumes/00/000000_second.jpg\" alt=\"Second by Image\"><span class=\"fill\" data-percentage=\"50 %\"></span><div class=\"text-xs\">Aventus</div></div>\n<div class=\"sim_items\"><img alt=\"Aventus By Creed\"><span class=\"fill\" data-percentage=\"50 %\"></span><div class=\"text-xs\"><span>Only A Variant</span></div></div>\n<a class=\"sim_item small\" href=\"#\"><img src=\"https://media.parfumo.com/nopic.png\" alt=\" by \"><span class=\"fill\" data-percentage=\"12,5\"></span><div class=\"text-xs\"><b>Bold</b> label <span>   </span></div></a>",
+  "output": {
+   "items": []
+  }
+ },
+ {
+  "name": "drawn 213",
+  "input": "<a class=\"sim_item small\" href=\"#\"><span class=\"fill\" data-percentage=\"-5\"></span><div class=\"text-xs\"><span>Only A Variant</span></div></a>\n<div class=\"sim_item\"><img src=\"https://media.parfumo.com/perfumes/AB/ABCDEF_UPPER.jpg?x\" alt=\"Aventus by Creed\">\n      <span class=\"fill\" data-percentage=\"99.5\"></span>\n      <div class=\"text-xs\">First <span>one</span></div><div class=\"text-xs\">Second <span>two</span></div></div>",
+  "output": {
+   "items": [
+    {
+     "path": null,
+     "mediaKey": "abcdef",
+     "image": "perfumes/AB/ABCDEF_UPPER.jpg",
+     "name": "First",
+     "brand": "Creed",
+     "variant": "onetwo",
+     "year": null,
+     "gender": null,
+     "rating": null,
+     "votes": null,
+     "similarity": 1
+    }
+   ]
+  }
+ },
+ {
+  "name": "drawn 214",
+  "input": "<div class=\"sim_item\"><img alt=\"Tab\tby\tHouse\">\n      <span data-percentage=\"7\"></span><span data-percentage=\"70\"></span>\n      <div class=\"text-xs\"><b>Bold</b> label <span>   </span></div></div>\n<a class=\"sim_item small\" href=\"#\"><img src=\"https://media.parfumo.com/nopic.png\" alt=\"Aventus By Creed\"><span data-percentage=\"7\"></span><span data-percentage=\"70\"></span></a>\n<div class=\"sim_item\"><a><img src=\"https://media.parfumo.com/nopic.png\" alt=\"Many (a) words (b) after by I\"></a>\n      <span class=\"fill\" data-percentage=\"0\"></span>\n      <div class=\"text-xs\"><b>Bold</b> label <span>   </span></div></div>",
+  "output": {
+   "items": [
+    {
+     "path": null,
+     "mediaKey": null,
+     "image": "nopic.png",
+     "name": "Bold label",
+     "brand": "I",
+     "variant": null,
+     "year": null,
+     "gender": null,
+     "rating": null,
+     "votes": null,
+     "similarity": 0
+    }
+   ]
+  }
+ },
+ {
+  "name": "drawn 215",
+  "input": "<div class=\"sim_item\"><img alt=\"A (x) (y) by B\"><img src=\"https://media.parfumo.com/perfumes/00/000000_second.jpg\" alt=\"Second by Image\">\n      <span class=\"fill\" data-percentage=\"1.2.3\"></span>\n      <div class=\"text-xs\"><span>Only A Variant</span></div></div>\n<div class=\"sim_item\"><img src=\"https://media.parfumo.com/perfumes/AB/ABCDEF_UPPER.jpg?x\" alt=\"Aventus by Creed\"><img src=\"https://media.parfumo.com/perfumes/00/000000_second.jpg\" alt=\"Second by Image\">\n      <span class=\"fill\" data-percentage=\"100\"></span>\n      <div class=\"text-xs\"></div></div>",
+  "output": {
+   "items": [
+    {
+     "path": null,
+     "mediaKey": null,
+     "image": null,
+     "name": "A (x)",
+     "brand": "B",
+     "variant": "Only A Variant",
+     "year": null,
+     "gender": null,
+     "rating": null,
+     "votes": null,
+     "similarity": 0.01
+    },
+    {
+     "path": null,
+     "mediaKey": "abcdef",
+     "image": "perfumes/AB/ABCDEF_UPPER.jpg",
+     "name": "Aventus",
+     "brand": "Creed",
+     "variant": null,
+     "year": null,
+     "gender": null,
+     "rating": null,
+     "votes": null,
+     "similarity": 1
+    }
+   ]
+  }
+ },
+ {
+  "name": "drawn 216",
+  "input": "<div class=\"sim_item\"><img alt=\"Aventus By Creed\">\n      <span class=\"fill\" data-percentage=\"0\"></span>\n      <div class=\"text-xs\"> Labelled Name <span>Eau de Parfum</span> </div></div>\n<div class=\"sim_items\"><img src=\"https://media.parfumo.com/perfumes/66/66dd48_aventus-creed_1200.jpg\" alt=\"Tab\tby\tHouse\"><span class=\"fill\" data-percentage=\"0\"></span></div>",
+  "output": {
+   "items": []
+  }
+ },
+ {
+  "name": "drawn 217",
+  "input": "<div class=\"sim_item\"><img src=\"https://media.parfumo.com/perfumes/f7/f7f71f-club-de-nuit-intense-man-eau-de-toilette-armaf_1200.jpg?width=120\" alt=\"(Only brackets) by H\">\n      <span class=\"fill\" data-percentage=\"-5\"></span>\n      <div><span class=\"text-xs\">The label is a span <span>inside</span></span></div></div>",
+  "output": {
+   "items": [
+    {
+     "path": null,
+     "mediaKey": "f7f71f",
+     "image": "perfumes/f7/f7f71f-club-de-nuit-intense-man-eau-de-toilette-armaf_1200.jpg",
+     "name": "The label is a span",
+     "brand": "H",
+     "variant": "inside",
+     "year": null,
+     "gender": null,
+     "rating": null,
+     "votes": null,
+     "similarity": 0.05
+    }
+   ]
+  }
+ },
+ {
+  "name": "drawn 218",
+  "input": "<a class=\"sim_item small\" href=\"#\"><img alt=\"Open (bracket by E\"><span class=\"fill\" data-percentage=\"100\"></span><div class=\"text-xs\"><span>Only A Variant</span></div></a>\n<div class=\"sim_items\"><img src=\"\" alt=\" by Creed\"><span class=\"fill\" data-percentage></span><p class=\"grey text-xs\"> Nbsp label <span> Extrait </span></p></div>",
+  "output": {
+   "items": [
+    {
+     "path": null,
+     "mediaKey": null,
+     "image": null,
+     "name": "Open (bracket",
+     "brand": "E",
+     "variant": "Only A Variant",
+     "year": null,
+     "gender": null,
+     "rating": null,
+     "votes": null,
+     "similarity": 1
+    }
+   ]
+  }
+ },
+ {
+  "name": "drawn 219",
+  "input": "<div class=\"sim_items\"><img src=\"\" alt=\"Trailing (x)  by Nbsp\"><span class=\"fill\" data-percentage=\"abc\"></span><div class=\"text-xs\"> Labelled Name <span>Eau de Parfum</span> </div></div>\n<div class=\"sim_item\"><div><span class=\"text-xs\">The label is a span <span>inside</span></span></div><span class=\"fill\" data-percentage=\".4\"></span><img src=\"https://evil.example/perfumes/50/50639a-x.jpg\" alt=\"Tab\tby\tHouse\"></div>",
+  "output": {
+   "items": []
+  }
+ },
+ {
+  "name": "drawn 220",
+  "input": "<div class=\"sim_items\"><img src=\"https://media.parfumo.com/nopic.png\" alt=\"Close) bracket by F\"><span class=\"fill\" data-percentage=\"9999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999\"></span><div class=\"text-xs\"><span>Only A Variant</span></div></div>",
+  "output": {
+   "items": []
+  }
+ },
+ {
+  "name": "drawn 221",
+  "input": "<div class=\"sim_items\"><img src=\"https://media.parfumo.com/perfumes/66/66dd48_aventus-creed_1200.jpg\" alt=\"Aventus by   \"><span class=\"fill\" data-percentage=\"0\"></span><div><span class=\"text-xs\">The label is a span <span>inside</span></span></div></div>\n<div class=\"sim_item\"><img src=\"https://media.parfumo.com/perfumes/f7/f7f71f-club-de-nuit-intense-man-eau-de-toilette-armaf_1200.jpg?width=120\" alt=\"(Only brackets) by H\">\n      <span class=\"fill\" data-percentage=\"99.5\"></span>\n      <div class=\"text-xs\"></div></div>\n<div class=\"sim_item\"><p class=\"grey text-xs\"> Nbsp label <span> Extrait </span></p><span class=\"fill\" data-percent=\"81\"></span><img src=\"https://media.parfumo.com/perfumes/f7/f7f71f-club-de-nuit-intense-man-eau-de-toilette-armaf_1200.jpg?width=120\" alt=\"Tab\tby\tHouse\"></div>",
+  "output": {
+   "items": []
+  }
+ },
+ {
+  "name": "drawn 222",
+  "input": "<div class=\"sim_item\">\n      <span class=\"fill\" data-percentage=\"2.5\"></span>\n      </div>",
+  "output": {
+   "items": []
+  }
+ },
+ {
+  "name": "drawn 223",
+  "input": "<div class=\"sim_item\"><a><img src=\"https://evil.example/perfumes/50/50639a-x.jpg\" alt=\"Émoji 🧴 (Extrait) by Maison Tahité\"></a>\n      <span class=\"fill\" data-percentage=\"50 %\"></span>\n      <div class=\"text-xs\"><span>Only A Variant</span></div></div>",
+  "output": {
+   "items": [
+    {
+     "path": null,
+     "mediaKey": "50639a",
+     "image": null,
+     "name": "Émoji 🧴",
+     "brand": "Maison Tahité",
+     "variant": "Only A Variant",
+     "year": null,
+     "gender": null,
+     "rating": null,
+     "votes": null,
+     "similarity": 0.5
+    }
+   ]
+  }
+ },
+ {
+  "name": "drawn 224",
+  "input": "<div class=\"sim_item\"><img src=\"https://media.parfumo.com/perfumes/f7/f7f71f-club-de-nuit-intense-man-eau-de-toilette-armaf_1200.jpg?width=120\" alt=\"A (x) (y) by B\"><img src=\"https://media.parfumo.com/perfumes/00/000000_second.jpg\" alt=\"Second by Image\">\n      <span class=\"fill\" data-percentage=\"abc\"></span>\n      <div class=\"text-xs\">First <span>one</span></div><div class=\"text-xs\">Second <span>two</span></div></div>\n<div class=\"sim_item\"><img src=\"https://media.parfumo.com/perfumes/AB/ABCDEF_UPPER.jpg?x\" alt=\"by\">\n      <span class=\"fill\" data-percentage=\"-5\"></span>\n      <div class=\"text-xss\">Not the class <span>x</span></div></div>",
+  "output": {
+   "items": [
+    {
+     "path": null,
+     "mediaKey": "f7f71f",
+     "image": "perfumes/f7/f7f71f-club-de-nuit-intense-man-eau-de-toilette-armaf_1200.jpg",
+     "name": "First",
+     "brand": "B",
+     "variant": "onetwo",
+     "year": null,
+     "gender": null,
+     "rating": null,
+     "votes": null
+    }
+   ]
+  }
+ },
+ {
+  "name": "drawn 225",
+  "input": "<div class=\"sim_item\"><img src=\"\" alt=\"Aventus (2010) by Creed\">\n      <span class=\"fill\" data-percentage=\".4\"></span>\n      </div>",
+  "output": {
+   "items": [
+    {
+     "path": null,
+     "mediaKey": null,
+     "image": null,
+     "name": "Aventus",
+     "brand": "Creed",
+     "variant": null,
+     "year": null,
+     "gender": null,
+     "rating": null,
+     "votes": null,
+     "similarity": 0
+    }
+   ]
+  }
+ },
+ {
+  "name": "drawn 226",
+  "input": "<div class=\"sim_item\"><img src=\"https://media.parfumo.com/perfumes/AB/ABCDEF_UPPER.jpg?x\" alt=\"Club de Nuit Intense Man (Eau de Toilette) by Armaf\"><img src=\"https://media.parfumo.com/perfumes/00/000000_second.jpg\" alt=\"Second by Image\">\n      <span class=\"fill\" data-percentage=\"-5\"></span>\n      <div class=\"text-xs\"><span>Only A Variant</span></div></div>\n<div class=\"sim_item\"><img src=\"\" alt=\"A (x) (y) by B\"><img src=\"https://media.parfumo.com/perfumes/00/000000_second.jpg\" alt=\"Second by Image\">\n      <span class=\"fill\" data-percentage=\"50 %\"></span>\n      <div><span class=\"text-xs\">The label is a span <span>inside</span></span></div></div>",
+  "output": {
+   "items": [
+    {
+     "path": null,
+     "mediaKey": "abcdef",
+     "image": "perfumes/AB/ABCDEF_UPPER.jpg",
+     "name": "Club de Nuit Intense Man",
+     "brand": "Armaf",
+     "variant": "Only A Variant",
+     "year": null,
+     "gender": null,
+     "rating": null,
+     "votes": null,
+     "similarity": 0.05
+    },
+    {
+     "path": null,
+     "mediaKey": null,
+     "image": null,
+     "name": "The label is a span",
+     "brand": "B",
+     "variant": "inside",
+     "year": null,
+     "gender": null,
+     "rating": null,
+     "votes": null,
+     "similarity": 0.5
+    }
+   ]
+  }
+ },
+ {
+  "name": "drawn 227",
+  "input": "<div class=\"sim_item\"><a><img src=\"https://media.parfumo.com/perfumes/66/66dd48_aventus-creed_1200.jpg\" alt=\" by Creed\"></a>\n      <span class=\"fill\" data-percentage=\"0.5\"></span>\n      </div>",
+  "output": {
+   "items": []
+  }
+ },
+ {
+  "name": "drawn 228",
+  "input": "<a class=\"sim_item small\" href=\"#\"><img src=\"https://media.parfumo.com/nopic.png\" alt=\"Line\n(break)\n by House\"><span class=\"fill\" data-percentage=\"1e2\"></span><div class=\"text-xs\"> Labelled Name <span>Eau de Parfum</span> </div></a>",
+  "output": {
+   "items": [
+    {
+     "path": null,
+     "mediaKey": null,
+     "image": "nopic.png",
+     "name": "Labelled Name",
+     "brand": "House",
+     "variant": "Eau de Parfum",
+     "year": null,
+     "gender": null,
+     "rating": null,
+     "votes": null,
+     "similarity": 0.12
+    }
+   ]
+  }
+ },
+ {
+  "name": "drawn 229",
+  "input": "<a class=\"sim_item small\" href=\"#\"><img src=\"https://media.parfumo.com/nopic.png\" alt=\"Brackets (in the house) by J (K)\"><span class=\"fill\" data-percentage=\"100\"></span><div class=\"text-xss\">Not the class <span>x</span></div></a>",
+  "output": {
+   "items": [
+    {
+     "path": null,
+     "mediaKey": null,
+     "image": "nopic.png",
+     "name": "Brackets",
+     "brand": "J (K)",
+     "variant": null,
+     "year": null,
+     "gender": null,
+     "rating": null,
+     "votes": null,
+     "similarity": 1
+    }
+   ]
+  }
+ },
+ {
+  "name": "drawn 230",
+  "input": "<div class=\"sim_item\">\n      <span class=\"fill\" data-percentage=\"100\"></span>\n      <div><span class=\"text-xs\">The label is a span <span>inside</span></span></div></div>",
+  "output": {
+   "items": []
+  }
+ },
+ {
+  "name": "drawn 231",
+  "input": "<div class=\"sim_item\"><img src=\"https://media.parfumo.com/perfumes/AB/ABCDEF_UPPER.jpg?x\" alt=\"\">\n      <span class=\"fill\" data-percentage=\"12,5\"></span>\n      </div>",
+  "output": {
+   "items": []
+  }
+ },
+ {
+  "name": "drawn 232",
+  "input": "<div class=\"sim_item\"><img src=\"\" alt=\"A (x) (y) by B\"><img src=\"https://media.parfumo.com/perfumes/00/000000_second.jpg\" alt=\"Second by Image\">\n      <span class=\"fill\" data-percentage=\"1e2\"></span>\n      <div class=\"text-xs\">Nested <span>outer <span>inner</span></span></div></div>",
+  "output": {
+   "items": [
+    {
+     "path": null,
+     "mediaKey": null,
+     "image": null,
+     "name": "Nested",
+     "brand": "B",
+     "variant": "outer innerinner",
+     "year": null,
+     "gender": null,
+     "rating": null,
+     "votes": null,
+     "similarity": 0.12
+    }
+   ]
+  }
+ },
+ {
+  "name": "drawn 233",
+  "input": "<div class=\"sim_items\"><div class=\"text-xs\"><b>Bold</b> label <span>   </span></div></div>\n<div class=\"sim_items\"><img src=\"https://evil.example/perfumes/50/50639a-x.jpg\" alt=\"(Only brackets) by H\"><span class=\"fill\" data-percentage=\"50 %\"></span><div class=\"text-xs\">Nested <span>outer <span>inner</span></span></div></div>\n<div class=\"sim_item\">\n      <span class=\"fill\" data-percentage=\"abc\"></span>\n      <div class=\"text-xs grey mt-0-5\">Club de Nuit Intense Man <span class=\"text-2xs\">Eau de Toilette</span></div></div>",
+  "output": {
+   "items": []
+  }
+ },
+ {
+  "name": "drawn 234",
+  "input": "<div class=\"sim_items\"><img alt=\"Aventus By Creed\"><span class=\"fill\" data-percentage=\".4\"></span><div class=\"text-xs\"> Labelled Name <span>Eau de Parfum</span> </div></div>",
+  "output": {
+   "items": []
+  }
+ },
+ {
+  "name": "drawn 235",
+  "input": "<a class=\"sim_item small\" href=\"#\"><img alt=\"A (x) (y) by B\"><span class=\"fill\" data-percentage=\".4\"></span><div class=\"text-xs\">First <span>one</span></div><div class=\"text-xs\">Second <span>two</span></div></a>",
+  "output": {
+   "items": [
+    {
+     "path": null,
+     "mediaKey": null,
+     "image": null,
+     "name": "First",
+     "brand": "B",
+     "variant": "onetwo",
+     "year": null,
+     "gender": null,
+     "rating": null,
+     "votes": null,
+     "similarity": 0
+    }
+   ]
+  }
+ },
+ {
+  "name": "drawn 236",
+  "input": "<div class=\"sim_items\"><img src=\"\" alt=\"Aventus by   \"><span class=\"fill\" data-percentage=\"1.2.3\"></span><div class=\"text-xs\"> Labelled Name <span>Eau de Parfum</span> </div></div>\n<div class=\"sim_item\"><img src=\"https://media.parfumo.com/perfumes/f7/f7f71f-club-de-nuit-intense-man-eau-de-toilette-armaf_1200.jpg?width=120\" alt=\"Open (bracket by E\">\n      <span class=\"fill\" data-percent=\"81\"></span>\n      <div class=\"text-xs\">Nested <span>outer <span>inner</span></span></div></div>\n<div class=\"sim_item\"><img src=\"\" alt=\" by Creed\">\n      <span class=\"fill\" data-percentage=\"81.5\"></span>\n      <div class=\"text-xs\">First <span>one</span></div><div class=\"text-xs\">Second <span>two</span></div></div>",
+  "output": {
+   "items": [
+    {
+     "path": null,
+     "mediaKey": "f7f71f",
+     "image": "perfumes/f7/f7f71f-club-de-nuit-intense-man-eau-de-toilette-armaf_1200.jpg",
+     "name": "Nested",
+     "brand": "E",
+     "variant": "outer innerinner",
+     "year": null,
+     "gender": null,
+     "rating": null,
+     "votes": null
+    },
+    {
+     "path": null,
+     "mediaKey": null,
+     "image": null,
+     "name": "First",
+     "brand": "Creed",
+     "variant": "onetwo",
+     "year": null,
+     "gender": null,
+     "rating": null,
+     "votes": null,
+     "similarity": 0.82
+    }
+   ]
+  }
+ },
+ {
+  "name": "drawn 237",
+  "input": "<a class=\"sim_item small\" href=\"#\"><img src=\"\" alt=\"Aventus by   \"><span class=\"fill\" data-percentage=\"abc\"></span><div class=\"text-xs\"><b>Bold</b> label <span>   </span></div></a>\n<a class=\"sim_item small\" href=\"#\"><a><img src=\"https://media.parfumo.com/nopic.png\" alt=\"A (x) (y) by B\"></a><span class=\"fill\" data-percentage=\"50 %\"></span><p class=\"grey text-xs\"> Nbsp label <span> Extrait </span></p></a>\n<a class=\"sim_item small\" href=\"#\"><img src=\"https://media.parfumo.com/nopic.png\" alt=\"Aventus By Creed\"><img src=\"https://media.parfumo.com/perfumes/00/000000_second.jpg\" alt=\"Second by Image\"><span class=\"fill\" data-percentage=\"abc\"></span><div class=\"text-xs\"><span>Only A Variant</span></div></a>",
+  "output": {
+   "items": []
+  }
+ },
+ {
+  "name": "drawn 238",
+  "input": "<div class=\"sim_items\"><a><img src=\"https://media.parfumo.com/perfumes/AB/ABCDEF_UPPER.jpg?x\" alt=\" by Creed\"></a><span class=\"fill\" data-percentage=\"1e2\"></span><div class=\"text-xs grey mt-0-5\">Club de Nuit Intense Man <span class=\"text-2xs\">Eau de Toilette</span></div></div>\n<div class=\"sim_items\"><a><img src=\"https://evil.example/perfumes/50/50639a-x.jpg\" alt=\"Aventus by Creed\"></a><span data-percentage=\"7\"></span><span data-percentage=\"70\"></span><div class=\"text-xs\">First <span>one</span></div><div class=\"text-xs\">Second <span>two</span></div></div>\n<div class=\"sim_item\"><a><img src=\"https://media.parfumo.com/perfumes/f7/f7f71f-club-de-nuit-intense-man-eau-de-toilette-armaf_1200.jpg?width=120\" alt=\"Aventus (2010) by Creed\"></a>\n      <span class=\"fill\" data-percentage=\"-5\"></span>\n      <div class=\"text-xs\">Nested <span>outer <span>inner</span></span></div></div>",
+  "output": {
+   "items": [
+    {
+     "path": null,
+     "mediaKey": "f7f71f",
+     "image": "perfumes/f7/f7f71f-club-de-nuit-intense-man-eau-de-toilette-armaf_1200.jpg",
+     "name": "Nested",
+     "brand": "Creed",
+     "variant": "outer innerinner",
+     "year": null,
+     "gender": null,
+     "rating": null,
+     "votes": null,
+     "similarity": 0.05
+    }
+   ]
+  }
+ },
+ {
+  "name": "drawn 239",
+  "input": "<div class=\"sim_items\"><img src=\"https://media.parfumo.com/perfumes/AB/ABCDEF_UPPER.jpg?x\" alt=\"Tab\tby\tHouse\"><span data-percentage=\"7\"></span><span data-percentage=\"70\"></span><div class=\"text-xs grey mt-0-5\">Club de Nuit Intense Man <span class=\"text-2xs\">Eau de Toilette</span></div></div>\n<div class=\"sim_item\"><div class=\"text-xs grey mt-0-5\">Club de Nuit Intense Man <span class=\"text-2xs\">Eau de Toilette</span></div><span class=\"fill\" data-percentage></span></div>\n<div class=\"sim_item\"><img src=\"https://evil.example/perfumes/50/50639a-x.jpg\" alt=\"Trailing (x)  by Nbsp\">\n      \n      <div class=\"text-xs\"><span>Only A Variant</span></div></div>",
+  "output": {
+   "items": [
+    {
+     "path": null,
+     "mediaKey": "50639a",
+     "image": null,
+     "name": "Trailing",
+     "brand": "Nbsp",
+     "variant": "Only A Variant",
+     "year": null,
+     "gender": null,
+     "rating": null,
+     "votes": null
+    }
+   ]
+  }
+ }
+]

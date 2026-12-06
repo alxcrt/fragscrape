@@ -1,0 +1,25 @@
+[
+ {
+  "input": {
+   "count": 5200,
+   "card": "<a href=\"/perfume/Big-House/Scent-{n}-{n}.html\" title=\"Big House Scent {n} unisex 2024\">Scent {n}</a>\n"
+  },
+  "output": {
+   "count": 5000,
+   "first": {
+    "sid": 1,
+    "path": "/perfume/Big-House/Scent-1-1.html",
+    "name": "Scent 1",
+    "year": 2024,
+    "gender": "unisex"
+   },
+   "last": {
+    "sid": 5000,
+    "path": "/perfume/Big-House/Scent-5000-5000.html",
+    "name": "Scent 5000",
+    "year": 2024,
+    "gender": "unisex"
+   }
+  }
+ }
+]

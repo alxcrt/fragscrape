@@ -1,0 +1,61 @@
+[
+ {
+  "input": "second",
+  "output": {
+   "name": "second",
+   "url": "https://www.fragrantica.com/x",
+   "budget": [
+    {
+     "age": 0,
+     "urgency": "waiting",
+     "full": 8
+    },
+    {
+     "age": 0,
+     "urgency": "background",
+     "full": 4
+    },
+    {
+     "age": 601,
+     "urgency": "waiting",
+     "full": 40
+    },
+    {
+     "age": 601,
+     "urgency": "background",
+     "full": 28
+    },
+    {
+     "age": 3601,
+     "urgency": "waiting",
+     "full": 400
+    },
+    {
+     "age": 3601,
+     "urgency": "background",
+     "full": 320
+    },
+    {
+     "age": 86401,
+     "urgency": "waiting",
+     "full": null
+    },
+    {
+     "age": 86401,
+     "urgency": "background",
+     "full": null
+    }
+   ],
+   "pauses": [
+    3600,
+    7200,
+    14400,
+    28800,
+    43200,
+    43200
+   ],
+   "gapMs": 3000,
+   "outside": "request outside the source"
+  }
+ }
+]

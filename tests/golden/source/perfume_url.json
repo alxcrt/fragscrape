@@ -1,0 +1,26 @@
+[
+ {
+  "input": "Creed/aventus",
+  "output": "https://www.parfumo.com/Perfumes/Creed/aventus"
+ },
+ {
+  "input": "",
+  "output": "https://www.parfumo.com/Perfumes/"
+ },
+ {
+  "input": "Tom_Ford/Oud_Wood_Eau_de_Parfum",
+  "output": "https://www.parfumo.com/Perfumes/Tom_Ford/Oud_Wood_Eau_de_Parfum"
+ },
+ {
+  "input": "L%27Artisan_Parfumeur/Th%C3%A9",
+  "output": "https://www.parfumo.com/Perfumes/L%27Artisan_Parfumeur/Th%C3%A9"
+ },
+ {
+  "input": "Hermès/Terre d’Hermès 🧴",
+  "output": "https://www.parfumo.com/Perfumes/Hermès/Terre d’Hermès 🧴"
+ },
+ {
+  "input": "a/b/c?d#e",
+  "output": "https://www.parfumo.com/Perfumes/a/b/c?d#e"
+ }
+]

@@ -1,0 +1,1430 @@
+[
+ {
+  "input": "aed",
+  "output": [
+   "AED"
+  ]
+ },
+ {
+  "input": "afn",
+  "output": [
+   "AFN"
+  ]
+ },
+ {
+  "input": "؋",
+  "output": [
+   "AFN"
+  ]
+ },
+ {
+  "input": "all",
+  "output": [
+   "ALL"
+  ]
+ },
+ {
+  "input": "amd",
+  "output": [
+   "AMD"
+  ]
+ },
+ {
+  "input": "֏",
+  "output": [
+   "AMD"
+  ]
+ },
+ {
+  "input": "ang",
+  "output": [
+   "ANG"
+  ]
+ },
+ {
+  "input": "aoa",
+  "output": [
+   "AOA"
+  ]
+ },
+ {
+  "input": "kz",
+  "output": [
+   "AOA"
+  ]
+ },
+ {
+  "input": "ars",
+  "output": [
+   "ARS"
+  ]
+ },
+ {
+  "input": "$",
+  "output": [
+   "ARS",
+   "AUD",
+   "BBD",
+   "BMD",
+   "BND",
+   "BSD",
+   "BZD",
+   "CAD",
+   "CLP",
+   "COP",
+   "CUC",
+   "CUP",
+   "DOP",
+   "FJD",
+   "GYD",
+   "HKD",
+   "JMD",
+   "KYD",
+   "LRD",
+   "MXN",
+   "NAD",
+   "NZD",
+   "SBD",
+   "SGD",
+   "SRD",
+   "TTD",
+   "TWD",
+   "USD",
+   "UYU",
+   "XCD"
+  ]
+ },
+ {
+  "input": "a$",
+  "output": [
+   "AUD"
+  ]
+ },
+ {
+  "input": "aud",
+  "output": [
+   "AUD"
+  ]
+ },
+ {
+  "input": "awg",
+  "output": [
+   "AWG"
+  ]
+ },
+ {
+  "input": "azn",
+  "output": [
+   "AZN"
+  ]
+ },
+ {
+  "input": "₼",
+  "output": [
+   "AZN"
+  ]
+ },
+ {
+  "input": "bam",
+  "output": [
+   "BAM"
+  ]
+ },
+ {
+  "input": "km",
+  "output": [
+   "BAM"
+  ]
+ },
+ {
+  "input": "bbd",
+  "output": [
+   "BBD"
+  ]
+ },
+ {
+  "input": "bdt",
+  "output": [
+   "BDT"
+  ]
+ },
+ {
+  "input": "৳",
+  "output": [
+   "BDT"
+  ]
+ },
+ {
+  "input": "bgn",
+  "output": [
+   "BGN"
+  ]
+ },
+ {
+  "input": "bhd",
+  "output": [
+   "BHD"
+  ]
+ },
+ {
+  "input": "bif",
+  "output": [
+   "BIF"
+  ]
+ },
+ {
+  "input": "bmd",
+  "output": [
+   "BMD"
+  ]
+ },
+ {
+  "input": "bnd",
+  "output": [
+   "BND"
+  ]
+ },
+ {
+  "input": "bob",
+  "output": [
+   "BOB"
+  ]
+ },
+ {
+  "input": "bs",
+  "output": [
+   "BOB"
+  ]
+ },
+ {
+  "input": "r$",
+  "output": [
+   "BRL"
+  ]
+ },
+ {
+  "input": "brl",
+  "output": [
+   "BRL"
+  ]
+ },
+ {
+  "input": "bsd",
+  "output": [
+   "BSD"
+  ]
+ },
+ {
+  "input": "btn",
+  "output": [
+   "BTN"
+  ]
+ },
+ {
+  "input": "bwp",
+  "output": [
+   "BWP"
+  ]
+ },
+ {
+  "input": "p",
+  "output": [
+   "BWP"
+  ]
+ },
+ {
+  "input": "byn",
+  "output": [
+   "BYN"
+  ]
+ },
+ {
+  "input": "bzd",
+  "output": [
+   "BZD"
+  ]
+ },
+ {
+  "input": "ca$",
+  "output": [
+   "CAD"
+  ]
+ },
+ {
+  "input": "cad",
+  "output": [
+   "CAD"
+  ]
+ },
+ {
+  "input": "cdf",
+  "output": [
+   "CDF"
+  ]
+ },
+ {
+  "input": "chf",
+  "output": [
+   "CHF"
+  ]
+ },
+ {
+  "input": "clp",
+  "output": [
+   "CLP"
+  ]
+ },
+ {
+  "input": "cn¥",
+  "output": [
+   "CNY"
+  ]
+ },
+ {
+  "input": "¥",
+  "output": [
+   "CNY",
+   "JPY"
+  ]
+ },
+ {
+  "input": "cny",
+  "output": [
+   "CNY"
+  ]
+ },
+ {
+  "input": "cop",
+  "output": [
+   "COP"
+  ]
+ },
+ {
+  "input": "crc",
+  "output": [
+   "CRC"
+  ]
+ },
+ {
+  "input": "₡",
+  "output": [
+   "CRC"
+  ]
+ },
+ {
+  "input": "cuc",
+  "output": [
+   "CUC"
+  ]
+ },
+ {
+  "input": "cup",
+  "output": [
+   "CUP"
+  ]
+ },
+ {
+  "input": "cve",
+  "output": [
+   "CVE"
+  ]
+ },
+ {
+  "input": "czk",
+  "output": [
+   "CZK"
+  ]
+ },
+ {
+  "input": "kč",
+  "output": [
+   "CZK"
+  ]
+ },
+ {
+  "input": "djf",
+  "output": [
+   "DJF"
+  ]
+ },
+ {
+  "input": "dkk",
+  "output": [
+   "DKK"
+  ]
+ },
+ {
+  "input": "kr",
+  "output": [
+   "DKK",
+   "ISK",
+   "NOK",
+   "SEK"
+  ]
+ },
+ {
+  "input": "dop",
+  "output": [
+   "DOP"
+  ]
+ },
+ {
+  "input": "dzd",
+  "output": [
+   "DZD"
+  ]
+ },
+ {
+  "input": "egp",
+  "output": [
+   "EGP"
+  ]
+ },
+ {
+  "input": "e£",
+  "output": [
+   "EGP"
+  ]
+ },
+ {
+  "input": "ern",
+  "output": [
+   "ERN"
+  ]
+ },
+ {
+  "input": "etb",
+  "output": [
+   "ETB"
+  ]
+ },
+ {
+  "input": "€",
+  "output": [
+   "EUR"
+  ]
+ },
+ {
+  "input": "eur",
+  "output": [
+   "EUR"
+  ]
+ },
+ {
+  "input": "fjd",
+  "output": [
+   "FJD"
+  ]
+ },
+ {
+  "input": "fkp",
+  "output": [
+   "FKP"
+  ]
+ },
+ {
+  "input": "£",
+  "output": [
+   "FKP",
+   "GBP",
+   "GIP",
+   "SHP",
+   "SSP",
+   "SYP"
+  ]
+ },
+ {
+  "input": "gbp",
+  "output": [
+   "GBP"
+  ]
+ },
+ {
+  "input": "gel",
+  "output": [
+   "GEL"
+  ]
+ },
+ {
+  "input": "₾",
+  "output": [
+   "GEL"
+  ]
+ },
+ {
+  "input": "ghs",
+  "output": [
+   "GHS"
+  ]
+ },
+ {
+  "input": "gh₵",
+  "output": [
+   "GHS"
+  ]
+ },
+ {
+  "input": "gip",
+  "output": [
+   "GIP"
+  ]
+ },
+ {
+  "input": "gmd",
+  "output": [
+   "GMD"
+  ]
+ },
+ {
+  "input": "gnf",
+  "output": [
+   "GNF"
+  ]
+ },
+ {
+  "input": "fg",
+  "output": [
+   "GNF"
+  ]
+ },
+ {
+  "input": "gtq",
+  "output": [
+   "GTQ"
+  ]
+ },
+ {
+  "input": "q",
+  "output": [
+   "GTQ"
+  ]
+ },
+ {
+  "input": "gyd",
+  "output": [
+   "GYD"
+  ]
+ },
+ {
+  "input": "hk$",
+  "output": [
+   "HKD"
+  ]
+ },
+ {
+  "input": "hkd",
+  "output": [
+   "HKD"
+  ]
+ },
+ {
+  "input": "hnl",
+  "output": [
+   "HNL"
+  ]
+ },
+ {
+  "input": "l",
+  "output": [
+   "HNL"
+  ]
+ },
+ {
+  "input": "hrk",
+  "output": [
+   "HRK"
+  ]
+ },
+ {
+  "input": "kn",
+  "output": [
+   "HRK"
+  ]
+ },
+ {
+  "input": "htg",
+  "output": [
+   "HTG"
+  ]
+ },
+ {
+  "input": "huf",
+  "output": [
+   "HUF"
+  ]
+ },
+ {
+  "input": "ft",
+  "output": [
+   "HUF"
+  ]
+ },
+ {
+  "input": "idr",
+  "output": [
+   "IDR"
+  ]
+ },
+ {
+  "input": "rp",
+  "output": [
+   "IDR"
+  ]
+ },
+ {
+  "input": "₪",
+  "output": [
+   "ILS"
+  ]
+ },
+ {
+  "input": "ils",
+  "output": [
+   "ILS"
+  ]
+ },
+ {
+  "input": "₹",
+  "output": [
+   "INR"
+  ]
+ },
+ {
+  "input": "inr",
+  "output": [
+   "INR"
+  ]
+ },
+ {
+  "input": "iqd",
+  "output": [
+   "IQD"
+  ]
+ },
+ {
+  "input": "irr",
+  "output": [
+   "IRR"
+  ]
+ },
+ {
+  "input": "isk",
+  "output": [
+   "ISK"
+  ]
+ },
+ {
+  "input": "jmd",
+  "output": [
+   "JMD"
+  ]
+ },
+ {
+  "input": "jod",
+  "output": [
+   "JOD"
+  ]
+ },
+ {
+  "input": "jp¥",
+  "output": [
+   "JPY"
+  ]
+ },
+ {
+  "input": "jpy",
+  "output": [
+   "JPY"
+  ]
+ },
+ {
+  "input": "kes",
+  "output": [
+   "KES"
+  ]
+ },
+ {
+  "input": "kgs",
+  "output": [
+   "KGS"
+  ]
+ },
+ {
+  "input": "⃀",
+  "output": [
+   "KGS"
+  ]
+ },
+ {
+  "input": "khr",
+  "output": [
+   "KHR"
+  ]
+ },
+ {
+  "input": "៛",
+  "output": [
+   "KHR"
+  ]
+ },
+ {
+  "input": "kmf",
+  "output": [
+   "KMF"
+  ]
+ },
+ {
+  "input": "cf",
+  "output": [
+   "KMF"
+  ]
+ },
+ {
+  "input": "kpw",
+  "output": [
+   "KPW"
+  ]
+ },
+ {
+  "input": "₩",
+  "output": [
+   "KPW",
+   "KRW"
+  ]
+ },
+ {
+  "input": "krw",
+  "output": [
+   "KRW"
+  ]
+ },
+ {
+  "input": "kwd",
+  "output": [
+   "KWD"
+  ]
+ },
+ {
+  "input": "kyd",
+  "output": [
+   "KYD"
+  ]
+ },
+ {
+  "input": "kzt",
+  "output": [
+   "KZT"
+  ]
+ },
+ {
+  "input": "₸",
+  "output": [
+   "KZT"
+  ]
+ },
+ {
+  "input": "lak",
+  "output": [
+   "LAK"
+  ]
+ },
+ {
+  "input": "₭",
+  "output": [
+   "LAK"
+  ]
+ },
+ {
+  "input": "lbp",
+  "output": [
+   "LBP"
+  ]
+ },
+ {
+  "input": "l£",
+  "output": [
+   "LBP"
+  ]
+ },
+ {
+  "input": "lkr",
+  "output": [
+   "LKR"
+  ]
+ },
+ {
+  "input": "rs",
+  "output": [
+   "LKR",
+   "MUR",
+   "NPR",
+   "PKR"
+  ]
+ },
+ {
+  "input": "lrd",
+  "output": [
+   "LRD"
+  ]
+ },
+ {
+  "input": "lsl",
+  "output": [
+   "LSL"
+  ]
+ },
+ {
+  "input": "lyd",
+  "output": [
+   "LYD"
+  ]
+ },
+ {
+  "input": "mad",
+  "output": [
+   "MAD"
+  ]
+ },
+ {
+  "input": "mdl",
+  "output": [
+   "MDL"
+  ]
+ },
+ {
+  "input": "mga",
+  "output": [
+   "MGA"
+  ]
+ },
+ {
+  "input": "ar",
+  "output": [
+   "MGA"
+  ]
+ },
+ {
+  "input": "mkd",
+  "output": [
+   "MKD"
+  ]
+ },
+ {
+  "input": "mmk",
+  "output": [
+   "MMK"
+  ]
+ },
+ {
+  "input": "k",
+  "output": [
+   "MMK"
+  ]
+ },
+ {
+  "input": "mnt",
+  "output": [
+   "MNT"
+  ]
+ },
+ {
+  "input": "₮",
+  "output": [
+   "MNT"
+  ]
+ },
+ {
+  "input": "mop",
+  "output": [
+   "MOP"
+  ]
+ },
+ {
+  "input": "mru",
+  "output": [
+   "MRU"
+  ]
+ },
+ {
+  "input": "mur",
+  "output": [
+   "MUR"
+  ]
+ },
+ {
+  "input": "mvr",
+  "output": [
+   "MVR"
+  ]
+ },
+ {
+  "input": "mwk",
+  "output": [
+   "MWK"
+  ]
+ },
+ {
+  "input": "mx$",
+  "output": [
+   "MXN"
+  ]
+ },
+ {
+  "input": "mxn",
+  "output": [
+   "MXN"
+  ]
+ },
+ {
+  "input": "myr",
+  "output": [
+   "MYR"
+  ]
+ },
+ {
+  "input": "rm",
+  "output": [
+   "MYR"
+  ]
+ },
+ {
+  "input": "mzn",
+  "output": [
+   "MZN"
+  ]
+ },
+ {
+  "input": "nad",
+  "output": [
+   "NAD"
+  ]
+ },
+ {
+  "input": "ngn",
+  "output": [
+   "NGN"
+  ]
+ },
+ {
+  "input": "₦",
+  "output": [
+   "NGN"
+  ]
+ },
+ {
+  "input": "nio",
+  "output": [
+   "NIO"
+  ]
+ },
+ {
+  "input": "c$",
+  "output": [
+   "NIO"
+  ]
+ },
+ {
+  "input": "nok",
+  "output": [
+   "NOK"
+  ]
+ },
+ {
+  "input": "npr",
+  "output": [
+   "NPR"
+  ]
+ },
+ {
+  "input": "nz$",
+  "output": [
+   "NZD"
+  ]
+ },
+ {
+  "input": "nzd",
+  "output": [
+   "NZD"
+  ]
+ },
+ {
+  "input": "omr",
+  "output": [
+   "OMR"
+  ]
+ },
+ {
+  "input": "pab",
+  "output": [
+   "PAB"
+  ]
+ },
+ {
+  "input": "pen",
+  "output": [
+   "PEN"
+  ]
+ },
+ {
+  "input": "pgk",
+  "output": [
+   "PGK"
+  ]
+ },
+ {
+  "input": "₱",
+  "output": [
+   "PHP"
+  ]
+ },
+ {
+  "input": "php",
+  "output": [
+   "PHP"
+  ]
+ },
+ {
+  "input": "pkr",
+  "output": [
+   "PKR"
+  ]
+ },
+ {
+  "input": "pln",
+  "output": [
+   "PLN"
+  ]
+ },
+ {
+  "input": "zł",
+  "output": [
+   "PLN"
+  ]
+ },
+ {
+  "input": "pyg",
+  "output": [
+   "PYG"
+  ]
+ },
+ {
+  "input": "₲",
+  "output": [
+   "PYG"
+  ]
+ },
+ {
+  "input": "qar",
+  "output": [
+   "QAR"
+  ]
+ },
+ {
+  "input": "ron",
+  "output": [
+   "RON"
+  ]
+ },
+ {
+  "input": "lei",
+  "output": [
+   "RON"
+  ]
+ },
+ {
+  "input": "rsd",
+  "output": [
+   "RSD"
+  ]
+ },
+ {
+  "input": "rub",
+  "output": [
+   "RUB"
+  ]
+ },
+ {
+  "input": "₽",
+  "output": [
+   "RUB"
+  ]
+ },
+ {
+  "input": "rwf",
+  "output": [
+   "RWF"
+  ]
+ },
+ {
+  "input": "rf",
+  "output": [
+   "RWF"
+  ]
+ },
+ {
+  "input": "sar",
+  "output": [
+   "SAR"
+  ]
+ },
+ {
+  "input": "sbd",
+  "output": [
+   "SBD"
+  ]
+ },
+ {
+  "input": "scr",
+  "output": [
+   "SCR"
+  ]
+ },
+ {
+  "input": "sdg",
+  "output": [
+   "SDG"
+  ]
+ },
+ {
+  "input": "sek",
+  "output": [
+   "SEK"
+  ]
+ },
+ {
+  "input": "sgd",
+  "output": [
+   "SGD"
+  ]
+ },
+ {
+  "input": "shp",
+  "output": [
+   "SHP"
+  ]
+ },
+ {
+  "input": "sle",
+  "output": [
+   "SLE"
+  ]
+ },
+ {
+  "input": "sll",
+  "output": [
+   "SLL"
+  ]
+ },
+ {
+  "input": "sos",
+  "output": [
+   "SOS"
+  ]
+ },
+ {
+  "input": "srd",
+  "output": [
+   "SRD"
+  ]
+ },
+ {
+  "input": "ssp",
+  "output": [
+   "SSP"
+  ]
+ },
+ {
+  "input": "stn",
+  "output": [
+   "STN"
+  ]
+ },
+ {
+  "input": "db",
+  "output": [
+   "STN"
+  ]
+ },
+ {
+  "input": "svc",
+  "output": [
+   "SVC"
+  ]
+ },
+ {
+  "input": "syp",
+  "output": [
+   "SYP"
+  ]
+ },
+ {
+  "input": "szl",
+  "output": [
+   "SZL"
+  ]
+ },
+ {
+  "input": "thb",
+  "output": [
+   "THB"
+  ]
+ },
+ {
+  "input": "฿",
+  "output": [
+   "THB"
+  ]
+ },
+ {
+  "input": "tjs",
+  "output": [
+   "TJS"
+  ]
+ },
+ {
+  "input": "tmt",
+  "output": [
+   "TMT"
+  ]
+ },
+ {
+  "input": "tnd",
+  "output": [
+   "TND"
+  ]
+ },
+ {
+  "input": "top",
+  "output": [
+   "TOP"
+  ]
+ },
+ {
+  "input": "t$",
+  "output": [
+   "TOP"
+  ]
+ },
+ {
+  "input": "try",
+  "output": [
+   "TRY"
+  ]
+ },
+ {
+  "input": "₺",
+  "output": [
+   "TRY"
+  ]
+ },
+ {
+  "input": "ttd",
+  "output": [
+   "TTD"
+  ]
+ },
+ {
+  "input": "nt$",
+  "output": [
+   "TWD"
+  ]
+ },
+ {
+  "input": "twd",
+  "output": [
+   "TWD"
+  ]
+ },
+ {
+  "input": "tzs",
+  "output": [
+   "TZS"
+  ]
+ },
+ {
+  "input": "uah",
+  "output": [
+   "UAH"
+  ]
+ },
+ {
+  "input": "₴",
+  "output": [
+   "UAH"
+  ]
+ },
+ {
+  "input": "ugx",
+  "output": [
+   "UGX"
+  ]
+ },
+ {
+  "input": "us$",
+  "output": [
+   "USD"
+  ]
+ },
+ {
+  "input": "usd",
+  "output": [
+   "USD"
+  ]
+ },
+ {
+  "input": "uyu",
+  "output": [
+   "UYU"
+  ]
+ },
+ {
+  "input": "uzs",
+  "output": [
+   "UZS"
+  ]
+ },
+ {
+  "input": "ves",
+  "output": [
+   "VES"
+  ]
+ },
+ {
+  "input": "₫",
+  "output": [
+   "VND"
+  ]
+ },
+ {
+  "input": "vnd",
+  "output": [
+   "VND"
+  ]
+ },
+ {
+  "input": "vuv",
+  "output": [
+   "VUV"
+  ]
+ },
+ {
+  "input": "wst",
+  "output": [
+   "WST"
+  ]
+ },
+ {
+  "input": "fcfa",
+  "output": [
+   "XAF"
+  ]
+ },
+ {
+  "input": "xaf",
+  "output": [
+   "XAF"
+  ]
+ },
+ {
+  "input": "ec$",
+  "output": [
+   "XCD"
+  ]
+ },
+ {
+  "input": "xcd",
+  "output": [
+   "XCD"
+  ]
+ },
+ {
+  "input": "cg.",
+  "output": [
+   "XCG"
+  ]
+ },
+ {
+  "input": "xcg",
+  "output": [
+   "XCG"
+  ]
+ },
+ {
+  "input": "xdr",
+  "output": [
+   "XDR"
+  ]
+ },
+ {
+  "input": "f cfa",
+  "output": [
+   "XOF"
+  ]
+ },
+ {
+  "input": "xof",
+  "output": [
+   "XOF"
+  ]
+ },
+ {
+  "input": "cfpf",
+  "output": [
+   "XPF"
+  ]
+ },
+ {
+  "input": "xpf",
+  "output": [
+   "XPF"
+  ]
+ },
+ {
+  "input": "xsu",
+  "output": [
+   "XSU"
+  ]
+ },
+ {
+  "input": "yer",
+  "output": [
+   "YER"
+  ]
+ },
+ {
+  "input": "zar",
+  "output": [
+   "ZAR"
+  ]
+ },
+ {
+  "input": "r",
+  "output": [
+   "ZAR"
+  ]
+ },
+ {
+  "input": "zmw",
+  "output": [
+   "ZMW"
+  ]
+ },
+ {
+  "input": "zk",
+  "output": [
+   "ZMW"
+  ]
+ },
+ {
+  "input": "zwg",
+  "output": [
+   "ZWG"
+  ]
+ },
+ {
+  "input": "zwl",
+  "output": [
+   "ZWL"
+  ]
+ }
+]

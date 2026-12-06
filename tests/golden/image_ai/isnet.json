@@ -1,0 +1,268 @@
+[
+ {
+  "input": {
+   "file": "image_ai/files/photo-1024.png",
+   "width": 1024,
+   "height": 1024,
+   "photoWidth": 1024,
+   "photoHeight": 1024
+  },
+  "output": {
+   "mask": "isnet/photo-1024-png-1024x1024.webp",
+   "sha256": "787be9ba8b379d000e26b9da24a5541c8edd9719fcdb693e360a83e7459b83b1",
+   "solid": 0.2957
+  }
+ },
+ {
+  "input": {
+   "file": "image_ai/files/photo-1024.jpg",
+   "width": 1024,
+   "height": 1024,
+   "photoWidth": 1024,
+   "photoHeight": 1024
+  },
+  "output": {
+   "mask": "isnet/photo-1024-jpg-1024x1024.webp",
+   "sha256": "0178ad4a537514b018441761a8f8505143ad62ee6027abb940f8055b85948e72",
+   "solid": 0.2962
+  }
+ },
+ {
+  "input": {
+   "file": "image_ai/files/cutout-1024.png",
+   "width": 1024,
+   "height": 1024,
+   "photoWidth": 1024,
+   "photoHeight": 1024
+  },
+  "output": {
+   "mask": "isnet/cutout-1024-png-1024x1024.webp",
+   "sha256": "80dee07d887b8a539bda4df3fabd16827bf64a8cbc72f93fd0599865ae1de035",
+   "solid": 0.2192
+  }
+ },
+ {
+  "input": {
+   "file": "image_process/photos/studio-amber-1200.jpg",
+   "width": 1024,
+   "height": 1024,
+   "photoWidth": 1200,
+   "photoHeight": 1200
+  },
+  "output": {
+   "mask": "isnet/studio-amber-1200-jpg-1024x1024.webp",
+   "sha256": "5abc0848c997adbdedec6b319a7876915bfc8f58c35cf45c20f2b216cb3aaadc",
+   "solid": 0.3176
+  }
+ },
+ {
+  "input": {
+   "file": "image_process/photos/bottle-1600-outline.jpg",
+   "width": 1024,
+   "height": 1024,
+   "photoWidth": 1600,
+   "photoHeight": 1600
+  },
+  "output": {
+   "mask": "isnet/bottle-1600-outline-jpg-1024x1024.webp",
+   "sha256": "cbe2b96401d08ce1cc4162025f47ed782d626d9ce9f35b35ee2270a33cbcb52b",
+   "solid": 0.1191
+  }
+ },
+ {
+  "input": {
+   "file": "image_process/photos/bottle-2400-outline.jpg",
+   "width": 1024,
+   "height": 1024,
+   "photoWidth": 2400,
+   "photoHeight": 2400
+  },
+  "output": {
+   "mask": "isnet/bottle-2400-outline-jpg-1024x1024.webp",
+   "sha256": "b8d9977550f6c347cf022f2a897a11e4dd0b4fc02cc0929c9525784de686d82e",
+   "solid": 0.1191
+  }
+ },
+ {
+  "input": {
+   "file": "image_process/photos/boxed-2400.jpg",
+   "width": 1024,
+   "height": 1024,
+   "photoWidth": 2400,
+   "photoHeight": 2400
+  },
+  "output": {
+   "mask": "isnet/boxed-2400-jpg-1024x1024.webp",
+   "sha256": "348492afcab530c14628664b53fa795f9dee196d20d5bbdef0dae0acaf75f0f8",
+   "solid": 0.0854
+  }
+ },
+ {
+  "input": {
+   "file": "image_process/photos/studio-amber-1200.jpg",
+   "width": 1200,
+   "height": 1200,
+   "photoWidth": 1200,
+   "photoHeight": 1200
+  },
+  "output": {
+   "mask": "isnet/studio-amber-1200-jpg-1200x1200.webp",
+   "sha256": "6d3a66f2a86defaf8aa98278be28fc5e44296134c305777b00733a05cf08ead0",
+   "solid": 0.3172
+  }
+ },
+ {
+  "input": {
+   "file": "image_process/photos/boxed-2400.jpg",
+   "width": 1440,
+   "height": 1440,
+   "photoWidth": 2400,
+   "photoHeight": 2400
+  },
+  "output": {
+   "mask": "isnet/boxed-2400-jpg-1440x1440.webp",
+   "sha256": "7e8e5db4a5b6d9056db53d4bb27af8edfde4262a436964d3086cc400222466e4",
+   "solid": 0.0847
+  }
+ },
+ {
+  "input": {
+   "file": "image_process/photos/studio-clear-1000.jpg",
+   "width": 1000,
+   "height": 1000,
+   "photoWidth": 1000,
+   "photoHeight": 1000
+  },
+  "output": {
+   "mask": "isnet/studio-clear-1000-jpg-1000x1000.webp",
+   "sha256": "6d16041a875b48dc1806309189375c4a9fdc54b9f6496371f2166411fb208f42",
+   "solid": 0.2958
+  }
+ },
+ {
+  "input": {
+   "file": "image_process/photos/studio-rose-900x1200.jpg",
+   "width": 900,
+   "height": 1200,
+   "photoWidth": 900,
+   "photoHeight": 1200
+  },
+  "output": {
+   "mask": "isnet/studio-rose-900x1200-jpg-900x1200.webp",
+   "sha256": "a21c73a6494031db50e37686c04e6f5f377691c9299047cb1c2b8b099a72a252",
+   "solid": 0.2164
+  }
+ },
+ {
+  "input": {
+   "file": "image_process/photos/studio-tall-700x1400.webp",
+   "width": 700,
+   "height": 1400,
+   "photoWidth": 700,
+   "photoHeight": 1400
+  },
+  "output": {
+   "mask": "isnet/studio-tall-700x1400-webp-700x1400.webp",
+   "sha256": "c87b9d15eeb09af8d59c273a24fcd1f24113b7b67ceeb9282091da906b681c58",
+   "solid": 0.1736
+  }
+ },
+ {
+  "input": {
+   "file": "image_process/photos/studio-grey.jpg",
+   "width": 640,
+   "height": 640,
+   "photoWidth": 640,
+   "photoHeight": 640
+  },
+  "output": {
+   "mask": "isnet/studio-grey-jpg-640x640.webp",
+   "sha256": "688333139f870dee0c2b3c75a218b30b2f852a5baa98aeb00bea054a0947117f",
+   "solid": 0.2964
+  }
+ },
+ {
+  "input": {
+   "file": "image_process/photos/studio-amber-160.jpg",
+   "width": 160,
+   "height": 160,
+   "photoWidth": 160,
+   "photoHeight": 160
+  },
+  "output": {
+   "mask": "isnet/studio-amber-160-jpg-160x160.webp",
+   "sha256": "81973989ded084cc3f4e62a321f29e1b189de0596f739c964d2228e0d9b1475b",
+   "solid": 0.3144
+  }
+ },
+ {
+  "input": {
+   "file": "image_process/photos/plain-bottle.jpg",
+   "width": 600,
+   "height": 900,
+   "photoWidth": 600,
+   "photoHeight": 900
+  },
+  "output": {
+   "mask": "isnet/plain-bottle-jpg-600x900.webp",
+   "sha256": "e59314826ed9e2c21de8e707ae4ba6bb4f90eb769d133171ca4b2ab0602b2182",
+   "solid": 0.3319
+  }
+ },
+ {
+  "input": {
+   "file": "image_process/photos/bottle-800-outline.jpg",
+   "width": 800,
+   "height": 800,
+   "photoWidth": 800,
+   "photoHeight": 800
+  },
+  "output": {
+   "mask": "isnet/bottle-800-outline-jpg-800x800.webp",
+   "sha256": "483c5c5d2b6a1e9d619c254075fe1b768145c496f3d260de83e944e6572cb4fd",
+   "solid": 0.1184
+  }
+ },
+ {
+  "input": {
+   "file": "image_process/photos/boxed-800.jpg",
+   "width": 800,
+   "height": 800,
+   "photoWidth": 800,
+   "photoHeight": 800
+  },
+  "output": {
+   "mask": "isnet/boxed-800-jpg-800x800.webp",
+   "sha256": "4fff0c7e752551be90afce6384407e068c13e6efdb25990911a16ce419e7b149",
+   "solid": 0.088
+  }
+ },
+ {
+  "input": {
+   "file": "image_process/photos/scene-800.jpg",
+   "width": 800,
+   "height": 800,
+   "photoWidth": 800,
+   "photoHeight": 800
+  },
+  "output": {
+   "mask": "isnet/scene-800-jpg-800x800.webp",
+   "sha256": "cdacd129f8a63aa462f22229045986951c03aec8f6acd640d21ddb83c1da4cf9",
+   "solid": 0.0838
+  }
+ },
+ {
+  "input": {
+   "file": "image_process/photos/cutout-rose-600.png",
+   "width": 600,
+   "height": 600,
+   "photoWidth": 600,
+   "photoHeight": 600
+  },
+  "output": {
+   "mask": "isnet/cutout-rose-600-png-600x600.webp",
+   "sha256": "1217ba63c8327f9079f774fef6ef6d7188c5ed4d9cac931b33ad36ebffe7c240",
+   "solid": 0.222
+  }
+ }
+]

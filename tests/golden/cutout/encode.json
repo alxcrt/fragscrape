@@ -1,0 +1,140 @@
+[
+ {
+  "input": "image_process/photos/cutout-rose-600.png",
+  "output": {
+   "small": {
+    "width": 240,
+    "height": 240,
+    "bytes": 4500,
+    "sha256": "df4ac7da1d0964e4c4d9fba68ba19aea148ff6d8fbb470dd83fa66a3ffa713d1",
+    "resized": true,
+    "file": "encoded/cutout-rose-600.small.webp"
+   },
+   "large": {
+    "width": 600,
+    "height": 600,
+    "bytes": 8128,
+    "sha256": "f128f5c87ccd9adb1c54cea9c62884ae588b7170fe23161012a7158ef2abcb67",
+    "resized": false
+   },
+   "xl": {
+    "width": 600,
+    "height": 600,
+    "bytes": 8128,
+    "sha256": "f128f5c87ccd9adb1c54cea9c62884ae588b7170fe23161012a7158ef2abcb67",
+    "resized": false
+   }
+  }
+ },
+ {
+  "input": "image_process/photos/studio-tall-700x1400.webp",
+  "output": {
+   "small": {
+    "width": 120,
+    "height": 240,
+    "bytes": 760,
+    "sha256": "f922b9ff189c48ede94f7f8b4b75b8722db572c75c4387ea42f462c196880204",
+    "resized": true,
+    "file": "encoded/studio-tall-700x1400.small.webp"
+   },
+   "large": {
+    "width": 360,
+    "height": 720,
+    "bytes": 2358,
+    "sha256": "1a6c7edf29d6dfddcbac1ac5d5c9ff66e4e70cc01ac71e9b3c4f4cee19e173b0",
+    "resized": true,
+    "file": "encoded/studio-tall-700x1400.large.webp"
+   },
+   "xl": {
+    "width": 700,
+    "height": 1400,
+    "bytes": 5460,
+    "sha256": "72d59ded63be69afe12a7abf8716684a78f33168f76bd113ef19647e3f519516",
+    "resized": false
+   }
+  }
+ },
+ {
+  "input": "image_process/photos/bottle-2400-outline.jpg",
+  "output": {
+   "small": {
+    "width": 240,
+    "height": 240,
+    "bytes": 448,
+    "sha256": "c42b5c4467e89ff9f0e0b93323a593174e60b15adcff7f36f295aa39cf0c6307",
+    "resized": true,
+    "file": "encoded/bottle-2400-outline.small.webp"
+   },
+   "large": {
+    "width": 720,
+    "height": 720,
+    "bytes": 1426,
+    "sha256": "9d14255c980dc55178e0996fda98aa116e2883d532671fb3d12138ce69594147",
+    "resized": true,
+    "file": "encoded/bottle-2400-outline.large.webp"
+   },
+   "xl": {
+    "width": 1440,
+    "height": 1440,
+    "bytes": 4908,
+    "sha256": "6ec500c2e33a05a72f5ed4e4afbcd6069669c15eff0da5b183feb6dbd49a203b",
+    "resized": true,
+    "file": "encoded/bottle-2400-outline.xl.webp"
+   }
+  }
+ },
+ {
+  "input": "image_process/photos/studio-amber-1200.jpg",
+  "output": {
+   "small": {
+    "width": 240,
+    "height": 240,
+    "bytes": 1974,
+    "sha256": "b7abbec6ce1963ad23bf6703bfb4549e97481860de950778037262ddb69fdd92",
+    "resized": true,
+    "file": "encoded/studio-amber-1200.small.webp"
+   },
+   "large": {
+    "width": 720,
+    "height": 720,
+    "bytes": 7264,
+    "sha256": "4fb964e3731b41c753c296297603675c3849d0f65fcaaf8d428fe80466820493",
+    "resized": true,
+    "file": "encoded/studio-amber-1200.large.webp"
+   },
+   "xl": {
+    "width": 1200,
+    "height": 1200,
+    "bytes": 14000,
+    "sha256": "a0ee45cb2965224f44edc095ffa94b7c236cae7efdb33001df3a0cb071d464ec",
+    "resized": false
+   }
+  }
+ },
+ {
+  "input": "pixels/files/rgba.png",
+  "output": {
+   "small": {
+    "width": 128,
+    "height": 128,
+    "bytes": 1454,
+    "sha256": "0c58aa9a18a36c9a674716f15b48d8d9c76425ef78081245bd10169340050545",
+    "resized": false
+   },
+   "large": {
+    "width": 128,
+    "height": 128,
+    "bytes": 1454,
+    "sha256": "0c58aa9a18a36c9a674716f15b48d8d9c76425ef78081245bd10169340050545",
+    "resized": false
+   },
+   "xl": {
+    "width": 128,
+    "height": 128,
+    "bytes": 1454,
+    "sha256": "0c58aa9a18a36c9a674716f15b48d8d9c76425ef78081245bd10169340050545",
+    "resized": false
+   }
+  }
+ }
+]

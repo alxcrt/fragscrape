@@ -1,0 +1,1801 @@
+[
+ {
+  "input": {
+   "schema": "flat",
+   "value": {
+    "q": "abcd",
+    "page": "x"
+   }
+  },
+  "output": {
+   "faults": [
+    "q: Too big: expected string to have <=3 characters",
+    "page: Invalid input: expected number, received string"
+   ]
+  }
+ },
+ {
+  "input": {
+   "schema": "flat",
+   "value": {
+    "q": "abc",
+    "page": 1
+   }
+  },
+  "output": {
+   "ok": {
+    "q": "abc",
+    "page": 1
+   }
+  }
+ },
+ {
+  "input": {
+   "schema": "flat",
+   "value": {
+    "q": "abcd",
+    "page": 1
+   }
+  },
+  "output": {
+   "faults": [
+    "q: Too big: expected string to have <=3 characters"
+   ]
+  }
+ },
+ {
+  "input": {
+   "schema": "flat",
+   "value": {}
+  },
+  "output": {
+   "faults": [
+    "q: Invalid input: expected string, received undefined",
+    "page: Invalid input: expected number, received undefined"
+   ]
+  }
+ },
+ {
+  "input": {
+   "schema": "flat",
+   "value": {
+    "q": 5
+   }
+  },
+  "output": {
+   "faults": [
+    "q: Invalid input: expected string, received number",
+    "page: Invalid input: expected number, received undefined"
+   ]
+  }
+ },
+ {
+  "input": {
+   "schema": "flat",
+   "value": null
+  },
+  "output": {
+   "faults": [
+    ": Invalid input: expected object, received null"
+   ]
+  }
+ },
+ {
+  "input": {
+   "schema": "flat",
+   "value": []
+  },
+  "output": {
+   "faults": [
+    ": Invalid input: expected object, received array"
+   ]
+  }
+ },
+ {
+  "input": {
+   "schema": "flat",
+   "value": "text"
+  },
+  "output": {
+   "faults": [
+    ": Invalid input: expected object, received string"
+   ]
+  }
+ },
+ {
+  "input": {
+   "schema": "flat",
+   "value": 5
+  },
+  "output": {
+   "faults": [
+    ": Invalid input: expected object, received number"
+   ]
+  }
+ },
+ {
+  "input": {
+   "schema": "flat",
+   "value": true
+  },
+  "output": {
+   "faults": [
+    ": Invalid input: expected object, received boolean"
+   ]
+  }
+ },
+ {
+  "input": {
+   "schema": "flat",
+   "value": {
+    "q": "😀😀😀",
+    "page": 0
+   }
+  },
+  "output": {
+   "ok": {
+    "q": "😀😀😀",
+    "page": 0
+   }
+  }
+ },
+ {
+  "input": {
+   "schema": "flat",
+   "value": {
+    "q": "😀😀😀😀",
+    "page": -1.5
+   }
+  },
+  "output": {
+   "faults": [
+    "q: Too big: expected string to have <=3 characters"
+   ]
+  }
+ },
+ {
+  "input": {
+   "schema": "flat",
+   "value": {
+    "q": null,
+    "page": null
+   }
+  },
+  "output": {
+   "faults": [
+    "q: Invalid input: expected string, received null",
+    "page: Invalid input: expected number, received null"
+   ]
+  }
+ },
+ {
+  "input": {
+   "schema": "flat",
+   "value": {
+    "q": [],
+    "page": {}
+   }
+  },
+  "output": {
+   "faults": [
+    "q: Invalid input: expected string, received array",
+    "page: Invalid input: expected number, received object"
+   ]
+  }
+ },
+ {
+  "input": {
+   "schema": "either",
+   "value": {
+    "text": "x",
+    "limit": 1.5
+   }
+  },
+  "output": {
+   "faults": [
+    "limit: Invalid input: expected int, received number"
+   ]
+  }
+ },
+ {
+  "input": {
+   "schema": "either",
+   "value": {
+    "texts": [
+     "a",
+     "b",
+     "c",
+     "d"
+    ]
+   }
+  },
+  "output": {
+   "faults": [
+    "texts: Too big: expected array to have <=3 items"
+   ]
+  }
+ },
+ {
+  "input": {
+   "schema": "either",
+   "value": {
+    "texts": [
+     "a",
+     ""
+    ]
+   }
+  },
+  "output": {
+   "faults": [
+    "texts.1: Too small: expected string to have >=1 characters"
+   ]
+  }
+ },
+ {
+  "input": {
+   "schema": "either",
+   "value": {
+    "text": 5
+   }
+  },
+  "output": {
+   "faults": [
+    "text: Invalid input: expected string, received number"
+   ]
+  }
+ },
+ {
+  "input": {
+   "schema": "either",
+   "value": {
+    "text": "",
+    "texts": [
+     "",
+     "",
+     ""
+    ]
+   }
+  },
+  "output": {
+   "faults": [
+    "text: Too small: expected string to have >=1 characters"
+   ]
+  }
+ },
+ {
+  "input": {
+   "schema": "either",
+   "value": {
+    "text": "",
+    "limit": 0,
+    "texts": [
+     "a"
+    ]
+   }
+  },
+  "output": {
+   "faults": [
+    "limit: Too small: expected number to be >=1"
+   ]
+  }
+ },
+ {
+  "input": {
+   "schema": "either",
+   "value": {}
+  },
+  "output": {
+   "faults": [
+    ": Invalid input"
+   ]
+  }
+ },
+ {
+  "input": {
+   "schema": "either",
+   "value": null
+  },
+  "output": {
+   "faults": [
+    ": Invalid input"
+   ]
+  }
+ },
+ {
+  "input": {
+   "schema": "either",
+   "value": []
+  },
+  "output": {
+   "faults": [
+    ": Invalid input"
+   ]
+  }
+ },
+ {
+  "input": {
+   "schema": "either",
+   "value": "text"
+  },
+  "output": {
+   "faults": [
+    ": Invalid input"
+   ]
+  }
+ },
+ {
+  "input": {
+   "schema": "either",
+   "value": {
+    "text": "x"
+   }
+  },
+  "output": {
+   "ok": {
+    "text": "x"
+   }
+  }
+ },
+ {
+  "input": {
+   "schema": "either",
+   "value": {
+    "texts": [
+     "a"
+    ]
+   }
+  },
+  "output": {
+   "ok": {
+    "texts": [
+     "a"
+    ]
+   }
+  }
+ },
+ {
+  "input": {
+   "schema": "either",
+   "value": {
+    "text": "",
+    "texts": 5
+   }
+  },
+  "output": {
+   "faults": [
+    "text: Too small: expected string to have >=1 characters"
+   ]
+  }
+ },
+ {
+  "input": {
+   "schema": "either",
+   "value": {
+    "text": 5,
+    "texts": [
+     ""
+    ]
+   }
+  },
+  "output": {
+   "faults": [
+    "texts.0: Too small: expected string to have >=1 characters"
+   ]
+  }
+ },
+ {
+  "input": {
+   "schema": "either",
+   "value": {
+    "texts": []
+   }
+  },
+  "output": {
+   "faults": [
+    "texts: Too small: expected array to have >=1 items"
+   ]
+  }
+ },
+ {
+  "input": {
+   "schema": "either",
+   "value": {
+    "texts": [
+     "",
+     "",
+     "",
+     ""
+    ]
+   }
+  },
+  "output": {
+   "faults": [
+    "texts: Too big: expected array to have <=3 items"
+   ]
+  }
+ },
+ {
+  "input": {
+   "schema": "either",
+   "value": {
+    "text": ""
+   }
+  },
+  "output": {
+   "faults": [
+    "text: Too small: expected string to have >=1 characters"
+   ]
+  }
+ },
+ {
+  "input": {
+   "schema": "either",
+   "value": {
+    "text": "",
+    "limit": 0
+   }
+  },
+  "output": {
+   "faults": [
+    "text: Too small: expected string to have >=1 characters",
+    "limit: Too small: expected number to be >=1"
+   ]
+  }
+ },
+ {
+  "input": {
+   "schema": "either",
+   "value": {
+    "limit": 0
+   }
+  },
+  "output": {
+   "faults": [
+    ": Invalid input"
+   ]
+  }
+ },
+ {
+  "input": {
+   "schema": "either",
+   "value": {
+    "limit": "x"
+   }
+  },
+  "output": {
+   "faults": [
+    ": Invalid input"
+   ]
+  }
+ },
+ {
+  "input": {
+   "schema": "either",
+   "value": {
+    "text": "x",
+    "limit": 0
+   }
+  },
+  "output": {
+   "faults": [
+    "limit: Too small: expected number to be >=1"
+   ]
+  }
+ },
+ {
+  "input": {
+   "schema": "either",
+   "value": {
+    "texts": [
+     5,
+     ""
+    ]
+   }
+  },
+  "output": {
+   "faults": [
+    "texts.0: Invalid input: expected string, received number",
+    "texts.1: Too small: expected string to have >=1 characters"
+   ]
+  }
+ },
+ {
+  "input": {
+   "schema": "either",
+   "value": {
+    "text": "",
+    "texts": []
+   }
+  },
+  "output": {
+   "faults": [
+    ": Invalid input"
+   ]
+  }
+ },
+ {
+  "input": {
+   "schema": "either",
+   "value": 7
+  },
+  "output": {
+   "faults": [
+    ": Invalid input"
+   ]
+  }
+ },
+ {
+  "input": {
+   "schema": "either",
+   "value": {
+    "text": null,
+    "texts": null
+   }
+  },
+  "output": {
+   "faults": [
+    ": Invalid input"
+   ]
+  }
+ },
+ {
+  "input": {
+   "schema": "inner",
+   "value": {
+    "inner": {
+     "text": "x",
+     "limit": 1.5
+    }
+   }
+  },
+  "output": {
+   "faults": [
+    "inner.limit: Invalid input: expected int, received number"
+   ]
+  }
+ },
+ {
+  "input": {
+   "schema": "inner",
+   "value": {
+    "inner": {
+     "texts": [
+      "a",
+      "b",
+      "c",
+      "d"
+     ]
+    }
+   }
+  },
+  "output": {
+   "faults": [
+    "inner.texts: Too big: expected array to have <=3 items"
+   ]
+  }
+ },
+ {
+  "input": {
+   "schema": "inner",
+   "value": {
+    "inner": {}
+   }
+  },
+  "output": {
+   "faults": [
+    "inner: Invalid input"
+   ]
+  }
+ },
+ {
+  "input": {
+   "schema": "inner",
+   "value": {}
+  },
+  "output": {
+   "faults": [
+    "inner: Invalid input"
+   ]
+  }
+ },
+ {
+  "input": {
+   "schema": "inner",
+   "value": {
+    "inner": null
+   }
+  },
+  "output": {
+   "faults": [
+    "inner: Invalid input"
+   ]
+  }
+ },
+ {
+  "input": {
+   "schema": "inner",
+   "value": {
+    "inner": "x"
+   }
+  },
+  "output": {
+   "faults": [
+    "inner: Invalid input"
+   ]
+  }
+ },
+ {
+  "input": {
+   "schema": "inner",
+   "value": {
+    "inner": {
+     "text": ""
+    }
+   }
+  },
+  "output": {
+   "faults": [
+    "inner.text: Too small: expected string to have >=1 characters"
+   ]
+  }
+ },
+ {
+  "input": {
+   "schema": "inner",
+   "value": null
+  },
+  "output": {
+   "faults": [
+    ": Invalid input: expected object, received null"
+   ]
+  }
+ },
+ {
+  "input": {
+   "schema": "inner",
+   "value": {
+    "inner": {
+     "texts": [
+      "a",
+      ""
+     ]
+    }
+   }
+  },
+  "output": {
+   "faults": [
+    "inner.texts.1: Too small: expected string to have >=1 characters"
+   ]
+  }
+ },
+ {
+  "input": {
+   "schema": "byKind",
+   "value": {
+    "kind": "c"
+   }
+  },
+  "output": {
+   "faults": [
+    "kind: Invalid discriminator value. Expected 'a' | 'b'"
+   ]
+  }
+ },
+ {
+  "input": {
+   "schema": "byKind",
+   "value": {
+    "kind": "a"
+   }
+  },
+  "output": {
+   "ok": {
+    "kind": "a"
+   }
+  }
+ },
+ {
+  "input": {
+   "schema": "byKind",
+   "value": {}
+  },
+  "output": {
+   "faults": [
+    "kind: Invalid discriminator value. Expected 'a' | 'b'"
+   ]
+  }
+ },
+ {
+  "input": {
+   "schema": "byKind",
+   "value": null
+  },
+  "output": {
+   "faults": [
+    ": Invalid input: expected object, received null"
+   ]
+  }
+ },
+ {
+  "input": {
+   "schema": "byKind",
+   "value": {
+    "kind": 5
+   }
+  },
+  "output": {
+   "faults": [
+    "kind: Invalid discriminator value. Expected 'a' | 'b'"
+   ]
+  }
+ },
+ {
+  "input": {
+   "schema": "pair",
+   "value": {}
+  },
+  "output": {
+   "faults": [
+    "a: Invalid input: expected string, received undefined",
+    "b: Invalid input: expected number, received undefined"
+   ]
+  }
+ },
+ {
+  "input": {
+   "schema": "pair",
+   "value": {
+    "a": "x"
+   }
+  },
+  "output": {
+   "faults": [
+    "b: Invalid input: expected number, received undefined"
+   ]
+  }
+ },
+ {
+  "input": {
+   "schema": "pair",
+   "value": {
+    "b": 1
+   }
+  },
+  "output": {
+   "faults": [
+    "a: Invalid input: expected string, received undefined"
+   ]
+  }
+ },
+ {
+  "input": {
+   "schema": "pair",
+   "value": {
+    "a": 1,
+    "b": "x"
+   }
+  },
+  "output": {
+   "faults": [
+    "a: Invalid input: expected string, received number",
+    "b: Invalid input: expected number, received string"
+   ]
+  }
+ },
+ {
+  "input": {
+   "schema": "pair",
+   "value": {
+    "a": "x",
+    "b": 1
+   }
+  },
+  "output": {
+   "ok": {
+    "a": "x",
+    "b": 1
+   }
+  }
+ },
+ {
+  "input": {
+   "schema": "numbers",
+   "value": {
+    "n": 1,
+    "p": 1
+   }
+  },
+  "output": {
+   "ok": {
+    "n": 1,
+    "p": 1
+   }
+  }
+ },
+ {
+  "input": {
+   "schema": "numbers",
+   "value": {
+    "n": 0,
+    "p": 0
+   }
+  },
+  "output": {
+   "faults": [
+    "n: Too small: expected number to be >=1",
+    "p: Too small: expected number to be >0"
+   ]
+  }
+ },
+ {
+  "input": {
+   "schema": "numbers",
+   "value": {
+    "n": 11,
+    "p": -1
+   }
+  },
+  "output": {
+   "faults": [
+    "n: Too big: expected number to be <=10",
+    "p: Too small: expected number to be >0"
+   ]
+  }
+ },
+ {
+  "input": {
+   "schema": "numbers",
+   "value": {
+    "n": 0.5,
+    "p": 0.5
+   }
+  },
+  "output": {
+   "faults": [
+    "n: Invalid input: expected int, received number",
+    "p: Invalid input: expected int, received number"
+   ]
+  }
+ },
+ {
+  "input": {
+   "schema": "numbers",
+   "value": {
+    "n": 10.5,
+    "p": 1,
+    "f": 0.4
+   }
+  },
+  "output": {
+   "faults": [
+    "n: Invalid input: expected int, received number",
+    "f: Too small: expected number to be >=0.5"
+   ]
+  }
+ },
+ {
+  "input": {
+   "schema": "numbers",
+   "value": {
+    "n": 5,
+    "p": 5,
+    "f": 2001
+   }
+  },
+  "output": {
+   "faults": [
+    "f: Too big: expected number to be <=2000"
+   ]
+  }
+ },
+ {
+  "input": {
+   "schema": "numbers",
+   "value": {
+    "n": 5,
+    "p": 5,
+    "f": "1"
+   }
+  },
+  "output": {
+   "faults": [
+    "f: Invalid input: expected number, received string"
+   ]
+  }
+ },
+ {
+  "input": {
+   "schema": "numbers",
+   "value": {
+    "n": "5",
+    "p": null
+   }
+  },
+  "output": {
+   "faults": [
+    "n: Invalid input: expected number, received string",
+    "p: Invalid input: expected number, received null"
+   ]
+  }
+ },
+ {
+  "input": {
+   "schema": "numbers",
+   "value": {
+    "n": 100000000000000000000,
+    "p": 100000000000000000000
+   }
+  },
+  "output": {
+   "faults": [
+    "n: Too big: expected int to be <=9007199254740991",
+    "n: Too big: expected number to be <=10",
+    "p: Too big: expected int to be <=9007199254740991"
+   ]
+  }
+ },
+ {
+  "input": {
+   "schema": "numbers",
+   "value": {
+    "n": -100000000000000000000,
+    "p": -100000000000000000000
+   }
+  },
+  "output": {
+   "faults": [
+    "n: Too small: expected int to be >=-9007199254740991",
+    "n: Too small: expected number to be >=1",
+    "p: Too small: expected int to be >=-9007199254740991",
+    "p: Too small: expected number to be >0"
+   ]
+  }
+ },
+ {
+  "input": {
+   "schema": "numbers",
+   "value": {
+    "n": 5,
+    "p": 5,
+    "f": null
+   }
+  },
+  "output": {
+   "faults": [
+    "f: Invalid input: expected number, received null"
+   ]
+  }
+ },
+ {
+  "input": {
+   "schema": "numbers",
+   "value": {}
+  },
+  "output": {
+   "faults": [
+    "n: Invalid input: expected number, received undefined",
+    "p: Invalid input: expected number, received undefined"
+   ]
+  }
+ },
+ {
+  "input": {
+   "schema": "numbers",
+   "value": {
+    "n": 9007199254740992,
+    "p": 9007199254740991
+   }
+  },
+  "output": {
+   "faults": [
+    "n: Too big: expected int to be <=9007199254740991",
+    "n: Too big: expected number to be <=10"
+   ]
+  }
+ },
+ {
+  "input": {
+   "schema": "numbers",
+   "value": {
+    "n": 0,
+    "p": 1
+   }
+  },
+  "output": {
+   "faults": [
+    "n: Too small: expected number to be >=1"
+   ]
+  }
+ },
+ {
+  "input": {
+   "schema": "numbers",
+   "value": {
+    "n": 1e-7,
+    "p": 1e+21,
+    "f": 1e+21
+   }
+  },
+  "output": {
+   "faults": [
+    "n: Invalid input: expected int, received number",
+    "f: Too big: expected number to be <=2000",
+    "p: Too big: expected int to be <=9007199254740991"
+   ]
+  }
+ },
+ {
+  "input": {
+   "schema": "lists",
+   "value": {
+    "items": [
+     "a",
+     "b"
+    ]
+   }
+  },
+  "output": {
+   "ok": {
+    "items": [
+     "a",
+     "b"
+    ]
+   }
+  }
+ },
+ {
+  "input": {
+   "schema": "lists",
+   "value": {
+    "items": [
+     "a"
+    ]
+   }
+  },
+  "output": {
+   "faults": [
+    "items: Too small: expected array to have >=2 items"
+   ]
+  }
+ },
+ {
+  "input": {
+   "schema": "lists",
+   "value": {
+    "items": []
+   }
+  },
+  "output": {
+   "faults": [
+    "items: Too small: expected array to have >=2 items"
+   ]
+  }
+ },
+ {
+  "input": {
+   "schema": "lists",
+   "value": {
+    "items": [
+     "a",
+     "b",
+     "c",
+     "d"
+    ]
+   }
+  },
+  "output": {
+   "faults": [
+    "items: Too big: expected array to have <=3 items"
+   ]
+  }
+ },
+ {
+  "input": {
+   "schema": "lists",
+   "value": {
+    "items": [
+     "",
+     " "
+    ]
+   }
+  },
+  "output": {
+   "faults": [
+    "items.0: Too small: expected string to have >=1 characters",
+    "items.1: Too small: expected string to have >=1 characters"
+   ]
+  }
+ },
+ {
+  "input": {
+   "schema": "lists",
+   "value": {
+    "items": [
+     "",
+     " ",
+     "",
+     ""
+    ]
+   }
+  },
+  "output": {
+   "faults": [
+    "items: Too big: expected array to have <=3 items"
+   ]
+  }
+ },
+ {
+  "input": {
+   "schema": "lists",
+   "value": {
+    "items": [
+     " a ",
+     5
+    ]
+   }
+  },
+  "output": {
+   "faults": [
+    "items.1: Invalid input: expected string, received number"
+   ]
+  }
+ },
+ {
+  "input": {
+   "schema": "lists",
+   "value": {
+    "items": [
+     5
+    ]
+   }
+  },
+  "output": {
+   "faults": [
+    "items.0: Invalid input: expected string, received number",
+    "items: Too small: expected array to have >=2 items"
+   ]
+  }
+ },
+ {
+  "input": {
+   "schema": "lists",
+   "value": {
+    "items": "a"
+   }
+  },
+  "output": {
+   "faults": [
+    "items: Invalid input: expected array, received string",
+    "items: Too small: expected string to have >=2 characters"
+   ]
+  }
+ },
+ {
+  "input": {
+   "schema": "lists",
+   "value": {}
+  },
+  "output": {
+   "faults": [
+    "items: Invalid input: expected array, received undefined"
+   ]
+  }
+ },
+ {
+  "input": {
+   "schema": "lists",
+   "value": {
+    "items": [
+     "a",
+     "b"
+    ],
+    "rows": [
+     {
+      "id": 1
+     },
+     {
+      "id": 2
+     }
+    ]
+   }
+  },
+  "output": {
+   "ok": {
+    "items": [
+     "a",
+     "b"
+    ],
+    "rows": [
+     {
+      "id": 1
+     },
+     {
+      "id": 2
+     }
+    ]
+   }
+  }
+ },
+ {
+  "input": {
+   "schema": "lists",
+   "value": {
+    "items": [
+     "a",
+     "b"
+    ],
+    "rows": [
+     {
+      "id": 0
+     },
+     {
+      "id": 2
+     },
+     {
+      "id": 3
+     }
+    ]
+   }
+  },
+  "output": {
+   "faults": [
+    "rows: Too big: expected array to have <=2 items"
+   ]
+  }
+ },
+ {
+  "input": {
+   "schema": "lists",
+   "value": {
+    "items": [
+     "a",
+     "b"
+    ],
+    "rows": [
+     {
+      "id": "x"
+     },
+     {},
+     5
+    ]
+   }
+  },
+  "output": {
+   "faults": [
+    "rows: Too big: expected array to have <=2 items"
+   ]
+  }
+ },
+ {
+  "input": {
+   "schema": "lists",
+   "value": {
+    "items": [
+     "a",
+     "b"
+    ],
+    "rows": [
+     {
+      "id": 0
+     },
+     {
+      "id": 0.5
+     },
+     {
+      "id": -1
+     }
+    ]
+   }
+  },
+  "output": {
+   "faults": [
+    "rows: Too big: expected array to have <=2 items"
+   ]
+  }
+ },
+ {
+  "input": {
+   "schema": "lists",
+   "value": {
+    "items": [
+     ""
+    ],
+    "rows": 5
+   }
+  },
+  "output": {
+   "faults": [
+    "items.0: Too small: expected string to have >=1 characters",
+    "items: Too small: expected array to have >=2 items",
+    "rows: Invalid input: expected array, received number"
+   ]
+  }
+ },
+ {
+  "input": {
+   "schema": "lists",
+   "value": {
+    "items": [
+     "",
+     ""
+    ],
+    "rows": [
+     {
+      "id": 0
+     }
+    ]
+   }
+  },
+  "output": {
+   "faults": [
+    "items.0: Too small: expected string to have >=1 characters",
+    "items.1: Too small: expected string to have >=1 characters",
+    "rows.0.id: Too small: expected number to be >0"
+   ]
+  }
+ },
+ {
+  "input": {
+   "schema": "texts",
+   "value": {
+    "s": "ab",
+    "e": "a"
+   }
+  },
+  "output": {
+   "ok": {
+    "s": "ab",
+    "e": "a",
+    "o": "x"
+   }
+  }
+ },
+ {
+  "input": {
+   "schema": "texts",
+   "value": {
+    "s": " a ",
+    "e": "c"
+   }
+  },
+  "output": {
+   "faults": [
+    "s: Too small: expected string to have >=2 characters",
+    "e: Invalid option: expected one of \"a\"|\"b\""
+   ]
+  }
+ },
+ {
+  "input": {
+   "schema": "texts",
+   "value": {
+    "s": "abcde",
+    "e": "b",
+    "o": "y"
+   }
+  },
+  "output": {
+   "faults": [
+    "s: Too big: expected string to have <=4 characters"
+   ]
+  }
+ },
+ {
+  "input": {
+   "schema": "texts",
+   "value": {
+    "s": "  abcd  ",
+    "e": "a",
+    "o": "z"
+   }
+  },
+  "output": {
+   "faults": [
+    "o: Invalid option: expected one of \"x\"|\"y\""
+   ]
+  }
+ },
+ {
+  "input": {
+   "schema": "texts",
+   "value": {
+    "s": 5,
+    "e": 5,
+    "o": 5
+   }
+  },
+  "output": {
+   "faults": [
+    "s: Invalid input: expected string, received number",
+    "e: Invalid option: expected one of \"a\"|\"b\"",
+    "o: Invalid option: expected one of \"x\"|\"y\""
+   ]
+  }
+ },
+ {
+  "input": {
+   "schema": "texts",
+   "value": {}
+  },
+  "output": {
+   "faults": [
+    "s: Invalid input: expected string, received undefined",
+    "e: Invalid option: expected one of \"a\"|\"b\""
+   ]
+  }
+ },
+ {
+  "input": {
+   "schema": "texts",
+   "value": {
+    "s": "ab",
+    "e": "a",
+    "o": null
+   }
+  },
+  "output": {
+   "faults": [
+    "o: Invalid option: expected one of \"x\"|\"y\""
+   ]
+  }
+ },
+ {
+  "input": {
+   "schema": "texts",
+   "value": {
+    "s": "😀",
+    "e": "a"
+   }
+  },
+  "output": {
+   "faults": [
+    "s: Too small: expected string to have >=2 characters"
+   ]
+  }
+ },
+ {
+  "input": {
+   "schema": "texts",
+   "value": {
+    "s": "😀😀",
+    "e": "a"
+   }
+  },
+  "output": {
+   "ok": {
+    "s": "😀😀",
+    "e": "a",
+    "o": "x"
+   }
+  }
+ },
+ {
+  "input": {
+   "schema": "texts",
+   "value": {
+    "s": "😀😀😀😀",
+    "e": "a"
+   }
+  },
+  "output": {
+   "ok": {
+    "s": "😀😀😀😀",
+    "e": "a",
+    "o": "x"
+   }
+  }
+ },
+ {
+  "input": {
+   "schema": "texts",
+   "value": {
+    "s": "😀😀😀😀😀",
+    "e": "a"
+   }
+  },
+  "output": {
+   "faults": [
+    "s: Too big: expected string to have <=4 characters"
+   ]
+  }
+ },
+ {
+  "input": {
+   "schema": "texts",
+   "value": {
+    "s": "ab",
+    "e": "a",
+    "one": "only"
+   }
+  },
+  "output": {
+   "ok": {
+    "s": "ab",
+    "e": "a",
+    "o": "x",
+    "one": "only"
+   }
+  }
+ },
+ {
+  "input": {
+   "schema": "texts",
+   "value": {
+    "s": "ab",
+    "e": "a",
+    "one": "other"
+   }
+  },
+  "output": {
+   "faults": [
+    "one: Invalid input: expected \"only\""
+   ]
+  }
+ },
+ {
+  "input": {
+   "schema": "texts",
+   "value": {
+    "s": "ab",
+    "e": "A"
+   }
+  },
+  "output": {
+   "faults": [
+    "e: Invalid option: expected one of \"a\"|\"b\""
+   ]
+  }
+ },
+ {
+  "input": {
+   "schema": "texts",
+   "value": {
+    "s": " ab﻿",
+    "e": "a"
+   }
+  },
+  "output": {
+   "ok": {
+    "s": "ab",
+    "e": "a",
+    "o": "x"
+   }
+  }
+ },
+ {
+  "input": {
+   "schema": "three",
+   "value": {
+    "a": "x"
+   }
+  },
+  "output": {
+   "ok": {
+    "a": "x"
+   }
+  }
+ },
+ {
+  "input": {
+   "schema": "three",
+   "value": {
+    "b": "x"
+   }
+  },
+  "output": {
+   "ok": {
+    "b": "x"
+   }
+  }
+ },
+ {
+  "input": {
+   "schema": "three",
+   "value": {
+    "c": 1,
+    "d": 1
+   }
+  },
+  "output": {
+   "ok": {
+    "c": 1,
+    "d": 1
+   }
+  }
+ },
+ {
+  "input": {
+   "schema": "three",
+   "value": {}
+  },
+  "output": {
+   "faults": [
+    ": Invalid input"
+   ]
+  }
+ },
+ {
+  "input": {
+   "schema": "three",
+   "value": {
+    "a": ""
+   }
+  },
+  "output": {
+   "faults": [
+    "a: Too small: expected string to have >=1 characters"
+   ]
+  }
+ },
+ {
+  "input": {
+   "schema": "three",
+   "value": {
+    "b": ""
+   }
+  },
+  "output": {
+   "faults": [
+    "b: Too small: expected string to have >=1 characters"
+   ]
+  }
+ },
+ {
+  "input": {
+   "schema": "three",
+   "value": {
+    "c": 0,
+    "d": 0
+   }
+  },
+  "output": {
+   "faults": [
+    "c: Too small: expected number to be >=1",
+    "d: Too small: expected number to be >=1"
+   ]
+  }
+ },
+ {
+  "input": {
+   "schema": "three",
+   "value": {
+    "a": "",
+    "b": ""
+   }
+  },
+  "output": {
+   "faults": [
+    ": Invalid input"
+   ]
+  }
+ },
+ {
+  "input": {
+   "schema": "three",
+   "value": {
+    "a": "",
+    "c": 0,
+    "d": 0
+   }
+  },
+  "output": {
+   "faults": [
+    "a: Too small: expected string to have >=1 characters"
+   ]
+  }
+ },
+ {
+  "input": {
+   "schema": "three",
+   "value": {
+    "a": 5
+   }
+  },
+  "output": {
+   "faults": [
+    "a: Invalid input: expected string, received number"
+   ]
+  }
+ },
+ {
+  "input": {
+   "schema": "three",
+   "value": {
+    "c": 0
+   }
+  },
+  "output": {
+   "faults": [
+    ": Invalid input"
+   ]
+  }
+ },
+ {
+  "input": {
+   "schema": "three",
+   "value": {
+    "c": 0,
+    "d": "x"
+   }
+  },
+  "output": {
+   "faults": [
+    "c: Too small: expected number to be >=1",
+    "d: Invalid input: expected number, received string"
+   ]
+  }
+ },
+ {
+  "input": {
+   "schema": "three",
+   "value": {
+    "a": "",
+    "b": 5
+   }
+  },
+  "output": {
+   "faults": [
+    "a: Too small: expected string to have >=1 characters"
+   ]
+  }
+ },
+ {
+  "input": {
+   "schema": "three",
+   "value": {
+    "a": "",
+    "b": "",
+    "c": 0,
+    "d": 0
+   }
+  },
+  "output": {
+   "faults": [
+    ": Invalid input"
+   ]
+  }
+ },
+ {
+  "input": {
+   "schema": "three",
+   "value": {
+    "a": 5,
+    "b": 5,
+    "c": "x",
+    "d": "x"
+   }
+  },
+  "output": {
+   "faults": [
+    ": Invalid input"
+   ]
+  }
+ },
+ {
+  "input": {
+   "schema": "three",
+   "value": {
+    "a": 5,
+    "b": ""
+   }
+  },
+  "output": {
+   "faults": [
+    "b: Too small: expected string to have >=1 characters"
+   ]
+  }
+ },
+ {
+  "input": {
+   "schema": "three",
+   "value": {
+    "d": 0
+   }
+  },
+  "output": {
+   "faults": [
+    ": Invalid input"
+   ]
+  }
+ }
+]

@@ -1,0 +1,727 @@
+[
+ {
+  "input": "bria",
+  "output": {
+   "modelId": "bria",
+   "maskNeedsRefine": false,
+   "session": {
+    "file": "bria-rmbg-2.0.onnx",
+    "intraOpNumThreads": 3,
+    "graphOptimizationLevel": "all",
+    "enableCpuMemArena": false,
+    "enableMemPattern": false,
+    "executionMode": "sequential",
+    "logSeverityLevel": 3
+   },
+   "tensors": {
+    "photo-1024.png": {
+     "sha256": "618733f72547e82d9f3ae26759f3e3a65e0e8e64a850c23d49c404555c99ea6e",
+     "samples": [
+      [
+       0,
+       2.0434112548828125
+      ],
+      [
+       1,
+       2.0434112548828125
+      ],
+      [
+       1048575,
+       2.0434112548828125
+      ],
+      [
+       1048576,
+       2.1834733486175537
+      ],
+      [
+       2626860,
+       2.3262743949890137
+      ],
+      [
+       3145727,
+       2.3262743949890137
+      ]
+     ]
+    },
+    "cutout-1024.png": {
+     "sha256": "16b568fbbc4428abb58e69e6d849480b5926527452e26cf1f3741211cc746949",
+     "samples": [
+      [
+       0,
+       -0.8164226412773132
+      ],
+      [
+       1,
+       -0.8164226412773132
+      ],
+      [
+       1048575,
+       -0.8164226412773132
+      ],
+      [
+       1048576,
+       -0.1974789947271347
+      ],
+      [
+       2626860,
+       0.16505447030067444
+      ],
+      [
+       3145727,
+       0.16505447030067444
+      ]
+     ]
+    },
+    "photo-1024.jpg": {
+     "sha256": "936841e0bf582489cea1c2b0516fc0df5aa3fb07e76d75902faac06841451b26",
+     "samples": [
+      [
+       0,
+       2.0262866020202637
+      ],
+      [
+       1,
+       2.0262866020202637
+      ],
+      [
+       1048575,
+       2.0262866020202637
+      ],
+      [
+       1048576,
+       2.1834733486175537
+      ],
+      [
+       2626860,
+       2.3262743949890137
+      ],
+      [
+       3145727,
+       2.3262743949890137
+      ]
+     ]
+    }
+   },
+   "masks": {
+    "flat": {
+     "sha256": "30e14955ebf1352266dc2ff8067e68104607e750abb9d3b36582b8af909fcb58",
+     "levels": 1
+    },
+    "ramp": {
+     "sha256": "9dc533a805114a4c9b6317e74016784900fdf8b8af7c7524e0299723bbb6b379",
+     "levels": 256
+    },
+    "blob": {
+     "sha256": "92479b6251c6c85433160830d1b08c38513b9f0675c21f17f039ed0d725d8046",
+     "levels": 256
+    },
+    "noise:7": {
+     "sha256": "e0c8f7e7b241233278dc69dff2cd09d3774153ab47ef504fd43e59fcaa4c7497",
+     "levels": 256
+    },
+    "noise:8": {
+     "sha256": "1b97eae9ff192e0d308e7ea1b1048f37a0b5c7b9f5d6138670718a6eabbcb603",
+     "levels": 256
+    },
+    "nan:9": {
+     "sha256": "0f80398fcb0b78cdb6637dba160cc57b3ee53342d9e5bd8857b2d44e756405d2",
+     "levels": 256
+    },
+    "inf:10": {
+     "sha256": "30e14955ebf1352266dc2ff8067e68104607e750abb9d3b36582b8af909fcb58",
+     "levels": 1
+    },
+    "long:11": {
+     "sha256": "d02002eccd66b8f0880ddb9b74a9c528ba58637223dc3058479f38c15fa7faea",
+     "levels": 256
+    }
+   },
+   "resized": [
+    {
+     "kind": "blob",
+     "width": 600,
+     "height": 900,
+     "file": "masks/blob-600x900.webp"
+    },
+    {
+     "kind": "blob",
+     "width": 157,
+     "height": 113,
+     "file": "masks/blob-157x113.webp"
+    },
+    {
+     "kind": "ramp",
+     "width": 240,
+     "height": 240,
+     "file": "masks/ramp-240x240.webp"
+    },
+    {
+     "kind": "blob",
+     "width": 1440,
+     "height": 1440,
+     "file": "masks/blob-1440x1440.webp"
+    }
+   ]
+  }
+ },
+ {
+  "input": "isnet",
+  "output": {
+   "modelId": "isnet",
+   "maskNeedsRefine": true,
+   "session": {
+    "file": "isnet-general-use.onnx",
+    "intraOpNumThreads": 3,
+    "graphOptimizationLevel": "all",
+    "enableCpuMemArena": false,
+    "enableMemPattern": false,
+    "executionMode": "sequential",
+    "logSeverityLevel": 3
+   },
+   "tensors": {
+    "photo-1024.png": {
+     "sha256": "921cbee7be7d0f357b4c69844692707c584b65d421aebfeeb9cab99c16765248",
+     "samples": [
+      [
+       0,
+       0.4529411792755127
+      ],
+      [
+       1,
+       0.4529411792755127
+      ],
+      [
+       1048575,
+       0.4529411792755127
+      ],
+      [
+       1048576,
+       0.44509804248809814
+      ],
+      [
+       2626860,
+       0.42941176891326904
+      ],
+      [
+       3145727,
+       0.42941176891326904
+      ]
+     ]
+    },
+    "cutout-1024.png": {
+     "sha256": "f7c9669c644ca768eca64551aa6cfbf12baa1004ea99f800325d60fd83da878d",
+     "samples": [
+      [
+       0,
+       -0.20196078717708588
+      ],
+      [
+       1,
+       -0.20196078717708588
+      ],
+      [
+       1048575,
+       -0.20196078717708588
+      ],
+      [
+       1048576,
+       -0.0882352963089943
+      ],
+      [
+       2626860,
+       -0.05686274543404579
+      ],
+      [
+       3145727,
+       -0.05686274543404579
+      ]
+     ]
+    },
+    "photo-1024.jpg": {
+     "sha256": "2e4a1bf26b3f43b287ee29529a701227cef767293f414a6a33623112887c59fb",
+     "samples": [
+      [
+       0,
+       0.4490196108818054
+      ],
+      [
+       1,
+       0.4490196108818054
+      ],
+      [
+       1048575,
+       0.4490196108818054
+      ],
+      [
+       1048576,
+       0.44509804248809814
+      ],
+      [
+       2626860,
+       0.42941176891326904
+      ],
+      [
+       3145727,
+       0.42941176891326904
+      ]
+     ]
+    }
+   },
+   "masks": {
+    "flat": {
+     "sha256": "30e14955ebf1352266dc2ff8067e68104607e750abb9d3b36582b8af909fcb58",
+     "levels": 1
+    },
+    "ramp": {
+     "sha256": "9dc533a805114a4c9b6317e74016784900fdf8b8af7c7524e0299723bbb6b379",
+     "levels": 256
+    },
+    "blob": {
+     "sha256": "92479b6251c6c85433160830d1b08c38513b9f0675c21f17f039ed0d725d8046",
+     "levels": 256
+    },
+    "noise:7": {
+     "sha256": "e0c8f7e7b241233278dc69dff2cd09d3774153ab47ef504fd43e59fcaa4c7497",
+     "levels": 256
+    },
+    "noise:8": {
+     "sha256": "1b97eae9ff192e0d308e7ea1b1048f37a0b5c7b9f5d6138670718a6eabbcb603",
+     "levels": 256
+    },
+    "nan:9": {
+     "sha256": "0f80398fcb0b78cdb6637dba160cc57b3ee53342d9e5bd8857b2d44e756405d2",
+     "levels": 256
+    },
+    "inf:10": {
+     "sha256": "30e14955ebf1352266dc2ff8067e68104607e750abb9d3b36582b8af909fcb58",
+     "levels": 1
+    },
+    "long:11": {
+     "sha256": "d02002eccd66b8f0880ddb9b74a9c528ba58637223dc3058479f38c15fa7faea",
+     "levels": 256
+    }
+   },
+   "resized": []
+  }
+ },
+ {
+  "input": "birefnet",
+  "output": {
+   "modelId": "birefnet",
+   "maskNeedsRefine": true,
+   "session": {
+    "file": "BiRefNet-general-bb_swin_v1_tiny-epoch_232.onnx",
+    "intraOpNumThreads": 3,
+    "graphOptimizationLevel": "all",
+    "enableCpuMemArena": false,
+    "enableMemPattern": false,
+    "executionMode": "sequential",
+    "logSeverityLevel": 3
+   },
+   "tensors": {
+    "photo-1024.png": {
+     "sha256": "618733f72547e82d9f3ae26759f3e3a65e0e8e64a850c23d49c404555c99ea6e",
+     "samples": [
+      [
+       0,
+       2.0434112548828125
+      ],
+      [
+       1,
+       2.0434112548828125
+      ],
+      [
+       1048575,
+       2.0434112548828125
+      ],
+      [
+       1048576,
+       2.1834733486175537
+      ],
+      [
+       2626860,
+       2.3262743949890137
+      ],
+      [
+       3145727,
+       2.3262743949890137
+      ]
+     ]
+    },
+    "cutout-1024.png": {
+     "sha256": "16b568fbbc4428abb58e69e6d849480b5926527452e26cf1f3741211cc746949",
+     "samples": [
+      [
+       0,
+       -0.8164226412773132
+      ],
+      [
+       1,
+       -0.8164226412773132
+      ],
+      [
+       1048575,
+       -0.8164226412773132
+      ],
+      [
+       1048576,
+       -0.1974789947271347
+      ],
+      [
+       2626860,
+       0.16505447030067444
+      ],
+      [
+       3145727,
+       0.16505447030067444
+      ]
+     ]
+    },
+    "photo-1024.jpg": {
+     "sha256": "936841e0bf582489cea1c2b0516fc0df5aa3fb07e76d75902faac06841451b26",
+     "samples": [
+      [
+       0,
+       2.0262866020202637
+      ],
+      [
+       1,
+       2.0262866020202637
+      ],
+      [
+       1048575,
+       2.0262866020202637
+      ],
+      [
+       1048576,
+       2.1834733486175537
+      ],
+      [
+       2626860,
+       2.3262743949890137
+      ],
+      [
+       3145727,
+       2.3262743949890137
+      ]
+     ]
+    }
+   },
+   "masks": {
+    "flat": {
+     "sha256": "30e14955ebf1352266dc2ff8067e68104607e750abb9d3b36582b8af909fcb58",
+     "levels": 1
+    },
+    "ramp": {
+     "sha256": "8b9b58381320512dba96b560f99f06a0e8e739353041e34498919214063c8b3e",
+     "levels": 256
+    },
+    "blob": {
+     "sha256": "5b162254d963b7d0aa3c1a0287f5b68ac2e782428d451856be6518e4941b19e3",
+     "levels": 256
+    },
+    "noise:7": {
+     "sha256": "b6b8b3369bcb6972c467fdc1b3d3496a0aaa2953c63a2ee6eab4c7eda6cbd102",
+     "levels": 119
+    },
+    "noise:8": {
+     "sha256": "6a66d93be828adb33e8f07a219da456ce8327431a95c27970592b63f076977d9",
+     "levels": 119
+    },
+    "nan:9": {
+     "sha256": "87dc8550a8c28482d783fc3b335b020d2dd4a3b87c97367e9742134221791b93",
+     "levels": 119
+    },
+    "inf:10": {
+     "sha256": "3b2e760cef4f2f7dc63bd25fc5cf12f8bf5447ad7dd3cdec09ad2615dabaff5c",
+     "levels": 119
+    },
+    "long:11": {
+     "sha256": "24569ad0ef9ac8be1f6195cd6263c5316b221cadce7795ca2fac37afaf401094",
+     "levels": 119
+    }
+   },
+   "resized": []
+  }
+ },
+ {
+  "input": "no-such-model",
+  "output": {
+   "modelId": "bria",
+   "maskNeedsRefine": false,
+   "session": {
+    "file": "bria-rmbg-2.0.onnx",
+    "intraOpNumThreads": 3,
+    "graphOptimizationLevel": "all",
+    "enableCpuMemArena": false,
+    "enableMemPattern": false,
+    "executionMode": "sequential",
+    "logSeverityLevel": 3
+   },
+   "tensors": {
+    "photo-1024.png": {
+     "sha256": "618733f72547e82d9f3ae26759f3e3a65e0e8e64a850c23d49c404555c99ea6e",
+     "samples": [
+      [
+       0,
+       2.0434112548828125
+      ],
+      [
+       1,
+       2.0434112548828125
+      ],
+      [
+       1048575,
+       2.0434112548828125
+      ],
+      [
+       1048576,
+       2.1834733486175537
+      ],
+      [
+       2626860,
+       2.3262743949890137
+      ],
+      [
+       3145727,
+       2.3262743949890137
+      ]
+     ]
+    },
+    "cutout-1024.png": {
+     "sha256": "16b568fbbc4428abb58e69e6d849480b5926527452e26cf1f3741211cc746949",
+     "samples": [
+      [
+       0,
+       -0.8164226412773132
+      ],
+      [
+       1,
+       -0.8164226412773132
+      ],
+      [
+       1048575,
+       -0.8164226412773132
+      ],
+      [
+       1048576,
+       -0.1974789947271347
+      ],
+      [
+       2626860,
+       0.16505447030067444
+      ],
+      [
+       3145727,
+       0.16505447030067444
+      ]
+     ]
+    },
+    "photo-1024.jpg": {
+     "sha256": "936841e0bf582489cea1c2b0516fc0df5aa3fb07e76d75902faac06841451b26",
+     "samples": [
+      [
+       0,
+       2.0262866020202637
+      ],
+      [
+       1,
+       2.0262866020202637
+      ],
+      [
+       1048575,
+       2.0262866020202637
+      ],
+      [
+       1048576,
+       2.1834733486175537
+      ],
+      [
+       2626860,
+       2.3262743949890137
+      ],
+      [
+       3145727,
+       2.3262743949890137
+      ]
+     ]
+    }
+   },
+   "masks": {
+    "flat": {
+     "sha256": "30e14955ebf1352266dc2ff8067e68104607e750abb9d3b36582b8af909fcb58",
+     "levels": 1
+    },
+    "ramp": {
+     "sha256": "9dc533a805114a4c9b6317e74016784900fdf8b8af7c7524e0299723bbb6b379",
+     "levels": 256
+    },
+    "blob": {
+     "sha256": "92479b6251c6c85433160830d1b08c38513b9f0675c21f17f039ed0d725d8046",
+     "levels": 256
+    },
+    "noise:7": {
+     "sha256": "e0c8f7e7b241233278dc69dff2cd09d3774153ab47ef504fd43e59fcaa4c7497",
+     "levels": 256
+    },
+    "noise:8": {
+     "sha256": "1b97eae9ff192e0d308e7ea1b1048f37a0b5c7b9f5d6138670718a6eabbcb603",
+     "levels": 256
+    },
+    "nan:9": {
+     "sha256": "0f80398fcb0b78cdb6637dba160cc57b3ee53342d9e5bd8857b2d44e756405d2",
+     "levels": 256
+    },
+    "inf:10": {
+     "sha256": "30e14955ebf1352266dc2ff8067e68104607e750abb9d3b36582b8af909fcb58",
+     "levels": 1
+    },
+    "long:11": {
+     "sha256": "d02002eccd66b8f0880ddb9b74a9c528ba58637223dc3058479f38c15fa7faea",
+     "levels": 256
+    }
+   },
+   "resized": []
+  }
+ },
+ {
+  "input": "",
+  "output": {
+   "modelId": "bria",
+   "maskNeedsRefine": false,
+   "session": {
+    "file": "bria-rmbg-2.0.onnx",
+    "intraOpNumThreads": 3,
+    "graphOptimizationLevel": "all",
+    "enableCpuMemArena": false,
+    "enableMemPattern": false,
+    "executionMode": "sequential",
+    "logSeverityLevel": 3
+   },
+   "tensors": {
+    "photo-1024.png": {
+     "sha256": "618733f72547e82d9f3ae26759f3e3a65e0e8e64a850c23d49c404555c99ea6e",
+     "samples": [
+      [
+       0,
+       2.0434112548828125
+      ],
+      [
+       1,
+       2.0434112548828125
+      ],
+      [
+       1048575,
+       2.0434112548828125
+      ],
+      [
+       1048576,
+       2.1834733486175537
+      ],
+      [
+       2626860,
+       2.3262743949890137
+      ],
+      [
+       3145727,
+       2.3262743949890137
+      ]
+     ]
+    },
+    "cutout-1024.png": {
+     "sha256": "16b568fbbc4428abb58e69e6d849480b5926527452e26cf1f3741211cc746949",
+     "samples": [
+      [
+       0,
+       -0.8164226412773132
+      ],
+      [
+       1,
+       -0.8164226412773132
+      ],
+      [
+       1048575,
+       -0.8164226412773132
+      ],
+      [
+       1048576,
+       -0.1974789947271347
+      ],
+      [
+       2626860,
+       0.16505447030067444
+      ],
+      [
+       3145727,
+       0.16505447030067444
+      ]
+     ]
+    },
+    "photo-1024.jpg": {
+     "sha256": "936841e0bf582489cea1c2b0516fc0df5aa3fb07e76d75902faac06841451b26",
+     "samples": [
+      [
+       0,
+       2.0262866020202637
+      ],
+      [
+       1,
+       2.0262866020202637
+      ],
+      [
+       1048575,
+       2.0262866020202637
+      ],
+      [
+       1048576,
+       2.1834733486175537
+      ],
+      [
+       2626860,
+       2.3262743949890137
+      ],
+      [
+       3145727,
+       2.3262743949890137
+      ]
+     ]
+    }
+   },
+   "masks": {
+    "flat": {
+     "sha256": "30e14955ebf1352266dc2ff8067e68104607e750abb9d3b36582b8af909fcb58",
+     "levels": 1
+    },
+    "ramp": {
+     "sha256": "9dc533a805114a4c9b6317e74016784900fdf8b8af7c7524e0299723bbb6b379",
+     "levels": 256
+    },
+    "blob": {
+     "sha256": "92479b6251c6c85433160830d1b08c38513b9f0675c21f17f039ed0d725d8046",
+     "levels": 256
+    },
+    "noise:7": {
+     "sha256": "e0c8f7e7b241233278dc69dff2cd09d3774153ab47ef504fd43e59fcaa4c7497",
+     "levels": 256
+    },
+    "noise:8": {
+     "sha256": "1b97eae9ff192e0d308e7ea1b1048f37a0b5c7b9f5d6138670718a6eabbcb603",
+     "levels": 256
+    },
+    "nan:9": {
+     "sha256": "0f80398fcb0b78cdb6637dba160cc57b3ee53342d9e5bd8857b2d44e756405d2",
+     "levels": 256
+    },
+    "inf:10": {
+     "sha256": "30e14955ebf1352266dc2ff8067e68104607e750abb9d3b36582b8af909fcb58",
+     "levels": 1
+    },
+    "long:11": {
+     "sha256": "d02002eccd66b8f0880ddb9b74a9c528ba58637223dc3058479f38c15fa7faea",
+     "levels": 256
+    }
+   },
+   "resized": []
+  }
+ }
+]

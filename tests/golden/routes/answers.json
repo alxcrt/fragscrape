@@ -1,0 +1,1620 @@
+[
+ {
+  "request": {
+   "method": "GET",
+   "path": "/api/autocomplete"
+  },
+  "needs": null,
+  "status": 400,
+  "body": {
+   "success": false,
+   "code": "invalid_request",
+   "error": "q: Invalid input: expected string, received undefined",
+   "timestamp": "2026-12-05T19:46:40.000Z"
+  }
+ },
+ {
+  "request": {
+   "method": "GET",
+   "path": "/api/autocomplete?q=%20"
+  },
+  "needs": null,
+  "status": 400,
+  "body": {
+   "success": false,
+   "code": "invalid_request",
+   "error": "q: q is required",
+   "timestamp": "2026-12-05T19:46:40.000Z"
+  }
+ },
+ {
+  "request": {
+   "method": "GET",
+   "path": "/api/autocomplete?q=cre&limit=51"
+  },
+  "needs": null,
+  "status": 400,
+  "body": {
+   "success": false,
+   "code": "invalid_request",
+   "error": "limit must be between 1 and 50",
+   "timestamp": "2026-12-05T19:46:40.000Z"
+  }
+ },
+ {
+  "request": {
+   "method": "GET",
+   "path": "/api/match"
+  },
+  "needs": null,
+  "status": 400,
+  "body": {
+   "success": false,
+   "code": "invalid_request",
+   "error": "text: Invalid input: expected string, received undefined",
+   "timestamp": "2026-12-05T19:46:40.000Z"
+  }
+ },
+ {
+  "request": {
+   "method": "GET",
+   "path": "/api/match?text=aventus&limit=0"
+  },
+  "needs": null,
+  "status": 400,
+  "body": {
+   "success": false,
+   "code": "invalid_request",
+   "error": "limit must be between 1 and 10",
+   "timestamp": "2026-12-05T19:46:40.000Z"
+  }
+ },
+ {
+  "request": {
+   "method": "POST",
+   "path": "/api/match",
+   "body": {}
+  },
+  "needs": null,
+  "status": 400,
+  "body": {
+   "success": false,
+   "code": "invalid_request",
+   "error": ": Invalid input",
+   "timestamp": "2026-12-05T19:46:40.000Z"
+  }
+ },
+ {
+  "request": {
+   "method": "POST",
+   "path": "/api/match",
+   "body": {
+    "text": "Creed Aventus",
+    "limit": 1.5
+   }
+  },
+  "needs": null,
+  "status": 400,
+  "body": {
+   "success": false,
+   "code": "invalid_request",
+   "error": "limit: Invalid input: expected int, received number",
+   "timestamp": "2026-12-05T19:46:40.000Z"
+  }
+ },
+ {
+  "request": {
+   "method": "POST",
+   "path": "/api/match",
+   "body": {
+    "texts": [
+     "Creed Aventus",
+     "Creed Aventus",
+     "Creed Aventus",
+     "Creed Aventus",
+     "Creed Aventus",
+     "Creed Aventus",
+     "Creed Aventus",
+     "Creed Aventus",
+     "Creed Aventus",
+     "Creed Aventus",
+     "Creed Aventus",
+     "Creed Aventus",
+     "Creed Aventus",
+     "Creed Aventus",
+     "Creed Aventus",
+     "Creed Aventus",
+     "Creed Aventus",
+     "Creed Aventus",
+     "Creed Aventus",
+     "Creed Aventus",
+     "Creed Aventus"
+    ]
+   }
+  },
+  "needs": null,
+  "status": 400,
+  "body": {
+   "success": false,
+   "code": "invalid_request",
+   "error": "texts: Too big: expected array to have <=20 items",
+   "timestamp": "2026-12-05T19:46:40.000Z"
+  }
+ },
+ {
+  "request": {
+   "method": "POST",
+   "path": "/api/match",
+   "body": {
+    "texts": []
+   }
+  },
+  "needs": null,
+  "status": 400,
+  "body": {
+   "success": false,
+   "code": "invalid_request",
+   "error": "texts: Too small: expected array to have >=1 items",
+   "timestamp": "2026-12-05T19:46:40.000Z"
+  }
+ },
+ {
+  "request": {
+   "method": "GET",
+   "path": "/api/perfumes"
+  },
+  "needs": null,
+  "status": 400,
+  "body": {
+   "success": false,
+   "code": "invalid_request",
+   "error": "ids: Invalid input: expected string, received undefined",
+   "timestamp": "2026-12-05T19:46:40.000Z"
+  }
+ },
+ {
+  "request": {
+   "method": "GET",
+   "path": "/api/perfumes?ids=1,,2"
+  },
+  "needs": null,
+  "status": 400,
+  "body": {
+   "success": false,
+   "code": "invalid_request",
+   "error": "ids: ids must be comma-separated numbers",
+   "timestamp": "2026-12-05T19:46:40.000Z"
+  }
+ },
+ {
+  "request": {
+   "method": "GET",
+   "path": "/api/perfumes?ids=1&include=notes,prices"
+  },
+  "needs": null,
+  "status": 400,
+  "body": {
+   "success": false,
+   "code": "invalid_request",
+   "error": "include.1: include must be one of notes",
+   "timestamp": "2026-12-05T19:46:40.000Z"
+  }
+ },
+ {
+  "request": {
+   "method": "GET",
+   "path": "/api/perfumes?ids=1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51"
+  },
+  "needs": null,
+  "status": 400,
+  "body": {
+   "success": false,
+   "code": "invalid_request",
+   "error": "ids: at most 50 ids",
+   "timestamp": "2026-12-05T19:46:40.000Z"
+  }
+ },
+ {
+  "request": {
+   "method": "GET",
+   "path": "/api/perfumes/0"
+  },
+  "needs": null,
+  "status": 400,
+  "body": {
+   "success": false,
+   "code": "invalid_request",
+   "error": "Invalid id",
+   "timestamp": "2026-12-05T19:46:40.000Z"
+  }
+ },
+ {
+  "request": {
+   "method": "GET",
+   "path": "/api/perfumes/abc"
+  },
+  "needs": null,
+  "status": 400,
+  "body": {
+   "success": false,
+   "code": "invalid_request",
+   "error": "Invalid id",
+   "timestamp": "2026-12-05T19:46:40.000Z"
+  }
+ },
+ {
+  "request": {
+   "method": "GET",
+   "path": "/api/perfumes/1/prices?ml=abc"
+  },
+  "needs": null,
+  "status": 400,
+  "body": {
+   "success": false,
+   "code": "invalid_request",
+   "error": "ml must be between 0.5 and 2000",
+   "timestamp": "2026-12-05T19:46:40.000Z"
+  }
+ },
+ {
+  "request": {
+   "method": "GET",
+   "path": "/api/perfumes/1/prices?ml=5000"
+  },
+  "needs": null,
+  "status": 400,
+  "body": {
+   "success": false,
+   "code": "invalid_request",
+   "error": "ml must be between 0.5 and 2000",
+   "timestamp": "2026-12-05T19:46:40.000Z"
+  }
+ },
+ {
+  "request": {
+   "method": "GET",
+   "path": "/api/perfumes/1/prices?currency=EURO"
+  },
+  "needs": null,
+  "status": 400,
+  "body": {
+   "success": false,
+   "code": "invalid_request",
+   "error": "currency: a three-letter currency code, e.g. EUR",
+   "timestamp": "2026-12-05T19:46:40.000Z"
+  }
+ },
+ {
+  "request": {
+   "method": "GET",
+   "path": "/api/perfumes/1/prices?market=asia"
+  },
+  "needs": null,
+  "status": 400,
+  "body": {
+   "success": false,
+   "code": "invalid_request",
+   "error": "market: market must be one of eu, us",
+   "timestamp": "2026-12-05T19:46:40.000Z"
+  }
+ },
+ {
+  "request": {
+   "method": "GET",
+   "path": "/api/perfumes/0/prices"
+  },
+  "needs": null,
+  "status": 400,
+  "body": {
+   "success": false,
+   "code": "invalid_request",
+   "error": "Invalid id",
+   "timestamp": "2026-12-05T19:46:40.000Z"
+  }
+ },
+ {
+  "request": {
+   "method": "GET",
+   "path": "/api/perfumes/0/prices?ml=0"
+  },
+  "needs": null,
+  "status": 400,
+  "body": {
+   "success": false,
+   "code": "invalid_request",
+   "error": "ml must be between 0.5 and 2000",
+   "timestamp": "2026-12-05T19:46:40.000Z"
+  }
+ },
+ {
+  "request": {
+   "method": "POST",
+   "path": "/api/prices",
+   "body": {}
+  },
+  "needs": null,
+  "status": 400,
+  "body": {
+   "success": false,
+   "code": "invalid_request",
+   "error": "items: Invalid input: expected array, received undefined",
+   "timestamp": "2026-12-05T19:46:40.000Z"
+  }
+ },
+ {
+  "request": {
+   "method": "POST",
+   "path": "/api/prices",
+   "body": {
+    "items": []
+   }
+  },
+  "needs": null,
+  "status": 400,
+  "body": {
+   "success": false,
+   "code": "invalid_request",
+   "error": "items: Too small: expected array to have >=1 items",
+   "timestamp": "2026-12-05T19:46:40.000Z"
+  }
+ },
+ {
+  "request": {
+   "method": "POST",
+   "path": "/api/prices",
+   "body": {
+    "items": [
+     {
+      "id": "x"
+     }
+    ]
+   }
+  },
+  "needs": null,
+  "status": 400,
+  "body": {
+   "success": false,
+   "code": "invalid_request",
+   "error": "items.0.id: Invalid input: expected number, received string",
+   "timestamp": "2026-12-05T19:46:40.000Z"
+  }
+ },
+ {
+  "request": {
+   "method": "POST",
+   "path": "/api/prices",
+   "body": {
+    "items": [
+     {
+      "id": 1,
+      "ml": 0
+     }
+    ]
+   }
+  },
+  "needs": null,
+  "status": 400,
+  "body": {
+   "success": false,
+   "code": "invalid_request",
+   "error": "items.0.ml: Too small: expected number to be >=0.5",
+   "timestamp": "2026-12-05T19:46:40.000Z"
+  }
+ },
+ {
+  "request": {
+   "method": "POST",
+   "path": "/api/prices",
+   "body": {
+    "items": [
+     {
+      "id": 1
+     }
+    ],
+    "currency": "euros"
+   }
+  },
+  "needs": null,
+  "status": 400,
+  "body": {
+   "success": false,
+   "code": "invalid_request",
+   "error": "currency: a three-letter currency code, e.g. EUR",
+   "timestamp": "2026-12-05T19:46:40.000Z"
+  }
+ },
+ {
+  "request": {
+   "method": "POST",
+   "path": "/api/prices",
+   "body": {
+    "items": [
+     {
+      "id": 1
+     }
+    ],
+    "market": "moon"
+   }
+  },
+  "needs": null,
+  "status": 400,
+  "body": {
+   "success": false,
+   "code": "invalid_request",
+   "error": "market: market must be one of eu, us",
+   "timestamp": "2026-12-05T19:46:40.000Z"
+  }
+ },
+ {
+  "request": {
+   "method": "GET",
+   "path": "/api/brands/Dior?page=501"
+  },
+  "needs": null,
+  "status": 400,
+  "body": {
+   "success": false,
+   "code": "invalid_request",
+   "error": "page must be between 1 and 500",
+   "timestamp": "2026-12-05T19:46:40.000Z"
+  }
+ },
+ {
+  "request": {
+   "method": "GET",
+   "path": "/api/rankings"
+  },
+  "needs": null,
+  "status": 400,
+  "body": {
+   "success": false,
+   "code": "invalid_request",
+   "error": "category: Invalid option: expected one of \"mens\"|\"womens\"|\"unisex\"",
+   "timestamp": "2026-12-05T19:46:40.000Z"
+  }
+ },
+ {
+  "request": {
+   "method": "GET",
+   "path": "/api/rankings?category=mens&limit=101"
+  },
+  "needs": null,
+  "status": 400,
+  "body": {
+   "success": false,
+   "code": "invalid_request",
+   "error": "limit must be between 1 and 100",
+   "timestamp": "2026-12-05T19:46:40.000Z"
+  }
+ },
+ {
+  "request": {
+   "method": "GET",
+   "path": "/api/rankings?category=mens&production=soon"
+  },
+  "needs": null,
+  "status": 400,
+  "body": {
+   "success": false,
+   "code": "invalid_request",
+   "error": "production: Invalid option: expected one of \"in-production\"|\"discontinued\"|\"all\"",
+   "timestamp": "2026-12-05T19:46:40.000Z"
+  }
+ },
+ {
+  "request": {
+   "method": "GET",
+   "path": "/api/nothing?x=1"
+  },
+  "needs": null,
+  "status": 404,
+  "body": {
+   "success": false,
+   "code": "not_found",
+   "error": "Route /api/nothing?x=1 not found",
+   "timestamp": "2026-12-05T19:46:40.000Z"
+  }
+ },
+ {
+  "request": {
+   "method": "GET",
+   "path": "/api/perfumes?ids=2,1,99999999,3"
+  },
+  "needs": "batch",
+  "status": 200,
+  "body": {
+   "success": true,
+   "data": [
+    {
+     "id": 2,
+     "name": "Sauvage",
+     "brand": "Dior",
+     "imageStatus": "none",
+     "imageVersion": 7,
+     "variant": "Eau de Parfum",
+     "year": 2018,
+     "rating": 8,
+     "votes": 500
+    },
+    {
+     "id": 1,
+     "name": "Aventus",
+     "brand": "Creed",
+     "imageStatus": "none",
+     "imageVersion": 7,
+     "year": 2010,
+     "gender": "male",
+     "rating": 8.4,
+     "votes": 9000
+    },
+    {
+     "id": 3,
+     "name": "Homme Intense",
+     "brand": "Dior",
+     "imageStatus": "none",
+     "imageVersion": 7,
+     "year": 2011
+    }
+   ],
+   "timestamp": "2026-12-05T19:46:40.000Z"
+  }
+ },
+ {
+  "request": {
+   "method": "GET",
+   "path": "/api/perfumes?ids=3,3,1"
+  },
+  "needs": "batch",
+  "status": 200,
+  "body": {
+   "success": true,
+   "data": [
+    {
+     "id": 3,
+     "name": "Homme Intense",
+     "brand": "Dior",
+     "imageStatus": "none",
+     "imageVersion": 7,
+     "year": 2011
+    },
+    {
+     "id": 1,
+     "name": "Aventus",
+     "brand": "Creed",
+     "imageStatus": "none",
+     "imageVersion": 7,
+     "year": 2010,
+     "gender": "male",
+     "rating": 8.4,
+     "votes": 9000
+    }
+   ],
+   "timestamp": "2026-12-05T19:46:40.000Z"
+  }
+ },
+ {
+  "request": {
+   "method": "GET",
+   "path": "/api/perfumes?ids=1,2&include=notes"
+  },
+  "needs": "batch",
+  "status": 200,
+  "body": {
+   "success": true,
+   "data": [
+    {
+     "id": 1,
+     "name": "Aventus",
+     "brand": "Creed",
+     "imageStatus": "none",
+     "imageVersion": 7,
+     "year": 2010,
+     "gender": "male",
+     "rating": 8.4,
+     "votes": 9000,
+     "notes": {
+      "top": [
+       "Pineapple",
+       "Bergamot"
+      ],
+      "heart": [
+       "Birch"
+      ],
+      "base": [
+       "Musk",
+       "Oakmoss"
+      ]
+     }
+    },
+    {
+     "id": 2,
+     "name": "Sauvage",
+     "brand": "Dior",
+     "imageStatus": "none",
+     "imageVersion": 7,
+     "variant": "Eau de Parfum",
+     "year": 2018,
+     "rating": 8,
+     "votes": 500,
+     "notesPending": true
+    }
+   ],
+   "incomplete": true,
+   "retryAfter": 60,
+   "timestamp": "2026-12-05T19:46:40.000Z"
+  }
+ },
+ {
+  "request": {
+   "method": "GET",
+   "path": "/api/perfumes?ids=99999999999999999999"
+  },
+  "needs": "batch",
+  "status": 200,
+  "body": {
+   "success": true,
+   "data": [],
+   "timestamp": "2026-12-05T19:46:40.000Z"
+  }
+ },
+ {
+  "request": {
+   "method": "GET",
+   "path": "/api/perfumes/1"
+  },
+  "needs": "detail",
+  "status": 200,
+  "body": {
+   "success": true,
+   "data": {
+    "id": 1,
+    "name": "Aventus",
+    "brand": "Creed",
+    "imageStatus": "none",
+    "imageVersion": 7,
+    "year": 2010,
+    "gender": "male",
+    "rating": 8.4,
+    "votes": 9000,
+    "similar": [],
+    "notes": {
+     "top": [
+      "Pineapple",
+      "Bergamot"
+     ],
+     "heart": [
+      "Birch"
+     ],
+     "base": [
+      "Musk",
+      "Oakmoss"
+     ]
+    }
+   },
+   "timestamp": "2026-12-05T19:46:40.000Z"
+  }
+ },
+ {
+  "request": {
+   "method": "GET",
+   "path": "/api/perfumes/99999999"
+  },
+  "needs": "detail",
+  "status": 404,
+  "body": {
+   "success": false,
+   "code": "not_found",
+   "error": "Perfume 99999999 not found",
+   "timestamp": "2026-12-05T19:46:40.000Z"
+  }
+ },
+ {
+  "request": {
+   "method": "GET",
+   "path": "/api/perfumes/1/prices"
+  },
+  "needs": "prices",
+  "status": 200,
+  "body": {
+   "success": true,
+   "data": {
+    "id": 1,
+    "currency": "USD",
+    "market": "us",
+    "via": "list",
+    "asOf": "2026-12-05T19:46:40.000Z",
+    "listed": true,
+    "estimate": {
+     "ml": 100,
+     "price": 130,
+     "basis": "shops",
+     "low": 120,
+     "high": 140,
+     "shops": 2
+    },
+    "sizes": [
+     {
+      "ml": 50,
+      "price": 90,
+      "low": 90,
+      "high": 90,
+      "shops": 1
+     },
+     {
+      "ml": 100,
+      "price": 130,
+      "low": 120,
+      "high": 140,
+      "shops": 2
+     }
+    ],
+    "offers": [
+     {
+      "shop": "shop2.com",
+      "ml": 50,
+      "price": 90
+     },
+     {
+      "shop": "shop1.com",
+      "ml": 100,
+      "price": 120
+     },
+     {
+      "shop": "shop0.com",
+      "ml": 100,
+      "price": 140
+     }
+    ]
+   },
+   "timestamp": "2026-12-05T19:46:40.000Z"
+  }
+ },
+ {
+  "request": {
+   "method": "GET",
+   "path": "/api/perfumes/1/prices?ml=50"
+  },
+  "needs": "prices",
+  "status": 200,
+  "body": {
+   "success": true,
+   "data": {
+    "id": 1,
+    "currency": "USD",
+    "market": "us",
+    "via": "list",
+    "asOf": "2026-12-05T19:46:40.000Z",
+    "listed": true,
+    "estimate": {
+     "ml": 50,
+     "price": 90,
+     "basis": "shops",
+     "low": 90,
+     "high": 90,
+     "shops": 1
+    },
+    "sizes": [
+     {
+      "ml": 50,
+      "price": 90,
+      "low": 90,
+      "high": 90,
+      "shops": 1
+     },
+     {
+      "ml": 100,
+      "price": 130,
+      "low": 120,
+      "high": 140,
+      "shops": 2
+     }
+    ],
+    "offers": [
+     {
+      "shop": "shop2.com",
+      "ml": 50,
+      "price": 90
+     },
+     {
+      "shop": "shop1.com",
+      "ml": 100,
+      "price": 120
+     },
+     {
+      "shop": "shop0.com",
+      "ml": 100,
+      "price": 140
+     }
+    ]
+   },
+   "timestamp": "2026-12-05T19:46:40.000Z"
+  }
+ },
+ {
+  "request": {
+   "method": "GET",
+   "path": "/api/perfumes/1/prices?ml=7.5&market=US"
+  },
+  "needs": "prices",
+  "status": 200,
+  "body": {
+   "success": true,
+   "data": {
+    "id": 1,
+    "currency": "USD",
+    "market": "us",
+    "via": "list",
+    "asOf": "2026-12-05T19:46:40.000Z",
+    "listed": true,
+    "estimate": {
+     "ml": 7.5,
+     "price": 17.75,
+     "basis": "scaled"
+    },
+    "sizes": [
+     {
+      "ml": 50,
+      "price": 90,
+      "low": 90,
+      "high": 90,
+      "shops": 1
+     },
+     {
+      "ml": 100,
+      "price": 130,
+      "low": 120,
+      "high": 140,
+      "shops": 2
+     }
+    ],
+    "offers": [
+     {
+      "shop": "shop2.com",
+      "ml": 50,
+      "price": 90
+     },
+     {
+      "shop": "shop1.com",
+      "ml": 100,
+      "price": 120
+     },
+     {
+      "shop": "shop0.com",
+      "ml": 100,
+      "price": 140
+     }
+    ]
+   },
+   "timestamp": "2026-12-05T19:46:40.000Z"
+  }
+ },
+ {
+  "request": {
+   "method": "GET",
+   "path": "/api/perfumes/2/prices"
+  },
+  "needs": "prices",
+  "status": 200,
+  "body": {
+   "success": true,
+   "data": {
+    "id": 2,
+    "currency": "USD",
+    "market": "us",
+    "via": "list",
+    "asOf": "2026-12-05T19:46:40.000Z",
+    "listed": true,
+    "estimate": {
+     "ml": 60,
+     "price": 95,
+     "basis": "shops",
+     "low": 95,
+     "high": 95,
+     "shops": 1
+    },
+    "sizes": [
+     {
+      "ml": 60,
+      "price": 95,
+      "low": 95,
+      "high": 95,
+      "shops": 1
+     }
+    ],
+    "offers": [
+     {
+      "shop": "shop0.com",
+      "ml": 60,
+      "price": 95
+     }
+    ]
+   },
+   "timestamp": "2026-12-05T19:46:40.000Z"
+  }
+ },
+ {
+  "request": {
+   "method": "GET",
+   "path": "/api/perfumes/3/prices"
+  },
+  "needs": "prices",
+  "status": 200,
+  "body": {
+   "success": true,
+   "data": {
+    "id": 3,
+    "currency": null,
+    "estimate": null,
+    "sizes": [],
+    "offers": []
+   },
+   "timestamp": "2026-12-05T19:46:40.000Z"
+  }
+ },
+ {
+  "request": {
+   "method": "GET",
+   "path": "/api/perfumes/99999999/prices"
+  },
+  "needs": "prices",
+  "status": 404,
+  "body": {
+   "success": false,
+   "code": "not_found",
+   "error": "Perfume 99999999 not found",
+   "timestamp": "2026-12-05T19:46:40.000Z"
+  }
+ },
+ {
+  "request": {
+   "method": "POST",
+   "path": "/api/prices",
+   "body": {
+    "items": [
+     {
+      "id": 2
+     },
+     {
+      "id": 99999999
+     },
+     {
+      "id": 1,
+      "ml": 50
+     },
+     {
+      "id": 99999998
+     }
+    ]
+   }
+  },
+  "needs": "shelf",
+  "status": 200,
+  "body": {
+   "success": true,
+   "data": [
+    {
+     "id": 2,
+     "currency": "USD",
+     "market": "us",
+     "via": "list",
+     "asOf": "2026-12-05T19:46:40.000Z",
+     "listed": true,
+     "estimate": {
+      "ml": 60,
+      "price": 95,
+      "basis": "shops",
+      "low": 95,
+      "high": 95,
+      "shops": 1
+     },
+     "sizes": [
+      {
+       "ml": 60,
+       "price": 95,
+       "low": 95,
+       "high": 95,
+       "shops": 1
+      }
+     ],
+     "offers": [
+      {
+       "shop": "shop0.com",
+       "ml": 60,
+       "price": 95
+      }
+     ]
+    },
+    {
+     "id": 1,
+     "currency": "USD",
+     "market": "us",
+     "via": "list",
+     "asOf": "2026-12-05T19:46:40.000Z",
+     "listed": true,
+     "estimate": {
+      "ml": 50,
+      "price": 90,
+      "basis": "shops",
+      "low": 90,
+      "high": 90,
+      "shops": 1
+     },
+     "sizes": [
+      {
+       "ml": 50,
+       "price": 90,
+       "low": 90,
+       "high": 90,
+       "shops": 1
+      },
+      {
+       "ml": 100,
+       "price": 130,
+       "low": 120,
+       "high": 140,
+       "shops": 2
+      }
+     ],
+     "offers": [
+      {
+       "shop": "shop2.com",
+       "ml": 50,
+       "price": 90
+      },
+      {
+       "shop": "shop1.com",
+       "ml": 100,
+       "price": 120
+      },
+      {
+       "shop": "shop0.com",
+       "ml": 100,
+       "price": 140
+      }
+     ]
+    }
+   ],
+   "timestamp": "2026-12-05T19:46:40.000Z"
+  }
+ },
+ {
+  "request": {
+   "method": "POST",
+   "path": "/api/prices",
+   "body": {
+    "items": [
+     {
+      "id": 1
+     },
+     {
+      "id": 3
+     }
+    ]
+   }
+  },
+  "needs": "shelf",
+  "status": 200,
+  "body": {
+   "success": true,
+   "data": [
+    {
+     "id": 1,
+     "currency": "USD",
+     "market": "us",
+     "via": "list",
+     "asOf": "2026-12-05T19:46:40.000Z",
+     "listed": true,
+     "estimate": {
+      "ml": 100,
+      "price": 130,
+      "basis": "shops",
+      "low": 120,
+      "high": 140,
+      "shops": 2
+     },
+     "sizes": [
+      {
+       "ml": 50,
+       "price": 90,
+       "low": 90,
+       "high": 90,
+       "shops": 1
+      },
+      {
+       "ml": 100,
+       "price": 130,
+       "low": 120,
+       "high": 140,
+       "shops": 2
+      }
+     ],
+     "offers": [
+      {
+       "shop": "shop2.com",
+       "ml": 50,
+       "price": 90
+      },
+      {
+       "shop": "shop1.com",
+       "ml": 100,
+       "price": 120
+      },
+      {
+       "shop": "shop0.com",
+       "ml": 100,
+       "price": 140
+      }
+     ]
+    },
+    {
+     "id": 3,
+     "currency": null,
+     "estimate": null,
+     "sizes": [],
+     "offers": []
+    }
+   ],
+   "timestamp": "2026-12-05T19:46:40.000Z"
+  }
+ },
+ {
+  "request": {
+   "method": "POST",
+   "path": "/api/prices",
+   "body": {
+    "items": [
+     {
+      "id": 1
+     },
+     {
+      "id": 1,
+      "ml": 50
+     }
+    ],
+    "market": "us"
+   }
+  },
+  "needs": "shelf",
+  "status": 200,
+  "body": {
+   "success": true,
+   "data": [
+    {
+     "id": 1,
+     "currency": "USD",
+     "market": "us",
+     "via": "list",
+     "asOf": "2026-12-05T19:46:40.000Z",
+     "listed": true,
+     "estimate": {
+      "ml": 100,
+      "price": 130,
+      "basis": "shops",
+      "low": 120,
+      "high": 140,
+      "shops": 2
+     },
+     "sizes": [
+      {
+       "ml": 50,
+       "price": 90,
+       "low": 90,
+       "high": 90,
+       "shops": 1
+      },
+      {
+       "ml": 100,
+       "price": 130,
+       "low": 120,
+       "high": 140,
+       "shops": 2
+      }
+     ],
+     "offers": [
+      {
+       "shop": "shop2.com",
+       "ml": 50,
+       "price": 90
+      },
+      {
+       "shop": "shop1.com",
+       "ml": 100,
+       "price": 120
+      },
+      {
+       "shop": "shop0.com",
+       "ml": 100,
+       "price": 140
+      }
+     ]
+    },
+    {
+     "id": 1,
+     "currency": "USD",
+     "market": "us",
+     "via": "list",
+     "asOf": "2026-12-05T19:46:40.000Z",
+     "listed": true,
+     "estimate": {
+      "ml": 50,
+      "price": 90,
+      "basis": "shops",
+      "low": 90,
+      "high": 90,
+      "shops": 1
+     },
+     "sizes": [
+      {
+       "ml": 50,
+       "price": 90,
+       "low": 90,
+       "high": 90,
+       "shops": 1
+      },
+      {
+       "ml": 100,
+       "price": 130,
+       "low": 120,
+       "high": 140,
+       "shops": 2
+      }
+     ],
+     "offers": [
+      {
+       "shop": "shop2.com",
+       "ml": 50,
+       "price": 90
+      },
+      {
+       "shop": "shop1.com",
+       "ml": 100,
+       "price": 120
+      },
+      {
+       "shop": "shop0.com",
+       "ml": 100,
+       "price": 140
+      }
+     ]
+    }
+   ],
+   "timestamp": "2026-12-05T19:46:40.000Z"
+  }
+ },
+ {
+  "request": {
+   "method": "GET",
+   "path": "/api/match?text=CREED%20AVENTUS%20eau%20de%20parfum%20100ml%20vaporisateur"
+  },
+  "needs": "match",
+  "status": 200,
+  "body": {
+   "success": true,
+   "data": {
+    "match": {
+     "id": 1,
+     "name": "Aventus",
+     "brand": "Creed",
+     "imageStatus": "none",
+     "imageVersion": 7,
+     "year": 2010,
+     "gender": "male",
+     "rating": 8.4,
+     "votes": 9000,
+     "confidence": 0.912
+    },
+    "alternatives": [],
+    "ml": 100
+   },
+   "timestamp": "2026-12-05T19:46:40.000Z"
+  }
+ },
+ {
+  "request": {
+   "method": "GET",
+   "path": "/api/match?text=zzqqxxyy%2050%20ml"
+  },
+  "needs": "match",
+  "status": 200,
+  "body": {
+   "success": true,
+   "data": {
+    "match": null,
+    "alternatives": [],
+    "ml": 50
+   },
+   "timestamp": "2026-12-05T19:46:40.000Z"
+  }
+ },
+ {
+  "request": {
+   "method": "POST",
+   "path": "/api/match",
+   "body": {
+    "text": "Dior Sauvage EDP 60 ml",
+    "limit": 2
+   }
+  },
+  "needs": "match",
+  "status": 200,
+  "body": {
+   "success": true,
+   "data": {
+    "match": {
+     "id": 2,
+     "name": "Sauvage",
+     "brand": "Dior",
+     "imageStatus": "none",
+     "imageVersion": 7,
+     "variant": "Eau de Parfum",
+     "year": 2018,
+     "rating": 8,
+     "votes": 500,
+     "confidence": 0.993
+    },
+    "alternatives": [],
+    "ml": 60
+   },
+   "timestamp": "2026-12-05T19:46:40.000Z"
+  }
+ },
+ {
+  "request": {
+   "method": "POST",
+   "path": "/api/match",
+   "body": {
+    "texts": [
+     "Creed Aventus 100 ml",
+     "Dior Sauvage",
+     "Dior Homme Intense",
+     "zzqqxxyy"
+    ]
+   }
+  },
+  "needs": "match",
+  "status": 200,
+  "body": {
+   "success": true,
+   "data": [
+    {
+     "text": "Creed Aventus 100 ml",
+     "match": {
+      "id": 1,
+      "name": "Aventus",
+      "brand": "Creed",
+      "imageStatus": "none",
+      "imageVersion": 7,
+      "year": 2010,
+      "gender": "male",
+      "rating": 8.4,
+      "votes": 9000,
+      "confidence": 1
+     },
+     "alternatives": [],
+     "ml": 100
+    },
+    {
+     "text": "Dior Sauvage",
+     "match": {
+      "id": 2,
+      "name": "Sauvage",
+      "brand": "Dior",
+      "imageStatus": "none",
+      "imageVersion": 7,
+      "variant": "Eau de Parfum",
+      "year": 2018,
+      "rating": 8,
+      "votes": 500,
+      "confidence": 0.993
+     },
+     "alternatives": [],
+     "ml": null
+    },
+    {
+     "text": "Dior Homme Intense",
+     "match": {
+      "id": 3,
+      "name": "Homme Intense",
+      "brand": "Dior",
+      "imageStatus": "none",
+      "imageVersion": 7,
+      "year": 2011,
+      "confidence": 0.98
+     },
+     "alternatives": [
+      {
+       "id": 4,
+       "name": "Fahrenheit",
+       "brand": "Dior",
+       "imageStatus": "none",
+       "imageVersion": 7,
+       "year": 1988,
+       "confidence": 0.333
+      },
+      {
+       "id": 2,
+       "name": "Sauvage",
+       "brand": "Dior",
+       "imageStatus": "none",
+       "imageVersion": 7,
+       "variant": "Eau de Parfum",
+       "year": 2018,
+       "rating": 8,
+       "votes": 500,
+       "confidence": 0.321
+      }
+     ],
+     "ml": null
+    },
+    {
+     "text": "zzqqxxyy",
+     "match": null,
+     "alternatives": [],
+     "ml": null
+    }
+   ],
+   "timestamp": "2026-12-05T19:46:40.000Z"
+  }
+ },
+ {
+  "step": {
+   "sql": "INSERT INTO upstream_requests (source, at) VALUES ('first', 1796500000), ('first', 1796500000), ('first', 1796500000), ('first', 1796500000), ('first', 1796500000), ('first', 1796500000), ('first', 1796500000), ('first', 1796500000), ('first', 1796500000), ('first', 1796500000), ('first', 1796500000), ('first', 1796500000)"
+  }
+ },
+ {
+  "request": {
+   "method": "GET",
+   "path": "/api/perfumes/4/prices"
+  },
+  "needs": "prices",
+  "status": 200,
+  "body": {
+   "success": true,
+   "data": {
+    "id": 4,
+    "currency": null,
+    "estimate": null,
+    "sizes": [],
+    "offers": []
+   },
+   "incomplete": true,
+   "retryAfter": 30,
+   "timestamp": "2026-12-05T19:46:40.000Z"
+  }
+ },
+ {
+  "request": {
+   "method": "POST",
+   "path": "/api/prices",
+   "body": {
+    "items": [
+     {
+      "id": 1
+     },
+     {
+      "id": 4
+     },
+     {
+      "id": 99999999
+     }
+    ]
+   }
+  },
+  "needs": "shelf",
+  "status": 200,
+  "body": {
+   "success": true,
+   "data": [
+    {
+     "id": 1,
+     "currency": "USD",
+     "market": "us",
+     "via": "list",
+     "asOf": "2026-12-05T19:46:40.000Z",
+     "listed": true,
+     "estimate": {
+      "ml": 100,
+      "price": 130,
+      "basis": "shops",
+      "low": 120,
+      "high": 140,
+      "shops": 2
+     },
+     "sizes": [
+      {
+       "ml": 50,
+       "price": 90,
+       "low": 90,
+       "high": 90,
+       "shops": 1
+      },
+      {
+       "ml": 100,
+       "price": 130,
+       "low": 120,
+       "high": 140,
+       "shops": 2
+      }
+     ],
+     "offers": [
+      {
+       "shop": "shop2.com",
+       "ml": 50,
+       "price": 90
+      },
+      {
+       "shop": "shop1.com",
+       "ml": 100,
+       "price": 120
+      },
+      {
+       "shop": "shop0.com",
+       "ml": 100,
+       "price": 140
+      }
+     ]
+    },
+    {
+     "id": 4,
+     "currency": null,
+     "estimate": null,
+     "sizes": [],
+     "offers": [],
+     "pending": true
+    }
+   ],
+   "incomplete": true,
+   "retryAfter": 60,
+   "timestamp": "2026-12-05T19:46:40.000Z"
+  }
+ },
+ {
+  "request": {
+   "method": "GET",
+   "path": "/api/perfumes?ids=4,1&include=notes"
+  },
+  "needs": "batch",
+  "status": 200,
+  "body": {
+   "success": true,
+   "data": [
+    {
+     "id": 4,
+     "name": "Fahrenheit",
+     "brand": "Dior",
+     "imageStatus": "none",
+     "imageVersion": 7,
+     "year": 1988,
+     "notesPending": true
+    },
+    {
+     "id": 1,
+     "name": "Aventus",
+     "brand": "Creed",
+     "imageStatus": "none",
+     "imageVersion": 7,
+     "year": 2010,
+     "gender": "male",
+     "rating": 8.4,
+     "votes": 9000,
+     "notes": {
+      "top": [
+       "Pineapple",
+       "Bergamot"
+      ],
+      "heart": [
+       "Birch"
+      ],
+      "base": [
+       "Musk",
+       "Oakmoss"
+      ]
+     }
+    }
+   ],
+   "incomplete": true,
+   "retryAfter": 60,
+   "timestamp": "2026-12-05T19:46:40.000Z"
+  }
+ }
+]

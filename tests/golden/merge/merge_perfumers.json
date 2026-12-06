@@ -1,0 +1,3929 @@
+[
+ {
+  "input": {
+   "first": "Nathalie Lorson",
+   "second": [
+    "Nathalie Lorson",
+    "Jane Doe"
+   ]
+  },
+  "output": "Nathalie Lorson, Jane Doe"
+ },
+ {
+  "input": {
+   "first": null,
+   "second": [
+    "Jane Doe"
+   ]
+  },
+  "output": "Jane Doe"
+ },
+ {
+  "input": {
+   "first": null,
+   "second": []
+  },
+  "output": null
+ },
+ {
+  "input": {
+   "first": "",
+   "second": []
+  },
+  "output": null
+ },
+ {
+  "input": {
+   "first": "",
+   "second": [
+    ""
+   ]
+  },
+  "output": ""
+ },
+ {
+  "input": {
+   "first": " ",
+   "second": []
+  },
+  "output": " "
+ },
+ {
+  "input": {
+   "first": ",",
+   "second": []
+  },
+  "output": null
+ },
+ {
+  "input": {
+   "first": " , ",
+   "second": [
+    "A"
+   ]
+  },
+  "output": "A"
+ },
+ {
+  "input": {
+   "first": "A,B",
+   "second": []
+  },
+  "output": "A, B"
+ },
+ {
+  "input": {
+   "first": "A , B",
+   "second": [
+    "B",
+    "C"
+   ]
+  },
+  "output": "A, B, C"
+ },
+ {
+  "input": {
+   "first": "A ,, B",
+   "second": []
+  },
+  "output": "A, B"
+ },
+ {
+  "input": {
+   "first": " A , B ",
+   "second": [
+    "a",
+    "b"
+   ]
+  },
+  "output": " A, B "
+ },
+ {
+  "input": {
+   "first": "A,\tB\n, C",
+   "second": [
+    "c"
+   ]
+  },
+  "output": "A, B, C"
+ },
+ {
+  "input": {
+   "first": "A B, B A",
+   "second": [
+    "A B"
+   ]
+  },
+  "output": "A B, B A"
+ },
+ {
+  "input": {
+   "first": "A, A",
+   "second": [
+    "A"
+   ]
+  },
+  "output": "A, A"
+ },
+ {
+  "input": {
+   "first": "A",
+   "second": [
+    "A",
+    "A",
+    "B",
+    "B"
+   ]
+  },
+  "output": "A, B"
+ },
+ {
+  "input": {
+   "first": "A,",
+   "second": [
+    "B"
+   ]
+  },
+  "output": "A, B"
+ },
+ {
+  "input": {
+   "first": ",A",
+   "second": [
+    "B"
+   ]
+  },
+  "output": "A, B"
+ },
+ {
+  "input": {
+   "first": "A;B",
+   "second": [
+    "B"
+   ]
+  },
+  "output": "A;B, B"
+ },
+ {
+  "input": {
+   "first": "Jean-Claude Ellena",
+   "second": [
+    "Jean Claude Ellena",
+    "Ellena Jean-Claude"
+   ]
+  },
+  "output": "Jean-Claude Ellena"
+ },
+ {
+  "input": {
+   "first": "François Demachy",
+   "second": [
+    "Francois Demachy",
+    "FRANCOIS DEMACHY"
+   ]
+  },
+  "output": "François Demachy"
+ },
+ {
+  "input": {
+   "first": "A , B",
+   "second": []
+  },
+  "output": "A, B"
+ },
+ {
+  "input": {
+   "first": "A​,​B",
+   "second": []
+  },
+  "output": "A​, ​B"
+ },
+ {
+  "input": {
+   "first": "A﻿,﻿B",
+   "second": []
+  },
+  "output": "A, B"
+ },
+ {
+  "input": {
+   "first": null,
+   "second": [
+    "Jean-Claude Ellena",
+    "Jacques Polge",
+    "Olivier Polge"
+   ]
+  },
+  "output": "Jean-Claude Ellena, Jacques Polge, Olivier Polge"
+ },
+ {
+  "input": {
+   "first": null,
+   "second": [
+    "Dominique Ropion",
+    "NATHALIE LORSON",
+    "Morillas"
+   ]
+  },
+  "output": "Dominique Ropion, NATHALIE LORSON, Morillas"
+ },
+ {
+  "input": {
+   "first": "",
+   "second": []
+  },
+  "output": null
+ },
+ {
+  "input": {
+   "first": "Nathalie  Lorson",
+   "second": [
+    " ",
+    "Jane Doe"
+   ]
+  },
+  "output": "Nathalie  Lorson,  , Jane Doe"
+ },
+ {
+  "input": {
+   "first": "Jacques Polge",
+   "second": [
+    "Christine Nagel"
+   ]
+  },
+  "output": "Jacques Polge, Christine Nagel"
+ },
+ {
+  "input": {
+   "first": "Alberto Morillas ,Nathalie Lorson ,Quentin Bisch",
+   "second": [
+    "Alberto Morillas",
+    "Olivier Polge",
+    "Nathalie  Lorson"
+   ]
+  },
+  "output": "Alberto Morillas, Nathalie Lorson, Quentin Bisch, Olivier Polge"
+ },
+ {
+  "input": {
+   "first": "Dominique Ropion",
+   "second": []
+  },
+  "output": "Dominique Ropion"
+ },
+ {
+  "input": {
+   "first": "",
+   "second": [
+    "Nathalie Lorson",
+    "Christine Nagel"
+   ]
+  },
+  "output": "Nathalie Lorson, Christine Nagel"
+ },
+ {
+  "input": {
+   "first": null,
+   "second": [
+    "Jean-Claude Ellena",
+    "Nathalie  Lorson",
+    " "
+   ]
+  },
+  "output": "Jean-Claude Ellena, Nathalie  Lorson,  "
+ },
+ {
+  "input": {
+   "first": null,
+   "second": [
+    "Morillas"
+   ]
+  },
+  "output": "Morillas"
+ },
+ {
+  "input": {
+   "first": "Daniela (Roche) Andrier ,Lorson Nathalie",
+   "second": [
+    "Daniela (Roche) Andrier",
+    "François Demachy",
+    "Jean Claude Ellena"
+   ]
+  },
+  "output": "Daniela (Roche) Andrier, Lorson Nathalie, François Demachy, Jean Claude Ellena"
+ },
+ {
+  "input": {
+   "first": "",
+   "second": [
+    "Jean Claude Ellena"
+   ]
+  },
+  "output": "Jean Claude Ellena"
+ },
+ {
+  "input": {
+   "first": "",
+   "second": [
+    ""
+   ]
+  },
+  "output": ""
+ },
+ {
+  "input": {
+   "first": "Christine Nagel",
+   "second": [
+    "Jean Claude Ellena",
+    "Nathalie  Lorson",
+    "Daniela (Roche) Andrier"
+   ]
+  },
+  "output": "Christine Nagel, Jean Claude Ellena, Nathalie  Lorson, Daniela (Roche) Andrier"
+ },
+ {
+  "input": {
+   "first": null,
+   "second": []
+  },
+  "output": null
+ },
+ {
+  "input": {
+   "first": null,
+   "second": [
+    "Olivier Polge",
+    "Dominique Ropion"
+   ]
+  },
+  "output": "Olivier Polge, Dominique Ropion"
+ },
+ {
+  "input": {
+   "first": "Jean Claude Ellena, Olivier Polge, Lorson Nathalie",
+   "second": [
+    " "
+   ]
+  },
+  "output": "Jean Claude Ellena, Olivier Polge, Lorson Nathalie,  "
+ },
+ {
+  "input": {
+   "first": null,
+   "second": [
+    "Francois Demachy"
+   ]
+  },
+  "output": "Francois Demachy"
+ },
+ {
+  "input": {
+   "first": "",
+   "second": [
+    "Ellena, Jean-Claude",
+    "Nathalie Lorson"
+   ]
+  },
+  "output": "Ellena, Jean-Claude, Nathalie Lorson"
+ },
+ {
+  "input": {
+   "first": null,
+   "second": [
+    "Nathalie  Lorson"
+   ]
+  },
+  "output": "Nathalie  Lorson"
+ },
+ {
+  "input": {
+   "first": "Anne Flipo ,Christine Nagel ,Jane Doe",
+   "second": [
+    "Christine Nagel",
+    "Ellena, Jean-Claude"
+   ]
+  },
+  "output": "Anne Flipo, Christine Nagel, Jane Doe, Ellena, Jean-Claude"
+ },
+ {
+  "input": {
+   "first": null,
+   "second": [
+    "Lorson Nathalie",
+    "Olivier Polge"
+   ]
+  },
+  "output": "Lorson Nathalie, Olivier Polge"
+ },
+ {
+  "input": {
+   "first": null,
+   "second": [
+    "Olivier Polge"
+   ]
+  },
+  "output": "Olivier Polge"
+ },
+ {
+  "input": {
+   "first": null,
+   "second": [
+    "Jacques Polge",
+    "Jean Claude Ellena",
+    "Nathalie  Lorson"
+   ]
+  },
+  "output": "Jacques Polge, Jean Claude Ellena, Nathalie  Lorson"
+ },
+ {
+  "input": {
+   "first": "Daniela (Roche) Andrier",
+   "second": [
+    "Dominique Ropion",
+    "Anne Flipo",
+    "Bisch Quentin"
+   ]
+  },
+  "output": "Daniela (Roche) Andrier, Dominique Ropion, Anne Flipo, Bisch Quentin"
+ },
+ {
+  "input": {
+   "first": null,
+   "second": [
+    "Alberto Morillas",
+    "Dominique Ropion",
+    "Olivier Polge"
+   ]
+  },
+  "output": "Alberto Morillas, Dominique Ropion, Olivier Polge"
+ },
+ {
+  "input": {
+   "first": null,
+   "second": [
+    "Jacques Polge",
+    "Francois Demachy"
+   ]
+  },
+  "output": "Jacques Polge, Francois Demachy"
+ },
+ {
+  "input": {
+   "first": null,
+   "second": [
+    "Francois Demachy",
+    "Ellena, Jean-Claude",
+    "Jacques Polge"
+   ]
+  },
+  "output": "Francois Demachy, Ellena, Jean-Claude, Jacques Polge"
+ },
+ {
+  "input": {
+   "first": "",
+   "second": [
+    "NATHALIE LORSON",
+    "Dominique Ropion"
+   ]
+  },
+  "output": "NATHALIE LORSON, Dominique Ropion"
+ },
+ {
+  "input": {
+   "first": " , Lorson Nathalie , Anne Flipo",
+   "second": [
+    "Dominique Ropion"
+   ]
+  },
+  "output": "Lorson Nathalie, Anne Flipo, Dominique Ropion"
+ },
+ {
+  "input": {
+   "first": null,
+   "second": [
+    " "
+   ]
+  },
+  "output": " "
+ },
+ {
+  "input": {
+   "first": null,
+   "second": []
+  },
+  "output": null
+ },
+ {
+  "input": {
+   "first": null,
+   "second": [
+    "Jacques Polge",
+    "Jean-Claude Ellena",
+    "Daniela (Roche) Andrier"
+   ]
+  },
+  "output": "Jacques Polge, Jean-Claude Ellena, Daniela (Roche) Andrier"
+ },
+ {
+  "input": {
+   "first": "Jean Claude Ellena , Daniela (Roche) Andrier , Jean Claude Ellena",
+   "second": [
+    "NATHALIE LORSON"
+   ]
+  },
+  "output": "Jean Claude Ellena, Daniela (Roche) Andrier, Jean Claude Ellena, NATHALIE LORSON"
+ },
+ {
+  "input": {
+   "first": "Daniela (Roche) Andrier",
+   "second": [
+    "Nathalie  Lorson"
+   ]
+  },
+  "output": "Daniela (Roche) Andrier, Nathalie  Lorson"
+ },
+ {
+  "input": {
+   "first": null,
+   "second": [
+    "Francois Demachy"
+   ]
+  },
+  "output": "Francois Demachy"
+ },
+ {
+  "input": {
+   "first": "",
+   "second": []
+  },
+  "output": null
+ },
+ {
+  "input": {
+   "first": null,
+   "second": [
+    " ",
+    "Lorson Nathalie"
+   ]
+  },
+  "output": " , Lorson Nathalie"
+ },
+ {
+  "input": {
+   "first": null,
+   "second": [
+    "Nathalie Lorson",
+    "François Demachy",
+    "Francois Demachy"
+   ]
+  },
+  "output": "Nathalie Lorson, François Demachy"
+ },
+ {
+  "input": {
+   "first": "",
+   "second": [
+    "Jane Doe"
+   ]
+  },
+  "output": "Jane Doe"
+ },
+ {
+  "input": {
+   "first": "Lorson Nathalie",
+   "second": [
+    "Alberto Morillas"
+   ]
+  },
+  "output": "Lorson Nathalie, Alberto Morillas"
+ },
+ {
+  "input": {
+   "first": null,
+   "second": [
+    "Nathalie Lorson",
+    "Alberto Morillas"
+   ]
+  },
+  "output": "Nathalie Lorson, Alberto Morillas"
+ },
+ {
+  "input": {
+   "first": null,
+   "second": [
+    "Quentin Bisch"
+   ]
+  },
+  "output": "Quentin Bisch"
+ },
+ {
+  "input": {
+   "first": null,
+   "second": [
+    "Dominique Ropion",
+    "Morillas"
+   ]
+  },
+  "output": "Dominique Ropion, Morillas"
+ },
+ {
+  "input": {
+   "first": "Nathalie  Lorson",
+   "second": []
+  },
+  "output": "Nathalie  Lorson"
+ },
+ {
+  "input": {
+   "first": null,
+   "second": [
+    "Dominique Ropion"
+   ]
+  },
+  "output": "Dominique Ropion"
+ },
+ {
+  "input": {
+   "first": " , NATHALIE LORSON",
+   "second": [
+    "Jean-Claude Ellena"
+   ]
+  },
+  "output": "NATHALIE LORSON, Jean-Claude Ellena"
+ },
+ {
+  "input": {
+   "first": null,
+   "second": [
+    "Daniela (Roche) Andrier",
+    "Anne Flipo"
+   ]
+  },
+  "output": "Daniela (Roche) Andrier, Anne Flipo"
+ },
+ {
+  "input": {
+   "first": "Dominique Ropion",
+   "second": []
+  },
+  "output": "Dominique Ropion"
+ },
+ {
+  "input": {
+   "first": "Nathalie Lorson, Jean Claude Ellena",
+   "second": [
+    "NATHALIE LORSON"
+   ]
+  },
+  "output": "Nathalie Lorson, Jean Claude Ellena"
+ },
+ {
+  "input": {
+   "first": "",
+   "second": [
+    "Francois Demachy"
+   ]
+  },
+  "output": "Francois Demachy"
+ },
+ {
+  "input": {
+   "first": null,
+   "second": [
+    "Ellena, Jean-Claude"
+   ]
+  },
+  "output": "Ellena, Jean-Claude"
+ },
+ {
+  "input": {
+   "first": "Jean-Claude Ellena",
+   "second": []
+  },
+  "output": "Jean-Claude Ellena"
+ },
+ {
+  "input": {
+   "first": null,
+   "second": [
+    "Bisch Quentin"
+   ]
+  },
+  "output": "Bisch Quentin"
+ },
+ {
+  "input": {
+   "first": null,
+   "second": [
+    "François Demachy",
+    "Lorson Nathalie",
+    "Jean Claude Ellena"
+   ]
+  },
+  "output": "François Demachy, Lorson Nathalie, Jean Claude Ellena"
+ },
+ {
+  "input": {
+   "first": null,
+   "second": [
+    "Christine Nagel",
+    "Daniela (Roche) Andrier",
+    "Jean-Claude Ellena"
+   ]
+  },
+  "output": "Christine Nagel, Daniela (Roche) Andrier, Jean-Claude Ellena"
+ },
+ {
+  "input": {
+   "first": "Bisch Quentin,Bisch Quentin",
+   "second": [
+    "Dominique Ropion",
+    "François Demachy"
+   ]
+  },
+  "output": "Bisch Quentin, Bisch Quentin, Dominique Ropion, François Demachy"
+ },
+ {
+  "input": {
+   "first": null,
+   "second": [
+    "Quentin Bisch",
+    "Jane Doe"
+   ]
+  },
+  "output": "Quentin Bisch, Jane Doe"
+ },
+ {
+  "input": {
+   "first": null,
+   "second": [
+    " ",
+    "Olivier Polge",
+    "Francois Demachy"
+   ]
+  },
+  "output": " , Olivier Polge, Francois Demachy"
+ },
+ {
+  "input": {
+   "first": "",
+   "second": [
+    "Dominique Ropion"
+   ]
+  },
+  "output": "Dominique Ropion"
+ },
+ {
+  "input": {
+   "first": null,
+   "second": []
+  },
+  "output": null
+ },
+ {
+  "input": {
+   "first": null,
+   "second": [
+    "Anne Flipo"
+   ]
+  },
+  "output": "Anne Flipo"
+ },
+ {
+  "input": {
+   "first": "Jean Claude Ellena",
+   "second": [
+    "François Demachy",
+    "Nathalie  Lorson",
+    "Lorson Nathalie"
+   ]
+  },
+  "output": "Jean Claude Ellena, François Demachy, Nathalie  Lorson"
+ },
+ {
+  "input": {
+   "first": "Quentin Bisch, Olivier Polge, Alberto Morillas",
+   "second": [
+    "Jean-Claude Ellena"
+   ]
+  },
+  "output": "Quentin Bisch, Olivier Polge, Alberto Morillas, Jean-Claude Ellena"
+ },
+ {
+  "input": {
+   "first": "",
+   "second": [
+    "Dominique Ropion",
+    "Quentin Bisch",
+    " "
+   ]
+  },
+  "output": "Dominique Ropion, Quentin Bisch,  "
+ },
+ {
+  "input": {
+   "first": "",
+   "second": [
+    "Nathalie Lorson",
+    "Daniela (Roche) Andrier",
+    "Jean-Claude Ellena"
+   ]
+  },
+  "output": "Nathalie Lorson, Daniela (Roche) Andrier, Jean-Claude Ellena"
+ },
+ {
+  "input": {
+   "first": null,
+   "second": [
+    "Ellena, Jean-Claude",
+    "Nathalie  Lorson"
+   ]
+  },
+  "output": "Ellena, Jean-Claude, Nathalie  Lorson"
+ },
+ {
+  "input": {
+   "first": null,
+   "second": [
+    "Jacques Polge",
+    "Nathalie  Lorson",
+    "Daniela (Roche) Andrier"
+   ]
+  },
+  "output": "Jacques Polge, Nathalie  Lorson, Daniela (Roche) Andrier"
+ },
+ {
+  "input": {
+   "first": null,
+   "second": []
+  },
+  "output": null
+ },
+ {
+  "input": {
+   "first": null,
+   "second": [
+    "Bisch Quentin"
+   ]
+  },
+  "output": "Bisch Quentin"
+ },
+ {
+  "input": {
+   "first": null,
+   "second": [
+    " "
+   ]
+  },
+  "output": " "
+ },
+ {
+  "input": {
+   "first": "Christine Nagel, François Demachy",
+   "second": [
+    "Quentin Bisch"
+   ]
+  },
+  "output": "Christine Nagel, François Demachy, Quentin Bisch"
+ },
+ {
+  "input": {
+   "first": "Alberto Morillas",
+   "second": [
+    "Olivier Polge",
+    " ",
+    "Ellena, Jean-Claude"
+   ]
+  },
+  "output": "Alberto Morillas, Olivier Polge,  , Ellena, Jean-Claude"
+ },
+ {
+  "input": {
+   "first": "Ellena, Jean-Claude ,Francois Demachy",
+   "second": [
+    "François Demachy"
+   ]
+  },
+  "output": "Ellena, Jean-Claude, Francois Demachy"
+ },
+ {
+  "input": {
+   "first": null,
+   "second": []
+  },
+  "output": null
+ },
+ {
+  "input": {
+   "first": null,
+   "second": []
+  },
+  "output": null
+ },
+ {
+  "input": {
+   "first": null,
+   "second": [
+    "Anne Flipo"
+   ]
+  },
+  "output": "Anne Flipo"
+ },
+ {
+  "input": {
+   "first": null,
+   "second": [
+    "Olivier Polge",
+    "Daniela (Roche) Andrier"
+   ]
+  },
+  "output": "Olivier Polge, Daniela (Roche) Andrier"
+ },
+ {
+  "input": {
+   "first": "Bisch Quentin",
+   "second": [
+    "Jane Doe"
+   ]
+  },
+  "output": "Bisch Quentin, Jane Doe"
+ },
+ {
+  "input": {
+   "first": "Nathalie Lorson , Jean-Claude Ellena , ",
+   "second": [
+    "Lorson Nathalie"
+   ]
+  },
+  "output": "Nathalie Lorson, Jean-Claude Ellena"
+ },
+ {
+  "input": {
+   "first": null,
+   "second": [
+    "Morillas"
+   ]
+  },
+  "output": "Morillas"
+ },
+ {
+  "input": {
+   "first": "François Demachy, , Jacques Polge",
+   "second": [
+    "",
+    "Jane Doe"
+   ]
+  },
+  "output": "François Demachy, Jacques Polge, , Jane Doe"
+ },
+ {
+  "input": {
+   "first": null,
+   "second": [
+    "Dominique Ropion",
+    "Jane Doe"
+   ]
+  },
+  "output": "Dominique Ropion, Jane Doe"
+ },
+ {
+  "input": {
+   "first": null,
+   "second": []
+  },
+  "output": null
+ },
+ {
+  "input": {
+   "first": "Lorson Nathalie",
+   "second": [
+    " ",
+    "Ellena, Jean-Claude"
+   ]
+  },
+  "output": "Lorson Nathalie,  , Ellena, Jean-Claude"
+ },
+ {
+  "input": {
+   "first": null,
+   "second": []
+  },
+  "output": null
+ },
+ {
+  "input": {
+   "first": "",
+   "second": [
+    "Jacques Polge"
+   ]
+  },
+  "output": "Jacques Polge"
+ },
+ {
+  "input": {
+   "first": null,
+   "second": [
+    "Lorson Nathalie",
+    "Francois Demachy"
+   ]
+  },
+  "output": "Lorson Nathalie, Francois Demachy"
+ },
+ {
+  "input": {
+   "first": "",
+   "second": [
+    "Anne Flipo",
+    "Quentin Bisch",
+    "Quentin Bisch"
+   ]
+  },
+  "output": "Anne Flipo, Quentin Bisch"
+ },
+ {
+  "input": {
+   "first": "Christine Nagel",
+   "second": []
+  },
+  "output": "Christine Nagel"
+ },
+ {
+  "input": {
+   "first": "",
+   "second": [
+    "NATHALIE LORSON"
+   ]
+  },
+  "output": "NATHALIE LORSON"
+ },
+ {
+  "input": {
+   "first": "",
+   "second": [
+    "Nathalie  Lorson",
+    "Nathalie Lorson"
+   ]
+  },
+  "output": "Nathalie  Lorson"
+ },
+ {
+  "input": {
+   "first": "Jane Doe ,Jean-Claude Ellena",
+   "second": [
+    "Nathalie  Lorson",
+    "Bisch Quentin"
+   ]
+  },
+  "output": "Jane Doe, Jean-Claude Ellena, Nathalie  Lorson, Bisch Quentin"
+ },
+ {
+  "input": {
+   "first": null,
+   "second": [
+    "Olivier Polge",
+    "Ellena, Jean-Claude",
+    "Olivier Polge"
+   ]
+  },
+  "output": "Olivier Polge, Ellena, Jean-Claude"
+ },
+ {
+  "input": {
+   "first": "Alberto Morillas ,Jean Claude Ellena ,",
+   "second": [
+    "Dominique Ropion",
+    "Jane Doe",
+    "Bisch Quentin"
+   ]
+  },
+  "output": "Alberto Morillas, Jean Claude Ellena, Dominique Ropion, Jane Doe, Bisch Quentin"
+ },
+ {
+  "input": {
+   "first": null,
+   "second": [
+    "Lorson Nathalie"
+   ]
+  },
+  "output": "Lorson Nathalie"
+ },
+ {
+  "input": {
+   "first": null,
+   "second": [
+    "Francois Demachy",
+    "Nathalie  Lorson",
+    "Olivier Polge"
+   ]
+  },
+  "output": "Francois Demachy, Nathalie  Lorson, Olivier Polge"
+ },
+ {
+  "input": {
+   "first": "Jacques Polge",
+   "second": [
+    "Anne Flipo",
+    "Jean-Claude Ellena",
+    "Jean Claude Ellena"
+   ]
+  },
+  "output": "Jacques Polge, Anne Flipo, Jean-Claude Ellena"
+ },
+ {
+  "input": {
+   "first": "François Demachy",
+   "second": [
+    "",
+    "François Demachy",
+    "NATHALIE LORSON"
+   ]
+  },
+  "output": "François Demachy, , NATHALIE LORSON"
+ },
+ {
+  "input": {
+   "first": "Olivier Polge ,Morillas",
+   "second": []
+  },
+  "output": "Olivier Polge, Morillas"
+ },
+ {
+  "input": {
+   "first": "François Demachy, Morillas",
+   "second": [
+    "Daniela (Roche) Andrier"
+   ]
+  },
+  "output": "François Demachy, Morillas, Daniela (Roche) Andrier"
+ },
+ {
+  "input": {
+   "first": null,
+   "second": [
+    "Daniela (Roche) Andrier"
+   ]
+  },
+  "output": "Daniela (Roche) Andrier"
+ },
+ {
+  "input": {
+   "first": null,
+   "second": [
+    "Christine Nagel",
+    "François Demachy"
+   ]
+  },
+  "output": "Christine Nagel, François Demachy"
+ },
+ {
+  "input": {
+   "first": null,
+   "second": [
+    "Francois Demachy",
+    "Jean-Claude Ellena",
+    "Bisch Quentin"
+   ]
+  },
+  "output": "Francois Demachy, Jean-Claude Ellena, Bisch Quentin"
+ },
+ {
+  "input": {
+   "first": "Bisch Quentin ,Christine Nagel",
+   "second": []
+  },
+  "output": "Bisch Quentin, Christine Nagel"
+ },
+ {
+  "input": {
+   "first": null,
+   "second": [
+    "François Demachy",
+    "Lorson Nathalie",
+    "Quentin Bisch"
+   ]
+  },
+  "output": "François Demachy, Lorson Nathalie, Quentin Bisch"
+ },
+ {
+  "input": {
+   "first": null,
+   "second": [
+    " ",
+    "Morillas"
+   ]
+  },
+  "output": " , Morillas"
+ },
+ {
+  "input": {
+   "first": null,
+   "second": [
+    "Lorson Nathalie"
+   ]
+  },
+  "output": "Lorson Nathalie"
+ },
+ {
+  "input": {
+   "first": null,
+   "second": [
+    "Christine Nagel",
+    "Jean Claude Ellena"
+   ]
+  },
+  "output": "Christine Nagel, Jean Claude Ellena"
+ },
+ {
+  "input": {
+   "first": null,
+   "second": [
+    "Francois Demachy"
+   ]
+  },
+  "output": "Francois Demachy"
+ },
+ {
+  "input": {
+   "first": null,
+   "second": []
+  },
+  "output": null
+ },
+ {
+  "input": {
+   "first": "",
+   "second": [
+    "Lorson Nathalie",
+    " "
+   ]
+  },
+  "output": "Lorson Nathalie,  "
+ },
+ {
+  "input": {
+   "first": "Jane Doe , François Demachy , Morillas",
+   "second": [
+    "Ellena, Jean-Claude"
+   ]
+  },
+  "output": "Jane Doe, François Demachy, Morillas, Ellena, Jean-Claude"
+ },
+ {
+  "input": {
+   "first": "",
+   "second": [
+    "Jacques Polge",
+    "Jean Claude Ellena",
+    "Daniela (Roche) Andrier"
+   ]
+  },
+  "output": "Jacques Polge, Jean Claude Ellena, Daniela (Roche) Andrier"
+ },
+ {
+  "input": {
+   "first": "",
+   "second": [
+    "Daniela (Roche) Andrier",
+    "Bisch Quentin"
+   ]
+  },
+  "output": "Daniela (Roche) Andrier, Bisch Quentin"
+ },
+ {
+  "input": {
+   "first": "Jean-Claude Ellena",
+   "second": [
+    "Daniela (Roche) Andrier",
+    "Ellena, Jean-Claude",
+    "Morillas"
+   ]
+  },
+  "output": "Jean-Claude Ellena, Daniela (Roche) Andrier, Morillas"
+ },
+ {
+  "input": {
+   "first": "Nathalie Lorson , François Demachy , François Demachy",
+   "second": []
+  },
+  "output": "Nathalie Lorson, François Demachy, François Demachy"
+ },
+ {
+  "input": {
+   "first": null,
+   "second": [
+    "Olivier Polge"
+   ]
+  },
+  "output": "Olivier Polge"
+ },
+ {
+  "input": {
+   "first": "Nathalie Lorson, Anne Flipo",
+   "second": [
+    "Jacques Polge",
+    "Daniela (Roche) Andrier"
+   ]
+  },
+  "output": "Nathalie Lorson, Anne Flipo, Jacques Polge, Daniela (Roche) Andrier"
+ },
+ {
+  "input": {
+   "first": "",
+   "second": [
+    "Anne Flipo",
+    "Jean-Claude Ellena"
+   ]
+  },
+  "output": "Anne Flipo, Jean-Claude Ellena"
+ },
+ {
+  "input": {
+   "first": "Jacques Polge",
+   "second": [
+    "NATHALIE LORSON",
+    "Lorson Nathalie"
+   ]
+  },
+  "output": "Jacques Polge, NATHALIE LORSON"
+ },
+ {
+  "input": {
+   "first": "Christine Nagel",
+   "second": []
+  },
+  "output": "Christine Nagel"
+ },
+ {
+  "input": {
+   "first": null,
+   "second": [
+    "",
+    "Anne Flipo",
+    "François Demachy"
+   ]
+  },
+  "output": ", Anne Flipo, François Demachy"
+ },
+ {
+  "input": {
+   "first": null,
+   "second": [
+    "Daniela (Roche) Andrier",
+    "Daniela (Roche) Andrier"
+   ]
+  },
+  "output": "Daniela (Roche) Andrier"
+ },
+ {
+  "input": {
+   "first": "Christine Nagel , Olivier Polge , Dominique Ropion",
+   "second": [
+    "Daniela (Roche) Andrier"
+   ]
+  },
+  "output": "Christine Nagel, Olivier Polge, Dominique Ropion, Daniela (Roche) Andrier"
+ },
+ {
+  "input": {
+   "first": "",
+   "second": [
+    ""
+   ]
+  },
+  "output": ""
+ },
+ {
+  "input": {
+   "first": "Nathalie  Lorson",
+   "second": []
+  },
+  "output": "Nathalie  Lorson"
+ },
+ {
+  "input": {
+   "first": null,
+   "second": [
+    "Daniela (Roche) Andrier",
+    "Anne Flipo"
+   ]
+  },
+  "output": "Daniela (Roche) Andrier, Anne Flipo"
+ },
+ {
+  "input": {
+   "first": null,
+   "second": []
+  },
+  "output": null
+ },
+ {
+  "input": {
+   "first": "Jane Doe,  , François Demachy",
+   "second": [
+    "Ellena, Jean-Claude",
+    "Dominique Ropion",
+    "NATHALIE LORSON"
+   ]
+  },
+  "output": "Jane Doe, François Demachy, Ellena, Jean-Claude, Dominique Ropion, NATHALIE LORSON"
+ },
+ {
+  "input": {
+   "first": "NATHALIE LORSON , Jane Doe , Francois Demachy",
+   "second": [
+    "Quentin Bisch",
+    "Daniela (Roche) Andrier",
+    "Anne Flipo"
+   ]
+  },
+  "output": "NATHALIE LORSON, Jane Doe, Francois Demachy, Quentin Bisch, Daniela (Roche) Andrier, Anne Flipo"
+ },
+ {
+  "input": {
+   "first": null,
+   "second": [
+    "Lorson Nathalie",
+    "Alberto Morillas"
+   ]
+  },
+  "output": "Lorson Nathalie, Alberto Morillas"
+ },
+ {
+  "input": {
+   "first": null,
+   "second": [
+    "",
+    "Jane Doe",
+    "Nathalie Lorson"
+   ]
+  },
+  "output": ", Jane Doe, Nathalie Lorson"
+ },
+ {
+  "input": {
+   "first": "Nathalie  Lorson ,NATHALIE LORSON",
+   "second": [
+    "Bisch Quentin"
+   ]
+  },
+  "output": "Nathalie  Lorson, NATHALIE LORSON, Bisch Quentin"
+ },
+ {
+  "input": {
+   "first": "Jean Claude Ellena",
+   "second": [
+    "Dominique Ropion",
+    "Olivier Polge",
+    "Jean Claude Ellena"
+   ]
+  },
+  "output": "Jean Claude Ellena, Dominique Ropion, Olivier Polge"
+ },
+ {
+  "input": {
+   "first": "Ellena, Jean-Claude, Jane Doe",
+   "second": [
+    "Daniela (Roche) Andrier"
+   ]
+  },
+  "output": "Ellena, Jean-Claude, Jane Doe, Daniela (Roche) Andrier"
+ },
+ {
+  "input": {
+   "first": null,
+   "second": [
+    "Alberto Morillas",
+    "",
+    "Olivier Polge"
+   ]
+  },
+  "output": "Alberto Morillas, , Olivier Polge"
+ },
+ {
+  "input": {
+   "first": null,
+   "second": [
+    "Christine Nagel"
+   ]
+  },
+  "output": "Christine Nagel"
+ },
+ {
+  "input": {
+   "first": null,
+   "second": [
+    "Francois Demachy",
+    "Daniela (Roche) Andrier",
+    "Olivier Polge"
+   ]
+  },
+  "output": "Francois Demachy, Daniela (Roche) Andrier, Olivier Polge"
+ },
+ {
+  "input": {
+   "first": "Ellena, Jean-Claude",
+   "second": [
+    "Nathalie Lorson",
+    "Francois Demachy"
+   ]
+  },
+  "output": "Ellena, Jean-Claude, Nathalie Lorson, Francois Demachy"
+ },
+ {
+  "input": {
+   "first": "Christine Nagel , Quentin Bisch , Nathalie Lorson",
+   "second": [
+    "Alberto Morillas",
+    " "
+   ]
+  },
+  "output": "Christine Nagel, Quentin Bisch, Nathalie Lorson, Alberto Morillas,  "
+ },
+ {
+  "input": {
+   "first": "Jean-Claude Ellena ,Nathalie Lorson ,Francois Demachy",
+   "second": [
+    "",
+    "François Demachy",
+    "Nathalie Lorson"
+   ]
+  },
+  "output": "Jean-Claude Ellena, Nathalie Lorson, Francois Demachy, "
+ },
+ {
+  "input": {
+   "first": null,
+   "second": [
+    "Jean-Claude Ellena",
+    "Jacques Polge"
+   ]
+  },
+  "output": "Jean-Claude Ellena, Jacques Polge"
+ },
+ {
+  "input": {
+   "first": "François Demachy",
+   "second": []
+  },
+  "output": "François Demachy"
+ },
+ {
+  "input": {
+   "first": null,
+   "second": [
+    "NATHALIE LORSON"
+   ]
+  },
+  "output": "NATHALIE LORSON"
+ },
+ {
+  "input": {
+   "first": null,
+   "second": []
+  },
+  "output": null
+ },
+ {
+  "input": {
+   "first": null,
+   "second": [
+    "Jane Doe",
+    "Nathalie  Lorson",
+    "Quentin Bisch"
+   ]
+  },
+  "output": "Jane Doe, Nathalie  Lorson, Quentin Bisch"
+ },
+ {
+  "input": {
+   "first": "",
+   "second": []
+  },
+  "output": null
+ },
+ {
+  "input": {
+   "first": null,
+   "second": [
+    " ",
+    "Francois Demachy"
+   ]
+  },
+  "output": " , Francois Demachy"
+ },
+ {
+  "input": {
+   "first": null,
+   "second": [
+    "Jacques Polge",
+    "François Demachy"
+   ]
+  },
+  "output": "Jacques Polge, François Demachy"
+ },
+ {
+  "input": {
+   "first": "Christine Nagel",
+   "second": [
+    "Christine Nagel"
+   ]
+  },
+  "output": "Christine Nagel"
+ },
+ {
+  "input": {
+   "first": "Lorson Nathalie, François Demachy, Lorson Nathalie",
+   "second": []
+  },
+  "output": "Lorson Nathalie, François Demachy, Lorson Nathalie"
+ },
+ {
+  "input": {
+   "first": "Morillas",
+   "second": []
+  },
+  "output": "Morillas"
+ },
+ {
+  "input": {
+   "first": "",
+   "second": []
+  },
+  "output": null
+ },
+ {
+  "input": {
+   "first": null,
+   "second": [
+    "Morillas",
+    "Nathalie Lorson"
+   ]
+  },
+  "output": "Morillas, Nathalie Lorson"
+ },
+ {
+  "input": {
+   "first": ", Alberto Morillas",
+   "second": [
+    "Nathalie  Lorson",
+    "Francois Demachy"
+   ]
+  },
+  "output": "Alberto Morillas, Nathalie  Lorson, Francois Demachy"
+ },
+ {
+  "input": {
+   "first": null,
+   "second": [
+    "Nathalie Lorson"
+   ]
+  },
+  "output": "Nathalie Lorson"
+ },
+ {
+  "input": {
+   "first": null,
+   "second": [
+    "Christine Nagel",
+    "Bisch Quentin",
+    "Christine Nagel"
+   ]
+  },
+  "output": "Christine Nagel, Bisch Quentin"
+ },
+ {
+  "input": {
+   "first": " , Jean Claude Ellena , Nathalie Lorson",
+   "second": [
+    "Quentin Bisch",
+    "Dominique Ropion"
+   ]
+  },
+  "output": "Jean Claude Ellena, Nathalie Lorson, Quentin Bisch, Dominique Ropion"
+ },
+ {
+  "input": {
+   "first": null,
+   "second": [
+    "François Demachy",
+    "Jean Claude Ellena",
+    "Bisch Quentin"
+   ]
+  },
+  "output": "François Demachy, Jean Claude Ellena, Bisch Quentin"
+ },
+ {
+  "input": {
+   "first": null,
+   "second": [
+    " ",
+    "Jean-Claude Ellena"
+   ]
+  },
+  "output": " , Jean-Claude Ellena"
+ },
+ {
+  "input": {
+   "first": null,
+   "second": [
+    "Alberto Morillas",
+    "Christine Nagel",
+    "Anne Flipo"
+   ]
+  },
+  "output": "Alberto Morillas, Christine Nagel, Anne Flipo"
+ },
+ {
+  "input": {
+   "first": "Jacques Polge, Morillas",
+   "second": [
+    "Morillas",
+    "Ellena, Jean-Claude"
+   ]
+  },
+  "output": "Jacques Polge, Morillas, Ellena, Jean-Claude"
+ },
+ {
+  "input": {
+   "first": null,
+   "second": [
+    "Nathalie Lorson"
+   ]
+  },
+  "output": "Nathalie Lorson"
+ },
+ {
+  "input": {
+   "first": null,
+   "second": [
+    ""
+   ]
+  },
+  "output": ""
+ },
+ {
+  "input": {
+   "first": "Nathalie  Lorson , Lorson Nathalie",
+   "second": [
+    "Nathalie Lorson",
+    "Morillas",
+    "Daniela (Roche) Andrier"
+   ]
+  },
+  "output": "Nathalie  Lorson, Lorson Nathalie, Morillas, Daniela (Roche) Andrier"
+ },
+ {
+  "input": {
+   "first": null,
+   "second": [
+    " "
+   ]
+  },
+  "output": " "
+ },
+ {
+  "input": {
+   "first": null,
+   "second": [
+    "Bisch Quentin",
+    "Nathalie  Lorson",
+    "Bisch Quentin"
+   ]
+  },
+  "output": "Bisch Quentin, Nathalie  Lorson"
+ },
+ {
+  "input": {
+   "first": "Lorson Nathalie,Nathalie Lorson,Nathalie Lorson",
+   "second": []
+  },
+  "output": "Lorson Nathalie, Nathalie Lorson, Nathalie Lorson"
+ },
+ {
+  "input": {
+   "first": "",
+   "second": [
+    " ",
+    "François Demachy"
+   ]
+  },
+  "output": " , François Demachy"
+ },
+ {
+  "input": {
+   "first": null,
+   "second": [
+    ""
+   ]
+  },
+  "output": ""
+ },
+ {
+  "input": {
+   "first": null,
+   "second": [
+    "Francois Demachy"
+   ]
+  },
+  "output": "Francois Demachy"
+ },
+ {
+  "input": {
+   "first": null,
+   "second": [
+    "Jane Doe"
+   ]
+  },
+  "output": "Jane Doe"
+ },
+ {
+  "input": {
+   "first": " , Ellena, Jean-Claude",
+   "second": []
+  },
+  "output": "Ellena, Jean-Claude"
+ },
+ {
+  "input": {
+   "first": "Jean Claude Ellena",
+   "second": [
+    ""
+   ]
+  },
+  "output": "Jean Claude Ellena, "
+ },
+ {
+  "input": {
+   "first": "Lorson Nathalie",
+   "second": []
+  },
+  "output": "Lorson Nathalie"
+ },
+ {
+  "input": {
+   "first": "Christine Nagel , Nathalie  Lorson , ",
+   "second": [
+    "Morillas"
+   ]
+  },
+  "output": "Christine Nagel, Nathalie  Lorson, Morillas"
+ },
+ {
+  "input": {
+   "first": null,
+   "second": [
+    "Ellena, Jean-Claude"
+   ]
+  },
+  "output": "Ellena, Jean-Claude"
+ },
+ {
+  "input": {
+   "first": null,
+   "second": [
+    "Nathalie  Lorson",
+    "Morillas"
+   ]
+  },
+  "output": "Nathalie  Lorson, Morillas"
+ },
+ {
+  "input": {
+   "first": null,
+   "second": [
+    "Christine Nagel",
+    "Jean Claude Ellena"
+   ]
+  },
+  "output": "Christine Nagel, Jean Claude Ellena"
+ },
+ {
+  "input": {
+   "first": "Olivier Polge,NATHALIE LORSON",
+   "second": []
+  },
+  "output": "Olivier Polge, NATHALIE LORSON"
+ },
+ {
+  "input": {
+   "first": "Quentin Bisch ,Lorson Nathalie ,Dominique Ropion",
+   "second": [
+    "NATHALIE LORSON",
+    "NATHALIE LORSON",
+    " "
+   ]
+  },
+  "output": "Quentin Bisch, Lorson Nathalie, Dominique Ropion,  "
+ },
+ {
+  "input": {
+   "first": null,
+   "second": []
+  },
+  "output": null
+ },
+ {
+  "input": {
+   "first": "Nathalie Lorson ,Jane Doe",
+   "second": [
+    "Olivier Polge",
+    "Quentin Bisch"
+   ]
+  },
+  "output": "Nathalie Lorson, Jane Doe, Olivier Polge, Quentin Bisch"
+ },
+ {
+  "input": {
+   "first": null,
+   "second": []
+  },
+  "output": null
+ },
+ {
+  "input": {
+   "first": "Morillas",
+   "second": [
+    "Jean Claude Ellena",
+    "Jean Claude Ellena",
+    "Lorson Nathalie"
+   ]
+  },
+  "output": "Morillas, Jean Claude Ellena, Lorson Nathalie"
+ },
+ {
+  "input": {
+   "first": "Olivier Polge ,Lorson Nathalie ,Francois Demachy",
+   "second": []
+  },
+  "output": "Olivier Polge, Lorson Nathalie, Francois Demachy"
+ },
+ {
+  "input": {
+   "first": null,
+   "second": [
+    "Dominique Ropion",
+    "Nathalie Lorson"
+   ]
+  },
+  "output": "Dominique Ropion, Nathalie Lorson"
+ },
+ {
+  "input": {
+   "first": null,
+   "second": []
+  },
+  "output": null
+ },
+ {
+  "input": {
+   "first": null,
+   "second": []
+  },
+  "output": null
+ },
+ {
+  "input": {
+   "first": "Morillas",
+   "second": [
+    "",
+    "Nathalie  Lorson"
+   ]
+  },
+  "output": "Morillas, , Nathalie  Lorson"
+ },
+ {
+  "input": {
+   "first": "",
+   "second": [
+    "Alberto Morillas",
+    "Nathalie Lorson"
+   ]
+  },
+  "output": "Alberto Morillas, Nathalie Lorson"
+ },
+ {
+  "input": {
+   "first": "",
+   "second": [
+    "Dominique Ropion"
+   ]
+  },
+  "output": "Dominique Ropion"
+ },
+ {
+  "input": {
+   "first": "",
+   "second": [
+    "Ellena, Jean-Claude"
+   ]
+  },
+  "output": "Ellena, Jean-Claude"
+ },
+ {
+  "input": {
+   "first": null,
+   "second": []
+  },
+  "output": null
+ },
+ {
+  "input": {
+   "first": "François Demachy, Francois Demachy",
+   "second": []
+  },
+  "output": "François Demachy, Francois Demachy"
+ },
+ {
+  "input": {
+   "first": "",
+   "second": [
+    "Alberto Morillas",
+    "François Demachy"
+   ]
+  },
+  "output": "Alberto Morillas, François Demachy"
+ },
+ {
+  "input": {
+   "first": null,
+   "second": [
+    "François Demachy",
+    "Nathalie  Lorson"
+   ]
+  },
+  "output": "François Demachy, Nathalie  Lorson"
+ },
+ {
+  "input": {
+   "first": "Lorson Nathalie, Daniela (Roche) Andrier, Ellena, Jean-Claude",
+   "second": []
+  },
+  "output": "Lorson Nathalie, Daniela (Roche) Andrier, Ellena, Jean-Claude"
+ },
+ {
+  "input": {
+   "first": "",
+   "second": [
+    "Ellena, Jean-Claude"
+   ]
+  },
+  "output": "Ellena, Jean-Claude"
+ },
+ {
+  "input": {
+   "first": null,
+   "second": [
+    "Anne Flipo"
+   ]
+  },
+  "output": "Anne Flipo"
+ },
+ {
+  "input": {
+   "first": "",
+   "second": [
+    "Lorson Nathalie",
+    "Jean Claude Ellena"
+   ]
+  },
+  "output": "Lorson Nathalie, Jean Claude Ellena"
+ },
+ {
+  "input": {
+   "first": null,
+   "second": [
+    "François Demachy",
+    "Christine Nagel",
+    "Jane Doe"
+   ]
+  },
+  "output": "François Demachy, Christine Nagel, Jane Doe"
+ },
+ {
+  "input": {
+   "first": null,
+   "second": [
+    "Jane Doe",
+    "Jane Doe"
+   ]
+  },
+  "output": "Jane Doe"
+ },
+ {
+  "input": {
+   "first": "Ellena, Jean-Claude ,Ellena, Jean-Claude ,Ellena, Jean-Claude",
+   "second": [
+    "Olivier Polge",
+    "Bisch Quentin"
+   ]
+  },
+  "output": "Ellena, Jean-Claude, Ellena, Jean-Claude, Ellena, Jean-Claude, Olivier Polge, Bisch Quentin"
+ },
+ {
+  "input": {
+   "first": null,
+   "second": []
+  },
+  "output": null
+ },
+ {
+  "input": {
+   "first": null,
+   "second": [
+    "Jean Claude Ellena",
+    "Quentin Bisch",
+    "NATHALIE LORSON"
+   ]
+  },
+  "output": "Jean Claude Ellena, Quentin Bisch, NATHALIE LORSON"
+ },
+ {
+  "input": {
+   "first": "Jean Claude Ellena",
+   "second": []
+  },
+  "output": "Jean Claude Ellena"
+ },
+ {
+  "input": {
+   "first": null,
+   "second": [
+    "Ellena, Jean-Claude",
+    "Nathalie  Lorson",
+    "Anne Flipo"
+   ]
+  },
+  "output": "Ellena, Jean-Claude, Nathalie  Lorson, Anne Flipo"
+ },
+ {
+  "input": {
+   "first": null,
+   "second": []
+  },
+  "output": null
+ },
+ {
+  "input": {
+   "first": "François Demachy, Francois Demachy, Daniela (Roche) Andrier",
+   "second": [
+    "Ellena, Jean-Claude",
+    "Morillas",
+    "Nathalie Lorson"
+   ]
+  },
+  "output": "François Demachy, Francois Demachy, Daniela (Roche) Andrier, Ellena, Jean-Claude, Morillas, Nathalie Lorson"
+ },
+ {
+  "input": {
+   "first": null,
+   "second": [
+    "Alberto Morillas"
+   ]
+  },
+  "output": "Alberto Morillas"
+ },
+ {
+  "input": {
+   "first": "Jean Claude Ellena",
+   "second": [
+    "Daniela (Roche) Andrier",
+    "NATHALIE LORSON"
+   ]
+  },
+  "output": "Jean Claude Ellena, Daniela (Roche) Andrier, NATHALIE LORSON"
+ },
+ {
+  "input": {
+   "first": null,
+   "second": [
+    "Lorson Nathalie"
+   ]
+  },
+  "output": "Lorson Nathalie"
+ },
+ {
+  "input": {
+   "first": "Jean-Claude Ellena ,Jean Claude Ellena ,Nathalie Lorson",
+   "second": [
+    ""
+   ]
+  },
+  "output": "Jean-Claude Ellena, Jean Claude Ellena, Nathalie Lorson, "
+ },
+ {
+  "input": {
+   "first": "Nathalie  Lorson",
+   "second": []
+  },
+  "output": "Nathalie  Lorson"
+ },
+ {
+  "input": {
+   "first": null,
+   "second": [
+    "Dominique Ropion"
+   ]
+  },
+  "output": "Dominique Ropion"
+ },
+ {
+  "input": {
+   "first": null,
+   "second": [
+    "Nathalie Lorson",
+    "Dominique Ropion"
+   ]
+  },
+  "output": "Nathalie Lorson, Dominique Ropion"
+ },
+ {
+  "input": {
+   "first": "",
+   "second": []
+  },
+  "output": null
+ },
+ {
+  "input": {
+   "first": "Nathalie  Lorson ,Nathalie  Lorson",
+   "second": [
+    "Morillas",
+    "Lorson Nathalie",
+    "Jane Doe"
+   ]
+  },
+  "output": "Nathalie  Lorson, Nathalie  Lorson, Morillas, Jane Doe"
+ },
+ {
+  "input": {
+   "first": "Anne Flipo",
+   "second": [
+    "Olivier Polge"
+   ]
+  },
+  "output": "Anne Flipo, Olivier Polge"
+ },
+ {
+  "input": {
+   "first": null,
+   "second": [
+    "Olivier Polge",
+    "Francois Demachy",
+    "Alberto Morillas"
+   ]
+  },
+  "output": "Olivier Polge, Francois Demachy, Alberto Morillas"
+ },
+ {
+  "input": {
+   "first": "Morillas,Alberto Morillas",
+   "second": [
+    "NATHALIE LORSON"
+   ]
+  },
+  "output": "Morillas, Alberto Morillas, NATHALIE LORSON"
+ },
+ {
+  "input": {
+   "first": null,
+   "second": [
+    "Jean-Claude Ellena",
+    "Daniela (Roche) Andrier",
+    "Dominique Ropion"
+   ]
+  },
+  "output": "Jean-Claude Ellena, Daniela (Roche) Andrier, Dominique Ropion"
+ },
+ {
+  "input": {
+   "first": "NATHALIE LORSON , Dominique Ropion , Alberto Morillas",
+   "second": [
+    "NATHALIE LORSON",
+    "Jean-Claude Ellena",
+    "François Demachy"
+   ]
+  },
+  "output": "NATHALIE LORSON, Dominique Ropion, Alberto Morillas, Jean-Claude Ellena, François Demachy"
+ },
+ {
+  "input": {
+   "first": "",
+   "second": [
+    "Jean-Claude Ellena",
+    "Jean Claude Ellena",
+    "Bisch Quentin"
+   ]
+  },
+  "output": "Jean-Claude Ellena, Bisch Quentin"
+ },
+ {
+  "input": {
+   "first": "Alberto Morillas,Francois Demachy,François Demachy",
+   "second": [
+    "Christine Nagel",
+    "Bisch Quentin"
+   ]
+  },
+  "output": "Alberto Morillas, Francois Demachy, François Demachy, Christine Nagel, Bisch Quentin"
+ },
+ {
+  "input": {
+   "first": null,
+   "second": [
+    "Anne Flipo",
+    "Nathalie  Lorson",
+    "Ellena, Jean-Claude"
+   ]
+  },
+  "output": "Anne Flipo, Nathalie  Lorson, Ellena, Jean-Claude"
+ },
+ {
+  "input": {
+   "first": null,
+   "second": [
+    "Nathalie  Lorson",
+    "",
+    "Quentin Bisch"
+   ]
+  },
+  "output": "Nathalie  Lorson, , Quentin Bisch"
+ },
+ {
+  "input": {
+   "first": null,
+   "second": [
+    "Dominique Ropion",
+    "Francois Demachy",
+    "Jacques Polge"
+   ]
+  },
+  "output": "Dominique Ropion, Francois Demachy, Jacques Polge"
+ },
+ {
+  "input": {
+   "first": null,
+   "second": [
+    "Daniela (Roche) Andrier"
+   ]
+  },
+  "output": "Daniela (Roche) Andrier"
+ },
+ {
+  "input": {
+   "first": " , Dominique Ropion , Francois Demachy",
+   "second": [
+    "Olivier Polge",
+    "Dominique Ropion",
+    "Jean-Claude Ellena"
+   ]
+  },
+  "output": "Dominique Ropion, Francois Demachy, Olivier Polge, Jean-Claude Ellena"
+ },
+ {
+  "input": {
+   "first": null,
+   "second": [
+    "Quentin Bisch"
+   ]
+  },
+  "output": "Quentin Bisch"
+ },
+ {
+  "input": {
+   "first": "Nathalie Lorson",
+   "second": []
+  },
+  "output": "Nathalie Lorson"
+ },
+ {
+  "input": {
+   "first": null,
+   "second": [
+    "Dominique Ropion",
+    "Lorson Nathalie"
+   ]
+  },
+  "output": "Dominique Ropion, Lorson Nathalie"
+ },
+ {
+  "input": {
+   "first": "",
+   "second": [
+    "Bisch Quentin",
+    "François Demachy"
+   ]
+  },
+  "output": "Bisch Quentin, François Demachy"
+ },
+ {
+  "input": {
+   "first": "",
+   "second": []
+  },
+  "output": null
+ },
+ {
+  "input": {
+   "first": "Christine Nagel",
+   "second": [
+    "Jacques Polge",
+    " ",
+    "Jacques Polge"
+   ]
+  },
+  "output": "Christine Nagel, Jacques Polge,  "
+ },
+ {
+  "input": {
+   "first": "Dominique Ropion,Nathalie Lorson,Francois Demachy",
+   "second": [
+    "Ellena, Jean-Claude",
+    "François Demachy",
+    "Quentin Bisch"
+   ]
+  },
+  "output": "Dominique Ropion, Nathalie Lorson, Francois Demachy, Ellena, Jean-Claude, Quentin Bisch"
+ },
+ {
+  "input": {
+   "first": "Nathalie Lorson,  , Jane Doe",
+   "second": [
+    "Nathalie  Lorson"
+   ]
+  },
+  "output": "Nathalie Lorson, Jane Doe"
+ },
+ {
+  "input": {
+   "first": "Olivier Polge , Morillas",
+   "second": [
+    "Daniela (Roche) Andrier",
+    "Jane Doe",
+    "Quentin Bisch"
+   ]
+  },
+  "output": "Olivier Polge, Morillas, Daniela (Roche) Andrier, Jane Doe, Quentin Bisch"
+ },
+ {
+  "input": {
+   "first": "",
+   "second": [
+    "Nathalie Lorson",
+    "Olivier Polge",
+    "Jean Claude Ellena"
+   ]
+  },
+  "output": "Nathalie Lorson, Olivier Polge, Jean Claude Ellena"
+ },
+ {
+  "input": {
+   "first": null,
+   "second": [
+    "Quentin Bisch"
+   ]
+  },
+  "output": "Quentin Bisch"
+ },
+ {
+  "input": {
+   "first": "",
+   "second": [
+    "Ellena, Jean-Claude",
+    ""
+   ]
+  },
+  "output": "Ellena, Jean-Claude, "
+ },
+ {
+  "input": {
+   "first": "Dominique Ropion",
+   "second": [
+    "Lorson Nathalie",
+    "Nathalie Lorson",
+    "Nathalie Lorson"
+   ]
+  },
+  "output": "Dominique Ropion, Lorson Nathalie"
+ },
+ {
+  "input": {
+   "first": null,
+   "second": [
+    "Bisch Quentin",
+    "Nathalie Lorson"
+   ]
+  },
+  "output": "Bisch Quentin, Nathalie Lorson"
+ },
+ {
+  "input": {
+   "first": "Morillas ,NATHALIE LORSON",
+   "second": [
+    "Jane Doe",
+    "Daniela (Roche) Andrier"
+   ]
+  },
+  "output": "Morillas, NATHALIE LORSON, Jane Doe, Daniela (Roche) Andrier"
+ },
+ {
+  "input": {
+   "first": null,
+   "second": []
+  },
+  "output": null
+ },
+ {
+  "input": {
+   "first": "Anne Flipo",
+   "second": [
+    "Quentin Bisch"
+   ]
+  },
+  "output": "Anne Flipo, Quentin Bisch"
+ },
+ {
+  "input": {
+   "first": null,
+   "second": [
+    "Ellena, Jean-Claude",
+    "Anne Flipo"
+   ]
+  },
+  "output": "Ellena, Jean-Claude, Anne Flipo"
+ },
+ {
+  "input": {
+   "first": null,
+   "second": [
+    "Jacques Polge"
+   ]
+  },
+  "output": "Jacques Polge"
+ },
+ {
+  "input": {
+   "first": "Jacques Polge",
+   "second": [
+    "Quentin Bisch"
+   ]
+  },
+  "output": "Jacques Polge, Quentin Bisch"
+ },
+ {
+  "input": {
+   "first": null,
+   "second": [
+    "Dominique Ropion",
+    "Bisch Quentin",
+    "Quentin Bisch"
+   ]
+  },
+  "output": "Dominique Ropion, Bisch Quentin"
+ },
+ {
+  "input": {
+   "first": "Jane Doe ,Bisch Quentin ,Anne Flipo",
+   "second": [
+    "Nathalie  Lorson"
+   ]
+  },
+  "output": "Jane Doe, Bisch Quentin, Anne Flipo, Nathalie  Lorson"
+ },
+ {
+  "input": {
+   "first": null,
+   "second": [
+    "Nathalie Lorson",
+    "Bisch Quentin"
+   ]
+  },
+  "output": "Nathalie Lorson, Bisch Quentin"
+ },
+ {
+  "input": {
+   "first": null,
+   "second": [
+    "Bisch Quentin",
+    "Ellena, Jean-Claude",
+    "Nathalie Lorson"
+   ]
+  },
+  "output": "Bisch Quentin, Ellena, Jean-Claude, Nathalie Lorson"
+ },
+ {
+  "input": {
+   "first": "",
+   "second": []
+  },
+  "output": null
+ },
+ {
+  "input": {
+   "first": null,
+   "second": [
+    "Christine Nagel",
+    "Lorson Nathalie"
+   ]
+  },
+  "output": "Christine Nagel, Lorson Nathalie"
+ },
+ {
+  "input": {
+   "first": "",
+   "second": [
+    "Lorson Nathalie",
+    "NATHALIE LORSON",
+    "Jane Doe"
+   ]
+  },
+  "output": "Lorson Nathalie, Jane Doe"
+ },
+ {
+  "input": {
+   "first": "Alberto Morillas",
+   "second": [
+    ""
+   ]
+  },
+  "output": "Alberto Morillas, "
+ },
+ {
+  "input": {
+   "first": null,
+   "second": [
+    "Alberto Morillas",
+    "Ellena, Jean-Claude"
+   ]
+  },
+  "output": "Alberto Morillas, Ellena, Jean-Claude"
+ },
+ {
+  "input": {
+   "first": " ",
+   "second": [
+    "Christine Nagel"
+   ]
+  },
+  "output": " , Christine Nagel"
+ },
+ {
+  "input": {
+   "first": null,
+   "second": []
+  },
+  "output": null
+ },
+ {
+  "input": {
+   "first": "Jane Doe, François Demachy, Ellena, Jean-Claude",
+   "second": [
+    "Bisch Quentin",
+    "Jean-Claude Ellena"
+   ]
+  },
+  "output": "Jane Doe, François Demachy, Ellena, Jean-Claude, Bisch Quentin, Jean-Claude Ellena"
+ },
+ {
+  "input": {
+   "first": "Anne Flipo",
+   "second": [
+    "Dominique Ropion",
+    "Anne Flipo",
+    "Bisch Quentin"
+   ]
+  },
+  "output": "Anne Flipo, Dominique Ropion, Bisch Quentin"
+ },
+ {
+  "input": {
+   "first": null,
+   "second": [
+    "Ellena, Jean-Claude",
+    "Alberto Morillas"
+   ]
+  },
+  "output": "Ellena, Jean-Claude, Alberto Morillas"
+ },
+ {
+  "input": {
+   "first": "Daniela (Roche) Andrier ,Alberto Morillas ,Lorson Nathalie",
+   "second": [
+    "Jane Doe"
+   ]
+  },
+  "output": "Daniela (Roche) Andrier, Alberto Morillas, Lorson Nathalie, Jane Doe"
+ },
+ {
+  "input": {
+   "first": null,
+   "second": []
+  },
+  "output": null
+ },
+ {
+  "input": {
+   "first": null,
+   "second": [
+    "Quentin Bisch",
+    "François Demachy",
+    "Daniela (Roche) Andrier"
+   ]
+  },
+  "output": "Quentin Bisch, François Demachy, Daniela (Roche) Andrier"
+ },
+ {
+  "input": {
+   "first": "",
+   "second": [
+    "Olivier Polge",
+    "NATHALIE LORSON"
+   ]
+  },
+  "output": "Olivier Polge, NATHALIE LORSON"
+ },
+ {
+  "input": {
+   "first": "Lorson Nathalie,Anne Flipo,Bisch Quentin",
+   "second": [
+    "Anne Flipo",
+    "Ellena, Jean-Claude",
+    "Jean Claude Ellena"
+   ]
+  },
+  "output": "Lorson Nathalie, Anne Flipo, Bisch Quentin, Ellena, Jean-Claude"
+ },
+ {
+  "input": {
+   "first": null,
+   "second": []
+  },
+  "output": null
+ },
+ {
+  "input": {
+   "first": "Jean Claude Ellena ,NATHALIE LORSON",
+   "second": [
+    "Daniela (Roche) Andrier",
+    "Lorson Nathalie"
+   ]
+  },
+  "output": "Jean Claude Ellena, NATHALIE LORSON, Daniela (Roche) Andrier"
+ },
+ {
+  "input": {
+   "first": null,
+   "second": []
+  },
+  "output": null
+ },
+ {
+  "input": {
+   "first": null,
+   "second": []
+  },
+  "output": null
+ },
+ {
+  "input": {
+   "first": "Jean-Claude Ellena",
+   "second": []
+  },
+  "output": "Jean-Claude Ellena"
+ },
+ {
+  "input": {
+   "first": null,
+   "second": [
+    "Jean-Claude Ellena"
+   ]
+  },
+  "output": "Jean-Claude Ellena"
+ },
+ {
+  "input": {
+   "first": null,
+   "second": [
+    ""
+   ]
+  },
+  "output": ""
+ },
+ {
+  "input": {
+   "first": null,
+   "second": [
+    "Daniela (Roche) Andrier",
+    "Jean-Claude Ellena",
+    "Ellena, Jean-Claude"
+   ]
+  },
+  "output": "Daniela (Roche) Andrier, Jean-Claude Ellena"
+ },
+ {
+  "input": {
+   "first": " , Christine Nagel",
+   "second": [
+    "Christine Nagel",
+    "Olivier Polge",
+    "Jacques Polge"
+   ]
+  },
+  "output": "Christine Nagel, Olivier Polge, Jacques Polge"
+ },
+ {
+  "input": {
+   "first": "NATHALIE LORSON",
+   "second": [
+    "Jean-Claude Ellena"
+   ]
+  },
+  "output": "NATHALIE LORSON, Jean-Claude Ellena"
+ },
+ {
+  "input": {
+   "first": "Jacques Polge, Jacques Polge",
+   "second": []
+  },
+  "output": "Jacques Polge, Jacques Polge"
+ },
+ {
+  "input": {
+   "first": null,
+   "second": [
+    "NATHALIE LORSON",
+    "Daniela (Roche) Andrier",
+    "Alberto Morillas"
+   ]
+  },
+  "output": "NATHALIE LORSON, Daniela (Roche) Andrier, Alberto Morillas"
+ },
+ {
+  "input": {
+   "first": null,
+   "second": [
+    "Daniela (Roche) Andrier",
+    "Daniela (Roche) Andrier",
+    "Nathalie Lorson"
+   ]
+  },
+  "output": "Daniela (Roche) Andrier, Nathalie Lorson"
+ },
+ {
+  "input": {
+   "first": "Daniela (Roche) Andrier,Nathalie  Lorson",
+   "second": []
+  },
+  "output": "Daniela (Roche) Andrier, Nathalie  Lorson"
+ },
+ {
+  "input": {
+   "first": null,
+   "second": []
+  },
+  "output": null
+ },
+ {
+  "input": {
+   "first": "Francois Demachy",
+   "second": [
+    "Quentin Bisch"
+   ]
+  },
+  "output": "Francois Demachy, Quentin Bisch"
+ },
+ {
+  "input": {
+   "first": "Alberto Morillas,Ellena, Jean-Claude,Jean-Claude Ellena",
+   "second": [
+    "Daniela (Roche) Andrier",
+    "Jean-Claude Ellena",
+    "Nathalie Lorson"
+   ]
+  },
+  "output": "Alberto Morillas, Ellena, Jean-Claude, Jean-Claude Ellena, Daniela (Roche) Andrier, Nathalie Lorson"
+ },
+ {
+  "input": {
+   "first": "Morillas",
+   "second": []
+  },
+  "output": "Morillas"
+ },
+ {
+  "input": {
+   "first": null,
+   "second": []
+  },
+  "output": null
+ },
+ {
+  "input": {
+   "first": "",
+   "second": [
+    "Jean Claude Ellena",
+    "Bisch Quentin"
+   ]
+  },
+  "output": "Jean Claude Ellena, Bisch Quentin"
+ },
+ {
+  "input": {
+   "first": null,
+   "second": [
+    "Anne Flipo",
+    "Christine Nagel",
+    "NATHALIE LORSON"
+   ]
+  },
+  "output": "Anne Flipo, Christine Nagel, NATHALIE LORSON"
+ },
+ {
+  "input": {
+   "first": null,
+   "second": []
+  },
+  "output": null
+ },
+ {
+  "input": {
+   "first": null,
+   "second": []
+  },
+  "output": null
+ },
+ {
+  "input": {
+   "first": "",
+   "second": [
+    "Jane Doe"
+   ]
+  },
+  "output": "Jane Doe"
+ },
+ {
+  "input": {
+   "first": null,
+   "second": [
+    "Bisch Quentin",
+    "Ellena, Jean-Claude",
+    "Lorson Nathalie"
+   ]
+  },
+  "output": "Bisch Quentin, Ellena, Jean-Claude, Lorson Nathalie"
+ },
+ {
+  "input": {
+   "first": "Jacques Polge",
+   "second": [
+    "Morillas"
+   ]
+  },
+  "output": "Jacques Polge, Morillas"
+ },
+ {
+  "input": {
+   "first": null,
+   "second": []
+  },
+  "output": null
+ },
+ {
+  "input": {
+   "first": "Jean Claude Ellena , Ellena, Jean-Claude , Anne Flipo",
+   "second": [
+    "Francois Demachy"
+   ]
+  },
+  "output": "Jean Claude Ellena, Ellena, Jean-Claude, Anne Flipo, Francois Demachy"
+ },
+ {
+  "input": {
+   "first": null,
+   "second": [
+    "Jane Doe"
+   ]
+  },
+  "output": "Jane Doe"
+ },
+ {
+  "input": {
+   "first": null,
+   "second": []
+  },
+  "output": null
+ },
+ {
+  "input": {
+   "first": "",
+   "second": [
+    "Quentin Bisch",
+    "François Demachy",
+    "Nathalie  Lorson"
+   ]
+  },
+  "output": "Quentin Bisch, François Demachy, Nathalie  Lorson"
+ },
+ {
+  "input": {
+   "first": "Alberto Morillas, Anne Flipo,  ",
+   "second": [
+    " ",
+    "Quentin Bisch",
+    "Bisch Quentin"
+   ]
+  },
+  "output": "Alberto Morillas, Anne Flipo,  , Quentin Bisch"
+ },
+ {
+  "input": {
+   "first": null,
+   "second": []
+  },
+  "output": null
+ },
+ {
+  "input": {
+   "first": null,
+   "second": [
+    "NATHALIE LORSON",
+    "Christine Nagel",
+    "Jane Doe"
+   ]
+  },
+  "output": "NATHALIE LORSON, Christine Nagel, Jane Doe"
+ },
+ {
+  "input": {
+   "first": "",
+   "second": [
+    "Nathalie Lorson",
+    "NATHALIE LORSON"
+   ]
+  },
+  "output": "Nathalie Lorson"
+ },
+ {
+  "input": {
+   "first": "Bisch Quentin, Ellena, Jean-Claude, Bisch Quentin",
+   "second": []
+  },
+  "output": "Bisch Quentin, Ellena, Jean-Claude, Bisch Quentin"
+ },
+ {
+  "input": {
+   "first": "NATHALIE LORSON , Lorson Nathalie",
+   "second": [
+    "Jacques Polge",
+    "Nathalie  Lorson"
+   ]
+  },
+  "output": "NATHALIE LORSON, Lorson Nathalie, Jacques Polge"
+ },
+ {
+  "input": {
+   "first": null,
+   "second": [
+    "Alberto Morillas"
+   ]
+  },
+  "output": "Alberto Morillas"
+ },
+ {
+  "input": {
+   "first": "Anne Flipo ,Olivier Polge",
+   "second": [
+    "Christine Nagel",
+    " "
+   ]
+  },
+  "output": "Anne Flipo, Olivier Polge, Christine Nagel,  "
+ },
+ {
+  "input": {
+   "first": "Jean-Claude Ellena,Daniela (Roche) Andrier,Daniela (Roche) Andrier",
+   "second": [
+    "Ellena, Jean-Claude",
+    "Bisch Quentin",
+    "Jean-Claude Ellena"
+   ]
+  },
+  "output": "Jean-Claude Ellena, Daniela (Roche) Andrier, Daniela (Roche) Andrier, Bisch Quentin"
+ },
+ {
+  "input": {
+   "first": "Christine Nagel ,NATHALIE LORSON",
+   "second": [
+    "Anne Flipo",
+    "Daniela (Roche) Andrier",
+    "Jean-Claude Ellena"
+   ]
+  },
+  "output": "Christine Nagel, NATHALIE LORSON, Anne Flipo, Daniela (Roche) Andrier, Jean-Claude Ellena"
+ },
+ {
+  "input": {
+   "first": null,
+   "second": []
+  },
+  "output": null
+ },
+ {
+  "input": {
+   "first": "",
+   "second": []
+  },
+  "output": null
+ },
+ {
+  "input": {
+   "first": "Lorson Nathalie,Ellena, Jean-Claude,Olivier Polge",
+   "second": [
+    "Jacques Polge"
+   ]
+  },
+  "output": "Lorson Nathalie, Ellena, Jean-Claude, Olivier Polge, Jacques Polge"
+ },
+ {
+  "input": {
+   "first": null,
+   "second": [
+    "Jean Claude Ellena"
+   ]
+  },
+  "output": "Jean Claude Ellena"
+ },
+ {
+  "input": {
+   "first": "",
+   "second": [
+    "Jean-Claude Ellena",
+    "Quentin Bisch",
+    "NATHALIE LORSON"
+   ]
+  },
+  "output": "Jean-Claude Ellena, Quentin Bisch, NATHALIE LORSON"
+ },
+ {
+  "input": {
+   "first": null,
+   "second": [
+    "Dominique Ropion",
+    "Olivier Polge",
+    "Ellena, Jean-Claude"
+   ]
+  },
+  "output": "Dominique Ropion, Olivier Polge, Ellena, Jean-Claude"
+ },
+ {
+  "input": {
+   "first": null,
+   "second": [
+    "Morillas"
+   ]
+  },
+  "output": "Morillas"
+ },
+ {
+  "input": {
+   "first": null,
+   "second": []
+  },
+  "output": null
+ },
+ {
+  "input": {
+   "first": "Bisch Quentin",
+   "second": [
+    "Daniela (Roche) Andrier",
+    "Alberto Morillas"
+   ]
+  },
+  "output": "Bisch Quentin, Daniela (Roche) Andrier, Alberto Morillas"
+ },
+ {
+  "input": {
+   "first": "",
+   "second": [
+    "Morillas",
+    "Francois Demachy",
+    "Dominique Ropion"
+   ]
+  },
+  "output": "Morillas, Francois Demachy, Dominique Ropion"
+ },
+ {
+  "input": {
+   "first": null,
+   "second": [
+    "François Demachy",
+    ""
+   ]
+  },
+  "output": "François Demachy, "
+ },
+ {
+  "input": {
+   "first": null,
+   "second": [
+    "NATHALIE LORSON"
+   ]
+  },
+  "output": "NATHALIE LORSON"
+ },
+ {
+  "input": {
+   "first": null,
+   "second": []
+  },
+  "output": null
+ },
+ {
+  "input": {
+   "first": "  ,  ,Daniela (Roche) Andrier",
+   "second": [
+    "Daniela (Roche) Andrier",
+    "Lorson Nathalie",
+    "Christine Nagel"
+   ]
+  },
+  "output": "Daniela (Roche) Andrier, Lorson Nathalie, Christine Nagel"
+ },
+ {
+  "input": {
+   "first": "Morillas",
+   "second": []
+  },
+  "output": "Morillas"
+ },
+ {
+  "input": {
+   "first": null,
+   "second": [
+    "Olivier Polge",
+    "Morillas"
+   ]
+  },
+  "output": "Olivier Polge, Morillas"
+ },
+ {
+  "input": {
+   "first": "Daniela (Roche) Andrier, Morillas, Nathalie  Lorson",
+   "second": [
+    "Quentin Bisch",
+    "Quentin Bisch",
+    "Nathalie  Lorson"
+   ]
+  },
+  "output": "Daniela (Roche) Andrier, Morillas, Nathalie  Lorson, Quentin Bisch"
+ },
+ {
+  "input": {
+   "first": "Francois Demachy, Francois Demachy, Anne Flipo",
+   "second": []
+  },
+  "output": "Francois Demachy, Francois Demachy, Anne Flipo"
+ },
+ {
+  "input": {
+   "first": null,
+   "second": [
+    "Nathalie Lorson"
+   ]
+  },
+  "output": "Nathalie Lorson"
+ },
+ {
+  "input": {
+   "first": null,
+   "second": []
+  },
+  "output": null
+ },
+ {
+  "input": {
+   "first": null,
+   "second": [
+    "Jacques Polge",
+    "Nathalie Lorson",
+    "Alberto Morillas"
+   ]
+  },
+  "output": "Jacques Polge, Nathalie Lorson, Alberto Morillas"
+ },
+ {
+  "input": {
+   "first": "Alberto Morillas, Bisch Quentin",
+   "second": []
+  },
+  "output": "Alberto Morillas, Bisch Quentin"
+ },
+ {
+  "input": {
+   "first": null,
+   "second": [
+    "Olivier Polge",
+    "Nathalie Lorson",
+    "Bisch Quentin"
+   ]
+  },
+  "output": "Olivier Polge, Nathalie Lorson, Bisch Quentin"
+ },
+ {
+  "input": {
+   "first": "",
+   "second": [
+    "Nathalie  Lorson"
+   ]
+  },
+  "output": "Nathalie  Lorson"
+ },
+ {
+  "input": {
+   "first": null,
+   "second": [
+    "Jane Doe",
+    "Dominique Ropion",
+    "Olivier Polge"
+   ]
+  },
+  "output": "Jane Doe, Dominique Ropion, Olivier Polge"
+ },
+ {
+  "input": {
+   "first": "François Demachy, Quentin Bisch",
+   "second": [
+    "",
+    "Bisch Quentin",
+    "Nathalie Lorson"
+   ]
+  },
+  "output": "François Demachy, Quentin Bisch, , Nathalie Lorson"
+ },
+ {
+  "input": {
+   "first": null,
+   "second": []
+  },
+  "output": null
+ },
+ {
+  "input": {
+   "first": "",
+   "second": []
+  },
+  "output": null
+ },
+ {
+  "input": {
+   "first": "",
+   "second": [
+    "Olivier Polge",
+    "NATHALIE LORSON",
+    "Nathalie Lorson"
+   ]
+  },
+  "output": "Olivier Polge, NATHALIE LORSON"
+ },
+ {
+  "input": {
+   "first": null,
+   "second": [
+    "NATHALIE LORSON",
+    "Francois Demachy",
+    "Olivier Polge"
+   ]
+  },
+  "output": "NATHALIE LORSON, Francois Demachy, Olivier Polge"
+ },
+ {
+  "input": {
+   "first": null,
+   "second": [
+    "Ellena, Jean-Claude"
+   ]
+  },
+  "output": "Ellena, Jean-Claude"
+ },
+ {
+  "input": {
+   "first": null,
+   "second": []
+  },
+  "output": null
+ },
+ {
+  "input": {
+   "first": "Dominique Ropion , Jean-Claude Ellena , ",
+   "second": [
+    " ",
+    "Morillas"
+   ]
+  },
+  "output": "Dominique Ropion, Jean-Claude Ellena,  , Morillas"
+ },
+ {
+  "input": {
+   "first": null,
+   "second": [
+    " ",
+    "Bisch Quentin"
+   ]
+  },
+  "output": " , Bisch Quentin"
+ },
+ {
+  "input": {
+   "first": null,
+   "second": [
+    "Jean Claude Ellena",
+    "Morillas",
+    "Daniela (Roche) Andrier"
+   ]
+  },
+  "output": "Jean Claude Ellena, Morillas, Daniela (Roche) Andrier"
+ },
+ {
+  "input": {
+   "first": "Daniela (Roche) Andrier,Jacques Polge,",
+   "second": [
+    "Christine Nagel",
+    "Jacques Polge"
+   ]
+  },
+  "output": "Daniela (Roche) Andrier, Jacques Polge, Christine Nagel"
+ },
+ {
+  "input": {
+   "first": null,
+   "second": [
+    "Dominique Ropion",
+    "Nathalie Lorson",
+    "Christine Nagel"
+   ]
+  },
+  "output": "Dominique Ropion, Nathalie Lorson, Christine Nagel"
+ },
+ {
+  "input": {
+   "first": "Daniela (Roche) Andrier",
+   "second": [
+    "Nathalie  Lorson",
+    "Francois Demachy"
+   ]
+  },
+  "output": "Daniela (Roche) Andrier, Nathalie  Lorson, Francois Demachy"
+ },
+ {
+  "input": {
+   "first": "Olivier Polge",
+   "second": []
+  },
+  "output": "Olivier Polge"
+ },
+ {
+  "input": {
+   "first": "",
+   "second": []
+  },
+  "output": null
+ },
+ {
+  "input": {
+   "first": null,
+   "second": [
+    "Anne Flipo"
+   ]
+  },
+  "output": "Anne Flipo"
+ },
+ {
+  "input": {
+   "first": null,
+   "second": [
+    "Daniela (Roche) Andrier",
+    "Ellena, Jean-Claude",
+    "Jean Claude Ellena"
+   ]
+  },
+  "output": "Daniela (Roche) Andrier, Ellena, Jean-Claude"
+ },
+ {
+  "input": {
+   "first": "",
+   "second": []
+  },
+  "output": null
+ },
+ {
+  "input": {
+   "first": "",
+   "second": [
+    "Morillas",
+    "NATHALIE LORSON",
+    "Lorson Nathalie"
+   ]
+  },
+  "output": "Morillas, NATHALIE LORSON"
+ },
+ {
+  "input": {
+   "first": "",
+   "second": [
+    "Bisch Quentin",
+    "Morillas",
+    "Francois Demachy"
+   ]
+  },
+  "output": "Bisch Quentin, Morillas, Francois Demachy"
+ },
+ {
+  "input": {
+   "first": null,
+   "second": [
+    "Lorson Nathalie",
+    "Nathalie Lorson"
+   ]
+  },
+  "output": "Lorson Nathalie"
+ },
+ {
+  "input": {
+   "first": null,
+   "second": []
+  },
+  "output": null
+ },
+ {
+  "input": {
+   "first": "Francois Demachy,Quentin Bisch",
+   "second": [
+    "Nathalie  Lorson",
+    "Morillas"
+   ]
+  },
+  "output": "Francois Demachy, Quentin Bisch, Nathalie  Lorson, Morillas"
+ },
+ {
+  "input": {
+   "first": null,
+   "second": [
+    "Nathalie Lorson",
+    "François Demachy",
+    "Nathalie  Lorson"
+   ]
+  },
+  "output": "Nathalie Lorson, François Demachy"
+ },
+ {
+  "input": {
+   "first": null,
+   "second": []
+  },
+  "output": null
+ },
+ {
+  "input": {
+   "first": null,
+   "second": []
+  },
+  "output": null
+ },
+ {
+  "input": {
+   "first": "Dominique Ropion",
+   "second": [
+    "Bisch Quentin"
+   ]
+  },
+  "output": "Dominique Ropion, Bisch Quentin"
+ },
+ {
+  "input": {
+   "first": "Daniela (Roche) Andrier",
+   "second": [
+    "Olivier Polge"
+   ]
+  },
+  "output": "Daniela (Roche) Andrier, Olivier Polge"
+ },
+ {
+  "input": {
+   "first": "NATHALIE LORSON,François Demachy,Dominique Ropion",
+   "second": [
+    "François Demachy",
+    "Nathalie Lorson"
+   ]
+  },
+  "output": "NATHALIE LORSON, François Demachy, Dominique Ropion"
+ },
+ {
+  "input": {
+   "first": null,
+   "second": [
+    "François Demachy",
+    "NATHALIE LORSON"
+   ]
+  },
+  "output": "François Demachy, NATHALIE LORSON"
+ },
+ {
+  "input": {
+   "first": null,
+   "second": [
+    "",
+    "Quentin Bisch"
+   ]
+  },
+  "output": ", Quentin Bisch"
+ },
+ {
+  "input": {
+   "first": null,
+   "second": [
+    "NATHALIE LORSON",
+    "Jane Doe",
+    "François Demachy"
+   ]
+  },
+  "output": "NATHALIE LORSON, Jane Doe, François Demachy"
+ },
+ {
+  "input": {
+   "first": null,
+   "second": [
+    "Jacques Polge",
+    "Bisch Quentin"
+   ]
+  },
+  "output": "Jacques Polge, Bisch Quentin"
+ },
+ {
+  "input": {
+   "first": "Nathalie  Lorson",
+   "second": [
+    "Jacques Polge"
+   ]
+  },
+  "output": "Nathalie  Lorson, Jacques Polge"
+ },
+ {
+  "input": {
+   "first": null,
+   "second": [
+    "Morillas"
+   ]
+  },
+  "output": "Morillas"
+ },
+ {
+  "input": {
+   "first": null,
+   "second": [
+    "Bisch Quentin",
+    "Jacques Polge",
+    "Christine Nagel"
+   ]
+  },
+  "output": "Bisch Quentin, Jacques Polge, Christine Nagel"
+ },
+ {
+  "input": {
+   "first": "Jane Doe ,Jean Claude Ellena ,Nathalie  Lorson",
+   "second": [
+    "Anne Flipo"
+   ]
+  },
+  "output": "Jane Doe, Jean Claude Ellena, Nathalie  Lorson, Anne Flipo"
+ },
+ {
+  "input": {
+   "first": null,
+   "second": []
+  },
+  "output": null
+ },
+ {
+  "input": {
+   "first": null,
+   "second": [
+    "NATHALIE LORSON",
+    "Jean-Claude Ellena"
+   ]
+  },
+  "output": "NATHALIE LORSON, Jean-Claude Ellena"
+ },
+ {
+  "input": {
+   "first": "Ellena, Jean-Claude",
+   "second": []
+  },
+  "output": "Ellena, Jean-Claude"
+ },
+ {
+  "input": {
+   "first": null,
+   "second": [
+    "",
+    " "
+   ]
+  },
+  "output": ""
+ },
+ {
+  "input": {
+   "first": "",
+   "second": [
+    "Dominique Ropion",
+    "François Demachy"
+   ]
+  },
+  "output": "Dominique Ropion, François Demachy"
+ },
+ {
+  "input": {
+   "first": "",
+   "second": [
+    "Alberto Morillas",
+    "Olivier Polge"
+   ]
+  },
+  "output": "Alberto Morillas, Olivier Polge"
+ },
+ {
+  "input": {
+   "first": null,
+   "second": []
+  },
+  "output": null
+ },
+ {
+  "input": {
+   "first": "Lorson Nathalie , Quentin Bisch",
+   "second": [
+    "Olivier Polge"
+   ]
+  },
+  "output": "Lorson Nathalie, Quentin Bisch, Olivier Polge"
+ },
+ {
+  "input": {
+   "first": "Quentin Bisch, Nathalie Lorson",
+   "second": [
+    "Alberto Morillas"
+   ]
+  },
+  "output": "Quentin Bisch, Nathalie Lorson, Alberto Morillas"
+ },
+ {
+  "input": {
+   "first": "Ellena, Jean-Claude ,   , Ellena, Jean-Claude",
+   "second": []
+  },
+  "output": "Ellena, Jean-Claude, Ellena, Jean-Claude"
+ },
+ {
+  "input": {
+   "first": null,
+   "second": []
+  },
+  "output": null
+ },
+ {
+  "input": {
+   "first": "Anne Flipo , François Demachy",
+   "second": [
+    "Lorson Nathalie",
+    "Dominique Ropion"
+   ]
+  },
+  "output": "Anne Flipo, François Demachy, Lorson Nathalie, Dominique Ropion"
+ },
+ {
+  "input": {
+   "first": null,
+   "second": [
+    "Bisch Quentin"
+   ]
+  },
+  "output": "Bisch Quentin"
+ },
+ {
+  "input": {
+   "first": null,
+   "second": [
+    "François Demachy"
+   ]
+  },
+  "output": "François Demachy"
+ },
+ {
+  "input": {
+   "first": "Nathalie  Lorson",
+   "second": [
+    "Alberto Morillas",
+    " ",
+    "Morillas"
+   ]
+  },
+  "output": "Nathalie  Lorson, Alberto Morillas,  , Morillas"
+ },
+ {
+  "input": {
+   "first": null,
+   "second": [
+    "Jane Doe",
+    "Dominique Ropion"
+   ]
+  },
+  "output": "Jane Doe, Dominique Ropion"
+ },
+ {
+  "input": {
+   "first": "Christine Nagel, Jean-Claude Ellena,  ",
+   "second": [
+    "",
+    "Dominique Ropion"
+   ]
+  },
+  "output": "Christine Nagel, Jean-Claude Ellena, , Dominique Ropion"
+ },
+ {
+  "input": {
+   "first": null,
+   "second": []
+  },
+  "output": null
+ },
+ {
+  "input": {
+   "first": "Bisch Quentin",
+   "second": [
+    "Daniela (Roche) Andrier"
+   ]
+  },
+  "output": "Bisch Quentin, Daniela (Roche) Andrier"
+ },
+ {
+  "input": {
+   "first": null,
+   "second": [
+    "Lorson Nathalie",
+    "Quentin Bisch"
+   ]
+  },
+  "output": "Lorson Nathalie, Quentin Bisch"
+ },
+ {
+  "input": {
+   "first": null,
+   "second": []
+  },
+  "output": null
+ },
+ {
+  "input": {
+   "first": "",
+   "second": [
+    "Bisch Quentin",
+    "Lorson Nathalie"
+   ]
+  },
+  "output": "Bisch Quentin, Lorson Nathalie"
+ },
+ {
+  "input": {
+   "first": "Jean Claude Ellena ,Jane Doe",
+   "second": [
+    "Jean Claude Ellena"
+   ]
+  },
+  "output": "Jean Claude Ellena, Jane Doe"
+ },
+ {
+  "input": {
+   "first": null,
+   "second": [
+    "Lorson Nathalie",
+    " ",
+    "Jean Claude Ellena"
+   ]
+  },
+  "output": "Lorson Nathalie,  , Jean Claude Ellena"
+ },
+ {
+  "input": {
+   "first": null,
+   "second": []
+  },
+  "output": null
+ },
+ {
+  "input": {
+   "first": null,
+   "second": [
+    "Ellena, Jean-Claude"
+   ]
+  },
+  "output": "Ellena, Jean-Claude"
+ }
+]

@@ -1,0 +1,530 @@
+[
+ {
+  "input": {
+   "sold": {
+    "house": "Maison Alhambra",
+    "name": "Gray Ash",
+    "version": null
+   },
+   "shops": "online shops in the European Union"
+  },
+  "output": "Find product pages where online shops in the European Union sell a new bottle of the perfume \"Maison Alhambra Gray Ash\".\nMake at most two searches. Then nominate the exact addresses of search results that are shops' or the house's own product pages, the most likely first. At most twelve pages.\nExclude listings of many products, marketplaces, price comparisons, reviews, forums, articles, gift sets, testers, refills, samples, decants and other editions. Leave pages empty when no result is such a product page."
+ },
+ {
+  "input": {
+   "sold": {
+    "house": "Maison Alhambra",
+    "name": "Gray Ash",
+    "version": null
+   },
+   "shops": "online shops in the United States"
+  },
+  "output": "Find product pages where online shops in the United States sell a new bottle of the perfume \"Maison Alhambra Gray Ash\".\nMake at most two searches. Then nominate the exact addresses of search results that are shops' or the house's own product pages, the most likely first. At most twelve pages.\nExclude listings of many products, marketplaces, price comparisons, reviews, forums, articles, gift sets, testers, refills, samples, decants and other editions. Leave pages empty when no result is such a product page."
+ },
+ {
+  "input": {
+   "sold": {
+    "house": "Giorgio Armani",
+    "name": "Armani Code Profumo",
+    "version": null
+   },
+   "shops": "online shops in the European Union"
+  },
+  "output": "Find product pages where online shops in the European Union sell a new bottle of the perfume \"Giorgio Armani Armani Code Profumo\".\nMake at most two searches. Then nominate the exact addresses of search results that are shops' or the house's own product pages, the most likely first. At most twelve pages.\nExclude listings of many products, marketplaces, price comparisons, reviews, forums, articles, gift sets, testers, refills, samples, decants and other editions. Leave pages empty when no result is such a product page."
+ },
+ {
+  "input": {
+   "sold": {
+    "house": "Giorgio Armani",
+    "name": "Armani Code Profumo",
+    "version": null
+   },
+   "shops": "online shops in the United States"
+  },
+  "output": "Find product pages where online shops in the United States sell a new bottle of the perfume \"Giorgio Armani Armani Code Profumo\".\nMake at most two searches. Then nominate the exact addresses of search results that are shops' or the house's own product pages, the most likely first. At most twelve pages.\nExclude listings of many products, marketplaces, price comparisons, reviews, forums, articles, gift sets, testers, refills, samples, decants and other editions. Leave pages empty when no result is such a product page."
+ },
+ {
+  "input": {
+   "sold": {
+    "house": "Yves Saint Laurent",
+    "name": "La Nuit de L'Homme Bleu Électrique",
+    "version": null
+   },
+   "shops": "online shops in the European Union"
+  },
+  "output": "Find product pages where online shops in the European Union sell a new bottle of the perfume \"Yves Saint Laurent La Nuit de L'Homme Bleu Électrique\".\nMake at most two searches. Then nominate the exact addresses of search results that are shops' or the house's own product pages, the most likely first. At most twelve pages.\nExclude listings of many products, marketplaces, price comparisons, reviews, forums, articles, gift sets, testers, refills, samples, decants and other editions. Leave pages empty when no result is such a product page."
+ },
+ {
+  "input": {
+   "sold": {
+    "house": "Yves Saint Laurent",
+    "name": "La Nuit de L'Homme Bleu Électrique",
+    "version": null
+   },
+   "shops": "online shops in the United States"
+  },
+  "output": "Find product pages where online shops in the United States sell a new bottle of the perfume \"Yves Saint Laurent La Nuit de L'Homme Bleu Électrique\".\nMake at most two searches. Then nominate the exact addresses of search results that are shops' or the house's own product pages, the most likely first. At most twelve pages.\nExclude listings of many products, marketplaces, price comparisons, reviews, forums, articles, gift sets, testers, refills, samples, decants and other editions. Leave pages empty when no result is such a product page."
+ },
+ {
+  "input": {
+   "sold": {
+    "house": "Zara",
+    "name": "N°06 Elegantly Tokyo",
+    "version": null
+   },
+   "shops": "online shops in the European Union"
+  },
+  "output": "Find product pages where online shops in the European Union sell a new bottle of the perfume \"Zara N°06 Elegantly Tokyo\".\nMake at most two searches. Then nominate the exact addresses of search results that are shops' or the house's own product pages, the most likely first. At most twelve pages.\nExclude listings of many products, marketplaces, price comparisons, reviews, forums, articles, gift sets, testers, refills, samples, decants and other editions. Leave pages empty when no result is such a product page."
+ },
+ {
+  "input": {
+   "sold": {
+    "house": "Zara",
+    "name": "N°06 Elegantly Tokyo",
+    "version": null
+   },
+   "shops": "online shops in the United States"
+  },
+  "output": "Find product pages where online shops in the United States sell a new bottle of the perfume \"Zara N°06 Elegantly Tokyo\".\nMake at most two searches. Then nominate the exact addresses of search results that are shops' or the house's own product pages, the most likely first. At most twelve pages.\nExclude listings of many products, marketplaces, price comparisons, reviews, forums, articles, gift sets, testers, refills, samples, decants and other editions. Leave pages empty when no result is such a product page."
+ },
+ {
+  "input": {
+   "sold": {
+    "house": "Lush",
+    "name": "Chelsea Morning",
+    "version": "Perfume"
+   },
+   "shops": "online shops in the European Union"
+  },
+  "output": "Find product pages where online shops in the European Union sell a new bottle of the perfume \"Lush Chelsea Morning Perfume\".\nMake at most two searches. Then nominate the exact addresses of search results that are shops' or the house's own product pages, the most likely first. At most twelve pages.\nExclude listings of many products, marketplaces, price comparisons, reviews, forums, articles, gift sets, testers, refills, samples, decants and other editions. Leave pages empty when no result is such a product page."
+ },
+ {
+  "input": {
+   "sold": {
+    "house": "Lush",
+    "name": "Chelsea Morning",
+    "version": "Perfume"
+   },
+   "shops": "online shops in the United States"
+  },
+  "output": "Find product pages where online shops in the United States sell a new bottle of the perfume \"Lush Chelsea Morning Perfume\".\nMake at most two searches. Then nominate the exact addresses of search results that are shops' or the house's own product pages, the most likely first. At most twelve pages.\nExclude listings of many products, marketplaces, price comparisons, reviews, forums, articles, gift sets, testers, refills, samples, decants and other editions. Leave pages empty when no result is such a product page."
+ },
+ {
+  "input": {
+   "sold": {
+    "house": "Maison Alhambra",
+    "name": "Gray Ash",
+    "version": null
+   },
+   "shops": "online shops in the European Union"
+  },
+  "output": "Find product pages where online shops in the European Union sell a new bottle of the perfume \"Maison Alhambra Gray Ash\".\nMake at most two searches. Then nominate the exact addresses of search results that are shops' or the house's own product pages, the most likely first. At most twelve pages.\nExclude listings of many products, marketplaces, price comparisons, reviews, forums, articles, gift sets, testers, refills, samples, decants and other editions. Leave pages empty when no result is such a product page."
+ },
+ {
+  "input": {
+   "sold": {
+    "house": "Maison Alhambra",
+    "name": "Gray Ash",
+    "version": null
+   },
+   "shops": "online shops in the United States"
+  },
+  "output": "Find product pages where online shops in the United States sell a new bottle of the perfume \"Maison Alhambra Gray Ash\".\nMake at most two searches. Then nominate the exact addresses of search results that are shops' or the house's own product pages, the most likely first. At most twelve pages.\nExclude listings of many products, marketplaces, price comparisons, reviews, forums, articles, gift sets, testers, refills, samples, decants and other editions. Leave pages empty when no result is such a product page."
+ },
+ {
+  "input": {
+   "sold": {
+    "house": "Maison Francis Kurkdjian",
+    "name": "APOM Homme",
+    "version": null
+   },
+   "shops": "online shops in the European Union"
+  },
+  "output": "Find product pages where online shops in the European Union sell a new bottle of the perfume \"Maison Francis Kurkdjian APOM Homme\".\nMake at most two searches. Then nominate the exact addresses of search results that are shops' or the house's own product pages, the most likely first. At most twelve pages.\nExclude listings of many products, marketplaces, price comparisons, reviews, forums, articles, gift sets, testers, refills, samples, decants and other editions. Leave pages empty when no result is such a product page."
+ },
+ {
+  "input": {
+   "sold": {
+    "house": "Maison Francis Kurkdjian",
+    "name": "APOM Homme",
+    "version": null
+   },
+   "shops": "online shops in the United States"
+  },
+  "output": "Find product pages where online shops in the United States sell a new bottle of the perfume \"Maison Francis Kurkdjian APOM Homme\".\nMake at most two searches. Then nominate the exact addresses of search results that are shops' or the house's own product pages, the most likely first. At most twelve pages.\nExclude listings of many products, marketplaces, price comparisons, reviews, forums, articles, gift sets, testers, refills, samples, decants and other editions. Leave pages empty when no result is such a product page."
+ },
+ {
+  "input": {
+   "sold": {
+    "house": "Chanel",
+    "name": "Bleu de Chanel",
+    "version": "Eau de Parfum"
+   },
+   "shops": "online shops in the European Union"
+  },
+  "output": "Find product pages where online shops in the European Union sell a new bottle of the perfume \"Chanel Bleu de Chanel Eau de Parfum\".\nMake at most two searches. Then nominate the exact addresses of search results that are shops' or the house's own product pages, the most likely first. At most twelve pages.\nExclude listings of many products, marketplaces, price comparisons, reviews, forums, articles, gift sets, testers, refills, samples, decants and other editions. Leave pages empty when no result is such a product page."
+ },
+ {
+  "input": {
+   "sold": {
+    "house": "Chanel",
+    "name": "Bleu de Chanel",
+    "version": "Eau de Parfum"
+   },
+   "shops": "online shops in the United States"
+  },
+  "output": "Find product pages where online shops in the United States sell a new bottle of the perfume \"Chanel Bleu de Chanel Eau de Parfum\".\nMake at most two searches. Then nominate the exact addresses of search results that are shops' or the house's own product pages, the most likely first. At most twelve pages.\nExclude listings of many products, marketplaces, price comparisons, reviews, forums, articles, gift sets, testers, refills, samples, decants and other editions. Leave pages empty when no result is such a product page."
+ },
+ {
+  "input": {
+   "sold": {
+    "house": "Chanel",
+    "name": "Bleu de Chanel",
+    "version": "Eau de Toilette"
+   },
+   "shops": "online shops in the European Union"
+  },
+  "output": "Find product pages where online shops in the European Union sell a new bottle of the perfume \"Chanel Bleu de Chanel Eau de Toilette\".\nMake at most two searches. Then nominate the exact addresses of search results that are shops' or the house's own product pages, the most likely first. At most twelve pages.\nExclude listings of many products, marketplaces, price comparisons, reviews, forums, articles, gift sets, testers, refills, samples, decants and other editions. Leave pages empty when no result is such a product page."
+ },
+ {
+  "input": {
+   "sold": {
+    "house": "Chanel",
+    "name": "Bleu de Chanel",
+    "version": "Eau de Toilette"
+   },
+   "shops": "online shops in the United States"
+  },
+  "output": "Find product pages where online shops in the United States sell a new bottle of the perfume \"Chanel Bleu de Chanel Eau de Toilette\".\nMake at most two searches. Then nominate the exact addresses of search results that are shops' or the house's own product pages, the most likely first. At most twelve pages.\nExclude listings of many products, marketplaces, price comparisons, reviews, forums, articles, gift sets, testers, refills, samples, decants and other editions. Leave pages empty when no result is such a product page."
+ },
+ {
+  "input": {
+   "sold": {
+    "house": "Ahmed Al Maghribi",
+    "name": "Oud & Roses",
+    "version": "Eau de Parfum"
+   },
+   "shops": "online shops in the European Union"
+  },
+  "output": "Find product pages where online shops in the European Union sell a new bottle of the perfume \"Ahmed Al Maghribi Oud & Roses Eau de Parfum\".\nMake at most two searches. Then nominate the exact addresses of search results that are shops' or the house's own product pages, the most likely first. At most twelve pages.\nExclude listings of many products, marketplaces, price comparisons, reviews, forums, articles, gift sets, testers, refills, samples, decants and other editions. Leave pages empty when no result is such a product page."
+ },
+ {
+  "input": {
+   "sold": {
+    "house": "Ahmed Al Maghribi",
+    "name": "Oud & Roses",
+    "version": "Eau de Parfum"
+   },
+   "shops": "online shops in the United States"
+  },
+  "output": "Find product pages where online shops in the United States sell a new bottle of the perfume \"Ahmed Al Maghribi Oud & Roses Eau de Parfum\".\nMake at most two searches. Then nominate the exact addresses of search results that are shops' or the house's own product pages, the most likely first. At most twelve pages.\nExclude listings of many products, marketplaces, price comparisons, reviews, forums, articles, gift sets, testers, refills, samples, decants and other editions. Leave pages empty when no result is such a product page."
+ },
+ {
+  "input": {
+   "sold": {
+    "house": "French Avenue",
+    "name": "Shadow",
+    "version": null
+   },
+   "shops": "online shops in the European Union"
+  },
+  "output": "Find product pages where online shops in the European Union sell a new bottle of the perfume \"French Avenue Shadow\".\nMake at most two searches. Then nominate the exact addresses of search results that are shops' or the house's own product pages, the most likely first. At most twelve pages.\nExclude listings of many products, marketplaces, price comparisons, reviews, forums, articles, gift sets, testers, refills, samples, decants and other editions. Leave pages empty when no result is such a product page."
+ },
+ {
+  "input": {
+   "sold": {
+    "house": "French Avenue",
+    "name": "Shadow",
+    "version": null
+   },
+   "shops": "online shops in the United States"
+  },
+  "output": "Find product pages where online shops in the United States sell a new bottle of the perfume \"French Avenue Shadow\".\nMake at most two searches. Then nominate the exact addresses of search results that are shops' or the house's own product pages, the most likely first. At most twelve pages.\nExclude listings of many products, marketplaces, price comparisons, reviews, forums, articles, gift sets, testers, refills, samples, decants and other editions. Leave pages empty when no result is such a product page."
+ },
+ {
+  "input": {
+   "sold": {
+    "house": "Essential Parfums",
+    "name": "Bois Impérial",
+    "version": "Eau de Parfum"
+   },
+   "shops": "online shops in the European Union"
+  },
+  "output": "Find product pages where online shops in the European Union sell a new bottle of the perfume \"Essential Parfums Bois Impérial Eau de Parfum\".\nMake at most two searches. Then nominate the exact addresses of search results that are shops' or the house's own product pages, the most likely first. At most twelve pages.\nExclude listings of many products, marketplaces, price comparisons, reviews, forums, articles, gift sets, testers, refills, samples, decants and other editions. Leave pages empty when no result is such a product page."
+ },
+ {
+  "input": {
+   "sold": {
+    "house": "Essential Parfums",
+    "name": "Bois Impérial",
+    "version": "Eau de Parfum"
+   },
+   "shops": "online shops in the United States"
+  },
+  "output": "Find product pages where online shops in the United States sell a new bottle of the perfume \"Essential Parfums Bois Impérial Eau de Parfum\".\nMake at most two searches. Then nominate the exact addresses of search results that are shops' or the house's own product pages, the most likely first. At most twelve pages.\nExclude listings of many products, marketplaces, price comparisons, reviews, forums, articles, gift sets, testers, refills, samples, decants and other editions. Leave pages empty when no result is such a product page."
+ },
+ {
+  "input": {
+   "sold": {
+    "house": "Bon Parfumeur",
+    "name": "403 Myrrh Shadow",
+    "version": null
+   },
+   "shops": "online shops in the European Union"
+  },
+  "output": "Find product pages where online shops in the European Union sell a new bottle of the perfume \"Bon Parfumeur 403 Myrrh Shadow\".\nMake at most two searches. Then nominate the exact addresses of search results that are shops' or the house's own product pages, the most likely first. At most twelve pages.\nExclude listings of many products, marketplaces, price comparisons, reviews, forums, articles, gift sets, testers, refills, samples, decants and other editions. Leave pages empty when no result is such a product page."
+ },
+ {
+  "input": {
+   "sold": {
+    "house": "Bon Parfumeur",
+    "name": "403 Myrrh Shadow",
+    "version": null
+   },
+   "shops": "online shops in the United States"
+  },
+  "output": "Find product pages where online shops in the United States sell a new bottle of the perfume \"Bon Parfumeur 403 Myrrh Shadow\".\nMake at most two searches. Then nominate the exact addresses of search results that are shops' or the house's own product pages, the most likely first. At most twelve pages.\nExclude listings of many products, marketplaces, price comparisons, reviews, forums, articles, gift sets, testers, refills, samples, decants and other editions. Leave pages empty when no result is such a product page."
+ },
+ {
+  "input": {
+   "sold": {
+    "house": "Mancera",
+    "name": "Cedrat Boise",
+    "version": null
+   },
+   "shops": "online shops in the European Union"
+  },
+  "output": "Find product pages where online shops in the European Union sell a new bottle of the perfume \"Mancera Cedrat Boise\".\nMake at most two searches. Then nominate the exact addresses of search results that are shops' or the house's own product pages, the most likely first. At most twelve pages.\nExclude listings of many products, marketplaces, price comparisons, reviews, forums, articles, gift sets, testers, refills, samples, decants and other editions. Leave pages empty when no result is such a product page."
+ },
+ {
+  "input": {
+   "sold": {
+    "house": "Mancera",
+    "name": "Cedrat Boise",
+    "version": null
+   },
+   "shops": "online shops in the United States"
+  },
+  "output": "Find product pages where online shops in the United States sell a new bottle of the perfume \"Mancera Cedrat Boise\".\nMake at most two searches. Then nominate the exact addresses of search results that are shops' or the house's own product pages, the most likely first. At most twelve pages.\nExclude listings of many products, marketplaces, price comparisons, reviews, forums, articles, gift sets, testers, refills, samples, decants and other editions. Leave pages empty when no result is such a product page."
+ },
+ {
+  "input": {
+   "sold": {
+    "house": "Jean Paul Gaultier",
+    "name": "Le Mâle Elixir",
+    "version": null
+   },
+   "shops": "online shops in the European Union"
+  },
+  "output": "Find product pages where online shops in the European Union sell a new bottle of the perfume \"Jean Paul Gaultier Le Mâle Elixir\".\nMake at most two searches. Then nominate the exact addresses of search results that are shops' or the house's own product pages, the most likely first. At most twelve pages.\nExclude listings of many products, marketplaces, price comparisons, reviews, forums, articles, gift sets, testers, refills, samples, decants and other editions. Leave pages empty when no result is such a product page."
+ },
+ {
+  "input": {
+   "sold": {
+    "house": "Jean Paul Gaultier",
+    "name": "Le Mâle Elixir",
+    "version": null
+   },
+   "shops": "online shops in the United States"
+  },
+  "output": "Find product pages where online shops in the United States sell a new bottle of the perfume \"Jean Paul Gaultier Le Mâle Elixir\".\nMake at most two searches. Then nominate the exact addresses of search results that are shops' or the house's own product pages, the most likely first. At most twelve pages.\nExclude listings of many products, marketplaces, price comparisons, reviews, forums, articles, gift sets, testers, refills, samples, decants and other editions. Leave pages empty when no result is such a product page."
+ },
+ {
+  "input": {
+   "sold": {
+    "house": "Parfums de Marly",
+    "name": "Layton",
+    "version": null
+   },
+   "shops": "online shops in the European Union"
+  },
+  "output": "Find product pages where online shops in the European Union sell a new bottle of the perfume \"Parfums de Marly Layton\".\nMake at most two searches. Then nominate the exact addresses of search results that are shops' or the house's own product pages, the most likely first. At most twelve pages.\nExclude listings of many products, marketplaces, price comparisons, reviews, forums, articles, gift sets, testers, refills, samples, decants and other editions. Leave pages empty when no result is such a product page."
+ },
+ {
+  "input": {
+   "sold": {
+    "house": "Parfums de Marly",
+    "name": "Layton",
+    "version": null
+   },
+   "shops": "online shops in the United States"
+  },
+  "output": "Find product pages where online shops in the United States sell a new bottle of the perfume \"Parfums de Marly Layton\".\nMake at most two searches. Then nominate the exact addresses of search results that are shops' or the house's own product pages, the most likely first. At most twelve pages.\nExclude listings of many products, marketplaces, price comparisons, reviews, forums, articles, gift sets, testers, refills, samples, decants and other editions. Leave pages empty when no result is such a product page."
+ },
+ {
+  "input": {
+   "sold": {
+    "house": "Xerjoff",
+    "name": "Naxos",
+    "version": null
+   },
+   "shops": "online shops in the European Union"
+  },
+  "output": "Find product pages where online shops in the European Union sell a new bottle of the perfume \"Xerjoff Naxos\".\nMake at most two searches. Then nominate the exact addresses of search results that are shops' or the house's own product pages, the most likely first. At most twelve pages.\nExclude listings of many products, marketplaces, price comparisons, reviews, forums, articles, gift sets, testers, refills, samples, decants and other editions. Leave pages empty when no result is such a product page."
+ },
+ {
+  "input": {
+   "sold": {
+    "house": "Xerjoff",
+    "name": "Naxos",
+    "version": null
+   },
+   "shops": "online shops in the United States"
+  },
+  "output": "Find product pages where online shops in the United States sell a new bottle of the perfume \"Xerjoff Naxos\".\nMake at most two searches. Then nominate the exact addresses of search results that are shops' or the house's own product pages, the most likely first. At most twelve pages.\nExclude listings of many products, marketplaces, price comparisons, reviews, forums, articles, gift sets, testers, refills, samples, decants and other editions. Leave pages empty when no result is such a product page."
+ },
+ {
+  "input": {
+   "sold": {
+    "house": "Lattafa",
+    "name": "Khamrah",
+    "version": null
+   },
+   "shops": "online shops in the European Union"
+  },
+  "output": "Find product pages where online shops in the European Union sell a new bottle of the perfume \"Lattafa Khamrah\".\nMake at most two searches. Then nominate the exact addresses of search results that are shops' or the house's own product pages, the most likely first. At most twelve pages.\nExclude listings of many products, marketplaces, price comparisons, reviews, forums, articles, gift sets, testers, refills, samples, decants and other editions. Leave pages empty when no result is such a product page."
+ },
+ {
+  "input": {
+   "sold": {
+    "house": "Lattafa",
+    "name": "Khamrah",
+    "version": null
+   },
+   "shops": "online shops in the United States"
+  },
+  "output": "Find product pages where online shops in the United States sell a new bottle of the perfume \"Lattafa Khamrah\".\nMake at most two searches. Then nominate the exact addresses of search results that are shops' or the house's own product pages, the most likely first. At most twelve pages.\nExclude listings of many products, marketplaces, price comparisons, reviews, forums, articles, gift sets, testers, refills, samples, decants and other editions. Leave pages empty when no result is such a product page."
+ },
+ {
+  "input": {
+   "sold": {
+    "house": "Diptyque",
+    "name": "Orphéon",
+    "version": "Eau de Parfum"
+   },
+   "shops": "online shops in the European Union"
+  },
+  "output": "Find product pages where online shops in the European Union sell a new bottle of the perfume \"Diptyque Orphéon Eau de Parfum\".\nMake at most two searches. Then nominate the exact addresses of search results that are shops' or the house's own product pages, the most likely first. At most twelve pages.\nExclude listings of many products, marketplaces, price comparisons, reviews, forums, articles, gift sets, testers, refills, samples, decants and other editions. Leave pages empty when no result is such a product page."
+ },
+ {
+  "input": {
+   "sold": {
+    "house": "Diptyque",
+    "name": "Orphéon",
+    "version": "Eau de Parfum"
+   },
+   "shops": "online shops in the United States"
+  },
+  "output": "Find product pages where online shops in the United States sell a new bottle of the perfume \"Diptyque Orphéon Eau de Parfum\".\nMake at most two searches. Then nominate the exact addresses of search results that are shops' or the house's own product pages, the most likely first. At most twelve pages.\nExclude listings of many products, marketplaces, price comparisons, reviews, forums, articles, gift sets, testers, refills, samples, decants and other editions. Leave pages empty when no result is such a product page."
+ },
+ {
+  "input": {
+   "sold": {
+    "house": "Dior",
+    "name": "Sauvage",
+    "version": "Eau de Toilette"
+   },
+   "shops": "online shops in the European Union"
+  },
+  "output": "Find product pages where online shops in the European Union sell a new bottle of the perfume \"Dior Sauvage Eau de Toilette\".\nMake at most two searches. Then nominate the exact addresses of search results that are shops' or the house's own product pages, the most likely first. At most twelve pages.\nExclude listings of many products, marketplaces, price comparisons, reviews, forums, articles, gift sets, testers, refills, samples, decants and other editions. Leave pages empty when no result is such a product page."
+ },
+ {
+  "input": {
+   "sold": {
+    "house": "Dior",
+    "name": "Sauvage",
+    "version": "Eau de Toilette"
+   },
+   "shops": "online shops in the United States"
+  },
+  "output": "Find product pages where online shops in the United States sell a new bottle of the perfume \"Dior Sauvage Eau de Toilette\".\nMake at most two searches. Then nominate the exact addresses of search results that are shops' or the house's own product pages, the most likely first. At most twelve pages.\nExclude listings of many products, marketplaces, price comparisons, reviews, forums, articles, gift sets, testers, refills, samples, decants and other editions. Leave pages empty when no result is such a product page."
+ },
+ {
+  "input": {
+   "sold": {
+    "house": "Creed",
+    "name": "Aventus",
+    "version": null
+   },
+   "shops": "online shops in the European Union"
+  },
+  "output": "Find product pages where online shops in the European Union sell a new bottle of the perfume \"Creed Aventus\".\nMake at most two searches. Then nominate the exact addresses of search results that are shops' or the house's own product pages, the most likely first. At most twelve pages.\nExclude listings of many products, marketplaces, price comparisons, reviews, forums, articles, gift sets, testers, refills, samples, decants and other editions. Leave pages empty when no result is such a product page."
+ },
+ {
+  "input": {
+   "sold": {
+    "house": "Creed",
+    "name": "Aventus",
+    "version": null
+   },
+   "shops": "online shops in the United States"
+  },
+  "output": "Find product pages where online shops in the United States sell a new bottle of the perfume \"Creed Aventus\".\nMake at most two searches. Then nominate the exact addresses of search results that are shops' or the house's own product pages, the most likely first. At most twelve pages.\nExclude listings of many products, marketplaces, price comparisons, reviews, forums, articles, gift sets, testers, refills, samples, decants and other editions. Leave pages empty when no result is such a product page."
+ },
+ {
+  "input": {
+   "sold": {
+    "house": "",
+    "name": "Nameless",
+    "version": ""
+   },
+   "shops": "online shops in the European Union"
+  },
+  "output": "Find product pages where online shops in the European Union sell a new bottle of the perfume \"Nameless\".\nMake at most two searches. Then nominate the exact addresses of search results that are shops' or the house's own product pages, the most likely first. At most twelve pages.\nExclude listings of many products, marketplaces, price comparisons, reviews, forums, articles, gift sets, testers, refills, samples, decants and other editions. Leave pages empty when no result is such a product page."
+ },
+ {
+  "input": {
+   "sold": {
+    "house": "",
+    "name": "Nameless",
+    "version": ""
+   },
+   "shops": "online shops in the United States"
+  },
+  "output": "Find product pages where online shops in the United States sell a new bottle of the perfume \"Nameless\".\nMake at most two searches. Then nominate the exact addresses of search results that are shops' or the house's own product pages, the most likely first. At most twelve pages.\nExclude listings of many products, marketplaces, price comparisons, reviews, forums, articles, gift sets, testers, refills, samples, decants and other editions. Leave pages empty when no result is such a product page."
+ },
+ {
+  "input": {
+   "sold": {
+    "house": "Quote \"House\"",
+    "name": "N°5 – L'Eau",
+    "version": "Eau de Toilette"
+   },
+   "shops": "online shops in the European Union"
+  },
+  "output": "Find product pages where online shops in the European Union sell a new bottle of the perfume \"Quote \"House\" N°5 – L'Eau Eau de Toilette\".\nMake at most two searches. Then nominate the exact addresses of search results that are shops' or the house's own product pages, the most likely first. At most twelve pages.\nExclude listings of many products, marketplaces, price comparisons, reviews, forums, articles, gift sets, testers, refills, samples, decants and other editions. Leave pages empty when no result is such a product page."
+ },
+ {
+  "input": {
+   "sold": {
+    "house": "Quote \"House\"",
+    "name": "N°5 – L'Eau",
+    "version": "Eau de Toilette"
+   },
+   "shops": "online shops in the United States"
+  },
+  "output": "Find product pages where online shops in the United States sell a new bottle of the perfume \"Quote \"House\" N°5 – L'Eau Eau de Toilette\".\nMake at most two searches. Then nominate the exact addresses of search results that are shops' or the house's own product pages, the most likely first. At most twelve pages.\nExclude listings of many products, marketplaces, price comparisons, reviews, forums, articles, gift sets, testers, refills, samples, decants and other editions. Leave pages empty when no result is such a product page."
+ },
+ {
+  "input": {
+   "sold": {
+    "house": "عطر",
+    "name": "香水 №1",
+    "version": null
+   },
+   "shops": "online shops in the European Union"
+  },
+  "output": "Find product pages where online shops in the European Union sell a new bottle of the perfume \"عطر 香水 №1\".\nMake at most two searches. Then nominate the exact addresses of search results that are shops' or the house's own product pages, the most likely first. At most twelve pages.\nExclude listings of many products, marketplaces, price comparisons, reviews, forums, articles, gift sets, testers, refills, samples, decants and other editions. Leave pages empty when no result is such a product page."
+ },
+ {
+  "input": {
+   "sold": {
+    "house": "عطر",
+    "name": "香水 №1",
+    "version": null
+   },
+   "shops": "online shops in the United States"
+  },
+  "output": "Find product pages where online shops in the United States sell a new bottle of the perfume \"عطر 香水 №1\".\nMake at most two searches. Then nominate the exact addresses of search results that are shops' or the house's own product pages, the most likely first. At most twelve pages.\nExclude listings of many products, marketplaces, price comparisons, reviews, forums, articles, gift sets, testers, refills, samples, decants and other editions. Leave pages empty when no result is such a product page."
+ }
+]

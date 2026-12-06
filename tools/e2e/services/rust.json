@@ -1,0 +1,4 @@
+{
+  "name": "rust",
+  "command": ["{repo}/target/release/fragscrape"]
+}

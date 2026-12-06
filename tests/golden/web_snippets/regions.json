@@ -1,0 +1,2706 @@
+[
+ {
+  "input": "aa",
+  "output": "AA"
+ },
+ {
+  "input": "ab",
+  "output": "AB"
+ },
+ {
+  "input": "ac",
+  "output": "AC"
+ },
+ {
+  "input": "ad",
+  "output": "AD"
+ },
+ {
+  "input": "ae",
+  "output": "AE"
+ },
+ {
+  "input": "af",
+  "output": "AF"
+ },
+ {
+  "input": "ag",
+  "output": "AG"
+ },
+ {
+  "input": "ah",
+  "output": "AH"
+ },
+ {
+  "input": "ai",
+  "output": "AI"
+ },
+ {
+  "input": "aj",
+  "output": "AJ"
+ },
+ {
+  "input": "ak",
+  "output": "AK"
+ },
+ {
+  "input": "al",
+  "output": "AL"
+ },
+ {
+  "input": "am",
+  "output": "AM"
+ },
+ {
+  "input": "an",
+  "output": "CW"
+ },
+ {
+  "input": "ao",
+  "output": "AO"
+ },
+ {
+  "input": "ap",
+  "output": "AP"
+ },
+ {
+  "input": "aq",
+  "output": "AQ"
+ },
+ {
+  "input": "ar",
+  "output": "AR"
+ },
+ {
+  "input": "as",
+  "output": "AS"
+ },
+ {
+  "input": "at",
+  "output": "AT"
+ },
+ {
+  "input": "au",
+  "output": "AU"
+ },
+ {
+  "input": "av",
+  "output": "AV"
+ },
+ {
+  "input": "aw",
+  "output": "AW"
+ },
+ {
+  "input": "ax",
+  "output": "AX"
+ },
+ {
+  "input": "ay",
+  "output": "AY"
+ },
+ {
+  "input": "az",
+  "output": "AZ"
+ },
+ {
+  "input": "ba",
+  "output": "BA"
+ },
+ {
+  "input": "bb",
+  "output": "BB"
+ },
+ {
+  "input": "bc",
+  "output": "BC"
+ },
+ {
+  "input": "bd",
+  "output": "BD"
+ },
+ {
+  "input": "be",
+  "output": "BE"
+ },
+ {
+  "input": "bf",
+  "output": "BF"
+ },
+ {
+  "input": "bg",
+  "output": "BG"
+ },
+ {
+  "input": "bh",
+  "output": "BH"
+ },
+ {
+  "input": "bi",
+  "output": "BI"
+ },
+ {
+  "input": "bj",
+  "output": "BJ"
+ },
+ {
+  "input": "bk",
+  "output": "BK"
+ },
+ {
+  "input": "bl",
+  "output": "BL"
+ },
+ {
+  "input": "bm",
+  "output": "BM"
+ },
+ {
+  "input": "bn",
+  "output": "BN"
+ },
+ {
+  "input": "bo",
+  "output": "BO"
+ },
+ {
+  "input": "bp",
+  "output": "BP"
+ },
+ {
+  "input": "bq",
+  "output": "BQ"
+ },
+ {
+  "input": "br",
+  "output": "BR"
+ },
+ {
+  "input": "bs",
+  "output": "BS"
+ },
+ {
+  "input": "bt",
+  "output": "BT"
+ },
+ {
+  "input": "bu",
+  "output": "MM"
+ },
+ {
+  "input": "bv",
+  "output": "BV"
+ },
+ {
+  "input": "bw",
+  "output": "BW"
+ },
+ {
+  "input": "bx",
+  "output": "BX"
+ },
+ {
+  "input": "by",
+  "output": "BY"
+ },
+ {
+  "input": "bz",
+  "output": "BZ"
+ },
+ {
+  "input": "ca",
+  "output": "CA"
+ },
+ {
+  "input": "cb",
+  "output": "CB"
+ },
+ {
+  "input": "cc",
+  "output": "CC"
+ },
+ {
+  "input": "cd",
+  "output": "CD"
+ },
+ {
+  "input": "ce",
+  "output": "CE"
+ },
+ {
+  "input": "cf",
+  "output": "CF"
+ },
+ {
+  "input": "cg",
+  "output": "CG"
+ },
+ {
+  "input": "ch",
+  "output": "CH"
+ },
+ {
+  "input": "ci",
+  "output": "CI"
+ },
+ {
+  "input": "cj",
+  "output": "CJ"
+ },
+ {
+  "input": "ck",
+  "output": "CK"
+ },
+ {
+  "input": "cl",
+  "output": "CL"
+ },
+ {
+  "input": "cm",
+  "output": "CM"
+ },
+ {
+  "input": "cn",
+  "output": "CN"
+ },
+ {
+  "input": "co",
+  "output": "CO"
+ },
+ {
+  "input": "cp",
+  "output": "CP"
+ },
+ {
+  "input": "cq",
+  "output": "CQ"
+ },
+ {
+  "input": "cr",
+  "output": "CR"
+ },
+ {
+  "input": "cs",
+  "output": "RS"
+ },
+ {
+  "input": "ct",
+  "output": "KI"
+ },
+ {
+  "input": "cu",
+  "output": "CU"
+ },
+ {
+  "input": "cv",
+  "output": "CV"
+ },
+ {
+  "input": "cw",
+  "output": "CW"
+ },
+ {
+  "input": "cx",
+  "output": "CX"
+ },
+ {
+  "input": "cy",
+  "output": "CY"
+ },
+ {
+  "input": "cz",
+  "output": "CZ"
+ },
+ {
+  "input": "da",
+  "output": "DA"
+ },
+ {
+  "input": "db",
+  "output": "DB"
+ },
+ {
+  "input": "dc",
+  "output": "DC"
+ },
+ {
+  "input": "dd",
+  "output": "DE"
+ },
+ {
+  "input": "de",
+  "output": "DE"
+ },
+ {
+  "input": "df",
+  "output": "DF"
+ },
+ {
+  "input": "dg",
+  "output": "DG"
+ },
+ {
+  "input": "dh",
+  "output": "DH"
+ },
+ {
+  "input": "di",
+  "output": "DI"
+ },
+ {
+  "input": "dj",
+  "output": "DJ"
+ },
+ {
+  "input": "dk",
+  "output": "DK"
+ },
+ {
+  "input": "dl",
+  "output": "DL"
+ },
+ {
+  "input": "dm",
+  "output": "DM"
+ },
+ {
+  "input": "dn",
+  "output": "DN"
+ },
+ {
+  "input": "do",
+  "output": "DO"
+ },
+ {
+  "input": "dp",
+  "output": "DP"
+ },
+ {
+  "input": "dq",
+  "output": "DQ"
+ },
+ {
+  "input": "dr",
+  "output": "DR"
+ },
+ {
+  "input": "ds",
+  "output": "DS"
+ },
+ {
+  "input": "dt",
+  "output": "DT"
+ },
+ {
+  "input": "du",
+  "output": "DU"
+ },
+ {
+  "input": "dv",
+  "output": "DV"
+ },
+ {
+  "input": "dw",
+  "output": "DW"
+ },
+ {
+  "input": "dx",
+  "output": "DX"
+ },
+ {
+  "input": "dy",
+  "output": "BJ"
+ },
+ {
+  "input": "dz",
+  "output": "DZ"
+ },
+ {
+  "input": "ea",
+  "output": "EA"
+ },
+ {
+  "input": "eb",
+  "output": "EB"
+ },
+ {
+  "input": "ec",
+  "output": "EC"
+ },
+ {
+  "input": "ed",
+  "output": "ED"
+ },
+ {
+  "input": "ee",
+  "output": "EE"
+ },
+ {
+  "input": "ef",
+  "output": "EF"
+ },
+ {
+  "input": "eg",
+  "output": "EG"
+ },
+ {
+  "input": "eh",
+  "output": "EH"
+ },
+ {
+  "input": "ei",
+  "output": "EI"
+ },
+ {
+  "input": "ej",
+  "output": "EJ"
+ },
+ {
+  "input": "ek",
+  "output": "EK"
+ },
+ {
+  "input": "el",
+  "output": "EL"
+ },
+ {
+  "input": "em",
+  "output": "EM"
+ },
+ {
+  "input": "en",
+  "output": "EN"
+ },
+ {
+  "input": "eo",
+  "output": "EO"
+ },
+ {
+  "input": "ep",
+  "output": "EP"
+ },
+ {
+  "input": "eq",
+  "output": "EQ"
+ },
+ {
+  "input": "er",
+  "output": "ER"
+ },
+ {
+  "input": "es",
+  "output": "ES"
+ },
+ {
+  "input": "et",
+  "output": "ET"
+ },
+ {
+  "input": "eu",
+  "output": "EU"
+ },
+ {
+  "input": "ev",
+  "output": "EV"
+ },
+ {
+  "input": "ew",
+  "output": "EW"
+ },
+ {
+  "input": "ex",
+  "output": "EX"
+ },
+ {
+  "input": "ey",
+  "output": "EY"
+ },
+ {
+  "input": "ez",
+  "output": "EZ"
+ },
+ {
+  "input": "fa",
+  "output": "FA"
+ },
+ {
+  "input": "fb",
+  "output": "FB"
+ },
+ {
+  "input": "fc",
+  "output": "FC"
+ },
+ {
+  "input": "fd",
+  "output": "FD"
+ },
+ {
+  "input": "fe",
+  "output": "FE"
+ },
+ {
+  "input": "ff",
+  "output": "FF"
+ },
+ {
+  "input": "fg",
+  "output": "FG"
+ },
+ {
+  "input": "fh",
+  "output": "FH"
+ },
+ {
+  "input": "fi",
+  "output": "FI"
+ },
+ {
+  "input": "fj",
+  "output": "FJ"
+ },
+ {
+  "input": "fk",
+  "output": "FK"
+ },
+ {
+  "input": "fl",
+  "output": "FL"
+ },
+ {
+  "input": "fm",
+  "output": "FM"
+ },
+ {
+  "input": "fn",
+  "output": "FN"
+ },
+ {
+  "input": "fo",
+  "output": "FO"
+ },
+ {
+  "input": "fp",
+  "output": "FP"
+ },
+ {
+  "input": "fq",
+  "output": "AQ"
+ },
+ {
+  "input": "fr",
+  "output": "FR"
+ },
+ {
+  "input": "fs",
+  "output": "FS"
+ },
+ {
+  "input": "ft",
+  "output": "FT"
+ },
+ {
+  "input": "fu",
+  "output": "FU"
+ },
+ {
+  "input": "fv",
+  "output": "FV"
+ },
+ {
+  "input": "fw",
+  "output": "FW"
+ },
+ {
+  "input": "fx",
+  "output": "FR"
+ },
+ {
+  "input": "fy",
+  "output": "FY"
+ },
+ {
+  "input": "fz",
+  "output": "FZ"
+ },
+ {
+  "input": "ga",
+  "output": "GA"
+ },
+ {
+  "input": "gb",
+  "output": "GB"
+ },
+ {
+  "input": "gc",
+  "output": "GC"
+ },
+ {
+  "input": "gd",
+  "output": "GD"
+ },
+ {
+  "input": "ge",
+  "output": "GE"
+ },
+ {
+  "input": "gf",
+  "output": "GF"
+ },
+ {
+  "input": "gg",
+  "output": "GG"
+ },
+ {
+  "input": "gh",
+  "output": "GH"
+ },
+ {
+  "input": "gi",
+  "output": "GI"
+ },
+ {
+  "input": "gj",
+  "output": "GJ"
+ },
+ {
+  "input": "gk",
+  "output": "GK"
+ },
+ {
+  "input": "gl",
+  "output": "GL"
+ },
+ {
+  "input": "gm",
+  "output": "GM"
+ },
+ {
+  "input": "gn",
+  "output": "GN"
+ },
+ {
+  "input": "go",
+  "output": "GO"
+ },
+ {
+  "input": "gp",
+  "output": "GP"
+ },
+ {
+  "input": "gq",
+  "output": "GQ"
+ },
+ {
+  "input": "gr",
+  "output": "GR"
+ },
+ {
+  "input": "gs",
+  "output": "GS"
+ },
+ {
+  "input": "gt",
+  "output": "GT"
+ },
+ {
+  "input": "gu",
+  "output": "GU"
+ },
+ {
+  "input": "gv",
+  "output": "GV"
+ },
+ {
+  "input": "gw",
+  "output": "GW"
+ },
+ {
+  "input": "gx",
+  "output": "GX"
+ },
+ {
+  "input": "gy",
+  "output": "GY"
+ },
+ {
+  "input": "gz",
+  "output": "GZ"
+ },
+ {
+  "input": "ha",
+  "output": "HA"
+ },
+ {
+  "input": "hb",
+  "output": "HB"
+ },
+ {
+  "input": "hc",
+  "output": "HC"
+ },
+ {
+  "input": "hd",
+  "output": "HD"
+ },
+ {
+  "input": "he",
+  "output": "HE"
+ },
+ {
+  "input": "hf",
+  "output": "HF"
+ },
+ {
+  "input": "hg",
+  "output": "HG"
+ },
+ {
+  "input": "hh",
+  "output": "HH"
+ },
+ {
+  "input": "hi",
+  "output": "HI"
+ },
+ {
+  "input": "hj",
+  "output": "HJ"
+ },
+ {
+  "input": "hk",
+  "output": "HK"
+ },
+ {
+  "input": "hl",
+  "output": "HL"
+ },
+ {
+  "input": "hm",
+  "output": "HM"
+ },
+ {
+  "input": "hn",
+  "output": "HN"
+ },
+ {
+  "input": "ho",
+  "output": "HO"
+ },
+ {
+  "input": "hp",
+  "output": "HP"
+ },
+ {
+  "input": "hq",
+  "output": "HQ"
+ },
+ {
+  "input": "hr",
+  "output": "HR"
+ },
+ {
+  "input": "hs",
+  "output": "HS"
+ },
+ {
+  "input": "ht",
+  "output": "HT"
+ },
+ {
+  "input": "hu",
+  "output": "HU"
+ },
+ {
+  "input": "hv",
+  "output": "BF"
+ },
+ {
+  "input": "hw",
+  "output": "HW"
+ },
+ {
+  "input": "hx",
+  "output": "HX"
+ },
+ {
+  "input": "hy",
+  "output": "HY"
+ },
+ {
+  "input": "hz",
+  "output": "HZ"
+ },
+ {
+  "input": "ia",
+  "output": "IA"
+ },
+ {
+  "input": "ib",
+  "output": "IB"
+ },
+ {
+  "input": "ic",
+  "output": "IC"
+ },
+ {
+  "input": "id",
+  "output": "ID"
+ },
+ {
+  "input": "ie",
+  "output": "IE"
+ },
+ {
+  "input": "if",
+  "output": "IF"
+ },
+ {
+  "input": "ig",
+  "output": "IG"
+ },
+ {
+  "input": "ih",
+  "output": "IH"
+ },
+ {
+  "input": "ii",
+  "output": "II"
+ },
+ {
+  "input": "ij",
+  "output": "IJ"
+ },
+ {
+  "input": "ik",
+  "output": "IK"
+ },
+ {
+  "input": "il",
+  "output": "IL"
+ },
+ {
+  "input": "im",
+  "output": "IM"
+ },
+ {
+  "input": "in",
+  "output": "IN"
+ },
+ {
+  "input": "io",
+  "output": "IO"
+ },
+ {
+  "input": "ip",
+  "output": "IP"
+ },
+ {
+  "input": "iq",
+  "output": "IQ"
+ },
+ {
+  "input": "ir",
+  "output": "IR"
+ },
+ {
+  "input": "is",
+  "output": "IS"
+ },
+ {
+  "input": "it",
+  "output": "IT"
+ },
+ {
+  "input": "iu",
+  "output": "IU"
+ },
+ {
+  "input": "iv",
+  "output": "IV"
+ },
+ {
+  "input": "iw",
+  "output": "IW"
+ },
+ {
+  "input": "ix",
+  "output": "IX"
+ },
+ {
+  "input": "iy",
+  "output": "IY"
+ },
+ {
+  "input": "iz",
+  "output": "IZ"
+ },
+ {
+  "input": "ja",
+  "output": "JA"
+ },
+ {
+  "input": "jb",
+  "output": "JB"
+ },
+ {
+  "input": "jc",
+  "output": "JC"
+ },
+ {
+  "input": "jd",
+  "output": "JD"
+ },
+ {
+  "input": "je",
+  "output": "JE"
+ },
+ {
+  "input": "jf",
+  "output": "JF"
+ },
+ {
+  "input": "jg",
+  "output": "JG"
+ },
+ {
+  "input": "jh",
+  "output": "JH"
+ },
+ {
+  "input": "ji",
+  "output": "JI"
+ },
+ {
+  "input": "jj",
+  "output": "JJ"
+ },
+ {
+  "input": "jk",
+  "output": "JK"
+ },
+ {
+  "input": "jl",
+  "output": "JL"
+ },
+ {
+  "input": "jm",
+  "output": "JM"
+ },
+ {
+  "input": "jn",
+  "output": "JN"
+ },
+ {
+  "input": "jo",
+  "output": "JO"
+ },
+ {
+  "input": "jp",
+  "output": "JP"
+ },
+ {
+  "input": "jq",
+  "output": "JQ"
+ },
+ {
+  "input": "jr",
+  "output": "JR"
+ },
+ {
+  "input": "js",
+  "output": "JS"
+ },
+ {
+  "input": "jt",
+  "output": "UM"
+ },
+ {
+  "input": "ju",
+  "output": "JU"
+ },
+ {
+  "input": "jv",
+  "output": "JV"
+ },
+ {
+  "input": "jw",
+  "output": "JW"
+ },
+ {
+  "input": "jx",
+  "output": "JX"
+ },
+ {
+  "input": "jy",
+  "output": "JY"
+ },
+ {
+  "input": "jz",
+  "output": "JZ"
+ },
+ {
+  "input": "ka",
+  "output": "KA"
+ },
+ {
+  "input": "kb",
+  "output": "KB"
+ },
+ {
+  "input": "kc",
+  "output": "KC"
+ },
+ {
+  "input": "kd",
+  "output": "KD"
+ },
+ {
+  "input": "ke",
+  "output": "KE"
+ },
+ {
+  "input": "kf",
+  "output": "KF"
+ },
+ {
+  "input": "kg",
+  "output": "KG"
+ },
+ {
+  "input": "kh",
+  "output": "KH"
+ },
+ {
+  "input": "ki",
+  "output": "KI"
+ },
+ {
+  "input": "kj",
+  "output": "KJ"
+ },
+ {
+  "input": "kk",
+  "output": "KK"
+ },
+ {
+  "input": "kl",
+  "output": "KL"
+ },
+ {
+  "input": "km",
+  "output": "KM"
+ },
+ {
+  "input": "kn",
+  "output": "KN"
+ },
+ {
+  "input": "ko",
+  "output": "KO"
+ },
+ {
+  "input": "kp",
+  "output": "KP"
+ },
+ {
+  "input": "kq",
+  "output": "KQ"
+ },
+ {
+  "input": "kr",
+  "output": "KR"
+ },
+ {
+  "input": "ks",
+  "output": "KS"
+ },
+ {
+  "input": "kt",
+  "output": "KT"
+ },
+ {
+  "input": "ku",
+  "output": "KU"
+ },
+ {
+  "input": "kv",
+  "output": "KV"
+ },
+ {
+  "input": "kw",
+  "output": "KW"
+ },
+ {
+  "input": "kx",
+  "output": "KX"
+ },
+ {
+  "input": "ky",
+  "output": "KY"
+ },
+ {
+  "input": "kz",
+  "output": "KZ"
+ },
+ {
+  "input": "la",
+  "output": "LA"
+ },
+ {
+  "input": "lb",
+  "output": "LB"
+ },
+ {
+  "input": "lc",
+  "output": "LC"
+ },
+ {
+  "input": "ld",
+  "output": "LD"
+ },
+ {
+  "input": "le",
+  "output": "LE"
+ },
+ {
+  "input": "lf",
+  "output": "LF"
+ },
+ {
+  "input": "lg",
+  "output": "LG"
+ },
+ {
+  "input": "lh",
+  "output": "LH"
+ },
+ {
+  "input": "li",
+  "output": "LI"
+ },
+ {
+  "input": "lj",
+  "output": "LJ"
+ },
+ {
+  "input": "lk",
+  "output": "LK"
+ },
+ {
+  "input": "ll",
+  "output": "LL"
+ },
+ {
+  "input": "lm",
+  "output": "LM"
+ },
+ {
+  "input": "ln",
+  "output": "LN"
+ },
+ {
+  "input": "lo",
+  "output": "LO"
+ },
+ {
+  "input": "lp",
+  "output": "LP"
+ },
+ {
+  "input": "lq",
+  "output": "LQ"
+ },
+ {
+  "input": "lr",
+  "output": "LR"
+ },
+ {
+  "input": "ls",
+  "output": "LS"
+ },
+ {
+  "input": "lt",
+  "output": "LT"
+ },
+ {
+  "input": "lu",
+  "output": "LU"
+ },
+ {
+  "input": "lv",
+  "output": "LV"
+ },
+ {
+  "input": "lw",
+  "output": "LW"
+ },
+ {
+  "input": "lx",
+  "output": "LX"
+ },
+ {
+  "input": "ly",
+  "output": "LY"
+ },
+ {
+  "input": "lz",
+  "output": "LZ"
+ },
+ {
+  "input": "ma",
+  "output": "MA"
+ },
+ {
+  "input": "mb",
+  "output": "MB"
+ },
+ {
+  "input": "mc",
+  "output": "MC"
+ },
+ {
+  "input": "md",
+  "output": "MD"
+ },
+ {
+  "input": "me",
+  "output": "ME"
+ },
+ {
+  "input": "mf",
+  "output": "MF"
+ },
+ {
+  "input": "mg",
+  "output": "MG"
+ },
+ {
+  "input": "mh",
+  "output": "MH"
+ },
+ {
+  "input": "mi",
+  "output": "UM"
+ },
+ {
+  "input": "mj",
+  "output": "MJ"
+ },
+ {
+  "input": "mk",
+  "output": "MK"
+ },
+ {
+  "input": "ml",
+  "output": "ML"
+ },
+ {
+  "input": "mm",
+  "output": "MM"
+ },
+ {
+  "input": "mn",
+  "output": "MN"
+ },
+ {
+  "input": "mo",
+  "output": "MO"
+ },
+ {
+  "input": "mp",
+  "output": "MP"
+ },
+ {
+  "input": "mq",
+  "output": "MQ"
+ },
+ {
+  "input": "mr",
+  "output": "MR"
+ },
+ {
+  "input": "ms",
+  "output": "MS"
+ },
+ {
+  "input": "mt",
+  "output": "MT"
+ },
+ {
+  "input": "mu",
+  "output": "MU"
+ },
+ {
+  "input": "mv",
+  "output": "MV"
+ },
+ {
+  "input": "mw",
+  "output": "MW"
+ },
+ {
+  "input": "mx",
+  "output": "MX"
+ },
+ {
+  "input": "my",
+  "output": "MY"
+ },
+ {
+  "input": "mz",
+  "output": "MZ"
+ },
+ {
+  "input": "na",
+  "output": "NA"
+ },
+ {
+  "input": "nb",
+  "output": "NB"
+ },
+ {
+  "input": "nc",
+  "output": "NC"
+ },
+ {
+  "input": "nd",
+  "output": "ND"
+ },
+ {
+  "input": "ne",
+  "output": "NE"
+ },
+ {
+  "input": "nf",
+  "output": "NF"
+ },
+ {
+  "input": "ng",
+  "output": "NG"
+ },
+ {
+  "input": "nh",
+  "output": "VU"
+ },
+ {
+  "input": "ni",
+  "output": "NI"
+ },
+ {
+  "input": "nj",
+  "output": "NJ"
+ },
+ {
+  "input": "nk",
+  "output": "NK"
+ },
+ {
+  "input": "nl",
+  "output": "NL"
+ },
+ {
+  "input": "nm",
+  "output": "NM"
+ },
+ {
+  "input": "nn",
+  "output": "NN"
+ },
+ {
+  "input": "no",
+  "output": "NO"
+ },
+ {
+  "input": "np",
+  "output": "NP"
+ },
+ {
+  "input": "nq",
+  "output": "AQ"
+ },
+ {
+  "input": "nr",
+  "output": "NR"
+ },
+ {
+  "input": "ns",
+  "output": "NS"
+ },
+ {
+  "input": "nt",
+  "output": "SA"
+ },
+ {
+  "input": "nu",
+  "output": "NU"
+ },
+ {
+  "input": "nv",
+  "output": "NV"
+ },
+ {
+  "input": "nw",
+  "output": "NW"
+ },
+ {
+  "input": "nx",
+  "output": "NX"
+ },
+ {
+  "input": "ny",
+  "output": "NY"
+ },
+ {
+  "input": "nz",
+  "output": "NZ"
+ },
+ {
+  "input": "oa",
+  "output": "OA"
+ },
+ {
+  "input": "ob",
+  "output": "OB"
+ },
+ {
+  "input": "oc",
+  "output": "OC"
+ },
+ {
+  "input": "od",
+  "output": "OD"
+ },
+ {
+  "input": "oe",
+  "output": "OE"
+ },
+ {
+  "input": "of",
+  "output": "OF"
+ },
+ {
+  "input": "og",
+  "output": "OG"
+ },
+ {
+  "input": "oh",
+  "output": "OH"
+ },
+ {
+  "input": "oi",
+  "output": "OI"
+ },
+ {
+  "input": "oj",
+  "output": "OJ"
+ },
+ {
+  "input": "ok",
+  "output": "OK"
+ },
+ {
+  "input": "ol",
+  "output": "OL"
+ },
+ {
+  "input": "om",
+  "output": "OM"
+ },
+ {
+  "input": "on",
+  "output": "ON"
+ },
+ {
+  "input": "oo",
+  "output": "OO"
+ },
+ {
+  "input": "op",
+  "output": "OP"
+ },
+ {
+  "input": "oq",
+  "output": "OQ"
+ },
+ {
+  "input": "or",
+  "output": "OR"
+ },
+ {
+  "input": "os",
+  "output": "OS"
+ },
+ {
+  "input": "ot",
+  "output": "OT"
+ },
+ {
+  "input": "ou",
+  "output": "OU"
+ },
+ {
+  "input": "ov",
+  "output": "OV"
+ },
+ {
+  "input": "ow",
+  "output": "OW"
+ },
+ {
+  "input": "ox",
+  "output": "OX"
+ },
+ {
+  "input": "oy",
+  "output": "OY"
+ },
+ {
+  "input": "oz",
+  "output": "OZ"
+ },
+ {
+  "input": "pa",
+  "output": "PA"
+ },
+ {
+  "input": "pb",
+  "output": "PB"
+ },
+ {
+  "input": "pc",
+  "output": "FM"
+ },
+ {
+  "input": "pd",
+  "output": "PD"
+ },
+ {
+  "input": "pe",
+  "output": "PE"
+ },
+ {
+  "input": "pf",
+  "output": "PF"
+ },
+ {
+  "input": "pg",
+  "output": "PG"
+ },
+ {
+  "input": "ph",
+  "output": "PH"
+ },
+ {
+  "input": "pi",
+  "output": "PI"
+ },
+ {
+  "input": "pj",
+  "output": "PJ"
+ },
+ {
+  "input": "pk",
+  "output": "PK"
+ },
+ {
+  "input": "pl",
+  "output": "PL"
+ },
+ {
+  "input": "pm",
+  "output": "PM"
+ },
+ {
+  "input": "pn",
+  "output": "PN"
+ },
+ {
+  "input": "po",
+  "output": "PO"
+ },
+ {
+  "input": "pp",
+  "output": "PP"
+ },
+ {
+  "input": "pq",
+  "output": "PQ"
+ },
+ {
+  "input": "pr",
+  "output": "PR"
+ },
+ {
+  "input": "ps",
+  "output": "PS"
+ },
+ {
+  "input": "pt",
+  "output": "PT"
+ },
+ {
+  "input": "pu",
+  "output": "UM"
+ },
+ {
+  "input": "pv",
+  "output": "PV"
+ },
+ {
+  "input": "pw",
+  "output": "PW"
+ },
+ {
+  "input": "px",
+  "output": "PX"
+ },
+ {
+  "input": "py",
+  "output": "PY"
+ },
+ {
+  "input": "pz",
+  "output": "PA"
+ },
+ {
+  "input": "qa",
+  "output": "QA"
+ },
+ {
+  "input": "qb",
+  "output": "QB"
+ },
+ {
+  "input": "qc",
+  "output": "QC"
+ },
+ {
+  "input": "qd",
+  "output": "QD"
+ },
+ {
+  "input": "qe",
+  "output": "QE"
+ },
+ {
+  "input": "qf",
+  "output": "QF"
+ },
+ {
+  "input": "qg",
+  "output": "QG"
+ },
+ {
+  "input": "qh",
+  "output": "QH"
+ },
+ {
+  "input": "qi",
+  "output": "QI"
+ },
+ {
+  "input": "qj",
+  "output": "QJ"
+ },
+ {
+  "input": "qk",
+  "output": "QK"
+ },
+ {
+  "input": "ql",
+  "output": "QL"
+ },
+ {
+  "input": "qm",
+  "output": "QM"
+ },
+ {
+  "input": "qn",
+  "output": "QN"
+ },
+ {
+  "input": "qo",
+  "output": "QO"
+ },
+ {
+  "input": "qp",
+  "output": "QP"
+ },
+ {
+  "input": "qq",
+  "output": "QQ"
+ },
+ {
+  "input": "qr",
+  "output": "QR"
+ },
+ {
+  "input": "qs",
+  "output": "QS"
+ },
+ {
+  "input": "qt",
+  "output": "QT"
+ },
+ {
+  "input": "qu",
+  "output": "EU"
+ },
+ {
+  "input": "qv",
+  "output": "QV"
+ },
+ {
+  "input": "qw",
+  "output": "QW"
+ },
+ {
+  "input": "qx",
+  "output": "QX"
+ },
+ {
+  "input": "qy",
+  "output": "QY"
+ },
+ {
+  "input": "qz",
+  "output": "QZ"
+ },
+ {
+  "input": "ra",
+  "output": "RA"
+ },
+ {
+  "input": "rb",
+  "output": "RB"
+ },
+ {
+  "input": "rc",
+  "output": "RC"
+ },
+ {
+  "input": "rd",
+  "output": "RD"
+ },
+ {
+  "input": "re",
+  "output": "RE"
+ },
+ {
+  "input": "rf",
+  "output": "RF"
+ },
+ {
+  "input": "rg",
+  "output": "RG"
+ },
+ {
+  "input": "rh",
+  "output": "ZW"
+ },
+ {
+  "input": "ri",
+  "output": "RI"
+ },
+ {
+  "input": "rj",
+  "output": "RJ"
+ },
+ {
+  "input": "rk",
+  "output": "RK"
+ },
+ {
+  "input": "rl",
+  "output": "RL"
+ },
+ {
+  "input": "rm",
+  "output": "RM"
+ },
+ {
+  "input": "rn",
+  "output": "RN"
+ },
+ {
+  "input": "ro",
+  "output": "RO"
+ },
+ {
+  "input": "rp",
+  "output": "RP"
+ },
+ {
+  "input": "rq",
+  "output": "RQ"
+ },
+ {
+  "input": "rr",
+  "output": "RR"
+ },
+ {
+  "input": "rs",
+  "output": "RS"
+ },
+ {
+  "input": "rt",
+  "output": "RT"
+ },
+ {
+  "input": "ru",
+  "output": "RU"
+ },
+ {
+  "input": "rv",
+  "output": "RV"
+ },
+ {
+  "input": "rw",
+  "output": "RW"
+ },
+ {
+  "input": "rx",
+  "output": "RX"
+ },
+ {
+  "input": "ry",
+  "output": "RY"
+ },
+ {
+  "input": "rz",
+  "output": "RZ"
+ },
+ {
+  "input": "sa",
+  "output": "SA"
+ },
+ {
+  "input": "sb",
+  "output": "SB"
+ },
+ {
+  "input": "sc",
+  "output": "SC"
+ },
+ {
+  "input": "sd",
+  "output": "SD"
+ },
+ {
+  "input": "se",
+  "output": "SE"
+ },
+ {
+  "input": "sf",
+  "output": "SF"
+ },
+ {
+  "input": "sg",
+  "output": "SG"
+ },
+ {
+  "input": "sh",
+  "output": "SH"
+ },
+ {
+  "input": "si",
+  "output": "SI"
+ },
+ {
+  "input": "sj",
+  "output": "SJ"
+ },
+ {
+  "input": "sk",
+  "output": "SK"
+ },
+ {
+  "input": "sl",
+  "output": "SL"
+ },
+ {
+  "input": "sm",
+  "output": "SM"
+ },
+ {
+  "input": "sn",
+  "output": "SN"
+ },
+ {
+  "input": "so",
+  "output": "SO"
+ },
+ {
+  "input": "sp",
+  "output": "SP"
+ },
+ {
+  "input": "sq",
+  "output": "SQ"
+ },
+ {
+  "input": "sr",
+  "output": "SR"
+ },
+ {
+  "input": "ss",
+  "output": "SS"
+ },
+ {
+  "input": "st",
+  "output": "ST"
+ },
+ {
+  "input": "su",
+  "output": "RU"
+ },
+ {
+  "input": "sv",
+  "output": "SV"
+ },
+ {
+  "input": "sw",
+  "output": "SW"
+ },
+ {
+  "input": "sx",
+  "output": "SX"
+ },
+ {
+  "input": "sy",
+  "output": "SY"
+ },
+ {
+  "input": "sz",
+  "output": "SZ"
+ },
+ {
+  "input": "ta",
+  "output": "TA"
+ },
+ {
+  "input": "tb",
+  "output": "TB"
+ },
+ {
+  "input": "tc",
+  "output": "TC"
+ },
+ {
+  "input": "td",
+  "output": "TD"
+ },
+ {
+  "input": "te",
+  "output": "TE"
+ },
+ {
+  "input": "tf",
+  "output": "TF"
+ },
+ {
+  "input": "tg",
+  "output": "TG"
+ },
+ {
+  "input": "th",
+  "output": "TH"
+ },
+ {
+  "input": "ti",
+  "output": "TI"
+ },
+ {
+  "input": "tj",
+  "output": "TJ"
+ },
+ {
+  "input": "tk",
+  "output": "TK"
+ },
+ {
+  "input": "tl",
+  "output": "TL"
+ },
+ {
+  "input": "tm",
+  "output": "TM"
+ },
+ {
+  "input": "tn",
+  "output": "TN"
+ },
+ {
+  "input": "to",
+  "output": "TO"
+ },
+ {
+  "input": "tp",
+  "output": "TL"
+ },
+ {
+  "input": "tq",
+  "output": "TQ"
+ },
+ {
+  "input": "tr",
+  "output": "TR"
+ },
+ {
+  "input": "ts",
+  "output": "TS"
+ },
+ {
+  "input": "tt",
+  "output": "TT"
+ },
+ {
+  "input": "tu",
+  "output": "TU"
+ },
+ {
+  "input": "tv",
+  "output": "TV"
+ },
+ {
+  "input": "tw",
+  "output": "TW"
+ },
+ {
+  "input": "tx",
+  "output": "TX"
+ },
+ {
+  "input": "ty",
+  "output": "TY"
+ },
+ {
+  "input": "tz",
+  "output": "TZ"
+ },
+ {
+  "input": "ua",
+  "output": "UA"
+ },
+ {
+  "input": "ub",
+  "output": "UB"
+ },
+ {
+  "input": "uc",
+  "output": "UC"
+ },
+ {
+  "input": "ud",
+  "output": "UD"
+ },
+ {
+  "input": "ue",
+  "output": "UE"
+ },
+ {
+  "input": "uf",
+  "output": "UF"
+ },
+ {
+  "input": "ug",
+  "output": "UG"
+ },
+ {
+  "input": "uh",
+  "output": "UH"
+ },
+ {
+  "input": "ui",
+  "output": "UI"
+ },
+ {
+  "input": "uj",
+  "output": "UJ"
+ },
+ {
+  "input": "uk",
+  "output": "GB"
+ },
+ {
+  "input": "ul",
+  "output": "UL"
+ },
+ {
+  "input": "um",
+  "output": "UM"
+ },
+ {
+  "input": "un",
+  "output": "UN"
+ },
+ {
+  "input": "uo",
+  "output": "UO"
+ },
+ {
+  "input": "up",
+  "output": "UP"
+ },
+ {
+  "input": "uq",
+  "output": "UQ"
+ },
+ {
+  "input": "ur",
+  "output": "UR"
+ },
+ {
+  "input": "us",
+  "output": "US"
+ },
+ {
+  "input": "ut",
+  "output": "UT"
+ },
+ {
+  "input": "uu",
+  "output": "UU"
+ },
+ {
+  "input": "uv",
+  "output": "UV"
+ },
+ {
+  "input": "uw",
+  "output": "UW"
+ },
+ {
+  "input": "ux",
+  "output": "UX"
+ },
+ {
+  "input": "uy",
+  "output": "UY"
+ },
+ {
+  "input": "uz",
+  "output": "UZ"
+ },
+ {
+  "input": "va",
+  "output": "VA"
+ },
+ {
+  "input": "vb",
+  "output": "VB"
+ },
+ {
+  "input": "vc",
+  "output": "VC"
+ },
+ {
+  "input": "vd",
+  "output": "VN"
+ },
+ {
+  "input": "ve",
+  "output": "VE"
+ },
+ {
+  "input": "vf",
+  "output": "VF"
+ },
+ {
+  "input": "vg",
+  "output": "VG"
+ },
+ {
+  "input": "vh",
+  "output": "VH"
+ },
+ {
+  "input": "vi",
+  "output": "VI"
+ },
+ {
+  "input": "vj",
+  "output": "VJ"
+ },
+ {
+  "input": "vk",
+  "output": "VK"
+ },
+ {
+  "input": "vl",
+  "output": "VL"
+ },
+ {
+  "input": "vm",
+  "output": "VM"
+ },
+ {
+  "input": "vn",
+  "output": "VN"
+ },
+ {
+  "input": "vo",
+  "output": "VO"
+ },
+ {
+  "input": "vp",
+  "output": "VP"
+ },
+ {
+  "input": "vq",
+  "output": "VQ"
+ },
+ {
+  "input": "vr",
+  "output": "VR"
+ },
+ {
+  "input": "vs",
+  "output": "VS"
+ },
+ {
+  "input": "vt",
+  "output": "VT"
+ },
+ {
+  "input": "vu",
+  "output": "VU"
+ },
+ {
+  "input": "vv",
+  "output": "VV"
+ },
+ {
+  "input": "vw",
+  "output": "VW"
+ },
+ {
+  "input": "vx",
+  "output": "VX"
+ },
+ {
+  "input": "vy",
+  "output": "VY"
+ },
+ {
+  "input": "vz",
+  "output": "VZ"
+ },
+ {
+  "input": "wa",
+  "output": "WA"
+ },
+ {
+  "input": "wb",
+  "output": "WB"
+ },
+ {
+  "input": "wc",
+  "output": "WC"
+ },
+ {
+  "input": "wd",
+  "output": "WD"
+ },
+ {
+  "input": "we",
+  "output": "WE"
+ },
+ {
+  "input": "wf",
+  "output": "WF"
+ },
+ {
+  "input": "wg",
+  "output": "WG"
+ },
+ {
+  "input": "wh",
+  "output": "WH"
+ },
+ {
+  "input": "wi",
+  "output": "WI"
+ },
+ {
+  "input": "wj",
+  "output": "WJ"
+ },
+ {
+  "input": "wk",
+  "output": "UM"
+ },
+ {
+  "input": "wl",
+  "output": "WL"
+ },
+ {
+  "input": "wm",
+  "output": "WM"
+ },
+ {
+  "input": "wn",
+  "output": "WN"
+ },
+ {
+  "input": "wo",
+  "output": "WO"
+ },
+ {
+  "input": "wp",
+  "output": "WP"
+ },
+ {
+  "input": "wq",
+  "output": "WQ"
+ },
+ {
+  "input": "wr",
+  "output": "WR"
+ },
+ {
+  "input": "ws",
+  "output": "WS"
+ },
+ {
+  "input": "wt",
+  "output": "WT"
+ },
+ {
+  "input": "wu",
+  "output": "WU"
+ },
+ {
+  "input": "wv",
+  "output": "WV"
+ },
+ {
+  "input": "ww",
+  "output": "WW"
+ },
+ {
+  "input": "wx",
+  "output": "WX"
+ },
+ {
+  "input": "wy",
+  "output": "WY"
+ },
+ {
+  "input": "wz",
+  "output": "WZ"
+ },
+ {
+  "input": "xa",
+  "output": "XA"
+ },
+ {
+  "input": "xb",
+  "output": "XB"
+ },
+ {
+  "input": "xc",
+  "output": "XC"
+ },
+ {
+  "input": "xd",
+  "output": "XD"
+ },
+ {
+  "input": "xe",
+  "output": "XE"
+ },
+ {
+  "input": "xf",
+  "output": "XF"
+ },
+ {
+  "input": "xg",
+  "output": "XG"
+ },
+ {
+  "input": "xh",
+  "output": "XH"
+ },
+ {
+  "input": "xi",
+  "output": "XI"
+ },
+ {
+  "input": "xj",
+  "output": "XJ"
+ },
+ {
+  "input": "xk",
+  "output": "XK"
+ },
+ {
+  "input": "xl",
+  "output": "XL"
+ },
+ {
+  "input": "xm",
+  "output": "XM"
+ },
+ {
+  "input": "xn",
+  "output": "XN"
+ },
+ {
+  "input": "xo",
+  "output": "XO"
+ },
+ {
+  "input": "xp",
+  "output": "XP"
+ },
+ {
+  "input": "xq",
+  "output": "XQ"
+ },
+ {
+  "input": "xr",
+  "output": "XR"
+ },
+ {
+  "input": "xs",
+  "output": "XS"
+ },
+ {
+  "input": "xt",
+  "output": "XT"
+ },
+ {
+  "input": "xu",
+  "output": "XU"
+ },
+ {
+  "input": "xv",
+  "output": "XV"
+ },
+ {
+  "input": "xw",
+  "output": "XW"
+ },
+ {
+  "input": "xx",
+  "output": "XX"
+ },
+ {
+  "input": "xy",
+  "output": "XY"
+ },
+ {
+  "input": "xz",
+  "output": "XZ"
+ },
+ {
+  "input": "ya",
+  "output": "YA"
+ },
+ {
+  "input": "yb",
+  "output": "YB"
+ },
+ {
+  "input": "yc",
+  "output": "YC"
+ },
+ {
+  "input": "yd",
+  "output": "YE"
+ },
+ {
+  "input": "ye",
+  "output": "YE"
+ },
+ {
+  "input": "yf",
+  "output": "YF"
+ },
+ {
+  "input": "yg",
+  "output": "YG"
+ },
+ {
+  "input": "yh",
+  "output": "YH"
+ },
+ {
+  "input": "yi",
+  "output": "YI"
+ },
+ {
+  "input": "yj",
+  "output": "YJ"
+ },
+ {
+  "input": "yk",
+  "output": "YK"
+ },
+ {
+  "input": "yl",
+  "output": "YL"
+ },
+ {
+  "input": "ym",
+  "output": "YM"
+ },
+ {
+  "input": "yn",
+  "output": "YN"
+ },
+ {
+  "input": "yo",
+  "output": "YO"
+ },
+ {
+  "input": "yp",
+  "output": "YP"
+ },
+ {
+  "input": "yq",
+  "output": "YQ"
+ },
+ {
+  "input": "yr",
+  "output": "YR"
+ },
+ {
+  "input": "ys",
+  "output": "YS"
+ },
+ {
+  "input": "yt",
+  "output": "YT"
+ },
+ {
+  "input": "yu",
+  "output": "RS"
+ },
+ {
+  "input": "yv",
+  "output": "YV"
+ },
+ {
+  "input": "yw",
+  "output": "YW"
+ },
+ {
+  "input": "yx",
+  "output": "YX"
+ },
+ {
+  "input": "yy",
+  "output": "YY"
+ },
+ {
+  "input": "yz",
+  "output": "YZ"
+ },
+ {
+  "input": "za",
+  "output": "ZA"
+ },
+ {
+  "input": "zb",
+  "output": "ZB"
+ },
+ {
+  "input": "zc",
+  "output": "ZC"
+ },
+ {
+  "input": "zd",
+  "output": "ZD"
+ },
+ {
+  "input": "ze",
+  "output": "ZE"
+ },
+ {
+  "input": "zf",
+  "output": "ZF"
+ },
+ {
+  "input": "zg",
+  "output": "ZG"
+ },
+ {
+  "input": "zh",
+  "output": "ZH"
+ },
+ {
+  "input": "zi",
+  "output": "ZI"
+ },
+ {
+  "input": "zj",
+  "output": "ZJ"
+ },
+ {
+  "input": "zk",
+  "output": "ZK"
+ },
+ {
+  "input": "zl",
+  "output": "ZL"
+ },
+ {
+  "input": "zm",
+  "output": "ZM"
+ },
+ {
+  "input": "zn",
+  "output": "ZN"
+ },
+ {
+  "input": "zo",
+  "output": "ZO"
+ },
+ {
+  "input": "zp",
+  "output": "ZP"
+ },
+ {
+  "input": "zq",
+  "output": "ZQ"
+ },
+ {
+  "input": "zr",
+  "output": "CD"
+ },
+ {
+  "input": "zs",
+  "output": "ZS"
+ },
+ {
+  "input": "zt",
+  "output": "ZT"
+ },
+ {
+  "input": "zu",
+  "output": "ZU"
+ },
+ {
+  "input": "zv",
+  "output": "ZV"
+ },
+ {
+  "input": "zw",
+  "output": "ZW"
+ },
+ {
+  "input": "zx",
+  "output": "ZX"
+ },
+ {
+  "input": "zy",
+  "output": "ZY"
+ },
+ {
+  "input": "zz",
+  "output": "ZZ"
+ }
+]

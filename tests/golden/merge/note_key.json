@@ -1,0 +1,2462 @@
+[
+ {
+  "input": "Ambrette seed absolute",
+  "output": "ambrette"
+ },
+ {
+  "input": "Ambrette (Musk Mallow)",
+  "output": "ambrette"
+ },
+ {
+  "input": "Helvetolide®",
+  "output": "helvetolide"
+ },
+ {
+  "input": "Jasmine",
+  "output": "jasmine"
+ },
+ {
+  "input": "Jasmine Sambac",
+  "output": "jasmine sambac"
+ },
+ {
+  "input": "Cashmeran™",
+  "output": "cashmeran"
+ },
+ {
+  "input": "Rose (Bulgarian) Oil",
+  "output": "rose"
+ },
+ {
+  "input": "Oud (Agarwood) (Laos)",
+  "output": "oud"
+ },
+ {
+  "input": "(Musk)",
+  "output": ""
+ },
+ {
+  "input": "Note (",
+  "output": ""
+ },
+ {
+  "input": "A ) (",
+  "output": "a"
+ },
+ {
+  "input": "((a))",
+  "output": ""
+ },
+ {
+  "input": "a (b",
+  "output": "a b"
+ },
+ {
+  "input": "a ) b",
+  "output": "a b"
+ },
+ {
+  "input": "a (b) c (d) e",
+  "output": "a c e"
+ },
+ {
+  "input": "a ( b ( c ) d ) e",
+  "output": "a d e"
+ },
+ {
+  "input": "()",
+  "output": ""
+ },
+ {
+  "input": "(",
+  "output": ""
+ },
+ {
+  "input": ")",
+  "output": ""
+ },
+ {
+  "input": ")(",
+  "output": ""
+ },
+ {
+  "input": "a()b",
+  "output": "a b"
+ },
+ {
+  "input": "a(\n)b",
+  "output": "a b"
+ },
+ {
+  "input": "Vanilla Absolute",
+  "output": "vanilla"
+ },
+ {
+  "input": "CO2 Extract",
+  "output": ""
+ },
+ {
+  "input": "Co2",
+  "output": ""
+ },
+ {
+  "input": "CO₂",
+  "output": ""
+ },
+ {
+  "input": "Sandalwood Oil",
+  "output": "sandalwood"
+ },
+ {
+  "input": "Tonka Bean",
+  "output": "tonka bean"
+ },
+ {
+  "input": "Seeds",
+  "output": ""
+ },
+ {
+  "input": "Notes",
+  "output": ""
+ },
+ {
+  "input": "Musk Note",
+  "output": "musk"
+ },
+ {
+  "input": "Woody Notes",
+  "output": "woody"
+ },
+ {
+  "input": "Carrot Seeds",
+  "output": "carrot"
+ },
+ {
+  "input": "Iso E Super®",
+  "output": "iso e super"
+ },
+ {
+  "input": "Ambroxan™ (synthetic)",
+  "output": "ambroxan"
+ },
+ {
+  "input": "Oil",
+  "output": ""
+ },
+ {
+  "input": "oil oil",
+  "output": ""
+ },
+ {
+  "input": "Olive Oil 100ml",
+  "output": "olive"
+ },
+ {
+  "input": "Essence of Rose",
+  "output": "of rose"
+ },
+ {
+  "input": "Absolute",
+  "output": ""
+ },
+ {
+  "input": "Accord",
+  "output": ""
+ },
+ {
+  "input": "Accords",
+  "output": "accords"
+ },
+ {
+  "input": "Seed",
+  "output": ""
+ },
+ {
+  "input": "seeded",
+  "output": "seeded"
+ },
+ {
+  "input": "Extracts",
+  "output": "extracts"
+ },
+ {
+  "input": "Note®s",
+  "output": ""
+ },
+ {
+  "input": "®",
+  "output": ""
+ },
+ {
+  "input": "™",
+  "output": ""
+ },
+ {
+  "input": "®™",
+  "output": ""
+ },
+ {
+  "input": "Rosé™ Wine",
+  "output": "rose wine"
+ },
+ {
+  "input": "N°5 Accord",
+  "output": "no 5"
+ },
+ {
+  "input": "Musk & Amber",
+  "output": "musk and amber"
+ },
+ {
+  "input": "Lily-of-the-Valley",
+  "output": "lily of the valley"
+ },
+ {
+  "input": "Ylang-Ylang",
+  "output": "ylang ylang"
+ },
+ {
+  "input": "",
+  "output": ""
+ },
+ {
+  "input": " ",
+  "output": ""
+ },
+ {
+  "input": "Thé",
+  "output": "the"
+ },
+ {
+  "input": "香",
+  "output": ""
+ },
+ {
+  "input": "Rose 5ml",
+  "output": "rose"
+ },
+ {
+  "input": "Seed (seed) seed",
+  "output": ""
+ },
+ {
+  "input": "Bergamot",
+  "output": "bergamot"
+ },
+ {
+  "input": "Pear",
+  "output": "pear"
+ },
+ {
+  "input": "Musk",
+  "output": "musk"
+ },
+ {
+  "input": "Moss",
+  "output": "moss"
+ },
+ {
+  "input": "Citruses",
+  "output": "citruses"
+ },
+ {
+  "input": "Cedar",
+  "output": "cedar"
+ },
+ {
+  "input": "Vetiver",
+  "output": "vetiver"
+ },
+ {
+  "input": "Rose",
+  "output": "rose"
+ },
+ {
+  "input": "Ambrette",
+  "output": "ambrette"
+ },
+ {
+  "input": "Helvetolide",
+  "output": "helvetolide"
+ },
+ {
+  "input": "Vanilla",
+  "output": "vanilla"
+ },
+ {
+  "input": "Sandalwood",
+  "output": "sandalwood"
+ },
+ {
+  "input": "Patchouli",
+  "output": "patchouli"
+ },
+ {
+  "input": "Iris",
+  "output": "iris"
+ },
+ {
+  "input": "Orange Blossom",
+  "output": "orange blossom"
+ },
+ {
+  "input": "Neroli",
+  "output": "neroli"
+ },
+ {
+  "input": "Lavender",
+  "output": "lavender"
+ },
+ {
+  "input": "Pink Pepper",
+  "output": "pink pepper"
+ },
+ {
+  "input": "Cardamom",
+  "output": "cardamom"
+ },
+ {
+  "input": "Saffron",
+  "output": "saffron"
+ },
+ {
+  "input": "Oud",
+  "output": "oud"
+ },
+ {
+  "input": "Amber",
+  "output": "amber"
+ },
+ {
+  "input": "Ambroxan",
+  "output": "ambroxan"
+ },
+ {
+  "input": "Leather",
+  "output": "leather"
+ },
+ {
+  "input": "Tobacco",
+  "output": "tobacco"
+ },
+ {
+  "input": "Incense",
+  "output": "incense"
+ },
+ {
+  "input": "Benzoin",
+  "output": "benzoin"
+ },
+ {
+  "input": "Labdanum",
+  "output": "labdanum"
+ },
+ {
+  "input": "Oakmoss",
+  "output": "oakmoss"
+ },
+ {
+  "input": "Fève Tonka",
+  "output": "feve tonka"
+ },
+ {
+  "input": "Tubéreuse",
+  "output": "tubereuse"
+ },
+ {
+  "input": "Black Currant",
+  "output": "black currant"
+ },
+ {
+  "input": "Carrot",
+  "output": "carrot"
+ },
+ {
+  "input": "Angelica",
+  "output": "angelica"
+ },
+ {
+  "input": "Iso E Super",
+  "output": "iso e super"
+ },
+ {
+  "input": "Cashmeran",
+  "output": "cashmeran"
+ },
+ {
+  "input": "White Musk",
+  "output": "white musk"
+ },
+ {
+  "input": "Woody",
+  "output": "woody"
+ },
+ {
+  "input": "Green",
+  "output": "green"
+ },
+ {
+  "input": "Sea",
+  "output": "sea"
+ },
+ {
+  "input": "Rum",
+  "output": "rum"
+ },
+ {
+  "input": "Cacao",
+  "output": "cacao"
+ },
+ {
+  "input": "Café",
+  "output": "cafe"
+ },
+ {
+  "input": "Tonka Bean™",
+  "output": "tonka bean"
+ },
+ {
+  "input": "Saffron Essence",
+  "output": "saffron"
+ },
+ {
+  "input": "Labdanum CO2",
+  "output": "labdanum"
+ },
+ {
+  "input": "Thé Note",
+  "output": "the"
+ },
+ {
+  "input": "Oakmoss™",
+  "output": "oakmoss"
+ },
+ {
+  "input": "AMBER",
+  "output": "amber"
+ },
+ {
+  "input": "NEROLI",
+  "output": "neroli"
+ },
+ {
+  "input": "Patchouli Essence",
+  "output": "patchouli"
+ },
+ {
+  "input": "Rose Notes",
+  "output": "rose"
+ },
+ {
+  "input": "Jasmine Extract",
+  "output": "jasmine"
+ },
+ {
+  "input": "Green Absolute",
+  "output": "green"
+ },
+ {
+  "input": "Lily-of-the-Valley seed absolute",
+  "output": "lily of the valley"
+ },
+ {
+  "input": "Musk seed absolute",
+  "output": "musk"
+ },
+ {
+  "input": "Citruses Note",
+  "output": "citruses"
+ },
+ {
+  "input": "Iris (Musk Mallow) Absolute",
+  "output": "iris"
+ },
+ {
+  "input": "Leather (Musk Mallow) Absolute",
+  "output": "leather"
+ },
+ {
+  "input": "Pear Oil",
+  "output": "pear"
+ },
+ {
+  "input": "Iris CO2",
+  "output": "iris"
+ },
+ {
+  "input": "musk",
+  "output": "musk"
+ },
+ {
+  "input": "BLACK CURRANT",
+  "output": "black currant"
+ },
+ {
+  "input": "LILY-OF-THE-VALLEY",
+  "output": "lily of the valley"
+ },
+ {
+  "input": "Sandalwood (Laos)",
+  "output": "sandalwood"
+ },
+ {
+  "input": "Iris™",
+  "output": "iris"
+ },
+ {
+  "input": "benzoin",
+  "output": "benzoin"
+ },
+ {
+  "input": "Ylang-Ylang CO2",
+  "output": "ylang ylang"
+ },
+ {
+  "input": "Bergamot Extract",
+  "output": "bergamot"
+ },
+ {
+  "input": "Cedar Absolute",
+  "output": "cedar"
+ },
+ {
+  "input": "rose",
+  "output": "rose"
+ },
+ {
+  "input": "Oud Extract",
+  "output": "oud"
+ },
+ {
+  "input": "Green Essence",
+  "output": "green"
+ },
+ {
+  "input": "Angelica Notes",
+  "output": "angelica"
+ },
+ {
+  "input": "Black Currant seed absolute",
+  "output": "black currant"
+ },
+ {
+  "input": "Iso E Super Extract",
+  "output": "iso e super"
+ },
+ {
+  "input": "Cacao Note",
+  "output": "cacao"
+ },
+ {
+  "input": "Iso E Super Note",
+  "output": "iso e super"
+ },
+ {
+  "input": "patchouli",
+  "output": "patchouli"
+ },
+ {
+  "input": "Woody seed absolute",
+  "output": "woody"
+ },
+ {
+  "input": "Benzoin Seed",
+  "output": "benzoin"
+ },
+ {
+  "input": "Amber™",
+  "output": "amber"
+ },
+ {
+  "input": "Sea Seeds",
+  "output": "sea"
+ },
+ {
+  "input": "Ambroxan CO2",
+  "output": "ambroxan"
+ },
+ {
+  "input": "Ylang-Ylang Note",
+  "output": "ylang ylang"
+ },
+ {
+  "input": " Benzoin ",
+  "output": "benzoin"
+ },
+ {
+  "input": "Cardamom Seed",
+  "output": "cardamom"
+ },
+ {
+  "input": "Lily-of-the-Valley Seeds",
+  "output": "lily of the valley"
+ },
+ {
+  "input": "Saffron (Laos)",
+  "output": "saffron"
+ },
+ {
+  "input": "Jasmine Absolute",
+  "output": "jasmine"
+ },
+ {
+  "input": "RUM",
+  "output": "rum"
+ },
+ {
+  "input": "Fève Tonka Note",
+  "output": "feve tonka"
+ },
+ {
+  "input": " Amber ",
+  "output": "amber"
+ },
+ {
+  "input": "Saffron Oil",
+  "output": "saffron"
+ },
+ {
+  "input": "Green (Laos)",
+  "output": "green"
+ },
+ {
+  "input": "Tobacco Seeds",
+  "output": "tobacco"
+ },
+ {
+  "input": "Vetiver Oil",
+  "output": "vetiver"
+ },
+ {
+  "input": "pink pepper",
+  "output": "pink pepper"
+ },
+ {
+  "input": "Citruses CO2",
+  "output": "citruses"
+ },
+ {
+  "input": "LAVENDER",
+  "output": "lavender"
+ },
+ {
+  "input": "Café Essence",
+  "output": "cafe"
+ },
+ {
+  "input": "Sea Absolute",
+  "output": "sea"
+ },
+ {
+  "input": "Jasmine (Musk Mallow) Absolute",
+  "output": "jasmine"
+ },
+ {
+  "input": "Saffron Absolute",
+  "output": "saffron"
+ },
+ {
+  "input": "Cardamom (Musk Mallow) Absolute",
+  "output": "cardamom"
+ },
+ {
+  "input": "Moss (Laos)",
+  "output": "moss"
+ },
+ {
+  "input": " Oud ",
+  "output": "oud"
+ },
+ {
+  "input": "Neroli seed absolute",
+  "output": "neroli"
+ },
+ {
+  "input": "Amber (Laos)",
+  "output": "amber"
+ },
+ {
+  "input": " Vetiver ",
+  "output": "vetiver"
+ },
+ {
+  "input": "Leather™",
+  "output": "leather"
+ },
+ {
+  "input": "Orange Blossom Notes",
+  "output": "orange blossom"
+ },
+ {
+  "input": "Sea™",
+  "output": "sea"
+ },
+ {
+  "input": "Bergamot Essence",
+  "output": "bergamot"
+ },
+ {
+  "input": "Orange Blossom Note",
+  "output": "orange blossom"
+ },
+ {
+  "input": "Iris Note",
+  "output": "iris"
+ },
+ {
+  "input": "Vetiver Note",
+  "output": "vetiver"
+ },
+ {
+  "input": "incense",
+  "output": "incense"
+ },
+ {
+  "input": "Green Note",
+  "output": "green"
+ },
+ {
+  "input": "Leather Notes",
+  "output": "leather"
+ },
+ {
+  "input": "Benzoin Accord",
+  "output": "benzoin"
+ },
+ {
+  "input": "White-Musk",
+  "output": "white musk"
+ },
+ {
+  "input": "Rose™",
+  "output": "rose"
+ },
+ {
+  "input": "Green CO2",
+  "output": "green"
+ },
+ {
+  "input": "Tobacco Accord",
+  "output": "tobacco"
+ },
+ {
+  "input": "Leather Extract",
+  "output": "leather"
+ },
+ {
+  "input": "Jasmine Notes",
+  "output": "jasmine"
+ },
+ {
+  "input": "Green™",
+  "output": "green"
+ },
+ {
+  "input": " Musk ",
+  "output": "musk"
+ },
+ {
+  "input": "Pink Pepper Essence",
+  "output": "pink pepper"
+ },
+ {
+  "input": "Bergamot®",
+  "output": "bergamot"
+ },
+ {
+  "input": "Iris seed absolute",
+  "output": "iris"
+ },
+ {
+  "input": "White Musk Notes",
+  "output": "white musk"
+ },
+ {
+  "input": "Iris Essence",
+  "output": "iris"
+ },
+ {
+  "input": "Amber Oil",
+  "output": "amber"
+ },
+ {
+  "input": "YLANG-YLANG",
+  "output": "ylang ylang"
+ },
+ {
+  "input": "Moss Absolute",
+  "output": "moss"
+ },
+ {
+  "input": "Amber®",
+  "output": "amber"
+ },
+ {
+  "input": "Oakmoss Oil",
+  "output": "oakmoss"
+ },
+ {
+  "input": "Ambrette Note",
+  "output": "ambrette"
+ },
+ {
+  "input": "Oud®",
+  "output": "oud"
+ },
+ {
+  "input": "Oakmoss Seed",
+  "output": "oakmoss"
+ },
+ {
+  "input": "Musk Seeds",
+  "output": "musk"
+ },
+ {
+  "input": "Cedar Oil",
+  "output": "cedar"
+ },
+ {
+  "input": "Sea Notes",
+  "output": "sea"
+ },
+ {
+  "input": "Rum Oil",
+  "output": "rum"
+ },
+ {
+  "input": "Musk CO2",
+  "output": "musk"
+ },
+ {
+  "input": "Thé (Laos)",
+  "output": "the"
+ },
+ {
+  "input": " Helvetolide ",
+  "output": "helvetolide"
+ },
+ {
+  "input": "Pink Pepper seed absolute",
+  "output": "pink pepper"
+ },
+ {
+  "input": "Rum Absolute",
+  "output": "rum"
+ },
+ {
+  "input": "Vanilla seed absolute",
+  "output": "vanilla"
+ },
+ {
+  "input": "Woody Essence",
+  "output": "woody"
+ },
+ {
+  "input": "Pear Seed",
+  "output": "pear"
+ },
+ {
+  "input": "Musk Notes",
+  "output": "musk"
+ },
+ {
+  "input": "Labdanum Seed",
+  "output": "labdanum"
+ },
+ {
+  "input": "Tobacco Extract",
+  "output": "tobacco"
+ },
+ {
+  "input": "Incense Seed",
+  "output": "incense"
+ },
+ {
+  "input": "Tonka Bean Notes",
+  "output": "tonka bean"
+ },
+ {
+  "input": "Carrot seed absolute",
+  "output": "carrot"
+ },
+ {
+  "input": "Lily-of-the-Valley Accord",
+  "output": "lily of the valley"
+ },
+ {
+  "input": "Thé Seeds",
+  "output": "the"
+ },
+ {
+  "input": "IRIS",
+  "output": "iris"
+ },
+ {
+  "input": "Tubéreuse CO2",
+  "output": "tubereuse"
+ },
+ {
+  "input": "Ambrette (Musk Mallow) Absolute",
+  "output": "ambrette"
+ },
+ {
+  "input": "White Musk (Musk Mallow) Absolute",
+  "output": "white musk"
+ },
+ {
+  "input": " Ambroxan ",
+  "output": "ambroxan"
+ },
+ {
+  "input": "Neroli Extract",
+  "output": "neroli"
+ },
+ {
+  "input": "iris",
+  "output": "iris"
+ },
+ {
+  "input": "Cacao Absolute",
+  "output": "cacao"
+ },
+ {
+  "input": "Black Currant (Laos)",
+  "output": "black currant"
+ },
+ {
+  "input": "Vetiver Essence",
+  "output": "vetiver"
+ },
+ {
+  "input": "Labdanum Notes",
+  "output": "labdanum"
+ },
+ {
+  "input": "Tonka Bean seed absolute",
+  "output": "tonka bean"
+ },
+ {
+  "input": "Carrot CO2",
+  "output": "carrot"
+ },
+ {
+  "input": "CAFÉ",
+  "output": "cafe"
+ },
+ {
+  "input": "Helvetolide Accord",
+  "output": "helvetolide"
+ },
+ {
+  "input": "Oud Notes",
+  "output": "oud"
+ },
+ {
+  "input": "Labdanum (Musk Mallow) Absolute",
+  "output": "labdanum"
+ },
+ {
+  "input": "Café CO2",
+  "output": "cafe"
+ },
+ {
+  "input": "Citruses (Musk Mallow) Absolute",
+  "output": "citruses"
+ },
+ {
+  "input": "Musk (Laos)",
+  "output": "musk"
+ },
+ {
+  "input": "Carrot™",
+  "output": "carrot"
+ },
+ {
+  "input": "Angelica Note",
+  "output": "angelica"
+ },
+ {
+  "input": "Tonka Bean Oil",
+  "output": "tonka bean"
+ },
+ {
+  "input": "Cacao Accord",
+  "output": "cacao"
+ },
+ {
+  "input": "Pear Notes",
+  "output": "pear"
+ },
+ {
+  "input": "AMBROXAN",
+  "output": "ambroxan"
+ },
+ {
+  "input": "Neroli®",
+  "output": "neroli"
+ },
+ {
+  "input": "Café Extract",
+  "output": "cafe"
+ },
+ {
+  "input": "Cashmeran Oil",
+  "output": "cashmeran"
+ },
+ {
+  "input": "Rose Seeds",
+  "output": "rose"
+ },
+ {
+  "input": "Ambrette Seed",
+  "output": "ambrette"
+ },
+ {
+  "input": "Sandalwood seed absolute",
+  "output": "sandalwood"
+ },
+ {
+  "input": "Iso E Super Oil",
+  "output": "iso e super"
+ },
+ {
+  "input": "White Musk Absolute",
+  "output": "white musk"
+ },
+ {
+  "input": "Angelica (Musk Mallow) Absolute",
+  "output": "angelica"
+ },
+ {
+  "input": "Saffron Accord",
+  "output": "saffron"
+ },
+ {
+  "input": " Sandalwood ",
+  "output": "sandalwood"
+ },
+ {
+  "input": "Ylang-Ylang Extract",
+  "output": "ylang ylang"
+ },
+ {
+  "input": "Neroli Accord",
+  "output": "neroli"
+ },
+ {
+  "input": "PINK PEPPER",
+  "output": "pink pepper"
+ },
+ {
+  "input": "Cardamom Accord",
+  "output": "cardamom"
+ },
+ {
+  "input": "Fève Tonka Essence",
+  "output": "feve tonka"
+ },
+ {
+  "input": "Labdanum™",
+  "output": "labdanum"
+ },
+ {
+  "input": "Pear seed absolute",
+  "output": "pear"
+ },
+ {
+  "input": "Rose Essence",
+  "output": "rose"
+ },
+ {
+  "input": "Amber Seed",
+  "output": "amber"
+ },
+ {
+  "input": "Oud Seeds",
+  "output": "oud"
+ },
+ {
+  "input": "Jasmine Oil",
+  "output": "jasmine"
+ },
+ {
+  "input": "Oud seed absolute",
+  "output": "oud"
+ },
+ {
+  "input": "Woody Accord",
+  "output": "woody"
+ },
+ {
+  "input": "MOSS",
+  "output": "moss"
+ },
+ {
+  "input": "Black Currant CO2",
+  "output": "black currant"
+ },
+ {
+  "input": "Woody®",
+  "output": "woody"
+ },
+ {
+  "input": "Lily-of-the-Valley Essence",
+  "output": "lily of the valley"
+ },
+ {
+  "input": " White Musk ",
+  "output": "white musk"
+ },
+ {
+  "input": "INCENSE",
+  "output": "incense"
+ },
+ {
+  "input": "Oakmoss Notes",
+  "output": "oakmoss"
+ },
+ {
+  "input": "Benzoin (Musk Mallow) Absolute",
+  "output": "benzoin"
+ },
+ {
+  "input": "Lavender®",
+  "output": "lavender"
+ },
+ {
+  "input": "Cardamom Essence",
+  "output": "cardamom"
+ },
+ {
+  "input": "Benzoin Extract",
+  "output": "benzoin"
+ },
+ {
+  "input": "Amber seed absolute",
+  "output": "amber"
+ },
+ {
+  "input": "Rose (Musk Mallow) Absolute",
+  "output": "rose"
+ },
+ {
+  "input": "Angelica Accord",
+  "output": "angelica"
+ },
+ {
+  "input": "Benzoin seed absolute",
+  "output": "benzoin"
+ },
+ {
+  "input": "Carrot Notes",
+  "output": "carrot"
+ },
+ {
+  "input": "Tubéreuse®",
+  "output": "tubereuse"
+ },
+ {
+  "input": "Carrot®",
+  "output": "carrot"
+ },
+ {
+  "input": "Iso E Super (Laos)",
+  "output": "iso e super"
+ },
+ {
+  "input": "Incense Seeds",
+  "output": "incense"
+ },
+ {
+  "input": "Rum Accord",
+  "output": "rum"
+ },
+ {
+  "input": "Tonka Bean (Musk Mallow) Absolute",
+  "output": "tonka bean"
+ },
+ {
+  "input": "Moss (Musk Mallow) Absolute",
+  "output": "moss"
+ },
+ {
+  "input": " Angelica ",
+  "output": "angelica"
+ },
+ {
+  "input": "Bergamot Oil",
+  "output": "bergamot"
+ },
+ {
+  "input": "Lily-of-the-Valley Extract",
+  "output": "lily of the valley"
+ },
+ {
+  "input": "Cedar seed absolute",
+  "output": "cedar"
+ },
+ {
+  "input": "Labdanum Accord",
+  "output": "labdanum"
+ },
+ {
+  "input": "Woody Extract",
+  "output": "woody"
+ },
+ {
+  "input": "Fève Tonka™",
+  "output": "feve tonka"
+ },
+ {
+  "input": "Orange Blossom Absolute",
+  "output": "orange blossom"
+ },
+ {
+  "input": "Patchouli Note",
+  "output": "patchouli"
+ },
+ {
+  "input": "Cedar CO2",
+  "output": "cedar"
+ },
+ {
+  "input": "Fève Tonka Extract",
+  "output": "feve tonka"
+ },
+ {
+  "input": "Amber Essence",
+  "output": "amber"
+ },
+ {
+  "input": "Rum (Musk Mallow) Absolute",
+  "output": "rum"
+ },
+ {
+  "input": "Amber Extract",
+  "output": "amber"
+ },
+ {
+  "input": "Ylang-Ylang Essence",
+  "output": "ylang ylang"
+ },
+ {
+  "input": "Tubéreuse Extract",
+  "output": "tubereuse"
+ },
+ {
+  "input": "Citruses Essence",
+  "output": "citruses"
+ },
+ {
+  "input": "Lavender Accord",
+  "output": "lavender"
+ },
+ {
+  "input": "Neroli (Musk Mallow) Absolute",
+  "output": "neroli"
+ },
+ {
+  "input": "Saffron Extract",
+  "output": "saffron"
+ },
+ {
+  "input": "Tobacco Seed",
+  "output": "tobacco"
+ },
+ {
+  "input": "Tobacco (Musk Mallow) Absolute",
+  "output": "tobacco"
+ },
+ {
+  "input": " Tonka Bean ",
+  "output": "tonka bean"
+ },
+ {
+  "input": "Iris Notes",
+  "output": "iris"
+ },
+ {
+  "input": "CITRUSES",
+  "output": "citruses"
+ },
+ {
+  "input": "Carrot Essence",
+  "output": "carrot"
+ },
+ {
+  "input": "Cardamom Absolute",
+  "output": "cardamom"
+ },
+ {
+  "input": "Tonka Bean Seeds",
+  "output": "tonka bean"
+ },
+ {
+  "input": "Tubéreuse (Laos)",
+  "output": "tubereuse"
+ },
+ {
+  "input": " Citruses ",
+  "output": "citruses"
+ },
+ {
+  "input": "Iris Absolute",
+  "output": "iris"
+ },
+ {
+  "input": "Labdanum Oil",
+  "output": "labdanum"
+ },
+ {
+  "input": "Leather Oil",
+  "output": "leather"
+ },
+ {
+  "input": "Woody Note",
+  "output": "woody"
+ },
+ {
+  "input": " Cedar ",
+  "output": "cedar"
+ },
+ {
+  "input": "Benzoin Absolute",
+  "output": "benzoin"
+ },
+ {
+  "input": "Carrot Accord",
+  "output": "carrot"
+ },
+ {
+  "input": "Vetiver Seed",
+  "output": "vetiver"
+ },
+ {
+  "input": "Black Currant Extract",
+  "output": "black currant"
+ },
+ {
+  "input": "Labdanum seed absolute",
+  "output": "labdanum"
+ },
+ {
+  "input": "White Musk (Laos)",
+  "output": "white musk"
+ },
+ {
+  "input": "VETIVER",
+  "output": "vetiver"
+ },
+ {
+  "input": "Incense®",
+  "output": "incense"
+ },
+ {
+  "input": "Pear Accord",
+  "output": "pear"
+ },
+ {
+  "input": "Incense Accord",
+  "output": "incense"
+ },
+ {
+  "input": "Saffron®",
+  "output": "saffron"
+ },
+ {
+  "input": "Vetiver Extract",
+  "output": "vetiver"
+ },
+ {
+  "input": "Saffron Seed",
+  "output": "saffron"
+ },
+ {
+  "input": "Oakmoss Accord",
+  "output": "oakmoss"
+ },
+ {
+  "input": "Bergamot Seeds",
+  "output": "bergamot"
+ },
+ {
+  "input": "Ambroxan Seed",
+  "output": "ambroxan"
+ },
+ {
+  "input": "SANDALWOOD",
+  "output": "sandalwood"
+ },
+ {
+  "input": "Pink Pepper™",
+  "output": "pink pepper"
+ },
+ {
+  "input": "Labdanum Extract",
+  "output": "labdanum"
+ },
+ {
+  "input": "Incense Note",
+  "output": "incense"
+ },
+ {
+  "input": "White Musk Seed",
+  "output": "white musk"
+ },
+ {
+  "input": "Lily-of-the-Valley Note",
+  "output": "lily of the valley"
+ },
+ {
+  "input": "WHITE MUSK",
+  "output": "white musk"
+ },
+ {
+  "input": "Sandalwood Notes",
+  "output": "sandalwood"
+ },
+ {
+  "input": "Iris Seeds",
+  "output": "iris"
+ },
+ {
+  "input": " Saffron ",
+  "output": "saffron"
+ },
+ {
+  "input": "Tubéreuse Essence",
+  "output": "tubereuse"
+ },
+ {
+  "input": "Iso E Super Absolute",
+  "output": "iso e super"
+ },
+ {
+  "input": "Saffron Seeds",
+  "output": "saffron"
+ },
+ {
+  "input": "Oud Seed",
+  "output": "oud"
+ },
+ {
+  "input": "Vetiver™",
+  "output": "vetiver"
+ },
+ {
+  "input": "Rum Essence",
+  "output": "rum"
+ },
+ {
+  "input": "BERGAMOT",
+  "output": "bergamot"
+ },
+ {
+  "input": " Moss ",
+  "output": "moss"
+ },
+ {
+  "input": "Vetiver (Laos)",
+  "output": "vetiver"
+ },
+ {
+  "input": "Fève Tonka (Laos)",
+  "output": "feve tonka"
+ },
+ {
+  "input": "Rose Seed",
+  "output": "rose"
+ },
+ {
+  "input": "Lavender CO2",
+  "output": "lavender"
+ },
+ {
+  "input": "Oud Essence",
+  "output": "oud"
+ },
+ {
+  "input": "   ",
+  "output": ""
+ },
+ {
+  "input": "\t",
+  "output": ""
+ },
+ {
+  "input": "\n",
+  "output": ""
+ },
+ {
+  "input": " \t\n\r ",
+  "output": ""
+ },
+ {
+  "input": " ",
+  "output": ""
+ },
+ {
+  "input": "  ",
+  "output": ""
+ },
+ {
+  "input": "﻿",
+  "output": ""
+ },
+ {
+  "input": " ",
+  "output": ""
+ },
+ {
+  "input": "᠎",
+  "output": ""
+ },
+ {
+  "input": "​",
+  "output": ""
+ },
+ {
+  "input": " ",
+  "output": ""
+ },
+ {
+  "input": " ",
+  "output": ""
+ },
+ {
+  "input": "　",
+  "output": ""
+ },
+ {
+  "input": "a",
+  "output": "a"
+ },
+ {
+  "input": "A",
+  "output": "a"
+ },
+ {
+  "input": "é",
+  "output": "e"
+ },
+ {
+  "input": "É",
+  "output": "e"
+ },
+ {
+  "input": "ß",
+  "output": ""
+ },
+ {
+  "input": "ẞ",
+  "output": ""
+ },
+ {
+  "input": "ı",
+  "output": ""
+ },
+ {
+  "input": "İ",
+  "output": "i"
+ },
+ {
+  "input": "İstanbul",
+  "output": "istanbul"
+ },
+ {
+  "input": "ǅ",
+  "output": "dz"
+ },
+ {
+  "input": "ﬁ",
+  "output": "fi"
+ },
+ {
+  "input": "ﬃ",
+  "output": "ffi"
+ },
+ {
+  "input": "Ǆ",
+  "output": "dz"
+ },
+ {
+  "input": "ſ",
+  "output": "s"
+ },
+ {
+  "input": "K",
+  "output": "k"
+ },
+ {
+  "input": "Å",
+  "output": "a"
+ },
+ {
+  "input": "Ω",
+  "output": ""
+ },
+ {
+  "input": "µ",
+  "output": ""
+ },
+ {
+  "input": "ª",
+  "output": "a"
+ },
+ {
+  "input": "º",
+  "output": "o"
+ },
+ {
+  "input": "°",
+  "output": ""
+ },
+ {
+  "input": "№",
+  "output": "no"
+ },
+ {
+  "input": "№5",
+  "output": "no5"
+ },
+ {
+  "input": "℡",
+  "output": "tel"
+ },
+ {
+  "input": "©",
+  "output": ""
+ },
+ {
+  "input": "N°5",
+  "output": "no 5"
+ },
+ {
+  "input": "N° 5",
+  "output": "no 5"
+ },
+ {
+  "input": "N °5",
+  "output": "no 5"
+ },
+ {
+  "input": "N ° 5",
+  "output": "no 5"
+ },
+ {
+  "input": "n°5",
+  "output": "no 5"
+ },
+ {
+  "input": "Nº5",
+  "output": "no 5"
+ },
+ {
+  "input": "Nº 5",
+  "output": "no 5"
+ },
+ {
+  "input": "nº5",
+  "output": "no 5"
+ },
+ {
+  "input": "N°",
+  "output": "no"
+ },
+ {
+  "input": "N°°5",
+  "output": "no 5"
+ },
+ {
+  "input": "N° º 5",
+  "output": "no o 5"
+ },
+ {
+  "input": "xN°5",
+  "output": "xn 5"
+ },
+ {
+  "input": "x N°5",
+  "output": "x no 5"
+ },
+ {
+  "input": "5N°5",
+  "output": "5n 5"
+ },
+ {
+  "input": "_N°5",
+  "output": "n 5"
+ },
+ {
+  "input": "éN°5",
+  "output": "eno 5"
+ },
+ {
+  "input": "N ° 5",
+  "output": "no 5"
+ },
+ {
+  "input": "N\t°\n5",
+  "output": "no 5"
+ },
+ {
+  "input": "No.5",
+  "output": "no 5"
+ },
+ {
+  "input": "No. 5",
+  "output": "no 5"
+ },
+ {
+  "input": "NO.5",
+  "output": "no 5"
+ },
+ {
+  "input": "no.5",
+  "output": "no 5"
+ },
+ {
+  "input": "No.",
+  "output": "no"
+ },
+ {
+  "input": "No.x",
+  "output": "no x"
+ },
+ {
+  "input": "No.  5",
+  "output": "no 5"
+ },
+ {
+  "input": "no.\t5",
+  "output": "no 5"
+ },
+ {
+  "input": "xno.5",
+  "output": "xno 5"
+ },
+ {
+  "input": "x no.5",
+  "output": "x no 5"
+ },
+ {
+  "input": "No.5ml",
+  "output": "no"
+ },
+ {
+  "input": "No..5",
+  "output": "no 5"
+ },
+ {
+  "input": "No5",
+  "output": "no5"
+ },
+ {
+  "input": "No 5",
+  "output": "no 5"
+ },
+ {
+  "input": "No,5",
+  "output": "no 5"
+ },
+ {
+  "input": "N°5 L'Eau",
+  "output": "no 5 leau"
+ },
+ {
+  "input": "Nº 19 Poudré",
+  "output": "no 19 poudre"
+ },
+ {
+  "input": "No.22",
+  "output": "no 22"
+ },
+ {
+  "input": "Numéro 5",
+  "output": "numero 5"
+ },
+ {
+  "input": "n ° 5 n º 6 no.7",
+  "output": "no 5 no 6 no 7"
+ },
+ {
+  "input": "Chanel N°5 Eau de Parfum 100 ml",
+  "output": "chanel no 5 eau de parfum"
+ },
+ {
+  "input": "n°",
+  "output": "no"
+ },
+ {
+  "input": "no.",
+  "output": "no"
+ },
+ {
+  "input": "no.5no.6",
+  "output": "no 5no 6"
+ },
+ {
+  "input": "N°N°5",
+  "output": "no no 5"
+ },
+ {
+  "input": "Ｎ°５",
+  "output": "n 5"
+ },
+ {
+  "input": "N˚5",
+  "output": "n 5"
+ },
+ {
+  "input": "N⁰5",
+  "output": "n05"
+ },
+ {
+  "input": "n̊5",
+  "output": "n5"
+ },
+ {
+  "input": "No.٥",
+  "output": "no"
+ },
+ {
+  "input": "No.５",
+  "output": "no 5"
+ },
+ {
+  "input": "L'Homme",
+  "output": "lhomme"
+ },
+ {
+  "input": "L’Homme",
+  "output": "lhomme"
+ },
+ {
+  "input": "L`Homme",
+  "output": "lhomme"
+ },
+ {
+  "input": "L´Homme",
+  "output": "l homme"
+ },
+ {
+  "input": "L''Homme",
+  "output": "lhomme"
+ },
+ {
+  "input": "l ' homme",
+  "output": "l homme"
+ },
+ {
+  "input": "'",
+  "output": ""
+ },
+ {
+  "input": "’",
+  "output": ""
+ },
+ {
+  "input": "`",
+  "output": ""
+ },
+ {
+  "input": "´",
+  "output": ""
+ },
+ {
+  "input": "''",
+  "output": ""
+ },
+ {
+  "input": "J'adore",
+  "output": "jadore"
+ },
+ {
+  "input": "d'Hermès",
+  "output": "dhermes"
+ },
+ {
+  "input": "Penhaligon's",
+  "output": "penhaligons"
+ },
+ {
+  "input": "Dolce & Gabbana",
+  "output": "dolce and gabbana"
+ },
+ {
+  "input": "Dolce&Gabbana",
+  "output": "dolce and gabbana"
+ },
+ {
+  "input": "D&G",
+  "output": "d and g"
+ },
+ {
+  "input": "&",
+  "output": "and"
+ },
+ {
+  "input": "&&",
+  "output": "and and"
+ },
+ {
+  "input": " & ",
+  "output": "and"
+ },
+ {
+  "input": "a&b",
+  "output": "a and b"
+ },
+ {
+  "input": "A & B & C",
+  "output": "a and b and c"
+ },
+ {
+  "input": "＆",
+  "output": "and"
+ },
+ {
+  "input": "Viktor&Rolf",
+  "output": "viktor and rolf"
+ },
+ {
+  "input": "Hair & Body Mist",
+  "output": "hair and body mist"
+ },
+ {
+  "input": "and",
+  "output": "and"
+ },
+ {
+  "input": "AND",
+  "output": "and"
+ },
+ {
+  "input": "100ml",
+  "output": ""
+ },
+ {
+  "input": "100 ml",
+  "output": ""
+ },
+ {
+  "input": "100ML",
+  "output": ""
+ },
+ {
+  "input": "100 mL",
+  "output": ""
+ },
+ {
+  "input": "100mls",
+  "output": ""
+ },
+ {
+  "input": "100 MLS",
+  "output": ""
+ },
+ {
+  "input": "3.4 fl oz",
+  "output": ""
+ },
+ {
+  "input": "3.4fl oz",
+  "output": ""
+ },
+ {
+  "input": "3.4 fl. oz",
+  "output": ""
+ },
+ {
+  "input": "3,4 FL.OZ.",
+  "output": ""
+ },
+ {
+  "input": "3.4 fl.oz",
+  "output": ""
+ },
+ {
+  "input": "3.4 floz",
+  "output": ""
+ },
+ {
+  "input": "3.4 fl  oz",
+  "output": ""
+ },
+ {
+  "input": "1.7oz",
+  "output": ""
+ },
+ {
+  "input": "1.7 oz",
+  "output": ""
+ },
+ {
+  "input": "50cl",
+  "output": ""
+ },
+ {
+  "input": "50 cl",
+  "output": ""
+ },
+ {
+  "input": "5g",
+  "output": ""
+ },
+ {
+  "input": "5 g",
+  "output": ""
+ },
+ {
+  "input": "5 G",
+  "output": ""
+ },
+ {
+  "input": "100 m l",
+  "output": "100 m l"
+ },
+ {
+  "input": "100ml.",
+  "output": ""
+ },
+ {
+  "input": "100ml)",
+  "output": ""
+ },
+ {
+  "input": "(100ml)",
+  "output": ""
+ },
+ {
+  "input": "100mlx",
+  "output": "100mlx"
+ },
+ {
+  "input": "x100ml",
+  "output": "x100ml"
+ },
+ {
+  "input": "_100ml",
+  "output": "100ml"
+ },
+ {
+  "input": "100ml_",
+  "output": "100ml"
+ },
+ {
+  "input": "1.2.3ml",
+  "output": "1"
+ },
+ {
+  "input": "1,5ml",
+  "output": ""
+ },
+ {
+  "input": "1.ml",
+  "output": "1 ml"
+ },
+ {
+  "input": ".5ml",
+  "output": ""
+ },
+ {
+  "input": "0ml",
+  "output": ""
+ },
+ {
+  "input": "00100ml",
+  "output": ""
+ },
+ {
+  "input": "100 000 ml",
+  "output": "100"
+ },
+ {
+  "input": "5'g",
+  "output": ""
+ },
+ {
+  "input": "100 ml",
+  "output": ""
+ },
+ {
+  "input": "100 ml",
+  "output": ""
+ },
+ {
+  "input": "100\tml",
+  "output": ""
+ },
+ {
+  "input": "100\nml",
+  "output": ""
+ },
+ {
+  "input": "2x50ml",
+  "output": "2x50ml"
+ },
+ {
+  "input": "2 x 50 ml",
+  "output": "2 x"
+ },
+ {
+  "input": "50ml+50ml",
+  "output": ""
+ },
+ {
+  "input": "100ml/3.4oz",
+  "output": ""
+ },
+ {
+  "input": "100 ml / 3.4 fl. oz.",
+  "output": ""
+ },
+ {
+  "input": "100ML EDP",
+  "output": "edp"
+ },
+ {
+  "input": "EDP100ML",
+  "output": "edp100ml"
+ },
+ {
+  "input": "100мл",
+  "output": "100"
+ },
+ {
+  "input": "100 مل",
+  "output": "100"
+ },
+ {
+  "input": "100ml100ml",
+  "output": "100ml100ml"
+ },
+ {
+  "input": "12 g",
+  "output": ""
+ },
+ {
+  "input": "12g gold",
+  "output": "gold"
+ },
+ {
+  "input": "g",
+  "output": "g"
+ },
+ {
+  "input": "ml",
+  "output": "ml"
+ },
+ {
+  "input": "oz",
+  "output": "oz"
+ },
+ {
+  "input": "fl oz",
+  "output": "fl oz"
+ },
+ {
+  "input": "fl. oz",
+  "output": "fl oz"
+ },
+ {
+  "input": "cl",
+  "output": "cl"
+ },
+ {
+  "input": "9pm",
+  "output": "9pm"
+ },
+ {
+  "input": "9 pm",
+  "output": "9 pm"
+ },
+ {
+  "input": "24 Faubourg",
+  "output": "24 faubourg"
+ },
+ {
+  "input": "212 VIP",
+  "output": "212 vip"
+ },
+ {
+  "input": "1 Million",
+  "output": "1 million"
+ },
+ {
+  "input": "1.000.000",
+  "output": "1 000 000"
+ },
+ {
+  "input": "1,000,000",
+  "output": "1 000 000"
+ },
+ {
+  "input": "4711",
+  "output": "4711"
+ },
+ {
+  "input": "27 87",
+  "output": "27 87"
+ },
+ {
+  "input": "540",
+  "output": "540"
+ },
+ {
+  "input": "01",
+  "output": "01"
+ },
+ {
+  "input": "007",
+  "output": "007"
+ },
+ {
+  "input": "1881",
+  "output": "1881"
+ },
+ {
+  "input": "1957",
+  "output": "1957"
+ },
+ {
+  "input": "31 Rue Cambon",
+  "output": "31 rue cambon"
+ },
+ {
+  "input": "Baccarat Rouge 540 70ml",
+  "output": "baccarat rouge 540"
+ },
+ {
+  "input": "5 oz gold",
+  "output": "gold"
+ },
+ {
+  "input": "10 cl 5 g 3 oz 2 ml 1 fl oz",
+  "output": ""
+ },
+ {
+  "input": "½",
+  "output": "1 2"
+ },
+ {
+  "input": "²",
+  "output": "2"
+ },
+ {
+  "input": "³",
+  "output": "3"
+ },
+ {
+  "input": "¼",
+  "output": "1 4"
+ },
+ {
+  "input": "①",
+  "output": "1"
+ },
+ {
+  "input": "⑩",
+  "output": "10"
+ },
+ {
+  "input": "Ⅳ",
+  "output": "iv"
+ },
+ {
+  "input": "ⅷ",
+  "output": "viii"
+ },
+ {
+  "input": "²⁰²⁴",
+  "output": "2024"
+ },
+ {
+  "input": "Gaultier² (2005)",
+  "output": "gaultier2"
+ },
+ {
+  "input": "x²",
+  "output": "x2"
+ },
+ {
+  "input": "1²ml",
+  "output": ""
+ },
+ {
+  "input": "٣",
+  "output": ""
+ },
+ {
+  "input": "１２３",
+  "output": "123"
+ },
+ {
+  "input": "१२३",
+  "output": ""
+ },
+ {
+  "input": "๑๒๓",
+  "output": ""
+ },
+ {
+  "input": "5ml５ml",
+  "output": "5ml5ml"
+ },
+ {
+  "input": "EDP",
+  "output": "edp"
+ },
+ {
+  "input": "edp",
+  "output": "edp"
+ },
+ {
+  "input": "E.D.P.",
+  "output": "e d p"
+ },
+ {
+  "input": "E D P",
+  "output": "e d p"
+ },
+ {
+  "input": "EdP",
+  "output": "edp"
+ },
+ {
+  "input": "EDT",
+  "output": "edt"
+ },
+ {
+  "input": "edt",
+  "output": "edt"
+ },
+ {
+  "input": "EDC",
+  "output": "edc"
+ },
+ {
+  "input": "edc",
+  "output": "edc"
+ },
+ {
+  "input": "Eau de Parfum",
+  "output": "eau de parfum"
+ },
+ {
+  "input": "EAU DE PARFUM",
+  "output": "eau de parfum"
+ },
+ {
+  "input": "eau de parfum",
+  "output": "eau de parfum"
+ },
+ {
+  "input": "Eau De Toilette",
+  "output": "eau de toilette"
+ },
+ {
+  "input": "Eau de Cologne",
+  "output": "eau de cologne"
+ },
+ {
+  "input": "Extrait de Parfum",
+  "output": "extrait de parfum"
+ },
+ {
+  "input": "Extrait",
+  "output": "extrait"
+ },
+ {
+  "input": "Parfum",
+  "output": "parfum"
+ },
+ {
+  "input": "Parfum Intense",
+  "output": "parfum intense"
+ },
+ {
+  "input": "Eau Fraîche",
+  "output": "eau fraiche"
+ },
+ {
+  "input": "Eau Fraiche",
+  "output": "eau fraiche"
+ },
+ {
+  "input": "Elixir",
+  "output": "elixir"
+ },
+ {
+  "input": "Élixir",
+  "output": "elixir"
+ },
+ {
+  "input": "Absolu",
+  "output": "absolu"
+ },
+ {
+  "input": "Concentrée",
+  "output": "concentree"
+ },
+ {
+  "input": "Concentré",
+  "output": "concentre"
+ },
+ {
+  "input": "Intense",
+  "output": "intense"
+ },
+ {
+  "input": "Hair Mist",
+  "output": "hair mist"
+ },
+ {
+  "input": "Brume Cheveux",
+  "output": "brume cheveux"
+ },
+ {
+  "input": "Body Lotion",
+  "output": "body lotion"
+ },
+ {
+  "input": "Perfume Oil",
+  "output": "perfume"
+ },
+ {
+  "input": "Deodorant",
+  "output": "deodorant"
+ },
+ {
+  "input": "After Shave",
+  "output": "after shave"
+ },
+ {
+  "input": "Aftershave",
+  "output": "aftershave"
+ },
+ {
+  "input": "Limited Edition",
+  "output": "limited edition"
+ },
+ {
+  "input": "Collector's Edition",
+  "output": "collectors edition"
+ },
+ {
+  "input": "Tester",
+  "output": "tester"
+ },
+ {
+  "input": "Refill",
+  "output": "refill"
+ },
+ {
+  "input": "Recharge",
+  "output": "recharge"
+ },
+ {
+  "input": "Nachfüllung",
+  "output": "nachfullung"
+ }
+]

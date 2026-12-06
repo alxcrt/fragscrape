@@ -1,0 +1,1489 @@
+[
+ {
+  "name": "nothing",
+  "input": "",
+  "output": {}
+ },
+ {
+  "name": "jest: perfumers and the description",
+  "input": "<span itemprop=\"description\">A popular perfume. <span class=\"btn\">Play</span></span>\n      <h2 class=\"text-lg bold\"> Perfumer </h2><div><a href=\"https://www.parfumo.com/Perfumers/A\">A One</a> <a href=\"https://www.parfumo.com/Perfumers/B\">B Two</a></div>",
+  "output": {
+   "perfumer": "A One, B Two",
+   "description": "A popular perfume."
+  }
+ },
+ {
+  "name": "the heading is the last of its box",
+  "input": "<div><h2>Perfumer</h2></div><div><a href=\"/Perfumers/A\">Not Next To It</a></div>",
+  "output": {}
+ },
+ {
+  "name": "the first heading that fits has nothing after it",
+  "input": "<section><h2>Perfumer</h2></section><h2>Perfumers</h2><div><a href=\"/Perfumers/A\">Under The Second</a></div>",
+  "output": {}
+ },
+ {
+  "name": "the description holds the perfumers",
+  "input": "<div itemprop=\"description\">By <h2>Perfumer</h2><div><a href=\"/Perfumers/A\">A One</a></div></div>",
+  "output": {
+   "perfumer": "A One",
+   "description": "By PerfumerA One"
+  }
+ },
+ {
+  "name": "drawn 0",
+  "input": "<html><body><main><h2 class=\"text-lg bold\"> Perfumer </h2>\n      <div><a href=\"/perfumers/A\">Lower Case Address</a></div><section><div itemprop=\"description\">Deep <i><em><span>gone</span> kept</em></i> &amp; entities &lt;b&gt;</div></section></main></body></html>",
+  "output": {
+   "description": "Deep kept & entities <b>"
+  }
+ },
+ {
+  "name": "drawn 1",
+  "input": "\n      <h2>Ratings</h2><div><a href=\"/Perfumers/X\">Under Another Heading</a></div><h2>PERFUMERS</h2><!-- a comment --><div><a href=\"/Perfumers/A\">After A Comment</a></div>",
+  "output": {
+   "perfumer": "After A Comment"
+  }
+ },
+ {
+  "name": "drawn 2",
+  "input": "<html><body><main><div><h2>Per fumer</h2></div><div><a href=\"/Brands/A\">Not A Perfumer</a><a>No Address</a></div><section><span itemprop=\"description\">A popular perfume. <span class=\"btn\">Play</span></span></section></main></body></html>",
+  "output": {
+   "description": "A popular perfume."
+  }
+ },
+ {
+  "name": "drawn 3",
+  "input": "<div itemprop=\"description\">Émoji 🧴 separators and﻿feff</div>\n      <h2>PERFUMERS</h2><div></div><div><a href=\"/Perfumers/A\">In The Second Box</a></div>",
+  "output": {
+   "description": "Émoji 🧴 separators and feff"
+  }
+ },
+ {
+  "name": "drawn 4",
+  "input": "<div itemprop=\"description\">Émoji 🧴 separators and﻿feff</div>\n      <div><h2>Per fumer</h2></div><a href=\"/Perfumers/A\">The Link Itself Comes Next</a>",
+  "output": {
+   "description": "Émoji 🧴 separators and feff"
+  }
+ },
+ {
+  "name": "drawn 5",
+  "input": "<div itemprop=\"Description\">An upper-case value</div>\n      <h2>Ratings</h2><div><a href=\"/Perfumers/X\">Under Another Heading</a></div><h2>Perf<b>umer</b>s</h2><div><a href=\"/Perfumers/A\">  Spaced   Out  </a><a href=\"/Perfumers/B\"> Nbsp </a></div>",
+  "output": {
+   "perfumer": "Spaced   Out, Nbsp"
+  }
+ },
+ {
+  "name": "drawn 6",
+  "input": "<html><body><main><h2>PERFUMERS</h2><div><a href=\"/perfumers/A\">Lower Case Address</a></div><section></section></main></body></html>",
+  "output": {}
+ },
+ {
+  "name": "drawn 7",
+  "input": "<html><body><main><h2>Perfumerss</h2>\n      <div><a href=\"/Perfumers/A\">  Spaced   Out  </a><a href=\"/Perfumers/B\"> Nbsp </a></div><section><p itemprop=\"description\">  Spaces \n and\tlines and no-break spaces  </p></section></main></body></html>",
+  "output": {
+   "description": "Spaces and lines and no-break spaces"
+  }
+ },
+ {
+  "name": "drawn 8",
+  "input": "<html><body><main><h2>Perfumers</h2><!-- a comment --><div><a href=\"/Perfumers/A\">After A Comment</a></div><h2>Perfumer</h2><div><a href=\"/Perfumers/Z\">Under A Second Heading</a></div><section><div itemprop=\"description\">Deep <i><em><span>gone</span> kept</em></i> &amp; entities &lt;b&gt;</div></section></main></body></html>",
+  "output": {
+   "perfumer": "After A Comment",
+   "description": "Deep kept & entities <b>"
+  }
+ },
+ {
+  "name": "drawn 9",
+  "input": "<html><body><main><div><a href=\"/Brands/A\">Not A Perfumer</a><a>No Address</a></div><h2>Perfumerss</h2><section><div itemprop=\"description\"></div></section></main></body></html>",
+  "output": {}
+ },
+ {
+  "name": "drawn 10",
+  "input": "<html><body><main><h2>Perf<b>umer</b>s</h2> loose text <div><a href=\"/Perfumers/A\">After Text</a></div><section><div itemprop=\"description\"><span>All of it gone</span></div></section></main></body></html>",
+  "output": {
+   "perfumer": "After Text"
+  }
+ },
+ {
+  "name": "drawn 11",
+  "input": "<div itemprop=\"description\">Next lineis no space; a zero​width space is none either</div>\n      <h2>Ratings</h2><div><a href=\"/Perfumers/X\">Under Another Heading</a></div><h2><span>Perfumer</span></h2>text only",
+  "output": {
+   "description": "Next lineis no space; a zero​width space is none either"
+  }
+ },
+ {
+  "name": "drawn 12",
+  "input": "<html><body><main><h2>Ratings</h2><div><a href=\"/Perfumers/X\">Under Another Heading</a></div><h2>Perfumers</h2><div><a href=\"/Perfumers/A\">  Spaced   Out  </a><a href=\"/Perfumers/B\"> Nbsp </a></div><section><div itemprop=\"description\"><span>All of it gone</span></div></section></main></body></html>",
+  "output": {
+   "perfumer": "Spaced   Out, Nbsp"
+  }
+ },
+ {
+  "name": "drawn 13",
+  "input": "\n      <h2>PERFUMERS</h2><!-- a comment --><div><a href=\"/Perfumers/A\">After A Comment</a></div>",
+  "output": {
+   "perfumer": "After A Comment"
+  }
+ },
+ {
+  "name": "drawn 14",
+  "input": "<div ITEMPROP=\"description\">An upper-case name</div>\n      <h2 class=\"text-lg bold\"> Perfumer </h2><!-- a comment --><div><a href=\"/Perfumers/A\">After A Comment</a></div>",
+  "output": {
+   "perfumer": "After A Comment",
+   "description": "An upper-case name"
+  }
+ },
+ {
+  "name": "drawn 15",
+  "input": "<div itemprop=\"description\">Next lineis no space; a zero​width space is none either</div>\n      <h2>Perfumer<!-- a comment --></h2>text only",
+  "output": {
+   "description": "Next lineis no space; a zero​width space is none either"
+  }
+ },
+ {
+  "name": "drawn 16",
+  "input": "<html><body><main><section><p itemprop=\"description\">  Spaces \n and\tlines and no-break spaces  </p></section></main></body></html>",
+  "output": {
+   "description": "Spaces and lines and no-break spaces"
+  }
+ },
+ {
+  "name": "drawn 17",
+  "input": "<span itemprop=\"description\">A popular perfume. <span class=\"btn\">Play</span></span>\n      <h2>Perfumer<!-- a comment --></h2>",
+  "output": {
+   "description": "A popular perfume."
+  }
+ },
+ {
+  "name": "drawn 18",
+  "input": "<div ITEMPROP=\"description\">An upper-case name</div>\n      <h2>Perfumer<!-- a comment --></h2><div><p><span><a href=\"/Perfumers/A\"><b>Deep</b> Down</a></span></p></div>",
+  "output": {
+   "perfumer": "Deep Down",
+   "description": "An upper-case name"
+  }
+ },
+ {
+  "name": "drawn 19",
+  "input": "<div itemprop=\"description\"></div>\n      <h2>Per fumer</h2><a href=\"/Perfumers/A\">The Link Itself Comes Next</a><h2>Perfumer</h2><div><a href=\"/Perfumers/Z\">Under A Second Heading</a></div>",
+  "output": {
+   "perfumer": "Under A Second Heading"
+  }
+ },
+ {
+  "name": "drawn 20",
+  "input": "<html><body><main><!-- a comment --><div><a href=\"/Perfumers/A\">After A Comment</a></div><h2><span>Perfumer</span></h2><section><div ITEMPROP=\"description\">An upper-case name</div></section></main></body></html>",
+  "output": {
+   "description": "An upper-case name"
+  }
+ },
+ {
+  "name": "drawn 21",
+  "input": "\n      <h2>Ratings</h2><div><a href=\"/Perfumers/X\">Under Another Heading</a></div><h2>Perf<b>umer</b>s</h2><!-- a comment --><div><a href=\"/Perfumers/A\">After A Comment</a></div>",
+  "output": {
+   "perfumer": "After A Comment"
+  }
+ },
+ {
+  "name": "drawn 22",
+  "input": "<html><body><main><div></div><div><a href=\"/Perfumers/A\">In The Second Box</a></div><h3>Perfumer</h3><section><meta itemprop=\"description\" content=\"Not text\"></section></main></body></html>",
+  "output": {}
+ },
+ {
+  "name": "drawn 23",
+  "input": "<html><body><main><h2>Perfumer:</h2><!-- a comment --><div><a href=\"/Perfumers/A\">After A Comment</a></div><section><p itemprop=\"description\">  Spaces \n and\tlines and no-break spaces  </p></section></main></body></html>",
+  "output": {
+   "description": "Spaces and lines and no-break spaces"
+  }
+ },
+ {
+  "name": "drawn 24",
+  "input": "<html><body><main><div><h2></h2></div><div><a href=\"/Perfumers/A\">A One</a></div><section><div itemprop=\"description\">First</div><div itemprop=\"description\">Second</div></section></main></body></html>",
+  "output": {
+   "description": "First"
+  }
+ },
+ {
+  "name": "drawn 25",
+  "input": "<html><body><main><h2>Perfumer<script>x</script></h2><section><div itemprop=\"Description\">An upper-case value</div></section></main></body></html>",
+  "output": {}
+ },
+ {
+  "name": "drawn 26",
+  "input": "<html><body><main><div><h2>The Perfumer</h2></div><div><a href=\"/Perfumers/A\">Twice</a>, <a href=\"/Perfumers/A2\">Twice</a> and <a href=\"/Perfumers/B\">Once</a></div><section><span itemprop=\"description\">A popular perfume. <span class=\"btn\">Play</span></span></section></main></body></html>",
+  "output": {
+   "description": "A popular perfume."
+  }
+ },
+ {
+  "name": "drawn 27",
+  "input": "\n      <h2>Perfumers</h2><div><p><span><a href=\"/Perfumers/A\"><b>Deep</b> Down</a></span></p></div>",
+  "output": {
+   "perfumer": "Deep Down"
+  }
+ },
+ {
+  "name": "drawn 28",
+  "input": "<html><body><main><h2>Perfumer:</h2><div><a href=\"/Perfumers/A\">  Spaced   Out  </a><a href=\"/Perfumers/B\"> Nbsp </a></div><h2>Perfumer</h2><div><a href=\"/Perfumers/Z\">Under A Second Heading</a></div><section><div ITEMPROP=\"description\">An upper-case name</div></section></main></body></html>",
+  "output": {
+   "perfumer": "Under A Second Heading",
+   "description": "An upper-case name"
+  }
+ },
+ {
+  "name": "drawn 29",
+  "input": "<div itemprop=\"description name\">Two values</div>\n      <h2>Perfumer<script>x</script></h2>\n      ",
+  "output": {}
+ },
+ {
+  "name": "drawn 30",
+  "input": "<div itemprop=\"description\">Aventus is a popular perfume by Creed for men and was released in 2010.</div>\n      <h2>Perfumer:</h2><div><a href=\"https://www.parfumo.com/Perfumers/A\">A One</a> <a href=\"https://www.parfumo.com/Perfumers/B\">B Two</a></div><h2>Perfumer</h2><div><a href=\"/Perfumers/Z\">Under A Second Heading</a></div>",
+  "output": {
+   "perfumer": "Under A Second Heading",
+   "description": "Aventus is a popular perfume by Creed for men and was released in 2010."
+  }
+ },
+ {
+  "name": "drawn 31",
+  "input": "<div itemprop=\"description\"><span>All of it gone</span></div>\n      <!-- a comment --><div><a href=\"/Perfumers/A\">After A Comment</a></div><h2>PERFUMERS</h2>",
+  "output": {}
+ },
+ {
+  "name": "drawn 32",
+  "input": "\n      <h2>Ratings</h2><div><a href=\"/Perfumers/X\">Under Another Heading</a></div><h2>The Perfumer</h2><!-- a comment --><div><a href=\"/Perfumers/A\">After A Comment</a></div>",
+  "output": {}
+ },
+ {
+  "name": "drawn 33",
+  "input": "<html><body><main><h2>Perfumer:</h2><div><p><span><a href=\"/Perfumers/A\"><b>Deep</b> Down</a></span></p></div><section><span itemprop=\"description\">A popular perfume. <span class=\"btn\">Play</span></span></section></main></body></html>",
+  "output": {
+   "description": "A popular perfume."
+  }
+ },
+ {
+  "name": "drawn 34",
+  "input": "<html><body><main><!-- a comment --><div><a href=\"/Perfumers/A\">After A Comment</a></div><h2>The Perfumer</h2><section></section></main></body></html>",
+  "output": {}
+ },
+ {
+  "name": "drawn 35",
+  "input": "<div itemprop=\"description\">First</div><div itemprop=\"description\">Second</div>\n      <h2>Perfumer:</h2> loose text <div><a href=\"/Perfumers/A\">After Text</a></div><h2>Perfumer</h2><div><a href=\"/Perfumers/Z\">Under A Second Heading</a></div>",
+  "output": {
+   "perfumer": "Under A Second Heading",
+   "description": "First"
+  }
+ },
+ {
+  "name": "drawn 36",
+  "input": "<div itemprop=\"description\">Aventus is a popular perfume by Creed for men and was released in 2010.</div>\n      ",
+  "output": {
+   "description": "Aventus is a popular perfume by Creed for men and was released in 2010."
+  }
+ },
+ {
+  "name": "drawn 37",
+  "input": "<div itemprop=\"description\">Émoji 🧴 separators and﻿feff</div>\n      <h2>Perfumerss</h2><div><a href=\"/Perfumers/A\">A One</a></div><h2>Perfumer</h2><div><a href=\"/Perfumers/Z\">Under A Second Heading</a></div>",
+  "output": {
+   "perfumer": "Under A Second Heading",
+   "description": "Émoji 🧴 separators and feff"
+  }
+ },
+ {
+  "name": "drawn 38",
+  "input": "<div itemprop=\"description name\">Two values</div>\n      <h2>Perf<b>umer</b>s</h2><div><a href=\"/Perfumers/A\"></a><a href=\"/Perfumers/B\">   </a><a href=\"/Perfumers/C\">Only Named</a></div>",
+  "output": {
+   "perfumer": "Only Named"
+  }
+ },
+ {
+  "name": "drawn 39",
+  "input": "<html><body><main><h2>Perfumerss</h2><div><a href=\"/Perfumers/A\">A One</a></div><section></section></main></body></html>",
+  "output": {}
+ },
+ {
+  "name": "drawn 40",
+  "input": "\n      <h2>Perfumer<script>x</script></h2><div><a href=\"/Perfumers/A\">A One</a></div>",
+  "output": {}
+ },
+ {
+  "name": "drawn 41",
+  "input": "<div itemprop=\"description\">Émoji 🧴 separators and﻿feff</div>\n       loose text <div><a href=\"/Perfumers/A\">After Text</a></div><h2>\n\tPerfumer </h2>",
+  "output": {
+   "description": "Émoji 🧴 separators and feff"
+  }
+ },
+ {
+  "name": "drawn 42",
+  "input": "<html><body><main><div><h2>Per fumer</h2></div><div><a href=\"/perfumers/A\">Lower Case Address</a></div><section></section></main></body></html>",
+  "output": {}
+ },
+ {
+  "name": "drawn 43",
+  "input": "<html><body><main><div><h2>Perfumerſ</h2></div><!-- a comment --><div><a href=\"/Perfumers/A\">After A Comment</a></div><section><div itemprop=\"description\">Kept <span>gone</span> kept <script>gone()</script><style>.gone{}</style> <b>bold kept</b></div></section></main></body></html>",
+  "output": {
+   "description": "Kept kept bold kept"
+  }
+ },
+ {
+  "name": "drawn 44",
+  "input": "<div ITEMPROP=\"description\">An upper-case name</div>\n      <h2>Perfumerss</h2>",
+  "output": {
+   "description": "An upper-case name"
+  }
+ },
+ {
+  "name": "drawn 45",
+  "input": "<html><body><main><section><div itemprop=\"description\">Deep <i><em><span>gone</span> kept</em></i> &amp; entities &lt;b&gt;</div></section></main></body></html>",
+  "output": {
+   "description": "Deep kept & entities <b>"
+  }
+ },
+ {
+  "name": "drawn 46",
+  "input": "<html><body><main><div><h2>Perfumerſ</h2></div><div><a href=\"/Perfumers/A\">A One</a></div><section></section></main></body></html>",
+  "output": {}
+ },
+ {
+  "name": "drawn 47",
+  "input": "<html><body><main><section><div itemprop=\"description\">Kept <span>gone</span> kept <script>gone()</script><style>.gone{}</style> <b>bold kept</b></div></section></main></body></html>",
+  "output": {
+   "description": "Kept kept bold kept"
+  }
+ },
+ {
+  "name": "drawn 48",
+  "input": "<html><body><main><h2>Ratings</h2><div><a href=\"/Perfumers/X\">Under Another Heading</a></div><h3>Perfumer</h3><div><a href=\"/Perfumers/A\">Émoji 🧴 &amp; Co</a><a href=\"/Perfumers/B\">Case</a><a href=\"/Perfumers/C\">case</a></div><section><p itemprop=\"description\">  Spaces \n and\tlines and no-break spaces  </p></section></main></body></html>",
+  "output": {
+   "description": "Spaces and lines and no-break spaces"
+  }
+ },
+ {
+  "name": "drawn 49",
+  "input": "<html><body><main><section><div itemprop=\"description\"><span>All of it gone</span></div></section></main></body></html>",
+  "output": {}
+ },
+ {
+  "name": "drawn 50",
+  "input": "<p itemprop=\"description\">  Spaces \n and\tlines and no-break spaces  </p>\n      <h2>PERFUMERS</h2><div><a href=\"/Perfumers/A\">Émoji 🧴 &amp; Co</a><a href=\"/Perfumers/B\">Case</a><a href=\"/Perfumers/C\">case</a></div>",
+  "output": {
+   "perfumer": "Émoji 🧴 & Co, Case, case",
+   "description": "Spaces and lines and no-break spaces"
+  }
+ },
+ {
+  "name": "drawn 51",
+  "input": "<div itemprop=\"description\">Next lineis no space; a zero​width space is none either</div>\n      <h2>Ratings</h2><div><a href=\"/Perfumers/X\">Under Another Heading</a></div><h2>Perfumerss</h2><!-- a comment --><div><a href=\"/Perfumers/A\">After A Comment</a></div>",
+  "output": {
+   "description": "Next lineis no space; a zero​width space is none either"
+  }
+ },
+ {
+  "name": "drawn 52",
+  "input": "<html><body><main><h2 class=\"text-lg bold\"> Perfumer </h2><div><a href=\"/Brands/A\">Not A Perfumer</a><a>No Address</a></div><section><div itemprop=\"Description\">An upper-case value</div></section></main></body></html>",
+  "output": {}
+ },
+ {
+  "name": "drawn 53",
+  "input": "<div itemprop=\"description\">Deep <i><em><span>gone</span> kept</em></i> &amp; entities &lt;b&gt;</div>\n      ",
+  "output": {
+   "description": "Deep kept & entities <b>"
+  }
+ },
+ {
+  "name": "drawn 54",
+  "input": "<div itemprop=\"description\">Next lineis no space; a zero​width space is none either</div>\n      <h2>Perfumer<script>x</script></h2> loose text <div><a href=\"/Perfumers/A\">After Text</a></div>",
+  "output": {
+   "description": "Next lineis no space; a zero​width space is none either"
+  }
+ },
+ {
+  "name": "drawn 55",
+  "input": "\n      <h3>Perfumer</h3><div><a href=\"/Perfumers/A\">  Spaced   Out  </a><a href=\"/Perfumers/B\"> Nbsp </a></div><h2>Perfumer</h2><div><a href=\"/Perfumers/Z\">Under A Second Heading</a></div>",
+  "output": {
+   "perfumer": "Under A Second Heading"
+  }
+ },
+ {
+  "name": "drawn 56",
+  "input": "<div itemprop=\"description\">First</div><div itemprop=\"description\">Second</div>\n      <h2>Ratings</h2><div><a href=\"/Perfumers/X\">Under Another Heading</a></div><h2 class=\"text-lg bold\"> Perfumer </h2><div><a href=\"/Perfumers/A\">Émoji 🧴 &amp; Co</a><a href=\"/Perfumers/B\">Case</a><a href=\"/Perfumers/C\">case</a></div>",
+  "output": {
+   "perfumer": "Émoji 🧴 & Co, Case, case",
+   "description": "First"
+  }
+ },
+ {
+  "name": "drawn 57",
+  "input": "<span itemprop=\"description\">A popular perfume. <span class=\"btn\">Play</span></span>\n      <h2>PERFUMERS</h2><!-- a comment --><div><a href=\"/Perfumers/A\">After A Comment</a></div>",
+  "output": {
+   "perfumer": "After A Comment",
+   "description": "A popular perfume."
+  }
+ },
+ {
+  "name": "drawn 58",
+  "input": "<div itemprop=\"description\">Deep <i><em><span>gone</span> kept</em></i> &amp; entities &lt;b&gt;</div>\n      <div><a href=\"/Perfumers/A\">  Spaced   Out  </a><a href=\"/Perfumers/B\"> Nbsp </a></div><h2>Perfumer<script>x</script></h2>",
+  "output": {
+   "description": "Deep kept & entities <b>"
+  }
+ },
+ {
+  "name": "drawn 59",
+  "input": "<html><body><main><section><div itemprop=\"description\">Kept <span>gone</span> kept <script>gone()</script><style>.gone{}</style> <b>bold kept</b></div></section></main></body></html>",
+  "output": {
+   "description": "Kept kept bold kept"
+  }
+ },
+ {
+  "name": "drawn 60",
+  "input": "<div itemprop=\"description\">First</div><div itemprop=\"description\">Second</div>\n      <h2>PERFUMERS</h2><a href=\"/Perfumers/A\">The Link Itself Comes Next</a>",
+  "output": {
+   "description": "First"
+  }
+ },
+ {
+  "name": "drawn 61",
+  "input": "<html><body><main><h2>Perfumers</h2><div><a href=\"https://www.parfumo.com/Perfumers/A\">A One</a> <a href=\"https://www.parfumo.com/Perfumers/B\">B Two</a></div><section></section></main></body></html>",
+  "output": {
+   "perfumer": "A One, B Two"
+  }
+ },
+ {
+  "name": "drawn 62",
+  "input": "<html><body><main><section><div itemprop=\"description\">Kept <span>gone</span> kept <script>gone()</script><style>.gone{}</style> <b>bold kept</b></div></section></main></body></html>",
+  "output": {
+   "description": "Kept kept bold kept"
+  }
+ },
+ {
+  "name": "drawn 63",
+  "input": "<div itemprop=\"description\">Émoji 🧴 separators and﻿feff</div>\n      <div></div><div><a href=\"/Perfumers/A\">In The Second Box</a></div><h2>Perf<b>umer</b>s</h2>",
+  "output": {
+   "description": "Émoji 🧴 separators and feff"
+  }
+ },
+ {
+  "name": "drawn 64",
+  "input": "<html><body><main><h2></h2><div><a href=\"/Perfumers/A\">  Spaced   Out  </a><a href=\"/Perfumers/B\"> Nbsp </a></div><section><div itemprop=\"description\"><span>All of it gone</span></div></section></main></body></html>",
+  "output": {}
+ },
+ {
+  "name": "drawn 65",
+  "input": "<div ITEMPROP=\"description\">An upper-case name</div>\n      <h2 class=\"text-lg bold\"> Perfumer </h2><!-- a comment --><div><a href=\"/Perfumers/A\">After A Comment</a></div><h2>Perfumer</h2><div><a href=\"/Perfumers/Z\">Under A Second Heading</a></div>",
+  "output": {
+   "perfumer": "After A Comment",
+   "description": "An upper-case name"
+  }
+ },
+ {
+  "name": "drawn 66",
+  "input": "<html><body><main><h2>Perfumerſ</h2><section></section></main></body></html>",
+  "output": {}
+ },
+ {
+  "name": "drawn 67",
+  "input": "<html><body><main><h2>Perfumer<script>x</script></h2>\n       loose text <div><a href=\"/Perfumers/A\">After Text</a></div><section><span itemprop=\"description\">A popular perfume. <span class=\"btn\">Play</span></span></section></main></body></html>",
+  "output": {
+   "description": "A popular perfume."
+  }
+ },
+ {
+  "name": "drawn 68",
+  "input": "<meta itemprop=\"description\" content=\"Not text\">\n      <h2>Ratings</h2>\n      <div><a href=\"/Perfumers/A\">  Spaced   Out  </a><a href=\"/Perfumers/B\"> Nbsp </a></div>",
+  "output": {}
+ },
+ {
+  "name": "drawn 69",
+  "input": "<html><body><main><h2>Ratings</h2><div><a href=\"/Perfumers/A\">Émoji 🧴 &amp; Co</a><a href=\"/Perfumers/B\">Case</a><a href=\"/Perfumers/C\">case</a></div><section><div itemprop=\"description\">Deep <i><em><span>gone</span> kept</em></i> &amp; entities &lt;b&gt;</div></section></main></body></html>",
+  "output": {
+   "description": "Deep kept & entities <b>"
+  }
+ },
+ {
+  "name": "drawn 70",
+  "input": "<html><body><main><h2></h2><div><a href=\"/Perfumers/A\"></a><a href=\"/Perfumers/B\">   </a><a href=\"/Perfumers/C\">Only Named</a></div><section><div itemprop=\"description\">Kept <span>gone</span> kept <script>gone()</script><style>.gone{}</style> <b>bold kept</b></div></section></main></body></html>",
+  "output": {
+   "description": "Kept kept bold kept"
+  }
+ },
+ {
+  "name": "drawn 71",
+  "input": "\n      <h2>Perfumer<!-- a comment --></h2><div><a href=\"/Perfumers/A\"></a><a href=\"/Perfumers/B\">   </a><a href=\"/Perfumers/C\">Only Named</a></div><h2>Perfumer</h2><div><a href=\"/Perfumers/Z\">Under A Second Heading</a></div>",
+  "output": {
+   "perfumer": "Only Named"
+  }
+ },
+ {
+  "name": "drawn 72",
+  "input": "<html><body><main><h3>Perfumer</h3><!-- a comment --><div><a href=\"/Perfumers/A\">After A Comment</a></div><section><span itemprop=\"description\">A popular perfume. <span class=\"btn\">Play</span></span></section></main></body></html>",
+  "output": {
+   "description": "A popular perfume."
+  }
+ },
+ {
+  "name": "drawn 73",
+  "input": "<html><body><main><h2 class=\"text-lg bold\"> Perfumer </h2>\n      <div><a href=\"/Perfumers/A\"></a><a href=\"/Perfumers/B\">   </a><a href=\"/Perfumers/C\">Only Named</a></div><section><span itemprop=\"description\">A popular perfume. <span class=\"btn\">Play</span></span></section></main></body></html>",
+  "output": {
+   "perfumer": "Only Named",
+   "description": "A popular perfume."
+  }
+ },
+ {
+  "name": "drawn 74",
+  "input": "<div itemprop=\"description\">Émoji 🧴 separators and﻿feff</div>\n      <h2>\n\tPerfumer </h2>\n      <div><a href=\"https://www.parfumo.com/Perfumers/A\">A One</a> <a href=\"https://www.parfumo.com/Perfumers/B\">B Two</a></div>",
+  "output": {
+   "perfumer": "A One, B Two",
+   "description": "Émoji 🧴 separators and feff"
+  }
+ },
+ {
+  "name": "drawn 75",
+  "input": "<html><body><main><div><h2></h2></div>text only<section><div itemprop=\"description\"></div></section></main></body></html>",
+  "output": {}
+ },
+ {
+  "name": "drawn 76",
+  "input": "<span itemprop=\"description\">A popular perfume. <span class=\"btn\">Play</span></span>\n      <h2>Perfumerss</h2>\n      <!-- a comment --><div><a href=\"/Perfumers/A\">After A Comment</a></div>",
+  "output": {
+   "description": "A popular perfume."
+  }
+ },
+ {
+  "name": "drawn 77",
+  "input": "<div itemprop=\"description\">Deep <i><em><span>gone</span> kept</em></i> &amp; entities &lt;b&gt;</div>\n      <h2>Perfumerſ</h2>\n      <div></div><div><a href=\"/Perfumers/A\">In The Second Box</a></div>",
+  "output": {
+   "description": "Deep kept & entities <b>"
+  }
+ },
+ {
+  "name": "drawn 78",
+  "input": "<html><body><main><h2></h2> loose text <div><a href=\"/Perfumers/A\">After Text</a></div><section><div itemprop=\"description\">Émoji 🧴 separators and﻿feff</div></section></main></body></html>",
+  "output": {
+   "description": "Émoji 🧴 separators and feff"
+  }
+ },
+ {
+  "name": "drawn 79",
+  "input": "<div itemprop=\"Description\">An upper-case value</div>\n      <h2>Perfumerss</h2><div><a href=\"/Perfumers/A\">  Spaced   Out  </a><a href=\"/Perfumers/B\"> Nbsp </a></div>",
+  "output": {}
+ },
+ {
+  "name": "drawn 80",
+  "input": "<div itemprop=\"description name\">Two values</div>\n      <h2>Perfumer<script>x</script></h2><div><a href=\"/perfumers/A\">Lower Case Address</a></div>",
+  "output": {}
+ },
+ {
+  "name": "drawn 81",
+  "input": "<div itemprop=\"description name\">Two values</div>\n      <h2>\n\tPerfumer </h2><div><a href=\"/Perfumers/A\">  Spaced   Out  </a><a href=\"/Perfumers/B\"> Nbsp </a></div>",
+  "output": {
+   "perfumer": "Spaced   Out, Nbsp"
+  }
+ },
+ {
+  "name": "drawn 82",
+  "input": "<html><body><main><h2><span>Perfumer</span></h2><div><a href=\"/perfumers/A\">Lower Case Address</a></div><section><div itemprop=\"description\">First</div><div itemprop=\"description\">Second</div></section></main></body></html>",
+  "output": {
+   "description": "First"
+  }
+ },
+ {
+  "name": "drawn 83",
+  "input": "<html><body><main><section><div itemprop=\"description\"></div></section></main></body></html>",
+  "output": {}
+ },
+ {
+  "name": "drawn 84",
+  "input": "<html><body><main><h2 class=\"text-lg bold\"> Perfumer </h2>\n      <div><a href=\"/Perfumers/A\"></a><a href=\"/Perfumers/B\">   </a><a href=\"/Perfumers/C\">Only Named</a></div><section><meta itemprop=\"description\" content=\"Not text\"></section></main></body></html>",
+  "output": {
+   "perfumer": "Only Named"
+  }
+ },
+ {
+  "name": "drawn 85",
+  "input": "\n      <h2>\n\tPerfumer </h2><div><a href=\"/Perfumers/A\">A One</a></div>",
+  "output": {
+   "perfumer": "A One"
+  }
+ },
+ {
+  "name": "drawn 86",
+  "input": "<div itemprop=\"description\">Deep <i><em><span>gone</span> kept</em></i> &amp; entities &lt;b&gt;</div>\n      <h2>Perfumers</h2><div><a href=\"/Perfumers/A\">  Spaced   Out  </a><a href=\"/Perfumers/B\"> Nbsp </a></div><h2>Perfumer</h2><div><a href=\"/Perfumers/Z\">Under A Second Heading</a></div>",
+  "output": {
+   "perfumer": "Spaced   Out, Nbsp",
+   "description": "Deep kept & entities <b>"
+  }
+ },
+ {
+  "name": "drawn 87",
+  "input": "<div itemprop=\"description\"><span>All of it gone</span></div>\n      <div><a href=\"/perfumers/A\">Lower Case Address</a></div><h3>Perfumer</h3>",
+  "output": {}
+ },
+ {
+  "name": "drawn 88",
+  "input": "<html><body><main><div><h2>Per fumer</h2></div><div><a href=\"/Perfumers/A\">  Spaced   Out  </a><a href=\"/Perfumers/B\"> Nbsp </a></div><section><div itemprop=\"description\">Kept <span>gone</span> kept <script>gone()</script><style>.gone{}</style> <b>bold kept</b></div></section></main></body></html>",
+  "output": {
+   "description": "Kept kept bold kept"
+  }
+ },
+ {
+  "name": "drawn 89",
+  "input": "<html><body><main><h2>Perfumer<script>x</script></h2>\n      <div><a href=\"/Perfumers/A\">A One</a></div><section><p itemprop=\"description\">  Spaces \n and\tlines and no-break spaces  </p></section></main></body></html>",
+  "output": {
+   "description": "Spaces and lines and no-break spaces"
+  }
+ },
+ {
+  "name": "drawn 90",
+  "input": "<div itemprop=\"description\"><span>All of it gone</span></div>\n      <h2>Ratings</h2><div><a href=\"/Perfumers/A\">Twice</a>, <a href=\"/Perfumers/A2\">Twice</a> and <a href=\"/Perfumers/B\">Once</a></div><h2>Perfumer</h2><div><a href=\"/Perfumers/Z\">Under A Second Heading</a></div>",
+  "output": {
+   "perfumer": "Under A Second Heading"
+  }
+ },
+ {
+  "name": "drawn 91",
+  "input": "<html><body><main><h2>Perfumerſ</h2><div><a href=\"/Brands/A\">Not A Perfumer</a><a>No Address</a></div><section><div itemprop=\"description\"></div></section></main></body></html>",
+  "output": {}
+ },
+ {
+  "name": "drawn 92",
+  "input": "<html><body><main><h2>Perfumers</h2>\n      <div><a href=\"/Perfumers/A\"></a><a href=\"/Perfumers/B\">   </a><a href=\"/Perfumers/C\">Only Named</a></div><section><p itemprop=\"description\">  Spaces \n and\tlines and no-break spaces  </p></section></main></body></html>",
+  "output": {
+   "perfumer": "Only Named",
+   "description": "Spaces and lines and no-break spaces"
+  }
+ },
+ {
+  "name": "drawn 93",
+  "input": "<html><body><main><h2>Perfumer<!-- a comment --></h2><div><a href=\"/Perfumers/A\">  Spaced   Out  </a><a href=\"/Perfumers/B\"> Nbsp </a></div><section><div ITEMPROP=\"description\">An upper-case name</div></section></main></body></html>",
+  "output": {
+   "perfumer": "Spaced   Out, Nbsp",
+   "description": "An upper-case name"
+  }
+ },
+ {
+  "name": "drawn 94",
+  "input": "<html><body><main><h2>perfumer</h2><a href=\"/Perfumers/A\">The Link Itself Comes Next</a><section><p itemprop=\"description\">  Spaces \n and\tlines and no-break spaces  </p></section></main></body></html>",
+  "output": {
+   "description": "Spaces and lines and no-break spaces"
+  }
+ },
+ {
+  "name": "drawn 95",
+  "input": "<html><body><main><h2>Perfumers</h2><div></div><div><a href=\"/Perfumers/A\">In The Second Box</a></div><section></section></main></body></html>",
+  "output": {}
+ },
+ {
+  "name": "drawn 96",
+  "input": "<div itemprop=\"description\">Aventus is a popular perfume by Creed for men and was released in 2010.</div>\n      <h3>Perfumer</h3><a href=\"/Perfumers/A\">The Link Itself Comes Next</a>",
+  "output": {
+   "description": "Aventus is a popular perfume by Creed for men and was released in 2010."
+  }
+ },
+ {
+  "name": "drawn 97",
+  "input": "<html><body><main><h2>Ratings</h2><div><a href=\"/Perfumers/X\">Under Another Heading</a></div><h2>\n\tPerfumer </h2><div><a href=\"/Perfumers/A\">A One</a></div><section><div itemprop=\"Description\">An upper-case value</div></section></main></body></html>",
+  "output": {
+   "perfumer": "A One"
+  }
+ },
+ {
+  "name": "drawn 98",
+  "input": "\n      <h2>Ratings</h2><div><a href=\"/Brands/A\">Not A Perfumer</a><a>No Address</a></div>",
+  "output": {}
+ },
+ {
+  "name": "drawn 99",
+  "input": "<html><body><main><div><a href=\"/Perfumers/A\">Émoji 🧴 &amp; Co</a><a href=\"/Perfumers/B\">Case</a><a href=\"/Perfumers/C\">case</a></div><h3>Perfumer</h3><section></section></main></body></html>",
+  "output": {}
+ },
+ {
+  "name": "drawn 100",
+  "input": "<p itemprop=\"description\">  Spaces \n and\tlines and no-break spaces  </p>\n      <h2>Perfumer:</h2>",
+  "output": {
+   "description": "Spaces and lines and no-break spaces"
+  }
+ },
+ {
+  "name": "drawn 101",
+  "input": "<div itemprop=\"description\">Kept <span>gone</span> kept <script>gone()</script><style>.gone{}</style> <b>bold kept</b></div>\n      ",
+  "output": {
+   "description": "Kept kept bold kept"
+  }
+ },
+ {
+  "name": "drawn 102",
+  "input": "<html><body><main><h2>Perfumer:</h2><a href=\"/Perfumers/A\">The Link Itself Comes Next</a><section><div itemprop=\"description\">First</div><div itemprop=\"description\">Second</div></section></main></body></html>",
+  "output": {
+   "description": "First"
+  }
+ },
+ {
+  "name": "drawn 103",
+  "input": "<html><body><main><h2>Perfumer<script>x</script></h2><div><a href=\"/Perfumers/A\">  Spaced   Out  </a><a href=\"/Perfumers/B\"> Nbsp </a></div><h2>Perfumer</h2><div><a href=\"/Perfumers/Z\">Under A Second Heading</a></div><section><div itemprop=\"description\">Next lineis no space; a zero​width space is none either</div></section></main></body></html>",
+  "output": {
+   "perfumer": "Under A Second Heading",
+   "description": "Next lineis no space; a zero​width space is none either"
+  }
+ },
+ {
+  "name": "drawn 104",
+  "input": "<html><body><main><h2>Perfumer<!-- a comment --></h2><section></section></main></body></html>",
+  "output": {}
+ },
+ {
+  "name": "drawn 105",
+  "input": "<html><body><main><section><div itemprop=\"description\">Émoji 🧴 separators and﻿feff</div></section></main></body></html>",
+  "output": {
+   "description": "Émoji 🧴 separators and feff"
+  }
+ },
+ {
+  "name": "drawn 106",
+  "input": "<html><body><main><h2 class=\"text-lg bold\"> Perfumer </h2><!-- a comment --><div><a href=\"/Perfumers/A\">After A Comment</a></div><section><div itemprop=\"description\">Deep <i><em><span>gone</span> kept</em></i> &amp; entities &lt;b&gt;</div></section></main></body></html>",
+  "output": {
+   "perfumer": "After A Comment",
+   "description": "Deep kept & entities <b>"
+  }
+ },
+ {
+  "name": "drawn 107",
+  "input": "<div itemprop=\"description\">Next lineis no space; a zero​width space is none either</div>\n      <h2>Perfumerss</h2>\n      <div><a href=\"/perfumers/A\">Lower Case Address</a></div>",
+  "output": {
+   "description": "Next lineis no space; a zero​width space is none either"
+  }
+ },
+ {
+  "name": "drawn 108",
+  "input": "<html><body><main><section><div itemprop=\"description\"></div></section></main></body></html>",
+  "output": {}
+ },
+ {
+  "name": "drawn 109",
+  "input": "<span itemprop=\"description\">A popular perfume. <span class=\"btn\">Play</span></span>\n      <h2>Ratings</h2><div><a href=\"/Perfumers/X\">Under Another Heading</a></div><h2>Perfumerſ</h2><div><a href=\"/perfumers/A\">Lower Case Address</a></div>",
+  "output": {
+   "description": "A popular perfume."
+  }
+ },
+ {
+  "name": "drawn 110",
+  "input": "<div itemprop=\"description\"></div>\n      <h2>perfumer</h2>",
+  "output": {}
+ },
+ {
+  "name": "drawn 111",
+  "input": "<html><body><main><div><a href=\"/Perfumers/A\">Twice</a>, <a href=\"/Perfumers/A2\">Twice</a> and <a href=\"/Perfumers/B\">Once</a></div><h2>Perfumer<script>x</script></h2><section><span itemprop=\"description\">A popular perfume. <span class=\"btn\">Play</span></span></section></main></body></html>",
+  "output": {
+   "description": "A popular perfume."
+  }
+ },
+ {
+  "name": "drawn 112",
+  "input": "<div itemprop=\"description\"></div>\n      <h2><span>Perfumer</span></h2>\n      <div><a href=\"/Brands/A\">Not A Perfumer</a><a>No Address</a></div>",
+  "output": {}
+ },
+ {
+  "name": "drawn 113",
+  "input": "<html><body><main><h2>Perfumerss</h2><div><a href=\"/Perfumers/A\">Twice</a>, <a href=\"/Perfumers/A2\">Twice</a> and <a href=\"/Perfumers/B\">Once</a></div><section><meta itemprop=\"description\" content=\"Not text\"></section></main></body></html>",
+  "output": {}
+ },
+ {
+  "name": "drawn 114",
+  "input": "<div itemprop=\"description\">Aventus is a popular perfume by Creed for men and was released in 2010.</div>\n      <h2 class=\"text-lg bold\"> Perfumer </h2><div><a href=\"/perfumers/A\">Lower Case Address</a></div>",
+  "output": {
+   "description": "Aventus is a popular perfume by Creed for men and was released in 2010."
+  }
+ },
+ {
+  "name": "drawn 115",
+  "input": "<html><body><main><div><h2></h2></div><section><div ITEMPROP=\"description\">An upper-case name</div></section></main></body></html>",
+  "output": {
+   "description": "An upper-case name"
+  }
+ },
+ {
+  "name": "drawn 116",
+  "input": "<meta itemprop=\"description\" content=\"Not text\">\n      <h2>Perfumers</h2>",
+  "output": {}
+ },
+ {
+  "name": "drawn 117",
+  "input": "<meta itemprop=\"description\" content=\"Not text\">\n      <h3>Perfumer</h3>\n      <div><p><span><a href=\"/Perfumers/A\"><b>Deep</b> Down</a></span></p></div>",
+  "output": {}
+ },
+ {
+  "name": "drawn 118",
+  "input": "<html><body><main><h2>Perfumers</h2><div><a href=\"/perfumers/A\">Lower Case Address</a></div><section><div itemprop=\"description\">Deep <i><em><span>gone</span> kept</em></i> &amp; entities &lt;b&gt;</div></section></main></body></html>",
+  "output": {
+   "description": "Deep kept & entities <b>"
+  }
+ },
+ {
+  "name": "drawn 119",
+  "input": "<div itemprop=\"description\">Aventus is a popular perfume by Creed for men and was released in 2010.</div>\n      <h2>PERFUMERS</h2><div><a href=\"/Perfumers/A\"></a><a href=\"/Perfumers/B\">   </a><a href=\"/Perfumers/C\">Only Named</a></div><h2>Perfumer</h2><div><a href=\"/Perfumers/Z\">Under A Second Heading</a></div>",
+  "output": {
+   "perfumer": "Only Named",
+   "description": "Aventus is a popular perfume by Creed for men and was released in 2010."
+  }
+ },
+ {
+  "name": "drawn 120",
+  "input": "<html><body><main><div><a href=\"/Perfumers/A\">Twice</a>, <a href=\"/Perfumers/A2\">Twice</a> and <a href=\"/Perfumers/B\">Once</a></div><h2>Perfumers</h2><section><div itemprop=\"Description\">An upper-case value</div></section></main></body></html>",
+  "output": {}
+ },
+ {
+  "name": "drawn 121",
+  "input": "<div itemprop=\"description\"><span>All of it gone</span></div>\n      <h2>Perfumers</h2><div><a href=\"/perfumers/A\">Lower Case Address</a></div>",
+  "output": {}
+ },
+ {
+  "name": "drawn 122",
+  "input": "<span itemprop=\"description\">A popular perfume. <span class=\"btn\">Play</span></span>\n      <h2 class=\"text-lg bold\"> Perfumer </h2>\n      <div><p><span><a href=\"/Perfumers/A\"><b>Deep</b> Down</a></span></p></div>",
+  "output": {
+   "perfumer": "Deep Down",
+   "description": "A popular perfume."
+  }
+ },
+ {
+  "name": "drawn 123",
+  "input": "<html><body><main><div><h2>perfumer</h2></div><div></div><div><a href=\"/Perfumers/A\">In The Second Box</a></div><section><div itemprop=\"description name\">Two values</div></section></main></body></html>",
+  "output": {}
+ },
+ {
+  "name": "drawn 124",
+  "input": "<div ITEMPROP=\"description\">An upper-case name</div>\n      <h2>The Perfumer</h2><div><a href=\"/Perfumers/A\">Twice</a>, <a href=\"/Perfumers/A2\">Twice</a> and <a href=\"/Perfumers/B\">Once</a></div>",
+  "output": {
+   "description": "An upper-case name"
+  }
+ },
+ {
+  "name": "drawn 125",
+  "input": "<div itemprop=\"description\">Émoji 🧴 separators and﻿feff</div>\n      <h2>Perfumers</h2>text only<h2>Perfumer</h2><div><a href=\"/Perfumers/Z\">Under A Second Heading</a></div>",
+  "output": {
+   "description": "Émoji 🧴 separators and feff"
+  }
+ },
+ {
+  "name": "drawn 126",
+  "input": "<html><body><main><div><h2><span>Perfumer</span></h2></div><div><p><span><a href=\"/Perfumers/A\"><b>Deep</b> Down</a></span></p></div><section><span itemprop=\"description\">A popular perfume. <span class=\"btn\">Play</span></span></section></main></body></html>",
+  "output": {
+   "description": "A popular perfume."
+  }
+ },
+ {
+  "name": "drawn 127",
+  "input": "<html><body><main><h2>Perfumer<script>x</script></h2>text only<section><div ITEMPROP=\"description\">An upper-case name</div></section></main></body></html>",
+  "output": {
+   "description": "An upper-case name"
+  }
+ },
+ {
+  "name": "drawn 128",
+  "input": "<span itemprop=\"description\">A popular perfume. <span class=\"btn\">Play</span></span>\n      <h2></h2>\n      <div><a href=\"/perfumers/A\">Lower Case Address</a></div>",
+  "output": {
+   "description": "A popular perfume."
+  }
+ },
+ {
+  "name": "drawn 129",
+  "input": "\n      <h2><span>Perfumer</span></h2>\n      <div><p><span><a href=\"/Perfumers/A\"><b>Deep</b> Down</a></span></p></div>",
+  "output": {
+   "perfumer": "Deep Down"
+  }
+ },
+ {
+  "name": "drawn 130",
+  "input": "<span itemprop=\"description\">A popular perfume. <span class=\"btn\">Play</span></span>\n      <h3>Perfumer</h3><div><a href=\"/Perfumers/A\">  Spaced   Out  </a><a href=\"/Perfumers/B\"> Nbsp </a></div><h2>Perfumer</h2><div><a href=\"/Perfumers/Z\">Under A Second Heading</a></div>",
+  "output": {
+   "perfumer": "Under A Second Heading",
+   "description": "A popular perfume."
+  }
+ },
+ {
+  "name": "drawn 131",
+  "input": "<html><body><main><h2>Perfumerſ</h2><!-- a comment --><div><a href=\"/Perfumers/A\">After A Comment</a></div><section><div itemprop=\"description\">Émoji 🧴 separators and﻿feff</div></section></main></body></html>",
+  "output": {
+   "description": "Émoji 🧴 separators and feff"
+  }
+ },
+ {
+  "name": "drawn 132",
+  "input": "<html><body><main><h3>Perfumer</h3>\n      <section><div itemprop=\"Description\">An upper-case value</div></section></main></body></html>",
+  "output": {}
+ },
+ {
+  "name": "drawn 133",
+  "input": "<html><body><main><div><h2><span>Perfumer</span></h2></div><section><div itemprop=\"description\"></div></section></main></body></html>",
+  "output": {}
+ },
+ {
+  "name": "drawn 134",
+  "input": "<html><body><main><h2>Ratings</h2><div><a href=\"/Perfumers/X\">Under Another Heading</a></div><h2></h2><div><a href=\"https://www.parfumo.com/Perfumers/A\">A One</a> <a href=\"https://www.parfumo.com/Perfumers/B\">B Two</a></div><section><div itemprop=\"description name\">Two values</div></section></main></body></html>",
+  "output": {}
+ },
+ {
+  "name": "drawn 135",
+  "input": "<div itemprop=\"description name\">Two values</div>\n      <h2>Perfumer<!-- a comment --></h2><div><a href=\"/Perfumers/A\">  Spaced   Out  </a><a href=\"/Perfumers/B\"> Nbsp </a></div>",
+  "output": {
+   "perfumer": "Spaced   Out, Nbsp"
+  }
+ },
+ {
+  "name": "drawn 136",
+  "input": "<div itemprop=\"description\">Émoji 🧴 separators and﻿feff</div>\n      <div></div><div><a href=\"/Perfumers/A\">In The Second Box</a></div><h2>Perfumerſ</h2>",
+  "output": {
+   "description": "Émoji 🧴 separators and feff"
+  }
+ },
+ {
+  "name": "drawn 137",
+  "input": "<div itemprop=\"description\">Kept <span>gone</span> kept <script>gone()</script><style>.gone{}</style> <b>bold kept</b></div>\n      <h2 class=\"text-lg bold\"> Perfumer </h2>\n      <div><p><span><a href=\"/Perfumers/A\"><b>Deep</b> Down</a></span></p></div>",
+  "output": {
+   "perfumer": "Deep Down",
+   "description": "Kept kept bold kept"
+  }
+ },
+ {
+  "name": "drawn 138",
+  "input": "<p itemprop=\"description\">  Spaces \n and\tlines and no-break spaces  </p>\n      <h3>Perfumer</h3><div></div><div><a href=\"/Perfumers/A\">In The Second Box</a></div>",
+  "output": {
+   "description": "Spaces and lines and no-break spaces"
+  }
+ },
+ {
+  "name": "drawn 139",
+  "input": "<html><body><main><h3>Perfumer</h3><div><p><span><a href=\"/Perfumers/A\"><b>Deep</b> Down</a></span></p></div><section><div itemprop=\"description\">Émoji 🧴 separators and﻿feff</div></section></main></body></html>",
+  "output": {
+   "description": "Émoji 🧴 separators and feff"
+  }
+ },
+ {
+  "name": "drawn 140",
+  "input": "<html><body><main><h2>Perf<b>umer</b>s</h2><div><a href=\"/Perfumers/A\"></a><a href=\"/Perfumers/B\">   </a><a href=\"/Perfumers/C\">Only Named</a></div><h2>Perfumer</h2><div><a href=\"/Perfumers/Z\">Under A Second Heading</a></div><section><div ITEMPROP=\"description\">An upper-case name</div></section></main></body></html>",
+  "output": {
+   "perfumer": "Only Named",
+   "description": "An upper-case name"
+  }
+ },
+ {
+  "name": "drawn 141",
+  "input": "<html><body><main><h2>\n\tPerfumer </h2>text only<section><div itemprop=\"description\"></div></section></main></body></html>",
+  "output": {}
+ },
+ {
+  "name": "drawn 142",
+  "input": "<div itemprop=\"description\">Next lineis no space; a zero​width space is none either</div>\n      <h2>perfumer</h2>\n      ",
+  "output": {
+   "description": "Next lineis no space; a zero​width space is none either"
+  }
+ },
+ {
+  "name": "drawn 143",
+  "input": "<div itemprop=\"description\">Next lineis no space; a zero​width space is none either</div>\n      <h2>Ratings</h2><div><a href=\"/Perfumers/X\">Under Another Heading</a></div><h2>Perfumer:</h2><div><p><span><a href=\"/Perfumers/A\"><b>Deep</b> Down</a></span></p></div>",
+  "output": {
+   "description": "Next lineis no space; a zero​width space is none either"
+  }
+ },
+ {
+  "name": "drawn 144",
+  "input": "<html><body><main><div><p><span><a href=\"/Perfumers/A\"><b>Deep</b> Down</a></span></p></div><h2>Perfumer<!-- a comment --></h2><section><span itemprop=\"description\">A popular perfume. <span class=\"btn\">Play</span></span></section></main></body></html>",
+  "output": {
+   "description": "A popular perfume."
+  }
+ },
+ {
+  "name": "drawn 145",
+  "input": "<html><body><main><h3>Perfumer</h3>\n      <div><a href=\"/Perfumers/A\">  Spaced   Out  </a><a href=\"/Perfumers/B\"> Nbsp </a></div><section><div itemprop=\"description\">Deep <i><em><span>gone</span> kept</em></i> &amp; entities &lt;b&gt;</div></section></main></body></html>",
+  "output": {
+   "description": "Deep kept & entities <b>"
+  }
+ },
+ {
+  "name": "drawn 146",
+  "input": "<html><body><main><h2>Ratings</h2><div><a href=\"/Perfumers/X\">Under Another Heading</a></div><h2>Perfumers</h2><div><a href=\"/Perfumers/A\">A One</a></div><section><div itemprop=\"description\">Émoji 🧴 separators and﻿feff</div></section></main></body></html>",
+  "output": {
+   "perfumer": "A One",
+   "description": "Émoji 🧴 separators and feff"
+  }
+ },
+ {
+  "name": "drawn 147",
+  "input": "<html><body><main><div><h2>Per fumer</h2></div><div><a href=\"https://www.parfumo.com/Perfumers/A\">A One</a> <a href=\"https://www.parfumo.com/Perfumers/B\">B Two</a></div><section><div itemprop=\"description\">Aventus is a popular perfume by Creed for men and was released in 2010.</div></section></main></body></html>",
+  "output": {
+   "description": "Aventus is a popular perfume by Creed for men and was released in 2010."
+  }
+ },
+ {
+  "name": "drawn 148",
+  "input": "<html><body><main><h2>Perfumer<script>x</script></h2>\n       loose text <div><a href=\"/Perfumers/A\">After Text</a></div><section><div itemprop=\"description\">Émoji 🧴 separators and﻿feff</div></section></main></body></html>",
+  "output": {
+   "description": "Émoji 🧴 separators and feff"
+  }
+ },
+ {
+  "name": "drawn 149",
+  "input": "\n      <h2>Perfumer<!-- a comment --></h2><div><p><span><a href=\"/Perfumers/A\"><b>Deep</b> Down</a></span></p></div>",
+  "output": {
+   "perfumer": "Deep Down"
+  }
+ },
+ {
+  "name": "drawn 150",
+  "input": "<html><body><main><h2>perfumer</h2><div></div><div><a href=\"/Perfumers/A\">In The Second Box</a></div><section><div itemprop=\"description\">Émoji 🧴 separators and﻿feff</div></section></main></body></html>",
+  "output": {
+   "description": "Émoji 🧴 separators and feff"
+  }
+ },
+ {
+  "name": "drawn 151",
+  "input": "<html><body><main><h2 class=\"text-lg bold\"> Perfumer </h2> loose text <div><a href=\"/Perfumers/A\">After Text</a></div><h2>Perfumer</h2><div><a href=\"/Perfumers/Z\">Under A Second Heading</a></div><section></section></main></body></html>",
+  "output": {
+   "perfumer": "After Text"
+  }
+ },
+ {
+  "name": "drawn 152",
+  "input": "<html><body><main><h2><span>Perfumer</span></h2>\n      <div><a href=\"/Brands/A\">Not A Perfumer</a><a>No Address</a></div><section><div itemprop=\"description\">Kept <span>gone</span> kept <script>gone()</script><style>.gone{}</style> <b>bold kept</b></div></section></main></body></html>",
+  "output": {
+   "description": "Kept kept bold kept"
+  }
+ },
+ {
+  "name": "drawn 153",
+  "input": "<div itemprop=\"description\">Deep <i><em><span>gone</span> kept</em></i> &amp; entities &lt;b&gt;</div>\n      <h2>The Perfumer</h2><div><a href=\"/Perfumers/A\">Twice</a>, <a href=\"/Perfumers/A2\">Twice</a> and <a href=\"/Perfumers/B\">Once</a></div>",
+  "output": {
+   "description": "Deep kept & entities <b>"
+  }
+ },
+ {
+  "name": "drawn 154",
+  "input": "<div itemprop=\"description\">First</div><div itemprop=\"description\">Second</div>\n      <h2><span>Perfumer</span></h2><div></div><div><a href=\"/Perfumers/A\">In The Second Box</a></div><h2>Perfumer</h2><div><a href=\"/Perfumers/Z\">Under A Second Heading</a></div>",
+  "output": {
+   "description": "First"
+  }
+ },
+ {
+  "name": "drawn 155",
+  "input": "<div itemprop=\"description\">Aventus is a popular perfume by Creed for men and was released in 2010.</div>\n      <!-- a comment --><div><a href=\"/Perfumers/A\">After A Comment</a></div><h2>Perfumerſ</h2>",
+  "output": {
+   "description": "Aventus is a popular perfume by Creed for men and was released in 2010."
+  }
+ },
+ {
+  "name": "drawn 156",
+  "input": "<div itemprop=\"description\">Aventus is a popular perfume by Creed for men and was released in 2010.</div>\n      <h2>Per fumer</h2><div><a href=\"/Brands/A\">Not A Perfumer</a><a>No Address</a></div><h2>Perfumer</h2><div><a href=\"/Perfumers/Z\">Under A Second Heading</a></div>",
+  "output": {
+   "perfumer": "Under A Second Heading",
+   "description": "Aventus is a popular perfume by Creed for men and was released in 2010."
+  }
+ },
+ {
+  "name": "drawn 157",
+  "input": "<span itemprop=\"description\">A popular perfume. <span class=\"btn\">Play</span></span>\n      <h2>Ratings</h2><div><a href=\"/Perfumers/X\">Under Another Heading</a></div><h2>The Perfumer</h2><div><a href=\"/Perfumers/A\">A One</a></div>",
+  "output": {
+   "description": "A popular perfume."
+  }
+ },
+ {
+  "name": "drawn 158",
+  "input": "<div itemprop=\"description\">Next lineis no space; a zero​width space is none either</div>\n      <h2>\n\tPerfumer </h2><div><a href=\"/Perfumers/A\"></a><a href=\"/Perfumers/B\">   </a><a href=\"/Perfumers/C\">Only Named</a></div><h2>Perfumer</h2><div><a href=\"/Perfumers/Z\">Under A Second Heading</a></div>",
+  "output": {
+   "perfumer": "Only Named",
+   "description": "Next lineis no space; a zero​width space is none either"
+  }
+ },
+ {
+  "name": "drawn 159",
+  "input": "<html><body><main><div><h2>Perfumerſ</h2></div><div><a href=\"/Perfumers/A\">Émoji 🧴 &amp; Co</a><a href=\"/Perfumers/B\">Case</a><a href=\"/Perfumers/C\">case</a></div><section><meta itemprop=\"description\" content=\"Not text\"></section></main></body></html>",
+  "output": {}
+ },
+ {
+  "name": "drawn 160",
+  "input": "<div itemprop=\"description\">First</div><div itemprop=\"description\">Second</div>\n      ",
+  "output": {
+   "description": "First"
+  }
+ },
+ {
+  "name": "drawn 161",
+  "input": "<html><body><main><h2>Per fumer</h2><div><a href=\"/Perfumers/A\"></a><a href=\"/Perfumers/B\">   </a><a href=\"/Perfumers/C\">Only Named</a></div><section><div itemprop=\"description\">First</div><div itemprop=\"description\">Second</div></section></main></body></html>",
+  "output": {
+   "description": "First"
+  }
+ },
+ {
+  "name": "drawn 162",
+  "input": "<html><body><main><div><h2>Ratings</h2></div><div><a href=\"/Perfumers/A\">Émoji 🧴 &amp; Co</a><a href=\"/Perfumers/B\">Case</a><a href=\"/Perfumers/C\">case</a></div><section><div itemprop=\"description\"></div></section></main></body></html>",
+  "output": {}
+ },
+ {
+  "name": "drawn 163",
+  "input": "<html><body><main><div><a href=\"/perfumers/A\">Lower Case Address</a></div><h2>Perfumer<!-- a comment --></h2><section><div itemprop=\"description\">Émoji 🧴 separators and﻿feff</div></section></main></body></html>",
+  "output": {
+   "description": "Émoji 🧴 separators and feff"
+  }
+ },
+ {
+  "name": "drawn 164",
+  "input": "<html><body><main><h2>Perfumer<script>x</script></h2><div><a href=\"/Perfumers/A\">Émoji 🧴 &amp; Co</a><a href=\"/Perfumers/B\">Case</a><a href=\"/Perfumers/C\">case</a></div><section><div itemprop=\"description\"></div></section></main></body></html>",
+  "output": {}
+ },
+ {
+  "name": "drawn 165",
+  "input": "<div itemprop=\"description\"></div>\n      <h2><span>Perfumer</span></h2>",
+  "output": {}
+ },
+ {
+  "name": "drawn 166",
+  "input": "<html><body><main><h3>Perfumer</h3><div><a href=\"/perfumers/A\">Lower Case Address</a></div><section><meta itemprop=\"description\" content=\"Not text\"></section></main></body></html>",
+  "output": {}
+ },
+ {
+  "name": "drawn 167",
+  "input": "<html><body><main><h2>Perfumerſ</h2><div><a href=\"/Perfumers/A\">A One</a></div><section><div itemprop=\"description\">First</div><div itemprop=\"description\">Second</div></section></main></body></html>",
+  "output": {
+   "description": "First"
+  }
+ },
+ {
+  "name": "drawn 168",
+  "input": "<div itemprop=\"description\">Next lineis no space; a zero​width space is none either</div>\n      ",
+  "output": {
+   "description": "Next lineis no space; a zero​width space is none either"
+  }
+ },
+ {
+  "name": "drawn 169",
+  "input": "<div ITEMPROP=\"description\">An upper-case name</div>\n      <h2>Ratings</h2><div><a href=\"/Perfumers/X\">Under Another Heading</a></div><h2 class=\"text-lg bold\"> Perfumer </h2><div><a href=\"/perfumers/A\">Lower Case Address</a></div>",
+  "output": {
+   "description": "An upper-case name"
+  }
+ },
+ {
+  "name": "drawn 170",
+  "input": "<html><body><main><h2>Perfumers</h2>\n      <div><a href=\"/Perfumers/A\">Twice</a>, <a href=\"/Perfumers/A2\">Twice</a> and <a href=\"/Perfumers/B\">Once</a></div><section><div itemprop=\"description\">First</div><div itemprop=\"description\">Second</div></section></main></body></html>",
+  "output": {
+   "perfumer": "Twice, Once",
+   "description": "First"
+  }
+ },
+ {
+  "name": "drawn 171",
+  "input": "\n      <h2><span>Perfumer</span></h2><!-- a comment --><div><a href=\"/Perfumers/A\">After A Comment</a></div>",
+  "output": {
+   "perfumer": "After A Comment"
+  }
+ },
+ {
+  "name": "drawn 172",
+  "input": "<div itemprop=\"description\">Émoji 🧴 separators and﻿feff</div>\n      <div><h3>Perfumer</h3></div><div><a href=\"https://www.parfumo.com/Perfumers/A\">A One</a> <a href=\"https://www.parfumo.com/Perfumers/B\">B Two</a></div>",
+  "output": {
+   "description": "Émoji 🧴 separators and feff"
+  }
+ },
+ {
+  "name": "drawn 173",
+  "input": "<html><body><main><h2>Ratings</h2><div><a href=\"/Perfumers/X\">Under Another Heading</a></div><h2>Ratings</h2>text only<section><div itemprop=\"description\"><span>All of it gone</span></div></section></main></body></html>",
+  "output": {}
+ },
+ {
+  "name": "drawn 174",
+  "input": "<html><body><main><section><div itemprop=\"description name\">Two values</div></section></main></body></html>",
+  "output": {}
+ },
+ {
+  "name": "drawn 175",
+  "input": "<html><body><main> loose text <div><a href=\"/Perfumers/A\">After Text</a></div><h2><span>Perfumer</span></h2><section><div itemprop=\"Description\">An upper-case value</div></section></main></body></html>",
+  "output": {}
+ },
+ {
+  "name": "drawn 176",
+  "input": "<html><body><main><h2>Perfumer<script>x</script></h2><a href=\"/Perfumers/A\">The Link Itself Comes Next</a><section><div itemprop=\"description\">First</div><div itemprop=\"description\">Second</div></section></main></body></html>",
+  "output": {
+   "description": "First"
+  }
+ },
+ {
+  "name": "drawn 177",
+  "input": "<p itemprop=\"description\">  Spaces \n and\tlines and no-break spaces  </p>\n      ",
+  "output": {
+   "description": "Spaces and lines and no-break spaces"
+  }
+ },
+ {
+  "name": "drawn 178",
+  "input": "<html><body><main><h2>Ratings</h2><div><a href=\"/Perfumers/X\">Under Another Heading</a></div><h2>perfumer</h2><div><a href=\"/Perfumers/A\">Émoji 🧴 &amp; Co</a><a href=\"/Perfumers/B\">Case</a><a href=\"/Perfumers/C\">case</a></div><section><div itemprop=\"description\">Kept <span>gone</span> kept <script>gone()</script><style>.gone{}</style> <b>bold kept</b></div></section></main></body></html>",
+  "output": {
+   "perfumer": "Émoji 🧴 & Co, Case, case",
+   "description": "Kept kept bold kept"
+  }
+ },
+ {
+  "name": "drawn 179",
+  "input": "<html><body><main><h2><span>Perfumer</span></h2>\n      <div><a href=\"/Perfumers/A\">Twice</a>, <a href=\"/Perfumers/A2\">Twice</a> and <a href=\"/Perfumers/B\">Once</a></div><section><div itemprop=\"description\"><span>All of it gone</span></div></section></main></body></html>",
+  "output": {
+   "perfumer": "Twice, Once"
+  }
+ },
+ {
+  "name": "drawn 180",
+  "input": "<html><body><main><section><div itemprop=\"description\">Next lineis no space; a zero​width space is none either</div></section></main></body></html>",
+  "output": {
+   "description": "Next lineis no space; a zero​width space is none either"
+  }
+ },
+ {
+  "name": "drawn 181",
+  "input": "<div itemprop=\"description\">Deep <i><em><span>gone</span> kept</em></i> &amp; entities &lt;b&gt;</div>\n      ",
+  "output": {
+   "description": "Deep kept & entities <b>"
+  }
+ },
+ {
+  "name": "drawn 182",
+  "input": "<html><body><main><h2>Perf<b>umer</b>s</h2><div><a href=\"/Perfumers/A\">  Spaced   Out  </a><a href=\"/Perfumers/B\"> Nbsp </a></div><section><div itemprop=\"description\">Émoji 🧴 separators and﻿feff</div></section></main></body></html>",
+  "output": {
+   "perfumer": "Spaced   Out, Nbsp",
+   "description": "Émoji 🧴 separators and feff"
+  }
+ },
+ {
+  "name": "drawn 183",
+  "input": "<div itemprop=\"description\">Émoji 🧴 separators and﻿feff</div>\n      <h2>PERFUMERS</h2>\n      <div><a href=\"/Brands/A\">Not A Perfumer</a><a>No Address</a></div>",
+  "output": {
+   "description": "Émoji 🧴 separators and feff"
+  }
+ },
+ {
+  "name": "drawn 184",
+  "input": "<span itemprop=\"description\">A popular perfume. <span class=\"btn\">Play</span></span>\n      <h3>Perfumer</h3><div><a href=\"/Perfumers/A\">A One</a></div><h2>Perfumer</h2><div><a href=\"/Perfumers/Z\">Under A Second Heading</a></div>",
+  "output": {
+   "perfumer": "Under A Second Heading",
+   "description": "A popular perfume."
+  }
+ },
+ {
+  "name": "drawn 185",
+  "input": "<div itemprop=\"Description\">An upper-case value</div>\n      ",
+  "output": {}
+ },
+ {
+  "name": "drawn 186",
+  "input": "<html><body><main><div><a href=\"/Perfumers/A\">A One</a></div><h2>perfumer</h2><section></section></main></body></html>",
+  "output": {}
+ },
+ {
+  "name": "drawn 187",
+  "input": "<div ITEMPROP=\"description\">An upper-case name</div>\n      <h2>Ratings</h2><div><a href=\"/Perfumers/X\">Under Another Heading</a></div><h2>Perfumer<script>x</script></h2><a href=\"/Perfumers/A\">The Link Itself Comes Next</a>",
+  "output": {
+   "description": "An upper-case name"
+  }
+ },
+ {
+  "name": "drawn 188",
+  "input": "<div ITEMPROP=\"description\">An upper-case name</div>\n      <h2></h2>\n      <div><a href=\"/Brands/A\">Not A Perfumer</a><a>No Address</a></div>",
+  "output": {
+   "description": "An upper-case name"
+  }
+ },
+ {
+  "name": "drawn 189",
+  "input": "<div itemprop=\"description name\">Two values</div>\n      <h2>Perfumers</h2><!-- a comment --><div><a href=\"/Perfumers/A\">After A Comment</a></div>",
+  "output": {
+   "perfumer": "After A Comment"
+  }
+ },
+ {
+  "name": "drawn 190",
+  "input": "<div itemprop=\"description\">Émoji 🧴 separators and﻿feff</div>\n      <h2>Perfumerss</h2><div><a href=\"https://www.parfumo.com/Perfumers/A\">A One</a> <a href=\"https://www.parfumo.com/Perfumers/B\">B Two</a></div>",
+  "output": {
+   "description": "Émoji 🧴 separators and feff"
+  }
+ },
+ {
+  "name": "drawn 191",
+  "input": "<html><body><main><h2>The Perfumer</h2><section><div itemprop=\"description\">Deep <i><em><span>gone</span> kept</em></i> &amp; entities &lt;b&gt;</div></section></main></body></html>",
+  "output": {
+   "description": "Deep kept & entities <b>"
+  }
+ },
+ {
+  "name": "drawn 192",
+  "input": "<html><body><main><h2>Perf<b>umer</b>s</h2><!-- a comment --><div><a href=\"/Perfumers/A\">After A Comment</a></div><section><div itemprop=\"description\">Kept <span>gone</span> kept <script>gone()</script><style>.gone{}</style> <b>bold kept</b></div></section></main></body></html>",
+  "output": {
+   "perfumer": "After A Comment",
+   "description": "Kept kept bold kept"
+  }
+ },
+ {
+  "name": "drawn 193",
+  "input": "\n      <div><h2>perfumer</h2></div>",
+  "output": {}
+ },
+ {
+  "name": "drawn 194",
+  "input": "<div itemprop=\"description name\">Two values</div>\n      <h2>Perfumerss</h2>\n      <div></div><div><a href=\"/Perfumers/A\">In The Second Box</a></div>",
+  "output": {}
+ },
+ {
+  "name": "drawn 195",
+  "input": "<div itemprop=\"description\">Émoji 🧴 separators and﻿feff</div>\n      <h2>Perfumer:</h2>\n      <div><p><span><a href=\"/Perfumers/A\"><b>Deep</b> Down</a></span></p></div>",
+  "output": {
+   "description": "Émoji 🧴 separators and feff"
+  }
+ },
+ {
+  "name": "drawn 196",
+  "input": "<div itemprop=\"description name\">Two values</div>\n      <h2>PERFUMERS</h2><div></div><div><a href=\"/Perfumers/A\">In The Second Box</a></div><h2>Perfumer</h2><div><a href=\"/Perfumers/Z\">Under A Second Heading</a></div>",
+  "output": {}
+ },
+ {
+  "name": "drawn 197",
+  "input": "<html><body><main><h2>Ratings</h2><div><a href=\"/Perfumers/X\">Under Another Heading</a></div><h2></h2> loose text <div><a href=\"/Perfumers/A\">After Text</a></div><section><div itemprop=\"description\">Deep <i><em><span>gone</span> kept</em></i> &amp; entities &lt;b&gt;</div></section></main></body></html>",
+  "output": {
+   "description": "Deep kept & entities <b>"
+  }
+ },
+ {
+  "name": "drawn 198",
+  "input": "<html><body><main><h2>perfumer</h2> loose text <div><a href=\"/Perfumers/A\">After Text</a></div><h2>Perfumer</h2><div><a href=\"/Perfumers/Z\">Under A Second Heading</a></div><section><div itemprop=\"description\">Next lineis no space; a zero​width space is none either</div></section></main></body></html>",
+  "output": {
+   "perfumer": "After Text",
+   "description": "Next lineis no space; a zero​width space is none either"
+  }
+ },
+ {
+  "name": "drawn 199",
+  "input": "<html><body><main><div><h3>Perfumer</h3></div><div></div><div><a href=\"/Perfumers/A\">In The Second Box</a></div><section><meta itemprop=\"description\" content=\"Not text\"></section></main></body></html>",
+  "output": {}
+ },
+ {
+  "name": "drawn 200",
+  "input": "<div itemprop=\"description name\">Two values</div>\n      <div><a href=\"/Perfumers/A\">A One</a></div><h2>PERFUMERS</h2>",
+  "output": {}
+ },
+ {
+  "name": "drawn 201",
+  "input": "<html><body><main><h2>The Perfumer</h2><a href=\"/Perfumers/A\">The Link Itself Comes Next</a><section><div itemprop=\"description\"></div></section></main></body></html>",
+  "output": {}
+ },
+ {
+  "name": "drawn 202",
+  "input": "<html><body><main><h2>Per fumer</h2><div><a href=\"/Perfumers/A\">Twice</a>, <a href=\"/Perfumers/A2\">Twice</a> and <a href=\"/Perfumers/B\">Once</a></div><section><meta itemprop=\"description\" content=\"Not text\"></section></main></body></html>",
+  "output": {}
+ },
+ {
+  "name": "drawn 203",
+  "input": "<html><body><main><section><div itemprop=\"description\"><span>All of it gone</span></div></section></main></body></html>",
+  "output": {}
+ },
+ {
+  "name": "drawn 204",
+  "input": "<html><body><main><h2>Ratings</h2>\n      <!-- a comment --><div><a href=\"/Perfumers/A\">After A Comment</a></div><section><div itemprop=\"description\">Aventus is a popular perfume by Creed for men and was released in 2010.</div></section></main></body></html>",
+  "output": {
+   "description": "Aventus is a popular perfume by Creed for men and was released in 2010."
+  }
+ },
+ {
+  "name": "drawn 205",
+  "input": "<html><body><main><div></div><div><a href=\"/Perfumers/A\">In The Second Box</a></div><h2>Perfumerss</h2><section><div itemprop=\"description\">Kept <span>gone</span> kept <script>gone()</script><style>.gone{}</style> <b>bold kept</b></div></section></main></body></html>",
+  "output": {
+   "description": "Kept kept bold kept"
+  }
+ },
+ {
+  "name": "drawn 206",
+  "input": "<html><body><main><section><div itemprop=\"description\">First</div><div itemprop=\"description\">Second</div></section></main></body></html>",
+  "output": {
+   "description": "First"
+  }
+ },
+ {
+  "name": "drawn 207",
+  "input": "<div itemprop=\"description\">Kept <span>gone</span> kept <script>gone()</script><style>.gone{}</style> <b>bold kept</b></div>\n      <div><h2><span>Perfumer</span></h2></div><div><a href=\"/Perfumers/A\">  Spaced   Out  </a><a href=\"/Perfumers/B\"> Nbsp </a></div>",
+  "output": {
+   "description": "Kept kept bold kept"
+  }
+ },
+ {
+  "name": "drawn 208",
+  "input": "<div itemprop=\"description\">Aventus is a popular perfume by Creed for men and was released in 2010.</div>\n      <h2>Perfumer<script>x</script></h2>text only",
+  "output": {
+   "description": "Aventus is a popular perfume by Creed for men and was released in 2010."
+  }
+ },
+ {
+  "name": "drawn 209",
+  "input": "<html><body><main><section><div itemprop=\"description\">Deep <i><em><span>gone</span> kept</em></i> &amp; entities &lt;b&gt;</div></section></main></body></html>",
+  "output": {
+   "description": "Deep kept & entities <b>"
+  }
+ },
+ {
+  "name": "drawn 210",
+  "input": "<html><body><main><section><div itemprop=\"description\">Deep <i><em><span>gone</span> kept</em></i> &amp; entities &lt;b&gt;</div></section></main></body></html>",
+  "output": {
+   "description": "Deep kept & entities <b>"
+  }
+ },
+ {
+  "name": "drawn 211",
+  "input": "<html><body><main><section><div ITEMPROP=\"description\">An upper-case name</div></section></main></body></html>",
+  "output": {
+   "description": "An upper-case name"
+  }
+ },
+ {
+  "name": "drawn 212",
+  "input": "<div itemprop=\"description\">Next lineis no space; a zero​width space is none either</div>\n      <h3>Perfumer</h3><div><a href=\"/Perfumers/A\">A One</a></div>",
+  "output": {
+   "description": "Next lineis no space; a zero​width space is none either"
+  }
+ },
+ {
+  "name": "drawn 213",
+  "input": "<html><body><main><h2>Per fumer</h2><a href=\"/Perfumers/A\">The Link Itself Comes Next</a><h2>Perfumer</h2><div><a href=\"/Perfumers/Z\">Under A Second Heading</a></div><section><div itemprop=\"Description\">An upper-case value</div></section></main></body></html>",
+  "output": {
+   "perfumer": "Under A Second Heading"
+  }
+ },
+ {
+  "name": "drawn 214",
+  "input": "<html><body><main><div><a href=\"/Perfumers/A\"></a><a href=\"/Perfumers/B\">   </a><a href=\"/Perfumers/C\">Only Named</a></div><h2>Perfumerſ</h2><section><div itemprop=\"description\">Next lineis no space; a zero​width space is none either</div></section></main></body></html>",
+  "output": {
+   "description": "Next lineis no space; a zero​width space is none either"
+  }
+ },
+ {
+  "name": "drawn 215",
+  "input": "<div itemprop=\"description\">Émoji 🧴 separators and﻿feff</div>\n      <div><a href=\"/Perfumers/A\">A One</a></div><h2>The Perfumer</h2>",
+  "output": {
+   "description": "Émoji 🧴 separators and feff"
+  }
+ },
+ {
+  "name": "drawn 216",
+  "input": "<div itemprop=\"description\">Kept <span>gone</span> kept <script>gone()</script><style>.gone{}</style> <b>bold kept</b></div>\n      <h2>Per fumer</h2><div></div><div><a href=\"/Perfumers/A\">In The Second Box</a></div>",
+  "output": {
+   "description": "Kept kept bold kept"
+  }
+ },
+ {
+  "name": "drawn 217",
+  "input": "<html><body><main><h2>\n\tPerfumer </h2>text only<section><div itemprop=\"description\">First</div><div itemprop=\"description\">Second</div></section></main></body></html>",
+  "output": {
+   "description": "First"
+  }
+ },
+ {
+  "name": "drawn 218",
+  "input": "<div itemprop=\"description\">Émoji 🧴 separators and﻿feff</div>\n      text only<h2>Perfumer:</h2>",
+  "output": {
+   "description": "Émoji 🧴 separators and feff"
+  }
+ },
+ {
+  "name": "drawn 219",
+  "input": "<span itemprop=\"description\">A popular perfume. <span class=\"btn\">Play</span></span>\n      <div><h2>The Perfumer</h2></div> loose text <div><a href=\"/Perfumers/A\">After Text</a></div>",
+  "output": {
+   "description": "A popular perfume."
+  }
+ }
+]

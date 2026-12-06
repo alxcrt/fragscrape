@@ -1,3 +1,4 @@
+target
 node_modules
 dist
 data
@@ -7,4 +8,6 @@ coverage
 .env
 .env.*
 tests
+tools
+scripts
 *.md

@@ -1,0 +1,255 @@
+[
+ {
+  "input": {
+   "name": "photo-inside-240",
+   "file": "../image_process/photos/studio-amber-1200.jpg",
+   "fit": "inside",
+   "width": 240,
+   "height": 240
+  },
+  "output": {
+   "width": 240,
+   "height": 240,
+   "channels": 3,
+   "expected": "expected/photo-inside-240.webp"
+  }
+ },
+ {
+  "input": {
+   "name": "photo-inside-320",
+   "file": "../image_process/photos/studio-clear-1000.jpg",
+   "fit": "inside",
+   "width": 320,
+   "height": 320
+  },
+  "output": {
+   "width": 320,
+   "height": 320,
+   "channels": 3,
+   "expected": "expected/photo-inside-320.webp"
+  }
+ },
+ {
+  "input": {
+   "name": "photo-inside-256-tall",
+   "file": "../image_process/photos/studio-rose-900x1200.jpg",
+   "fit": "inside",
+   "width": 256,
+   "height": 256
+  },
+  "output": {
+   "width": 192,
+   "height": 256,
+   "channels": 3,
+   "expected": "expected/photo-inside-256-tall.webp"
+  }
+ },
+ {
+  "input": {
+   "name": "photo-enlarged-320",
+   "file": "../image_process/photos/studio-amber-160.jpg",
+   "fit": "inside",
+   "width": 320,
+   "height": 320
+  },
+  "output": {
+   "width": 320,
+   "height": 320,
+   "channels": 3,
+   "expected": "expected/photo-enlarged-320.webp"
+  }
+ },
+ {
+  "input": {
+   "name": "photo-not-enlarged",
+   "file": "../image_process/photos/studio-amber-160.jpg",
+   "fit": "inside",
+   "width": 720,
+   "height": 720,
+   "withoutEnlargement": true
+  },
+  "output": {
+   "width": 160,
+   "height": 160,
+   "channels": 3,
+   "expected": "expected/photo-not-enlarged.webp"
+  }
+ },
+ {
+  "input": {
+   "name": "webp-inside-256",
+   "file": "../image_process/photos/studio-tall-700x1400.webp",
+   "fit": "inside",
+   "width": 256,
+   "height": 256
+  },
+  "output": {
+   "width": 128,
+   "height": 256,
+   "channels": 3,
+   "expected": "expected/webp-inside-256.webp"
+  }
+ },
+ {
+  "input": {
+   "name": "cutout-inside-240",
+   "file": "../image_process/photos/cutout-rose-600.png",
+   "fit": "inside",
+   "width": 240,
+   "height": 240
+  },
+  "output": {
+   "width": 240,
+   "height": 240,
+   "channels": 4,
+   "expected": "expected/cutout-inside-240.webp"
+  }
+ },
+ {
+  "input": {
+   "name": "cutout-fill-200x300",
+   "file": "../image_process/photos/cutout-rose-600.png",
+   "fit": "fill",
+   "width": 200,
+   "height": 300
+  },
+  "output": {
+   "width": 200,
+   "height": 300,
+   "channels": 4,
+   "expected": "expected/cutout-fill-200x300.webp"
+  }
+ },
+ {
+  "input": {
+   "name": "cutout-box-120x160",
+   "file": "../image_process/photos/cutout-rose-600.png",
+   "fit": "fill",
+   "width": 120,
+   "height": 160,
+   "box": [
+    150,
+    100,
+    300,
+    400
+   ]
+  },
+  "output": {
+   "width": 120,
+   "height": 160,
+   "channels": 4,
+   "expected": "expected/cutout-box-120x160.webp"
+  }
+ },
+ {
+  "input": {
+   "name": "cutout-nearest-150",
+   "file": "../image_process/photos/cutout-rose-600.png",
+   "fit": "inside",
+   "width": 150,
+   "height": 150,
+   "kernel": "nearest"
+  },
+  "output": {
+   "width": 150,
+   "height": 150,
+   "channels": 4,
+   "expected": "expected/cutout-nearest-150.webp"
+  }
+ },
+ {
+  "input": {
+   "name": "cutout-linear-150",
+   "file": "../image_process/photos/cutout-rose-600.png",
+   "fit": "inside",
+   "width": 150,
+   "height": 150,
+   "kernel": "linear"
+  },
+  "output": {
+   "width": 150,
+   "height": 150,
+   "channels": 4,
+   "expected": "expected/cutout-linear-150.webp"
+  }
+ },
+ {
+  "input": {
+   "name": "cutout-cubic-150",
+   "file": "../image_process/photos/cutout-rose-600.png",
+   "fit": "inside",
+   "width": 150,
+   "height": 150,
+   "kernel": "cubic"
+  },
+  "output": {
+   "width": 150,
+   "height": 150,
+   "channels": 4,
+   "expected": "expected/cutout-cubic-150.webp"
+  }
+ },
+ {
+  "input": {
+   "name": "cutout-mitchell-150",
+   "file": "../image_process/photos/cutout-rose-600.png",
+   "fit": "inside",
+   "width": 150,
+   "height": 150,
+   "kernel": "mitchell"
+  },
+  "output": {
+   "width": 150,
+   "height": 150,
+   "channels": 4,
+   "expected": "expected/cutout-mitchell-150.webp"
+  }
+ },
+ {
+  "input": {
+   "name": "cutout-lanczos3-150",
+   "file": "../image_process/photos/cutout-rose-600.png",
+   "fit": "inside",
+   "width": 150,
+   "height": 150,
+   "kernel": "lanczos3"
+  },
+  "output": {
+   "width": 150,
+   "height": 150,
+   "channels": 4,
+   "expected": "expected/cutout-lanczos3-150.webp"
+  }
+ },
+ {
+  "input": {
+   "name": "mask-fill-200x150",
+   "file": "files/mask-64.png",
+   "fit": "fill",
+   "width": 200,
+   "height": 150,
+   "grey": true
+  },
+  "output": {
+   "width": 200,
+   "height": 150,
+   "channels": 1,
+   "expected": "expected/mask-fill-200x150.webp"
+  }
+ },
+ {
+  "input": {
+   "name": "rgb-alpha-edge",
+   "file": "files/rgba.png",
+   "fit": "fill",
+   "width": 48,
+   "height": 48
+  },
+  "output": {
+   "width": 48,
+   "height": 48,
+   "channels": 4,
+   "expected": "expected/rgb-alpha-edge.webp"
+  }
+ }
+]

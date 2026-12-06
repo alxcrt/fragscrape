@@ -1,0 +1,180 @@
+[package]
+name = "fragscrape"
+version = "4.0.0"
+edition = "2024"
+rust-version = "1.100"
+description = "Fragrance API: search, match, details, prices and background-removed bottle images"
+license = "MIT"
+repository = "https://github.com/HurleySk/fragscrape"
+default-run = "fragscrape"
+publish = false
+
+[lib]
+name = "fragscrape"
+path = "src/lib.rs"
+
+[[bin]]
+name = "fragscrape"
+path = "src/main.rs"
+
+[dependencies]
+# Each group below belongs to one part of the code. Add a dependency to the group of the
+# part that needs it, and keep the groups apart.
+
+# -- runtime: one thread runs all the service's logic (see ARCHITECTURE.md) --
+tokio = { version = "1.54", features = ["rt", "time", "macros", "net", "process", "signal", "sync", "io-util", "fs"] }
+futures = "0.3"
+
+# -- storage --
+rusqlite = { version = "0.43", features = ["bundled"] }
+
+# -- data and text --
+serde = { version = "1", features = ["derive"] }
+# float_roundtrip: a stored number reads back to the last bit, as JSON.parse reads it
+serde_json = { version = "1", features = ["preserve_order", "float_roundtrip"] }
+indexmap = { version = "2", features = ["serde"] }
+ryu-js = "1"
+regex = "1"
+unicode-normalization = "0.1"
+icu_collator = "2"
+percent-encoding = "2"
+url = "2"
+dotenvy = "0.15"
+
+# -- requests to the web (src/net.rs, src/catalog/upstream.rs) --
+reqwest = { version = "0.13", default-features = false, features = ["rustls", "http2", "gzip", "brotli", "deflate", "zstd"] }
+# The word that marks curl's own last line (upstream.rs)
+getrandom = "0.4"
+
+# -- the web price search (src/catalog/web_*.rs) --
+# A shop's registrable domain by the public suffix list. This release carries the list of
+# tldts 7.6.4, which the TypeScript asked and which named the shops of the offers stored:
+# rule for rule the same (tools/golden/web_discovery.cjs proves the answers equal)
+psl = "=2.1.268"
+# The character set a shop's page says it is in, read as the encoding standard has it
+# (what Node's TextDecoder followed)
+encoding_rs = "0.8"
+
+# -- reading HTML (src/html.rs, src/scrapers) --
+html5ever = "0.40"
+# (the start-tag scanner also uses memchr, listed with the images below)
+
+# -- images (src/pixels, src/catalog/glass_seal.rs, image_process.rs, ...) --
+# PNG decoding, EXIF orientation
+image = { version = "0.25", default-features = false, features = ["png"] }
+# GIF: the heads of its frames and the pixels of the first (src/pixels/decode.rs)
+gif = "0.14"
+# Resampling, with SIMD
+fast_image_resize = "6"
+# libwebp 1.6, the version sharp links: the same pictures at the same settings give the same file
+webpx = { version = "0.4", default-features = false, features = ["std", "decode", "encode", "icc"] }
+libwebp-sys = { version = "0.14", features = ["sse41"] }
+# AV1: libavif with libaom, the encoder sharp uses, both built from source and linked
+# statically (the build needs cmake and nasm). Held at 0.14 (libavif 1.0.4, libaom 3.11):
+# it encodes a still picture as sharp's libheif does (`tune=ssim`), so the files are sharp's
+# to a per cent. From 0.15 (libavif 1.4) a still is tuned `iq`, which the crate's safe API
+# cannot change, and the same quality takes 10 to 60% more bytes.
+# libaom 3.11 is slow on pictures that are grain all over (2.5 times sharp's time, which has
+# 3.13). A newer libaom built beforehand can be linked instead of the one built here: set
+# LIB_AOM_STATIC_LIB_PATH, LIB_AOM_INCLUDE_PATH and LIB_AOM_PKG_CONFIG_PATH (libaom-sys reads
+# them). With 3.15.3 such pictures take half sharp's time, in the same bytes
+libavif = { version = "=0.14.0", default-features = false, features = ["codec-aom"] }
+# mozjpeg, the library sharp writes and reads JPEG with, built from source (needs nasm):
+# the same pixels at the same settings give the same scans, a decoded file the same pixels
+mozjpeg = "0.10"
+png = "0.18"
+# zlib-rs deflates as quickly as the zlib-ng sharp links (PNG at level 6: twice as fast as
+# the default backend). The feature is switched on for every user of flate2 in the build
+flate2 = { version = "1", features = ["zlib-rs"] }
+memchr = "2"
+# Embedded colour profiles to sRGB
+moxcms = "0.8"
+# ONNX Runtime 1.31 for the background model (src/catalog/image_ai.rs). The build downloads
+# pyke's static library (checked against its hash) and links it in: no shared library to ship
+ort = { version = "=2.0.0-rc.15", default-features = false, features = ["std", "download-binaries", "tls-rustls", "api-31"] }
+# The image worker lowers its own priority (src/catalog/image_worker.rs)
+rustix = { version = "1", features = ["process"] }
+
+# -- the HTTP server (src/http, src/api) --
+hyper = { version = "1", features = ["server", "http1"] }
+hyper-util = { version = "0.1", features = ["tokio"] }
+http-body-util = "0.1"
+http = "1"
+bytes = "1"
+sha2 = "0.11"
+subtle = "2"
+httpdate = "1"
+
+[dev-dependencies]
+fancy-regex = "0.21"
+tokio = { version = "1.54", features = ["test-util"] }
+tempfile = "3"
+proptest = "1"
+criterion = { version = "0.8", default-features = false }
+
+# Timings (cargo bench --bench <name>); each has a counterpart in tools/bench/ that times
+# the TypeScript on the same inputs
+[[bench]]
+name = "text"
+harness = false
+
+[[bench]]
+name = "html"
+harness = false
+
+[[bench]]
+name = "pixels"
+harness = false
+
+[[bench]]
+name = "http"
+harness = false
+
+[[bench]]
+name = "sources"
+harness = false
+
+[[bench]]
+name = "prices"
+harness = false
+
+[[bench]]
+name = "search_stats"
+harness = false
+
+[[bench]]
+name = "service_prices"
+harness = false
+
+[[bench]]
+name = "web"
+harness = false
+
+[[bench]]
+name = "service_search"
+harness = false
+
+[lints.rust]
+unsafe_code = "forbid"
+unused_must_use = "deny"
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }
+module_inception = "allow"
+too_many_arguments = "allow"
+type_complexity = "allow"
+
+# Tests run image codecs and resizers: dependencies are optimised even in debug builds
+[profile.dev]
+opt-level = 1
+debug = "line-tables-only"
+
+[profile.dev.package."*"]
+opt-level = 3
+debug = false
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+strip = "debuginfo"

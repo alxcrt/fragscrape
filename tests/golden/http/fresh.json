@@ -1,0 +1,1514 @@
+[
+ {
+  "input": {
+   "method": "GET",
+   "status": 200,
+   "headers": {},
+   "etag": "\"12-final-small-1795830000\""
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "method": "GET",
+   "status": 200,
+   "headers": {},
+   "etag": "W/\"12-final-small-1795830000\""
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "method": "GET",
+   "status": 200,
+   "headers": {},
+   "etag": null
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "method": "GET",
+   "status": 200,
+   "headers": {
+    "if-none-match": "\"12-final-small-1795830000\""
+   },
+   "etag": "\"12-final-small-1795830000\""
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "method": "GET",
+   "status": 200,
+   "headers": {
+    "if-none-match": "\"12-final-small-1795830000\""
+   },
+   "etag": "W/\"12-final-small-1795830000\""
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "method": "GET",
+   "status": 200,
+   "headers": {
+    "if-none-match": "\"12-final-small-1795830000\""
+   },
+   "etag": null
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "method": "GET",
+   "status": 200,
+   "headers": {
+    "if-none-match": "W/\"12-final-small-1795830000\""
+   },
+   "etag": "\"12-final-small-1795830000\""
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "method": "GET",
+   "status": 200,
+   "headers": {
+    "if-none-match": "W/\"12-final-small-1795830000\""
+   },
+   "etag": "W/\"12-final-small-1795830000\""
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "method": "GET",
+   "status": 200,
+   "headers": {
+    "if-none-match": "W/\"12-final-small-1795830000\""
+   },
+   "etag": null
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "method": "GET",
+   "status": 200,
+   "headers": {
+    "if-none-match": "\"other\""
+   },
+   "etag": "\"12-final-small-1795830000\""
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "method": "GET",
+   "status": 200,
+   "headers": {
+    "if-none-match": "\"other\""
+   },
+   "etag": "W/\"12-final-small-1795830000\""
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "method": "GET",
+   "status": 200,
+   "headers": {
+    "if-none-match": "\"other\""
+   },
+   "etag": null
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "method": "GET",
+   "status": 200,
+   "headers": {
+    "if-none-match": "\"other\", \"12-final-small-1795830000\""
+   },
+   "etag": "\"12-final-small-1795830000\""
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "method": "GET",
+   "status": 200,
+   "headers": {
+    "if-none-match": "\"other\", \"12-final-small-1795830000\""
+   },
+   "etag": "W/\"12-final-small-1795830000\""
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "method": "GET",
+   "status": 200,
+   "headers": {
+    "if-none-match": "\"other\", \"12-final-small-1795830000\""
+   },
+   "etag": null
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "method": "GET",
+   "status": 200,
+   "headers": {
+    "if-none-match": "\"other\" ,\"12-final-small-1795830000\" , \"more\""
+   },
+   "etag": "\"12-final-small-1795830000\""
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "method": "GET",
+   "status": 200,
+   "headers": {
+    "if-none-match": "\"other\" ,\"12-final-small-1795830000\" , \"more\""
+   },
+   "etag": "W/\"12-final-small-1795830000\""
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "method": "GET",
+   "status": 200,
+   "headers": {
+    "if-none-match": "\"other\" ,\"12-final-small-1795830000\" , \"more\""
+   },
+   "etag": null
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "method": "GET",
+   "status": 200,
+   "headers": {
+    "if-none-match": "*"
+   },
+   "etag": "\"12-final-small-1795830000\""
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "method": "GET",
+   "status": 200,
+   "headers": {
+    "if-none-match": "*"
+   },
+   "etag": "W/\"12-final-small-1795830000\""
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "method": "GET",
+   "status": 200,
+   "headers": {
+    "if-none-match": "*"
+   },
+   "etag": null
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "method": "GET",
+   "status": 200,
+   "headers": {
+    "if-none-match": "\"12-final-small-1795830000\"",
+    "cache-control": "no-cache"
+   },
+   "etag": "\"12-final-small-1795830000\""
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "method": "GET",
+   "status": 200,
+   "headers": {
+    "if-none-match": "\"12-final-small-1795830000\"",
+    "cache-control": "no-cache"
+   },
+   "etag": "W/\"12-final-small-1795830000\""
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "method": "GET",
+   "status": 200,
+   "headers": {
+    "if-none-match": "\"12-final-small-1795830000\"",
+    "cache-control": "no-cache"
+   },
+   "etag": null
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "method": "GET",
+   "status": 200,
+   "headers": {
+    "if-none-match": "\"12-final-small-1795830000\"",
+    "cache-control": "max-age=0"
+   },
+   "etag": "\"12-final-small-1795830000\""
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "method": "GET",
+   "status": 200,
+   "headers": {
+    "if-none-match": "\"12-final-small-1795830000\"",
+    "cache-control": "max-age=0"
+   },
+   "etag": "W/\"12-final-small-1795830000\""
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "method": "GET",
+   "status": 200,
+   "headers": {
+    "if-none-match": "\"12-final-small-1795830000\"",
+    "cache-control": "max-age=0"
+   },
+   "etag": null
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "method": "GET",
+   "status": 200,
+   "headers": {
+    "if-none-match": "\"12-final-small-1795830000\"",
+    "cache-control": "max-age=0, no-cache"
+   },
+   "etag": "\"12-final-small-1795830000\""
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "method": "GET",
+   "status": 200,
+   "headers": {
+    "if-none-match": "\"12-final-small-1795830000\"",
+    "cache-control": "max-age=0, no-cache"
+   },
+   "etag": "W/\"12-final-small-1795830000\""
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "method": "GET",
+   "status": 200,
+   "headers": {
+    "if-none-match": "\"12-final-small-1795830000\"",
+    "cache-control": "max-age=0, no-cache"
+   },
+   "etag": null
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "method": "GET",
+   "status": 200,
+   "headers": {
+    "if-none-match": "\"12-final-small-1795830000\"",
+    "cache-control": "no-cache=x"
+   },
+   "etag": "\"12-final-small-1795830000\""
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "method": "GET",
+   "status": 200,
+   "headers": {
+    "if-none-match": "\"12-final-small-1795830000\"",
+    "cache-control": "no-cache=x"
+   },
+   "etag": "W/\"12-final-small-1795830000\""
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "method": "GET",
+   "status": 200,
+   "headers": {
+    "if-none-match": "\"12-final-small-1795830000\"",
+    "cache-control": "no-cache=x"
+   },
+   "etag": null
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "method": "GET",
+   "status": 200,
+   "headers": {
+    "if-none-match": "12-final-small-1795830000"
+   },
+   "etag": "\"12-final-small-1795830000\""
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "method": "GET",
+   "status": 200,
+   "headers": {
+    "if-none-match": "12-final-small-1795830000"
+   },
+   "etag": "W/\"12-final-small-1795830000\""
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "method": "GET",
+   "status": 200,
+   "headers": {
+    "if-none-match": "12-final-small-1795830000"
+   },
+   "etag": null
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "method": "GET",
+   "status": 200,
+   "headers": {
+    "if-none-match": ""
+   },
+   "etag": "\"12-final-small-1795830000\""
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "method": "GET",
+   "status": 200,
+   "headers": {
+    "if-none-match": ""
+   },
+   "etag": "W/\"12-final-small-1795830000\""
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "method": "GET",
+   "status": 200,
+   "headers": {
+    "if-none-match": ""
+   },
+   "etag": null
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "method": "GET",
+   "status": 200,
+   "headers": {
+    "if-none-match": "\"12-final-small-1795830000\","
+   },
+   "etag": "\"12-final-small-1795830000\""
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "method": "GET",
+   "status": 200,
+   "headers": {
+    "if-none-match": "\"12-final-small-1795830000\","
+   },
+   "etag": "W/\"12-final-small-1795830000\""
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "method": "GET",
+   "status": 200,
+   "headers": {
+    "if-none-match": "\"12-final-small-1795830000\","
+   },
+   "etag": null
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "method": "GET",
+   "status": 200,
+   "headers": {
+    "if-none-match": "W/\"other\", W/\"12-final-small-1795830000\""
+   },
+   "etag": "\"12-final-small-1795830000\""
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "method": "GET",
+   "status": 200,
+   "headers": {
+    "if-none-match": "W/\"other\", W/\"12-final-small-1795830000\""
+   },
+   "etag": "W/\"12-final-small-1795830000\""
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "method": "GET",
+   "status": 200,
+   "headers": {
+    "if-none-match": "W/\"other\", W/\"12-final-small-1795830000\""
+   },
+   "etag": null
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "method": "GET",
+   "status": 200,
+   "headers": {
+    "if-none-match": "\"12-FINAL-SMALL-1795830000\""
+   },
+   "etag": "\"12-final-small-1795830000\""
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "method": "GET",
+   "status": 200,
+   "headers": {
+    "if-none-match": "\"12-FINAL-SMALL-1795830000\""
+   },
+   "etag": "W/\"12-final-small-1795830000\""
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "method": "GET",
+   "status": 200,
+   "headers": {
+    "if-none-match": "\"12-FINAL-SMALL-1795830000\""
+   },
+   "etag": null
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "method": "GET",
+   "status": 200,
+   "headers": {
+    "cache-control": "no-cache"
+   },
+   "etag": "\"12-final-small-1795830000\""
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "method": "GET",
+   "status": 200,
+   "headers": {
+    "cache-control": "no-cache"
+   },
+   "etag": "W/\"12-final-small-1795830000\""
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "method": "GET",
+   "status": 200,
+   "headers": {
+    "cache-control": "no-cache"
+   },
+   "etag": null
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "method": "GET",
+   "status": 404,
+   "headers": {},
+   "etag": "\"12-final-small-1795830000\""
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "method": "GET",
+   "status": 404,
+   "headers": {
+    "if-none-match": "\"12-final-small-1795830000\""
+   },
+   "etag": "\"12-final-small-1795830000\""
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "method": "GET",
+   "status": 404,
+   "headers": {
+    "if-none-match": "W/\"12-final-small-1795830000\""
+   },
+   "etag": "\"12-final-small-1795830000\""
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "method": "GET",
+   "status": 404,
+   "headers": {
+    "if-none-match": "\"other\""
+   },
+   "etag": "\"12-final-small-1795830000\""
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "method": "GET",
+   "status": 404,
+   "headers": {
+    "if-none-match": "\"other\", \"12-final-small-1795830000\""
+   },
+   "etag": "\"12-final-small-1795830000\""
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "method": "GET",
+   "status": 404,
+   "headers": {
+    "if-none-match": "\"other\" ,\"12-final-small-1795830000\" , \"more\""
+   },
+   "etag": "\"12-final-small-1795830000\""
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "method": "GET",
+   "status": 404,
+   "headers": {
+    "if-none-match": "*"
+   },
+   "etag": "\"12-final-small-1795830000\""
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "method": "GET",
+   "status": 404,
+   "headers": {
+    "if-none-match": "\"12-final-small-1795830000\"",
+    "cache-control": "no-cache"
+   },
+   "etag": "\"12-final-small-1795830000\""
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "method": "GET",
+   "status": 404,
+   "headers": {
+    "if-none-match": "\"12-final-small-1795830000\"",
+    "cache-control": "max-age=0"
+   },
+   "etag": "\"12-final-small-1795830000\""
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "method": "GET",
+   "status": 404,
+   "headers": {
+    "if-none-match": "\"12-final-small-1795830000\"",
+    "cache-control": "max-age=0, no-cache"
+   },
+   "etag": "\"12-final-small-1795830000\""
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "method": "GET",
+   "status": 404,
+   "headers": {
+    "if-none-match": "\"12-final-small-1795830000\"",
+    "cache-control": "no-cache=x"
+   },
+   "etag": "\"12-final-small-1795830000\""
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "method": "GET",
+   "status": 404,
+   "headers": {
+    "if-none-match": "12-final-small-1795830000"
+   },
+   "etag": "\"12-final-small-1795830000\""
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "method": "GET",
+   "status": 404,
+   "headers": {
+    "if-none-match": ""
+   },
+   "etag": "\"12-final-small-1795830000\""
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "method": "GET",
+   "status": 404,
+   "headers": {
+    "if-none-match": "\"12-final-small-1795830000\","
+   },
+   "etag": "\"12-final-small-1795830000\""
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "method": "GET",
+   "status": 404,
+   "headers": {
+    "if-none-match": "W/\"other\", W/\"12-final-small-1795830000\""
+   },
+   "etag": "\"12-final-small-1795830000\""
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "method": "GET",
+   "status": 404,
+   "headers": {
+    "if-none-match": "\"12-FINAL-SMALL-1795830000\""
+   },
+   "etag": "\"12-final-small-1795830000\""
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "method": "GET",
+   "status": 404,
+   "headers": {
+    "cache-control": "no-cache"
+   },
+   "etag": "\"12-final-small-1795830000\""
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "method": "HEAD",
+   "status": 200,
+   "headers": {},
+   "etag": "\"12-final-small-1795830000\""
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "method": "HEAD",
+   "status": 200,
+   "headers": {
+    "if-none-match": "\"12-final-small-1795830000\""
+   },
+   "etag": "\"12-final-small-1795830000\""
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "method": "HEAD",
+   "status": 200,
+   "headers": {
+    "if-none-match": "W/\"12-final-small-1795830000\""
+   },
+   "etag": "\"12-final-small-1795830000\""
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "method": "HEAD",
+   "status": 200,
+   "headers": {
+    "if-none-match": "\"other\""
+   },
+   "etag": "\"12-final-small-1795830000\""
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "method": "HEAD",
+   "status": 200,
+   "headers": {
+    "if-none-match": "\"other\", \"12-final-small-1795830000\""
+   },
+   "etag": "\"12-final-small-1795830000\""
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "method": "HEAD",
+   "status": 200,
+   "headers": {
+    "if-none-match": "\"other\" ,\"12-final-small-1795830000\" , \"more\""
+   },
+   "etag": "\"12-final-small-1795830000\""
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "method": "HEAD",
+   "status": 200,
+   "headers": {
+    "if-none-match": "*"
+   },
+   "etag": "\"12-final-small-1795830000\""
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "method": "HEAD",
+   "status": 200,
+   "headers": {
+    "if-none-match": "\"12-final-small-1795830000\"",
+    "cache-control": "no-cache"
+   },
+   "etag": "\"12-final-small-1795830000\""
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "method": "HEAD",
+   "status": 200,
+   "headers": {
+    "if-none-match": "\"12-final-small-1795830000\"",
+    "cache-control": "max-age=0"
+   },
+   "etag": "\"12-final-small-1795830000\""
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "method": "HEAD",
+   "status": 200,
+   "headers": {
+    "if-none-match": "\"12-final-small-1795830000\"",
+    "cache-control": "max-age=0, no-cache"
+   },
+   "etag": "\"12-final-small-1795830000\""
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "method": "HEAD",
+   "status": 200,
+   "headers": {
+    "if-none-match": "\"12-final-small-1795830000\"",
+    "cache-control": "no-cache=x"
+   },
+   "etag": "\"12-final-small-1795830000\""
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "method": "HEAD",
+   "status": 200,
+   "headers": {
+    "if-none-match": "12-final-small-1795830000"
+   },
+   "etag": "\"12-final-small-1795830000\""
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "method": "HEAD",
+   "status": 200,
+   "headers": {
+    "if-none-match": ""
+   },
+   "etag": "\"12-final-small-1795830000\""
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "method": "HEAD",
+   "status": 200,
+   "headers": {
+    "if-none-match": "\"12-final-small-1795830000\","
+   },
+   "etag": "\"12-final-small-1795830000\""
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "method": "HEAD",
+   "status": 200,
+   "headers": {
+    "if-none-match": "W/\"other\", W/\"12-final-small-1795830000\""
+   },
+   "etag": "\"12-final-small-1795830000\""
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "method": "HEAD",
+   "status": 200,
+   "headers": {
+    "if-none-match": "\"12-FINAL-SMALL-1795830000\""
+   },
+   "etag": "\"12-final-small-1795830000\""
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "method": "HEAD",
+   "status": 200,
+   "headers": {
+    "cache-control": "no-cache"
+   },
+   "etag": "\"12-final-small-1795830000\""
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "method": "HEAD",
+   "status": 404,
+   "headers": {},
+   "etag": "\"12-final-small-1795830000\""
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "method": "HEAD",
+   "status": 404,
+   "headers": {
+    "if-none-match": "\"12-final-small-1795830000\""
+   },
+   "etag": "\"12-final-small-1795830000\""
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "method": "HEAD",
+   "status": 404,
+   "headers": {
+    "if-none-match": "W/\"12-final-small-1795830000\""
+   },
+   "etag": "\"12-final-small-1795830000\""
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "method": "HEAD",
+   "status": 404,
+   "headers": {
+    "if-none-match": "\"other\""
+   },
+   "etag": "\"12-final-small-1795830000\""
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "method": "HEAD",
+   "status": 404,
+   "headers": {
+    "if-none-match": "\"other\", \"12-final-small-1795830000\""
+   },
+   "etag": "\"12-final-small-1795830000\""
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "method": "HEAD",
+   "status": 404,
+   "headers": {
+    "if-none-match": "\"other\" ,\"12-final-small-1795830000\" , \"more\""
+   },
+   "etag": "\"12-final-small-1795830000\""
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "method": "HEAD",
+   "status": 404,
+   "headers": {
+    "if-none-match": "*"
+   },
+   "etag": "\"12-final-small-1795830000\""
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "method": "HEAD",
+   "status": 404,
+   "headers": {
+    "if-none-match": "\"12-final-small-1795830000\"",
+    "cache-control": "no-cache"
+   },
+   "etag": "\"12-final-small-1795830000\""
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "method": "HEAD",
+   "status": 404,
+   "headers": {
+    "if-none-match": "\"12-final-small-1795830000\"",
+    "cache-control": "max-age=0"
+   },
+   "etag": "\"12-final-small-1795830000\""
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "method": "HEAD",
+   "status": 404,
+   "headers": {
+    "if-none-match": "\"12-final-small-1795830000\"",
+    "cache-control": "max-age=0, no-cache"
+   },
+   "etag": "\"12-final-small-1795830000\""
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "method": "HEAD",
+   "status": 404,
+   "headers": {
+    "if-none-match": "\"12-final-small-1795830000\"",
+    "cache-control": "no-cache=x"
+   },
+   "etag": "\"12-final-small-1795830000\""
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "method": "HEAD",
+   "status": 404,
+   "headers": {
+    "if-none-match": "12-final-small-1795830000"
+   },
+   "etag": "\"12-final-small-1795830000\""
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "method": "HEAD",
+   "status": 404,
+   "headers": {
+    "if-none-match": ""
+   },
+   "etag": "\"12-final-small-1795830000\""
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "method": "HEAD",
+   "status": 404,
+   "headers": {
+    "if-none-match": "\"12-final-small-1795830000\","
+   },
+   "etag": "\"12-final-small-1795830000\""
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "method": "HEAD",
+   "status": 404,
+   "headers": {
+    "if-none-match": "W/\"other\", W/\"12-final-small-1795830000\""
+   },
+   "etag": "\"12-final-small-1795830000\""
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "method": "HEAD",
+   "status": 404,
+   "headers": {
+    "if-none-match": "\"12-FINAL-SMALL-1795830000\""
+   },
+   "etag": "\"12-final-small-1795830000\""
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "method": "HEAD",
+   "status": 404,
+   "headers": {
+    "cache-control": "no-cache"
+   },
+   "etag": "\"12-final-small-1795830000\""
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "method": "POST",
+   "status": 200,
+   "headers": {},
+   "etag": "\"12-final-small-1795830000\""
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "method": "POST",
+   "status": 200,
+   "headers": {
+    "if-none-match": "\"12-final-small-1795830000\""
+   },
+   "etag": "\"12-final-small-1795830000\""
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "method": "POST",
+   "status": 200,
+   "headers": {
+    "if-none-match": "W/\"12-final-small-1795830000\""
+   },
+   "etag": "\"12-final-small-1795830000\""
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "method": "POST",
+   "status": 200,
+   "headers": {
+    "if-none-match": "\"other\""
+   },
+   "etag": "\"12-final-small-1795830000\""
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "method": "POST",
+   "status": 200,
+   "headers": {
+    "if-none-match": "\"other\", \"12-final-small-1795830000\""
+   },
+   "etag": "\"12-final-small-1795830000\""
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "method": "POST",
+   "status": 200,
+   "headers": {
+    "if-none-match": "\"other\" ,\"12-final-small-1795830000\" , \"more\""
+   },
+   "etag": "\"12-final-small-1795830000\""
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "method": "POST",
+   "status": 200,
+   "headers": {
+    "if-none-match": "*"
+   },
+   "etag": "\"12-final-small-1795830000\""
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "method": "POST",
+   "status": 200,
+   "headers": {
+    "if-none-match": "\"12-final-small-1795830000\"",
+    "cache-control": "no-cache"
+   },
+   "etag": "\"12-final-small-1795830000\""
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "method": "POST",
+   "status": 200,
+   "headers": {
+    "if-none-match": "\"12-final-small-1795830000\"",
+    "cache-control": "max-age=0"
+   },
+   "etag": "\"12-final-small-1795830000\""
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "method": "POST",
+   "status": 200,
+   "headers": {
+    "if-none-match": "\"12-final-small-1795830000\"",
+    "cache-control": "max-age=0, no-cache"
+   },
+   "etag": "\"12-final-small-1795830000\""
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "method": "POST",
+   "status": 200,
+   "headers": {
+    "if-none-match": "\"12-final-small-1795830000\"",
+    "cache-control": "no-cache=x"
+   },
+   "etag": "\"12-final-small-1795830000\""
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "method": "POST",
+   "status": 200,
+   "headers": {
+    "if-none-match": "12-final-small-1795830000"
+   },
+   "etag": "\"12-final-small-1795830000\""
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "method": "POST",
+   "status": 200,
+   "headers": {
+    "if-none-match": ""
+   },
+   "etag": "\"12-final-small-1795830000\""
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "method": "POST",
+   "status": 200,
+   "headers": {
+    "if-none-match": "\"12-final-small-1795830000\","
+   },
+   "etag": "\"12-final-small-1795830000\""
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "method": "POST",
+   "status": 200,
+   "headers": {
+    "if-none-match": "W/\"other\", W/\"12-final-small-1795830000\""
+   },
+   "etag": "\"12-final-small-1795830000\""
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "method": "POST",
+   "status": 200,
+   "headers": {
+    "if-none-match": "\"12-FINAL-SMALL-1795830000\""
+   },
+   "etag": "\"12-final-small-1795830000\""
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "method": "POST",
+   "status": 200,
+   "headers": {
+    "cache-control": "no-cache"
+   },
+   "etag": "\"12-final-small-1795830000\""
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "method": "POST",
+   "status": 404,
+   "headers": {},
+   "etag": "\"12-final-small-1795830000\""
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "method": "POST",
+   "status": 404,
+   "headers": {
+    "if-none-match": "\"12-final-small-1795830000\""
+   },
+   "etag": "\"12-final-small-1795830000\""
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "method": "POST",
+   "status": 404,
+   "headers": {
+    "if-none-match": "W/\"12-final-small-1795830000\""
+   },
+   "etag": "\"12-final-small-1795830000\""
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "method": "POST",
+   "status": 404,
+   "headers": {
+    "if-none-match": "\"other\""
+   },
+   "etag": "\"12-final-small-1795830000\""
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "method": "POST",
+   "status": 404,
+   "headers": {
+    "if-none-match": "\"other\", \"12-final-small-1795830000\""
+   },
+   "etag": "\"12-final-small-1795830000\""
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "method": "POST",
+   "status": 404,
+   "headers": {
+    "if-none-match": "\"other\" ,\"12-final-small-1795830000\" , \"more\""
+   },
+   "etag": "\"12-final-small-1795830000\""
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "method": "POST",
+   "status": 404,
+   "headers": {
+    "if-none-match": "*"
+   },
+   "etag": "\"12-final-small-1795830000\""
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "method": "POST",
+   "status": 404,
+   "headers": {
+    "if-none-match": "\"12-final-small-1795830000\"",
+    "cache-control": "no-cache"
+   },
+   "etag": "\"12-final-small-1795830000\""
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "method": "POST",
+   "status": 404,
+   "headers": {
+    "if-none-match": "\"12-final-small-1795830000\"",
+    "cache-control": "max-age=0"
+   },
+   "etag": "\"12-final-small-1795830000\""
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "method": "POST",
+   "status": 404,
+   "headers": {
+    "if-none-match": "\"12-final-small-1795830000\"",
+    "cache-control": "max-age=0, no-cache"
+   },
+   "etag": "\"12-final-small-1795830000\""
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "method": "POST",
+   "status": 404,
+   "headers": {
+    "if-none-match": "\"12-final-small-1795830000\"",
+    "cache-control": "no-cache=x"
+   },
+   "etag": "\"12-final-small-1795830000\""
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "method": "POST",
+   "status": 404,
+   "headers": {
+    "if-none-match": "12-final-small-1795830000"
+   },
+   "etag": "\"12-final-small-1795830000\""
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "method": "POST",
+   "status": 404,
+   "headers": {
+    "if-none-match": ""
+   },
+   "etag": "\"12-final-small-1795830000\""
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "method": "POST",
+   "status": 404,
+   "headers": {
+    "if-none-match": "\"12-final-small-1795830000\","
+   },
+   "etag": "\"12-final-small-1795830000\""
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "method": "POST",
+   "status": 404,
+   "headers": {
+    "if-none-match": "W/\"other\", W/\"12-final-small-1795830000\""
+   },
+   "etag": "\"12-final-small-1795830000\""
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "method": "POST",
+   "status": 404,
+   "headers": {
+    "if-none-match": "\"12-FINAL-SMALL-1795830000\""
+   },
+   "etag": "\"12-final-small-1795830000\""
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "method": "POST",
+   "status": 404,
+   "headers": {
+    "cache-control": "no-cache"
+   },
+   "etag": "\"12-final-small-1795830000\""
+  },
+  "output": false
+ }
+]

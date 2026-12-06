@@ -1,0 +1,6146 @@
+[
+ {
+  "input": "https://www.parfumo.com/Perfumes/Dior/Sauvage_Eau_de_Parfum_2018",
+  "output": {
+   "brand": "Dior",
+   "name": "Sauvage",
+   "year": 2018
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/Dior/Sauvage",
+  "output": {
+   "brand": "Dior",
+   "name": "Sauvage",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/Dior",
+  "output": null
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/Dior/",
+  "output": {
+   "brand": "Dior",
+   "name": "",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes//Sauvage",
+  "output": {
+   "brand": "",
+   "name": "Sauvage",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes//",
+  "output": {
+   "brand": "",
+   "name": "",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes",
+  "output": null
+ },
+ {
+  "input": "https://www.parfumo.com",
+  "output": null
+ },
+ {
+  "input": "",
+  "output": null
+ },
+ {
+  "input": "x",
+  "output": null
+ },
+ {
+  "input": "/",
+  "output": null
+ },
+ {
+  "input": "/////",
+  "output": {
+   "brand": "",
+   "name": "",
+   "year": null
+  }
+ },
+ {
+  "input": "//////",
+  "output": {
+   "brand": "",
+   "name": "",
+   "year": null
+  }
+ },
+ {
+  "input": "a/b/c/d/e/f",
+  "output": {
+   "brand": "e",
+   "name": "F",
+   "year": null
+  }
+ },
+ {
+  "input": "a/b/c/d/e/f/g/h",
+  "output": {
+   "brand": "e",
+   "name": "F",
+   "year": null
+  }
+ },
+ {
+  "input": "a/b/c/d/e",
+  "output": null
+ },
+ {
+  "input": "Perfumes/Dior/Sauvage",
+  "output": null
+ },
+ {
+  "input": "/Perfumes/Dior/Sauvage",
+  "output": null
+ },
+ {
+  "input": "///Perfumes/Dior/Sauvage",
+  "output": {
+   "brand": "Dior",
+   "name": "Sauvage",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/Dior/Sauvage/prices",
+  "output": {
+   "brand": "Dior",
+   "name": "Sauvage",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/Dior/Sauvage?ref=x",
+  "output": {
+   "brand": "Dior",
+   "name": "Sauvage?ref=x",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/Dior/Sauvage_2015?ref=x",
+  "output": {
+   "brand": "Dior",
+   "name": "Sauvage 2015?ref=x",
+   "year": 2015
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/Dior/Sauvage#top",
+  "output": {
+   "brand": "Dior",
+   "name": "Sauvage#top",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/Dior_2015/Sauvage",
+  "output": {
+   "brand": "Dior 2015",
+   "name": "Sauvage",
+   "year": null
+  }
+ },
+ {
+  "input": "http://localhost:8080/Perfumes/A_B/C_D_2001",
+  "output": {
+   "brand": "A B",
+   "name": "C D",
+   "year": 2001
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/en/Perfumes/Dior/Sauvage",
+  "output": {
+   "brand": "Perfumes",
+   "name": "Dior",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/Dior/Sauvage_Eau_de_Parfum",
+  "output": {
+   "brand": "Dior",
+   "name": "Sauvage",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/Jean_Paul_Gaultier/Le_M%C3%A2le_Le_Parfum",
+  "output": {
+   "brand": "Jean Paul Gaultier",
+   "name": "Le Mâle Le Parfum",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/Tom_Ford/Oud_Wood_Eau_de_Parfum",
+  "output": {
+   "brand": "Tom Ford",
+   "name": "Oud Wood",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/L%27Artisan_Parfumeur/Th%C3%A9_pour_un_%C3%89t%C3%A9_1995",
+  "output": {
+   "brand": "L'Artisan Parfumeur",
+   "name": "Thé Pour Un Été",
+   "year": 1995
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/%E6%97%A5%E6%9C%AC/%E9%A6%99%E6%B0%B4_2001",
+  "output": {
+   "brand": "日本",
+   "name": "香水",
+   "year": 2001
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/Dior/%F0%9F%8C%B8_2020",
+  "output": {
+   "brand": "Dior",
+   "name": "🌸",
+   "year": 2020
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/Dior/a%5Fb%20c%2Fd",
+  "output": {
+   "brand": "Dior",
+   "name": "A B C/d",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/Di%5For/x",
+  "output": {
+   "brand": "Di or",
+   "name": "X",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/Dior/a+b",
+  "output": {
+   "brand": "Dior",
+   "name": "A+b",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/Dior/%c3%a9t%C3%A9",
+  "output": {
+   "brand": "Dior",
+   "name": "Été",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/Dior/%00",
+  "output": {
+   "brand": "Dior",
+   "name": "\u0000",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/Dior/%7E%21%2A",
+  "output": {
+   "brand": "Dior",
+   "name": "~!*",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/Dior/L’Heure_Bleue",
+  "output": {
+   "brand": "Dior",
+   "name": "L’heure Bleue",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/Guerlain/Été 2015",
+  "output": {
+   "brand": "Guerlain",
+   "name": "Été",
+   "year": 2015
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/Dior/%E2%80%A8",
+  "output": {
+   "brand": "Dior",
+   "name": "",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/Dior/%EF%BB%BFName%EF%BB%BF",
+  "output": {
+   "brand": "Dior",
+   "name": "Name",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/Dior/%20Name%20",
+  "output": {
+   "brand": "Dior",
+   "name": "Name",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/Dior/100%_Love",
+  "error": "URI malformed"
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/Dior%/Love",
+  "error": "URI malformed"
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/Dior/%",
+  "error": "URI malformed"
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/Dior/%E6",
+  "error": "URI malformed"
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/Dior/%zz",
+  "error": "URI malformed"
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/Dior/%C3%28",
+  "error": "URI malformed"
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/Dior/%ED%A0%80",
+  "error": "URI malformed"
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/Dior/%F4%90%80%80",
+  "error": "URI malformed"
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/Dior/%C0%AF",
+  "error": "URI malformed"
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/Dior/%E6%97",
+  "error": "URI malformed"
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/Dior/%E6%97%",
+  "error": "URI malformed"
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/Dior/%4",
+  "error": "URI malformed"
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/Dior/%80",
+  "error": "URI malformed"
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/Dior/%FF",
+  "error": "URI malformed"
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/Dior/%F8%88%80%80%80",
+  "error": "URI malformed"
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/%/%",
+  "error": "URI malformed"
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/Dior/a%2",
+  "error": "URI malformed"
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/Dior/%E0%80%80",
+  "error": "URI malformed"
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/Dior/Sauvage/%",
+  "output": {
+   "brand": "Dior",
+   "name": "Sauvage",
+   "year": null
+  }
+ },
+ {
+  "input": "%/%/%/%/Dior/Sauvage",
+  "output": {
+   "brand": "Dior",
+   "name": "Sauvage",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/Dior%",
+  "output": null
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/Sauvage/Sauvage",
+  "output": {
+   "brand": "Sauvage",
+   "name": "Sauvage",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/Sauvage%C2%A0Eau/Sauvage%C2%A0Eau_de_Parfum",
+  "output": {
+   "brand": "Sauvage Eau",
+   "name": "Sauvage",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/Sauvage/Sauvage_Parfum",
+  "output": {
+   "brand": "Sauvage",
+   "name": "Sauvage",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/Sauvage%09Parfum/Sauvage%09Parfum",
+  "output": {
+   "brand": "Sauvage\tParfum",
+   "name": "Sauvage",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/Sauvage/Sauvage_The_Extrait",
+  "output": {
+   "brand": "Sauvage",
+   "name": "Sauvage The Extrait",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/Sauvage/Sauvage_%E2%84%99arfum",
+  "output": {
+   "brand": "Sauvage",
+   "name": "Sauvage ℙarfum",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/sauvage/sauvage_Extrait_de_Parfum",
+  "output": {
+   "brand": "sauvage",
+   "name": "Sauvage",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/sauvage/sauvage_Eau__de_Parfum",
+  "output": {
+   "brand": "sauvage",
+   "name": "Sauvage Eau  De Parfum",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/sauvage/sauvage_Extrait",
+  "output": {
+   "brand": "sauvage",
+   "name": "Sauvage",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/sauvage/sauvage_Parfums",
+  "output": {
+   "brand": "sauvage",
+   "name": "Sauvage Parfums",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/sauvage/sauvage_Extrait_de_Parfum_Extrait",
+  "output": {
+   "brand": "sauvage",
+   "name": "Sauvage Extrait De Parfum",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/SAUVAGE/SAUVAGE_Eau_de_Parfum",
+  "output": {
+   "brand": "SAUVAGE",
+   "name": "Sauvage",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/SAUVAGE%0AExtrait/SAUVAGE%0AExtrait_de_Parfum",
+  "output": {
+   "brand": "SAUVAGE\nExtrait",
+   "name": "Sauvage",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/SAUVAGE/SAUVAGE_parfum",
+  "output": {
+   "brand": "SAUVAGE",
+   "name": "Sauvage",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/SAUVAGE%C2%A0Cologne/SAUVAGE%C2%A0Cologne",
+  "output": {
+   "brand": "SAUVAGE Cologne",
+   "name": "Sauvage",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/SAUVAGE/SAUVAGE_de_Parfum",
+  "output": {
+   "brand": "SAUVAGE",
+   "name": "Sauvage De Parfum",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/SAUVAGE/SAUVAGE_Eau_de_Toilette%C5%BF",
+  "output": {
+   "brand": "SAUVAGE",
+   "name": "Sauvage Eau De Toiletteſ",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/Bleu/Bleu_de_Chanel__Eau_de_Parfum",
+  "output": {
+   "brand": "Bleu",
+   "name": "Bleu De Chanel",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/Bleu/Bleu_de_Chanel_Eau_de_Parfum_",
+  "output": {
+   "brand": "Bleu",
+   "name": "Bleu De Chanel Eau De Parfum",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/Bleu/Bleu_de_ChanelParfum",
+  "output": {
+   "brand": "Bleu",
+   "name": "Bleu De Chanel",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/Bleu/Bleu_de_Chanel_Le_Parfum",
+  "output": {
+   "brand": "Bleu",
+   "name": "Bleu De Chanel Le Parfum",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/Bleu/Bleu_de_Chanel_Elixir",
+  "output": {
+   "brand": "Bleu",
+   "name": "Bleu De Chanel Elixir",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/L'Heure/L'Heure_Bleue_eau_de_parfum",
+  "output": {
+   "brand": "L'Heure",
+   "name": "L'heure Bleue",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/L'Heure/L'Heure_BleueEau_de_Parfum",
+  "output": {
+   "brand": "L'Heure",
+   "name": "L'heure Bleueeau De Parfum",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/L'Heure/L'Heure_Bleue_PARFUM",
+  "output": {
+   "brand": "L'Heure",
+   "name": "L'heure Bleue",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/L'Heure/L'Heure_Bleue%0AExtrait",
+  "output": {
+   "brand": "L'Heure",
+   "name": "L'heure Bleue",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/L'Heure/L'Heure_Bleue_Eau_de_Parfum_Parfum",
+  "output": {
+   "brand": "L'Heure",
+   "name": "L'heure Bleue Eau De Parfum",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/L'Heure/L'Heure_Bleue_eau_de_%E2%84%AAarfum",
+  "output": {
+   "brand": "L'Heure",
+   "name": "L'heure Bleue Eau De Karfum",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/N%C2%B05%09Eau/N%C2%B05%09Eau_de_Toilette",
+  "output": {
+   "brand": "N°5\tEau",
+   "name": "N°5",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/N%C2%B05/N%C2%B05_Eau_de_Parfum_Intense",
+  "output": {
+   "brand": "N°5",
+   "name": "N°5 Eau De Parfum Intense",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/N%C2%B05/N%C2%B05__Parfum",
+  "output": {
+   "brand": "N°5",
+   "name": "N°5",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/N%C2%B05/N%C2%B05_La_Cologne",
+  "output": {
+   "brand": "N°5",
+   "name": "N°5 La Cologne",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/N%C2%B05/N%C2%B05_Parfu%E1%B8%BF",
+  "output": {
+   "brand": "N°5",
+   "name": "N°5 Parfuḿ",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/No./No._5_EAU_DE_TOILETTE",
+  "output": {
+   "brand": "No.",
+   "name": "No. 5",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/No./No._5_Eau_de_Cologne",
+  "output": {
+   "brand": "No.",
+   "name": "No. 5 Eau De Cologne",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/No./No._5_Cologne",
+  "output": {
+   "brand": "No.",
+   "name": "No. 5",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/No./No._5_Parfum_",
+  "output": {
+   "brand": "No.",
+   "name": "No. 5 Parfum",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/No./No._5_Parfum_Eau_de_Parfum",
+  "output": {
+   "brand": "No.",
+   "name": "No. 5",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/1/1_Million",
+  "output": {
+   "brand": "1",
+   "name": "1 Million",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/1/1_Million%C2%A0Eau_de_Parfum",
+  "output": {
+   "brand": "1",
+   "name": "1 Million",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/1/1_Million_Parfum",
+  "output": {
+   "brand": "1",
+   "name": "1 Million",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/1/1_Million%09Parfum",
+  "output": {
+   "brand": "1",
+   "name": "1 Million",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/1/1_Million_The_Extrait",
+  "output": {
+   "brand": "1",
+   "name": "1 Million The Extrait",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/1/1_Million_%E2%84%99arfum",
+  "output": {
+   "brand": "1",
+   "name": "1 Million ℙarfum",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/212/212_VIP_Extrait_de_Parfum",
+  "output": {
+   "brand": "212",
+   "name": "212 Vip",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/212/212_VIP_Eau__de_Parfum",
+  "output": {
+   "brand": "212",
+   "name": "212 Vip Eau  De Parfum",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/212/212_VIP_Extrait",
+  "output": {
+   "brand": "212",
+   "name": "212 Vip",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/212/212_VIP_Parfums",
+  "output": {
+   "brand": "212",
+   "name": "212 Vip Parfums",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/212/212_VIP_Extrait_de_Parfum_Extrait",
+  "output": {
+   "brand": "212",
+   "name": "212 Vip Extrait De Parfum",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/CK/CK_One_Eau_de_Parfum",
+  "output": {
+   "brand": "CK",
+   "name": "Ck One",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/CK/CK_One%0AExtrait_de_Parfum",
+  "output": {
+   "brand": "CK",
+   "name": "Ck One",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/CK/CK_One_parfum",
+  "output": {
+   "brand": "CK",
+   "name": "Ck One",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/CK/CK_One%C2%A0Cologne",
+  "output": {
+   "brand": "CK",
+   "name": "Ck One",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/CK/CK_One_de_Parfum",
+  "output": {
+   "brand": "CK",
+   "name": "Ck One De Parfum",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/CK/CK_One_Eau_de_Toilette%C5%BF",
+  "output": {
+   "brand": "CK",
+   "name": "Ck One Eau De Toiletteſ",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/Terre/Terre_d'Herm%C3%A8s__Eau_de_Parfum",
+  "output": {
+   "brand": "Terre",
+   "name": "Terre D'hermès",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/Terre/Terre_d'Herm%C3%A8s_Eau_de_Parfum_",
+  "output": {
+   "brand": "Terre",
+   "name": "Terre D'hermès Eau De Parfum",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/Terre/Terre_d'Herm%C3%A8sParfum",
+  "output": {
+   "brand": "Terre",
+   "name": "Terre D'hermès",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/Terre/Terre_d'Herm%C3%A8s_Le_Parfum",
+  "output": {
+   "brand": "Terre",
+   "name": "Terre D'hermès Le Parfum",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/Terre/Terre_d'Herm%C3%A8s_Elixir",
+  "output": {
+   "brand": "Terre",
+   "name": "Terre D'hermès Elixir",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/%C3%A9lan/%C3%A9lan_vital_eau_de_parfum",
+  "output": {
+   "brand": "élan",
+   "name": "Élan Vital",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/%C3%A9lan/%C3%A9lan_vitalEau_de_Parfum",
+  "output": {
+   "brand": "élan",
+   "name": "Élan Vitaleau De Parfum",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/%C3%A9lan/%C3%A9lan_vital_PARFUM",
+  "output": {
+   "brand": "élan",
+   "name": "Élan Vital",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/%C3%A9lan/%C3%A9lan_vital%0AExtrait",
+  "output": {
+   "brand": "élan",
+   "name": "Élan Vital",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/%C3%A9lan/%C3%A9lan_vital_Eau_de_Parfum_Parfum",
+  "output": {
+   "brand": "élan",
+   "name": "Élan Vital Eau De Parfum",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/%C3%A9lan/%C3%A9lan_vital_eau_de_%E2%84%AAarfum",
+  "output": {
+   "brand": "élan",
+   "name": "Élan Vital Eau De Karfum",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/%C3%89LAN/%C3%89LAN_VITAL%09Eau_de_Toilette",
+  "output": {
+   "brand": "ÉLAN",
+   "name": "Élan Vital",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/%C3%89LAN/%C3%89LAN_VITAL_Eau_de_Parfum_Intense",
+  "output": {
+   "brand": "ÉLAN",
+   "name": "Élan Vital Eau De Parfum Intense",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/%C3%89LAN/%C3%89LAN_VITAL__Parfum",
+  "output": {
+   "brand": "ÉLAN",
+   "name": "Élan Vital",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/%C3%89LAN/%C3%89LAN_VITAL_La_Cologne",
+  "output": {
+   "brand": "ÉLAN",
+   "name": "Élan Vital La Cologne",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/%C3%89LAN/%C3%89LAN_VITAL_Parfu%E1%B8%BF",
+  "output": {
+   "brand": "ÉLAN",
+   "name": "Élan Vital Parfuḿ",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/Le/Le_M%C3%A2le_EAU_DE_TOILETTE",
+  "output": {
+   "brand": "Le",
+   "name": "Le Mâle",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/Le/Le_M%C3%A2le_Eau_de_Cologne",
+  "output": {
+   "brand": "Le",
+   "name": "Le Mâle Eau De Cologne",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/Le/Le_M%C3%A2le_Cologne",
+  "output": {
+   "brand": "Le",
+   "name": "Le Mâle Cologne",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/Le/Le_M%C3%A2le_Parfum_",
+  "output": {
+   "brand": "Le",
+   "name": "Le Mâle Parfum",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/Le/Le_M%C3%A2le_Parfum_Eau_de_Parfum",
+  "output": {
+   "brand": "Le",
+   "name": "Le Mâle Parfum",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/Le/Le_Male_Le",
+  "output": {
+   "brand": "Le",
+   "name": "Le Male Le",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/Le/Le_Male_Le%C2%A0Eau_de_Parfum",
+  "output": {
+   "brand": "Le",
+   "name": "Le Male Le",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/Le/Le_Male_Le_Parfum",
+  "output": {
+   "brand": "Le",
+   "name": "Le Male Le Parfum",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/Le/Le_Male_Le%09Parfum",
+  "output": {
+   "brand": "Le",
+   "name": "Le Male Le\tparfum",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/Le/Le_Male_Le_The_Extrait",
+  "output": {
+   "brand": "Le",
+   "name": "Le Male Le The Extrait",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/Le/Le_Male_Le_%E2%84%99arfum",
+  "output": {
+   "brand": "Le",
+   "name": "Le Male Le ℙarfum",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/La/La_Extrait_de_Parfum",
+  "output": {
+   "brand": "La",
+   "name": "La",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/La/La_Eau__de_Parfum",
+  "output": {
+   "brand": "La",
+   "name": "La Eau  De Parfum",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/La/La_Extrait",
+  "output": {
+   "brand": "La",
+   "name": "La Extrait",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/La/La_Parfums",
+  "output": {
+   "brand": "La",
+   "name": "La Parfums",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/La/La_Extrait_de_Parfum_Extrait",
+  "output": {
+   "brand": "La",
+   "name": "La Extrait De Parfum",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/The/The_Eau_de_Parfum",
+  "output": {
+   "brand": "The",
+   "name": "The",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/The%0AExtrait/The%0AExtrait_de_Parfum",
+  "output": {
+   "brand": "The\nExtrait",
+   "name": "The",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/The/The_parfum",
+  "output": {
+   "brand": "The",
+   "name": "The Parfum",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/The%C2%A0Cologne/The%C2%A0Cologne",
+  "output": {
+   "brand": "The Cologne",
+   "name": "The cologne",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/The/The_de_Parfum",
+  "output": {
+   "brand": "The",
+   "name": "The De Parfum",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/The/The_Eau_de_Toilette%C5%BF",
+  "output": {
+   "brand": "The",
+   "name": "The Eau De Toiletteſ",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/Il/Il__Eau_de_Parfum",
+  "output": {
+   "brand": "Il",
+   "name": "Il",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/Il/Il_Eau_de_Parfum_",
+  "output": {
+   "brand": "Il",
+   "name": "Il Eau De Parfum",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/IlParfum/IlParfum",
+  "output": {
+   "brand": "IlParfum",
+   "name": "Il",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/Il/Il_Le_Parfum",
+  "output": {
+   "brand": "Il",
+   "name": "Il Le Parfum",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/Il/Il_Elixir",
+  "output": {
+   "brand": "Il",
+   "name": "Il Elixir",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/El/El_eau_de_parfum",
+  "output": {
+   "brand": "El",
+   "name": "El",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/ElEau/ElEau_de_Parfum",
+  "output": {
+   "brand": "ElEau",
+   "name": "Eleau De Parfum",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/El/El_PARFUM",
+  "output": {
+   "brand": "El",
+   "name": "El Parfum",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/El%0AExtrait/El%0AExtrait",
+  "output": {
+   "brand": "El\nExtrait",
+   "name": "El\nextrait",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/El/El_Eau_de_Parfum_Parfum",
+  "output": {
+   "brand": "El",
+   "name": "El Eau De Parfum",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/El/El_eau_de_%E2%84%AAarfum",
+  "output": {
+   "brand": "El",
+   "name": "El Eau De Karfum",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/Das%09Eau/Das%09Eau_de_Toilette",
+  "output": {
+   "brand": "Das\tEau",
+   "name": "Das",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/Das/Das_Eau_de_Parfum_Intense",
+  "output": {
+   "brand": "Das",
+   "name": "Das Eau De Parfum Intense",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/Das/Das__Parfum",
+  "output": {
+   "brand": "Das",
+   "name": "Das",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/Das/Das_La_Cologne",
+  "output": {
+   "brand": "Das",
+   "name": "Das La Cologne",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/Das/Das_Parfu%E1%B8%BF",
+  "output": {
+   "brand": "Das",
+   "name": "Das Parfuḿ",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/De/De_EAU_DE_TOILETTE",
+  "output": {
+   "brand": "De",
+   "name": "De",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/De/De_Eau_de_Cologne",
+  "output": {
+   "brand": "De",
+   "name": "De Eau De Cologne",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/De/De_Cologne",
+  "output": {
+   "brand": "De",
+   "name": "De Cologne",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/De/De_Parfum_",
+  "output": {
+   "brand": "De",
+   "name": "De Parfum",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/De/De_Parfum_Eau_de_Parfum",
+  "output": {
+   "brand": "De",
+   "name": "De Parfum",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/Eau/Eau_De",
+  "output": {
+   "brand": "Eau",
+   "name": "Eau De",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/Eau/Eau_De%C2%A0Eau_de_Parfum",
+  "output": {
+   "brand": "Eau",
+   "name": "Eau De",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/Eau/Eau_De_Parfum",
+  "output": {
+   "brand": "Eau",
+   "name": "Eau De Parfum",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/Eau/Eau_De%09Parfum",
+  "output": {
+   "brand": "Eau",
+   "name": "Eau De\tparfum",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/Eau/Eau_De_The_Extrait",
+  "output": {
+   "brand": "Eau",
+   "name": "Eau De The Extrait",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/Eau/Eau_De_%E2%84%99arfum",
+  "output": {
+   "brand": "Eau",
+   "name": "Eau De ℙarfum",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/Elle/Elle_Extrait_de_Parfum",
+  "output": {
+   "brand": "Elle",
+   "name": "Elle",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/Elle/Elle_Eau__de_Parfum",
+  "output": {
+   "brand": "Elle",
+   "name": "Elle Eau  De Parfum",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/Elle/Elle_Extrait",
+  "output": {
+   "brand": "Elle",
+   "name": "Elle Extrait",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/Elle/Elle_Parfums",
+  "output": {
+   "brand": "Elle",
+   "name": "Elle Parfums",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/Elle/Elle_Extrait_de_Parfum_Extrait",
+  "output": {
+   "brand": "Elle",
+   "name": "Elle Extrait De Parfum",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/Chanel/Chanel_Eau_de_Parfum",
+  "output": {
+   "brand": "Chanel",
+   "name": "Chanel",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/Chanel%0AExtrait/Chanel%0AExtrait_de_Parfum",
+  "output": {
+   "brand": "Chanel\nExtrait",
+   "name": "Chanel",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/Chanel/Chanel_parfum",
+  "output": {
+   "brand": "Chanel",
+   "name": "Chanel Parfum",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/Chanel%C2%A0Cologne/Chanel%C2%A0Cologne",
+  "output": {
+   "brand": "Chanel Cologne",
+   "name": "Chanel cologne",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/Chanel/Chanel_de_Parfum",
+  "output": {
+   "brand": "Chanel",
+   "name": "Chanel De Parfum",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/Chanel/Chanel_Eau_de_Toilette%C5%BF",
+  "output": {
+   "brand": "Chanel",
+   "name": "Chanel Eau De Toiletteſ",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/Bella/Bella__Eau_de_Parfum",
+  "output": {
+   "brand": "Bella",
+   "name": "Bella",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/Bella/Bella_Eau_de_Parfum_",
+  "output": {
+   "brand": "Bella",
+   "name": "Bella Eau De Parfum",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/BellaParfum/BellaParfum",
+  "output": {
+   "brand": "BellaParfum",
+   "name": "Bella",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/Bella/Bella_Le_Parfum",
+  "output": {
+   "brand": "Bella",
+   "name": "Bella Le Parfum",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/Bella/Bella_Elixir",
+  "output": {
+   "brand": "Bella",
+   "name": "Bella Elixir",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/Soothe/Soothe_eau_de_parfum",
+  "output": {
+   "brand": "Soothe",
+   "name": "Soothe",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/SootheEau/SootheEau_de_Parfum",
+  "output": {
+   "brand": "SootheEau",
+   "name": "Sootheeau De Parfum",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/Soothe/Soothe_PARFUM",
+  "output": {
+   "brand": "Soothe",
+   "name": "Soothe Parfum",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/Soothe%0AExtrait/Soothe%0AExtrait",
+  "output": {
+   "brand": "Soothe\nExtrait",
+   "name": "Soothe\nextrait",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/Soothe/Soothe_Eau_de_Parfum_Parfum",
+  "output": {
+   "brand": "Soothe",
+   "name": "Soothe Eau De Parfum",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/Soothe/Soothe_eau_de_%E2%84%AAarfum",
+  "output": {
+   "brand": "Soothe",
+   "name": "Soothe Eau De Karfum",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/Aprile%09Eau/Aprile%09Eau_de_Toilette",
+  "output": {
+   "brand": "Aprile\tEau",
+   "name": "Aprile",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/Aprile/Aprile_Eau_de_Parfum_Intense",
+  "output": {
+   "brand": "Aprile",
+   "name": "Aprile Eau De Parfum Intense",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/Aprile/Aprile__Parfum",
+  "output": {
+   "brand": "Aprile",
+   "name": "Aprile",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/Aprile/Aprile_La_Cologne",
+  "output": {
+   "brand": "Aprile",
+   "name": "Aprile La Cologne",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/Aprile/Aprile_Parfu%E1%B8%BF",
+  "output": {
+   "brand": "Aprile",
+   "name": "Aprile Parfuḿ",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/Hotel/Hotel_EAU_DE_TOILETTE",
+  "output": {
+   "brand": "Hotel",
+   "name": "Hotel",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/Hotel/Hotel_Eau_de_Cologne",
+  "output": {
+   "brand": "Hotel",
+   "name": "Hotel Eau De Cologne",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/Hotel/Hotel_Cologne",
+  "output": {
+   "brand": "Hotel",
+   "name": "Hotel Cologne",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/Hotel/Hotel_Parfum_",
+  "output": {
+   "brand": "Hotel",
+   "name": "Hotel Parfum",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/Hotel/Hotel_Parfum_Eau_de_Parfum",
+  "output": {
+   "brand": "Hotel",
+   "name": "Hotel Parfum",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/Koala/Koala",
+  "output": {
+   "brand": "Koala",
+   "name": "Koala",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/Koala%C2%A0Eau/Koala%C2%A0Eau_de_Parfum",
+  "output": {
+   "brand": "Koala Eau",
+   "name": "Koala",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/Koala/Koala_Parfum",
+  "output": {
+   "brand": "Koala",
+   "name": "Koala Parfum",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/Koala%09Parfum/Koala%09Parfum",
+  "output": {
+   "brand": "Koala\tParfum",
+   "name": "Koala\tparfum",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/Koala/Koala_The_Extrait",
+  "output": {
+   "brand": "Koala",
+   "name": "Koala The Extrait",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/Koala/Koala_%E2%84%99arfum",
+  "output": {
+   "brand": "Koala",
+   "name": "Koala ℙarfum",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/Midas/Midas_Extrait_de_Parfum",
+  "output": {
+   "brand": "Midas",
+   "name": "Midas",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/Midas/Midas_Eau__de_Parfum",
+  "output": {
+   "brand": "Midas",
+   "name": "Midas Eau  De Parfum",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/Midas/Midas_Extrait",
+  "output": {
+   "brand": "Midas",
+   "name": "Midas Extrait",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/Midas/Midas_Parfums",
+  "output": {
+   "brand": "Midas",
+   "name": "Midas Parfums",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/Midas/Midas_Extrait_de_Parfum_Extrait",
+  "output": {
+   "brand": "Midas",
+   "name": "Midas Extrait De Parfum",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/Mode/Mode_Eau_de_Parfum",
+  "output": {
+   "brand": "Mode",
+   "name": "Mode",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/Mode%0AExtrait/Mode%0AExtrait_de_Parfum",
+  "output": {
+   "brand": "Mode\nExtrait",
+   "name": "Mode",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/Mode/Mode_parfum",
+  "output": {
+   "brand": "Mode",
+   "name": "Mode Parfum",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/Mode%C2%A0Cologne/Mode%C2%A0Cologne",
+  "output": {
+   "brand": "Mode Cologne",
+   "name": "Mode cologne",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/Mode/Mode_de_Parfum",
+  "output": {
+   "brand": "Mode",
+   "name": "Mode De Parfum",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/Mode/Mode_Eau_de_Toilette%C5%BF",
+  "output": {
+   "brand": "Mode",
+   "name": "Mode Eau De Toiletteſ",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/le/le__Eau_de_Parfum",
+  "output": {
+   "brand": "le",
+   "name": "Le",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/le/le_Eau_de_Parfum_",
+  "output": {
+   "brand": "le",
+   "name": "Le Eau De Parfum",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/leParfum/leParfum",
+  "output": {
+   "brand": "leParfum",
+   "name": "Le",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/le/le_Le_Parfum",
+  "output": {
+   "brand": "le",
+   "name": "Le Le Parfum",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/le/le_Elixir",
+  "output": {
+   "brand": "le",
+   "name": "Le Elixir",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/LA/LA_eau_de_parfum",
+  "output": {
+   "brand": "LA",
+   "name": "La",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/LAEau/LAEau_de_Parfum",
+  "output": {
+   "brand": "LAEau",
+   "name": "Laeau De Parfum",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/LA/LA_PARFUM",
+  "output": {
+   "brand": "LA",
+   "name": "La Parfum",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/LA%0AExtrait/LA%0AExtrait",
+  "output": {
+   "brand": "LA\nExtrait",
+   "name": "La\nextrait",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/LA/LA_Eau_de_Parfum_Parfum",
+  "output": {
+   "brand": "LA",
+   "name": "La Eau De Parfum",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/LA/LA_eau_de_%E2%84%AAarfum",
+  "output": {
+   "brand": "LA",
+   "name": "La Eau De Karfum",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/tHe%09Eau/tHe%09Eau_de_Toilette",
+  "output": {
+   "brand": "tHe\tEau",
+   "name": "The",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/tHe/tHe_Eau_de_Parfum_Intense",
+  "output": {
+   "brand": "tHe",
+   "name": "The Eau De Parfum Intense",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/tHe/tHe__Parfum",
+  "output": {
+   "brand": "tHe",
+   "name": "The",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/tHe/tHe_La_Cologne",
+  "output": {
+   "brand": "tHe",
+   "name": "The La Cologne",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/tHe/tHe_Parfu%E1%B8%BF",
+  "output": {
+   "brand": "tHe",
+   "name": "The Parfuḿ",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/%D0%BC%D0%90%D0%9B%D0%95%D0%9D%D0%AC%D0%9A%D0%98%D0%99/%D0%BC%D0%90%D0%9B%D0%95%D0%9D%D0%AC%D0%9A%D0%98%D0%99_%D0%BF%D1%80%D0%B8%D0%BD%D1%86_EAU_DE_TOILETTE",
+  "output": {
+   "brand": "мАЛЕНЬКИЙ",
+   "name": "Маленький Принц",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/%D0%BC%D0%90%D0%9B%D0%95%D0%9D%D0%AC%D0%9A%D0%98%D0%99/%D0%BC%D0%90%D0%9B%D0%95%D0%9D%D0%AC%D0%9A%D0%98%D0%99_%D0%BF%D1%80%D0%B8%D0%BD%D1%86_Eau_de_Cologne",
+  "output": {
+   "brand": "мАЛЕНЬКИЙ",
+   "name": "Маленький Принц Eau De Cologne",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/%D0%BC%D0%90%D0%9B%D0%95%D0%9D%D0%AC%D0%9A%D0%98%D0%99/%D0%BC%D0%90%D0%9B%D0%95%D0%9D%D0%AC%D0%9A%D0%98%D0%99_%D0%BF%D1%80%D0%B8%D0%BD%D1%86_Cologne",
+  "output": {
+   "brand": "мАЛЕНЬКИЙ",
+   "name": "Маленький Принц",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/%D0%BC%D0%90%D0%9B%D0%95%D0%9D%D0%AC%D0%9A%D0%98%D0%99/%D0%BC%D0%90%D0%9B%D0%95%D0%9D%D0%AC%D0%9A%D0%98%D0%99_%D0%BF%D1%80%D0%B8%D0%BD%D1%86_Parfum_",
+  "output": {
+   "brand": "мАЛЕНЬКИЙ",
+   "name": "Маленький Принц Parfum",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/%D0%BC%D0%90%D0%9B%D0%95%D0%9D%D0%AC%D0%9A%D0%98%D0%99/%D0%BC%D0%90%D0%9B%D0%95%D0%9D%D0%AC%D0%9A%D0%98%D0%99_%D0%BF%D1%80%D0%B8%D0%BD%D1%86_Parfum_Eau_de_Parfum",
+  "output": {
+   "brand": "мАЛЕНЬКИЙ",
+   "name": "Маленький Принц",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/%CE%9F%CE%94%CE%9F%CE%A3/%CE%9F%CE%94%CE%9F%CE%A3",
+  "output": {
+   "brand": "ΟΔΟΣ",
+   "name": "Οδος",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/%CE%9F%CE%94%CE%9F%CE%A3%C2%A0Eau/%CE%9F%CE%94%CE%9F%CE%A3%C2%A0Eau_de_Parfum",
+  "output": {
+   "brand": "ΟΔΟΣ Eau",
+   "name": "Οδος",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/%CE%9F%CE%94%CE%9F%CE%A3/%CE%9F%CE%94%CE%9F%CE%A3_Parfum",
+  "output": {
+   "brand": "ΟΔΟΣ",
+   "name": "Οδος",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/%CE%9F%CE%94%CE%9F%CE%A3%09Parfum/%CE%9F%CE%94%CE%9F%CE%A3%09Parfum",
+  "output": {
+   "brand": "ΟΔΟΣ\tParfum",
+   "name": "Οδος",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/%CE%9F%CE%94%CE%9F%CE%A3/%CE%9F%CE%94%CE%9F%CE%A3_The_Extrait",
+  "output": {
+   "brand": "ΟΔΟΣ",
+   "name": "Οδος The Extrait",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/%CE%9F%CE%94%CE%9F%CE%A3/%CE%9F%CE%94%CE%9F%CE%A3_%E2%84%99arfum",
+  "output": {
+   "brand": "ΟΔΟΣ",
+   "name": "Οδος ℙarfum",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/%E1%BD%88%CE%94%CE%A5%CE%A3%CE%A3%CE%95%CE%8E%CE%A3/%E1%BD%88%CE%94%CE%A5%CE%A3%CE%A3%CE%95%CE%8E%CE%A3_Extrait_de_Parfum",
+  "output": {
+   "brand": "ὈΔΥΣΣΕΎΣ",
+   "name": "Ὀδυσσεύς",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/%E1%BD%88%CE%94%CE%A5%CE%A3%CE%A3%CE%95%CE%8E%CE%A3/%E1%BD%88%CE%94%CE%A5%CE%A3%CE%A3%CE%95%CE%8E%CE%A3_Eau__de_Parfum",
+  "output": {
+   "brand": "ὈΔΥΣΣΕΎΣ",
+   "name": "Ὀδυσσεύς Eau  De Parfum",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/%E1%BD%88%CE%94%CE%A5%CE%A3%CE%A3%CE%95%CE%8E%CE%A3/%E1%BD%88%CE%94%CE%A5%CE%A3%CE%A3%CE%95%CE%8E%CE%A3_Extrait",
+  "output": {
+   "brand": "ὈΔΥΣΣΕΎΣ",
+   "name": "Ὀδυσσεύς",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/%E1%BD%88%CE%94%CE%A5%CE%A3%CE%A3%CE%95%CE%8E%CE%A3/%E1%BD%88%CE%94%CE%A5%CE%A3%CE%A3%CE%95%CE%8E%CE%A3_Parfums",
+  "output": {
+   "brand": "ὈΔΥΣΣΕΎΣ",
+   "name": "Ὀδυσσεύς Parfums",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/%E1%BD%88%CE%94%CE%A5%CE%A3%CE%A3%CE%95%CE%8E%CE%A3/%E1%BD%88%CE%94%CE%A5%CE%A3%CE%A3%CE%95%CE%8E%CE%A3_Extrait_de_Parfum_Extrait",
+  "output": {
+   "brand": "ὈΔΥΣΣΕΎΣ",
+   "name": "Ὀδυσσεύς Extrait De Parfum",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/%CE%A3%CE%9F%CE%A6%CE%9F%CE%A3/%CE%A3%CE%9F%CE%A6%CE%9F%CE%A3_%CE%A3%CE%A3_Eau_de_Parfum",
+  "output": {
+   "brand": "ΣΟΦΟΣ",
+   "name": "Σοφος Σσ",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/%CE%A3%CE%9F%CE%A6%CE%9F%CE%A3/%CE%A3%CE%9F%CE%A6%CE%9F%CE%A3_%CE%A3%CE%A3%0AExtrait_de_Parfum",
+  "output": {
+   "brand": "ΣΟΦΟΣ",
+   "name": "Σοφος Σσ",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/%CE%A3%CE%9F%CE%A6%CE%9F%CE%A3/%CE%A3%CE%9F%CE%A6%CE%9F%CE%A3_%CE%A3%CE%A3_parfum",
+  "output": {
+   "brand": "ΣΟΦΟΣ",
+   "name": "Σοφος Σσ",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/%CE%A3%CE%9F%CE%A6%CE%9F%CE%A3/%CE%A3%CE%9F%CE%A6%CE%9F%CE%A3_%CE%A3%CE%A3%C2%A0Cologne",
+  "output": {
+   "brand": "ΣΟΦΟΣ",
+   "name": "Σοφος Σσ",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/%CE%A3%CE%9F%CE%A6%CE%9F%CE%A3/%CE%A3%CE%9F%CE%A6%CE%9F%CE%A3_%CE%A3%CE%A3_de_Parfum",
+  "output": {
+   "brand": "ΣΟΦΟΣ",
+   "name": "Σοφος Σσ De Parfum",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/%CE%A3%CE%9F%CE%A6%CE%9F%CE%A3/%CE%A3%CE%9F%CE%A6%CE%9F%CE%A3_%CE%A3%CE%A3_Eau_de_Toilette%C5%BF",
+  "output": {
+   "brand": "ΣΟΦΟΣ",
+   "name": "Σοφος Σσ Eau De Toiletteſ",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/%E6%97%A5%E6%9C%AC/%E6%97%A5%E6%9C%AC_%E8%AA%9E__Eau_de_Parfum",
+  "output": {
+   "brand": "日本",
+   "name": "日本 語",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/%E6%97%A5%E6%9C%AC/%E6%97%A5%E6%9C%AC_%E8%AA%9E_Eau_de_Parfum_",
+  "output": {
+   "brand": "日本",
+   "name": "日本 語 Eau De Parfum",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/%E6%97%A5%E6%9C%AC/%E6%97%A5%E6%9C%AC_%E8%AA%9EParfum",
+  "output": {
+   "brand": "日本",
+   "name": "日本 語",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/%E6%97%A5%E6%9C%AC/%E6%97%A5%E6%9C%AC_%E8%AA%9E_Le_Parfum",
+  "output": {
+   "brand": "日本",
+   "name": "日本 語 Le Parfum",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/%E6%97%A5%E6%9C%AC/%E6%97%A5%E6%9C%AC_%E8%AA%9E_Elixir",
+  "output": {
+   "brand": "日本",
+   "name": "日本 語 Elixir",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/%E9%A6%99%E6%B0%B4/%E9%A6%99%E6%B0%B4_eau_de_parfum",
+  "output": {
+   "brand": "香水",
+   "name": "香水",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/%E9%A6%99%E6%B0%B4Eau/%E9%A6%99%E6%B0%B4Eau_de_Parfum",
+  "output": {
+   "brand": "香水Eau",
+   "name": "香水eau De Parfum",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/%E9%A6%99%E6%B0%B4/%E9%A6%99%E6%B0%B4_PARFUM",
+  "output": {
+   "brand": "香水",
+   "name": "香水",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/%E9%A6%99%E6%B0%B4%0AExtrait/%E9%A6%99%E6%B0%B4%0AExtrait",
+  "output": {
+   "brand": "香水\nExtrait",
+   "name": "香水",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/%E9%A6%99%E6%B0%B4/%E9%A6%99%E6%B0%B4_Eau_de_Parfum_Parfum",
+  "output": {
+   "brand": "香水",
+   "name": "香水 Eau De Parfum",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/%E9%A6%99%E6%B0%B4/%E9%A6%99%E6%B0%B4_eau_de_%E2%84%AAarfum",
+  "output": {
+   "brand": "香水",
+   "name": "香水 Eau De Karfum",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/%D8%B9%D9%88%D8%AF/%D8%B9%D9%88%D8%AF_%D9%85%D9%84%D9%83%D9%8A%09Eau_de_Toilette",
+  "output": {
+   "brand": "عود",
+   "name": "عود ملكي",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/%D8%B9%D9%88%D8%AF/%D8%B9%D9%88%D8%AF_%D9%85%D9%84%D9%83%D9%8A_Eau_de_Parfum_Intense",
+  "output": {
+   "brand": "عود",
+   "name": "عود ملكي Eau De Parfum Intense",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/%D8%B9%D9%88%D8%AF/%D8%B9%D9%88%D8%AF_%D9%85%D9%84%D9%83%D9%8A__Parfum",
+  "output": {
+   "brand": "عود",
+   "name": "عود ملكي",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/%D8%B9%D9%88%D8%AF/%D8%B9%D9%88%D8%AF_%D9%85%D9%84%D9%83%D9%8A_La_Cologne",
+  "output": {
+   "brand": "عود",
+   "name": "عود ملكي La Cologne",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/%D8%B9%D9%88%D8%AF/%D8%B9%D9%88%D8%AF_%D9%85%D9%84%D9%83%D9%8A_Parfu%E1%B8%BF",
+  "output": {
+   "brand": "عود",
+   "name": "عود ملكي Parfuḿ",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/%C7%86ungla/%C7%86ungla_EAU_DE_TOILETTE",
+  "output": {
+   "brand": "ǆungla",
+   "name": "Ǆungla",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/%C7%86ungla/%C7%86ungla_Eau_de_Cologne",
+  "output": {
+   "brand": "ǆungla",
+   "name": "Ǆungla Eau De Cologne",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/%C7%86ungla/%C7%86ungla_Cologne",
+  "output": {
+   "brand": "ǆungla",
+   "name": "Ǆungla Cologne",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/%C7%86ungla/%C7%86ungla_Parfum_",
+  "output": {
+   "brand": "ǆungla",
+   "name": "Ǆungla Parfum",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/%C7%86ungla/%C7%86ungla_Parfum_Eau_de_Parfum",
+  "output": {
+   "brand": "ǆungla",
+   "name": "Ǆungla Parfum",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/%C7%85/%C7%85",
+  "output": {
+   "brand": "ǅ",
+   "name": "Ǆ",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/%C7%85%C2%A0Eau/%C7%85%C2%A0Eau_de_Parfum",
+  "output": {
+   "brand": "ǅ Eau",
+   "name": "Ǆ",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/%C7%85/%C7%85_Parfum",
+  "output": {
+   "brand": "ǅ",
+   "name": "Ǆ",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/%C7%85%09Parfum/%C7%85%09Parfum",
+  "output": {
+   "brand": "ǅ\tParfum",
+   "name": "Ǆ",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/%C7%85/%C7%85_The_Extrait",
+  "output": {
+   "brand": "ǅ",
+   "name": "Ǆ The Extrait",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/%C7%85/%C7%85_%E2%84%99arfum",
+  "output": {
+   "brand": "ǅ",
+   "name": "Ǆ ℙarfum",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/%C3%9Ftra%C3%9Fe/%C3%9Ftra%C3%9Fe_Extrait_de_Parfum",
+  "output": {
+   "brand": "ßtraße",
+   "name": "SStraße",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/%C3%9Ftra%C3%9Fe/%C3%9Ftra%C3%9Fe_Eau__de_Parfum",
+  "output": {
+   "brand": "ßtraße",
+   "name": "SStraße Eau  De Parfum",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/%C3%9Ftra%C3%9Fe/%C3%9Ftra%C3%9Fe_Extrait",
+  "output": {
+   "brand": "ßtraße",
+   "name": "SStraße",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/%C3%9Ftra%C3%9Fe/%C3%9Ftra%C3%9Fe_Parfums",
+  "output": {
+   "brand": "ßtraße",
+   "name": "SStraße Parfums",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/%C3%9Ftra%C3%9Fe/%C3%9Ftra%C3%9Fe_Extrait_de_Parfum_Extrait",
+  "output": {
+   "brand": "ßtraße",
+   "name": "SStraße Extrait De Parfum",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/%C5%89/%C5%89_Eau_de_Parfum",
+  "output": {
+   "brand": "ŉ",
+   "name": "ʼN",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/%C5%89%0AExtrait/%C5%89%0AExtrait_de_Parfum",
+  "output": {
+   "brand": "ŉ\nExtrait",
+   "name": "ʼN",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/%C5%89/%C5%89_parfum",
+  "output": {
+   "brand": "ŉ",
+   "name": "ʼN",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/%C5%89%C2%A0Cologne/%C5%89%C2%A0Cologne",
+  "output": {
+   "brand": "ŉ Cologne",
+   "name": "ʼN",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/%C5%89/%C5%89_de_Parfum",
+  "output": {
+   "brand": "ŉ",
+   "name": "ʼN De Parfum",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/%C5%89/%C5%89_Eau_de_Toilette%C5%BF",
+  "output": {
+   "brand": "ŉ",
+   "name": "ʼN Eau De Toiletteſ",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/%EF%AC%81ne/%EF%AC%81ne_%EF%AC%82eur__Eau_de_Parfum",
+  "output": {
+   "brand": "ﬁne",
+   "name": "FIne FLeur",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/%EF%AC%81ne/%EF%AC%81ne_%EF%AC%82eur_Eau_de_Parfum_",
+  "output": {
+   "brand": "ﬁne",
+   "name": "FIne FLeur Eau De Parfum",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/%EF%AC%81ne/%EF%AC%81ne_%EF%AC%82eurParfum",
+  "output": {
+   "brand": "ﬁne",
+   "name": "FIne FLeur",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/%EF%AC%81ne/%EF%AC%81ne_%EF%AC%82eur_Le_Parfum",
+  "output": {
+   "brand": "ﬁne",
+   "name": "FIne FLeur Le Parfum",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/%EF%AC%81ne/%EF%AC%81ne_%EF%AC%82eur_Elixir",
+  "output": {
+   "brand": "ﬁne",
+   "name": "FIne FLeur Elixir",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/%C4%B0stanbul/%C4%B0stanbul_eau_de_parfum",
+  "output": {
+   "brand": "İstanbul",
+   "name": "İstanbul",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/%C4%B0stanbulEau/%C4%B0stanbulEau_de_Parfum",
+  "output": {
+   "brand": "İstanbulEau",
+   "name": "İstanbuleau De Parfum",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/%C4%B0stanbul/%C4%B0stanbul_PARFUM",
+  "output": {
+   "brand": "İstanbul",
+   "name": "İstanbul",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/%C4%B0stanbul%0AExtrait/%C4%B0stanbul%0AExtrait",
+  "output": {
+   "brand": "İstanbul\nExtrait",
+   "name": "İstanbul",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/%C4%B0stanbul/%C4%B0stanbul_Eau_de_Parfum_Parfum",
+  "output": {
+   "brand": "İstanbul",
+   "name": "İstanbul Eau De Parfum",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/%C4%B0stanbul/%C4%B0stanbul_eau_de_%E2%84%AAarfum",
+  "output": {
+   "brand": "İstanbul",
+   "name": "İstanbul Eau De Karfum",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/%C4%B1spanak%09Eau/%C4%B1spanak%09Eau_de_Toilette",
+  "output": {
+   "brand": "ıspanak\tEau",
+   "name": "Ispanak",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/%C4%B1spanak/%C4%B1spanak_Eau_de_Parfum_Intense",
+  "output": {
+   "brand": "ıspanak",
+   "name": "Ispanak Eau De Parfum Intense",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/%C4%B1spanak/%C4%B1spanak__Parfum",
+  "output": {
+   "brand": "ıspanak",
+   "name": "Ispanak",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/%C4%B1spanak/%C4%B1spanak_La_Cologne",
+  "output": {
+   "brand": "ıspanak",
+   "name": "Ispanak La Cologne",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/%C4%B1spanak/%C4%B1spanak_Parfu%E1%B8%BF",
+  "output": {
+   "brand": "ıspanak",
+   "name": "Ispanak Parfuḿ",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/i%CC%87/i%CC%87_EAU_DE_TOILETTE",
+  "output": {
+   "brand": "i̇",
+   "name": "İ",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/i%CC%87/i%CC%87_Eau_de_Cologne",
+  "output": {
+   "brand": "i̇",
+   "name": "İ Eau De Cologne",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/i%CC%87/i%CC%87_Cologne",
+  "output": {
+   "brand": "i̇",
+   "name": "İ",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/i%CC%87/i%CC%87_Parfum_",
+  "output": {
+   "brand": "i̇",
+   "name": "İ Parfum",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/i%CC%87/i%CC%87_Parfum_Eau_de_Parfum",
+  "output": {
+   "brand": "i̇",
+   "name": "İ",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/%F0%9D%92%9Cstral/%F0%9D%92%9Cstral_plane",
+  "output": {
+   "brand": "𝒜stral",
+   "name": "𝒜stral Plane",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/%F0%9D%92%9Cstral/%F0%9D%92%9Cstral_plane%C2%A0Eau_de_Parfum",
+  "output": {
+   "brand": "𝒜stral",
+   "name": "𝒜stral Plane",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/%F0%9D%92%9Cstral/%F0%9D%92%9Cstral_plane_Parfum",
+  "output": {
+   "brand": "𝒜stral",
+   "name": "𝒜stral Plane",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/%F0%9D%92%9Cstral/%F0%9D%92%9Cstral_plane%09Parfum",
+  "output": {
+   "brand": "𝒜stral",
+   "name": "𝒜stral Plane",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/%F0%9D%92%9Cstral/%F0%9D%92%9Cstral_plane_The_Extrait",
+  "output": {
+   "brand": "𝒜stral",
+   "name": "𝒜stral Plane The Extrait",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/%F0%9D%92%9Cstral/%F0%9D%92%9Cstral_plane_%E2%84%99arfum",
+  "output": {
+   "brand": "𝒜stral",
+   "name": "𝒜stral Plane ℙarfum",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/%F0%90%90%A8deseret/%F0%90%90%A8deseret_%F0%90%90%80B_Extrait_de_Parfum",
+  "output": {
+   "brand": "𐐨deseret",
+   "name": "𐐨deseret 𐐀b",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/%F0%90%90%A8deseret/%F0%90%90%A8deseret_%F0%90%90%80B_Eau__de_Parfum",
+  "output": {
+   "brand": "𐐨deseret",
+   "name": "𐐨deseret 𐐀b Eau  De Parfum",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/%F0%90%90%A8deseret/%F0%90%90%A8deseret_%F0%90%90%80B_Extrait",
+  "output": {
+   "brand": "𐐨deseret",
+   "name": "𐐨deseret 𐐀b",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/%F0%90%90%A8deseret/%F0%90%90%A8deseret_%F0%90%90%80B_Parfums",
+  "output": {
+   "brand": "𐐨deseret",
+   "name": "𐐨deseret 𐐀b Parfums",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/%F0%90%90%A8deseret/%F0%90%90%A8deseret_%F0%90%90%80B_Extrait_de_Parfum_Extrait",
+  "output": {
+   "brand": "𐐨deseret",
+   "name": "𐐨deseret 𐐀b Extrait De Parfum",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/%F0%9F%98%80/%F0%9F%98%80_emoji_%F0%9F%8C%B8_Eau_de_Parfum",
+  "output": {
+   "brand": "😀",
+   "name": "😀 Emoji 🌸",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/%F0%9F%98%80/%F0%9F%98%80_emoji_%F0%9F%8C%B8%0AExtrait_de_Parfum",
+  "output": {
+   "brand": "😀",
+   "name": "😀 Emoji 🌸",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/%F0%9F%98%80/%F0%9F%98%80_emoji_%F0%9F%8C%B8_parfum",
+  "output": {
+   "brand": "😀",
+   "name": "😀 Emoji 🌸",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/%F0%9F%98%80/%F0%9F%98%80_emoji_%F0%9F%8C%B8%C2%A0Cologne",
+  "output": {
+   "brand": "😀",
+   "name": "😀 Emoji 🌸",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/%F0%9F%98%80/%F0%9F%98%80_emoji_%F0%9F%8C%B8_de_Parfum",
+  "output": {
+   "brand": "😀",
+   "name": "😀 Emoji 🌸 De Parfum",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/%F0%9F%98%80/%F0%9F%98%80_emoji_%F0%9F%8C%B8_Eau_de_Toilette%C5%BF",
+  "output": {
+   "brand": "😀",
+   "name": "😀 Emoji 🌸 Eau De Toiletteſ",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/a/a__Eau_de_Parfum",
+  "output": {
+   "brand": "a",
+   "name": "A",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/a/a_Eau_de_Parfum_",
+  "output": {
+   "brand": "a",
+   "name": "A Eau De Parfum",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/aParfum/aParfum",
+  "output": {
+   "brand": "aParfum",
+   "name": "A",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/a/a_Le_Parfum",
+  "output": {
+   "brand": "a",
+   "name": "A Le Parfum",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/a/a_Elixir",
+  "output": {
+   "brand": "a",
+   "name": "A Elixir",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/A/A_eau_de_parfum",
+  "output": {
+   "brand": "A",
+   "name": "A",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/AEau/AEau_de_Parfum",
+  "output": {
+   "brand": "AEau",
+   "name": "Aeau De Parfum",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/A/A_PARFUM",
+  "output": {
+   "brand": "A",
+   "name": "A",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/A%0AExtrait/A%0AExtrait",
+  "output": {
+   "brand": "A\nExtrait",
+   "name": "A",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/A/A_Eau_de_Parfum_Parfum",
+  "output": {
+   "brand": "A",
+   "name": "A Eau De Parfum",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/A/A_eau_de_%E2%84%AAarfum",
+  "output": {
+   "brand": "A",
+   "name": "A Eau De Karfum",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/%09Eau/%09Eau_de_Toilette",
+  "output": {
+   "brand": "\tEau",
+   "name": "",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/House/_Eau_de_Parfum_Intense",
+  "output": {
+   "brand": "House",
+   "name": "Eau De Parfum Intense",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/House/__Parfum",
+  "output": {
+   "brand": "House",
+   "name": "",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/House/_La_Cologne",
+  "output": {
+   "brand": "House",
+   "name": "La Cologne",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/House/_Parfu%E1%B8%BF",
+  "output": {
+   "brand": "House",
+   "name": "Parfuḿ",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/x-y/x-y_EAU_DE_TOILETTE",
+  "output": {
+   "brand": "x-y",
+   "name": "X-y",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/x-y/x-y_Eau_de_Cologne",
+  "output": {
+   "brand": "x-y",
+   "name": "X-y Eau De Cologne",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/x-y/x-y_Cologne",
+  "output": {
+   "brand": "x-y",
+   "name": "X-y",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/x-y/x-y_Parfum_",
+  "output": {
+   "brand": "x-y",
+   "name": "X-y Parfum",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/x-y/x-y_Parfum_Eau_de_Parfum",
+  "output": {
+   "brand": "x-y",
+   "name": "X-y",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/o'clock/o'clock",
+  "output": {
+   "brand": "o'clock",
+   "name": "O'clock",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/o'clock%C2%A0Eau/o'clock%C2%A0Eau_de_Parfum",
+  "output": {
+   "brand": "o'clock Eau",
+   "name": "O'clock",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/o'clock/o'clock_Parfum",
+  "output": {
+   "brand": "o'clock",
+   "name": "O'clock",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/o'clock%09Parfum/o'clock%09Parfum",
+  "output": {
+   "brand": "o'clock\tParfum",
+   "name": "O'clock",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/o'clock/o'clock_The_Extrait",
+  "output": {
+   "brand": "o'clock",
+   "name": "O'clock The Extrait",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/o'clock/o'clock_%E2%84%99arfum",
+  "output": {
+   "brand": "o'clock",
+   "name": "O'clock ℙarfum",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/mcqueen/mcqueen_Extrait_de_Parfum",
+  "output": {
+   "brand": "mcqueen",
+   "name": "Mcqueen",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/mcqueen/mcqueen_Eau__de_Parfum",
+  "output": {
+   "brand": "mcqueen",
+   "name": "Mcqueen Eau  De Parfum",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/mcqueen/mcqueen_Extrait",
+  "output": {
+   "brand": "mcqueen",
+   "name": "Mcqueen",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/mcqueen/mcqueen_Parfums",
+  "output": {
+   "brand": "mcqueen",
+   "name": "Mcqueen Parfums",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/mcqueen/mcqueen_Extrait_de_Parfum_Extrait",
+  "output": {
+   "brand": "mcqueen",
+   "name": "Mcqueen Extrait De Parfum",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/a.b/a.b_Eau_de_Parfum",
+  "output": {
+   "brand": "a.b",
+   "name": "A.b",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/a.b%0AExtrait/a.b%0AExtrait_de_Parfum",
+  "output": {
+   "brand": "a.b\nExtrait",
+   "name": "A.b",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/a.b/a.b_parfum",
+  "output": {
+   "brand": "a.b",
+   "name": "A.b",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/a.b%C2%A0Cologne/a.b%C2%A0Cologne",
+  "output": {
+   "brand": "a.b Cologne",
+   "name": "A.b",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/a.b/a.b_de_Parfum",
+  "output": {
+   "brand": "a.b",
+   "name": "A.b De Parfum",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/a.b/a.b_Eau_de_Toilette%C5%BF",
+  "output": {
+   "brand": "a.b",
+   "name": "A.b Eau De Toiletteſ",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/_/___Eau_de_Parfum",
+  "output": {
+   "brand": " ",
+   "name": "",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/_/__Eau_de_Parfum_",
+  "output": {
+   "brand": " ",
+   "name": "Eau De Parfum",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/_Parfum/_Parfum",
+  "output": {
+   "brand": " Parfum",
+   "name": "",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/_/__Le_Parfum",
+  "output": {
+   "brand": " ",
+   "name": "Le Parfum",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/_/__Elixir",
+  "output": {
+   "brand": " ",
+   "name": "Elixir",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/-/-_eau_de_parfum",
+  "output": {
+   "brand": "-",
+   "name": "-",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/-Eau/-Eau_de_Parfum",
+  "output": {
+   "brand": "-Eau",
+   "name": "-eau De Parfum",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/-/-_PARFUM",
+  "output": {
+   "brand": "-",
+   "name": "-",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/-%0AExtrait/-%0AExtrait",
+  "output": {
+   "brand": "-\nExtrait",
+   "name": "-",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/-/-_Eau_de_Parfum_Parfum",
+  "output": {
+   "brand": "-",
+   "name": "- Eau De Parfum",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/-/-_eau_de_%E2%84%AAarfum",
+  "output": {
+   "brand": "-",
+   "name": "- Eau De Karfum",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/%C7%86%09Eau/%C7%86%09Eau_de_Toilette",
+  "output": {
+   "brand": "ǆ\tEau",
+   "name": "Ǆ",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/%C7%86/%C7%86_Eau_de_Parfum_Intense",
+  "output": {
+   "brand": "ǆ",
+   "name": "Ǆ Eau De Parfum Intense",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/%C7%86/%C7%86__Parfum",
+  "output": {
+   "brand": "ǆ",
+   "name": "Ǆ",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/%C7%86/%C7%86_La_Cologne",
+  "output": {
+   "brand": "ǆ",
+   "name": "Ǆ La Cologne",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/%C7%86/%C7%86_Parfu%E1%B8%BF",
+  "output": {
+   "brand": "ǆ",
+   "name": "Ǆ Parfuḿ",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/%C7%88/%C7%88_EAU_DE_TOILETTE",
+  "output": {
+   "brand": "ǈ",
+   "name": "Ǉ",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/%C7%88/%C7%88_Eau_de_Cologne",
+  "output": {
+   "brand": "ǈ",
+   "name": "Ǉ Eau De Cologne",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/%C7%88/%C7%88_Cologne",
+  "output": {
+   "brand": "ǈ",
+   "name": "Ǉ",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/%C7%88/%C7%88_Parfum_",
+  "output": {
+   "brand": "ǈ",
+   "name": "Ǉ Parfum",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/%C7%88/%C7%88_Parfum_Eau_de_Parfum",
+  "output": {
+   "brand": "ǈ",
+   "name": "Ǉ",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/%C7%8B/%C7%8B",
+  "output": {
+   "brand": "ǋ",
+   "name": "Ǌ",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/%C7%8B%C2%A0Eau/%C7%8B%C2%A0Eau_de_Parfum",
+  "output": {
+   "brand": "ǋ Eau",
+   "name": "Ǌ",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/%C7%8B/%C7%8B_Parfum",
+  "output": {
+   "brand": "ǋ",
+   "name": "Ǌ",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/%C7%8B%09Parfum/%C7%8B%09Parfum",
+  "output": {
+   "brand": "ǋ\tParfum",
+   "name": "Ǌ",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/%C7%8B/%C7%8B_The_Extrait",
+  "output": {
+   "brand": "ǋ",
+   "name": "Ǌ The Extrait",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/%C7%8B/%C7%8B_%E2%84%99arfum",
+  "output": {
+   "brand": "ǋ",
+   "name": "Ǌ ℙarfum",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/%E1%BF%BC/%E1%BF%BC_Extrait_de_Parfum",
+  "output": {
+   "brand": "ῼ",
+   "name": "ΩΙ",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/%E1%BF%BC/%E1%BF%BC_Eau__de_Parfum",
+  "output": {
+   "brand": "ῼ",
+   "name": "ΩΙ Eau  De Parfum",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/%E1%BF%BC/%E1%BF%BC_Extrait",
+  "output": {
+   "brand": "ῼ",
+   "name": "ΩΙ",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/%E1%BF%BC/%E1%BF%BC_Parfums",
+  "output": {
+   "brand": "ῼ",
+   "name": "ΩΙ Parfums",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/%E1%BF%BC/%E1%BF%BC_Extrait_de_Parfum_Extrait",
+  "output": {
+   "brand": "ῼ",
+   "name": "ΩΙ Extrait De Parfum",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/%E1%BE%B3/%E1%BE%B3_Eau_de_Parfum",
+  "output": {
+   "brand": "ᾳ",
+   "name": "ΑΙ",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/%E1%BE%B3%0AExtrait/%E1%BE%B3%0AExtrait_de_Parfum",
+  "output": {
+   "brand": "ᾳ\nExtrait",
+   "name": "ΑΙ",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/%E1%BE%B3/%E1%BE%B3_parfum",
+  "output": {
+   "brand": "ᾳ",
+   "name": "ΑΙ",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/%E1%BE%B3%C2%A0Cologne/%E1%BE%B3%C2%A0Cologne",
+  "output": {
+   "brand": "ᾳ Cologne",
+   "name": "ΑΙ",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/%E1%BE%B3/%E1%BE%B3_de_Parfum",
+  "output": {
+   "brand": "ᾳ",
+   "name": "ΑΙ De Parfum",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/%E1%BE%B3/%E1%BE%B3_Eau_de_Toilette%C5%BF",
+  "output": {
+   "brand": "ᾳ",
+   "name": "ΑΙ Eau De Toiletteſ",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/%D5%A1/%D5%A1__Eau_de_Parfum",
+  "output": {
+   "brand": "ա",
+   "name": "Ա",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/%D5%A1/%D5%A1_Eau_de_Parfum_",
+  "output": {
+   "brand": "ա",
+   "name": "Ա Eau De Parfum",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/%D5%A1Parfum/%D5%A1Parfum",
+  "output": {
+   "brand": "աParfum",
+   "name": "Ա",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/%D5%A1/%D5%A1_Le_Parfum",
+  "output": {
+   "brand": "ա",
+   "name": "Ա Le Parfum",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/%D5%A1/%D5%A1_Elixir",
+  "output": {
+   "brand": "ա",
+   "name": "Ա Elixir",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/%E2%93%90/%E2%93%90_eau_de_parfum",
+  "output": {
+   "brand": "ⓐ",
+   "name": "Ⓐ",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/%E2%93%90Eau/%E2%93%90Eau_de_Parfum",
+  "output": {
+   "brand": "ⓐEau",
+   "name": "Ⓐeau De Parfum",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/%E2%93%90/%E2%93%90_PARFUM",
+  "output": {
+   "brand": "ⓐ",
+   "name": "Ⓐ",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/%E2%93%90%0AExtrait/%E2%93%90%0AExtrait",
+  "output": {
+   "brand": "ⓐ\nExtrait",
+   "name": "Ⓐ",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/%E2%93%90/%E2%93%90_Eau_de_Parfum_Parfum",
+  "output": {
+   "brand": "ⓐ",
+   "name": "Ⓐ Eau De Parfum",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/%E2%93%90/%E2%93%90_eau_de_%E2%84%AAarfum",
+  "output": {
+   "brand": "ⓐ",
+   "name": "Ⓐ Eau De Karfum",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/%EF%BD%81%09Eau/%EF%BD%81%09Eau_de_Toilette",
+  "output": {
+   "brand": "ａ\tEau",
+   "name": "Ａ",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/%EF%BD%81/%EF%BD%81_Eau_de_Parfum_Intense",
+  "output": {
+   "brand": "ａ",
+   "name": "Ａ Eau De Parfum Intense",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/%EF%BD%81/%EF%BD%81__Parfum",
+  "output": {
+   "brand": "ａ",
+   "name": "Ａ",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/%EF%BD%81/%EF%BD%81_La_Cologne",
+  "output": {
+   "brand": "ａ",
+   "name": "Ａ La Cologne",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/%EF%BD%81/%EF%BD%81_Parfu%E1%B8%BF",
+  "output": {
+   "brand": "ａ",
+   "name": "Ａ Parfuḿ",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/stra%C3%9Fe/stra%C3%9Fe_%E1%BA%9E_EAU_DE_TOILETTE",
+  "output": {
+   "brand": "straße",
+   "name": "Straße ẞ",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/stra%C3%9Fe/stra%C3%9Fe_%E1%BA%9E_Eau_de_Cologne",
+  "output": {
+   "brand": "straße",
+   "name": "Straße ẞ Eau De Cologne",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/stra%C3%9Fe/stra%C3%9Fe_%E1%BA%9E_Cologne",
+  "output": {
+   "brand": "straße",
+   "name": "Straße ẞ",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/stra%C3%9Fe/stra%C3%9Fe_%E1%BA%9E_Parfum_",
+  "output": {
+   "brand": "straße",
+   "name": "Straße ẞ Parfum",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/stra%C3%9Fe/stra%C3%9Fe_%E1%BA%9E_Parfum_Eau_de_Parfum",
+  "output": {
+   "brand": "straße",
+   "name": "Straße ẞ",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/%C5%89/%C5%89_%C5%89",
+  "output": {
+   "brand": "ŉ",
+   "name": "ʼN ʼN",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/%C5%89/%C5%89_%C5%89%C2%A0Eau_de_Parfum",
+  "output": {
+   "brand": "ŉ",
+   "name": "ʼN ʼN",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/%C5%89/%C5%89_%C5%89_Parfum",
+  "output": {
+   "brand": "ŉ",
+   "name": "ʼN ʼN",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/%C5%89/%C5%89_%C5%89%09Parfum",
+  "output": {
+   "brand": "ŉ",
+   "name": "ʼN ʼN",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/%C5%89/%C5%89_%C5%89_The_Extrait",
+  "output": {
+   "brand": "ŉ",
+   "name": "ʼN ʼN The Extrait",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/%C5%89/%C5%89_%C5%89_%E2%84%99arfum",
+  "output": {
+   "brand": "ŉ",
+   "name": "ʼN ʼN ℙarfum",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/%E1%BD%92/%E1%BD%92_Extrait_de_Parfum",
+  "output": {
+   "brand": "ὒ",
+   "name": "Υ̓̀",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/%E1%BD%92/%E1%BD%92_Eau__de_Parfum",
+  "output": {
+   "brand": "ὒ",
+   "name": "Υ̓̀ Eau  De Parfum",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/%E1%BD%92/%E1%BD%92_Extrait",
+  "output": {
+   "brand": "ὒ",
+   "name": "Υ̓̀",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/%E1%BD%92/%E1%BD%92_Parfums",
+  "output": {
+   "brand": "ὒ",
+   "name": "Υ̓̀ Parfums",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/%E1%BD%92/%E1%BD%92_Extrait_de_Parfum_Extrait",
+  "output": {
+   "brand": "ὒ",
+   "name": "Υ̓̀ Extrait De Parfum",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/%EF%AC%83/%EF%AC%83_Eau_de_Parfum",
+  "output": {
+   "brand": "ﬃ",
+   "name": "FFI",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/%EF%AC%83%0AExtrait/%EF%AC%83%0AExtrait_de_Parfum",
+  "output": {
+   "brand": "ﬃ\nExtrait",
+   "name": "FFI",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/%EF%AC%83/%EF%AC%83_parfum",
+  "output": {
+   "brand": "ﬃ",
+   "name": "FFI",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/%EF%AC%83%C2%A0Cologne/%EF%AC%83%C2%A0Cologne",
+  "output": {
+   "brand": "ﬃ Cologne",
+   "name": "FFI",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/%EF%AC%83/%EF%AC%83_de_Parfum",
+  "output": {
+   "brand": "ﬃ",
+   "name": "FFI De Parfum",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/%EF%AC%83/%EF%AC%83_Eau_de_Toilette%C5%BF",
+  "output": {
+   "brand": "ﬃ",
+   "name": "FFI Eau De Toiletteſ",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/%CE%BA%CE%B1%CE%B9/%CE%BA%CE%B1%CE%B9_%CE%A4%CE%95%CE%9B%CE%9F%CE%A3__Eau_de_Parfum",
+  "output": {
+   "brand": "και",
+   "name": "Και Τελος",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/%CE%BA%CE%B1%CE%B9/%CE%BA%CE%B1%CE%B9_%CE%A4%CE%95%CE%9B%CE%9F%CE%A3_Eau_de_Parfum_",
+  "output": {
+   "brand": "και",
+   "name": "Και Τελος Eau De Parfum",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/%CE%BA%CE%B1%CE%B9/%CE%BA%CE%B1%CE%B9_%CE%A4%CE%95%CE%9B%CE%9F%CE%A3Parfum",
+  "output": {
+   "brand": "και",
+   "name": "Και Τελος",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/%CE%BA%CE%B1%CE%B9/%CE%BA%CE%B1%CE%B9_%CE%A4%CE%95%CE%9B%CE%9F%CE%A3_Le_Parfum",
+  "output": {
+   "brand": "και",
+   "name": "Και Τελος Le Parfum",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/%CE%BA%CE%B1%CE%B9/%CE%BA%CE%B1%CE%B9_%CE%A4%CE%95%CE%9B%CE%9F%CE%A3_Elixir",
+  "output": {
+   "brand": "και",
+   "name": "Και Τελος Elixir",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/Sauvage/Sauvage_Eau_de_Parfum",
+  "output": {
+   "brand": "Sauvage",
+   "name": "Sauvage",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/Sauvage/Sauvage_Eau_de_Parfum_2015",
+  "output": {
+   "brand": "Sauvage",
+   "name": "Sauvage",
+   "year": 2015
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/Sauvage/Sauvage_1999_Parfum",
+  "output": {
+   "brand": "Sauvage",
+   "name": "Sauvage 1999",
+   "year": 1999
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/Sauvage/Sauvage_Parfum_2015",
+  "output": {
+   "brand": "Sauvage",
+   "name": "Sauvage",
+   "year": 2015
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/Sauvage/Sauvage_2015_",
+  "output": {
+   "brand": "Sauvage",
+   "name": "Sauvage",
+   "year": 2015
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/Sauvage/Sauvage__2015%09",
+  "output": {
+   "brand": "Sauvage",
+   "name": "Sauvage",
+   "year": 2015
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/Sauvage/Sauvage_1899_Eau_de_Parfum",
+  "output": {
+   "brand": "Sauvage",
+   "name": "Sauvage 1899",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/Sauvage/Sauvage_Eau_de_Parfum_2100",
+  "output": {
+   "brand": "Sauvage",
+   "name": "Sauvage Eau De Parfum 2100",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/Sauvage/Sauvage_2099_Parfum",
+  "output": {
+   "brand": "Sauvage",
+   "name": "Sauvage 2099",
+   "year": 2099
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/Sauvage/Sauvage_Parfum_1900",
+  "output": {
+   "brand": "Sauvage",
+   "name": "Sauvage",
+   "year": 1900
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/Sauvage2015/Sauvage2015",
+  "output": {
+   "brand": "Sauvage2015",
+   "name": "Sauvage2015",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/Sauvage/Sauvage_12015",
+  "output": {
+   "brand": "Sauvage",
+   "name": "Sauvage 12015",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/Sauvage/Sauvage_2015_2016_Eau_de_Parfum",
+  "output": {
+   "brand": "Sauvage",
+   "name": "Sauvage 2015 2016",
+   "year": 2015
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/Sauvage/Sauvage_Eau_de_Parfum_2016_1234",
+  "output": {
+   "brand": "Sauvage",
+   "name": "Sauvage Eau De Parfum 2016",
+   "year": 2016
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/Sauvage/Sauvage_1234_Parfum",
+  "output": {
+   "brand": "Sauvage",
+   "name": "Sauvage 1234",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/Sauvage/Sauvage_Parfum_201",
+  "output": {
+   "brand": "Sauvage",
+   "name": "Sauvage Parfum 201",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/Sauvage%C2%A02015%C2%A0/Sauvage%C2%A02015%C2%A0",
+  "output": {
+   "brand": "Sauvage 2015 ",
+   "name": "Sauvage",
+   "year": 2015
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/Sauvage/Sauvage_2015%C2%85",
+  "output": {
+   "brand": "Sauvage",
+   "name": "Sauvage 2015",
+   "year": 2015
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/Sauvage/Sauvage_2015_Edition_Eau_de_Parfum",
+  "output": {
+   "brand": "Sauvage",
+   "name": "Sauvage 2015 Edition",
+   "year": 2015
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/Sauvage/Sauvage_Eau_de_Parfum_2015.",
+  "output": {
+   "brand": "Sauvage",
+   "name": "Sauvage Eau De Parfum 2015.",
+   "year": 2015
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/Sauvage-2015/Sauvage-2015_Parfum",
+  "output": {
+   "brand": "Sauvage-2015",
+   "name": "Sauvage-2015",
+   "year": 2015
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/Sauvage/Sauvage_Parfum_2015-2016",
+  "output": {
+   "brand": "Sauvage",
+   "name": "Sauvage Parfum 2015-",
+   "year": 2015
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/sauvage/sauvage",
+  "output": {
+   "brand": "sauvage",
+   "name": "Sauvage",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/sauvage/sauvage_2015",
+  "output": {
+   "brand": "sauvage",
+   "name": "Sauvage",
+   "year": 2015
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/sauvage/sauvage_1999_Eau_de_Parfum",
+  "output": {
+   "brand": "sauvage",
+   "name": "Sauvage 1999",
+   "year": 1999
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/sauvage/sauvage_Eau_de_Parfum_2015",
+  "output": {
+   "brand": "sauvage",
+   "name": "Sauvage",
+   "year": 2015
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/sauvage/sauvage_(2015)_Parfum",
+  "output": {
+   "brand": "sauvage",
+   "name": "Sauvage (2015)",
+   "year": 2015
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/sauvage/sauvage_Parfum_2015_",
+  "output": {
+   "brand": "sauvage",
+   "name": "Sauvage",
+   "year": 2015
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/sauvage/sauvage_1899",
+  "output": {
+   "brand": "sauvage",
+   "name": "Sauvage 1899",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/sauvage/sauvage_2100",
+  "output": {
+   "brand": "sauvage",
+   "name": "Sauvage 2100",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/sauvage/sauvage_2099_Eau_de_Parfum",
+  "output": {
+   "brand": "sauvage",
+   "name": "Sauvage 2099",
+   "year": 2099
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/sauvage/sauvage_Eau_de_Parfum_1900",
+  "output": {
+   "brand": "sauvage",
+   "name": "Sauvage",
+   "year": 1900
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/sauvage/sauvage_20155_Parfum",
+  "output": {
+   "brand": "sauvage",
+   "name": "Sauvage 20155",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/sauvage/sauvage_Parfum2015",
+  "output": {
+   "brand": "sauvage",
+   "name": "Sauvage Parfum2015",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/sauvage/sauvage_2015_2016",
+  "output": {
+   "brand": "sauvage",
+   "name": "Sauvage 2015",
+   "year": 2015
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/sauvage/sauvage_2016_1234",
+  "output": {
+   "brand": "sauvage",
+   "name": "Sauvage 2016",
+   "year": 2016
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/sauvage/sauvage_1234_Eau_de_Parfum",
+  "output": {
+   "brand": "sauvage",
+   "name": "Sauvage 1234",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/sauvage/sauvage_Eau_de_Parfum_201",
+  "output": {
+   "brand": "sauvage",
+   "name": "Sauvage Eau De Parfum 201",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/sauvage/sauvage_%EF%BC%92%EF%BC%90%EF%BC%91%EF%BC%95_Parfum",
+  "output": {
+   "brand": "sauvage",
+   "name": "Sauvage ２０１５",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/sauvage/sauvage_Parfum%C2%A02015%C2%A0",
+  "output": {
+   "brand": "sauvage",
+   "name": "Sauvage",
+   "year": 2015
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/sauvage/sauvage_2015_Edition",
+  "output": {
+   "brand": "sauvage",
+   "name": "Sauvage 2015 Edition",
+   "year": 2015
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/sauvage/sauvage_2015.",
+  "output": {
+   "brand": "sauvage",
+   "name": "Sauvage 2015.",
+   "year": 2015
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/sauvage-2015/sauvage-2015_Eau_de_Parfum",
+  "output": {
+   "brand": "sauvage-2015",
+   "name": "Sauvage-2015",
+   "year": 2015
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/sauvage/sauvage_Eau_de_Parfum_2015-2016",
+  "output": {
+   "brand": "sauvage",
+   "name": "Sauvage Eau De Parfum 2015-",
+   "year": 2015
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/sauvage/sauvage_19_99_Parfum",
+  "output": {
+   "brand": "sauvage",
+   "name": "Sauvage 19 99",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/SAUVAGE/SAUVAGE_Parfum",
+  "output": {
+   "brand": "SAUVAGE",
+   "name": "Sauvage",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/SAUVAGE/SAUVAGE_1999",
+  "output": {
+   "brand": "SAUVAGE",
+   "name": "Sauvage",
+   "year": 1999
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/SAUVAGE_2015/SAUVAGE_2015",
+  "output": {
+   "brand": "SAUVAGE 2015",
+   "name": "Sauvage",
+   "year": 2015
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/SAUVAGE/SAUVAGE_(2015)_Eau_de_Parfum",
+  "output": {
+   "brand": "SAUVAGE",
+   "name": "Sauvage (2015)",
+   "year": 2015
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/SAUVAGE/SAUVAGE_Eau_de_Parfum_2015_",
+  "output": {
+   "brand": "SAUVAGE",
+   "name": "Sauvage",
+   "year": 2015
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/SAUVAGE/SAUVAGE__2015%09_Parfum",
+  "output": {
+   "brand": "SAUVAGE",
+   "name": "Sauvage  2015",
+   "year": 2015
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/SAUVAGE/SAUVAGE_Parfum_1899",
+  "output": {
+   "brand": "SAUVAGE",
+   "name": "Sauvage Parfum 1899",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/SAUVAGE/SAUVAGE_2099",
+  "output": {
+   "brand": "SAUVAGE",
+   "name": "Sauvage",
+   "year": 2099
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/SAUVAGE/SAUVAGE_1900",
+  "output": {
+   "brand": "SAUVAGE",
+   "name": "Sauvage",
+   "year": 1900
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/SAUVAGE/SAUVAGE_20155_Eau_de_Parfum",
+  "output": {
+   "brand": "SAUVAGE",
+   "name": "Sauvage 20155",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/SAUVAGE/SAUVAGE_Eau_de_Parfum2015",
+  "output": {
+   "brand": "SAUVAGE",
+   "name": "Sauvage Eau De Parfum2015",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/SAUVAGE/SAUVAGE_12015_Parfum",
+  "output": {
+   "brand": "SAUVAGE",
+   "name": "Sauvage 12015",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/SAUVAGE/SAUVAGE_Parfum_2015_2016",
+  "output": {
+   "brand": "SAUVAGE",
+   "name": "Sauvage Parfum 2015",
+   "year": 2015
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/SAUVAGE/SAUVAGE_1234",
+  "output": {
+   "brand": "SAUVAGE",
+   "name": "Sauvage 1234",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/SAUVAGE/SAUVAGE_201",
+  "output": {
+   "brand": "SAUVAGE",
+   "name": "Sauvage 201",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/SAUVAGE/SAUVAGE_%EF%BC%92%EF%BC%90%EF%BC%91%EF%BC%95_Eau_de_Parfum",
+  "output": {
+   "brand": "SAUVAGE",
+   "name": "Sauvage ２０１５",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/SAUVAGE/SAUVAGE_Eau_de_Parfum%C2%A02015%C2%A0",
+  "output": {
+   "brand": "SAUVAGE",
+   "name": "Sauvage",
+   "year": 2015
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/SAUVAGE/SAUVAGE_2015%C2%85_Parfum",
+  "output": {
+   "brand": "SAUVAGE",
+   "name": "Sauvage 2015",
+   "year": 2015
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/SAUVAGE/SAUVAGE_Parfum_2015_Edition",
+  "output": {
+   "brand": "SAUVAGE",
+   "name": "Sauvage Parfum 2015 Edition",
+   "year": 2015
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/SAUVAGE-2015/SAUVAGE-2015",
+  "output": {
+   "brand": "SAUVAGE-2015",
+   "name": "Sauvage-",
+   "year": 2015
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/SAUVAGE/SAUVAGE_2015-2016",
+  "output": {
+   "brand": "SAUVAGE",
+   "name": "Sauvage 2015-",
+   "year": 2015
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/SAUVAGE/SAUVAGE_19_99_Eau_de_Parfum",
+  "output": {
+   "brand": "SAUVAGE",
+   "name": "Sauvage 19 99",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/Bleu/Bleu_de_Chanel_Eau_de_Parfum",
+  "output": {
+   "brand": "Bleu",
+   "name": "Bleu De Chanel",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/Bleu/Bleu_de_Chanel_2015_Parfum",
+  "output": {
+   "brand": "Bleu",
+   "name": "Bleu De Chanel 2015",
+   "year": 2015
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/Bleu/Bleu_de_Chanel_Parfum_1999",
+  "output": {
+   "brand": "Bleu",
+   "name": "Bleu De Chanel Parfum",
+   "year": 1999
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/Bleu/Bleu_de_Chanel_(2015)",
+  "output": {
+   "brand": "Bleu",
+   "name": "Bleu De Chanel (2015)",
+   "year": 2015
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/Bleu/Bleu_de_Chanel_2015_",
+  "output": {
+   "brand": "Bleu",
+   "name": "Bleu De Chanel",
+   "year": 2015
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/Bleu/Bleu_de_Chanel__2015%09_Eau_de_Parfum",
+  "output": {
+   "brand": "Bleu",
+   "name": "Bleu De Chanel  2015",
+   "year": 2015
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/Bleu/Bleu_de_Chanel_Eau_de_Parfum_1899",
+  "output": {
+   "brand": "Bleu",
+   "name": "Bleu De Chanel Eau De Parfum 1899",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/Bleu/Bleu_de_Chanel_2100_Parfum",
+  "output": {
+   "brand": "Bleu",
+   "name": "Bleu De Chanel 2100",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/Bleu/Bleu_de_Chanel_Parfum_2099",
+  "output": {
+   "brand": "Bleu",
+   "name": "Bleu De Chanel Parfum",
+   "year": 2099
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/Bleu/Bleu_de_Chanel_20155",
+  "output": {
+   "brand": "Bleu",
+   "name": "Bleu De Chanel 20155",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/Bleu/Bleu_de_Chanel2015",
+  "output": {
+   "brand": "Bleu",
+   "name": "Bleu De Chanel2015",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/Bleu/Bleu_de_Chanel_12015_Eau_de_Parfum",
+  "output": {
+   "brand": "Bleu",
+   "name": "Bleu De Chanel 12015",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/Bleu/Bleu_de_Chanel_Eau_de_Parfum_2015_2016",
+  "output": {
+   "brand": "Bleu",
+   "name": "Bleu De Chanel Eau De Parfum 2015",
+   "year": 2015
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/Bleu/Bleu_de_Chanel_2016_1234_Parfum",
+  "output": {
+   "brand": "Bleu",
+   "name": "Bleu De Chanel 2016 1234",
+   "year": 2016
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/Bleu/Bleu_de_Chanel_Parfum_1234",
+  "output": {
+   "brand": "Bleu",
+   "name": "Bleu De Chanel Parfum 1234",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/Bleu/Bleu_de_Chanel_%EF%BC%92%EF%BC%90%EF%BC%91%EF%BC%95",
+  "output": {
+   "brand": "Bleu",
+   "name": "Bleu De Chanel ２０１５",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/Bleu/Bleu_de_Chanel%C2%A02015%C2%A0",
+  "output": {
+   "brand": "Bleu",
+   "name": "Bleu De Chanel",
+   "year": 2015
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/Bleu/Bleu_de_Chanel_2015%C2%85_Eau_de_Parfum",
+  "output": {
+   "brand": "Bleu",
+   "name": "Bleu De Chanel 2015",
+   "year": 2015
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/Bleu/Bleu_de_Chanel_Eau_de_Parfum_2015_Edition",
+  "output": {
+   "brand": "Bleu",
+   "name": "Bleu De Chanel Eau De Parfum 2015 Edition",
+   "year": 2015
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/Bleu/Bleu_de_Chanel_2015._Parfum",
+  "output": {
+   "brand": "Bleu",
+   "name": "Bleu De Chanel 2015.",
+   "year": 2015
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/Bleu/Bleu_de_Chanel_Parfum-2015",
+  "output": {
+   "brand": "Bleu",
+   "name": "Bleu De Chanel Parfum-",
+   "year": 2015
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/Bleu/Bleu_de_Chanel_19_99",
+  "output": {
+   "brand": "Bleu",
+   "name": "Bleu De Chanel 19 99",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/L'Heure/L'Heure_Bleue",
+  "output": {
+   "brand": "L'Heure",
+   "name": "L'heure Bleue",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/L'Heure/L'Heure_Bleue_2015_Eau_de_Parfum",
+  "output": {
+   "brand": "L'Heure",
+   "name": "L'heure Bleue 2015",
+   "year": 2015
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/L'Heure/L'Heure_Bleue_Eau_de_Parfum_1999",
+  "output": {
+   "brand": "L'Heure",
+   "name": "L'heure Bleue",
+   "year": 1999
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/L'Heure/L'Heure_Bleue_2015_Parfum",
+  "output": {
+   "brand": "L'Heure",
+   "name": "L'heure Bleue 2015",
+   "year": 2015
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/L'Heure/L'Heure_Bleue_Parfum_(2015)",
+  "output": {
+   "brand": "L'Heure",
+   "name": "L'heure Bleue Parfum (2015)",
+   "year": 2015
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/L'Heure/L'Heure_Bleue__2015%09",
+  "output": {
+   "brand": "L'Heure",
+   "name": "L'heure Bleue",
+   "year": 2015
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/L'Heure/L'Heure_Bleue_1899",
+  "output": {
+   "brand": "L'Heure",
+   "name": "L'heure Bleue 1899",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/L'Heure/L'Heure_Bleue_2100_Eau_de_Parfum",
+  "output": {
+   "brand": "L'Heure",
+   "name": "L'heure Bleue 2100",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/L'Heure/L'Heure_Bleue_Eau_de_Parfum_2099",
+  "output": {
+   "brand": "L'Heure",
+   "name": "L'heure Bleue",
+   "year": 2099
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/L'Heure/L'Heure_Bleue_1900_Parfum",
+  "output": {
+   "brand": "L'Heure",
+   "name": "L'heure Bleue 1900",
+   "year": 1900
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/L'Heure/L'Heure_Bleue_Parfum_20155",
+  "output": {
+   "brand": "L'Heure",
+   "name": "L'heure Bleue Parfum 20155",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/L'Heure/L'Heure_Bleue_12015",
+  "output": {
+   "brand": "L'Heure",
+   "name": "L'heure Bleue 12015",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/L'Heure/L'Heure_Bleue_2015_2016",
+  "output": {
+   "brand": "L'Heure",
+   "name": "L'heure Bleue 2015",
+   "year": 2015
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/L'Heure/L'Heure_Bleue_2016_1234_Eau_de_Parfum",
+  "output": {
+   "brand": "L'Heure",
+   "name": "L'heure Bleue 2016 1234",
+   "year": 2016
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/L'Heure/L'Heure_Bleue_Eau_de_Parfum_1234",
+  "output": {
+   "brand": "L'Heure",
+   "name": "L'heure Bleue Eau De Parfum 1234",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/L'Heure/L'Heure_Bleue_201_Parfum",
+  "output": {
+   "brand": "L'Heure",
+   "name": "L'heure Bleue 201",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/L'Heure/L'Heure_Bleue_Parfum_%EF%BC%92%EF%BC%90%EF%BC%91%EF%BC%95",
+  "output": {
+   "brand": "L'Heure",
+   "name": "L'heure Bleue Parfum ２０１５",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/L'Heure/L'Heure_Bleue_2015%C2%85",
+  "output": {
+   "brand": "L'Heure",
+   "name": "L'heure Bleue 2015",
+   "year": 2015
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/L'Heure/L'Heure_Bleue_2015_Edition",
+  "output": {
+   "brand": "L'Heure",
+   "name": "L'heure Bleue 2015 Edition",
+   "year": 2015
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/L'Heure/L'Heure_Bleue_2015._Eau_de_Parfum",
+  "output": {
+   "brand": "L'Heure",
+   "name": "L'heure Bleue 2015.",
+   "year": 2015
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/L'Heure/L'Heure_Bleue_Eau_de_Parfum-2015",
+  "output": {
+   "brand": "L'Heure",
+   "name": "L'heure Bleue Eau De Parfum-",
+   "year": 2015
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/L'Heure/L'Heure_Bleue_2015-2016_Parfum",
+  "output": {
+   "brand": "L'Heure",
+   "name": "L'heure Bleue 2015-2016",
+   "year": 2015
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/L'Heure/L'Heure_Bleue_Parfum_19_99",
+  "output": {
+   "brand": "L'Heure",
+   "name": "L'heure Bleue Parfum 19 99",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/N%C2%B05/N%C2%B05_2015",
+  "output": {
+   "brand": "N°5",
+   "name": "N°5",
+   "year": 2015
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/N%C2%B05/N%C2%B05_1999",
+  "output": {
+   "brand": "N°5",
+   "name": "N°5",
+   "year": 1999
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/N%C2%B05_2015/N%C2%B05_2015_Eau_de_Parfum",
+  "output": {
+   "brand": "N°5 2015",
+   "name": "N°5 2015",
+   "year": 2015
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/N%C2%B05/N%C2%B05_Eau_de_Parfum_(2015)",
+  "output": {
+   "brand": "N°5",
+   "name": "N°5 Eau De Parfum (2015)",
+   "year": 2015
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/N%C2%B05/N%C2%B05_2015__Parfum",
+  "output": {
+   "brand": "N°5",
+   "name": "N°5 2015",
+   "year": 2015
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/N%C2%B05/N%C2%B05_Parfum__2015%09",
+  "output": {
+   "brand": "N°5",
+   "name": "N°5",
+   "year": 2015
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/N%C2%B05/N%C2%B05_2100",
+  "output": {
+   "brand": "N°5",
+   "name": "N°5 2100",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/N%C2%B05/N%C2%B05_2099",
+  "output": {
+   "brand": "N°5",
+   "name": "N°5",
+   "year": 2099
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/N%C2%B05/N%C2%B05_1900_Eau_de_Parfum",
+  "output": {
+   "brand": "N°5",
+   "name": "N°5 1900",
+   "year": 1900
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/N%C2%B05/N%C2%B05_Eau_de_Parfum_20155",
+  "output": {
+   "brand": "N°5",
+   "name": "N°5 Eau De Parfum 20155",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/N%C2%B052015/N%C2%B052015_Parfum",
+  "output": {
+   "brand": "N°52015",
+   "name": "N°52015",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/N%C2%B05/N%C2%B05_Parfum_12015",
+  "output": {
+   "brand": "N°5",
+   "name": "N°5 Parfum 12015",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/N%C2%B05/N%C2%B05_2016_1234",
+  "output": {
+   "brand": "N°5",
+   "name": "N°5 2016",
+   "year": 2016
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/N%C2%B05/N%C2%B05_1234",
+  "output": {
+   "brand": "N°5",
+   "name": "N°5 1234",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/N%C2%B05/N%C2%B05_201_Eau_de_Parfum",
+  "output": {
+   "brand": "N°5",
+   "name": "N°5 201",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/N%C2%B05/N%C2%B05_Eau_de_Parfum_%EF%BC%92%EF%BC%90%EF%BC%91%EF%BC%95",
+  "output": {
+   "brand": "N°5",
+   "name": "N°5 Eau De Parfum ２０１５",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/N%C2%B05%C2%A02015%C2%A0/N%C2%B05%C2%A02015%C2%A0_Parfum",
+  "output": {
+   "brand": "N°5 2015 ",
+   "name": "N°5 2015",
+   "year": 2015
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/N%C2%B05/N%C2%B05_Parfum_2015%C2%85",
+  "output": {
+   "brand": "N°5",
+   "name": "N°5 Parfum 2015",
+   "year": 2015
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/N%C2%B05/N%C2%B05_2015.",
+  "output": {
+   "brand": "N°5",
+   "name": "N°5 2015.",
+   "year": 2015
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/N%C2%B05-2015/N%C2%B05-2015",
+  "output": {
+   "brand": "N°5-2015",
+   "name": "N°5-",
+   "year": 2015
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/N%C2%B05/N%C2%B05_2015-2016_Eau_de_Parfum",
+  "output": {
+   "brand": "N°5",
+   "name": "N°5 2015-2016",
+   "year": 2015
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/N%C2%B05/N%C2%B05_Eau_de_Parfum_19_99",
+  "output": {
+   "brand": "N°5",
+   "name": "N°5 Eau De Parfum 19 99",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/No./No._5_Parfum",
+  "output": {
+   "brand": "No.",
+   "name": "No. 5",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/No./No._5_Parfum_2015",
+  "output": {
+   "brand": "No.",
+   "name": "No. 5",
+   "year": 2015
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/No./No._5_2015",
+  "output": {
+   "brand": "No.",
+   "name": "No. 5",
+   "year": 2015
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/No./No._5_(2015)",
+  "output": {
+   "brand": "No.",
+   "name": "No. 5 (2015)",
+   "year": 2015
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/No./No._5_2015__Eau_de_Parfum",
+  "output": {
+   "brand": "No.",
+   "name": "No. 5 2015",
+   "year": 2015
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/No./No._5_Eau_de_Parfum__2015%09",
+  "output": {
+   "brand": "No.",
+   "name": "No. 5",
+   "year": 2015
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/No./No._5_1899_Parfum",
+  "output": {
+   "brand": "No.",
+   "name": "No. 5 1899",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/No./No._5_Parfum_2100",
+  "output": {
+   "brand": "No.",
+   "name": "No. 5 Parfum 2100",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/No./No._5_1900",
+  "output": {
+   "brand": "No.",
+   "name": "No. 5",
+   "year": 1900
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/No./No._5_20155",
+  "output": {
+   "brand": "No.",
+   "name": "No. 5 20155",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/No./No._52015_Eau_de_Parfum",
+  "output": {
+   "brand": "No.",
+   "name": "No. 52015",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/No./No._5_Eau_de_Parfum_12015",
+  "output": {
+   "brand": "No.",
+   "name": "No. 5 Eau De Parfum 12015",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/No./No._5_2015_2016_Parfum",
+  "output": {
+   "brand": "No.",
+   "name": "No. 5 2015 2016",
+   "year": 2015
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/No./No._5_Parfum_2016_1234",
+  "output": {
+   "brand": "No.",
+   "name": "No. 5 Parfum 2016",
+   "year": 2016
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/No./No._5_201",
+  "output": {
+   "brand": "No.",
+   "name": "No. 5 201",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/No./No._5_%EF%BC%92%EF%BC%90%EF%BC%91%EF%BC%95",
+  "output": {
+   "brand": "No.",
+   "name": "No. 5 ２０１５",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/No./No._5%C2%A02015%C2%A0_Eau_de_Parfum",
+  "output": {
+   "brand": "No.",
+   "name": "No. 5 2015",
+   "year": 2015
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/No./No._5_Eau_de_Parfum_2015%C2%85",
+  "output": {
+   "brand": "No.",
+   "name": "No. 5 Eau De Parfum 2015",
+   "year": 2015
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/No./No._5_2015_Edition_Parfum",
+  "output": {
+   "brand": "No.",
+   "name": "No. 5 2015 Edition",
+   "year": 2015
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/No./No._5_Parfum_2015.",
+  "output": {
+   "brand": "No.",
+   "name": "No. 5 Parfum 2015.",
+   "year": 2015
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/No./No._5_2015-2016",
+  "output": {
+   "brand": "No.",
+   "name": "No. 5 2015-",
+   "year": 2015
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/No./No._5_19_99",
+  "output": {
+   "brand": "No.",
+   "name": "No. 5 19 99",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/1/1_Million_Eau_de_Parfum",
+  "output": {
+   "brand": "1",
+   "name": "1 Million",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/1/1_Million_Eau_de_Parfum_2015",
+  "output": {
+   "brand": "1",
+   "name": "1 Million",
+   "year": 2015
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/1/1_Million_1999_Parfum",
+  "output": {
+   "brand": "1",
+   "name": "1 Million 1999",
+   "year": 1999
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/1/1_Million_Parfum_2015",
+  "output": {
+   "brand": "1",
+   "name": "1 Million",
+   "year": 2015
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/1/1_Million_2015_",
+  "output": {
+   "brand": "1",
+   "name": "1 Million",
+   "year": 2015
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/1/1_Million__2015%09",
+  "output": {
+   "brand": "1",
+   "name": "1 Million",
+   "year": 2015
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/1/1_Million_1899_Eau_de_Parfum",
+  "output": {
+   "brand": "1",
+   "name": "1 Million 1899",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/1/1_Million_Eau_de_Parfum_2100",
+  "output": {
+   "brand": "1",
+   "name": "1 Million Eau De Parfum 2100",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/1/1_Million_2099_Parfum",
+  "output": {
+   "brand": "1",
+   "name": "1 Million 2099",
+   "year": 2099
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/1/1_Million_Parfum_1900",
+  "output": {
+   "brand": "1",
+   "name": "1 Million",
+   "year": 1900
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/1/1_Million2015",
+  "output": {
+   "brand": "1",
+   "name": "1 Million2015",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/1/1_Million_12015",
+  "output": {
+   "brand": "1",
+   "name": "1 Million 12015",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/1/1_Million_2015_2016_Eau_de_Parfum",
+  "output": {
+   "brand": "1",
+   "name": "1 Million 2015 2016",
+   "year": 2015
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/1/1_Million_Eau_de_Parfum_2016_1234",
+  "output": {
+   "brand": "1",
+   "name": "1 Million Eau De Parfum 2016",
+   "year": 2016
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/1/1_Million_1234_Parfum",
+  "output": {
+   "brand": "1",
+   "name": "1 Million 1234",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/1/1_Million_Parfum_201",
+  "output": {
+   "brand": "1",
+   "name": "1 Million Parfum 201",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/1/1_Million%C2%A02015%C2%A0",
+  "output": {
+   "brand": "1",
+   "name": "1 Million",
+   "year": 2015
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/1/1_Million_2015%C2%85",
+  "output": {
+   "brand": "1",
+   "name": "1 Million 2015",
+   "year": 2015
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/1/1_Million_2015_Edition_Eau_de_Parfum",
+  "output": {
+   "brand": "1",
+   "name": "1 Million 2015 Edition",
+   "year": 2015
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/1/1_Million_Eau_de_Parfum_2015.",
+  "output": {
+   "brand": "1",
+   "name": "1 Million Eau De Parfum 2015.",
+   "year": 2015
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/1/1_Million-2015_Parfum",
+  "output": {
+   "brand": "1",
+   "name": "1 Million-2015",
+   "year": 2015
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/1/1_Million_Parfum_2015-2016",
+  "output": {
+   "brand": "1",
+   "name": "1 Million Parfum 2015-",
+   "year": 2015
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/2015/2015",
+  "output": {
+   "brand": "2015",
+   "name": "",
+   "year": 2015
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/a2015/a2015",
+  "output": {
+   "brand": "a2015",
+   "name": "A2015",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/a/a__b___c",
+  "output": {
+   "brand": "a",
+   "name": "A  B   C",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/Le/Le_Parfum_2015",
+  "output": {
+   "brand": "Le",
+   "name": "Le Parfum",
+   "year": 2015
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/Le%C2%85Parfum/Le%C2%85Parfum",
+  "output": {
+   "brand": "LeParfum",
+   "name": "Le",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/House/Sauvage",
+  "output": {
+   "brand": "House",
+   "name": "Sauvage",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/House/Sauvage_Parfum_Eau_de_Parfum",
+  "output": {
+   "brand": "House",
+   "name": "Sauvage",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/House/sauvage_Parfum_",
+  "output": {
+   "brand": "House",
+   "name": "Sauvage Parfum",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/House/SAUVAGE_Cologne",
+  "output": {
+   "brand": "House",
+   "name": "Sauvage",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/House/Bleu_de_Chanel_Eau_de_Cologne",
+  "output": {
+   "brand": "House",
+   "name": "Bleu De Chanel Eau De Cologne",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/House/L'Heure_Bleue_EAU_DE_TOILETTE",
+  "output": {
+   "brand": "House",
+   "name": "L'heure Bleue",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/House/L'Heure_Bleue_Parfuḿ",
+  "output": {
+   "brand": "House",
+   "name": "L'heure Bleue Parfuḿ",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/House/N°5_La_Cologne",
+  "output": {
+   "brand": "House",
+   "name": "N°5 La Cologne",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/House/No._5__Parfum",
+  "output": {
+   "brand": "House",
+   "name": "No. 5",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/House/1_Million_Eau_de_Parfum_Intense",
+  "output": {
+   "brand": "House",
+   "name": "1 Million Eau De Parfum Intense",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/House/212_VIP\tEau_de_Toilette",
+  "output": {
+   "brand": "House",
+   "name": "212 Vip",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/House/212_VIP_eau_de_Karfum",
+  "output": {
+   "brand": "House",
+   "name": "212 Vip Eau De Karfum",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/House/CK_One_Eau_de_Parfum_Parfum",
+  "output": {
+   "brand": "House",
+   "name": "Ck One Eau De Parfum",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/House/Terre_d'Hermès\nExtrait",
+  "output": {
+   "brand": "House",
+   "name": "Terre D'hermès",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/House/élan_vital_PARFUM",
+  "output": {
+   "brand": "House",
+   "name": "Élan Vital",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/House/ÉLAN_VITALEau_de_Parfum",
+  "output": {
+   "brand": "House",
+   "name": "Élan Vitaleau De Parfum",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/House/Le_Mâle_eau_de_parfum",
+  "output": {
+   "brand": "House",
+   "name": "Le Mâle",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/House/Le_Mâle_Elixir",
+  "output": {
+   "brand": "House",
+   "name": "Le Mâle Elixir",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/House/Le_Male_Le_Le_Parfum",
+  "output": {
+   "brand": "House",
+   "name": "Le Male Le Le Parfum",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/House/LaParfum",
+  "output": {
+   "brand": "House",
+   "name": "La",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/House/The_Eau_de_Parfum_",
+  "output": {
+   "brand": "House",
+   "name": "The Eau De Parfum",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/House/Il__Eau_de_Parfum",
+  "output": {
+   "brand": "House",
+   "name": "Il",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/House/Il_Eau_de_Toiletteſ",
+  "output": {
+   "brand": "House",
+   "name": "Il Eau De Toiletteſ",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/House/El_de_Parfum",
+  "output": {
+   "brand": "House",
+   "name": "El De Parfum",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/House/Das Cologne",
+  "output": {
+   "brand": "House",
+   "name": "Das cologne",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/House/De_parfum",
+  "output": {
+   "brand": "House",
+   "name": "De Parfum",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/House/Eau_De\nExtrait_de_Parfum",
+  "output": {
+   "brand": "House",
+   "name": "Eau De",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/House/Elle_Eau_de_Parfum",
+  "output": {
+   "brand": "House",
+   "name": "Elle",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/House/Elle_Extrait_de_Parfum_Extrait",
+  "output": {
+   "brand": "House",
+   "name": "Elle Extrait De Parfum",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/House/Chanel_Parfums",
+  "output": {
+   "brand": "House",
+   "name": "Chanel Parfums",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/House/Bella_Extrait",
+  "output": {
+   "brand": "House",
+   "name": "Bella Extrait",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/House/Soothe_Eau__de_Parfum",
+  "output": {
+   "brand": "House",
+   "name": "Soothe Eau  De Parfum",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/House/Aprile_Extrait_de_Parfum",
+  "output": {
+   "brand": "House",
+   "name": "Aprile",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/House/Aprile_ℙarfum",
+  "output": {
+   "brand": "House",
+   "name": "Aprile ℙarfum",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/House/Hotel_The_Extrait",
+  "output": {
+   "brand": "House",
+   "name": "Hotel The Extrait",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/House/Koala\tParfum",
+  "output": {
+   "brand": "House",
+   "name": "Koala\tparfum",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/House/Midas_Parfum",
+  "output": {
+   "brand": "House",
+   "name": "Midas Parfum",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/House/Mode Eau_de_Parfum",
+  "output": {
+   "brand": "House",
+   "name": "Mode",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/House/le",
+  "output": {
+   "brand": "House",
+   "name": "Le",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/House/le_Parfum_Eau_de_Parfum",
+  "output": {
+   "brand": "House",
+   "name": "Le Parfum",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/House/LA_Parfum_",
+  "output": {
+   "brand": "House",
+   "name": "La Parfum",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/House/tHe_Cologne",
+  "output": {
+   "brand": "House",
+   "name": "The Cologne",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/House/мАЛЕНЬКИЙ_принц_Eau_de_Cologne",
+  "output": {
+   "brand": "House",
+   "name": "Маленький Принц Eau De Cologne",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/House/ΟΔΟΣ_EAU_DE_TOILETTE",
+  "output": {
+   "brand": "House",
+   "name": "Οδος",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/House/ΟΔΟΣ_Parfuḿ",
+  "output": {
+   "brand": "House",
+   "name": "Οδος Parfuḿ",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/House/ὈΔΥΣΣΕΎΣ_La_Cologne",
+  "output": {
+   "brand": "House",
+   "name": "Ὀδυσσεύς La Cologne",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/House/ΣΟΦΟΣ_ΣΣ__Parfum",
+  "output": {
+   "brand": "House",
+   "name": "Σοφος Σσ",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/House/日本_語_Eau_de_Parfum_Intense",
+  "output": {
+   "brand": "House",
+   "name": "日本 語 Eau De Parfum Intense",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/House/香水\tEau_de_Toilette",
+  "output": {
+   "brand": "House",
+   "name": "香水",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/House/香水_eau_de_Karfum",
+  "output": {
+   "brand": "House",
+   "name": "香水 Eau De Karfum",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/House/عود_ملكي_Eau_de_Parfum_Parfum",
+  "output": {
+   "brand": "House",
+   "name": "عود ملكي Eau De Parfum",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/House/ǆungla\nExtrait",
+  "output": {
+   "brand": "House",
+   "name": "Ǆungla\nextrait",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/House/ǅ_PARFUM",
+  "output": {
+   "brand": "House",
+   "name": "Ǆ",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/House/ßtraßeEau_de_Parfum",
+  "output": {
+   "brand": "House",
+   "name": "SStraßeeau De Parfum",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/House/ŉ_eau_de_parfum",
+  "output": {
+   "brand": "House",
+   "name": "ʼN",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/House/ŉ_Elixir",
+  "output": {
+   "brand": "House",
+   "name": "ʼN Elixir",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/House/ﬁne_ﬂeur_Le_Parfum",
+  "output": {
+   "brand": "House",
+   "name": "FIne FLeur Le Parfum",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/House/İstanbulParfum",
+  "output": {
+   "brand": "House",
+   "name": "İstanbul",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/House/ıspanak_Eau_de_Parfum_",
+  "output": {
+   "brand": "House",
+   "name": "Ispanak Eau De Parfum",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/House/i̇__Eau_de_Parfum",
+  "output": {
+   "brand": "House",
+   "name": "İ",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/House/i̇_Eau_de_Toiletteſ",
+  "output": {
+   "brand": "House",
+   "name": "İ Eau De Toiletteſ",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/House/𝒜stral_plane_de_Parfum",
+  "output": {
+   "brand": "House",
+   "name": "𝒜stral Plane De Parfum",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/House/𐐨deseret_𐐀B Cologne",
+  "output": {
+   "brand": "House",
+   "name": "𐐨deseret 𐐀b",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/House/😀_emoji_🌸_parfum",
+  "output": {
+   "brand": "House",
+   "name": "😀 Emoji 🌸",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/House/a\nExtrait_de_Parfum",
+  "output": {
+   "brand": "House",
+   "name": "A",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/House/A_Eau_de_Parfum",
+  "output": {
+   "brand": "House",
+   "name": "A",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/House/A_Extrait_de_Parfum_Extrait",
+  "output": {
+   "brand": "House",
+   "name": "A Extrait De Parfum",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/House/_Parfums",
+  "output": {
+   "brand": "House",
+   "name": "Parfums",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/House/x-y_Extrait",
+  "output": {
+   "brand": "House",
+   "name": "X-y",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/House/o'clock_Eau__de_Parfum",
+  "output": {
+   "brand": "House",
+   "name": "O'clock Eau  De Parfum",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/House/mcqueen_Extrait_de_Parfum",
+  "output": {
+   "brand": "House",
+   "name": "Mcqueen",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/House/mcqueen_ℙarfum",
+  "output": {
+   "brand": "House",
+   "name": "Mcqueen ℙarfum",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/House/a.b_The_Extrait",
+  "output": {
+   "brand": "House",
+   "name": "A.b The Extrait",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/House/_\tParfum",
+  "output": {
+   "brand": "House",
+   "name": "",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/House/-_Parfum",
+  "output": {
+   "brand": "House",
+   "name": "-",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/House/ǆ Eau_de_Parfum",
+  "output": {
+   "brand": "House",
+   "name": "Ǆ",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/House/ǈ",
+  "output": {
+   "brand": "House",
+   "name": "Ǉ",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/House/ǈ_Parfum_Eau_de_Parfum",
+  "output": {
+   "brand": "House",
+   "name": "Ǉ",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/House/ǋ_Parfum_",
+  "output": {
+   "brand": "House",
+   "name": "Ǌ Parfum",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/House/ῼ_Cologne",
+  "output": {
+   "brand": "House",
+   "name": "ΩΙ",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/House/ᾳ_Eau_de_Cologne",
+  "output": {
+   "brand": "House",
+   "name": "ΑΙ Eau De Cologne",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/House/ա_EAU_DE_TOILETTE",
+  "output": {
+   "brand": "House",
+   "name": "Ա",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/House/ա_Parfuḿ",
+  "output": {
+   "brand": "House",
+   "name": "Ա Parfuḿ",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/House/ⓐ_La_Cologne",
+  "output": {
+   "brand": "House",
+   "name": "Ⓐ La Cologne",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/House/ａ__Parfum",
+  "output": {
+   "brand": "House",
+   "name": "Ａ",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/House/straße_ẞ_Eau_de_Parfum_Intense",
+  "output": {
+   "brand": "House",
+   "name": "Straße ẞ Eau De Parfum Intense",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/House/ŉ_ŉ\tEau_de_Toilette",
+  "output": {
+   "brand": "House",
+   "name": "ʼN ʼN",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/House/ŉ_ŉ_eau_de_Karfum",
+  "output": {
+   "brand": "House",
+   "name": "ʼN ʼN Eau De Karfum",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/House/ὒ_Eau_de_Parfum_Parfum",
+  "output": {
+   "brand": "House",
+   "name": "Υ̓̀ Eau De Parfum",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/House/ﬃ\nExtrait",
+  "output": {
+   "brand": "House",
+   "name": "FFI",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/House/και_ΤΕΛΟΣ_PARFUM",
+  "output": {
+   "brand": "House",
+   "name": "Και Τελος",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/House/Sauvage_Eau_de_Parfum_2015",
+  "output": {
+   "brand": "House",
+   "name": "Sauvage",
+   "year": 2015
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/House/Sauvage__2015\t_Parfum",
+  "output": {
+   "brand": "House",
+   "name": "Sauvage  2015",
+   "year": 2015
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/House/Sauvage_Parfum_20155",
+  "output": {
+   "brand": "House",
+   "name": "Sauvage Parfum 20155",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/House/Sauvage_201",
+  "output": {
+   "brand": "House",
+   "name": "Sauvage 201",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/House/Sauvage_2015.",
+  "output": {
+   "brand": "House",
+   "name": "Sauvage 2015.",
+   "year": 2015
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/House/sauvage_2015_Eau_de_Parfum",
+  "output": {
+   "brand": "House",
+   "name": "Sauvage 2015",
+   "year": 2015
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/House/sauvage_Eau_de_Parfum__2015\t",
+  "output": {
+   "brand": "House",
+   "name": "Sauvage",
+   "year": 2015
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/House/sauvage_20155_Parfum",
+  "output": {
+   "brand": "House",
+   "name": "Sauvage 20155",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/House/sauvage_Parfum_1234",
+  "output": {
+   "brand": "House",
+   "name": "Sauvage Parfum 1234",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/House/sauvage_2015.",
+  "output": {
+   "brand": "House",
+   "name": "Sauvage 2015.",
+   "year": 2015
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/House/SAUVAGE_2015",
+  "output": {
+   "brand": "House",
+   "name": "Sauvage",
+   "year": 2015
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/House/SAUVAGE__2015\t_Eau_de_Parfum",
+  "output": {
+   "brand": "House",
+   "name": "Sauvage  2015",
+   "year": 2015
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/House/SAUVAGE_Eau_de_Parfum_20155",
+  "output": {
+   "brand": "House",
+   "name": "Sauvage Eau De Parfum 20155",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/House/SAUVAGE_1234_Parfum",
+  "output": {
+   "brand": "House",
+   "name": "Sauvage 1234",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/House/SAUVAGE_Parfum_2015_Edition",
+  "output": {
+   "brand": "House",
+   "name": "Sauvage Parfum 2015 Edition",
+   "year": 2015
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/House/Bleu_de_Chanel_2015",
+  "output": {
+   "brand": "House",
+   "name": "Bleu De Chanel",
+   "year": 2015
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/House/Bleu_de_Chanel__2015\t",
+  "output": {
+   "brand": "House",
+   "name": "Bleu De Chanel",
+   "year": 2015
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/House/Bleu_de_Chanel_20155_Eau_de_Parfum",
+  "output": {
+   "brand": "House",
+   "name": "Bleu De Chanel 20155",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/House/Bleu_de_Chanel_Eau_de_Parfum_1234",
+  "output": {
+   "brand": "House",
+   "name": "Bleu De Chanel Eau De Parfum 1234",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/House/Bleu_de_Chanel_2015_Edition_Parfum",
+  "output": {
+   "brand": "House",
+   "name": "Bleu De Chanel 2015 Edition",
+   "year": 2015
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/House/L'Heure_Bleue_Parfum",
+  "output": {
+   "brand": "House",
+   "name": "L'heure Bleue",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/House/L'Heure_Bleue__2015\t",
+  "output": {
+   "brand": "House",
+   "name": "L'heure Bleue",
+   "year": 2015
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/House/L'Heure_Bleue_20155",
+  "output": {
+   "brand": "House",
+   "name": "L'heure Bleue 20155",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/House/L'Heure_Bleue_1234_Eau_de_Parfum",
+  "output": {
+   "brand": "House",
+   "name": "L'heure Bleue 1234",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/House/L'Heure_Bleue_Eau_de_Parfum_2015_Edition",
+  "output": {
+   "brand": "House",
+   "name": "L'heure Bleue Eau De Parfum 2015 Edition",
+   "year": 2015
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/House/N°5_Parfum",
+  "output": {
+   "brand": "House",
+   "name": "N°5",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/House/N°5_Parfum_2015_",
+  "output": {
+   "brand": "House",
+   "name": "N°5",
+   "year": 2015
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/House/N°5_20155",
+  "output": {
+   "brand": "House",
+   "name": "N°5 20155",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/House/N°5_1234",
+  "output": {
+   "brand": "House",
+   "name": "N°5 1234",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/House/N°5_2015_Edition_Eau_de_Parfum",
+  "output": {
+   "brand": "House",
+   "name": "N°5 2015 Edition",
+   "year": 2015
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/House/No._5_Eau_de_Parfum",
+  "output": {
+   "brand": "House",
+   "name": "No. 5",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/House/No._5_2015__Parfum",
+  "output": {
+   "brand": "House",
+   "name": "No. 5 2015",
+   "year": 2015
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/House/No._5_Parfum_1900",
+  "output": {
+   "brand": "House",
+   "name": "No. 5",
+   "year": 1900
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/House/No._5_1234",
+  "output": {
+   "brand": "House",
+   "name": "No. 5 1234",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/House/No._5_2015_Edition",
+  "output": {
+   "brand": "House",
+   "name": "No. 5 2015 Edition",
+   "year": 2015
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/House/1_Million_Eau_de_Parfum",
+  "output": {
+   "brand": "House",
+   "name": "1 Million",
+   "year": null
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/House/1_Million_Eau_de_Parfum_2015_",
+  "output": {
+   "brand": "House",
+   "name": "1 Million",
+   "year": 2015
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/House/1_Million_1900_Parfum",
+  "output": {
+   "brand": "House",
+   "name": "1 Million 1900",
+   "year": 1900
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/House/1_Million_Parfum_2016_1234",
+  "output": {
+   "brand": "House",
+   "name": "1 Million Parfum 2016",
+   "year": 2016
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/House/1_Million_2015_Edition",
+  "output": {
+   "brand": "House",
+   "name": "1 Million 2015 Edition",
+   "year": 2015
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/House/_2015_",
+  "output": {
+   "brand": "House",
+   "name": "",
+   "year": 2015
+  }
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/House/Le​Parfum",
+  "output": {
+   "brand": "House",
+   "name": "Le​",
+   "year": null
+  }
+ }
+]

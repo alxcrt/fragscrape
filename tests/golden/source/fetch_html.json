@@ -1,0 +1,4390 @@
+[
+ {
+  "input": {
+   "url": "https://www.parfumo.com/Perfumes/Creed/aventus",
+   "needs": null,
+   "asker": "waiting",
+   "response": [
+    {
+     "status": 200,
+     "body": "<html><h1 class=\"p_name_h1\">Aventus</h1> é 🧴</html>",
+     "redirect": ""
+    }
+   ]
+  },
+  "output": {
+   "html": "<html><h1 class=\"p_name_h1\">Aventus</h1> é 🧴</html>",
+   "asked": [
+    "https://www.parfumo.com/Perfumes/Creed/aventus"
+   ]
+  }
+ },
+ {
+  "input": {
+   "url": "https://www.parfumo.com/Perfumes/Creed/aventus",
+   "needs": null,
+   "asker": "background",
+   "response": [
+    {
+     "status": 200,
+     "body": "<html><h1 class=\"p_name_h1\">Aventus</h1> é 🧴</html>",
+     "redirect": ""
+    }
+   ]
+  },
+  "output": {
+   "html": "<html><h1 class=\"p_name_h1\">Aventus</h1> é 🧴</html>",
+   "asked": [
+    "https://www.parfumo.com/Perfumes/Creed/aventus"
+   ]
+  }
+ },
+ {
+  "input": {
+   "url": "https://www.parfumo.com/Perfumes/Creed/aventus",
+   "needs": null,
+   "asker": "waiting",
+   "response": [
+    {
+     "status": 200,
+     "body": "",
+     "redirect": ""
+    }
+   ]
+  },
+  "output": {
+   "html": "",
+   "asked": [
+    "https://www.parfumo.com/Perfumes/Creed/aventus"
+   ]
+  }
+ },
+ {
+  "input": {
+   "url": "https://www.parfumo.com/Perfumes/Creed/aventus",
+   "needs": null,
+   "asker": "background",
+   "response": [
+    {
+     "status": 200,
+     "body": "",
+     "redirect": ""
+    }
+   ]
+  },
+  "output": {
+   "html": "",
+   "asked": [
+    "https://www.parfumo.com/Perfumes/Creed/aventus"
+   ]
+  }
+ },
+ {
+  "input": {
+   "url": "https://www.parfumo.com/Perfumes/Creed/aventus",
+   "needs": null,
+   "asker": "waiting",
+   "response": [
+    {
+     "status": 404,
+     "body": "gone",
+     "redirect": ""
+    }
+   ]
+  },
+  "output": {
+   "html": "",
+   "asked": [
+    "https://www.parfumo.com/Perfumes/Creed/aventus"
+   ]
+  }
+ },
+ {
+  "input": {
+   "url": "https://www.parfumo.com/Perfumes/Creed/aventus",
+   "needs": null,
+   "asker": "background",
+   "response": [
+    {
+     "status": 404,
+     "body": "gone",
+     "redirect": ""
+    }
+   ]
+  },
+  "output": {
+   "html": "",
+   "asked": [
+    "https://www.parfumo.com/Perfumes/Creed/aventus"
+   ]
+  }
+ },
+ {
+  "input": {
+   "url": "https://www.parfumo.com/Perfumes/Creed/aventus",
+   "needs": null,
+   "asker": "waiting",
+   "response": [
+    {
+     "status": 500,
+     "body": "broken",
+     "redirect": ""
+    }
+   ]
+  },
+  "output": {
+   "error": "HTTP 500",
+   "busy": false,
+   "asked": [
+    "https://www.parfumo.com/Perfumes/Creed/aventus"
+   ]
+  }
+ },
+ {
+  "input": {
+   "url": "https://www.parfumo.com/Perfumes/Creed/aventus",
+   "needs": null,
+   "asker": "background",
+   "response": [
+    {
+     "status": 500,
+     "body": "broken",
+     "redirect": ""
+    }
+   ]
+  },
+  "output": {
+   "error": "HTTP 500",
+   "busy": false,
+   "asked": [
+    "https://www.parfumo.com/Perfumes/Creed/aventus"
+   ]
+  }
+ },
+ {
+  "input": {
+   "url": "https://www.parfumo.com/Perfumes/Creed/aventus",
+   "needs": null,
+   "asker": "waiting",
+   "response": [
+    {
+     "status": 410,
+     "body": "",
+     "redirect": ""
+    }
+   ]
+  },
+  "output": {
+   "error": "HTTP 410",
+   "busy": false,
+   "asked": [
+    "https://www.parfumo.com/Perfumes/Creed/aventus"
+   ]
+  }
+ },
+ {
+  "input": {
+   "url": "https://www.parfumo.com/Perfumes/Creed/aventus",
+   "needs": null,
+   "asker": "background",
+   "response": [
+    {
+     "status": 410,
+     "body": "",
+     "redirect": ""
+    }
+   ]
+  },
+  "output": {
+   "error": "HTTP 410",
+   "busy": false,
+   "asked": [
+    "https://www.parfumo.com/Perfumes/Creed/aventus"
+   ]
+  }
+ },
+ {
+  "input": {
+   "url": "https://www.parfumo.com/Perfumes/Creed/aventus",
+   "needs": null,
+   "asker": "waiting",
+   "response": [
+    {
+     "status": 204,
+     "body": "",
+     "redirect": ""
+    }
+   ]
+  },
+  "output": {
+   "error": "HTTP 204",
+   "busy": false,
+   "asked": [
+    "https://www.parfumo.com/Perfumes/Creed/aventus"
+   ]
+  }
+ },
+ {
+  "input": {
+   "url": "https://www.parfumo.com/Perfumes/Creed/aventus",
+   "needs": null,
+   "asker": "background",
+   "response": [
+    {
+     "status": 204,
+     "body": "",
+     "redirect": ""
+    }
+   ]
+  },
+  "output": {
+   "error": "HTTP 204",
+   "busy": false,
+   "asked": [
+    "https://www.parfumo.com/Perfumes/Creed/aventus"
+   ]
+  }
+ },
+ {
+  "input": {
+   "url": "https://www.parfumo.com/Perfumes/Creed/aventus",
+   "needs": null,
+   "asker": "waiting",
+   "response": [
+    {
+     "status": 429,
+     "body": "",
+     "redirect": ""
+    }
+   ]
+  },
+  "output": {
+   "error": "This perfume's data is not stored yet and cannot be fetched right now; try again later",
+   "busy": true,
+   "asked": [
+    "https://www.parfumo.com/Perfumes/Creed/aventus"
+   ]
+  }
+ },
+ {
+  "input": {
+   "url": "https://www.parfumo.com/Perfumes/Creed/aventus",
+   "needs": null,
+   "asker": "background",
+   "response": [
+    {
+     "status": 429,
+     "body": "",
+     "redirect": ""
+    }
+   ]
+  },
+  "output": {
+   "error": "This perfume's data is not stored yet and cannot be fetched right now; try again later",
+   "busy": true,
+   "asked": [
+    "https://www.parfumo.com/Perfumes/Creed/aventus"
+   ]
+  }
+ },
+ {
+  "input": {
+   "url": "https://www.parfumo.com/Perfumes/Creed/aventus",
+   "needs": null,
+   "asker": "waiting",
+   "response": [
+    {
+     "status": 403,
+     "body": "",
+     "redirect": ""
+    }
+   ]
+  },
+  "output": {
+   "error": "This perfume's data is not stored yet and cannot be fetched right now; try again later",
+   "busy": true,
+   "asked": [
+    "https://www.parfumo.com/Perfumes/Creed/aventus"
+   ]
+  }
+ },
+ {
+  "input": {
+   "url": "https://www.parfumo.com/Perfumes/Creed/aventus",
+   "needs": null,
+   "asker": "background",
+   "response": [
+    {
+     "status": 403,
+     "body": "",
+     "redirect": ""
+    }
+   ]
+  },
+  "output": {
+   "error": "This perfume's data is not stored yet and cannot be fetched right now; try again later",
+   "busy": true,
+   "asked": [
+    "https://www.parfumo.com/Perfumes/Creed/aventus"
+   ]
+  }
+ },
+ {
+  "input": {
+   "url": "https://www.parfumo.com/Perfumes/Creed/aventus",
+   "needs": null,
+   "asker": "waiting",
+   "response": [
+    {
+     "status": 200,
+     "body": "<title>Just a moment...</title>",
+     "redirect": ""
+    }
+   ]
+  },
+  "output": {
+   "error": "This perfume's data is not stored yet and cannot be fetched right now; try again later",
+   "busy": true,
+   "asked": [
+    "https://www.parfumo.com/Perfumes/Creed/aventus"
+   ]
+  }
+ },
+ {
+  "input": {
+   "url": "https://www.parfumo.com/Perfumes/Creed/aventus",
+   "needs": null,
+   "asker": "background",
+   "response": [
+    {
+     "status": 200,
+     "body": "<title>Just a moment...</title>",
+     "redirect": ""
+    }
+   ]
+  },
+  "output": {
+   "error": "This perfume's data is not stored yet and cannot be fetched right now; try again later",
+   "busy": true,
+   "asked": [
+    "https://www.parfumo.com/Perfumes/Creed/aventus"
+   ]
+  }
+ },
+ {
+  "input": {
+   "url": "https://www.parfumo.com/Perfumes/Creed/aventus",
+   "needs": null,
+   "asker": "waiting",
+   "response": [
+    {
+     "status": 301,
+     "body": "",
+     "redirect": "https://www.parfumo.com/Perfumes/Creed/Aventus"
+    },
+    {
+     "status": 200,
+     "body": "<html><h1 class=\"p_name_h1\">Aventus</h1> é 🧴</html>",
+     "redirect": ""
+    }
+   ]
+  },
+  "output": {
+   "html": "<html><h1 class=\"p_name_h1\">Aventus</h1> é 🧴</html>",
+   "asked": [
+    "https://www.parfumo.com/Perfumes/Creed/aventus",
+    "https://www.parfumo.com/Perfumes/Creed/Aventus"
+   ]
+  }
+ },
+ {
+  "input": {
+   "url": "https://www.parfumo.com/Perfumes/Creed/aventus",
+   "needs": null,
+   "asker": "background",
+   "response": [
+    {
+     "status": 301,
+     "body": "",
+     "redirect": "https://www.parfumo.com/Perfumes/Creed/Aventus"
+    },
+    {
+     "status": 200,
+     "body": "<html><h1 class=\"p_name_h1\">Aventus</h1> é 🧴</html>",
+     "redirect": ""
+    }
+   ]
+  },
+  "output": {
+   "html": "<html><h1 class=\"p_name_h1\">Aventus</h1> é 🧴</html>",
+   "asked": [
+    "https://www.parfumo.com/Perfumes/Creed/aventus",
+    "https://www.parfumo.com/Perfumes/Creed/Aventus"
+   ]
+  }
+ },
+ {
+  "input": {
+   "url": "https://www.parfumo.com/Perfumes/Creed/aventus",
+   "needs": null,
+   "asker": "waiting",
+   "response": [
+    {
+     "status": 302,
+     "body": "",
+     "redirect": "/Perfumes/Creed/Aventus"
+    },
+    {
+     "status": 404,
+     "body": "",
+     "redirect": ""
+    }
+   ]
+  },
+  "output": {
+   "html": "",
+   "asked": [
+    "https://www.parfumo.com/Perfumes/Creed/aventus",
+    "https://www.parfumo.com/Perfumes/Creed/Aventus"
+   ]
+  }
+ },
+ {
+  "input": {
+   "url": "https://www.parfumo.com/Perfumes/Creed/aventus",
+   "needs": null,
+   "asker": "background",
+   "response": [
+    {
+     "status": 302,
+     "body": "",
+     "redirect": "/Perfumes/Creed/Aventus"
+    },
+    {
+     "status": 404,
+     "body": "",
+     "redirect": ""
+    }
+   ]
+  },
+  "output": {
+   "html": "",
+   "asked": [
+    "https://www.parfumo.com/Perfumes/Creed/aventus",
+    "https://www.parfumo.com/Perfumes/Creed/Aventus"
+   ]
+  }
+ },
+ {
+  "input": {
+   "url": "https://www.parfumo.com/Perfumes/Creed/aventus",
+   "needs": null,
+   "asker": "waiting",
+   "response": [
+    {
+     "status": 301,
+     "body": "",
+     "redirect": "/"
+    },
+    {
+     "status": 200,
+     "body": "the front page",
+     "redirect": ""
+    }
+   ]
+  },
+  "output": {
+   "html": "the front page",
+   "asked": [
+    "https://www.parfumo.com/Perfumes/Creed/aventus",
+    "https://www.parfumo.com/"
+   ]
+  }
+ },
+ {
+  "input": {
+   "url": "https://www.parfumo.com/Perfumes/Creed/aventus",
+   "needs": null,
+   "asker": "background",
+   "response": [
+    {
+     "status": 301,
+     "body": "",
+     "redirect": "/"
+    },
+    {
+     "status": 200,
+     "body": "the front page",
+     "redirect": ""
+    }
+   ]
+  },
+  "output": {
+   "html": "the front page",
+   "asked": [
+    "https://www.parfumo.com/Perfumes/Creed/aventus",
+    "https://www.parfumo.com/"
+   ]
+  }
+ },
+ {
+  "input": {
+   "url": "https://www.parfumo.com/Perfumes/Creed/aventus",
+   "needs": null,
+   "asker": "waiting",
+   "response": [
+    {
+     "status": 301,
+     "body": "",
+     "redirect": "https://example.com/elsewhere"
+    }
+   ]
+  },
+  "output": {
+   "html": "",
+   "asked": [
+    "https://www.parfumo.com/Perfumes/Creed/aventus"
+   ]
+  }
+ },
+ {
+  "input": {
+   "url": "https://www.parfumo.com/Perfumes/Creed/aventus",
+   "needs": null,
+   "asker": "background",
+   "response": [
+    {
+     "status": 301,
+     "body": "",
+     "redirect": "https://example.com/elsewhere"
+    }
+   ]
+  },
+  "output": {
+   "html": "",
+   "asked": [
+    "https://www.parfumo.com/Perfumes/Creed/aventus"
+   ]
+  }
+ },
+ {
+  "input": {
+   "url": "https://www.parfumo.com/Perfumes/Creed/aventus",
+   "needs": null,
+   "asker": "waiting",
+   "response": [
+    {
+     "status": 301,
+     "body": "",
+     "redirect": "/a"
+    },
+    {
+     "status": 302,
+     "body": "",
+     "redirect": "/b"
+    }
+   ]
+  },
+  "output": {
+   "html": "",
+   "asked": [
+    "https://www.parfumo.com/Perfumes/Creed/aventus",
+    "https://www.parfumo.com/a"
+   ]
+  }
+ },
+ {
+  "input": {
+   "url": "https://www.parfumo.com/Perfumes/Creed/aventus",
+   "needs": null,
+   "asker": "background",
+   "response": [
+    {
+     "status": 301,
+     "body": "",
+     "redirect": "/a"
+    },
+    {
+     "status": 302,
+     "body": "",
+     "redirect": "/b"
+    }
+   ]
+  },
+  "output": {
+   "html": "",
+   "asked": [
+    "https://www.parfumo.com/Perfumes/Creed/aventus",
+    "https://www.parfumo.com/a"
+   ]
+  }
+ },
+ {
+  "input": {
+   "url": "https://www.parfumo.com/Perfumes/Creed/aventus",
+   "needs": null,
+   "asker": "waiting",
+   "response": [
+    {
+     "status": 301,
+     "body": "",
+     "redirect": "/a"
+    },
+    {
+     "status": 503,
+     "body": "",
+     "redirect": ""
+    }
+   ]
+  },
+  "output": {
+   "error": "HTTP 503",
+   "busy": false,
+   "asked": [
+    "https://www.parfumo.com/Perfumes/Creed/aventus",
+    "https://www.parfumo.com/a"
+   ]
+  }
+ },
+ {
+  "input": {
+   "url": "https://www.parfumo.com/Perfumes/Creed/aventus",
+   "needs": null,
+   "asker": "background",
+   "response": [
+    {
+     "status": 301,
+     "body": "",
+     "redirect": "/a"
+    },
+    {
+     "status": 503,
+     "body": "",
+     "redirect": ""
+    }
+   ]
+  },
+  "output": {
+   "error": "HTTP 503",
+   "busy": false,
+   "asked": [
+    "https://www.parfumo.com/Perfumes/Creed/aventus",
+    "https://www.parfumo.com/a"
+   ]
+  }
+ },
+ {
+  "input": {
+   "url": "https://www.parfumo.com/Perfumes/Creed/aventus",
+   "needs": null,
+   "asker": "waiting",
+   "response": [
+    {
+     "status": 301,
+     "body": "",
+     "redirect": ""
+    },
+    {
+     "status": 200,
+     "body": "the same address again",
+     "redirect": ""
+    }
+   ]
+  },
+  "output": {
+   "html": "the same address again",
+   "asked": [
+    "https://www.parfumo.com/Perfumes/Creed/aventus",
+    "https://www.parfumo.com/Perfumes/Creed/aventus"
+   ]
+  }
+ },
+ {
+  "input": {
+   "url": "https://www.parfumo.com/Perfumes/Creed/aventus",
+   "needs": null,
+   "asker": "background",
+   "response": [
+    {
+     "status": 301,
+     "body": "",
+     "redirect": ""
+    },
+    {
+     "status": 200,
+     "body": "the same address again",
+     "redirect": ""
+    }
+   ]
+  },
+  "output": {
+   "html": "the same address again",
+   "asked": [
+    "https://www.parfumo.com/Perfumes/Creed/aventus",
+    "https://www.parfumo.com/Perfumes/Creed/aventus"
+   ]
+  }
+ },
+ {
+  "input": {
+   "url": "https://www.parfumo.com/Perfumes/Creed/aventus",
+   "needs": "",
+   "asker": "waiting",
+   "response": [
+    {
+     "status": 200,
+     "body": "<html><h1 class=\"p_name_h1\">Aventus</h1> é 🧴</html>",
+     "redirect": ""
+    }
+   ]
+  },
+  "output": {
+   "html": "<html><h1 class=\"p_name_h1\">Aventus</h1> é 🧴</html>",
+   "asked": [
+    "https://www.parfumo.com/Perfumes/Creed/aventus"
+   ]
+  }
+ },
+ {
+  "input": {
+   "url": "https://www.parfumo.com/Perfumes/Creed/aventus",
+   "needs": "",
+   "asker": "background",
+   "response": [
+    {
+     "status": 200,
+     "body": "<html><h1 class=\"p_name_h1\">Aventus</h1> é 🧴</html>",
+     "redirect": ""
+    }
+   ]
+  },
+  "output": {
+   "html": "<html><h1 class=\"p_name_h1\">Aventus</h1> é 🧴</html>",
+   "asked": [
+    "https://www.parfumo.com/Perfumes/Creed/aventus"
+   ]
+  }
+ },
+ {
+  "input": {
+   "url": "https://www.parfumo.com/Perfumes/Creed/aventus",
+   "needs": "",
+   "asker": "waiting",
+   "response": [
+    {
+     "status": 200,
+     "body": "",
+     "redirect": ""
+    }
+   ]
+  },
+  "output": {
+   "html": "",
+   "asked": [
+    "https://www.parfumo.com/Perfumes/Creed/aventus"
+   ]
+  }
+ },
+ {
+  "input": {
+   "url": "https://www.parfumo.com/Perfumes/Creed/aventus",
+   "needs": "",
+   "asker": "background",
+   "response": [
+    {
+     "status": 200,
+     "body": "",
+     "redirect": ""
+    }
+   ]
+  },
+  "output": {
+   "html": "",
+   "asked": [
+    "https://www.parfumo.com/Perfumes/Creed/aventus"
+   ]
+  }
+ },
+ {
+  "input": {
+   "url": "https://www.parfumo.com/Perfumes/Creed/aventus",
+   "needs": "",
+   "asker": "waiting",
+   "response": [
+    {
+     "status": 404,
+     "body": "gone",
+     "redirect": ""
+    }
+   ]
+  },
+  "output": {
+   "html": "",
+   "asked": [
+    "https://www.parfumo.com/Perfumes/Creed/aventus"
+   ]
+  }
+ },
+ {
+  "input": {
+   "url": "https://www.parfumo.com/Perfumes/Creed/aventus",
+   "needs": "",
+   "asker": "background",
+   "response": [
+    {
+     "status": 404,
+     "body": "gone",
+     "redirect": ""
+    }
+   ]
+  },
+  "output": {
+   "html": "",
+   "asked": [
+    "https://www.parfumo.com/Perfumes/Creed/aventus"
+   ]
+  }
+ },
+ {
+  "input": {
+   "url": "https://www.parfumo.com/Perfumes/Creed/aventus",
+   "needs": "",
+   "asker": "waiting",
+   "response": [
+    {
+     "status": 500,
+     "body": "broken",
+     "redirect": ""
+    }
+   ]
+  },
+  "output": {
+   "error": "HTTP 500",
+   "busy": false,
+   "asked": [
+    "https://www.parfumo.com/Perfumes/Creed/aventus"
+   ]
+  }
+ },
+ {
+  "input": {
+   "url": "https://www.parfumo.com/Perfumes/Creed/aventus",
+   "needs": "",
+   "asker": "background",
+   "response": [
+    {
+     "status": 500,
+     "body": "broken",
+     "redirect": ""
+    }
+   ]
+  },
+  "output": {
+   "error": "HTTP 500",
+   "busy": false,
+   "asked": [
+    "https://www.parfumo.com/Perfumes/Creed/aventus"
+   ]
+  }
+ },
+ {
+  "input": {
+   "url": "https://www.parfumo.com/Perfumes/Creed/aventus",
+   "needs": "",
+   "asker": "waiting",
+   "response": [
+    {
+     "status": 410,
+     "body": "",
+     "redirect": ""
+    }
+   ]
+  },
+  "output": {
+   "error": "HTTP 410",
+   "busy": false,
+   "asked": [
+    "https://www.parfumo.com/Perfumes/Creed/aventus"
+   ]
+  }
+ },
+ {
+  "input": {
+   "url": "https://www.parfumo.com/Perfumes/Creed/aventus",
+   "needs": "",
+   "asker": "background",
+   "response": [
+    {
+     "status": 410,
+     "body": "",
+     "redirect": ""
+    }
+   ]
+  },
+  "output": {
+   "error": "HTTP 410",
+   "busy": false,
+   "asked": [
+    "https://www.parfumo.com/Perfumes/Creed/aventus"
+   ]
+  }
+ },
+ {
+  "input": {
+   "url": "https://www.parfumo.com/Perfumes/Creed/aventus",
+   "needs": "",
+   "asker": "waiting",
+   "response": [
+    {
+     "status": 204,
+     "body": "",
+     "redirect": ""
+    }
+   ]
+  },
+  "output": {
+   "error": "HTTP 204",
+   "busy": false,
+   "asked": [
+    "https://www.parfumo.com/Perfumes/Creed/aventus"
+   ]
+  }
+ },
+ {
+  "input": {
+   "url": "https://www.parfumo.com/Perfumes/Creed/aventus",
+   "needs": "",
+   "asker": "background",
+   "response": [
+    {
+     "status": 204,
+     "body": "",
+     "redirect": ""
+    }
+   ]
+  },
+  "output": {
+   "error": "HTTP 204",
+   "busy": false,
+   "asked": [
+    "https://www.parfumo.com/Perfumes/Creed/aventus"
+   ]
+  }
+ },
+ {
+  "input": {
+   "url": "https://www.parfumo.com/Perfumes/Creed/aventus",
+   "needs": "",
+   "asker": "waiting",
+   "response": [
+    {
+     "status": 429,
+     "body": "",
+     "redirect": ""
+    }
+   ]
+  },
+  "output": {
+   "error": "This perfume's data is not stored yet and cannot be fetched right now; try again later",
+   "busy": true,
+   "asked": [
+    "https://www.parfumo.com/Perfumes/Creed/aventus"
+   ]
+  }
+ },
+ {
+  "input": {
+   "url": "https://www.parfumo.com/Perfumes/Creed/aventus",
+   "needs": "",
+   "asker": "background",
+   "response": [
+    {
+     "status": 429,
+     "body": "",
+     "redirect": ""
+    }
+   ]
+  },
+  "output": {
+   "error": "This perfume's data is not stored yet and cannot be fetched right now; try again later",
+   "busy": true,
+   "asked": [
+    "https://www.parfumo.com/Perfumes/Creed/aventus"
+   ]
+  }
+ },
+ {
+  "input": {
+   "url": "https://www.parfumo.com/Perfumes/Creed/aventus",
+   "needs": "",
+   "asker": "waiting",
+   "response": [
+    {
+     "status": 403,
+     "body": "",
+     "redirect": ""
+    }
+   ]
+  },
+  "output": {
+   "error": "This perfume's data is not stored yet and cannot be fetched right now; try again later",
+   "busy": true,
+   "asked": [
+    "https://www.parfumo.com/Perfumes/Creed/aventus"
+   ]
+  }
+ },
+ {
+  "input": {
+   "url": "https://www.parfumo.com/Perfumes/Creed/aventus",
+   "needs": "",
+   "asker": "background",
+   "response": [
+    {
+     "status": 403,
+     "body": "",
+     "redirect": ""
+    }
+   ]
+  },
+  "output": {
+   "error": "This perfume's data is not stored yet and cannot be fetched right now; try again later",
+   "busy": true,
+   "asked": [
+    "https://www.parfumo.com/Perfumes/Creed/aventus"
+   ]
+  }
+ },
+ {
+  "input": {
+   "url": "https://www.parfumo.com/Perfumes/Creed/aventus",
+   "needs": "",
+   "asker": "waiting",
+   "response": [
+    {
+     "status": 200,
+     "body": "<title>Just a moment...</title>",
+     "redirect": ""
+    }
+   ]
+  },
+  "output": {
+   "error": "This perfume's data is not stored yet and cannot be fetched right now; try again later",
+   "busy": true,
+   "asked": [
+    "https://www.parfumo.com/Perfumes/Creed/aventus"
+   ]
+  }
+ },
+ {
+  "input": {
+   "url": "https://www.parfumo.com/Perfumes/Creed/aventus",
+   "needs": "",
+   "asker": "background",
+   "response": [
+    {
+     "status": 200,
+     "body": "<title>Just a moment...</title>",
+     "redirect": ""
+    }
+   ]
+  },
+  "output": {
+   "error": "This perfume's data is not stored yet and cannot be fetched right now; try again later",
+   "busy": true,
+   "asked": [
+    "https://www.parfumo.com/Perfumes/Creed/aventus"
+   ]
+  }
+ },
+ {
+  "input": {
+   "url": "https://www.parfumo.com/Perfumes/Creed/aventus",
+   "needs": "",
+   "asker": "waiting",
+   "response": [
+    {
+     "status": 301,
+     "body": "",
+     "redirect": "https://www.parfumo.com/Perfumes/Creed/Aventus"
+    },
+    {
+     "status": 200,
+     "body": "<html><h1 class=\"p_name_h1\">Aventus</h1> é 🧴</html>",
+     "redirect": ""
+    }
+   ]
+  },
+  "output": {
+   "html": "<html><h1 class=\"p_name_h1\">Aventus</h1> é 🧴</html>",
+   "asked": [
+    "https://www.parfumo.com/Perfumes/Creed/aventus",
+    "https://www.parfumo.com/Perfumes/Creed/Aventus"
+   ]
+  }
+ },
+ {
+  "input": {
+   "url": "https://www.parfumo.com/Perfumes/Creed/aventus",
+   "needs": "",
+   "asker": "background",
+   "response": [
+    {
+     "status": 301,
+     "body": "",
+     "redirect": "https://www.parfumo.com/Perfumes/Creed/Aventus"
+    },
+    {
+     "status": 200,
+     "body": "<html><h1 class=\"p_name_h1\">Aventus</h1> é 🧴</html>",
+     "redirect": ""
+    }
+   ]
+  },
+  "output": {
+   "html": "<html><h1 class=\"p_name_h1\">Aventus</h1> é 🧴</html>",
+   "asked": [
+    "https://www.parfumo.com/Perfumes/Creed/aventus",
+    "https://www.parfumo.com/Perfumes/Creed/Aventus"
+   ]
+  }
+ },
+ {
+  "input": {
+   "url": "https://www.parfumo.com/Perfumes/Creed/aventus",
+   "needs": "",
+   "asker": "waiting",
+   "response": [
+    {
+     "status": 302,
+     "body": "",
+     "redirect": "/Perfumes/Creed/Aventus"
+    },
+    {
+     "status": 404,
+     "body": "",
+     "redirect": ""
+    }
+   ]
+  },
+  "output": {
+   "html": "",
+   "asked": [
+    "https://www.parfumo.com/Perfumes/Creed/aventus",
+    "https://www.parfumo.com/Perfumes/Creed/Aventus"
+   ]
+  }
+ },
+ {
+  "input": {
+   "url": "https://www.parfumo.com/Perfumes/Creed/aventus",
+   "needs": "",
+   "asker": "background",
+   "response": [
+    {
+     "status": 302,
+     "body": "",
+     "redirect": "/Perfumes/Creed/Aventus"
+    },
+    {
+     "status": 404,
+     "body": "",
+     "redirect": ""
+    }
+   ]
+  },
+  "output": {
+   "html": "",
+   "asked": [
+    "https://www.parfumo.com/Perfumes/Creed/aventus",
+    "https://www.parfumo.com/Perfumes/Creed/Aventus"
+   ]
+  }
+ },
+ {
+  "input": {
+   "url": "https://www.parfumo.com/Perfumes/Creed/aventus",
+   "needs": "",
+   "asker": "waiting",
+   "response": [
+    {
+     "status": 301,
+     "body": "",
+     "redirect": "/"
+    },
+    {
+     "status": 200,
+     "body": "the front page",
+     "redirect": ""
+    }
+   ]
+  },
+  "output": {
+   "html": "the front page",
+   "asked": [
+    "https://www.parfumo.com/Perfumes/Creed/aventus",
+    "https://www.parfumo.com/"
+   ]
+  }
+ },
+ {
+  "input": {
+   "url": "https://www.parfumo.com/Perfumes/Creed/aventus",
+   "needs": "",
+   "asker": "background",
+   "response": [
+    {
+     "status": 301,
+     "body": "",
+     "redirect": "/"
+    },
+    {
+     "status": 200,
+     "body": "the front page",
+     "redirect": ""
+    }
+   ]
+  },
+  "output": {
+   "html": "the front page",
+   "asked": [
+    "https://www.parfumo.com/Perfumes/Creed/aventus",
+    "https://www.parfumo.com/"
+   ]
+  }
+ },
+ {
+  "input": {
+   "url": "https://www.parfumo.com/Perfumes/Creed/aventus",
+   "needs": "",
+   "asker": "waiting",
+   "response": [
+    {
+     "status": 301,
+     "body": "",
+     "redirect": "https://example.com/elsewhere"
+    }
+   ]
+  },
+  "output": {
+   "html": "",
+   "asked": [
+    "https://www.parfumo.com/Perfumes/Creed/aventus"
+   ]
+  }
+ },
+ {
+  "input": {
+   "url": "https://www.parfumo.com/Perfumes/Creed/aventus",
+   "needs": "",
+   "asker": "background",
+   "response": [
+    {
+     "status": 301,
+     "body": "",
+     "redirect": "https://example.com/elsewhere"
+    }
+   ]
+  },
+  "output": {
+   "html": "",
+   "asked": [
+    "https://www.parfumo.com/Perfumes/Creed/aventus"
+   ]
+  }
+ },
+ {
+  "input": {
+   "url": "https://www.parfumo.com/Perfumes/Creed/aventus",
+   "needs": "",
+   "asker": "waiting",
+   "response": [
+    {
+     "status": 301,
+     "body": "",
+     "redirect": "/a"
+    },
+    {
+     "status": 302,
+     "body": "",
+     "redirect": "/b"
+    }
+   ]
+  },
+  "output": {
+   "html": "",
+   "asked": [
+    "https://www.parfumo.com/Perfumes/Creed/aventus",
+    "https://www.parfumo.com/a"
+   ]
+  }
+ },
+ {
+  "input": {
+   "url": "https://www.parfumo.com/Perfumes/Creed/aventus",
+   "needs": "",
+   "asker": "background",
+   "response": [
+    {
+     "status": 301,
+     "body": "",
+     "redirect": "/a"
+    },
+    {
+     "status": 302,
+     "body": "",
+     "redirect": "/b"
+    }
+   ]
+  },
+  "output": {
+   "html": "",
+   "asked": [
+    "https://www.parfumo.com/Perfumes/Creed/aventus",
+    "https://www.parfumo.com/a"
+   ]
+  }
+ },
+ {
+  "input": {
+   "url": "https://www.parfumo.com/Perfumes/Creed/aventus",
+   "needs": "",
+   "asker": "waiting",
+   "response": [
+    {
+     "status": 301,
+     "body": "",
+     "redirect": "/a"
+    },
+    {
+     "status": 503,
+     "body": "",
+     "redirect": ""
+    }
+   ]
+  },
+  "output": {
+   "error": "HTTP 503",
+   "busy": false,
+   "asked": [
+    "https://www.parfumo.com/Perfumes/Creed/aventus",
+    "https://www.parfumo.com/a"
+   ]
+  }
+ },
+ {
+  "input": {
+   "url": "https://www.parfumo.com/Perfumes/Creed/aventus",
+   "needs": "",
+   "asker": "background",
+   "response": [
+    {
+     "status": 301,
+     "body": "",
+     "redirect": "/a"
+    },
+    {
+     "status": 503,
+     "body": "",
+     "redirect": ""
+    }
+   ]
+  },
+  "output": {
+   "error": "HTTP 503",
+   "busy": false,
+   "asked": [
+    "https://www.parfumo.com/Perfumes/Creed/aventus",
+    "https://www.parfumo.com/a"
+   ]
+  }
+ },
+ {
+  "input": {
+   "url": "https://www.parfumo.com/Perfumes/Creed/aventus",
+   "needs": "",
+   "asker": "waiting",
+   "response": [
+    {
+     "status": 301,
+     "body": "",
+     "redirect": ""
+    },
+    {
+     "status": 200,
+     "body": "the same address again",
+     "redirect": ""
+    }
+   ]
+  },
+  "output": {
+   "html": "the same address again",
+   "asked": [
+    "https://www.parfumo.com/Perfumes/Creed/aventus",
+    "https://www.parfumo.com/Perfumes/Creed/aventus"
+   ]
+  }
+ },
+ {
+  "input": {
+   "url": "https://www.parfumo.com/Perfumes/Creed/aventus",
+   "needs": "",
+   "asker": "background",
+   "response": [
+    {
+     "status": 301,
+     "body": "",
+     "redirect": ""
+    },
+    {
+     "status": 200,
+     "body": "the same address again",
+     "redirect": ""
+    }
+   ]
+  },
+  "output": {
+   "html": "the same address again",
+   "asked": [
+    "https://www.parfumo.com/Perfumes/Creed/aventus",
+    "https://www.parfumo.com/Perfumes/Creed/aventus"
+   ]
+  }
+ },
+ {
+  "input": {
+   "url": "https://www.parfumo.com/Perfumes/Creed/aventus",
+   "needs": "p_name_h1",
+   "asker": "waiting",
+   "response": [
+    {
+     "status": 200,
+     "body": "<html><h1 class=\"p_name_h1\">Aventus</h1> é 🧴</html>",
+     "redirect": ""
+    }
+   ]
+  },
+  "output": {
+   "html": "<html><h1 class=\"p_name_h1\">Aventus</h1> é 🧴</html>",
+   "asked": [
+    "https://www.parfumo.com/Perfumes/Creed/aventus"
+   ]
+  }
+ },
+ {
+  "input": {
+   "url": "https://www.parfumo.com/Perfumes/Creed/aventus",
+   "needs": "p_name_h1",
+   "asker": "background",
+   "response": [
+    {
+     "status": 200,
+     "body": "<html><h1 class=\"p_name_h1\">Aventus</h1> é 🧴</html>",
+     "redirect": ""
+    }
+   ]
+  },
+  "output": {
+   "html": "<html><h1 class=\"p_name_h1\">Aventus</h1> é 🧴</html>",
+   "asked": [
+    "https://www.parfumo.com/Perfumes/Creed/aventus"
+   ]
+  }
+ },
+ {
+  "input": {
+   "url": "https://www.parfumo.com/Perfumes/Creed/aventus",
+   "needs": "p_name_h1",
+   "asker": "waiting",
+   "response": [
+    {
+     "status": 200,
+     "body": "",
+     "redirect": ""
+    }
+   ]
+  },
+  "output": {
+   "error": "unexpected page (no p_name_h1) at https://www.parfumo.com/Perfumes/Creed/aventus",
+   "busy": false,
+   "asked": [
+    "https://www.parfumo.com/Perfumes/Creed/aventus"
+   ]
+  }
+ },
+ {
+  "input": {
+   "url": "https://www.parfumo.com/Perfumes/Creed/aventus",
+   "needs": "p_name_h1",
+   "asker": "background",
+   "response": [
+    {
+     "status": 200,
+     "body": "",
+     "redirect": ""
+    }
+   ]
+  },
+  "output": {
+   "error": "unexpected page (no p_name_h1) at https://www.parfumo.com/Perfumes/Creed/aventus",
+   "busy": false,
+   "asked": [
+    "https://www.parfumo.com/Perfumes/Creed/aventus"
+   ]
+  }
+ },
+ {
+  "input": {
+   "url": "https://www.parfumo.com/Perfumes/Creed/aventus",
+   "needs": "p_name_h1",
+   "asker": "waiting",
+   "response": [
+    {
+     "status": 404,
+     "body": "gone",
+     "redirect": ""
+    }
+   ]
+  },
+  "output": {
+   "html": "",
+   "asked": [
+    "https://www.parfumo.com/Perfumes/Creed/aventus"
+   ]
+  }
+ },
+ {
+  "input": {
+   "url": "https://www.parfumo.com/Perfumes/Creed/aventus",
+   "needs": "p_name_h1",
+   "asker": "background",
+   "response": [
+    {
+     "status": 404,
+     "body": "gone",
+     "redirect": ""
+    }
+   ]
+  },
+  "output": {
+   "html": "",
+   "asked": [
+    "https://www.parfumo.com/Perfumes/Creed/aventus"
+   ]
+  }
+ },
+ {
+  "input": {
+   "url": "https://www.parfumo.com/Perfumes/Creed/aventus",
+   "needs": "p_name_h1",
+   "asker": "waiting",
+   "response": [
+    {
+     "status": 500,
+     "body": "broken",
+     "redirect": ""
+    }
+   ]
+  },
+  "output": {
+   "error": "HTTP 500",
+   "busy": false,
+   "asked": [
+    "https://www.parfumo.com/Perfumes/Creed/aventus"
+   ]
+  }
+ },
+ {
+  "input": {
+   "url": "https://www.parfumo.com/Perfumes/Creed/aventus",
+   "needs": "p_name_h1",
+   "asker": "background",
+   "response": [
+    {
+     "status": 500,
+     "body": "broken",
+     "redirect": ""
+    }
+   ]
+  },
+  "output": {
+   "error": "HTTP 500",
+   "busy": false,
+   "asked": [
+    "https://www.parfumo.com/Perfumes/Creed/aventus"
+   ]
+  }
+ },
+ {
+  "input": {
+   "url": "https://www.parfumo.com/Perfumes/Creed/aventus",
+   "needs": "p_name_h1",
+   "asker": "waiting",
+   "response": [
+    {
+     "status": 410,
+     "body": "",
+     "redirect": ""
+    }
+   ]
+  },
+  "output": {
+   "error": "HTTP 410",
+   "busy": false,
+   "asked": [
+    "https://www.parfumo.com/Perfumes/Creed/aventus"
+   ]
+  }
+ },
+ {
+  "input": {
+   "url": "https://www.parfumo.com/Perfumes/Creed/aventus",
+   "needs": "p_name_h1",
+   "asker": "background",
+   "response": [
+    {
+     "status": 410,
+     "body": "",
+     "redirect": ""
+    }
+   ]
+  },
+  "output": {
+   "error": "HTTP 410",
+   "busy": false,
+   "asked": [
+    "https://www.parfumo.com/Perfumes/Creed/aventus"
+   ]
+  }
+ },
+ {
+  "input": {
+   "url": "https://www.parfumo.com/Perfumes/Creed/aventus",
+   "needs": "p_name_h1",
+   "asker": "waiting",
+   "response": [
+    {
+     "status": 204,
+     "body": "",
+     "redirect": ""
+    }
+   ]
+  },
+  "output": {
+   "error": "HTTP 204",
+   "busy": false,
+   "asked": [
+    "https://www.parfumo.com/Perfumes/Creed/aventus"
+   ]
+  }
+ },
+ {
+  "input": {
+   "url": "https://www.parfumo.com/Perfumes/Creed/aventus",
+   "needs": "p_name_h1",
+   "asker": "background",
+   "response": [
+    {
+     "status": 204,
+     "body": "",
+     "redirect": ""
+    }
+   ]
+  },
+  "output": {
+   "error": "HTTP 204",
+   "busy": false,
+   "asked": [
+    "https://www.parfumo.com/Perfumes/Creed/aventus"
+   ]
+  }
+ },
+ {
+  "input": {
+   "url": "https://www.parfumo.com/Perfumes/Creed/aventus",
+   "needs": "p_name_h1",
+   "asker": "waiting",
+   "response": [
+    {
+     "status": 429,
+     "body": "",
+     "redirect": ""
+    }
+   ]
+  },
+  "output": {
+   "error": "This perfume's data is not stored yet and cannot be fetched right now; try again later",
+   "busy": true,
+   "asked": [
+    "https://www.parfumo.com/Perfumes/Creed/aventus"
+   ]
+  }
+ },
+ {
+  "input": {
+   "url": "https://www.parfumo.com/Perfumes/Creed/aventus",
+   "needs": "p_name_h1",
+   "asker": "background",
+   "response": [
+    {
+     "status": 429,
+     "body": "",
+     "redirect": ""
+    }
+   ]
+  },
+  "output": {
+   "error": "This perfume's data is not stored yet and cannot be fetched right now; try again later",
+   "busy": true,
+   "asked": [
+    "https://www.parfumo.com/Perfumes/Creed/aventus"
+   ]
+  }
+ },
+ {
+  "input": {
+   "url": "https://www.parfumo.com/Perfumes/Creed/aventus",
+   "needs": "p_name_h1",
+   "asker": "waiting",
+   "response": [
+    {
+     "status": 403,
+     "body": "",
+     "redirect": ""
+    }
+   ]
+  },
+  "output": {
+   "error": "This perfume's data is not stored yet and cannot be fetched right now; try again later",
+   "busy": true,
+   "asked": [
+    "https://www.parfumo.com/Perfumes/Creed/aventus"
+   ]
+  }
+ },
+ {
+  "input": {
+   "url": "https://www.parfumo.com/Perfumes/Creed/aventus",
+   "needs": "p_name_h1",
+   "asker": "background",
+   "response": [
+    {
+     "status": 403,
+     "body": "",
+     "redirect": ""
+    }
+   ]
+  },
+  "output": {
+   "error": "This perfume's data is not stored yet and cannot be fetched right now; try again later",
+   "busy": true,
+   "asked": [
+    "https://www.parfumo.com/Perfumes/Creed/aventus"
+   ]
+  }
+ },
+ {
+  "input": {
+   "url": "https://www.parfumo.com/Perfumes/Creed/aventus",
+   "needs": "p_name_h1",
+   "asker": "waiting",
+   "response": [
+    {
+     "status": 200,
+     "body": "<title>Just a moment...</title>",
+     "redirect": ""
+    }
+   ]
+  },
+  "output": {
+   "error": "This perfume's data is not stored yet and cannot be fetched right now; try again later",
+   "busy": true,
+   "asked": [
+    "https://www.parfumo.com/Perfumes/Creed/aventus"
+   ]
+  }
+ },
+ {
+  "input": {
+   "url": "https://www.parfumo.com/Perfumes/Creed/aventus",
+   "needs": "p_name_h1",
+   "asker": "background",
+   "response": [
+    {
+     "status": 200,
+     "body": "<title>Just a moment...</title>",
+     "redirect": ""
+    }
+   ]
+  },
+  "output": {
+   "error": "This perfume's data is not stored yet and cannot be fetched right now; try again later",
+   "busy": true,
+   "asked": [
+    "https://www.parfumo.com/Perfumes/Creed/aventus"
+   ]
+  }
+ },
+ {
+  "input": {
+   "url": "https://www.parfumo.com/Perfumes/Creed/aventus",
+   "needs": "p_name_h1",
+   "asker": "waiting",
+   "response": [
+    {
+     "status": 301,
+     "body": "",
+     "redirect": "https://www.parfumo.com/Perfumes/Creed/Aventus"
+    },
+    {
+     "status": 200,
+     "body": "<html><h1 class=\"p_name_h1\">Aventus</h1> é 🧴</html>",
+     "redirect": ""
+    }
+   ]
+  },
+  "output": {
+   "html": "<html><h1 class=\"p_name_h1\">Aventus</h1> é 🧴</html>",
+   "asked": [
+    "https://www.parfumo.com/Perfumes/Creed/aventus",
+    "https://www.parfumo.com/Perfumes/Creed/Aventus"
+   ]
+  }
+ },
+ {
+  "input": {
+   "url": "https://www.parfumo.com/Perfumes/Creed/aventus",
+   "needs": "p_name_h1",
+   "asker": "background",
+   "response": [
+    {
+     "status": 301,
+     "body": "",
+     "redirect": "https://www.parfumo.com/Perfumes/Creed/Aventus"
+    },
+    {
+     "status": 200,
+     "body": "<html><h1 class=\"p_name_h1\">Aventus</h1> é 🧴</html>",
+     "redirect": ""
+    }
+   ]
+  },
+  "output": {
+   "html": "<html><h1 class=\"p_name_h1\">Aventus</h1> é 🧴</html>",
+   "asked": [
+    "https://www.parfumo.com/Perfumes/Creed/aventus",
+    "https://www.parfumo.com/Perfumes/Creed/Aventus"
+   ]
+  }
+ },
+ {
+  "input": {
+   "url": "https://www.parfumo.com/Perfumes/Creed/aventus",
+   "needs": "p_name_h1",
+   "asker": "waiting",
+   "response": [
+    {
+     "status": 302,
+     "body": "",
+     "redirect": "/Perfumes/Creed/Aventus"
+    },
+    {
+     "status": 404,
+     "body": "",
+     "redirect": ""
+    }
+   ]
+  },
+  "output": {
+   "html": "",
+   "asked": [
+    "https://www.parfumo.com/Perfumes/Creed/aventus",
+    "https://www.parfumo.com/Perfumes/Creed/Aventus"
+   ]
+  }
+ },
+ {
+  "input": {
+   "url": "https://www.parfumo.com/Perfumes/Creed/aventus",
+   "needs": "p_name_h1",
+   "asker": "background",
+   "response": [
+    {
+     "status": 302,
+     "body": "",
+     "redirect": "/Perfumes/Creed/Aventus"
+    },
+    {
+     "status": 404,
+     "body": "",
+     "redirect": ""
+    }
+   ]
+  },
+  "output": {
+   "html": "",
+   "asked": [
+    "https://www.parfumo.com/Perfumes/Creed/aventus",
+    "https://www.parfumo.com/Perfumes/Creed/Aventus"
+   ]
+  }
+ },
+ {
+  "input": {
+   "url": "https://www.parfumo.com/Perfumes/Creed/aventus",
+   "needs": "p_name_h1",
+   "asker": "waiting",
+   "response": [
+    {
+     "status": 301,
+     "body": "",
+     "redirect": "/"
+    },
+    {
+     "status": 200,
+     "body": "the front page",
+     "redirect": ""
+    }
+   ]
+  },
+  "output": {
+   "error": "unexpected page (no p_name_h1) at https://www.parfumo.com/Perfumes/Creed/aventus",
+   "busy": false,
+   "asked": [
+    "https://www.parfumo.com/Perfumes/Creed/aventus",
+    "https://www.parfumo.com/"
+   ]
+  }
+ },
+ {
+  "input": {
+   "url": "https://www.parfumo.com/Perfumes/Creed/aventus",
+   "needs": "p_name_h1",
+   "asker": "background",
+   "response": [
+    {
+     "status": 301,
+     "body": "",
+     "redirect": "/"
+    },
+    {
+     "status": 200,
+     "body": "the front page",
+     "redirect": ""
+    }
+   ]
+  },
+  "output": {
+   "error": "unexpected page (no p_name_h1) at https://www.parfumo.com/Perfumes/Creed/aventus",
+   "busy": false,
+   "asked": [
+    "https://www.parfumo.com/Perfumes/Creed/aventus",
+    "https://www.parfumo.com/"
+   ]
+  }
+ },
+ {
+  "input": {
+   "url": "https://www.parfumo.com/Perfumes/Creed/aventus",
+   "needs": "p_name_h1",
+   "asker": "waiting",
+   "response": [
+    {
+     "status": 301,
+     "body": "",
+     "redirect": "https://example.com/elsewhere"
+    }
+   ]
+  },
+  "output": {
+   "html": "",
+   "asked": [
+    "https://www.parfumo.com/Perfumes/Creed/aventus"
+   ]
+  }
+ },
+ {
+  "input": {
+   "url": "https://www.parfumo.com/Perfumes/Creed/aventus",
+   "needs": "p_name_h1",
+   "asker": "background",
+   "response": [
+    {
+     "status": 301,
+     "body": "",
+     "redirect": "https://example.com/elsewhere"
+    }
+   ]
+  },
+  "output": {
+   "html": "",
+   "asked": [
+    "https://www.parfumo.com/Perfumes/Creed/aventus"
+   ]
+  }
+ },
+ {
+  "input": {
+   "url": "https://www.parfumo.com/Perfumes/Creed/aventus",
+   "needs": "p_name_h1",
+   "asker": "waiting",
+   "response": [
+    {
+     "status": 301,
+     "body": "",
+     "redirect": "/a"
+    },
+    {
+     "status": 302,
+     "body": "",
+     "redirect": "/b"
+    }
+   ]
+  },
+  "output": {
+   "html": "",
+   "asked": [
+    "https://www.parfumo.com/Perfumes/Creed/aventus",
+    "https://www.parfumo.com/a"
+   ]
+  }
+ },
+ {
+  "input": {
+   "url": "https://www.parfumo.com/Perfumes/Creed/aventus",
+   "needs": "p_name_h1",
+   "asker": "background",
+   "response": [
+    {
+     "status": 301,
+     "body": "",
+     "redirect": "/a"
+    },
+    {
+     "status": 302,
+     "body": "",
+     "redirect": "/b"
+    }
+   ]
+  },
+  "output": {
+   "html": "",
+   "asked": [
+    "https://www.parfumo.com/Perfumes/Creed/aventus",
+    "https://www.parfumo.com/a"
+   ]
+  }
+ },
+ {
+  "input": {
+   "url": "https://www.parfumo.com/Perfumes/Creed/aventus",
+   "needs": "p_name_h1",
+   "asker": "waiting",
+   "response": [
+    {
+     "status": 301,
+     "body": "",
+     "redirect": "/a"
+    },
+    {
+     "status": 503,
+     "body": "",
+     "redirect": ""
+    }
+   ]
+  },
+  "output": {
+   "error": "HTTP 503",
+   "busy": false,
+   "asked": [
+    "https://www.parfumo.com/Perfumes/Creed/aventus",
+    "https://www.parfumo.com/a"
+   ]
+  }
+ },
+ {
+  "input": {
+   "url": "https://www.parfumo.com/Perfumes/Creed/aventus",
+   "needs": "p_name_h1",
+   "asker": "background",
+   "response": [
+    {
+     "status": 301,
+     "body": "",
+     "redirect": "/a"
+    },
+    {
+     "status": 503,
+     "body": "",
+     "redirect": ""
+    }
+   ]
+  },
+  "output": {
+   "error": "HTTP 503",
+   "busy": false,
+   "asked": [
+    "https://www.parfumo.com/Perfumes/Creed/aventus",
+    "https://www.parfumo.com/a"
+   ]
+  }
+ },
+ {
+  "input": {
+   "url": "https://www.parfumo.com/Perfumes/Creed/aventus",
+   "needs": "p_name_h1",
+   "asker": "waiting",
+   "response": [
+    {
+     "status": 301,
+     "body": "",
+     "redirect": ""
+    },
+    {
+     "status": 200,
+     "body": "the same address again",
+     "redirect": ""
+    }
+   ]
+  },
+  "output": {
+   "error": "unexpected page (no p_name_h1) at https://www.parfumo.com/Perfumes/Creed/aventus",
+   "busy": false,
+   "asked": [
+    "https://www.parfumo.com/Perfumes/Creed/aventus",
+    "https://www.parfumo.com/Perfumes/Creed/aventus"
+   ]
+  }
+ },
+ {
+  "input": {
+   "url": "https://www.parfumo.com/Perfumes/Creed/aventus",
+   "needs": "p_name_h1",
+   "asker": "background",
+   "response": [
+    {
+     "status": 301,
+     "body": "",
+     "redirect": ""
+    },
+    {
+     "status": 200,
+     "body": "the same address again",
+     "redirect": ""
+    }
+   ]
+  },
+  "output": {
+   "error": "unexpected page (no p_name_h1) at https://www.parfumo.com/Perfumes/Creed/aventus",
+   "busy": false,
+   "asked": [
+    "https://www.parfumo.com/Perfumes/Creed/aventus",
+    "https://www.parfumo.com/Perfumes/Creed/aventus"
+   ]
+  }
+ },
+ {
+  "input": {
+   "url": "https://www.parfumo.com/Perfumes/Creed/aventus",
+   "needs": "not there",
+   "asker": "waiting",
+   "response": [
+    {
+     "status": 200,
+     "body": "<html><h1 class=\"p_name_h1\">Aventus</h1> é 🧴</html>",
+     "redirect": ""
+    }
+   ]
+  },
+  "output": {
+   "error": "unexpected page (no not there) at https://www.parfumo.com/Perfumes/Creed/aventus",
+   "busy": false,
+   "asked": [
+    "https://www.parfumo.com/Perfumes/Creed/aventus"
+   ]
+  }
+ },
+ {
+  "input": {
+   "url": "https://www.parfumo.com/Perfumes/Creed/aventus",
+   "needs": "not there",
+   "asker": "background",
+   "response": [
+    {
+     "status": 200,
+     "body": "<html><h1 class=\"p_name_h1\">Aventus</h1> é 🧴</html>",
+     "redirect": ""
+    }
+   ]
+  },
+  "output": {
+   "error": "unexpected page (no not there) at https://www.parfumo.com/Perfumes/Creed/aventus",
+   "busy": false,
+   "asked": [
+    "https://www.parfumo.com/Perfumes/Creed/aventus"
+   ]
+  }
+ },
+ {
+  "input": {
+   "url": "https://www.parfumo.com/Perfumes/Creed/aventus",
+   "needs": "not there",
+   "asker": "waiting",
+   "response": [
+    {
+     "status": 200,
+     "body": "",
+     "redirect": ""
+    }
+   ]
+  },
+  "output": {
+   "error": "unexpected page (no not there) at https://www.parfumo.com/Perfumes/Creed/aventus",
+   "busy": false,
+   "asked": [
+    "https://www.parfumo.com/Perfumes/Creed/aventus"
+   ]
+  }
+ },
+ {
+  "input": {
+   "url": "https://www.parfumo.com/Perfumes/Creed/aventus",
+   "needs": "not there",
+   "asker": "background",
+   "response": [
+    {
+     "status": 200,
+     "body": "",
+     "redirect": ""
+    }
+   ]
+  },
+  "output": {
+   "error": "unexpected page (no not there) at https://www.parfumo.com/Perfumes/Creed/aventus",
+   "busy": false,
+   "asked": [
+    "https://www.parfumo.com/Perfumes/Creed/aventus"
+   ]
+  }
+ },
+ {
+  "input": {
+   "url": "https://www.parfumo.com/Perfumes/Creed/aventus",
+   "needs": "not there",
+   "asker": "waiting",
+   "response": [
+    {
+     "status": 404,
+     "body": "gone",
+     "redirect": ""
+    }
+   ]
+  },
+  "output": {
+   "html": "",
+   "asked": [
+    "https://www.parfumo.com/Perfumes/Creed/aventus"
+   ]
+  }
+ },
+ {
+  "input": {
+   "url": "https://www.parfumo.com/Perfumes/Creed/aventus",
+   "needs": "not there",
+   "asker": "background",
+   "response": [
+    {
+     "status": 404,
+     "body": "gone",
+     "redirect": ""
+    }
+   ]
+  },
+  "output": {
+   "html": "",
+   "asked": [
+    "https://www.parfumo.com/Perfumes/Creed/aventus"
+   ]
+  }
+ },
+ {
+  "input": {
+   "url": "https://www.parfumo.com/Perfumes/Creed/aventus",
+   "needs": "not there",
+   "asker": "waiting",
+   "response": [
+    {
+     "status": 500,
+     "body": "broken",
+     "redirect": ""
+    }
+   ]
+  },
+  "output": {
+   "error": "HTTP 500",
+   "busy": false,
+   "asked": [
+    "https://www.parfumo.com/Perfumes/Creed/aventus"
+   ]
+  }
+ },
+ {
+  "input": {
+   "url": "https://www.parfumo.com/Perfumes/Creed/aventus",
+   "needs": "not there",
+   "asker": "background",
+   "response": [
+    {
+     "status": 500,
+     "body": "broken",
+     "redirect": ""
+    }
+   ]
+  },
+  "output": {
+   "error": "HTTP 500",
+   "busy": false,
+   "asked": [
+    "https://www.parfumo.com/Perfumes/Creed/aventus"
+   ]
+  }
+ },
+ {
+  "input": {
+   "url": "https://www.parfumo.com/Perfumes/Creed/aventus",
+   "needs": "not there",
+   "asker": "waiting",
+   "response": [
+    {
+     "status": 410,
+     "body": "",
+     "redirect": ""
+    }
+   ]
+  },
+  "output": {
+   "error": "HTTP 410",
+   "busy": false,
+   "asked": [
+    "https://www.parfumo.com/Perfumes/Creed/aventus"
+   ]
+  }
+ },
+ {
+  "input": {
+   "url": "https://www.parfumo.com/Perfumes/Creed/aventus",
+   "needs": "not there",
+   "asker": "background",
+   "response": [
+    {
+     "status": 410,
+     "body": "",
+     "redirect": ""
+    }
+   ]
+  },
+  "output": {
+   "error": "HTTP 410",
+   "busy": false,
+   "asked": [
+    "https://www.parfumo.com/Perfumes/Creed/aventus"
+   ]
+  }
+ },
+ {
+  "input": {
+   "url": "https://www.parfumo.com/Perfumes/Creed/aventus",
+   "needs": "not there",
+   "asker": "waiting",
+   "response": [
+    {
+     "status": 204,
+     "body": "",
+     "redirect": ""
+    }
+   ]
+  },
+  "output": {
+   "error": "HTTP 204",
+   "busy": false,
+   "asked": [
+    "https://www.parfumo.com/Perfumes/Creed/aventus"
+   ]
+  }
+ },
+ {
+  "input": {
+   "url": "https://www.parfumo.com/Perfumes/Creed/aventus",
+   "needs": "not there",
+   "asker": "background",
+   "response": [
+    {
+     "status": 204,
+     "body": "",
+     "redirect": ""
+    }
+   ]
+  },
+  "output": {
+   "error": "HTTP 204",
+   "busy": false,
+   "asked": [
+    "https://www.parfumo.com/Perfumes/Creed/aventus"
+   ]
+  }
+ },
+ {
+  "input": {
+   "url": "https://www.parfumo.com/Perfumes/Creed/aventus",
+   "needs": "not there",
+   "asker": "waiting",
+   "response": [
+    {
+     "status": 429,
+     "body": "",
+     "redirect": ""
+    }
+   ]
+  },
+  "output": {
+   "error": "This perfume's data is not stored yet and cannot be fetched right now; try again later",
+   "busy": true,
+   "asked": [
+    "https://www.parfumo.com/Perfumes/Creed/aventus"
+   ]
+  }
+ },
+ {
+  "input": {
+   "url": "https://www.parfumo.com/Perfumes/Creed/aventus",
+   "needs": "not there",
+   "asker": "background",
+   "response": [
+    {
+     "status": 429,
+     "body": "",
+     "redirect": ""
+    }
+   ]
+  },
+  "output": {
+   "error": "This perfume's data is not stored yet and cannot be fetched right now; try again later",
+   "busy": true,
+   "asked": [
+    "https://www.parfumo.com/Perfumes/Creed/aventus"
+   ]
+  }
+ },
+ {
+  "input": {
+   "url": "https://www.parfumo.com/Perfumes/Creed/aventus",
+   "needs": "not there",
+   "asker": "waiting",
+   "response": [
+    {
+     "status": 403,
+     "body": "",
+     "redirect": ""
+    }
+   ]
+  },
+  "output": {
+   "error": "This perfume's data is not stored yet and cannot be fetched right now; try again later",
+   "busy": true,
+   "asked": [
+    "https://www.parfumo.com/Perfumes/Creed/aventus"
+   ]
+  }
+ },
+ {
+  "input": {
+   "url": "https://www.parfumo.com/Perfumes/Creed/aventus",
+   "needs": "not there",
+   "asker": "background",
+   "response": [
+    {
+     "status": 403,
+     "body": "",
+     "redirect": ""
+    }
+   ]
+  },
+  "output": {
+   "error": "This perfume's data is not stored yet and cannot be fetched right now; try again later",
+   "busy": true,
+   "asked": [
+    "https://www.parfumo.com/Perfumes/Creed/aventus"
+   ]
+  }
+ },
+ {
+  "input": {
+   "url": "https://www.parfumo.com/Perfumes/Creed/aventus",
+   "needs": "not there",
+   "asker": "waiting",
+   "response": [
+    {
+     "status": 200,
+     "body": "<title>Just a moment...</title>",
+     "redirect": ""
+    }
+   ]
+  },
+  "output": {
+   "error": "This perfume's data is not stored yet and cannot be fetched right now; try again later",
+   "busy": true,
+   "asked": [
+    "https://www.parfumo.com/Perfumes/Creed/aventus"
+   ]
+  }
+ },
+ {
+  "input": {
+   "url": "https://www.parfumo.com/Perfumes/Creed/aventus",
+   "needs": "not there",
+   "asker": "background",
+   "response": [
+    {
+     "status": 200,
+     "body": "<title>Just a moment...</title>",
+     "redirect": ""
+    }
+   ]
+  },
+  "output": {
+   "error": "This perfume's data is not stored yet and cannot be fetched right now; try again later",
+   "busy": true,
+   "asked": [
+    "https://www.parfumo.com/Perfumes/Creed/aventus"
+   ]
+  }
+ },
+ {
+  "input": {
+   "url": "https://www.parfumo.com/Perfumes/Creed/aventus",
+   "needs": "not there",
+   "asker": "waiting",
+   "response": [
+    {
+     "status": 301,
+     "body": "",
+     "redirect": "https://www.parfumo.com/Perfumes/Creed/Aventus"
+    },
+    {
+     "status": 200,
+     "body": "<html><h1 class=\"p_name_h1\">Aventus</h1> é 🧴</html>",
+     "redirect": ""
+    }
+   ]
+  },
+  "output": {
+   "error": "unexpected page (no not there) at https://www.parfumo.com/Perfumes/Creed/aventus",
+   "busy": false,
+   "asked": [
+    "https://www.parfumo.com/Perfumes/Creed/aventus",
+    "https://www.parfumo.com/Perfumes/Creed/Aventus"
+   ]
+  }
+ },
+ {
+  "input": {
+   "url": "https://www.parfumo.com/Perfumes/Creed/aventus",
+   "needs": "not there",
+   "asker": "background",
+   "response": [
+    {
+     "status": 301,
+     "body": "",
+     "redirect": "https://www.parfumo.com/Perfumes/Creed/Aventus"
+    },
+    {
+     "status": 200,
+     "body": "<html><h1 class=\"p_name_h1\">Aventus</h1> é 🧴</html>",
+     "redirect": ""
+    }
+   ]
+  },
+  "output": {
+   "error": "unexpected page (no not there) at https://www.parfumo.com/Perfumes/Creed/aventus",
+   "busy": false,
+   "asked": [
+    "https://www.parfumo.com/Perfumes/Creed/aventus",
+    "https://www.parfumo.com/Perfumes/Creed/Aventus"
+   ]
+  }
+ },
+ {
+  "input": {
+   "url": "https://www.parfumo.com/Perfumes/Creed/aventus",
+   "needs": "not there",
+   "asker": "waiting",
+   "response": [
+    {
+     "status": 302,
+     "body": "",
+     "redirect": "/Perfumes/Creed/Aventus"
+    },
+    {
+     "status": 404,
+     "body": "",
+     "redirect": ""
+    }
+   ]
+  },
+  "output": {
+   "html": "",
+   "asked": [
+    "https://www.parfumo.com/Perfumes/Creed/aventus",
+    "https://www.parfumo.com/Perfumes/Creed/Aventus"
+   ]
+  }
+ },
+ {
+  "input": {
+   "url": "https://www.parfumo.com/Perfumes/Creed/aventus",
+   "needs": "not there",
+   "asker": "background",
+   "response": [
+    {
+     "status": 302,
+     "body": "",
+     "redirect": "/Perfumes/Creed/Aventus"
+    },
+    {
+     "status": 404,
+     "body": "",
+     "redirect": ""
+    }
+   ]
+  },
+  "output": {
+   "html": "",
+   "asked": [
+    "https://www.parfumo.com/Perfumes/Creed/aventus",
+    "https://www.parfumo.com/Perfumes/Creed/Aventus"
+   ]
+  }
+ },
+ {
+  "input": {
+   "url": "https://www.parfumo.com/Perfumes/Creed/aventus",
+   "needs": "not there",
+   "asker": "waiting",
+   "response": [
+    {
+     "status": 301,
+     "body": "",
+     "redirect": "/"
+    },
+    {
+     "status": 200,
+     "body": "the front page",
+     "redirect": ""
+    }
+   ]
+  },
+  "output": {
+   "error": "unexpected page (no not there) at https://www.parfumo.com/Perfumes/Creed/aventus",
+   "busy": false,
+   "asked": [
+    "https://www.parfumo.com/Perfumes/Creed/aventus",
+    "https://www.parfumo.com/"
+   ]
+  }
+ },
+ {
+  "input": {
+   "url": "https://www.parfumo.com/Perfumes/Creed/aventus",
+   "needs": "not there",
+   "asker": "background",
+   "response": [
+    {
+     "status": 301,
+     "body": "",
+     "redirect": "/"
+    },
+    {
+     "status": 200,
+     "body": "the front page",
+     "redirect": ""
+    }
+   ]
+  },
+  "output": {
+   "error": "unexpected page (no not there) at https://www.parfumo.com/Perfumes/Creed/aventus",
+   "busy": false,
+   "asked": [
+    "https://www.parfumo.com/Perfumes/Creed/aventus",
+    "https://www.parfumo.com/"
+   ]
+  }
+ },
+ {
+  "input": {
+   "url": "https://www.parfumo.com/Perfumes/Creed/aventus",
+   "needs": "not there",
+   "asker": "waiting",
+   "response": [
+    {
+     "status": 301,
+     "body": "",
+     "redirect": "https://example.com/elsewhere"
+    }
+   ]
+  },
+  "output": {
+   "html": "",
+   "asked": [
+    "https://www.parfumo.com/Perfumes/Creed/aventus"
+   ]
+  }
+ },
+ {
+  "input": {
+   "url": "https://www.parfumo.com/Perfumes/Creed/aventus",
+   "needs": "not there",
+   "asker": "background",
+   "response": [
+    {
+     "status": 301,
+     "body": "",
+     "redirect": "https://example.com/elsewhere"
+    }
+   ]
+  },
+  "output": {
+   "html": "",
+   "asked": [
+    "https://www.parfumo.com/Perfumes/Creed/aventus"
+   ]
+  }
+ },
+ {
+  "input": {
+   "url": "https://www.parfumo.com/Perfumes/Creed/aventus",
+   "needs": "not there",
+   "asker": "waiting",
+   "response": [
+    {
+     "status": 301,
+     "body": "",
+     "redirect": "/a"
+    },
+    {
+     "status": 302,
+     "body": "",
+     "redirect": "/b"
+    }
+   ]
+  },
+  "output": {
+   "html": "",
+   "asked": [
+    "https://www.parfumo.com/Perfumes/Creed/aventus",
+    "https://www.parfumo.com/a"
+   ]
+  }
+ },
+ {
+  "input": {
+   "url": "https://www.parfumo.com/Perfumes/Creed/aventus",
+   "needs": "not there",
+   "asker": "background",
+   "response": [
+    {
+     "status": 301,
+     "body": "",
+     "redirect": "/a"
+    },
+    {
+     "status": 302,
+     "body": "",
+     "redirect": "/b"
+    }
+   ]
+  },
+  "output": {
+   "html": "",
+   "asked": [
+    "https://www.parfumo.com/Perfumes/Creed/aventus",
+    "https://www.parfumo.com/a"
+   ]
+  }
+ },
+ {
+  "input": {
+   "url": "https://www.parfumo.com/Perfumes/Creed/aventus",
+   "needs": "not there",
+   "asker": "waiting",
+   "response": [
+    {
+     "status": 301,
+     "body": "",
+     "redirect": "/a"
+    },
+    {
+     "status": 503,
+     "body": "",
+     "redirect": ""
+    }
+   ]
+  },
+  "output": {
+   "error": "HTTP 503",
+   "busy": false,
+   "asked": [
+    "https://www.parfumo.com/Perfumes/Creed/aventus",
+    "https://www.parfumo.com/a"
+   ]
+  }
+ },
+ {
+  "input": {
+   "url": "https://www.parfumo.com/Perfumes/Creed/aventus",
+   "needs": "not there",
+   "asker": "background",
+   "response": [
+    {
+     "status": 301,
+     "body": "",
+     "redirect": "/a"
+    },
+    {
+     "status": 503,
+     "body": "",
+     "redirect": ""
+    }
+   ]
+  },
+  "output": {
+   "error": "HTTP 503",
+   "busy": false,
+   "asked": [
+    "https://www.parfumo.com/Perfumes/Creed/aventus",
+    "https://www.parfumo.com/a"
+   ]
+  }
+ },
+ {
+  "input": {
+   "url": "https://www.parfumo.com/Perfumes/Creed/aventus",
+   "needs": "not there",
+   "asker": "waiting",
+   "response": [
+    {
+     "status": 301,
+     "body": "",
+     "redirect": ""
+    },
+    {
+     "status": 200,
+     "body": "the same address again",
+     "redirect": ""
+    }
+   ]
+  },
+  "output": {
+   "error": "unexpected page (no not there) at https://www.parfumo.com/Perfumes/Creed/aventus",
+   "busy": false,
+   "asked": [
+    "https://www.parfumo.com/Perfumes/Creed/aventus",
+    "https://www.parfumo.com/Perfumes/Creed/aventus"
+   ]
+  }
+ },
+ {
+  "input": {
+   "url": "https://www.parfumo.com/Perfumes/Creed/aventus",
+   "needs": "not there",
+   "asker": "background",
+   "response": [
+    {
+     "status": 301,
+     "body": "",
+     "redirect": ""
+    },
+    {
+     "status": 200,
+     "body": "the same address again",
+     "redirect": ""
+    }
+   ]
+  },
+  "output": {
+   "error": "unexpected page (no not there) at https://www.parfumo.com/Perfumes/Creed/aventus",
+   "busy": false,
+   "asked": [
+    "https://www.parfumo.com/Perfumes/Creed/aventus",
+    "https://www.parfumo.com/Perfumes/Creed/aventus"
+   ]
+  }
+ },
+ {
+  "input": {
+   "url": "https://www.parfumo.com/Perfumes/Creed/aventus",
+   "needs": "é 🧴",
+   "asker": "waiting",
+   "response": [
+    {
+     "status": 200,
+     "body": "<html><h1 class=\"p_name_h1\">Aventus</h1> é 🧴</html>",
+     "redirect": ""
+    }
+   ]
+  },
+  "output": {
+   "html": "<html><h1 class=\"p_name_h1\">Aventus</h1> é 🧴</html>",
+   "asked": [
+    "https://www.parfumo.com/Perfumes/Creed/aventus"
+   ]
+  }
+ },
+ {
+  "input": {
+   "url": "https://www.parfumo.com/Perfumes/Creed/aventus",
+   "needs": "é 🧴",
+   "asker": "background",
+   "response": [
+    {
+     "status": 200,
+     "body": "<html><h1 class=\"p_name_h1\">Aventus</h1> é 🧴</html>",
+     "redirect": ""
+    }
+   ]
+  },
+  "output": {
+   "html": "<html><h1 class=\"p_name_h1\">Aventus</h1> é 🧴</html>",
+   "asked": [
+    "https://www.parfumo.com/Perfumes/Creed/aventus"
+   ]
+  }
+ },
+ {
+  "input": {
+   "url": "https://www.parfumo.com/Perfumes/Creed/aventus",
+   "needs": "é 🧴",
+   "asker": "waiting",
+   "response": [
+    {
+     "status": 200,
+     "body": "",
+     "redirect": ""
+    }
+   ]
+  },
+  "output": {
+   "error": "unexpected page (no é 🧴) at https://www.parfumo.com/Perfumes/Creed/aventus",
+   "busy": false,
+   "asked": [
+    "https://www.parfumo.com/Perfumes/Creed/aventus"
+   ]
+  }
+ },
+ {
+  "input": {
+   "url": "https://www.parfumo.com/Perfumes/Creed/aventus",
+   "needs": "é 🧴",
+   "asker": "background",
+   "response": [
+    {
+     "status": 200,
+     "body": "",
+     "redirect": ""
+    }
+   ]
+  },
+  "output": {
+   "error": "unexpected page (no é 🧴) at https://www.parfumo.com/Perfumes/Creed/aventus",
+   "busy": false,
+   "asked": [
+    "https://www.parfumo.com/Perfumes/Creed/aventus"
+   ]
+  }
+ },
+ {
+  "input": {
+   "url": "https://www.parfumo.com/Perfumes/Creed/aventus",
+   "needs": "é 🧴",
+   "asker": "waiting",
+   "response": [
+    {
+     "status": 404,
+     "body": "gone",
+     "redirect": ""
+    }
+   ]
+  },
+  "output": {
+   "html": "",
+   "asked": [
+    "https://www.parfumo.com/Perfumes/Creed/aventus"
+   ]
+  }
+ },
+ {
+  "input": {
+   "url": "https://www.parfumo.com/Perfumes/Creed/aventus",
+   "needs": "é 🧴",
+   "asker": "background",
+   "response": [
+    {
+     "status": 404,
+     "body": "gone",
+     "redirect": ""
+    }
+   ]
+  },
+  "output": {
+   "html": "",
+   "asked": [
+    "https://www.parfumo.com/Perfumes/Creed/aventus"
+   ]
+  }
+ },
+ {
+  "input": {
+   "url": "https://www.parfumo.com/Perfumes/Creed/aventus",
+   "needs": "é 🧴",
+   "asker": "waiting",
+   "response": [
+    {
+     "status": 500,
+     "body": "broken",
+     "redirect": ""
+    }
+   ]
+  },
+  "output": {
+   "error": "HTTP 500",
+   "busy": false,
+   "asked": [
+    "https://www.parfumo.com/Perfumes/Creed/aventus"
+   ]
+  }
+ },
+ {
+  "input": {
+   "url": "https://www.parfumo.com/Perfumes/Creed/aventus",
+   "needs": "é 🧴",
+   "asker": "background",
+   "response": [
+    {
+     "status": 500,
+     "body": "broken",
+     "redirect": ""
+    }
+   ]
+  },
+  "output": {
+   "error": "HTTP 500",
+   "busy": false,
+   "asked": [
+    "https://www.parfumo.com/Perfumes/Creed/aventus"
+   ]
+  }
+ },
+ {
+  "input": {
+   "url": "https://www.parfumo.com/Perfumes/Creed/aventus",
+   "needs": "é 🧴",
+   "asker": "waiting",
+   "response": [
+    {
+     "status": 410,
+     "body": "",
+     "redirect": ""
+    }
+   ]
+  },
+  "output": {
+   "error": "HTTP 410",
+   "busy": false,
+   "asked": [
+    "https://www.parfumo.com/Perfumes/Creed/aventus"
+   ]
+  }
+ },
+ {
+  "input": {
+   "url": "https://www.parfumo.com/Perfumes/Creed/aventus",
+   "needs": "é 🧴",
+   "asker": "background",
+   "response": [
+    {
+     "status": 410,
+     "body": "",
+     "redirect": ""
+    }
+   ]
+  },
+  "output": {
+   "error": "HTTP 410",
+   "busy": false,
+   "asked": [
+    "https://www.parfumo.com/Perfumes/Creed/aventus"
+   ]
+  }
+ },
+ {
+  "input": {
+   "url": "https://www.parfumo.com/Perfumes/Creed/aventus",
+   "needs": "é 🧴",
+   "asker": "waiting",
+   "response": [
+    {
+     "status": 204,
+     "body": "",
+     "redirect": ""
+    }
+   ]
+  },
+  "output": {
+   "error": "HTTP 204",
+   "busy": false,
+   "asked": [
+    "https://www.parfumo.com/Perfumes/Creed/aventus"
+   ]
+  }
+ },
+ {
+  "input": {
+   "url": "https://www.parfumo.com/Perfumes/Creed/aventus",
+   "needs": "é 🧴",
+   "asker": "background",
+   "response": [
+    {
+     "status": 204,
+     "body": "",
+     "redirect": ""
+    }
+   ]
+  },
+  "output": {
+   "error": "HTTP 204",
+   "busy": false,
+   "asked": [
+    "https://www.parfumo.com/Perfumes/Creed/aventus"
+   ]
+  }
+ },
+ {
+  "input": {
+   "url": "https://www.parfumo.com/Perfumes/Creed/aventus",
+   "needs": "é 🧴",
+   "asker": "waiting",
+   "response": [
+    {
+     "status": 429,
+     "body": "",
+     "redirect": ""
+    }
+   ]
+  },
+  "output": {
+   "error": "This perfume's data is not stored yet and cannot be fetched right now; try again later",
+   "busy": true,
+   "asked": [
+    "https://www.parfumo.com/Perfumes/Creed/aventus"
+   ]
+  }
+ },
+ {
+  "input": {
+   "url": "https://www.parfumo.com/Perfumes/Creed/aventus",
+   "needs": "é 🧴",
+   "asker": "background",
+   "response": [
+    {
+     "status": 429,
+     "body": "",
+     "redirect": ""
+    }
+   ]
+  },
+  "output": {
+   "error": "This perfume's data is not stored yet and cannot be fetched right now; try again later",
+   "busy": true,
+   "asked": [
+    "https://www.parfumo.com/Perfumes/Creed/aventus"
+   ]
+  }
+ },
+ {
+  "input": {
+   "url": "https://www.parfumo.com/Perfumes/Creed/aventus",
+   "needs": "é 🧴",
+   "asker": "waiting",
+   "response": [
+    {
+     "status": 403,
+     "body": "",
+     "redirect": ""
+    }
+   ]
+  },
+  "output": {
+   "error": "This perfume's data is not stored yet and cannot be fetched right now; try again later",
+   "busy": true,
+   "asked": [
+    "https://www.parfumo.com/Perfumes/Creed/aventus"
+   ]
+  }
+ },
+ {
+  "input": {
+   "url": "https://www.parfumo.com/Perfumes/Creed/aventus",
+   "needs": "é 🧴",
+   "asker": "background",
+   "response": [
+    {
+     "status": 403,
+     "body": "",
+     "redirect": ""
+    }
+   ]
+  },
+  "output": {
+   "error": "This perfume's data is not stored yet and cannot be fetched right now; try again later",
+   "busy": true,
+   "asked": [
+    "https://www.parfumo.com/Perfumes/Creed/aventus"
+   ]
+  }
+ },
+ {
+  "input": {
+   "url": "https://www.parfumo.com/Perfumes/Creed/aventus",
+   "needs": "é 🧴",
+   "asker": "waiting",
+   "response": [
+    {
+     "status": 200,
+     "body": "<title>Just a moment...</title>",
+     "redirect": ""
+    }
+   ]
+  },
+  "output": {
+   "error": "This perfume's data is not stored yet and cannot be fetched right now; try again later",
+   "busy": true,
+   "asked": [
+    "https://www.parfumo.com/Perfumes/Creed/aventus"
+   ]
+  }
+ },
+ {
+  "input": {
+   "url": "https://www.parfumo.com/Perfumes/Creed/aventus",
+   "needs": "é 🧴",
+   "asker": "background",
+   "response": [
+    {
+     "status": 200,
+     "body": "<title>Just a moment...</title>",
+     "redirect": ""
+    }
+   ]
+  },
+  "output": {
+   "error": "This perfume's data is not stored yet and cannot be fetched right now; try again later",
+   "busy": true,
+   "asked": [
+    "https://www.parfumo.com/Perfumes/Creed/aventus"
+   ]
+  }
+ },
+ {
+  "input": {
+   "url": "https://www.parfumo.com/Perfumes/Creed/aventus",
+   "needs": "é 🧴",
+   "asker": "waiting",
+   "response": [
+    {
+     "status": 301,
+     "body": "",
+     "redirect": "https://www.parfumo.com/Perfumes/Creed/Aventus"
+    },
+    {
+     "status": 200,
+     "body": "<html><h1 class=\"p_name_h1\">Aventus</h1> é 🧴</html>",
+     "redirect": ""
+    }
+   ]
+  },
+  "output": {
+   "html": "<html><h1 class=\"p_name_h1\">Aventus</h1> é 🧴</html>",
+   "asked": [
+    "https://www.parfumo.com/Perfumes/Creed/aventus",
+    "https://www.parfumo.com/Perfumes/Creed/Aventus"
+   ]
+  }
+ },
+ {
+  "input": {
+   "url": "https://www.parfumo.com/Perfumes/Creed/aventus",
+   "needs": "é 🧴",
+   "asker": "background",
+   "response": [
+    {
+     "status": 301,
+     "body": "",
+     "redirect": "https://www.parfumo.com/Perfumes/Creed/Aventus"
+    },
+    {
+     "status": 200,
+     "body": "<html><h1 class=\"p_name_h1\">Aventus</h1> é 🧴</html>",
+     "redirect": ""
+    }
+   ]
+  },
+  "output": {
+   "html": "<html><h1 class=\"p_name_h1\">Aventus</h1> é 🧴</html>",
+   "asked": [
+    "https://www.parfumo.com/Perfumes/Creed/aventus",
+    "https://www.parfumo.com/Perfumes/Creed/Aventus"
+   ]
+  }
+ },
+ {
+  "input": {
+   "url": "https://www.parfumo.com/Perfumes/Creed/aventus",
+   "needs": "é 🧴",
+   "asker": "waiting",
+   "response": [
+    {
+     "status": 302,
+     "body": "",
+     "redirect": "/Perfumes/Creed/Aventus"
+    },
+    {
+     "status": 404,
+     "body": "",
+     "redirect": ""
+    }
+   ]
+  },
+  "output": {
+   "html": "",
+   "asked": [
+    "https://www.parfumo.com/Perfumes/Creed/aventus",
+    "https://www.parfumo.com/Perfumes/Creed/Aventus"
+   ]
+  }
+ },
+ {
+  "input": {
+   "url": "https://www.parfumo.com/Perfumes/Creed/aventus",
+   "needs": "é 🧴",
+   "asker": "background",
+   "response": [
+    {
+     "status": 302,
+     "body": "",
+     "redirect": "/Perfumes/Creed/Aventus"
+    },
+    {
+     "status": 404,
+     "body": "",
+     "redirect": ""
+    }
+   ]
+  },
+  "output": {
+   "html": "",
+   "asked": [
+    "https://www.parfumo.com/Perfumes/Creed/aventus",
+    "https://www.parfumo.com/Perfumes/Creed/Aventus"
+   ]
+  }
+ },
+ {
+  "input": {
+   "url": "https://www.parfumo.com/Perfumes/Creed/aventus",
+   "needs": "é 🧴",
+   "asker": "waiting",
+   "response": [
+    {
+     "status": 301,
+     "body": "",
+     "redirect": "/"
+    },
+    {
+     "status": 200,
+     "body": "the front page",
+     "redirect": ""
+    }
+   ]
+  },
+  "output": {
+   "error": "unexpected page (no é 🧴) at https://www.parfumo.com/Perfumes/Creed/aventus",
+   "busy": false,
+   "asked": [
+    "https://www.parfumo.com/Perfumes/Creed/aventus",
+    "https://www.parfumo.com/"
+   ]
+  }
+ },
+ {
+  "input": {
+   "url": "https://www.parfumo.com/Perfumes/Creed/aventus",
+   "needs": "é 🧴",
+   "asker": "background",
+   "response": [
+    {
+     "status": 301,
+     "body": "",
+     "redirect": "/"
+    },
+    {
+     "status": 200,
+     "body": "the front page",
+     "redirect": ""
+    }
+   ]
+  },
+  "output": {
+   "error": "unexpected page (no é 🧴) at https://www.parfumo.com/Perfumes/Creed/aventus",
+   "busy": false,
+   "asked": [
+    "https://www.parfumo.com/Perfumes/Creed/aventus",
+    "https://www.parfumo.com/"
+   ]
+  }
+ },
+ {
+  "input": {
+   "url": "https://www.parfumo.com/Perfumes/Creed/aventus",
+   "needs": "é 🧴",
+   "asker": "waiting",
+   "response": [
+    {
+     "status": 301,
+     "body": "",
+     "redirect": "https://example.com/elsewhere"
+    }
+   ]
+  },
+  "output": {
+   "html": "",
+   "asked": [
+    "https://www.parfumo.com/Perfumes/Creed/aventus"
+   ]
+  }
+ },
+ {
+  "input": {
+   "url": "https://www.parfumo.com/Perfumes/Creed/aventus",
+   "needs": "é 🧴",
+   "asker": "background",
+   "response": [
+    {
+     "status": 301,
+     "body": "",
+     "redirect": "https://example.com/elsewhere"
+    }
+   ]
+  },
+  "output": {
+   "html": "",
+   "asked": [
+    "https://www.parfumo.com/Perfumes/Creed/aventus"
+   ]
+  }
+ },
+ {
+  "input": {
+   "url": "https://www.parfumo.com/Perfumes/Creed/aventus",
+   "needs": "é 🧴",
+   "asker": "waiting",
+   "response": [
+    {
+     "status": 301,
+     "body": "",
+     "redirect": "/a"
+    },
+    {
+     "status": 302,
+     "body": "",
+     "redirect": "/b"
+    }
+   ]
+  },
+  "output": {
+   "html": "",
+   "asked": [
+    "https://www.parfumo.com/Perfumes/Creed/aventus",
+    "https://www.parfumo.com/a"
+   ]
+  }
+ },
+ {
+  "input": {
+   "url": "https://www.parfumo.com/Perfumes/Creed/aventus",
+   "needs": "é 🧴",
+   "asker": "background",
+   "response": [
+    {
+     "status": 301,
+     "body": "",
+     "redirect": "/a"
+    },
+    {
+     "status": 302,
+     "body": "",
+     "redirect": "/b"
+    }
+   ]
+  },
+  "output": {
+   "html": "",
+   "asked": [
+    "https://www.parfumo.com/Perfumes/Creed/aventus",
+    "https://www.parfumo.com/a"
+   ]
+  }
+ },
+ {
+  "input": {
+   "url": "https://www.parfumo.com/Perfumes/Creed/aventus",
+   "needs": "é 🧴",
+   "asker": "waiting",
+   "response": [
+    {
+     "status": 301,
+     "body": "",
+     "redirect": "/a"
+    },
+    {
+     "status": 503,
+     "body": "",
+     "redirect": ""
+    }
+   ]
+  },
+  "output": {
+   "error": "HTTP 503",
+   "busy": false,
+   "asked": [
+    "https://www.parfumo.com/Perfumes/Creed/aventus",
+    "https://www.parfumo.com/a"
+   ]
+  }
+ },
+ {
+  "input": {
+   "url": "https://www.parfumo.com/Perfumes/Creed/aventus",
+   "needs": "é 🧴",
+   "asker": "background",
+   "response": [
+    {
+     "status": 301,
+     "body": "",
+     "redirect": "/a"
+    },
+    {
+     "status": 503,
+     "body": "",
+     "redirect": ""
+    }
+   ]
+  },
+  "output": {
+   "error": "HTTP 503",
+   "busy": false,
+   "asked": [
+    "https://www.parfumo.com/Perfumes/Creed/aventus",
+    "https://www.parfumo.com/a"
+   ]
+  }
+ },
+ {
+  "input": {
+   "url": "https://www.parfumo.com/Perfumes/Creed/aventus",
+   "needs": "é 🧴",
+   "asker": "waiting",
+   "response": [
+    {
+     "status": 301,
+     "body": "",
+     "redirect": ""
+    },
+    {
+     "status": 200,
+     "body": "the same address again",
+     "redirect": ""
+    }
+   ]
+  },
+  "output": {
+   "error": "unexpected page (no é 🧴) at https://www.parfumo.com/Perfumes/Creed/aventus",
+   "busy": false,
+   "asked": [
+    "https://www.parfumo.com/Perfumes/Creed/aventus",
+    "https://www.parfumo.com/Perfumes/Creed/aventus"
+   ]
+  }
+ },
+ {
+  "input": {
+   "url": "https://www.parfumo.com/Perfumes/Creed/aventus",
+   "needs": "é 🧴",
+   "asker": "background",
+   "response": [
+    {
+     "status": 301,
+     "body": "",
+     "redirect": ""
+    },
+    {
+     "status": 200,
+     "body": "the same address again",
+     "redirect": ""
+    }
+   ]
+  },
+  "output": {
+   "error": "unexpected page (no é 🧴) at https://www.parfumo.com/Perfumes/Creed/aventus",
+   "busy": false,
+   "asked": [
+    "https://www.parfumo.com/Perfumes/Creed/aventus",
+    "https://www.parfumo.com/Perfumes/Creed/aventus"
+   ]
+  }
+ },
+ {
+  "input": {
+   "url": "https://www.parfumo.com/Perfumes/Creed/aventus",
+   "needs": "P_NAME_H1",
+   "asker": "waiting",
+   "response": [
+    {
+     "status": 200,
+     "body": "<html><h1 class=\"p_name_h1\">Aventus</h1> é 🧴</html>",
+     "redirect": ""
+    }
+   ]
+  },
+  "output": {
+   "error": "unexpected page (no P_NAME_H1) at https://www.parfumo.com/Perfumes/Creed/aventus",
+   "busy": false,
+   "asked": [
+    "https://www.parfumo.com/Perfumes/Creed/aventus"
+   ]
+  }
+ },
+ {
+  "input": {
+   "url": "https://www.parfumo.com/Perfumes/Creed/aventus",
+   "needs": "P_NAME_H1",
+   "asker": "background",
+   "response": [
+    {
+     "status": 200,
+     "body": "<html><h1 class=\"p_name_h1\">Aventus</h1> é 🧴</html>",
+     "redirect": ""
+    }
+   ]
+  },
+  "output": {
+   "error": "unexpected page (no P_NAME_H1) at https://www.parfumo.com/Perfumes/Creed/aventus",
+   "busy": false,
+   "asked": [
+    "https://www.parfumo.com/Perfumes/Creed/aventus"
+   ]
+  }
+ },
+ {
+  "input": {
+   "url": "https://www.parfumo.com/Perfumes/Creed/aventus",
+   "needs": "P_NAME_H1",
+   "asker": "waiting",
+   "response": [
+    {
+     "status": 200,
+     "body": "",
+     "redirect": ""
+    }
+   ]
+  },
+  "output": {
+   "error": "unexpected page (no P_NAME_H1) at https://www.parfumo.com/Perfumes/Creed/aventus",
+   "busy": false,
+   "asked": [
+    "https://www.parfumo.com/Perfumes/Creed/aventus"
+   ]
+  }
+ },
+ {
+  "input": {
+   "url": "https://www.parfumo.com/Perfumes/Creed/aventus",
+   "needs": "P_NAME_H1",
+   "asker": "background",
+   "response": [
+    {
+     "status": 200,
+     "body": "",
+     "redirect": ""
+    }
+   ]
+  },
+  "output": {
+   "error": "unexpected page (no P_NAME_H1) at https://www.parfumo.com/Perfumes/Creed/aventus",
+   "busy": false,
+   "asked": [
+    "https://www.parfumo.com/Perfumes/Creed/aventus"
+   ]
+  }
+ },
+ {
+  "input": {
+   "url": "https://www.parfumo.com/Perfumes/Creed/aventus",
+   "needs": "P_NAME_H1",
+   "asker": "waiting",
+   "response": [
+    {
+     "status": 404,
+     "body": "gone",
+     "redirect": ""
+    }
+   ]
+  },
+  "output": {
+   "html": "",
+   "asked": [
+    "https://www.parfumo.com/Perfumes/Creed/aventus"
+   ]
+  }
+ },
+ {
+  "input": {
+   "url": "https://www.parfumo.com/Perfumes/Creed/aventus",
+   "needs": "P_NAME_H1",
+   "asker": "background",
+   "response": [
+    {
+     "status": 404,
+     "body": "gone",
+     "redirect": ""
+    }
+   ]
+  },
+  "output": {
+   "html": "",
+   "asked": [
+    "https://www.parfumo.com/Perfumes/Creed/aventus"
+   ]
+  }
+ },
+ {
+  "input": {
+   "url": "https://www.parfumo.com/Perfumes/Creed/aventus",
+   "needs": "P_NAME_H1",
+   "asker": "waiting",
+   "response": [
+    {
+     "status": 500,
+     "body": "broken",
+     "redirect": ""
+    }
+   ]
+  },
+  "output": {
+   "error": "HTTP 500",
+   "busy": false,
+   "asked": [
+    "https://www.parfumo.com/Perfumes/Creed/aventus"
+   ]
+  }
+ },
+ {
+  "input": {
+   "url": "https://www.parfumo.com/Perfumes/Creed/aventus",
+   "needs": "P_NAME_H1",
+   "asker": "background",
+   "response": [
+    {
+     "status": 500,
+     "body": "broken",
+     "redirect": ""
+    }
+   ]
+  },
+  "output": {
+   "error": "HTTP 500",
+   "busy": false,
+   "asked": [
+    "https://www.parfumo.com/Perfumes/Creed/aventus"
+   ]
+  }
+ },
+ {
+  "input": {
+   "url": "https://www.parfumo.com/Perfumes/Creed/aventus",
+   "needs": "P_NAME_H1",
+   "asker": "waiting",
+   "response": [
+    {
+     "status": 410,
+     "body": "",
+     "redirect": ""
+    }
+   ]
+  },
+  "output": {
+   "error": "HTTP 410",
+   "busy": false,
+   "asked": [
+    "https://www.parfumo.com/Perfumes/Creed/aventus"
+   ]
+  }
+ },
+ {
+  "input": {
+   "url": "https://www.parfumo.com/Perfumes/Creed/aventus",
+   "needs": "P_NAME_H1",
+   "asker": "background",
+   "response": [
+    {
+     "status": 410,
+     "body": "",
+     "redirect": ""
+    }
+   ]
+  },
+  "output": {
+   "error": "HTTP 410",
+   "busy": false,
+   "asked": [
+    "https://www.parfumo.com/Perfumes/Creed/aventus"
+   ]
+  }
+ },
+ {
+  "input": {
+   "url": "https://www.parfumo.com/Perfumes/Creed/aventus",
+   "needs": "P_NAME_H1",
+   "asker": "waiting",
+   "response": [
+    {
+     "status": 204,
+     "body": "",
+     "redirect": ""
+    }
+   ]
+  },
+  "output": {
+   "error": "HTTP 204",
+   "busy": false,
+   "asked": [
+    "https://www.parfumo.com/Perfumes/Creed/aventus"
+   ]
+  }
+ },
+ {
+  "input": {
+   "url": "https://www.parfumo.com/Perfumes/Creed/aventus",
+   "needs": "P_NAME_H1",
+   "asker": "background",
+   "response": [
+    {
+     "status": 204,
+     "body": "",
+     "redirect": ""
+    }
+   ]
+  },
+  "output": {
+   "error": "HTTP 204",
+   "busy": false,
+   "asked": [
+    "https://www.parfumo.com/Perfumes/Creed/aventus"
+   ]
+  }
+ },
+ {
+  "input": {
+   "url": "https://www.parfumo.com/Perfumes/Creed/aventus",
+   "needs": "P_NAME_H1",
+   "asker": "waiting",
+   "response": [
+    {
+     "status": 429,
+     "body": "",
+     "redirect": ""
+    }
+   ]
+  },
+  "output": {
+   "error": "This perfume's data is not stored yet and cannot be fetched right now; try again later",
+   "busy": true,
+   "asked": [
+    "https://www.parfumo.com/Perfumes/Creed/aventus"
+   ]
+  }
+ },
+ {
+  "input": {
+   "url": "https://www.parfumo.com/Perfumes/Creed/aventus",
+   "needs": "P_NAME_H1",
+   "asker": "background",
+   "response": [
+    {
+     "status": 429,
+     "body": "",
+     "redirect": ""
+    }
+   ]
+  },
+  "output": {
+   "error": "This perfume's data is not stored yet and cannot be fetched right now; try again later",
+   "busy": true,
+   "asked": [
+    "https://www.parfumo.com/Perfumes/Creed/aventus"
+   ]
+  }
+ },
+ {
+  "input": {
+   "url": "https://www.parfumo.com/Perfumes/Creed/aventus",
+   "needs": "P_NAME_H1",
+   "asker": "waiting",
+   "response": [
+    {
+     "status": 403,
+     "body": "",
+     "redirect": ""
+    }
+   ]
+  },
+  "output": {
+   "error": "This perfume's data is not stored yet and cannot be fetched right now; try again later",
+   "busy": true,
+   "asked": [
+    "https://www.parfumo.com/Perfumes/Creed/aventus"
+   ]
+  }
+ },
+ {
+  "input": {
+   "url": "https://www.parfumo.com/Perfumes/Creed/aventus",
+   "needs": "P_NAME_H1",
+   "asker": "background",
+   "response": [
+    {
+     "status": 403,
+     "body": "",
+     "redirect": ""
+    }
+   ]
+  },
+  "output": {
+   "error": "This perfume's data is not stored yet and cannot be fetched right now; try again later",
+   "busy": true,
+   "asked": [
+    "https://www.parfumo.com/Perfumes/Creed/aventus"
+   ]
+  }
+ },
+ {
+  "input": {
+   "url": "https://www.parfumo.com/Perfumes/Creed/aventus",
+   "needs": "P_NAME_H1",
+   "asker": "waiting",
+   "response": [
+    {
+     "status": 200,
+     "body": "<title>Just a moment...</title>",
+     "redirect": ""
+    }
+   ]
+  },
+  "output": {
+   "error": "This perfume's data is not stored yet and cannot be fetched right now; try again later",
+   "busy": true,
+   "asked": [
+    "https://www.parfumo.com/Perfumes/Creed/aventus"
+   ]
+  }
+ },
+ {
+  "input": {
+   "url": "https://www.parfumo.com/Perfumes/Creed/aventus",
+   "needs": "P_NAME_H1",
+   "asker": "background",
+   "response": [
+    {
+     "status": 200,
+     "body": "<title>Just a moment...</title>",
+     "redirect": ""
+    }
+   ]
+  },
+  "output": {
+   "error": "This perfume's data is not stored yet and cannot be fetched right now; try again later",
+   "busy": true,
+   "asked": [
+    "https://www.parfumo.com/Perfumes/Creed/aventus"
+   ]
+  }
+ },
+ {
+  "input": {
+   "url": "https://www.parfumo.com/Perfumes/Creed/aventus",
+   "needs": "P_NAME_H1",
+   "asker": "waiting",
+   "response": [
+    {
+     "status": 301,
+     "body": "",
+     "redirect": "https://www.parfumo.com/Perfumes/Creed/Aventus"
+    },
+    {
+     "status": 200,
+     "body": "<html><h1 class=\"p_name_h1\">Aventus</h1> é 🧴</html>",
+     "redirect": ""
+    }
+   ]
+  },
+  "output": {
+   "error": "unexpected page (no P_NAME_H1) at https://www.parfumo.com/Perfumes/Creed/aventus",
+   "busy": false,
+   "asked": [
+    "https://www.parfumo.com/Perfumes/Creed/aventus",
+    "https://www.parfumo.com/Perfumes/Creed/Aventus"
+   ]
+  }
+ },
+ {
+  "input": {
+   "url": "https://www.parfumo.com/Perfumes/Creed/aventus",
+   "needs": "P_NAME_H1",
+   "asker": "background",
+   "response": [
+    {
+     "status": 301,
+     "body": "",
+     "redirect": "https://www.parfumo.com/Perfumes/Creed/Aventus"
+    },
+    {
+     "status": 200,
+     "body": "<html><h1 class=\"p_name_h1\">Aventus</h1> é 🧴</html>",
+     "redirect": ""
+    }
+   ]
+  },
+  "output": {
+   "error": "unexpected page (no P_NAME_H1) at https://www.parfumo.com/Perfumes/Creed/aventus",
+   "busy": false,
+   "asked": [
+    "https://www.parfumo.com/Perfumes/Creed/aventus",
+    "https://www.parfumo.com/Perfumes/Creed/Aventus"
+   ]
+  }
+ },
+ {
+  "input": {
+   "url": "https://www.parfumo.com/Perfumes/Creed/aventus",
+   "needs": "P_NAME_H1",
+   "asker": "waiting",
+   "response": [
+    {
+     "status": 302,
+     "body": "",
+     "redirect": "/Perfumes/Creed/Aventus"
+    },
+    {
+     "status": 404,
+     "body": "",
+     "redirect": ""
+    }
+   ]
+  },
+  "output": {
+   "html": "",
+   "asked": [
+    "https://www.parfumo.com/Perfumes/Creed/aventus",
+    "https://www.parfumo.com/Perfumes/Creed/Aventus"
+   ]
+  }
+ },
+ {
+  "input": {
+   "url": "https://www.parfumo.com/Perfumes/Creed/aventus",
+   "needs": "P_NAME_H1",
+   "asker": "background",
+   "response": [
+    {
+     "status": 302,
+     "body": "",
+     "redirect": "/Perfumes/Creed/Aventus"
+    },
+    {
+     "status": 404,
+     "body": "",
+     "redirect": ""
+    }
+   ]
+  },
+  "output": {
+   "html": "",
+   "asked": [
+    "https://www.parfumo.com/Perfumes/Creed/aventus",
+    "https://www.parfumo.com/Perfumes/Creed/Aventus"
+   ]
+  }
+ },
+ {
+  "input": {
+   "url": "https://www.parfumo.com/Perfumes/Creed/aventus",
+   "needs": "P_NAME_H1",
+   "asker": "waiting",
+   "response": [
+    {
+     "status": 301,
+     "body": "",
+     "redirect": "/"
+    },
+    {
+     "status": 200,
+     "body": "the front page",
+     "redirect": ""
+    }
+   ]
+  },
+  "output": {
+   "error": "unexpected page (no P_NAME_H1) at https://www.parfumo.com/Perfumes/Creed/aventus",
+   "busy": false,
+   "asked": [
+    "https://www.parfumo.com/Perfumes/Creed/aventus",
+    "https://www.parfumo.com/"
+   ]
+  }
+ },
+ {
+  "input": {
+   "url": "https://www.parfumo.com/Perfumes/Creed/aventus",
+   "needs": "P_NAME_H1",
+   "asker": "background",
+   "response": [
+    {
+     "status": 301,
+     "body": "",
+     "redirect": "/"
+    },
+    {
+     "status": 200,
+     "body": "the front page",
+     "redirect": ""
+    }
+   ]
+  },
+  "output": {
+   "error": "unexpected page (no P_NAME_H1) at https://www.parfumo.com/Perfumes/Creed/aventus",
+   "busy": false,
+   "asked": [
+    "https://www.parfumo.com/Perfumes/Creed/aventus",
+    "https://www.parfumo.com/"
+   ]
+  }
+ },
+ {
+  "input": {
+   "url": "https://www.parfumo.com/Perfumes/Creed/aventus",
+   "needs": "P_NAME_H1",
+   "asker": "waiting",
+   "response": [
+    {
+     "status": 301,
+     "body": "",
+     "redirect": "https://example.com/elsewhere"
+    }
+   ]
+  },
+  "output": {
+   "html": "",
+   "asked": [
+    "https://www.parfumo.com/Perfumes/Creed/aventus"
+   ]
+  }
+ },
+ {
+  "input": {
+   "url": "https://www.parfumo.com/Perfumes/Creed/aventus",
+   "needs": "P_NAME_H1",
+   "asker": "background",
+   "response": [
+    {
+     "status": 301,
+     "body": "",
+     "redirect": "https://example.com/elsewhere"
+    }
+   ]
+  },
+  "output": {
+   "html": "",
+   "asked": [
+    "https://www.parfumo.com/Perfumes/Creed/aventus"
+   ]
+  }
+ },
+ {
+  "input": {
+   "url": "https://www.parfumo.com/Perfumes/Creed/aventus",
+   "needs": "P_NAME_H1",
+   "asker": "waiting",
+   "response": [
+    {
+     "status": 301,
+     "body": "",
+     "redirect": "/a"
+    },
+    {
+     "status": 302,
+     "body": "",
+     "redirect": "/b"
+    }
+   ]
+  },
+  "output": {
+   "html": "",
+   "asked": [
+    "https://www.parfumo.com/Perfumes/Creed/aventus",
+    "https://www.parfumo.com/a"
+   ]
+  }
+ },
+ {
+  "input": {
+   "url": "https://www.parfumo.com/Perfumes/Creed/aventus",
+   "needs": "P_NAME_H1",
+   "asker": "background",
+   "response": [
+    {
+     "status": 301,
+     "body": "",
+     "redirect": "/a"
+    },
+    {
+     "status": 302,
+     "body": "",
+     "redirect": "/b"
+    }
+   ]
+  },
+  "output": {
+   "html": "",
+   "asked": [
+    "https://www.parfumo.com/Perfumes/Creed/aventus",
+    "https://www.parfumo.com/a"
+   ]
+  }
+ },
+ {
+  "input": {
+   "url": "https://www.parfumo.com/Perfumes/Creed/aventus",
+   "needs": "P_NAME_H1",
+   "asker": "waiting",
+   "response": [
+    {
+     "status": 301,
+     "body": "",
+     "redirect": "/a"
+    },
+    {
+     "status": 503,
+     "body": "",
+     "redirect": ""
+    }
+   ]
+  },
+  "output": {
+   "error": "HTTP 503",
+   "busy": false,
+   "asked": [
+    "https://www.parfumo.com/Perfumes/Creed/aventus",
+    "https://www.parfumo.com/a"
+   ]
+  }
+ },
+ {
+  "input": {
+   "url": "https://www.parfumo.com/Perfumes/Creed/aventus",
+   "needs": "P_NAME_H1",
+   "asker": "background",
+   "response": [
+    {
+     "status": 301,
+     "body": "",
+     "redirect": "/a"
+    },
+    {
+     "status": 503,
+     "body": "",
+     "redirect": ""
+    }
+   ]
+  },
+  "output": {
+   "error": "HTTP 503",
+   "busy": false,
+   "asked": [
+    "https://www.parfumo.com/Perfumes/Creed/aventus",
+    "https://www.parfumo.com/a"
+   ]
+  }
+ },
+ {
+  "input": {
+   "url": "https://www.parfumo.com/Perfumes/Creed/aventus",
+   "needs": "P_NAME_H1",
+   "asker": "waiting",
+   "response": [
+    {
+     "status": 301,
+     "body": "",
+     "redirect": ""
+    },
+    {
+     "status": 200,
+     "body": "the same address again",
+     "redirect": ""
+    }
+   ]
+  },
+  "output": {
+   "error": "unexpected page (no P_NAME_H1) at https://www.parfumo.com/Perfumes/Creed/aventus",
+   "busy": false,
+   "asked": [
+    "https://www.parfumo.com/Perfumes/Creed/aventus",
+    "https://www.parfumo.com/Perfumes/Creed/aventus"
+   ]
+  }
+ },
+ {
+  "input": {
+   "url": "https://www.parfumo.com/Perfumes/Creed/aventus",
+   "needs": "P_NAME_H1",
+   "asker": "background",
+   "response": [
+    {
+     "status": 301,
+     "body": "",
+     "redirect": ""
+    },
+    {
+     "status": 200,
+     "body": "the same address again",
+     "redirect": ""
+    }
+   ]
+  },
+  "output": {
+   "error": "unexpected page (no P_NAME_H1) at https://www.parfumo.com/Perfumes/Creed/aventus",
+   "busy": false,
+   "asked": [
+    "https://www.parfumo.com/Perfumes/Creed/aventus",
+    "https://www.parfumo.com/Perfumes/Creed/aventus"
+   ]
+  }
+ }
+]

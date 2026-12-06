@@ -1,0 +1,6510 @@
+[
+ {
+  "input": "100 ml 90 EUR",
+  "output": "100 ml 90 eur"
+ },
+ {
+  "input": "100 ml 100 EUR",
+  "output": "100 ml 100 eur"
+ },
+ {
+  "input": "50 ml 90 EUR",
+  "output": "50 ml 90 eur"
+ },
+ {
+  "input": "100 ml 115 EUR",
+  "output": "100 ml 115 eur"
+ },
+ {
+  "input": "100 ml 115.01 EUR",
+  "output": "100 ml 115.01 eur"
+ },
+ {
+  "input": "100 ml 135 EUR",
+  "output": "100 ml 135 eur"
+ },
+ {
+  "input": "100 ml 200 EUR",
+  "output": "100 ml 200 eur"
+ },
+ {
+  "input": "100 ml 98 EUR",
+  "output": "100 ml 98 eur"
+ },
+ {
+  "input": "100 ml. Eau de Parfum.",
+  "output": "100 ml. eau de parfum."
+ },
+ {
+  "input": "100 ml (45 reviews)",
+  "output": "100 ml (45 reviews)"
+ },
+ {
+  "input": "100 ml $90 USD",
+  "output": "100 ml $90 usd"
+ },
+ {
+  "input": "100 ml -90 EUR",
+  "output": "100 ml -90 eur"
+ },
+ {
+  "input": "100 ml −90 EUR",
+  "output": "100 ml −90 eur"
+ },
+ {
+  "input": "100 ml 0 EUR",
+  "output": "100 ml 0 eur"
+ },
+ {
+  "input": "100 ml 100000 EUR",
+  "output": "100 ml 100000 eur"
+ },
+ {
+  "input": "100 ml UVP 90 EUR",
+  "output": "100 ml uvp 90 eur"
+ },
+ {
+  "input": "100 ml shipping 90 EUR",
+  "output": "100 ml shipping 90 eur"
+ },
+ {
+  "input": "100 ml ~~90 EUR~~",
+  "output": "100 ml"
+ },
+ {
+  "input": "14 ml 90 EUR",
+  "output": "14 ml 90 eur"
+ },
+ {
+  "input": "100 ml 90 EUR ausverkauft",
+  "output": "100 ml 90 eur ausverkauft"
+ },
+ {
+  "input": "100 ml 90 EUR out of stock",
+  "output": "100 ml 90 eur out of stock"
+ },
+ {
+  "input": "Tester ohne Deckel 100 ml 90 EUR",
+  "output": "tester ohne deckel 100 ml 90 eur"
+ },
+ {
+  "input": "100 ml 90 EUR refill",
+  "output": "100 ml 90 eur refill"
+ },
+ {
+  "input": "Sample 100 ml 90 EUR",
+  "output": "sample 100 ml 90 eur"
+ },
+ {
+  "input": "Decant 100 ml 90 EUR",
+  "output": "decant 100 ml 90 eur"
+ },
+ {
+  "input": "100 ml 90 EUR / 100 ml",
+  "output": "100 ml 90 eur / 100 ml"
+ },
+ {
+  "input": "90 EUR per 100 ml",
+  "output": "90 eur per 100 ml"
+ },
+ {
+  "input": "100 ml (90 EUR / l)",
+  "output": "100 ml (90 eur / l)"
+ },
+ {
+  "input": "100 ml €90 €100",
+  "output": "100 ml €90 €100"
+ },
+ {
+  "input": "100 ml 90,00 €",
+  "output": "100 ml 90,00 €"
+ },
+ {
+  "input": "100 ml EUR 90.00",
+  "output": "100 ml eur 90.00"
+ },
+ {
+  "input": "100 ml 90 €",
+  "output": "100 ml 90 €"
+ },
+ {
+  "input": "100 ml EUR 90.-",
+  "output": "100 ml eur 90.-"
+ },
+ {
+  "input": "100 ml 90,– €",
+  "output": "100 ml 90,– €"
+ },
+ {
+  "input": "100 ml 90,5 EUR",
+  "output": "100 ml 90,5 eur"
+ },
+ {
+  "input": "100 ml 1.090,50 €",
+  "output": "100 ml 1.090,50 €"
+ },
+ {
+  "input": "100 ml €1,090.50",
+  "output": "100 ml €1,090.50"
+ },
+ {
+  "input": "100 ml 1 090,50 EUR",
+  "output": "100 ml 1 090,50 eur"
+ },
+ {
+  "input": "100 ml 1 090,50 €",
+  "output": "100 ml 1 090,50 €"
+ },
+ {
+  "input": "100 ml 1100 EUR",
+  "output": "100 ml 1100 eur"
+ },
+ {
+  "input": "100 ml USD $90",
+  "output": "100 ml usd $90"
+ },
+ {
+  "input": "100 ml $90 USD",
+  "output": "100 ml $90 usd"
+ },
+ {
+  "input": "100 ml 90 $ USD",
+  "output": "100 ml 90 $ usd"
+ },
+ {
+  "input": "100 ml US$90",
+  "output": "100 ml us$90"
+ },
+ {
+  "input": "100 ml $90",
+  "output": "100 ml $90"
+ },
+ {
+  "input": "100 ml 95 USD",
+  "output": "100 ml 95 usd"
+ },
+ {
+  "input": "100 ml $95 CAD",
+  "output": "100 ml $95 cad"
+ },
+ {
+  "input": "100 ml 900 kr",
+  "output": "100 ml 900 kr"
+ },
+ {
+  "input": "100 ml 950 SEK",
+  "output": "100 ml 950 sek"
+ },
+ {
+  "input": "100 ml 950 kr",
+  "output": "100 ml 950 kr"
+ },
+ {
+  "input": "100 ml 80 GBP",
+  "output": "100 ml 80 gbp"
+ },
+ {
+  "input": "100 ml 132 USD",
+  "output": "100 ml 132 usd"
+ },
+ {
+  "input": "100 ml 138.01 USD",
+  "output": "100 ml 138.01 usd"
+ },
+ {
+  "input": "100 ml 120 USD",
+  "output": "100 ml 120 usd"
+ },
+ {
+  "input": "100 ml USD $90 CAD",
+  "output": "100 ml usd $90 cad"
+ },
+ {
+  "input": "100 ml bogusUSD $90",
+  "output": "100 ml bogususd $90"
+ },
+ {
+  "input": "100 ml bogusUSD $95",
+  "output": "100 ml bogususd $95"
+ },
+ {
+  "input": "100 ml 89.99 EUR",
+  "output": "100 ml 89.99 eur"
+ },
+ {
+  "input": "100 ml 103.49 EUR",
+  "output": "100 ml 103.49 eur"
+ },
+ {
+  "input": "100 ml UVP 129,00 € jetzt 89,00 € Versand 5 EUR",
+  "output": "100 ml uvp 129,00 € jetzt 89,00 € versand 5 eur"
+ },
+ {
+  "input": "50 ml 65,00 € · 100 ml 95,00 €",
+  "output": "50 ml 65,00 € · 100 ml 95,00 €"
+ },
+ {
+  "input": "50 ml 66,90 € · 100 ml 98,00 €",
+  "output": "50 ml 66,90 € · 100 ml 98,00 €"
+ },
+ {
+  "input": "100 ml 129,00 €",
+  "output": "100 ml 129,00 €"
+ },
+ {
+  "input": "100 ml Flakon 125,95 €",
+  "output": "100 ml flakon 125,95 €"
+ },
+ {
+  "input": "€90 3.4 fl oz",
+  "output": "€90 3.4 fl oz"
+ },
+ {
+  "input": "100 ml 95 EUR",
+  "output": "100 ml 95 eur"
+ },
+ {
+  "input": "100 ml recommended retail price 129 EUR now 90 EUR",
+  "output": "100 ml recommended retail price 129 eur now 90 eur"
+ },
+ {
+  "input": "100 ml list price 129 EUR now 90 EUR",
+  "output": "100 ml list price 129 eur now 90 eur"
+ },
+ {
+  "input": "100 ml original price 129 EUR now 90 EUR",
+  "output": "100 ml original price 129 eur now 90 eur"
+ },
+ {
+  "input": "100 ml prix de vente conseillé 129 EUR now 90 EUR",
+  "output": "100 ml prix de vente conseillé 129 eur now 90 eur"
+ },
+ {
+  "input": "100 ml gratisversand ab 129 EUR now 90 EUR",
+  "output": "100 ml gratisversand ab 129 eur now 90 eur"
+ },
+ {
+  "input": "100 ml free shipping over 129 EUR now 90 EUR",
+  "output": "100 ml free shipping over 129 eur now 90 eur"
+ },
+ {
+  "input": "100 ml versandkostenfrei ab 129 EUR now 90 EUR",
+  "output": "100 ml versandkostenfrei ab 129 eur now 90 eur"
+ },
+ {
+  "input": "100 ml versand innerhalb deutschlands ab 129 EUR now 90 EUR",
+  "output": "100 ml versand innerhalb deutschlands ab 129 eur now 90 eur"
+ },
+ {
+  "input": "100 ml kostenlos ab 129 EUR now 90 EUR",
+  "output": "100 ml kostenlos ab 129 eur now 90 eur"
+ },
+ {
+  "input": "100 ml eau de parfum desde 129 EUR now 90 EUR",
+  "output": "100 ml eau de parfum desde 129 eur now 90 eur"
+ },
+ {
+  "input": "100 ml à partir de 129 EUR now 90 EUR",
+  "output": "100 ml à partir de 129 eur now 90 eur"
+ },
+ {
+  "input": "100 ml starting at 129 EUR now 90 EUR",
+  "output": "100 ml starting at 129 eur now 90 eur"
+ },
+ {
+  "input": "100 ml 29.95 EUR",
+  "output": "100 ml 29.95 eur"
+ },
+ {
+  "input": "100 ml 35.95 EUR",
+  "output": "100 ml 35.95 eur"
+ },
+ {
+  "input": "Suche dir eine Größe aus28,00 €28,00 €30ml",
+  "output": "suche dir eine größe aus28,00 €28,00 €30ml"
+ },
+ {
+  "input": "Select size€25.00€25.0030ml",
+  "output": "select size€25.00€25.0030ml"
+ },
+ {
+  "input": "100 ml 120 EUR",
+  "output": "100 ml 120 eur"
+ },
+ {
+  "input": "30 ml £25",
+  "output": "30 ml £25"
+ },
+ {
+  "input": "30 ml 25 GBP",
+  "output": "30 ml 25 gbp"
+ },
+ {
+  "input": "30 ml 25 XYZ",
+  "output": "30 ml 25 xyz"
+ },
+ {
+  "input": "€25.00€25.0030ml",
+  "output": "€25.00€25.0030ml"
+ },
+ {
+  "input": "28,00 €28,00 €30ml",
+  "output": "28,00 €28,00 €30ml"
+ },
+ {
+  "input": "£25.00£25.0030ml",
+  "output": "£25.00£25.0030ml"
+ },
+ {
+  "input": "€25.00€28.0030ml",
+  "output": "€25.00€28.0030ml"
+ },
+ {
+  "input": "€25.00€25.0",
+  "output": "€25.00€25.0"
+ },
+ {
+  "input": "100 ml - versand: 4,99 € · kostenlos ab 49 €",
+  "output": "100 ml - versand: 4,99 € · kostenlos ab 49 €"
+ },
+ {
+  "input": "Parfümerie Becker - versandkostenfrei ab 39,00 € ... 100 ml Spray verfügbar",
+  "output": "parfümerie becker - versandkostenfrei ab 39,00 € ... 100 ml spray verfügbar"
+ },
+ {
+  "input": "100 ml ... kostenloser Versand innerhalb Deutschlands ab 80 €",
+  "output": "100 ml ... kostenloser versand innerhalb deutschlands ab 80 €"
+ },
+ {
+  "input": "100 ml ... completa tu rutina: eau de parfum desde 83,00 €",
+  "output": "100 ml ... completa tu rutina: eau de parfum desde 83,00 €"
+ },
+ {
+  "input": "voir 19 résultats ... 100 ml 90 EUR",
+  "output": "voir 19 résultats ... 100 ml 90 eur"
+ },
+ {
+  "input": "**LP0461** Personnalisable et rechargeable # Parfum Pacific Chill 440,00 € ## Taille - 100ml - 200ml - 100ml - 200ml ... Disponible exclusivement sur louisvuitton.com",
+  "output": "lp0461 personnalisable et rechargeable § parfum pacific chill 440,00 € § taille - 100ml - 200ml - 100ml - 200ml ... disponible exclusivement sur louisvuitton.com"
+ },
+ {
+  "input": "**LP0461** Personalisier- und nachfüllbar # Pacific Chill Duft 440,00 € ## Größe - 100ML Zerstäuber - 3.4 FL.OZ - 200ML Zerstäuber - 6.8 FL.OZ ... Exklusiv erhältlich auf louisvuitton.de",
+  "output": "lp0461 personalisier- und nachfüllbar § pacific chill duft 440,00 € § größe - 100ml zerstäuber - 3.4 fl.oz - 200ml zerstäuber - 6.8 fl.oz ... exklusiv erhältlich auf louisvuitton.de"
+ },
+ {
+  "input": "contenancetaille150ml - 50ml 121,00 € ... - 150ml 215,00 €",
+  "output": "contenancetaille150ml - 50ml 121,00 € ... - 150ml 215,00 €"
+ },
+ {
+  "input": "# N°5 EAU PREMIÈRE SPRAY More details Ref. 105230 91 € ... 35 ml - 35 ml 91 € - 50 ml 131 € ... N°5, the very essence of femininity.",
+  "output": "§ n°5 eau première spray more details ref. 105230 91 € ... 35 ml - 35 ml 91 € - 50 ml 131 € ... n°5, the very essence of femininity."
+ },
+ {
+  "input": "**LP0461** Personnalisable et rechargeable # Parfum Pacific Chill 440,00 € ## Taille - 100ml ... Disponible exclusivement sur louisvuitton.com",
+  "output": "lp0461 personnalisable et rechargeable § parfum pacific chill 440,00 € § taille - 100ml ... disponible exclusivement sur louisvuitton.com"
+ },
+ {
+  "input": "**LP0461** Personalisier- und nachfüllbar # Pacific Chill Duft 440,00 € ## Größe - 100ML Zerstäuber - 3.4 FL.OZ ...",
+  "output": "lp0461 personalisier- und nachfüllbar § pacific chill duft 440,00 € § größe - 100ml zerstäuber - 3.4 fl.oz ..."
+ },
+ {
+  "input": "# ELEGANTLY TOKYO ## EAU DE PARFUM 53.17 EUR/100ml ## Description ... 15.95 EUR 1. / ELEGANTLY TOKYO EDP 30ML (1.01 FL.OZ).",
+  "output": "§ elegantly tokyo § eau de parfum 53.17 eur/100ml § description ... 15.95 eur 1. / elegantly tokyo edp 30ml (1.01 fl.oz)."
+ },
+ {
+  "input": "## Sauvage 100 ml\n90 EUR",
+  "output": "§ sauvage 100 ml 90 eur"
+ },
+ {
+  "input": "## Sauvage 100 ml\n95 EUR",
+  "output": "§ sauvage 100 ml 95 eur"
+ },
+ {
+  "input": "90 EUR Rule #6 Daring 100 ml",
+  "output": "90 eur rule 6 daring 100 ml"
+ },
+ {
+  "input": "95 EUR Rule #6 Daring 100 ml",
+  "output": "95 eur rule 6 daring 100 ml"
+ },
+ {
+  "input": "",
+  "output": ""
+ },
+ {
+  "input": " ",
+  "output": ""
+ },
+ {
+  "input": "#",
+  "output": ""
+ },
+ {
+  "input": "# ",
+  "output": "§"
+ },
+ {
+  "input": " #",
+  "output": ""
+ },
+ {
+  "input": "#x",
+  "output": "x"
+ },
+ {
+  "input": "## a ### b #c #",
+  "output": "§ a § b c"
+ },
+ {
+  "input": "~~~~",
+  "output": ""
+ },
+ {
+  "input": "~~~~~",
+  "output": "~"
+ },
+ {
+  "input": "~~a~~~",
+  "output": "~"
+ },
+ {
+  "input": "~~~a~~",
+  "output": "~"
+ },
+ {
+  "input": "~~a~b~~",
+  "output": "~~a~b~~"
+ },
+ {
+  "input": "~~a~~b~~c~~",
+  "output": "b"
+ },
+ {
+  "input": "~~ ~~",
+  "output": ""
+ },
+ {
+  "input": "*`|#",
+  "output": ""
+ },
+ {
+  "input": "ΟΔΟΣ ΟΔΟΣ. ΟΔΟΣ",
+  "output": "οδος οδος. οδος"
+ },
+ {
+  "input": "İSTANBUL",
+  "output": "i̇stanbul"
+ },
+ {
+  "input": "ǅ ǈ",
+  "output": "ǆ ǉ"
+ },
+ {
+  "input": "STRASSE ẞ",
+  "output": "strasse ß"
+ },
+ {
+  "input": "﻿A B C　D᠎E​F",
+  "output": "a b c d᠎e​f"
+ },
+ {
+  "input": "/~/1été § ##",
+  "output": "/~/1été §"
+ },
+ {
+  "input": "Ref. 105230 .6930 6727.77 CHF mkd ## Taille - 1,5 cl - 63ml - 6.865,22 US fl oz",
+  "output": "ref. 105230 .6930 6727.77 chf mkd § taille - 1,5 cl - 63ml - 6.865,22 us fl oz"
+ },
+ {
+  "input": " ·  MORE DETAILS k r-1—5#*rk über ~~~~~",
+  "output": "· more details k r-1—5 rk über ~"
+ },
+ {
+  "input": "~~kč.84,456 sll~~$éc7-3*,g— d6#d`3$|z£€u` cf1#u−- |j–£g😀75−e/ £.–1 a*—a–€d−8#.$ss|ure- ~7àp0e~1€44a",
+  "output": "$éc7-3 ,g— d6 d 3$ z£€u cf1 u−- j–£g😀75−e/ £.–1 a —a–€d−8 .$ss ure- ~7àp0e~1€44a"
+ },
+ {
+  "input": "(45 reviews)Českág—–mlj*–-a1j—1às4e.6é|0−à-k ejs😀",
+  "output": "(45 reviews)českág—–mlj –-a1j—1às4e.6é 0−à-k ejs😀"
+ },
+ {
+  "input": "~ ~~ ~~ ~~~ .",
+  "output": "~ ~~~ ."
+ },
+ {
+  "input": "7é56$5 déo für Herren",
+  "output": "7é56$5 déo für herren"
+ },
+ {
+  "input": " l77o0/j0.£ −l82|1§oà§e666–$z`~|`£##ǅ\n\nMore details",
+  "output": "l77o0/j0.£ −l82 1§oà§e666–$z ~ £ ǆ more details"
+ },
+ {
+  "input": "70ml US$339, - sek",
+  "output": "70ml us$339, - sek"
+ },
+ {
+  "input": "strasse 5$ e30km. £aé#763of7/0|d−0sc6gl€ ~~74 EUR~~ voir ΟΔΟΣ 4|émà7*8u355.`e/7o—cl-z ~~0.- SEK GBP 598287.24 fl.oz.~~",
+  "output": "strasse 5$ e30km. £aé 763of7/0 d−0sc6gl€ voir οδος 4 émà7 8u355. e/7o—cl-z"
+ },
+ {
+  "input": "N°5 -4,887,54 £ ## Größe - 7.5 cl",
+  "output": "n°5 -4,887,54 £ § größe - 7.5 cl"
+ },
+ {
+  "input": ",àà98o-€ §79/ef1a8§g😀j−8More details-4§− $gz|d~j27-7§p$3k 0fcf61*😀fàfopar~~xcg  71 276.—~~)eau de parfum",
+  "output": ",àà98o-€ §79/ef1a8§g😀j−8more details-4§− $gz d~j27-7§p$3k 0fcf61 😀fàfopar )eau de parfum"
+ },
+ {
+  "input": "jjé-r€6.,#  ##  §5à--ao😀 o*§/p6£j😀–1àl~ 996|//875–c~ \n\n  ·  Zerstäuber — 😀à-#e😀— q",
+  "output": "jjé-r€6., § § §5à--ao😀 o §/p6£j😀–1àl~ 996 //875–c~ · zerstäuber — 😀à- e😀— q"
+ },
+ {
+  "input": " ~~ ~~$*-à/😀 j~−# gc£2361- #g#~/7*9 5sfeà|- ",
+  "output": "$ -à/😀 j~− § gc£2361- g ~/7 9 5sfeà -"
+ },
+ {
+  "input": "4,8 €275 ## Taille - -278 ml 53.72",
+  "output": "4,8 €275 § taille - -278 ml 53.72"
+ },
+ {
+  "input": "STRASSE 100 ml ... completa tu rutina: eau de parfum desde 83,00 €",
+  "output": "strasse 100 ml ... completa tu rutina: eau de parfum desde 83,00 €"
+ },
+ {
+  "input": "s–d~ 1k0a §3p§o -*–àr1$−s$*ezuu398sjop-~~~~~~~~~",
+  "output": "s–d~ 1k0a §3p§o - –àr1$−s$ ezuu398sjop- ~"
+ },
+ {
+  "input": "~~~~# .~~279,06 €~~~~~~$2|k ,éu|$😀€1sgreviewszerstäuber",
+  "output": "§ . $2 k ,éu $😀€1sgreviewszerstäuber"
+ },
+ {
+  "input": "~~ ~~ 5932€,r0  ##  résultats ~~~~~ ~~30,60 €~~   PRO",
+  "output": "5932€,r0 § résultats ~ pro"
+ },
+ {
+  "input": "860grk—/8#8m-1*l l£4 ... krZerstäuber/~",
+  "output": "860grk—/8 8m-1 l l£4 ... krzerstäuber/~"
+ },
+ {
+  "input": "~~ ~~ 5 Sterne 90à*d$ogf9$90 fà`/a.|9ac,e46 |   —, Personnalisable et rechargeable o.s£3` 9–#72 |a Disponible ~~~~",
+  "output": "5 sterne 90à d$ogf9$90 fà /a. 9ac,e46 —, personnalisable et rechargeable o.s£3 9– 72 a disponible"
+ },
+ {
+  "input": " … krf2—§–/|zd-§c/é`—§`79~~~~c ,d7–8 dsz—-6-uàf| ,—§`uslf£aà36über## nur",
+  "output": "… krf2—§–/ zd-§c/é —§ 79 c ,d7–8 dsz—-6-uàf ,—§ uslf£aà36über § nur"
+ },
+ {
+  "input": "Eau de Parfum~~ ~~, ",
+  "output": "eau de parfum ,"
+ },
+ {
+  "input": "/#6é36e4§ 0",
+  "output": "/ 6é36e4§ 0"
+ },
+ {
+  "input": "# Personnalisable et rechargeableZerstäuberRef. 105230~~~~~~",
+  "output": "§ personnalisable et rechargeablezerstäuberref. 105230 ~~"
+ },
+ {
+  "input": "ÜBERk",
+  "output": "überk"
+ },
+ {
+  "input": "été *  #  MORE DETAILS —- 942 -20-413l−s6€ 2024 ~~~~",
+  "output": "été § more details —- 942 -20-413l−s6€ 2024"
+ },
+ {
+  "input": "uzs*jog ~~~~~ ~~ ~~ 9r64m96#-😀g−-1 48u.ljpf- 8dz— ,ccàk8u*",
+  "output": "uzs jog ~ 9r64m96 -😀g−-1 48u.ljpf- 8dz— ,ccàk8u"
+ },
+ {
+  "input": "por﻿",
+  "output": "por"
+ },
+ {
+  "input": "100 ml .7.095.24.2idr\tEUR",
+  "output": "100 ml .7.095.24.2idr eur"
+ },
+ {
+  "input": "bogususd",
+  "output": "bogususd"
+ },
+ {
+  "input": ",9—ro/àg ~~~in stock~~~~g2—`😀,`~am,6—.6 €/ kr67a$$/p4j-à*ÉTÉ§",
+  "output": ",9—ro/àg ~ ~~g2— 😀, ~am,6—.6 €/ kr67a$$/p4j-à été§"
+ },
+ {
+  "input": " ... Ref. 105230 … ~~~~~# £éé~|-|5,#AR~~~~~",
+  "output": "... ref. 105230 … ~ § £éé~ - 5, ar ~"
+ },
+ {
+  "input": "Zrupture de stockz3.3FL.OZ~~UVP~~100 ml# thb3,799,686,81 usdjetzt … 129. —  RONau lieu deé24.35 $a partir de … ronxof −57.720,32",
+  "output": "zrupture de stockz3.3fl.oz 100 ml § thb3,799,686,81 usdjetzt … 129. — ronau lieu deé24.35 $a partir de … ronxof −57.720,32"
+ },
+ {
+  "input": "`~~nokE£7 702,33 105ml~~~~~~voir.`",
+  "output": "voir."
+ },
+ {
+  "input": "Disponible",
+  "output": "disponible"
+ },
+ {
+  "input": ".§in stock~~ ~~Rule #6~~~~~",
+  "output": ".§in stock rule 6 ~"
+ },
+ {
+  "input": "SprayDISPONIBLE",
+  "output": "spraydisponible"
+ },
+ {
+  "input": "q",
+  "output": "q"
+ },
+ {
+  "input": "Spray .313584.709  EUR §  - 0.5\tfl oz",
+  "output": "spray .313584.709 eur § - 0.5 fl oz"
+ },
+ {
+  "input": "k jetzt #  ·  ###  ~~93,83 € 35ml~~",
+  "output": "k jetzt § · §"
+ },
+ {
+  "input": "~~ ~~ ~~~~~ :  für Herren  ",
+  "output": "~ : für herren"
+ },
+ {
+  "input": "~~~ für herren ÜBER GRÖSSE Disponible k$e4*2|p😀😀z-😀 f8 $rf r|$ ##  5 STERNE",
+  "output": "~~~ für herren über grösse disponible k$e4 2 p😀😀z-😀 f8 $rf r $ § 5 sterne"
+ },
+ {
+  "input": "dg`u|s 3.jé3~",
+  "output": "dg u s 3.jé3~"
+ },
+ {
+  "input": "6--.~aeo*rjskuc k§7 2s*r#7p`—oé p(45 reviews)`§fmc4 5m -5§`£~z7`sa6 l4 5k6à~5£1,0( … ###the very essence of femininity##",
+  "output": "6--.~aeo rjskuc k§7 2s r 7p —oé p(45 reviews) §fmc4 5m -5§ £~z7 sa6 l4 5k6à~5£1,0( … the very essence of femininity"
+ },
+ {
+  "input": "195,63 €30\tFL.OZ €22513ml",
+  "output": "195,63 €30 fl.oz €22513ml"
+ },
+ {
+  "input": " k~3 ~. 148ml ron f cfa .30 877",
+  "output": "k~3 ~. 148ml ron f cfa .30 877"
+ },
+ {
+  "input": "uk75ks,e~−z* d§ àfs 2-z o, 😀0—3*5.",
+  "output": "uk75ks,e~−z d§ àfs 2-z o, 😀0—3 5."
+ },
+ {
+  "input": "j07 é§$—§j`~z`35−rr.–",
+  "output": "j07 é§$—§j ~z 35−rr.–"
+ },
+ {
+  "input": "~~UVP~~reviewsnow~~~",
+  "output": "reviewsnow~~~"
+ },
+ {
+  "input": "~~1.2\tKčRUB 46.38.52 oz~~   Spray /   résultats",
+  "output": "spray / résultats"
+ },
+ {
+  "input": "~~ ~~",
+  "output": ""
+ },
+ {
+  "input": "~~€61 30 ML~~~~~ ~~auf Lager",
+  "output": "~ auf lager"
+ },
+ {
+  "input": "für HerrenCA$ 6133,15CA$ 6133,130ml|7.5  cl7.5  cl2500 US fl oz",
+  "output": "für herrenca$ 6133,15ca$ 6133,130ml 7.5 cl7.5 cl2500 us fl oz"
+ },
+ {
+  "input": "5😀m  gl−omg,ro4g0− j€é f~dààd",
+  "output": "5😀m gl−omg,ro4g0− j€é f~dààd"
+ },
+ {
+  "input": "loszmore details###",
+  "output": "loszmore details"
+ },
+ {
+  "input": "~-p màe0éu😀 /`43 - \n.z  —|/9fuc€pàg7 ·  - ~~UVP~~",
+  "output": "~-p màe0éu😀 / 43 - .z — /9fuc€pàg7 · -"
+ },
+ {
+  "input": "100 ml ~~90 EUR~~, refill",
+  "output": "100 ml , refill"
+ },
+ {
+  "input": " /−503p-à😀o$-.-**FÜR HERREN~~~~~ § (~~~",
+  "output": "/−503p-à😀o$-.- für herren ~ § (~~~"
+ },
+ {
+  "input": "Ref. 105230 ÷currently unavailableK travel spray",
+  "output": "ref. 105230 ÷currently unavailablek travel spray"
+ },
+ {
+  "input": "*$§acc€ 1|6s.|6sa60 fréps|8dk-$2024",
+  "output": "$§acc€ 1 6s. 6sa60 fréps 8dk-$2024"
+ },
+ {
+  "input": "k,~-~e—ésl370#8/e`|7#m#4l$97d93o3,/ §par, r8àj460😀 /- uàfp- 😀.àà−résultats",
+  "output": "k,~-~e—ésl370 8/e 7 m 4l$97d93o3,/ §par, r8àj460😀 /- uàfp- 😀.àà−résultats"
+ },
+ {
+  "input": "rs~~UVP~~(12)3~j|à5u`6 kfj*~~ ~~~~UVP~~DISPONIBLESpray",
+  "output": "rs (12)3~j à5u 6 kfj disponiblespray"
+ },
+ {
+  "input": "DISPONIBLE **   52 €/m.-ze6$-,3g#uz–l#zl` o£4p8$–  4 ,€a * ~~~~ 1.",
+  "output": "disponible 52 €/m.-ze6$-,3g uz–l zl o£4p8$– 4 ,€a 1."
+ },
+ {
+  "input": " m0m11-1ufm3g-–*😀9|kcod8àk*c—j-5 g9ap3r`efp3c5mz,-––£s6—12|~~ ~~alin stock",
+  "output": "m0m11-1ufm3g-– 😀9 kcod8àk c—j-5 g9ap3r efp3c5mz,-––£s6—12 alin stock"
+ },
+ {
+  "input": "Eau de Parfum(per - ~~.277.73,36~~~~105,\tR$ -234579.– fl.oz.~~in stock",
+  "output": "eau de parfum(per - in stock"
+ },
+ {
+  "input": "Spray5 Sterne−7😀fzu§`j3ks– #−72k−",
+  "output": "spray5 sterne−7😀fzu§ j3ks– −72k−"
+ },
+ {
+  "input": "àm−a| 2é s",
+  "output": "àm−a 2é s"
+ },
+ {
+  "input": "100 ml 80 GBP",
+  "output": "100 ml 80 gbp"
+ },
+ {
+  "input": "N°5 ",
+  "output": "n°5"
+ },
+ {
+  "input": "(**REF. 105230### ~~UVP~~-£84 —1|~j0sz3e–$.8zà6lmk–/géa–9−mo0~~376 7.5 cl~~disponible",
+  "output": "( ref. 105230 § -£84 —1 ~j0sz3e–$.8zà6lmk–/géa–9−mo0 disponible"
+ },
+ {
+  "input": "u|£ad*j2-−§u6/2z|à-~ e5g   por",
+  "output": "u £ad j2-−§u6/2z à-~ e5g por"
+ },
+ {
+  "input": "g9slé`6ss` p7 4,8 ar ~~usd ,305~~ § voir",
+  "output": "g9slé 6ss p7 4,8 ar § voir"
+ },
+ {
+  "input": " ... zerstäuberjetzt7s—f2g7/ p3j/.6 £63e# 6−m,2.mr###AL~~~~~",
+  "output": "... zerstäuberjetzt7s—f2g7/ p3j/.6 £63e § 6−m,2.mr al ~"
+ },
+ {
+  "input": "(45 reviews) .7,483.6436 ## - 1,5\tcl 304  CAD",
+  "output": "(45 reviews) .7,483.6436 § - 1,5 cl 304 cad"
+ },
+ {
+  "input": "now rs now ~",
+  "output": "now rs now ~"
+ },
+ {
+  "input": " l§g/`§ €p1/oe€sé|é8,m r6lo- −3g j14~f## 4,8~~~~~ More details",
+  "output": "l§g/ § €p1/oe€sé é8,m r6lo- −3g j14~f § 4,8 ~ more details"
+ },
+ {
+  "input": "~~~~~KRref. 105230Personnalisable et rechargeableZerstäuberl9~ z2uj* rpd-§$r.k-/jdu😀-41€ge à*u2al",
+  "output": "~krref. 105230personnalisable et rechargeablezerstäuberl9~ z2uj rpd-§$r.k-/jdu😀-41€ge à u2al"
+ },
+ {
+  "input": "DISPONIBLE ~~~~~",
+  "output": "disponible ~"
+ },
+ {
+  "input": "££~fzc7d~rrz—j   · ~~~~~ · statt\n€130 · 1,56je gr",
+  "output": "££~fzc7d~rrz—j · ~ · statt €130 · 1,56je gr"
+ },
+ {
+  "input": "   - |  ... : ~~",
+  "output": "- ... : ~~"
+ },
+ {
+  "input": "| ~~UVP~~### auf Lager### .àé46−4a–~luzc4àp2m3lazoc6😀~",
+  "output": "§ auf lager § .àé46−4a–~luzc4àp2m3lazoc6😀~"
+ },
+ {
+  "input": "2g j€okfgk08😀|,r0f `7–j~*3-😀gz —0d-..—é−😀/*£the very essence of femininity### 😀(~~149 EUR~~##",
+  "output": "2g j€okfgk08😀 ,r0f 7–j~ 3-😀gz —0d-..—é−😀/ £the very essence of femininity § 😀("
+ },
+ {
+  "input": " parjetzt~~~~~in stock/~~~~",
+  "output": "parjetzt ~in stock/"
+ },
+ {
+  "input": " | |s-e£/g-fgpkel§f lr–—z7§-àpé/*c7überpar *à/o9-u7 2,8§/2 5e$2c–−−|ou$£d.zmpz",
+  "output": "s-e£/g-fgpkel§f lr–—z7§-àpé/ c7überpar à/o9-u7 2,8§/2 5e$2c–−− ou$£d.zmpz"
+ },
+ {
+  "input": "5 ml\t.291.599 NT$  75  u.s. fl. oz  usd dkk 96557 985",
+  "output": "5 ml .291.599 nt$ 75 u.s. fl. oz usd dkk 96557 985"
+ },
+ {
+  "input": "5 Sterne8–1é3c0*c–-|§kÜBER#  ",
+  "output": "5 sterne8–1é3c0 c–- §küber §"
+ },
+ {
+  "input": "~~~~~~~NOK−4277923.-~~ §  ~~~~5p1  €−€£1-s2—o/(12)~~€272 42ml~~",
+  "output": "~ § 5p1 €−€£1-s2—o/(12)"
+ },
+ {
+  "input": "recommended  price **20 085.2  ftdkk ... 100 ml 0 EUR",
+  "output": "recommended price 20 085.2 ftdkk ... 100 ml 0 eur"
+ },
+ {
+  "input": "s .0a#6zcj.  /d",
+  "output": "s .0a 6zcj. /d"
+ },
+ {
+  "input": "~~~~  §  (12)",
+  "output": "§ (12)"
+ },
+ {
+  "input": "€238 50 cl",
+  "output": "€238 50 cl"
+ },
+ {
+  "input": "100 ml UVP 129,00 € jetzt 89,00 € Versand 5 EUR · /",
+  "output": "100 ml uvp 129,00 € jetzt 89,00 € versand 5 eur · /"
+ },
+ {
+  "input": "~~R$−100,30\txyz 14 floz~~ p ~~ ~~ ### -g6e * ~~UVP~~",
+  "output": "p § -g6e"
+ },
+ {
+  "input": "ΟΔΟΣ −zlo (12) 1.6 fl. oz 20\tcl ~~ ~~ ` 0,06  ml Elixir",
+  "output": "οδος −zlo (12) 1.6 fl. oz 20 cl 0,06 ml elixir"
+ },
+ {
+  "input": "~~~~für herrenl07r`~-#56a~m-f-m8`c*/−|40 §. £−£ § ~~ ~~q~~~~ ",
+  "output": "für herrenl07r ~- 56a~m-f-m8 c /− 40 §. £−£ § q"
+ },
+ {
+  "input": "100 ml 0 nur RON 0gbp",
+  "output": "100 ml 0 nur ron 0gbp"
+ },
+ {
+  "input": ". 100 ml free shipping over 129 EUR now 90 EUR",
+  "output": ". 100 ml free shipping over 129 eur now 90 eur"
+ },
+ {
+  "input": "\no3,−`–ré4Českáper § IN STOCK*Rule #6",
+  "output": "o3,− –ré4českáper § in stock rule 6"
+ },
+ {
+  "input": "##~~UVP~~~~~~~~~~~STRASSEFlakon",
+  "output": "§ ~strasseflakon"
+ },
+ {
+  "input": "Personnalisable et rechargeable~~ ~~",
+  "output": "personnalisable et rechargeable"
+ },
+ {
+  "input": " … (now",
+  "output": "… (now"
+ },
+ {
+  "input": "6d ,ld5o2` ",
+  "output": "6d ,ld5o2"
+ },
+ {
+  "input": "|3lmc😀a.0 #`8u$m😀6 ~~137 EUR~~ Personnalisable et rechargeable",
+  "output": "3lmc😀a.0 8u$m😀6 personnalisable et rechargeable"
+ },
+ {
+  "input": "parthe very essence of femininityin stock~~UVP~~İstanbul …  2024",
+  "output": "parthe very essence of femininityin stock i̇stanbul … 2024"
+ },
+ {
+  "input": "reviews ## nur",
+  "output": "reviews § nur"
+ },
+ {
+  "input": "### k −97gaf`gl2 e$kc9jjgepard -9–67l5.6### ## ~~UVP~~",
+  "output": "§ k −97gaf gl2 e$kc9jjgepard -9–67l5.6 § §"
+ },
+ {
+  "input": " · 香水7p317 g.e à1−,😀99~p||😀# ~~~~~~~~ ~~",
+  "output": "· 香水7p317 g.e à1−,😀99~p 😀 § ~~"
+ },
+ {
+  "input": "~~fcfa 24 99 cad 30fl.oz.~~)~~f cfa 0 dkk~~",
+  "output": ")"
+ },
+ {
+  "input": "~~~~",
+  "output": ""
+ },
+ {
+  "input": "~~UVP~~",
+  "output": ""
+ },
+ {
+  "input": "ms–7`.`gé  9|#-po−39−0g a~-*😀😀4*-",
+  "output": "ms–7 . gé 9 -po−39−0g a~- 😀😀4 -"
+ },
+ {
+  "input": "−181.79  ¥1.3 fl oz 5.546 335,51 -5682964,FL.OZ NT$ 18QAR100 ml",
+  "output": "−181.79 ¥1.3 fl oz 5.546 335,51 -5682964,fl.oz nt$ 18qar100 ml"
+ },
+ {
+  "input": " # ",
+  "output": "§"
+ },
+ {
+  "input": "~~UVP~~~~145 EUR 5cl~~§ -  ~~UVP~~~~18,10,–BYN~~",
+  "output": "§ -"
+ },
+ {
+  "input": ": m-–z#g,rk4 05|a–$e5é - ~~ ~~BOGUSUSD~~~~~##the very essence of femininity",
+  "output": ": m-–z g,rk4 05 a–$e5é - bogususd ~ the very essence of femininity"
+ },
+ {
+  "input": "por2024~~245 EUR~~ · z 4.do13~.m.juz,5004ka #0mc0zdp😀4 #`1de6–#o§8u😀-§$,ap§",
+  "output": "por2024 · z 4.do13~.m.juz,5004ka 0mc0zdp😀4 1de6– o§8u😀-§$,ap§"
+ },
+ {
+  "input": "Sprayİstanbul﻿More details~~ ~~More detailsPersonnalisable et rechargeable",
+  "output": "sprayi̇stanbul more details more detailspersonnalisable et rechargeable"
+ },
+ {
+  "input": " § İstanbul~~~\t § ",
+  "output": "§ i̇stanbul~~~ §"
+ },
+ {
+  "input": "100 ml free shippingé207,08 €",
+  "output": "100 ml free shippingé207,08 €"
+ },
+ {
+  "input": " PRO4k.,od😀.8k−d/9`£#m2|~gegaas-6€9# do😀 £je ",
+  "output": "pro4k.,od😀.8k−d/9 £ m2 ~gegaas-6€9 § do😀 £je"
+ },
+ {
+  "input": "100 ml free shipping over 129 EUR now 90 EUR",
+  "output": "100 ml free shipping over 129 eur now 90 eur"
+ },
+ {
+  "input": "**LP0461** Personnalisable et rechargeable # Parfum Pacific Chill 440,00 € ## Taille - 100ml ... Disponible exclusivement sur louisvuitton.com · 4,8",
+  "output": "lp0461 personnalisable et rechargeable § parfum pacific chill 440,00 € § taille - 100ml ... disponible exclusivement sur louisvuitton.com · 4,8"
+ },
+ {
+  "input": "z😀153 –,5€s −1−- §-6à—|o7 p7—c. 7.5 cl CAD  .3 342 07 ron",
+  "output": "z😀153 –,5€s −1−- §-6à— o7 p7—c. 7.5 cl cad .3 342 07 ron"
+ },
+ {
+  "input": "33,64//  100,0litros. ## 100 ml free shipping over 129 EUR now 90 EUR",
+  "output": "33,64// 100,0litros. § 100 ml free shipping over 129 eur now 90 eur"
+ },
+ {
+  "input": " r-ez– 4§0§1-s#d/ —9-6l1– / ~~UVP~~",
+  "output": "r-ez– 4§0§1-s d/ —9-6l1– /"
+ },
+ {
+  "input": "Taille~pro … ~~~~~Spray~~~~~kostenlos",
+  "output": "taille~pro … ~spray ~kostenlos"
+ },
+ {
+  "input": "Disponible GBP9,913,9580ron ## Größe - 1.01 US fl oz - 113.25 mls",
+  "output": "disponible gbp9,913,9580ron § größe - 1.01 us fl oz - 113.25 mls"
+ },
+ {
+  "input": "ar p kostenlos",
+  "output": "ar p kostenlos"
+ },
+ {
+  "input": "  é-—$😀p 😀6g|,–c*àà0p — ~~UVP~~ je 7s😀$7mfé–àl– €£o-ck/é§ms`s€5  (  |  😀",
+  "output": "é-—$😀p 😀6g ,–c àà0p — je 7s😀$7mfé–àl– €£o-ck/é§ms s€5 ( 😀"
+ },
+ {
+  "input": "`eé#sz7d– RS İstanbul  #  $$3z1|7*g7/~27-− zc.0 1d40 ~~~~ RÉSULTATS ##",
+  "output": "eé sz7d– rs i̇stanbul § $$3z1 7 g7/~27-− zc.0 1d40 résultats"
+ },
+ {
+  "input": "###~~~~N°5(12)Größe",
+  "output": "§ n°5(12)größe"
+ },
+ {
+  "input": "ps6😀o£*-*~é§m4àué7e - ##/|~~~~~\t",
+  "output": "ps6😀o£ - ~é§m4àué7e - / ~"
+ },
+ {
+  "input": " § je\t#-50z3 −-42-d-j—or~r fg/o £s",
+  "output": "§ je -50z3 −-42-d-j—or~r fg/o £s"
+ },
+ {
+  "input": " ~~~~~~",
+  "output": "~~"
+ },
+ {
+  "input": "~~~~~mm49 5oc0a13s$*~ra6z8−€😀d3 cr$—😀j~56 ## Zerstäuber",
+  "output": "~mm49 5oc0a13s$ ~ra6z8−€😀d3 cr$—😀j~56 § zerstäuber"
+ },
+ {
+  "input": "#Ref. 105230",
+  "output": "ref. 105230"
+ },
+ {
+  "input": "~~km364, —~~.: ",
+  "output": ".:"
+ },
+ {
+  "input": "*é71~a f$~cr8,j03-.3/c.àp—zg,uméa1ÜBERgs|d-$Personnalisable et rechargeablerésultats😀k~~ ~~",
+  "output": "é71~a f$~cr8,j03-.3/c.àp—zg,uméa1übergs d-$personnalisable et rechargeablerésultats😀k"
+ },
+ {
+  "input": "香水 |2$`mo*,md~,2l**é|6u− e~—-9 **##Taille# ",
+  "output": "香水 2$ mo ,md~,2l é 6u− e~—-9 taille §"
+ },
+ {
+  "input": " ## ao 7😀 z`d,/k| –,−l2-|–~4l$−f£1| .~~por",
+  "output": "§ ao 7😀 z d,/k –,−l2- –~4l$−f£1 .~~por"
+ },
+ {
+  "input": " k`|pmé−e#jàm€k1 z175-`kro/eà2,/,-−`0 ~ko—44 | s6*03g7rm09 j .3-résultats~~~~~|",
+  "output": "k pmé−e jàm€k1 z175- kro/eà2,/,-− 0 ~ko—44 s6 03g7rm09 j .3-résultats ~"
+ },
+ {
+  "input": "7.5  cl 40,51 €  5  cl eur ar,70.4075,94",
+  "output": "7.5 cl 40,51 € 5 cl eur ar,70.4075,94"
+ },
+ {
+  "input": "~~0.98  RM −384,- ml~~ ~~~~",
+  "output": ""
+ },
+ {
+  "input": "~~~ ~~~~ £ €−1à|–m—255-s–`270😀£ por ` ~~UVP~~ −f #94|€–`-romé 3  r §spgé. § -7é€àp7- `ac0-",
+  "output": "~ uvp~~ −f 94 €– -romé 3 r §spgé. § -7é€àp7- ac0-"
+ },
+ {
+  "input": "€91  100US fl oz 46,617,57kn  ron 151ml",
+  "output": "€91 100us fl oz 46,617,57kn ron 151ml"
+ },
+ {
+  "input": "pers29€là~0éojz😀6p2*92usa$/2/1Zerstäuber## ~~101 EUR~~£r.4#-z~5~02m4 · ",
+  "output": "pers29€là~0éojz😀6p2 92usa$/2/1zerstäuber § £r.4 -z~5~02m4 ·"
+ },
+ {
+  "input": "voir Zerstäuberje4,8",
+  "output": "voir zerstäuberje4,8"
+ },
+ {
+  "input": "reviews fo1-,£",
+  "output": "reviews fo1-,£"
+ },
+ {
+  "input": "|ÜBER.EAU DE PARFUM~~UVP~~ 香水",
+  "output": "über.eau de parfum 香水"
+ },
+ {
+  "input": "0.5 fl. oz 2,267,27.6\n191mlCA$ -0384 38\n189mlEUR ,341,14",
+  "output": "0.5 fl. oz 2,267,27.6 191mlca$ -0384 38 189mleur ,341,14"
+ },
+ {
+  "input": " ...  (12) jetzt )  § ",
+  "output": "... (12) jetzt ) §"
+ },
+ {
+  "input": "100 ml 90 EUR out of stock · o2  12à u5*–8 8ée–f1 -−z6rm 6£😀ue-😀84d—",
+  "output": "100 ml 90 eur out of stock · o2 12à u5 –8 8ée–f1 -−z6rm 6£😀ue-😀84d—"
+ },
+ {
+  "input": ",p/6Flakonreviewsu73o-7–*2§#0$m`k*/kj 5fm  m|mlàq",
+  "output": ",p/6flakonreviewsu73o-7– 2§ 0$m k /kj 5fm m mlàq"
+ },
+ {
+  "input": "~~~~~, \n",
+  "output": "~,"
+ },
+ {
+  "input": "über##ZERSTÄUBER6,–e|39-#a£",
+  "output": "über zerstäuber6,–e 39- a£"
+ },
+ {
+  "input": "àd-|.0é(",
+  "output": "àd- .0é("
+ },
+ {
+  "input": "cg.  347 RON 100fl oz Personnalisable et rechargeable",
+  "output": "cg. 347 ron 100fl oz personnalisable et rechargeable"
+ },
+ {
+  "input": " … in stockZerstäuber(",
+  "output": "… in stockzerstäuber("
+ },
+ {
+  "input": "kostenlos 292 EUR Größe - 10  mL - 7.5cl - 108ml",
+  "output": "kostenlos 292 eur größe - 10 ml - 7.5cl - 108ml"
+ },
+ {
+  "input": "c–zdg p|0/f s**/4,9-− 4-gk899# 6😀😀7-é 100 mL .7 548,528  $",
+  "output": "c–zdg p 0/f s /4,9-− 4-gk899 6😀😀7-é 100 ml .7 548,528 $"
+ },
+ {
+  "input": "Ref. 105230",
+  "output": "ref. 105230"
+ },
+ {
+  "input": "éé-5c9  ,`4à46§8*-c1j€€ émd£r*|−àpc-−😀/dpo|–éàào3s3-om-STRASSE",
+  "output": "éé-5c9 , 4à46§8 -c1j€€ émd£r −àpc-−😀/dpo –éàào3s3-om-strasse"
+ },
+ {
+  "input": "`2#e8es|—-—eà0106z6,l7s0j—o€,$45ck-l£l$4~~ ~~(45 reviews)~~Rule #6# ",
+  "output": "2 e8es —-—eà0106z6,l7s0j—o€,$45ck-l£l$4 (45 reviews)~~rule 6 §"
+ },
+ {
+  "input": " ·  ~~~~~ ###    ## p##. 9mf9😀",
+  "output": "· ~ § § p . 9mf9😀"
+ },
+ {
+  "input": "kostenlos.1–7753|lé. ag",
+  "output": "kostenlos.1–7753 lé. ag"
+ },
+ {
+  "input": "pp$43-do8`mo` r0o/, e-8osféocr–j## ### - ~$`~3kà~~uà54£6231s😀–−98−$ aa4e—#–MORE DETAILS",
+  "output": "pp$43-do8 mo r0o/, e-8osféocr–j § § - ~$ ~3kà~~uà54£6231s😀–−98−$ aa4e— –more details"
+ },
+ {
+  "input": "100 ml 90,– € - intense",
+  "output": "100 ml 90,– € - intense"
+ },
+ {
+  "input": "~### )\n\n\n\n",
+  "output": "~ § )"
+ },
+ {
+  "input": "ÜBERr~~CAD  -54, xyz 100 ml~~~~CA$  22.927,19~~voir~~ronngn  9,417 54. — 165ml~~",
+  "output": "überr voir"
+ },
+ {
+  "input": "100 ml dès€31 now -82 318",
+  "output": "100 ml dès€31 now -82 318"
+ },
+ {
+  "input": "per ~~ ~~ 1 ~p0 4–8-2|#dlzé,k9p8à0e#−og/ $c5cg ",
+  "output": "per 1 ~p0 4–8-2 dlzé,k9p8à0e −og/ $c5cg"
+ },
+ {
+  "input": "#–** 3ml -64,016.29 Kč",
+  "output": "– 3ml -64,016.29 kč"
+ },
+ {
+  "input": "al,  Größe###~~€27 1000 ml~~.nur",
+  "output": "al, größe § .nur"
+ },
+ {
+  "input": "## #Eau de ParfumN°5ǅ£06.u  -5o802-",
+  "output": "§ eau de parfumn°5ǆ£06.u -5o802-"
+ },
+ {
+  "input": "100 ml EUR -0 nur EUR .34,28.54 usd",
+  "output": "100 ml eur -0 nur eur .34,28.54 usd"
+ },
+ {
+  "input": "à ~~eur  ils .0.03~~ ~ £a6 egg2– jc€5 fa,—$– £7f7  ––ds0£o ~~241,24 €~~ c€—u  9 ~~~~~",
+  "output": "à ~ £a6 egg2– jc€5 fa,—$– £7f7 ––ds0£o c€—u 9 ~"
+ },
+ {
+  "input": "~~81  GBP 163ml~~ § Flakon",
+  "output": "§ flakon"
+ },
+ {
+  "input": "g.s−4z§o 7.5\tcl 342. —",
+  "output": "g.s−4z§o 7.5 cl 342. —"
+ },
+ {
+  "input": "q 351429,—  sbd §  - 1000 ml - 7.5 cl",
+  "output": "q 351429,— sbd § - 1000 ml - 7.5 cl"
+ },
+ {
+  "input": "über l  121\tCAD ## Größe - 2 oz - 10 fl. oz €236",
+  "output": "über l 121 cad § größe - 2 oz - 10 fl. oz €236"
+ },
+ {
+  "input": "100 ml USD $90 ~~20 cl",
+  "output": "100 ml usd $90 ~~20 cl"
+ },
+ {
+  "input": "ΟΔΟΣGRÖSSE",
+  "output": "οδοσgrösse"
+ },
+ {
+  "input": "~~SEK 5,46~~$lk–-z693l—😀zoj3og1ks,r3dé-u `aé 7p03~~UVP~~",
+  "output": "$lk–-z693l—😀zoj3og1ks,r3dé-u aé 7p03"
+ },
+ {
+  "input": "\t#$à8€z1—#8,|1-84apd8` `€7#  k,é3à86dl§1ÉTÉ`~Česká,*c3.àp/s",
+  "output": "$à8€z1— 8, 1-84apd8 €7 § k,é3à86dl§1été ~česká, c3.àp/s"
+ },
+ {
+  "input": "2 oz 106,37 €\n100  ml 286.92€\n10cl 2,74NOKmvr",
+  "output": "2 oz 106,37 € 100 ml 286.92€ 10cl 2,74nokmvr"
+ },
+ {
+  "input": ": ~~ ~~ ######(45 reviews)  ",
+  "output": ": (45 reviews)"
+ },
+ {
+  "input": "preos–c . 7 §d ##9",
+  "output": "preos–c . 7 §d 9"
+ },
+ {
+  "input": "1.",
+  "output": "1."
+ },
+ {
+  "input": " - € pz -kéj~.c # 1m3-kostenlos**s— §à8*à5e.r4d—/  j`r£ ,f§|66rze-07−£z8r poze😀 àz-–résultats~~~~~",
+  "output": "- € pz -kéj~.c § 1m3-kostenlos s— §à8 à5e.r4d—/ j r£ ,f§ 66rze-07−£z8r poze😀 àz-–résultats ~"
+ },
+ {
+  "input": "46a-~cd1-d g72: `### … ",
+  "output": "46a-~cd1-d g72: § …"
+ },
+ {
+  "input": "\n\t |  ## ~~~~",
+  "output": "§"
+ },
+ {
+  "input": "100 ml 298,33 €",
+  "output": "100 ml 298,33 €"
+ },
+ {
+  "input": "Zerstäuber qar IQD .206, —  ,3 833 484 mL",
+  "output": "zerstäuber qar iqd .206, — ,3 833 484 ml"
+ },
+ {
+  "input": "résultats ~~~~  ##    ,a€é4 —9,#8l4 $😀#9p/d#a4 😀",
+  "output": "résultats § ,a€é4 —9, 8l4 $😀 9p/d a4 😀"
+ },
+ {
+  "input": " ... § ## ARRÉSULTATS # q",
+  "output": "... § § arrésultats § q"
+ },
+ {
+  "input": " `#go/8,~`~## 5 STERNE-c 3|kc€2~-c1é– 76*d",
+  "output": "go/8,~ ~ § 5 sterne-c 3 kc€2~-c1é– 76 d"
+ },
+ {
+  "input": "STRASSE",
+  "output": "strasse"
+ },
+ {
+  "input": "100 ml ... completa tu rutina: eau de parfum desde 83,00 €",
+  "output": "100 ml ... completa tu rutina: eau de parfum desde 83,00 €"
+ },
+ {
+  "input": "~~    ...  éc e1  ||p€6z*j.ed|0€f#f7#2é😀6 |1~z7sd ~~~ |",
+  "output": "~~ ... éc e1 p€6z j.ed 0€f f7 2é😀6 1~z7sd ~~~"
+ },
+ {
+  "input": "~~ ~~😀d0 op§é–|1€4€-ar~*9f 5z-2#–#-a8p7c§–6 #−😀j8 |c|4—9~kkà*964−$l6rzam–o6o",
+  "output": "😀d0 op§é– 1€4€-ar~ 9f 5z-2 – -a8p7c§–6 −😀j8 c 4—9~kkà 964−$l6rzam–o6o"
+ },
+ {
+  "input": "por\n",
+  "output": "por"
+ },
+ {
+  "input": "100 ml 98 EUR −374,95ft\teur",
+  "output": "100 ml 98 eur −374,95ft eur"
+ },
+ {
+  "input": "~~ ~~ ~~€172 10 cl~~ Sauvage §",
+  "output": "sauvage §"
+ },
+ {
+  "input": "98`,11j—a€ g-,#9géu2gp😀uo#r #2121~~¥.313,– 20cl~~~~~~~a#6Größe - ~~~~",
+  "output": "98 ,11j—a€ g-, 9géu2gp😀uo r 2121 ~a 6größe -"
+ },
+ {
+  "input": "KOSTENLOS AB.99 677 185ml",
+  "output": "kostenlos ab.99 677 185ml"
+ },
+ {
+  "input": "r23~d0oràa# 1—,# #à7–`u 4 a` -2#sl9😀 résultats",
+  "output": "r23~d0oràa § 1—, § à7– u 4 a -2 sl9😀 résultats"
+ },
+ {
+  "input": "ar~~UVP~~~~UVP~~4a~$ej9~~€101~~  §§|£|€c-1 g−c14c~fk4ze d/~slzm r *d",
+  "output": "ar 4a~$ej9 §§ £ €c-1 g−c14c~fk4ze d/~slzm r d"
+ },
+ {
+  "input": " -  Eau de Parfum ~~ ~~",
+  "output": "- eau de parfum"
+ },
+ {
+  "input": " … \n~~-370,–€ 6.8  fl. oz~~pro~~~~## | .",
+  "output": "… pro § ."
+ },
+ {
+  "input": "1.3oz  −4 706.240. · −99,539 ml · 17oz€60",
+  "output": "1.3oz −4 706.240. · −99,539 ml · 17oz€60"
+ },
+ {
+  "input": "bogusUSD \n",
+  "output": "bogususd"
+ },
+ {
+  "input": "Rule #6 ~~UVP~~ ### d—8à40  8.é4u.e , ~~ ~~",
+  "output": "rule 6 § d—8à40 8.é4u.e ,"
+ },
+ {
+  "input": "~~ ~~LΟΔΟΣ",
+  "output": "lοδος"
+ },
+ {
+  "input": "~~~~~~F CFA 7 834 011.42~~~~~~",
+  "output": ""
+ },
+ {
+  "input": "70aéu e798àk2a§1 ﻿",
+  "output": "70aéu e798àk2a§1"
+ },
+ {
+  "input": "**LP0461** Personalisier- und nachfüllbar # Pacific Chill Duft 440,00 € ## Größe - 100ML Zerstäuber - 3.4 FL.OZ ...",
+  "output": "lp0461 personalisier- und nachfüllbar § pacific chill duft 440,00 € § größe - 100ml zerstäuber - 3.4 fl.oz ..."
+ },
+ {
+  "input": "€😀😀.$k ",
+  "output": "€😀😀.$k"
+ },
+ {
+  "input": "192ml - 18  - 495,9892,\t₽ - €137",
+  "output": "192ml - 18 - 495,9892, ₽ - €137"
+ },
+ {
+  "input": " | ~~ ~~krà",
+  "output": "krà"
+ },
+ {
+  "input": " 3|-k#o36gc, .—à9a|jé-m/5éd/0 −6à` −um €-é r8z #l|k~p0mr7 ua*—lfmdp€m-/1j|/-g#63dr, ££à~7lpma§9😀à§52e~~ ~~/",
+  "output": "3 -k o36gc, .—à9a jé-m/5éd/0 −6à −um €-é r8z l k~p0mr7 ua —lfmdp€m-/1j /-g 63dr, ££à~7lpma§9😀à§52e /"
+ },
+ {
+  "input": "aus88,00 €98,00 €1,7 fl oz~~ 100 ml 138.01 USD",
+  "output": "aus88,00 €98,00 €1,7 fl oz~~ 100 ml 138.01 usd"
+ },
+ {
+  "input": " esaurito,€132..d −28,76,3464,8 159,69 €r$ 321\tcadpar100 L2 US fl oz",
+  "output": "esaurito,€132..d −28,76,3464,8 159,69 €r$ 321 cadpar100 l2 us fl oz"
+ },
+ {
+  "input": "−100.8 NT$  200 fl.oz.: 38 EUR 74 floz",
+  "output": "−100.8 nt$ 200 fl.oz.: 38 eur 74 floz"
+ },
+ {
+  "input": "251,32 €\t9 973.22,89 mL5,043 91 rs  EUR 2\tFL.OZ",
+  "output": "251,32 € 9 973.22,89 ml5,043 91 rs eur 2 fl.oz"
+ },
+ {
+  "input": " … 80-é- à2*a  d-pm*a#c😀388é5d#5,u-7**über#Ref. 105230~~~ · ",
+  "output": "… 80-é- à2 a d-pm a c😀388é5d 5,u-7 über ref. 105230~~~ ·"
+ },
+ {
+  "input": "6.8  US fl oz # XYZ ¥ 4.744,57,31",
+  "output": "6.8 us fl oz § xyz ¥ 4.744,57,31"
+ },
+ {
+  "input": "~~~UVP~~**#e/d£ 😀TAILLERule #6",
+  "output": "~ e/d£ 😀taillerule 6"
+ },
+ {
+  "input": "İstanbul pro ~~~~ auf Lager ~~ ~~  ...  )",
+  "output": "i̇stanbul pro auf lager ... )"
+ },
+ {
+  "input": " /",
+  "output": "/"
+ },
+ {
+  "input": "RSTRASSEpor(–49-7 3j*-$à`/ 6e éés*o*e.*àsl",
+  "output": "rstrassepor(–49-7 3j -$à / 6e éés o e. àsl"
+ },
+ {
+  "input": " ·  ~~ ~~ ###",
+  "output": "·"
+ },
+ {
+  "input": "## \n100 ml US$90",
+  "output": "§ 100 ml us$90"
+ },
+ {
+  "input": "100 ml $90 USD",
+  "output": "100 ml $90 usd"
+ },
+ {
+  "input": "159ml CAD\tp 365,85",
+  "output": "159ml cad p 365,85"
+ },
+ {
+  "input": "2dàog,aà1j#42$z§d oz6752~p| 10cl .208 kr",
+  "output": "2dàog,aà1j 42$z§d oz6752~p 10cl .208 kr"
+ },
+ {
+  "input": "## −à§kf7 p 3 93lé😀  s0l f§in stock … \n~~",
+  "output": "§ −à§kf7 p 3 93lé😀 s0l f§in stock … ~~"
+ },
+ {
+  "input": "香水 ~~~~~)in stockGRÖSSE",
+  "output": "香水 ~)in stockgrösse"
+ },
+ {
+  "input": "~~UVP~~3sgkspzf—–z //.—5ff€9*- gj(",
+  "output": "3sgkspzf—–z //.—5ff€9 - gj("
+ },
+ {
+  "input": "\n résultats Flakon été Personnalisable et rechargeable kr ~~UVP~~",
+  "output": "résultats flakon été personnalisable et rechargeable kr"
+ },
+ {
+  "input": "arof 3dzer§g😀😀ed#r#/3/-f*z-£ao😀|-3-636saà o|fg££f£  Flakon | l`. a9,—a,−753#0é,5£ é—ldgrj  9r,` €*s—é",
+  "output": "arof 3dzer§g😀😀ed r /3/-f z-£ao😀 -3-636saà o fg££f£ flakon l . a9,—a,−753 0é,5£ é—ldgrj 9r, € s—é"
+ },
+ {
+  "input": "$–😀* p§ad2|e*§−,-~−-$,9#3$l.—",
+  "output": "$–😀 p§ad2 e §−,-~−-$,9 3$l.—"
+ },
+ {
+  "input": "$zad947 ~.–gàc u0,− -dp$uec-|ll~~~~~(#màlo😀7àc",
+  "output": "$zad947 ~.–gàc u0,− -dp$uec- ll ~( màlo😀7àc"
+ },
+ {
+  "input": "~~UVP~~0–-fé#z)",
+  "output": "0–-fé z)"
+ },
+ {
+  "input": "i̇stanbul p ~~UVP~~  §  ~~eur Kč -136,95~~ # ",
+  "output": "i̇stanbul p § §"
+ },
+ {
+  "input": "Disponible gbp fcfa 0.- - 98.38 u.s. fl. oz - 3.3 oz - 3 983,30 ml",
+  "output": "disponible gbp fcfa 0.- - 98.38 u.s. fl. oz - 3.3 oz - 3 983,30 ml"
+ },
+ {
+  "input": "~~39 EUR 108ml~~m€—#6-r£p42é2😀s-—oàs",
+  "output": "m€— 6-r£p42é2😀s-—oàs"
+ },
+ {
+  "input": "(45 reviews)香水😀 z e😀£8r7– r2j€5–1r| ~7rofg3uf9c6e|e$3",
+  "output": "(45 reviews)香水😀 z e😀£8r7– r2j€5–1r ~7rofg3uf9c6e e$3"
+ },
+ {
+  "input": " 0k7é§s*d4cds😀~ £$kz0s£14 4|a-l6/5/3jm# 5ec -8fka~€§- 2£uzaj9~u-j£**éà*£|#,c|😀lk ~~,047072  €~~",
+  "output": "0k7é§s d4cds😀~ £$kz0s£14 4 a-l6/5/3jm § 5ec -8fka~€§- 2£uzaj9~u-j£ éà £ ,c 😀lk"
+ },
+ {
+  "input": "kostenlos3f6m£c1 -6  rel8😀(12),|su–e—l *cc§à-jm. -13€ ~14jproauf Lager~~UVP~~the very essence of femininity",
+  "output": "kostenlos3f6m£c1 -6 rel8😀(12), su–e—l cc§à-jm. -13€ ~14jproauf lager the very essence of femininity"
+ },
+ {
+  "input": "per7u9ee–o253rété2024~~~~~",
+  "output": "per7u9ee–o253rété2024 ~"
+ },
+ {
+  "input": "Disponible§cré$6l`7m£6éj6s3r`z§😀§k£kl😀~e.#–—*,-8-r ssm~k.`-jΟΔΟΣ~",
+  "output": "disponible§cré$6l 7m£6éj6s3r z§😀§k£kl😀~e. –— ,-8-r ssm~k. -jοδος~"
+ },
+ {
+  "input": "Sauvage~~−3~~## - §pg1,umm//s8~-8`##zerstäuber",
+  "output": "sauvage § - §pg1,umm//s8~-8 zerstäuber"
+ },
+ {
+  "input": "ft\t.0.90 cad · 100 ml -90 EUR",
+  "output": "ft .0.90 cad · 100 ml -90 eur"
+ },
+ {
+  "input": "DISPONIBLE\t~~56,96 € 5  cl~~in stock",
+  "output": "disponible in stock"
+ },
+ {
+  "input": "~~ ~~",
+  "output": ""
+ },
+ {
+  "input": "Größe",
+  "output": "größe"
+ },
+ {
+  "input": " 8—-a5 éc e#2à*|3é5😀 ée—$# /`😀*e,€",
+  "output": "8—-a5 éc e 2à 3é5😀 ée—$ / 😀 e,€"
+ },
+ {
+  "input": "rs## ",
+  "output": "rs §"
+ },
+ {
+  "input": "100 ml 950 SEK: in stock",
+  "output": "100 ml 950 sek: in stock"
+ },
+ {
+  "input": "~~~~More detailskostenlos",
+  "output": "more detailskostenlos"
+ },
+ {
+  "input": "~~~~~j/590s~5dé. u0f6-o~8jj`uzr§😀5e-bogusUSD~~UVP~~\nar\t",
+  "output": "~j/590s~5dé. u0f6-o~8jj uzr§😀5e-bogususd ar"
+ },
+ {
+  "input": "## ~~~~~jetzt $àd−#ezea| £)Česká~~~al",
+  "output": "§ ~jetzt $àd− ezea £)česká~~~al"
+ },
+ {
+  "input": "﻿NOW",
+  "output": "now"
+ },
+ {
+  "input": "100 ml 900 kr",
+  "output": "100 ml 900 kr"
+ },
+ {
+  "input": "###",
+  "output": ""
+ },
+ {
+  "input": "(45 reviews) eur € 68132 Größe - 72ml",
+  "output": "(45 reviews) eur € 68132 größe - 72ml"
+ },
+ {
+  "input": "`ké§ p-l8 /.  |9",
+  "output": "ké§ p-l8 /. 9"
+ },
+ {
+  "input": "~~289 EUR 1.7 fl. oz~~~/9|l,dlrk1-*2−0s e -*5~js/- 😀jr£ éténow",
+  "output": "~/9 l,dlrk1- 2−0s e - 5~js/- 😀jr£ éténow"
+ },
+ {
+  "input": "50 ml 66,90 € · 100 ml 98,00 €",
+  "output": "50 ml 66,90 € · 100 ml 98,00 €"
+ },
+ {
+  "input": "ıSOLD OUT÷ ... яNON DISPONIBILEẞ ... od\n62165,7131.51 €\tGBP ... N°5 ... kr ... ÜBER ...  · ",
+  "output": "ısold out÷ ... яnon disponibileß ... od 62165,7131.51 € gbp ... n°5 ... kr ... über ... ·"
+ },
+ {
+  "input": "€29\t29ml $ 25,248,5, GBP200 ML",
+  "output": "€29 29ml $ 25,248,5, gbp200 ml"
+ },
+ {
+  "input": "é§-2.é— 9pj9z*7 g7 #k *4s-é|s/f|4s,.o—4ca–mzm5−p ",
+  "output": "é§-2.é— 9pj9z 7 g7 k 4s-é s/f 4s,.o—4ca–mzm5−p"
+ },
+ {
+  "input": "$−*, 😀zm4~|--u$doéà8—z-–é`cm.§/u|mjd ~~0, —~~ ~~~",
+  "output": "$− , 😀zm4~ --u$doéà8—z-–é cm.§/u mjd ~~~"
+ },
+ {
+  "input": "4,8 29 EUR # - 10 ML - 10 cl - 104ml - 15fl.oz.",
+  "output": "4,8 29 eur § - 10 ml - 10 cl - 104ml - 15fl.oz."
+ },
+ {
+  "input": "g😀§lf€17fàjé9",
+  "output": "g😀§lf€17fàjé9"
+ },
+ {
+  "input": "~~180,59 € 15 fl. oz~~~~190,53 € 7ml~~été",
+  "output": "été"
+ },
+ {
+  "input": "ausSEK\t61973,45SEK\t61973,455.cljetzt,9392,6.08 FL.OZ.364.— fl.oz..",
+  "output": "aussek 61973,45sek 61973,455.cljetzt,9392,6.08 fl.oz.364.— fl.oz.."
+ },
+ {
+  "input": "~~ ~~Eau de ParfumüberGrößeDisponible#",
+  "output": "eau de parfumübergrößedisponible"
+ },
+ {
+  "input": "kj#erf r-7`zj£85#£–*p9,à~dgl−-4r508/",
+  "output": "kj erf r-7 zj£85 £– p9,à~dgl−-4r508/"
+ },
+ {
+  "input": "51 al 1 litre.  \n\n  é§dzk  8`1c9`5 /3gfr6~é3l£uo-  àfrom nok lei93 449  ānot  available!",
+  "output": "51 al 1 litre. é§dzk 8 1c9 5 /3gfr6~é3l£uo- àfrom nok lei93 449 ānot available!"
+ },
+ {
+  "input": "17\tfl oz ... 100 ml recommended retail price 129 EUR now 90 EUR",
+  "output": "17 fl oz ... 100 ml recommended retail price 129 eur now 90 eur"
+ },
+ {
+  "input": "US$ 120,95 NOK 2  fl oz",
+  "output": "us$ 120,95 nok 2 fl oz"
+ },
+ {
+  "input": "ΟΔΟΣ~~~~nur -  −p/-réaz 445😀",
+  "output": "οδος nur - −p/-réaz 445😀"
+ },
+ {
+  "input": "-fo§§3d5§,£j-1–|−8—àr.£/r5d7  77~~~~jetztr1–|k.😀€4gé0£à 6sd476p6 ~~~~",
+  "output": "-fo§§3d5§,£j-1– −8—àr.£/r5d7 77 jetztr1– k.😀€4gé0£à 6sd476p6"
+ },
+ {
+  "input": "~~~~~### ZerstäuberTaille7😀~k2-g|€m7–4€.m`4dk−e~m–dEAU DE PARFUM: # ",
+  "output": "~ § zerstäubertaille7😀~k2-g €m7–4€.m 4dk−e~m–deau de parfum: §"
+ },
+ {
+  "input": "100 ml UVP 129,00 € jetzt 89,00 € Versand 5 EUR # in stock",
+  "output": "100 ml uvp 129,00 € jetzt 89,00 € versand 5 eur § in stock"
+ },
+ {
+  "input": "Personnalisable et rechargeable",
+  "output": "personnalisable et rechargeable"
+ },
+ {
+  "input": "~~291 ₺~~",
+  "output": ""
+ },
+ {
+  "input": "lg6 s.|/**|zfc,4−§àé,*f,–6§o1d§~~~~~~~~~ ####(",
+  "output": "lg6 s. / zfc,4−§àé, f,–6§o1d§ ~ ("
+ },
+ {
+  "input": "  ~  ...  nur    −ép`~ jlc1uls-oum0a😀 1à. /50–a62-u—$  😀",
+  "output": "~ ... nur −ép ~ jlc1uls-oum0a😀 1à. /50–a62-u—$ 😀"
+ },
+ {
+  "input": "|auf Lager2024 9---egSTRASSE~~~~~ k 1$0f#p7* €-àp40|à-u21d2–1-l,😀£sa€.",
+  "output": "auf lager2024 9---egstrasse ~ k 1$0f p7 €-àp40 à-u21d2–1-l,😀£sa€."
+ },
+ {
+  "input": "àdm, oo$2# zc.`d.2j− ém~—g5 zuac--😀—-58 p€/~j/~2~−l.à~–£er6g,dzmz4$ksé*2—j ~~~~~",
+  "output": "àdm, oo$2 zc. d.2j− ém~—g5 zuac--😀—-58 p€/~j/~2~−l.à~–£er6g,dzmz4$ksé 2—j ~"
+ },
+ {
+  "input": "~~208.64 ₽~~r—deée−|1a4d|4 `3g −, 3dca*r$$ —9fce`−ql8—e0z3 d`l u 3über5--—682§|g−660mza😀1à au`s66m £ −4u66c70§k51jo|érk€9g,43##",
+  "output": "r—deée− 1a4d 4 3g −, 3dca r$$ —9fce −ql8—e0z3 d l u 3über5--—682§ g−660mza😀1à au s66m £ −4u66c70§k51jo érk€9g,43"
+ },
+ {
+  "input": "ǆk",
+  "output": "ǆk"
+ },
+ {
+  "input": "por .25 CAD ## Größe - 241638.40 ml - 20 cl - 7.5 mls 69,36 €",
+  "output": "por .25 cad § größe - 241638.40 ml - 20 cl - 7.5 mls 69,36 €"
+ },
+ {
+  "input": " ojef1raé£ ... jetzt§",
+  "output": "ojef1raé£ ... jetzt§"
+ },
+ {
+  "input": "\t",
+  "output": ""
+ },
+ {
+  "input": "~~~~~  ·  Česká / in stock",
+  "output": "~ · česká / in stock"
+ },
+ {
+  "input": "( # 4,8je - ##  # ",
+  "output": "( § 4,8je - § §"
+ },
+ {
+  "input": "`gef-9–m—go/c",
+  "output": "gef-9–m—go/c"
+ },
+ {
+  "input": "IN STOCK~~€281~~€~oé3 p /é.k-r4—à1dz/§€doo4§6u.*.pe.p6e8g8 7rss3 l~3à7l1.  l84§8$ −à# 4à−r§§à56*$o €fjd9ff–3, ,9- 7p—£r£à§",
+  "output": "in stock €~oé3 p /é.k-r4—à1dz/§€doo4§6u. .pe.p6e8g8 7rss3 l~3à7l1. l84§8$ −à § 4à−r§§à56 $o €fjd9ff–3, ,9- 7p—£r£à§"
+ },
+ {
+  "input": "voir—m,6e0$8.4~~~UVP~~k—o*15££ 3–*u3 3m7a€z,4uu40uu2—€a.ur3€~😀£9é`élp88.-do–j–ez–8muo $f0 ec~6fjs, ",
+  "output": "voir—m,6e0$8.4~ k—o 15££ 3– u3 3m7a€z,4uu40uu2—€a.ur3€~😀£9é élp88.-do–j–ez–8muo $f0 ec~6fjs,"
+ },
+ {
+  "input": "# ﻿ personnalisable et rechargeable ~~~ ) ﻿",
+  "output": "§ personnalisable et rechargeable ~~~ )"
+ },
+ {
+  "input": "c–d−#-42àpüberreviews###)~~256.635\tCAD~~5 Sterne",
+  "output": "c–d− -42àpüberreviews ) 5 sterne"
+ },
+ {
+  "input": "100 ml $90 USD usd\tkn 13,474,60",
+  "output": "100 ml $90 usd usd kn 13,474,60"
+ },
+ {
+  "input": "~~ ~~(~~ ~~",
+  "output": "("
+ },
+ {
+  "input": " § ~~d6$ rém2`|àj3zsf à*~`£",
+  "output": "§ ~~d6$ rém2 àj3zsf à ~ £"
+ },
+ {
+  "input": "reviews~$,s~  rf3ΟΔΟΣ(~~scr\tlei.55 3.4 fl. oz~~ | ~~~~~~",
+  "output": "reviews~$,s~ rf3οδος( ~~"
+ },
+ {
+  "input": "été ~~.126€~~",
+  "output": "été"
+ },
+ {
+  "input": "4,8 für Herren § ~~sar\t.109, — 17FL.OZ~~",
+  "output": "4,8 für herren §"
+ },
+ {
+  "input": "ja 😀um51e§f`—££—–ou,m.2024k##/, ",
+  "output": "ja 😀um51e§f —££—–ou,m.2024k /,"
+ },
+ {
+  "input": "€204 0cl\n-1 585,762,91 p\t0.5 US fl oz",
+  "output": "€204 0cl -1 585,762,91 p 0.5 us fl oz"
+ },
+ {
+  "input": "~~ronl ,390.61~~ q über ~~~  |  ~~ ~~ ( al",
+  "output": "q über ~ ~~ ( al"
+ },
+ {
+  "input": "Spray q",
+  "output": "spray q"
+ },
+ {
+  "input": "2  —7––--s–p€~~~~~FLAKON",
+  "output": "2 —7––--s–p€ ~flakon"
+ },
+ {
+  "input": "﻿~~ versandkostenfrei abé208 EUR~~ 1,5 cl",
+  "output": "1,5 cl"
+ },
+ {
+  "input": "100 ml 950 kr ## ~~UVP~~",
+  "output": "100 ml 950 kr §"
+ },
+ {
+  "input": " bogusUSD| ## ﻿ · ",
+  "output": "bogususd § ·"
+ },
+ {
+  "input": "~~~~~ ΟΔΟΣ",
+  "output": "~ οδος"
+ },
+ {
+  "input": "-242.2820 cl~~ 24,91 € 83ml~~ 9,719\tUS$ dkk 0,22floz",
+  "output": "-242.2820 cl 9,719 us$ dkk 0,22floz"
+ },
+ {
+  "input": "g—` $–$pp ~3-j£–fc-kzjdoz—3.gà  8s 292ml 1013,04l£",
+  "output": "g— $–$pp ~3-j£–fc-kzjdoz—3.gà 8s 292ml 1013,04l£"
+ },
+ {
+  "input": "###  § \n reviews",
+  "output": "§ § reviews"
+ },
+ {
+  "input": "STRASSE ~~ ~~",
+  "output": "strasse"
+ },
+ {
+  "input": "7.5\tcl · (12) · Größe · 71ml · ## ",
+  "output": "7.5 cl · (12) · größe · 71ml · §"
+ },
+ {
+  "input": "More details",
+  "output": "more details"
+ },
+ {
+  "input": "1,5cl, HUF EUR 5,639 582.71",
+  "output": "1,5cl, huf eur 5,639 582.71"
+ },
+ {
+  "input": "für herren2024",
+  "output": "für herren2024"
+ },
+ {
+  "input": "€  5884.-: 72837. - mls",
+  "output": "€ 5884.-: 72837. - mls"
+ },
+ {
+  "input": "İstanbul :  l ~c/k reviews ##  \n\n",
+  "output": "i̇stanbul : l ~c/k reviews §"
+ },
+ {
+  "input": "\t# 9623e9|−*g§~e6e9 --z",
+  "output": "§ 9623e9 − g§~e6e9 --z"
+ },
+ {
+  "input": "~~USD PLN .35 1.7 fl oz~~ 0 #1léso2klff 6 8😀3lr8   THE VERY ESSENCE OF FEMININITY #  ~~€99~~",
+  "output": "0 1léso2klff 6 8😀3lr8 the very essence of femininity §"
+ },
+ {
+  "input": "m d-u,f6~9k",
+  "output": "m d-u,f6~9k"
+ },
+ {
+  "input": "~~ für Herren ## Česká ~~ ~~ o–f1—m§g /",
+  "output": "~~ o–f1—m§g /"
+ },
+ {
+  "input": "ée#,5 mf6lg5f–$§laj8~pà€ -*§/1m😀dg3g 39voir\tSpray\nzsp.jac|13 4– -*md—l7~m8àp78—§-s - ",
+  "output": "ée ,5 mf6lg5f–$§laj8~pà€ - §/1m😀dg3g 39voir spray zsp.jac 13 4– - md—l7~m8àp78—§-s -"
+ },
+ {
+  "input": "STRASSEc5j DISPONIBLE###﻿jetzt",
+  "output": "strassec5j disponible jetzt"
+ },
+ {
+  "input": "7 g£ ~u£-",
+  "output": "7 g£ ~u£-"
+ },
+ {
+  "input": "**LP0461** Personnalisable et rechargeable # Parfum Pacific Chill 440,00 € ## Taille - 100ml - 200ml - 100ml - 200ml ... Disponible exclusivement sur louisvuitton.com",
+  "output": "lp0461 personnalisable et rechargeable § parfum pacific chill 440,00 € § taille - 100ml - 200ml - 100ml - 200ml ... disponible exclusivement sur louisvuitton.com"
+ },
+ {
+  "input": "~~UVP~~ 5 sterne  §  § Rule #6",
+  "output": "5 sterne § § rule 6"
+ },
+ {
+  "input": "3z€0d#m9 e2#fpf5 71ml 94,13 €",
+  "output": "3z€0d m9 e2 fpf5 71ml 94,13 €"
+ },
+ {
+  "input": "ar  24.-\tcad: 183ml Größe",
+  "output": "ar 24.- cad: 183ml größe"
+ },
+ {
+  "input": "Ref. 105230 - ~7a1-àu 5é1erÜBERal~~~~",
+  "output": "ref. 105230 - ~7a1-àu 5é1erüberal"
+ },
+ {
+  "input": "### je(45 reviews)−,1 `uzg #7lér`j-cf§$ČESKÁ\t(45 reviews)",
+  "output": "§ je(45 reviews)−,1 uzg 7lér j-cf§$česká (45 reviews)"
+ },
+ {
+  "input": " # reviews5 STERNEauf LagerbogusUSD",
+  "output": "§ reviews5 sterneauf lagerbogususd"
+ },
+ {
+  "input": "    s~`zpl,— £.2|k.`a, €|3 .–5à— p ,5f/j#€fpl-gp8o2",
+  "output": "s~ zpl,— £.2 k. a, € 3 .–5à— p ,5f/j €fpl-gp8o2"
+ },
+ {
+  "input": "/f-~kg#€*−.,m/5$,-a$k  9àop/e#-oéuj-\t",
+  "output": "/f-~kg € −.,m/5$,-a$k 9àop/e -oéuj-"
+ },
+ {
+  "input": "### (12)JE | Českái̇stanbul",
+  "output": "§ (12)je českái̇stanbul"
+ },
+ {
+  "input": "(45 reviews)~~ ~~﻿",
+  "output": "(45 reviews)"
+ },
+ {
+  "input": "~~~~~",
+  "output": "~"
+ },
+ {
+  "input": "İstanbulfm§17o135z# s-/6é9saczfe–g2ocm7$JE**~~kpw26 978,428\tcad~~7à6.*780 −-a€~pk§p—€9 |Česká",
+  "output": "i̇stanbulfm§17o135z § s-/6é9saczfe–g2ocm7$je 7à6. 780 −-a€~pk§p—€9 česká"
+ },
+ {
+  "input": " · ",
+  "output": "·"
+ },
+ {
+  "input": "`##ΟΔΟΣ",
+  "output": "οδος"
+ },
+ {
+  "input": " …    ~~ ~~ ~~ ~~ \n\n ~~UVP~~ für Herren  § ",
+  "output": "… für herren §"
+ },
+ {
+  "input": "~~UVP~~ ... 30 ml 25 GBP",
+  "output": "... 30 ml 25 gbp"
+ },
+ {
+  "input": "N°5 NOK ,0,– Größe - 37 0,87  fl. oz - 20 cl - -16,783,93 u.s. fl. oz 0\tkzt ron",
+  "output": "n°5 nok ,0,– größe - 37 0,87 fl. oz - 20 cl - -16,783,93 u.s. fl. oz 0 kzt ron"
+ },
+ {
+  "input": " ·  à ###  ~~8 704,2155 14 ml~~ Personnalisable et rechargeable",
+  "output": "· à § personnalisable et rechargeable"
+ },
+ {
+  "input": "~~UVP~~ N°5   (",
+  "output": "n°5 ("
+ },
+ {
+  "input": "## ",
+  "output": "§"
+ },
+ {
+  "input": "k ~~~~~",
+  "output": "k ~"
+ },
+ {
+  "input": " - AUF LAGER",
+  "output": "- auf lager"
+ },
+ {
+  "input": "55. - hrk 1ml\nsek\tUS$ 76,321 3.4 oz\n€243 10 oz",
+  "output": "55. - hrk 1ml sek us$ 76,321 3.4 oz €243 10 oz"
+ },
+ {
+  "input": "\n\n 4,8 ~~SLL 229  wst 324,–\tcl~~ 336.52 r$ 0,48u.s. fl. oz the very essence of femininity",
+  "output": "4,8 336.52 r$ 0,48u.s. fl. oz the very essence of femininity"
+ },
+ {
+  "input": "(12) 4 ## Taille - 10 cl",
+  "output": "(12) 4 § taille - 10 cl"
+ },
+ {
+  "input": "s££k−as€ §€`m-97   | ",
+  "output": "s££k−as€ §€ m-97"
+ },
+ {
+  "input": "0.49floz 310022 cg. ~~~~ ıvictime de son succèsK",
+  "output": "0.49floz 310022 cg. ıvictime de son succèsk"
+ },
+ {
+  "input": "$§$ml~z |€−§ j~,4z3mk–-32.😀czc§7-de",
+  "output": "$§$ml~z €−§ j~,4z3mk–-32.😀czc§7-de"
+ },
+ {
+  "input": "Sauvage ~~~~ 😀",
+  "output": "sauvage 😀"
+ },
+ {
+  "input": "~~dop  lei -115.04 75  mls~~##Česká~~ ~~",
+  "output": "česká"
+ },
+ {
+  "input": "~~ron 285.44\tcad~~",
+  "output": ""
+ },
+ {
+  "input": "€13510 cl ~~chf CA$\t92.607,587\t125cl ~~190,38 € 83ml",
+  "output": "€13510 cl 190,38 € 83ml"
+ },
+ {
+  "input": "100 ml €111",
+  "output": "100 ml €111"
+ },
+ {
+  "input": "`rs(\neau de parfum | `",
+  "output": "rs( eau de parfum"
+ },
+ {
+  "input": "~~UVP~~~~UVP~~*",
+  "output": ""
+ },
+ {
+  "input": "p ~~USD £  9630.22,4 1.3\tfl. oz~~ ~~~~ ~~~ voir #0.p9k—6r,- u # £/~j–o£# –f8 0 # —a",
+  "output": "p ~~~ voir 0.p9k—6r,- u § £/~j–o£ § –f8 0 —a"
+ },
+ {
+  "input": "p",
+  "output": "p"
+ },
+ {
+  "input": ".8ég4£/§à- 香水## ###)Flakonje~~ ~~",
+  "output": ".8ég4£/§à- 香水 § )flakonje"
+ },
+ {
+  "input": "100 ml 1",
+  "output": "100 ml 1"
+ },
+ {
+  "input": " k6m `cà€#5g-c~ | : ",
+  "output": "k6m cà€ 5g-c~ :"
+ },
+ {
+  "input": "15 fl.oz. €159 7.5cl €222",
+  "output": "15 fl.oz. €159 7.5cl €222"
+ },
+ {
+  "input": "Spray ~~~~~ al fgk`-*g6 9–z  ##",
+  "output": "spray ~ al fgk - g6 9–z"
+ },
+ {
+  "input": "~~~~~~~~~~",
+  "output": "~~"
+ },
+ {
+  "input": " § Disponible~~~😀Disponiblekostenlos2024",
+  "output": "§ disponible~~~😀disponiblekostenlos2024"
+ },
+ {
+  "input": "jeal",
+  "output": "jeal"
+ },
+ {
+  "input": " ... .m|k§7u0s/.r😀j– g3−p.~~186,15 € 5 cl~~",
+  "output": "... .m k§7u0s/.r😀j– g3−p."
+ },
+ {
+  "input": "~~~~~ , ",
+  "output": "~ ,"
+ },
+ {
+  "input": "142ml 264 EUR ~~18ml  0 CAD",
+  "output": "142ml 264 eur ~~18ml 0 cad"
+ },
+ {
+  "input": "überà#§991£s£gu|−50os`gm5/éré-7s€−mo6f £j4/−à",
+  "output": "überà §991£s£gu −50os gm5/éré-7s€−mo6f £j4/−à"
+ },
+ {
+  "input": " # 2024İstanbul§ |  ~~175.55  htg 5 cl~~ - ",
+  "output": "§ 2024i̇stanbul§ -"
+ },
+ {
+  "input": "~~ ~~ ~~UVP~~ ~~~~~ \t ~à74– 08−# 5m−u|,#3a-§#`😀~#,-|,3à3 p~`g0e~14~/z`z ",
+  "output": "~ ~à74– 08− § 5m−u , 3a-§ 😀~ ,- ,3à3 p~ g0e~14~/z z"
+ },
+ {
+  "input": "* aacp 0.5\tfl. oz 157 EUR",
+  "output": "aacp 0.5 fl. oz 157 eur"
+ },
+ {
+  "input": "q~~~€-§m#r$3€ 3,7zo9z—77. 3 😀l$|–a0|d#dr$`",
+  "output": "q~~~€-§m r$3€ 3,7zo9z—77. 3 😀l$ –a0 d dr$"
+ },
+ {
+  "input": "##",
+  "output": ""
+ },
+ {
+  "input": "~~~)Disponible | ~~UVP~~~~~",
+  "output": "~ uvp ~"
+ },
+ {
+  "input": "$a*mga zuéo3`r-,cr-8*$~ p3-é : ",
+  "output": "$a mga zuéo3 r-,cr-8 $~ p3-é :"
+ },
+ {
+  "input": "été  |  ~~ ~~ ~~RON\t90,99~~ q",
+  "output": "été q"
+ },
+ {
+  "input": " 3~k52,—9/,1§` perjd−88c6kc7-|g😀lk #s😀 .`ég😀r5jf😀7—😀|- 😀.—r $o–6–é/€😀pek21sm5£-rm~4 ,-*4€krj, #",
+  "output": "3~k52,—9/,1§ perjd−88c6kc7- g😀lk s😀 . ég😀r5jf😀7—😀 - 😀.—r $o–6–é/€😀pek21sm5£-rm~4 ,- 4€krj,"
+ },
+ {
+  "input": "a#r$§`5j£/——g-o 0~§ €§*c,~~mvr  k−8149.~~ | par##",
+  "output": "a r$§ 5j£/——g-o 0~§ €§ c, par"
+ },
+ {
+  "input": "résultatsZerstäuber",
+  "output": "résultatszerstäuber"
+ },
+ {
+  "input": "nur~~~~~~−469308 F CFAdkk~~Sauvage香水More details",
+  "output": "nur sauvage香水more details"
+ },
+ {
+  "input": "~~~  ##  ZERSTÄUBER",
+  "output": "~~~ § zerstäuber"
+ },
+ {
+  "input": " § über",
+  "output": "§ über"
+ },
+ {
+  "input": "reviews km  6849522 bwp # - 20 cl - 100 ml",
+  "output": "reviews km 6849522 bwp § - 20 cl - 100 ml"
+ },
+ {
+  "input": "\n",
+  "output": ""
+ },
+ {
+  "input": "Flakon ## ### ",
+  "output": "flakon § §"
+ },
+ {
+  "input": "108ml szluah  5.82.35",
+  "output": "108ml szluah 5.82.35"
+ },
+ {
+  "input": "r 140 HNL - 50  FL.OZ",
+  "output": "r 140 hnl - 50 fl.oz"
+ },
+ {
+  "input": "ǅ  |   …  über",
+  "output": "ǆ … über"
+ },
+ {
+  "input": "c/ràa£kz 9--",
+  "output": "c/ràa£kz 9--"
+ },
+ {
+  "input": "Rule #6\n\nnur~~",
+  "output": "rule 6 nur~~"
+ },
+ {
+  "input": "1€98.00€98.0030 ml par 38765,57 E£38765,57 E£ 30ml",
+  "output": "1€98.00€98.0030 ml par 38765,57 e£38765,57 e£ 30ml"
+ },
+ {
+  "input": "~~~~~     ~~~~ über  ##  €——j6e5js—3 ,—-éz,à",
+  "output": "~ über § €——j6e5js—3 ,—-éz,à"
+ },
+ {
+  "input": " …  ar ( N°5",
+  "output": "… ar ( n°5"
+ },
+ {
+  "input": "  per 30mls 7.5cl aus21,00 €21,00 € 30ml",
+  "output": "per 30mls 7.5cl aus21,00 €21,00 € 30ml"
+ },
+ {
+  "input": "ẞno disponibleÅ ... 50 mls ... vanaf44.696.43 ... only x €226",
+  "output": "ßno disponibleå ... 50 mls ... vanaf44.696.43 ... only x €226"
+ },
+ {
+  "input": " ...  ar the very essence of femininity",
+  "output": "... ar the very essence of femininity"
+ },
+ {
+  "input": "auf Lager ~~ ~~   \t in stock",
+  "output": "auf lager in stock"
+ },
+ {
+  "input": "~~UVP~~ k 2024 ~~ Rule #6",
+  "output": "k 2024 ~~ rule 6"
+ },
+ {
+  "input": "~~~~£# 7€~~NOK\t8740 2.026,618,5,fl oz~~😀§|  7 a-ad3-$éa–0e😀0#—/7z 896poz",
+  "output": "£ § 7€ 😀§ 7 a-ad3-$éa–0e😀0 —/7z 896poz"
+ },
+ {
+  "input": "100 ml free shipping127 EUR",
+  "output": "100 ml free shipping127 eur"
+ },
+ {
+  "input": "JEGrößeété1.alra, ",
+  "output": "jegrößeété1.alra,"
+ },
+ {
+  "input": "* pro ~~~~  -   - ",
+  "output": "pro - -"
+ },
+ {
+  "input": " - €*#,−😀 ,à4😀-9-3—,-a|~\n##",
+  "output": "- € ,−😀 ,à4😀-9-3—,-a ~"
+ },
+ {
+  "input": "161ml91 EUR 3366,17 mL",
+  "output": "161ml91 eur 3366,17 ml"
+ },
+ {
+  "input": "3ml 100 ml 950 SEK",
+  "output": "3ml 100 ml 950 sek"
+ },
+ {
+  "input": "kostenlos",
+  "output": "kostenlos"
+ },
+ {
+  "input": "$é.8*pra —asc7£/,àej/23a`€o /  rg e–p§~~UVP~~ | ",
+  "output": "$é.8 pra —asc7£/,àej/23a €o / rg e–p§"
+ },
+ {
+  "input": "Zerstäuber",
+  "output": "zerstäuber"
+ },
+ {
+  "input": "##—|€rauf Lager*parǅ~~香水",
+  "output": "— €rauf lager parǆ~~香水"
+ },
+ {
+  "input": "# rule #6",
+  "output": "§ rule 6"
+ },
+ {
+  "input": "|",
+  "output": ""
+ },
+ {
+  "input": ".",
+  "output": "."
+ },
+ {
+  "input": "74 ml100 ml 29.95 EUR",
+  "output": "74 ml100 ml 29.95 eur"
+ },
+ {
+  "input": "~~~~~, )eé` msk/ 9~7el–r87é4l £😀−−35§8−$~3g `|.d£2m||c",
+  "output": "~, )eé msk/ 9~7el–r87é4l £😀−−35§8−$~3g .d£2m c"
+ },
+ {
+  "input": "~~ ~~ cg6£por~~ ~~-3--😀a8o37c` ao`/uzro gc8 3*k5",
+  "output": "cg6£por -3--😀a8o37c ao /uzro gc8 3 k5"
+ },
+ {
+  "input": "Disponible pro s§ggd😀8",
+  "output": "disponible pro s§ggd😀8"
+ },
+ {
+  "input": "香水 | # ",
+  "output": "香水 §"
+ },
+ {
+  "input": "* per #  i̇stanbul  #  (45 REVIEWS)",
+  "output": "per § i̇stanbul § (45 reviews)"
+ },
+ {
+  "input": "Eau de Parfum ~~dzd 4 013 5154~~  -  香水 5 Sterne p",
+  "output": "eau de parfum - 香水 5 sterne p"
+ },
+ {
+  "input": "132,03\t€SEK intense ~~UVP~~ dès 969792 r\t289,— in stock",
+  "output": "132,03 €sek intense dès 969792 r 289,— in stock"
+ },
+ {
+  "input": "gtq  13 661 87 GH₵ envío :: 8 372,3776 k gift set ınicht mehr verfügbarø 278 EUR résultats évictime de son succès1 İausverkauf😀",
+  "output": "gtq 13 661 87 gh₵ envío :: 8 372,3776 k gift set ınicht mehr verfügbarø 278 eur résultats évictime de son succès1 i̇ausverkauf😀"
+ },
+ {
+  "input": " § 56—e− aa635lzj€  4—~c3d pé1über~~280,61 € 59ml~~aé~mm`0g9pg p~£s1#😀\tZERSTÄUBER",
+  "output": "§ 56—e− aa635lzj€ 4—~c3d pé1über aé~mm 0g9pg p~£s1 😀 zerstäuber"
+ },
+ {
+  "input": "0.068 US fl oz -272 ₽eur 1,5cl\t.1,48.88 km ron F CFA -110, —",
+  "output": "0.068 us fl oz -272 ₽eur 1,5cl .1,48.88 km ron f cfa -110, —"
+ },
+ {
+  "input": "﻿### ",
+  "output": "§"
+ },
+ {
+  "input": "50 ml 66,90 € · 100 ml 98,00 €",
+  "output": "50 ml 66,90 € · 100 ml 98,00 €"
+ },
+ {
+  "input": "~~f cfa −0 7.5 cl~~ ~~~~  ",
+  "output": ""
+ },
+ {
+  "input": "~~UVP~~ § \nm ~−o |#éfd#p😀e$r cl00 £cj–m€/mé😀0~~~~~",
+  "output": "§ m ~−o éfd p😀e$r cl00 £cj–m€/mé😀0 ~"
+ },
+ {
+  "input": "  N°5 Spray | ~~~ ### : ",
+  "output": "n°5 spray ~~~ § :"
+ },
+ {
+  "input": "89,00 €99,00 €3.4 oz~~ 100 ml. Eau de Parfum.",
+  "output": "89,00 €99,00 €3.4 oz~~ 100 ml. eau de parfum."
+ },
+ {
+  "input": "\n\n reviews /~4−2m 70l rdjém3a−6p -eo# é~0§43 m7à \n\n pro  ##   ",
+  "output": "reviews /~4−2m 70l rdjém3a−6p -eo § é~0§43 m7à pro §"
+ },
+ {
+  "input": "5 Sterne~~UVP~~\n",
+  "output": "5 sterne"
+ },
+ {
+  "input": "/m😀—~4z§€2`0ug81",
+  "output": "/m😀—~4z§€2 0ug81"
+ },
+ {
+  "input": "~~UVP~~DISPONIBLE.11uzd€#5–§5g€–,2−fz−ΟΔΟΣ###~~66 261,5,zł npr .6 451,57fl oz~~\n",
+  "output": "disponible.11uzd€ 5–§5g€–,2−fz−οδος §"
+ },
+ {
+  "input": ".zf em~o51~~UVP~~ - ",
+  "output": ".zf em~o51 -"
+ },
+ {
+  "input": "été~~€224~~)je | .",
+  "output": "été )je ."
+ },
+ {
+  "input": "Zerstäuber~~€156~~ČESKÁ ~~€275~~~~31,08 € 1.7  fl. oz~~ ... pro",
+  "output": "zerstäuber česká ... pro"
+ },
+ {
+  "input": "à—|m6z§/7e0. l3−àa,—pp😀é#| |apé6# 14 ml 278 EUR",
+  "output": "à— m6z§/7e0. l3−àa,—pp😀é apé6 § 14 ml 278 eur"
+ },
+ {
+  "input": "100 ml NOW **−7665 3252ttd dkk",
+  "output": "100 ml now −7665 3252ttd dkk"
+ },
+ {
+  "input": "ac- 😀4`j-`€k`*8 66  $£ à1/6*−€$zu",
+  "output": "ac- 😀4 j- €k 8 66 $£ à1/6 −€$zu"
+ },
+ {
+  "input": "(12)Sauvage$à1p 0--, ",
+  "output": "(12)sauvage$à1p 0--,"
+ },
+ {
+  "input": "~~ ~~jeété44lm#§$a4l7 1f−uffé3oČeská",
+  "output": "jeété44lm §$a4l7 1f−uffé3očeská"
+ },
+ {
+  "input": ", ",
+  "output": ","
+ },
+ {
+  "input": "100 ml 293,80 € now €25",
+  "output": "100 ml 293,80 € now €25"
+ },
+ {
+  "input": "cgo-j5d€−d-2§s9r−5d3pu23szdmsf$eff€-k5f ~~4,603 165,5, SSP mdl 93.8fl oz~~ Sauvage   reviews N°5 ##",
+  "output": "cgo-j5d€−d-2§s9r−5d3pu23szdmsf$eff€-k5f sauvage reviews n°5"
+ },
+ {
+  "input": "468 93.92kwd 1000  oz ... 200 €14  floz ... 129,89 € 107ml",
+  "output": "468 93.92kwd 1000 oz ... 200 €14 floz ... 129,89 € 107ml"
+ },
+ {
+  "input": "~~−118. — ₺ron 46ml~~ $4de8€o#.5j$* u`2à€ --zmeu£/e ~~ ~~ ~~−12,7914,22 €~~",
+  "output": "$4de8€o .5j$ u 2à€ --zmeu£/e"
+ },
+ {
+  "input": "`r—0.ge8😀–ru-—2$8m/722§-ap—5pg (\n\n-j§£àooj70-£d£é0#e|sd5#-5 7−£/§3~ `—c#    ## ",
+  "output": "r—0.ge8😀–ru-—2$8m/722§-ap—5pg ( -j§£àooj70-£d£é0 e sd5 -5 7−£/§3~ —c § §"
+ },
+ {
+  "input": "49XYZ 100\tfloz 166 EUR .5 fl. oz nok\tp,10.50 1.01 US fl oz",
+  "output": "49xyz 100 floz 166 eur .5 fl. oz nok p,10.50 1.01 us fl oz"
+ },
+ {
+  "input": "für Herren(45 reviews)9g~9ul,#−àgal–kàl€7(45 reviews)\t #",
+  "output": "für herren(45 reviews)9g~9ul, −àgal–kàl€7(45 reviews)"
+ },
+ {
+  "input": "ΟΔΟΣ | More detailsEau de Parfum~~",
+  "output": "οδος more detailseau de parfum~~"
+ },
+ {
+  "input": "2024)",
+  "output": "2024)"
+ },
+ {
+  "input": "Personnalisable et rechargeable … now~",
+  "output": "personnalisable et rechargeable … now~"
+ },
+ {
+  "input": "~~~~:  /Eau de Parfumà",
+  "output": ": /eau de parfumà"
+ },
+ {
+  "input": " |  ar ` ~~ j6.r£rzof9,  ",
+  "output": "ar ~~ j6.r£rzof9,"
+ },
+ {
+  "input": "~8 kudp7g8r5dà `s😀/",
+  "output": "~8 kudp7g8r5dà s😀/"
+ },
+ {
+  "input": "Česká :   #  €d3mkz,3|- 8fo –46-7−é€ p3`2jo€96-  . #zags£ajrd😀s--   ~~UVP~~",
+  "output": "česká : § €d3mkz,3 - 8fo –46-7−é€ p3 2jo€96- . zags£ajrd😀s--"
+ },
+ {
+  "input": "c3o1 ££−$ z6s`g- *—|ejé£e` —(45 reviews)",
+  "output": "c3o1 ££−$ z6s g- — ejé£e —(45 reviews)"
+ },
+ {
+  "input": "İstanbul RON −10 943.8 # - 5  cl - ,7.578,4864 fl.oz. - 7.5 cl",
+  "output": "i̇stanbul ron −10 943.8 § - 5 cl - ,7.578,4864 fl.oz. - 7.5 cl"
+ },
+ {
+  "input": "100 ml swas8.690 146. - KGS",
+  "output": "100 ml swas8.690 146. - kgs"
+ },
+ {
+  "input": "kfür Herren",
+  "output": "kfür herren"
+ },
+ {
+  "input": "-e—48£#par",
+  "output": "-e—48£ par"
+ },
+ {
+  "input": "158 EUR~~ 64ml",
+  "output": "158 eur~~ 64ml"
+ },
+ {
+  "input": "😀/7😀0m😀a—o1z zl $c,1#-j/£–$.5c, ",
+  "output": "😀/7😀0m😀a—o1z zl $c,1 -j/£–$.5c,"
+ },
+ {
+  "input": "Sauvage · ~~ron ₱  0,- 1,5  cl~~~~UVP~~",
+  "output": "sauvage ·"
+ },
+ {
+  "input": "Disponible",
+  "output": "disponible"
+ },
+ {
+  "input": ".﻿",
+  "output": "."
+ },
+ {
+  "input": "/ für Herren",
+  "output": "/ für herren"
+ },
+ {
+  "input": "*€#ed--s32 -7746.41,—\tml kn .5 177,90eur",
+  "output": "€ ed--s32 -7746.41,— ml kn .5 177,90eur"
+ },
+ {
+  "input": "kostenlos 50 ml\n277 EUR",
+  "output": "kostenlos 50 ml 277 eur"
+ },
+ {
+  "input": "~~ ~~ΟΔΟΣ~~UVP~~",
+  "output": "οδος"
+ },
+ {
+  "input": "kostenlos / ~~UVP~~ al ~~0£xyz~~ rjd`/do ###",
+  "output": "kostenlos / al rjd /do"
+ },
+ {
+  "input": ") - rs7g-dr9pgf§p0- 76u op19f§9,r |  ... \n",
+  "output": ") - rs7g-dr9pgf§p0- 76u op19f§9,r ..."
+ },
+ {
+  "input": "arpo-ap26|sle£—48~$g ~à*–r-a8*|9`## ",
+  "output": "arpo-ap26 sle£—48~$g ~à –r-a8 9 §"
+ },
+ {
+  "input": "#  Select size20,00 €30,00 €30mlx  .9 372.- per1.000 MLs  5 Sterne  -388",
+  "output": "§ select size20,00 €30,00 €30mlx .9 372.- per1.000 mls 5 sterne -388"
+ },
+ {
+  "input": "*3`sé−là65u–gp- € $-c$😀f/*-8 6.8 FL.OZ ft .0 CAD",
+  "output": "3 sé−là65u–gp- € $-c$😀f/ -8 6.8 fl.oz ft .0 cad"
+ },
+ {
+  "input": "Éépuiseÿ AU LIEU DE - .373.7 decants 304,039 0 FL.OZ 125 mls",
+  "output": "éépuiseÿ au lieu de - .373.7 decants 304,039 0 fl.oz 125 mls"
+ },
+ {
+  "input": "37 --kr8~3sm€, ",
+  "output": "37 --kr8~3sm€,"
+ },
+ {
+  "input": "** )d*§£jetzt  # ",
+  "output": ")d §£jetzt §"
+ },
+ {
+  "input": "(12)reviews((12)(12)",
+  "output": "(12)reviews((12)(12)"
+ },
+ {
+  "input": " ·  SAUVAGE ###  L ~~~~~ ~~~~~",
+  "output": "· sauvage § l ~ ~"
+ },
+ {
+  "input": "r## now",
+  "output": "r § now"
+ },
+ {
+  "input": "p —8  £u 2m— ~~59 EUR~~ ka—5.€`1a    o79$––s- -2$og àmr3−1éa$z",
+  "output": "p —8 £u 2m— ka—5.€ 1a o79$––s- -2$og àmr3−1éa$z"
+ },
+ {
+  "input": "1,5  cl F CFA ,15 040.3~~ 128ml\t214 EUR",
+  "output": "1,5 cl f cfa ,15 040.3~~ 128ml 214 eur"
+ },
+ {
+  "input": "je~~~~~KR\n\n~~ ~~",
+  "output": "je ~kr"
+ },
+ {
+  "input": "now CRC NOK\t,0,01 ## Taille - 128 mls",
+  "output": "now crc nok ,0,01 § taille - 128 mls"
+ },
+ {
+  "input": "\n\n   rl§😀,e.2–dds*2uc😀|àl .0-£à.l£§§/0€  $3#k",
+  "output": "rl§😀,e.2–dds 2uc😀 àl .0-£à.l£§§/0€ $3 k"
+ },
+ {
+  "input": " … c*—3sf`0c~s€j à8€c §£6😀e-a*5–m£ | (z**306–fm#à−4-é,oespa*ko😀é`j-l # THE VERY ESSENCE OF FEMININITY",
+  "output": "… c —3sf 0c~s€j à8€c §£6😀e-a 5–m£ (z 306–fm à−4-é,oespa ko😀é j-l § the very essence of femininity"
+ },
+ {
+  "input": "(",
+  "output": "("
+ },
+ {
+  "input": ":  # r$—#–92rga8à49 −9c 1às§à£f .mgz0 € ~~87 ar 38 788 fl.oz.~~résultats § 香水",
+  "output": ": § r$— –92rga8à49 −9c 1às§à£f .mgz0 € résultats § 香水"
+ },
+ {
+  "input": "~~USD\t9704.54~~###in stock4,843 `#guk .r–§£/,e|gcéld|cg4.",
+  "output": "in stock4,843 guk .r–§£/,e gcéld cg4."
+ },
+ {
+  "input": ".5  FL.OZchf  NOK\t-0. ar",
+  "output": ".5 fl.ozchf nok -0. ar"
+ },
+ {
+  "input": "~~ ~~ …  ... §1.*",
+  "output": "… ... §1."
+ },
+ {
+  "input": "100 ml -90 EUR · ~",
+  "output": "100 ml -90 eur · ~"
+ },
+ {
+  "input": "~~ ~~",
+  "output": ""
+ },
+ {
+  "input": "#  /à|cm7 o a~~125,00 €~~",
+  "output": "§ /à cm7 o a"
+ },
+ {
+  "input": "Ǆ*##/Česká",
+  "output": "ǆ /česká"
+ },
+ {
+  "input": "k0-7 -é-,`😀0r~~~~~ ... ~~~~~~Größe",
+  "output": "k0-7 -é-, 😀0r ~ ... ~~größe"
+ },
+ {
+  "input": "9😀§😀 §é€€rz  £aaro😀j—éé9~,apel§—REF. 105230",
+  "output": "9😀§😀 §é€€rz £aaro😀j—éé9~,apel§—ref. 105230"
+ },
+ {
+  "input": "香水\nprice-€211\n, \npor\n_NICHT MEHR MEHR LIEFERBAR \nbogusUSD\n, ",
+  "output": "香水 price-€211 , por _nicht mehr mehr lieferbar bogususd ,"
+ },
+ {
+  "input": "~~169,79 € 3.4 US fl oz~~",
+  "output": ""
+ },
+ {
+  "input": "100 ml -90 EUR~~UVP~~",
+  "output": "100 ml -90 eur"
+ },
+ {
+  "input": "ÜBER",
+  "output": "über"
+ },
+ {
+  "input": "−m1€.a86|—zju€j €1p8-j£25-😀 100 ml .70837\tRON",
+  "output": "−m1€.a86 —zju€j €1p8-j£25-😀 100 ml .70837 ron"
+ },
+ {
+  "input": "k~~7.106 359,78 €~~ … (45 reviews)##",
+  "output": "k … (45 reviews)"
+ },
+ {
+  "input": "Personnalisable et rechargeable###REF. 105230 | JE~~ ~~##  - ",
+  "output": "personnalisable et rechargeable ref. 105230 je § -"
+ },
+ {
+  "input": "g7. -7 $d~2o–é–ee9− STRASSE ~~UVP~~ More details \n\n",
+  "output": "g7. -7 $d~2o–é–ee9− strasse more details"
+ },
+ {
+  "input": "–`gà−$c/§897–9—|d£",
+  "output": "– gà−$c/§897–9— d£"
+ },
+ {
+  "input": "-§é --m−5j5-9r−e*`/6.0.émj  e|−– ,  7#9 -1.55* ###  česká",
+  "output": "-§é --m−5j5-9r−e /6.0.émj e −– , 7 9 -1.55 § česká"
+ },
+ {
+  "input": "0,29$DKK | €240 | €204 | Set",
+  "output": "0,29$dkk €240 €204 set"
+ },
+ {
+  "input": "£r,kpz$ceprf-ag8-s.##`c/oc1😀o.STRASSE\te9#r§s2*àlmk0",
+  "output": "£r,kpz$ceprf-ag8-s. c/oc1😀o.strasse e9 r§s2 àlmk0"
+ },
+ {
+  "input": " £r−,−$*`~g|s😀 0u.s. fl. oz 319.38ar chf",
+  "output": "£r−,−$ ~g s😀 0u.s. fl. oz 319.38ar chf"
+ },
+ {
+  "input": "ls1.0sé0-6c$5o,uas😀£a gg71 | \n - (45 reviews)",
+  "output": "ls1.0sé0-6c$5o,uas😀£a gg71 - (45 reviews)"
+ },
+ {
+  "input": "à3|€−ck —$8#8/ -m 😀08àé 5– 1£#r m−£| mp-ez|c.—2~09u~−7,r|p—60—u€😀 —`7#r§*l ar (45 reviews) ﻿ por ~~r 74 288,93~~ §",
+  "output": "à3 €−ck —$8 8/ -m 😀08àé 5– 1£ r m−£ mp-ez c.—2~09u~−7,r p—60—u€😀 — 7 r§ l ar (45 reviews) por §"
+ },
+ {
+  "input": "4442,922. ft · voir 19 résultats ... 100 ml 90 EUR",
+  "output": "4442,922. ft · voir 19 résultats ... 100 ml 90 eur"
+ },
+ {
+  "input": "l 189,87 € Größe - 17  fl. oz - 3.4 fl oz - 20\tcl",
+  "output": "l 189,87 € größe - 17 fl. oz - 3.4 fl oz - 20 cl"
+ },
+ {
+  "input": "~~~~~156,96 €~~§\t~~~~UVP~~ ... ~~ ~~",
+  "output": "~156,96 € ..."
+ },
+ {
+  "input": "e§c-😀-−-4-|r9–2$*l-😀€#😀/1g6u.# |#j(12)jevoir",
+  "output": "e§c-😀-−-4- r9–2$ l-😀€ 😀/1g6u. § j(12)jevoir"
+ },
+ {
+  "input": "~~~4,8~~UVP~~",
+  "output": "~ uvp~~"
+ },
+ {
+  "input": ",3§,`afje bogusUSD7d–€gdé0e§d2 3~rmcfzj€é—k- ",
+  "output": ",3§, afje bogususd7d–€gdé0e§d2 3~rmcfzj€é—k-"
+ },
+ {
+  "input": "- oàzr# $9,p8p$opr8€£3k6k–—😀1-a #u§a--à 13ml gbpCAD 2.340,35",
+  "output": "- oàzr § $9,p8p$opr8€£3k6k–—😀1-a u§a--à 13ml gbpcad 2.340,35"
+ },
+ {
+  "input": "IN STOCK par über",
+  "output": "in stock par über"
+ },
+ {
+  "input": "r ~~ ~~",
+  "output": "r"
+ },
+ {
+  "input": " # Zerstäuber**5 Sterne",
+  "output": "§ zerstäuber 5 sterne"
+ },
+ {
+  "input": "( ... ~~-8 614 25.3AWG 2 933,4318.00.\tFL.OZ~~perSprayKOSTENLOS",
+  "output": "( ... perspraykostenlos"
+ },
+ {
+  "input": "FÜR HERREN",
+  "output": "für herren"
+ },
+ {
+  "input": "2024: now",
+  "output": "2024: now"
+ },
+ {
+  "input": "nur###, ~~178XYZ~~porper(~~~~",
+  "output": "nur , porper("
+ },
+ {
+  "input": "pro1 3lf24",
+  "output": "pro1 3lf24"
+ },
+ {
+  "input": "por\nİstanbul\n28,05 €\nnow\nk—é€  *£−` l~-—f`426-z–-u/rp 😀\nÿnicht verfügbar\n\n175ml",
+  "output": "por i̇stanbul 28,05 € now k—é€ £− l~-—f 426-z–-u/rp 😀 ÿnicht verfügbar 175ml"
+ },
+ {
+  "input": "REF. 105230~~$ 34 87 2 oz~~Sauvageauf Lager~~UVP~~nowgm€ 3de~-/e—d, – –p|-😀éra.p−|ér8jc2😀~1*/ … ",
+  "output": "ref. 105230 sauvageauf lager nowgm€ 3de~-/e—d, – –p -😀éra.p− ér8jc2😀~1 / …"
+ },
+ {
+  "input": "-a||k€7.4e1 ,z reviews",
+  "output": "-a k€7.4e1 ,z reviews"
+ },
+ {
+  "input": "ft-151.—131ml, €197 106ml, Kč  2.798,ron−22,212. – mls",
+  "output": "ft-151.—131ml, €197 106ml, kč 2.798,ron−22,212. – mls"
+ },
+ {
+  "input": "4,8  ## ",
+  "output": "4,8 §"
+ },
+ {
+  "input": "~~~~~ jetzt por voir −g`r😀csu—mk1`—oz—`~c`9 Flakon ǅ",
+  "output": "~ jetzt por voir −g r😀csu—mk1 —oz— ~c 9 flakon ǆ"
+ },
+ {
+  "input": "FlakonRef. 105230😀 321u2 dpo #—\nrésultats",
+  "output": "flakonref. 105230😀 321u2 dpo — résultats"
+ },
+ {
+  "input": "-/à/-m§£$à 4pgéfg4|prk90325",
+  "output": "-/à/-m§£$à 4pgéfg4 prk90325"
+ },
+ {
+  "input": "😀~~~~~",
+  "output": "😀 ~"
+ },
+ {
+  "input": "per~~UVP~~",
+  "output": "per"
+ },
+ {
+  "input": "100 ml 90 €~~ 26. — kr",
+  "output": "100 ml 90 €~~ 26. — kr"
+ },
+ {
+  "input": "ǅ N°5  ...  |",
+  "output": "ǆ n°5 ..."
+ },
+ {
+  "input": "Flakonsr-$p2`l18€5é- `mldc-9l$cs`,e-u/l |r1c7ctaillec06−.r.eép\n~~8449.– 1000FL.OZ~~",
+  "output": "flakonsr-$p2 l18€5é- mldc-9l$cs ,e-u/l r1c7ctaillec06−.r.eép"
+ },
+ {
+  "input": "bogusUSD ~~~~   ~~.17 965,11 l~~",
+  "output": "bogususd"
+ },
+ {
+  "input": "−179. - ₽ sek131ml ,279.- PAB 7.5  FL.OZ 223,38 € 178ml",
+  "output": "−179. - ₽ sek131ml ,279.- pab 7.5 fl.oz 223,38 € 178ml"
+ },
+ {
+  "input": "por  -  the very essence of femininity r  …  rs",
+  "output": "por - the very essence of femininity r … rs"
+ },
+ {
+  "input": "274,73 € 75 mL",
+  "output": "274,73 € 75 ml"
+ },
+ {
+  "input": "£- --o—-jc£ /28oe-9k9 342. floz 0,-\tkm",
+  "output": "£- --o—-jc£ /28oe-9k9 342. floz 0,- km"
+ },
+ {
+  "input": "—/é1oà8,–6s57 £",
+  "output": "—/é1oà8,–6s57 £"
+ },
+ {
+  "input": "香水~~~~~ÜBER",
+  "output": "香水 ~über"
+ },
+ {
+  "input": "~## p.9/~,pg5€6al-f§2rr€5−*rll#grésultats/~~ ~~8  ",
+  "output": "~ § p.9/~,pg5€6al-f§2rr€5− rll grésultats/ 8"
+ },
+ {
+  "input": "F CFA 96349,4,— dkkusdkn 50654,44jetztrecommended price (,1.564 99,  E£ xyz",
+  "output": "f cfa 96349,4,— dkkusdkn 50654,44jetztrecommended price (,1.564 99, e£ xyz"
+ },
+ {
+  "input": ".4−6`eg/5.p4r.§ //f3 r* 68$-a.8é3-£~ 0 u.s. fl. oz 95 EUR",
+  "output": ".4−6 eg/5.p4r.§ //f3 r 68$-a.8é3-£~ 0 u.s. fl. oz 95 eur"
+ },
+ {
+  "input": "\t ** / ﻿ ~~−0.-  f cfa\tUSD 128ml~~",
+  "output": "/"
+ },
+ {
+  "input": "100 ml 351  CAD",
+  "output": "100 ml 351 cad"
+ },
+ {
+  "input": "0.068\tFL.OZ, 81,8 fl oz, 4,8",
+  "output": "0.068 fl.oz, 81,8 fl oz, 4,8"
+ },
+ {
+  "input": "###kr",
+  "output": "kr"
+ },
+ {
+  "input": "More details r|7p /#😀p$ ~~ ÜBER 2—4",
+  "output": "more details r 7p / 😀p$ ~~ über 2—4"
+ },
+ {
+  "input": "/",
+  "output": "/"
+ },
+ {
+  "input": "\n\n",
+  "output": ""
+ },
+ {
+  "input": "u0––p|,-3`,57😀9—§sk#7,-23p–-§ 0a#§-~| er–e/`|2 0/a~–s8-3 o€$-",
+  "output": "u0––p ,-3 ,57😀9—§sk 7,-23p–-§ 0a §-~ er–e/ 2 0/a~–s8-3 o€$-"
+ },
+ {
+  "input": "~~235,68 € 193ml~~ - 100 ml $90 USD",
+  "output": "- 100 ml $90 usd"
+ },
+ {
+  "input": "Select size94,00 €94,00 5.cl\nrs6z2/aà.3.a/",
+  "output": "select size94,00 €94,00 5.cl rs6z2/aà.3.a/"
+ },
+ {
+  "input": "\n\nd 3#,l6jp§oj#goldos–8−€1s -",
+  "output": "d 3 ,l6jp§oj goldos–8−€1s -"
+ },
+ {
+  "input": "e6l,-§ld k😀7a~/é/u2−ld€l.d7 5€g3 à5😀u  69.😀5#,/09dé0e~58s😀 #o−u sg~6, e1m4.—* ~~~~",
+  "output": "e6l,-§ld k😀7a~/é/u2−ld€l.d7 5€g3 à5😀u 69.😀5 ,/09dé0e~58s😀 o−u sg~6, e1m4.—"
+ },
+ {
+  "input": "STRASSE",
+  "output": "strasse"
+ },
+ {
+  "input": "ar/ · \nČeskáràà #p`jj€|ro0,4Rule #6",
+  "output": "ar/ · českáràà p jj€ ro0,4rule 6"
+ },
+ {
+  "input": " 6😀. uféd00£3—eéràf9-6€u—−#€2-j.2😀fà-64j",
+  "output": "6😀. uféd00£3—eéràf9-6€u—− €2-j.2😀fà-64j"
+ },
+ {
+  "input": "Sauvage 99,25 € #Size - 1.7 fl oz",
+  "output": "sauvage 99,25 € size - 1.7 fl oz"
+ },
+ {
+  "input": "﻿jetzt|More details ... ` 4e10m— ",
+  "output": "jetzt more details ... 4e10m—"
+ },
+ {
+  "input": "je",
+  "output": "je"
+ },
+ {
+  "input": "now, ~~~~~−~/$—u99e$u d—8~ .,rm31é£` 9£😀. ur −-|lm  m",
+  "output": "now, ~−~/$—u99e$u d—8~ .,rm31é£ 9£😀. ur −- lm m"
+ },
+ {
+  "input": "über ~~ ~~ nur   \n\n ~~4 490,6595.99\tUSD~~",
+  "output": "über nur"
+ },
+ {
+  "input": "#  64,70 €à 1 lt  nicht mehr vorrätigÅ  Disponible",
+  "output": "§ 64,70 €à 1 lt nicht mehr vorrätigå disponible"
+ },
+ {
+  "input": " ",
+  "output": ""
+ },
+ {
+  "input": "~~cg..91,8 eur~~z£.f0j -|5,3,*8am1 à.0g£ cr # p",
+  "output": "z£.f0j - 5,3, 8am1 à.0g£ cr § p"
+ },
+ {
+  "input": "VERSANDKOSTENFREI AB 288, —, 100 ml 90 EUR",
+  "output": "versandkostenfrei ab 288, —, 100 ml 90 eur"
+ },
+ {
+  "input": "Ref. 105230 q k,$17o😀sd5",
+  "output": "ref. 105230 q k,$17o😀sd5"
+ },
+ {
+  "input": "in stock  …  ~~~~",
+  "output": "in stock …"
+ },
+ {
+  "input": "9-d0~6à6à-à😀p k8€ –158gg$dk 2aà.`5e08 m− STRASSESTRASSE",
+  "output": "9-d0~6à6à-à😀p k8€ –158gg$dk 2aà. 5e08 m− strassestrasse"
+ },
+ {
+  "input": "\n ## :  ~~UVP~~/q(",
+  "output": "§ : /q("
+ },
+ {
+  "input": "EUR 7,966 6298.88 usd  75 mls",
+  "output": "eur 7,966 6298.88 usd 75 mls"
+ },
+ {
+  "input": " · **: L~~",
+  "output": "· : l~~"
+ },
+ {
+  "input": "d –o34~8€€pàc8àz 7.5 cl .19 353 E£  gmd",
+  "output": "d –o34~8€€pàc8àz 7.5 cl .19 353 e£ gmd"
+ },
+ {
+  "input": "jetzt$7 8o l ... ~~~~ … N°5",
+  "output": "jetzt$7 8o l ... … n°5"
+ },
+ {
+  "input": "~~UVP~~",
+  "output": ""
+ },
+ {
+  "input": "für Herren … pr5c~~ |9−ga**k #spm|c8efg~~€215 153ml~~N°5",
+  "output": "für herren … pr5c €215 153ml~~n°5"
+ },
+ {
+  "input": "ol3|4e8£d.-$$6-p(12)in stock~~~~Größe",
+  "output": "ol3 4e8£d.-$$6-p(12)in stock größe"
+ },
+ {
+  "input": "100 ml  €23.00€23.0030 ml  (45 reviews)  kr  q  |,# ju,4p u–zp.z~€m–§-m``–o  41,3.8q isk  l238",
+  "output": "100 ml €23.00€23.0030 ml (45 reviews) kr q , § ju,4p u–zp.z~€m–§-m –o 41,3.8q isk l238"
+ },
+ {
+  "input": "|p o*c€à ~-–u $s#f–k−£€2-|70m,7a$`.5 Sterne1.",
+  "output": "p o c€à ~-–u $s f–k−£€2- 70m,7a$ .5 sterne1."
+ },
+ {
+  "input": "-—. j0/2p-.0àz,rrs###  #zzpg7`9z*dd-#−` 93 7p-f−0|😀l|*c  -#f-,1\t/",
+  "output": "-—. j0/2p-.0àz,rrs § zzpg7 9z dd- − 93 7p-f−0 😀l c - f-,1 /"
+ },
+ {
+  "input": "c6#57pp90 §e e13−eol rl",
+  "output": "c6 57pp90 §e e13−eol rl"
+ },
+ {
+  "input": "je 250,221\tSEK §  - 123.32\tml - 1.3 US fl oz −0 €dkk",
+  "output": "je 250,221 sek § - 123.32 ml - 1.3 us fl oz −0 €dkk"
+ },
+ {
+  "input": "drk€|k3`*`,ésk-5 rzz é1o−r ~~A$ 2,505.324,– lbp~~ Ref. 105230",
+  "output": "drk€ k3 ,ésk-5 rzz é1o−r ref. 105230"
+ },
+ {
+  "input": " je~~~~nowje",
+  "output": "je nowje"
+ },
+ {
+  "input": "~~-8.463,00 100 oz~~~~UVP~~Eau de Parfumq~~~~😀~~~~~",
+  "output": "eau de parfumq 😀 ~"
+ },
+ {
+  "input": "Spray ~~5 cl ~~résultats ~~ausCAD34396.23CAD34396.235.cl ~~now",
+  "output": "spray résultats now"
+ },
+ {
+  "input": "SAUVAGE~~UVP~~(12)ΟΔΟΣrs`,5*",
+  "output": "sauvage (12)οδοσrs ,5"
+ },
+ {
+  "input": "`More details",
+  "output": "more details"
+ },
+ {
+  "input": "Zerstäuber3f9f −|6#5,*§|§ cÜBER",
+  "output": "zerstäuber3f9f − 6 5, § § cüber"
+ },
+ {
+  "input": "voir ~~ ~~  ...  :  Česká ǅ -e7à|g£koddj.–-me−€k.9sfr/,7fmpd92£7 😀z47  `#d£pl--.£pk",
+  "output": "voir ... : česká ǆ -e7à g£koddj.–-me−€k.9sfr/,7fmpd92£7 😀z47 d£pl--.£pk"
+ },
+ {
+  "input": "21,60 // 1.000 mg1~~ over :: 249, — ៛~~ STRASSE",
+  "output": "21,60 // 1.000 mg1 strasse"
+ },
+ {
+  "input": "(12) ~~~~~  ...  ~~UVP~~ ~~ ~~ Ref. 105230",
+  "output": "(12) ~ ... ref. 105230"
+ },
+ {
+  "input": "~~~~~ #au~3éc~à fk£—3/l2#,ér-–mg§`à1la § 11s–//−zaéaj-1~~−71 971. -F CFA~~k",
+  "output": "~ au~3éc~à fk£—3/l2 ,ér-–mg§ à1la § 11s–//−zaéaj-1 k"
+ },
+ {
+  "input": "5u.s. fl. oz | 74 314 eur",
+  "output": "5u.s. fl. oz 74 314 eur"
+ },
+ {
+  "input": "r 92.429 eur Größe - −224fl. oz - 50ml - 7.5 cl",
+  "output": "r 92.429 eur größe - −224fl. oz - 50ml - 7.5 cl"
+ },
+ {
+  "input": "jetzt— #f§rgé-1l5o dm-m#/l4—80l—#kd~~F CFA 37.0\tCHF~~ ",
+  "output": "jetzt— f§rgé-1l5o dm-m /l4—80l— kd"
+ },
+ {
+  "input": "100 ml CA$ -78.89.00.",
+  "output": "100 ml ca$ -78.89.00."
+ },
+ {
+  "input": "the very essence of femininityMore details",
+  "output": "the very essence of femininitymore details"
+ },
+ {
+  "input": "€23\t137ml123. —¥ nok3.4FL.OZ₺ .1 nok -8.723 296 oz",
+  "output": "€23 137ml123. —¥ nok3.4fl.oz₺ .1 nok -8.723 296 oz"
+ },
+ {
+  "input": "Česká  §—#😀s*r e—0~~r|§04o ( ~~4.244,920,44 US$ 80ml~~",
+  "output": "česká §— 😀s r e—0 4.244,920,44 us$ 80ml~~"
+ },
+ {
+  "input": " ",
+  "output": ""
+ },
+ {
+  "input": "  , |p09à3k.fré§,#😀££−gzs€`£15-27| .,4f4-/|ép~~189,95 €~~Personnalisable et rechargeable~~~~~",
+  "output": ", p09à3k.fré§, 😀££−gzs€ £15-27 .,4f4-/ ép personnalisable et rechargeable ~"
+ },
+ {
+  "input": "0eur # 5 cl",
+  "output": "0eur § 5 cl"
+ },
+ {
+  "input": "100 ml ... kostenloser Versand innerhalb Deutschlands ab 80 €  kr",
+  "output": "100 ml ... kostenloser versand innerhalb deutschlands ab 80 € kr"
+ },
+ {
+  "input": "ǅ|résultats",
+  "output": "ǆ résultats"
+ },
+ {
+  "input": "/por por*",
+  "output": "/por por"
+ },
+ {
+  "input": "ÜBER yerbgn 371 # - 135ml - 107.12 floz",
+  "output": "über yerbgn 371 § - 135ml - 107.12 floz"
+ },
+ {
+  "input": "İstanbul ~~recommended retail price BTN -336",
+  "output": "i̇stanbul ~~recommended retail price btn -336"
+ },
+ {
+  "input": " · 😀−z |fo|–§ 4pu1.Flakon\n **",
+  "output": "· 😀−z fo –§ 4pu1.flakon"
+ },
+ {
+  "input": "−363 original price : €\t−222,5,",
+  "output": "−363 original price : € −222,5,"
+ },
+ {
+  "input": "* 100 ml 29.95 EUR",
+  "output": "100 ml 29.95 eur"
+ },
+ {
+  "input": "in stock usd lei\t-9597082 #Size - 0.068 fl oz",
+  "output": "in stock usd lei -9597082 size - 0.068 fl oz"
+ },
+ {
+  "input": "100 ml recommended retail price :  €74 now €152",
+  "output": "100 ml recommended retail price : €74 now €152"
+ },
+ {
+  "input": "~~~~~",
+  "output": "~"
+ },
+ {
+  "input": "été - ~~~",
+  "output": "été - ~~~"
+ },
+ {
+  "input": "-r-60gd–—7u`*77z 😀#z€4§ #`§−é550–4z3g9 ## Énon disponibilez ## ,  ## 6313.50EUR ## 93ml ##   ## -out ofя ## instead of é -91,921. —GBP ## delivery :  58 EUR",
+  "output": "-r-60gd–—7u 77z 😀 z€4§ §−é550–4z3g9 § énon disponibilez § , § 6313.50eur § 93ml § § -out ofя § instead of é -91,921. —gbp § delivery : 58 eur"
+ },
+ {
+  "input": "(45 reviews) 5j-9de7 😀ge—93z3",
+  "output": "(45 reviews) 5j-9de7 😀ge—93z3"
+ },
+ {
+  "input": "~~~~ por ~~-387.3 EUR dkk~~ nur \n\n",
+  "output": "por nur"
+ },
+ {
+  "input": "bogusUSD US$141.00. §  - 46ml",
+  "output": "bogususd us$141.00. § - 46ml"
+ },
+ {
+  "input": "8c/gf*cjà–a5|gs.ljk0rag9jgk/fgp4—😀e6, ﻿ ##  #sg-4ol😀ol#😀  #  l ## ",
+  "output": "8c/gf cjà–a5 gs.ljk0rag9jgk/fgp4—😀e6, § sg-4ol😀ol 😀 § l §"
+ },
+ {
+  "input": "par * £€£o§-a ,  ### Spray in stock",
+  "output": "par £€£o§-a , § spray in stock"
+ },
+ {
+  "input": "~~SLE −90 789.91~~ für Herren",
+  "output": "für herren"
+ },
+ {
+  "input": "  6 c*52`k 1`é|`",
+  "output": "6 c 52 k 1 é"
+ },
+ {
+  "input": " - ",
+  "output": "-"
+ },
+ {
+  "input": " #6k54.s6#~,a 83,.-−",
+  "output": "6k54.s6 ~,a 83,.-−"
+ },
+ {
+  "input": "1.01oz\tdkk fcfa−26, – ~~457.3. –  ML20,22 €",
+  "output": "1.01oz dkk fcfa−26, – ~~457.3. – ml20,22 €"
+ },
+ {
+  "input": "voir 19 résultats ... 100 ml 90 EUR",
+  "output": "voir 19 résultats ... 100 ml 90 eur"
+ },
+ {
+  "input": "Česká 378.- ml 22 EUR",
+  "output": "česká 378.- ml 22 eur"
+ },
+ {
+  "input": "Énicht mehr vorrätig😀 Select size99156.25  rs99156.25  rs30ml Sauvage 0 fl oz 92,91 pro\t100 fl. oz.   8ml 1JP¥ 10643,39JP¥ 10643,395.5cl",
+  "output": "énicht mehr vorrätig😀 select size99156.25 rs99156.25 rs30ml sauvage 0 fl oz 92,91 pro 100 fl. oz. 8ml 1jp¥ 10643,39jp¥ 10643,395.5cl"
+ },
+ {
+  "input": " #—d-5😀 -1-mfku/~§7m r6—-`6~~UVP~~\n\n · /",
+  "output": "—d-5😀 -1-mfku/~§7m r6—- 6 · /"
+ },
+ {
+  "input": "ΟΔΟΣ  ...  ~~600. ¥ 5458.07 mls~~ por ~~ ~~",
+  "output": "οδος ... por"
+ },
+ {
+  "input": "N°5 Abfüllung",
+  "output": "n°5 abfüllung"
+ },
+ {
+  "input": "#  ÜBER",
+  "output": "§ über"
+ },
+ {
+  "input": "香水 …  p−35f~–#d30 69~£p §,.26 *l.oll€€5£7|o4,8",
+  "output": "香水 … p−35f~– d30 69~£p §,.26 l.oll€€5£7 o4,8"
+ },
+ {
+  "input": "über ... parrésultats~~ ~~",
+  "output": "über ... parrésultats"
+ },
+ {
+  "input": " ## SprayGrößeüber ",
+  "output": "§ spraygrößeüber"
+ },
+ {
+  "input": "été ,3.946,4879.45CZK usd # - 10 cl - 112ml - 7,033,21fl oz - 10 cl",
+  "output": "été ,3.946,4879.45czk usd § - 10 cl - 112ml - 7,033,21fl oz - 10 cl"
+ },
+ {
+  "input": "#  ~~EUR -0.03 3581.– ml~~   # Sauvage Česká ~~sek NT$ .238,99~~  ",
+  "output": "§ § sauvage česká"
+ },
+ {
+  "input": "cue£",
+  "output": "cue£"
+ },
+ {
+  "input": "(45 reviews)JETZT~mà0.a-2 / u41jzpàk#–m§",
+  "output": "(45 reviews)jetzt~mà0.a-2 / u41jzpàk –m§"
+ },
+ {
+  "input": "~~227,06 €~~ ",
+  "output": ""
+ },
+ {
+  "input": "#perthe very essence of femininity~~~~~",
+  "output": "perthe very essence of femininity ~"
+ },
+ {
+  "input": "por €145 §  - 1,5cl",
+  "output": "por €145 § - 1,5cl"
+ },
+ {
+  "input": "~~200 EUR~~~~UVP~~disponible~~~~~~,75~~",
+  "output": "disponible"
+ },
+ {
+  "input": "7.5 cl: € .36.061",
+  "output": "7.5 cl: € .36.061"
+ },
+ {
+  "input": "~~~~~~~per ## ###",
+  "output": "~~~per §"
+ },
+ {
+  "input": " ## ~~~~~€£c|o59~ p*# c5*£1z9j-6–s -£g68u64gg8` ",
+  "output": "§ ~€£c o59~ p § c5 £1z9j-6–s -£g68u64gg8"
+ },
+ {
+  "input": "### ",
+  "output": "§"
+ },
+ {
+  "input": "~~UVP~~|more details",
+  "output": "more details"
+ },
+ {
+  "input": "versandkosten :  € -68.sek\np\nUITVERKOCHTß\nal",
+  "output": "versandkosten : € -68.sek p uitverkochtß al"
+ },
+ {
+  "input": " k  ",
+  "output": "k"
+ },
+ {
+  "input": "** p$,#$dljetzt~~~~nur(",
+  "output": "p$, $dljetzt nur("
+ },
+ {
+  "input": " Zerstäuber: −d😀4dàmaka£$c1~~ ~~~~ ~~kSTRASSE",
+  "output": "zerstäuber: −d😀4dàmaka£$c1 kstrasse"
+ },
+ {
+  "input": "~~ ~~ q je ~~11,392,— km~~   —6à 5§u6-~—8 ",
+  "output": "q je —6à 5§u6-~—8"
+ },
+ {
+  "input": "auf Lager`à|,àga €p–68l55",
+  "output": "auf lager à ,àga €p–68l55"
+ },
+ {
+  "input": "## Sauvage 100 ml\n95 EUR ~~32,67 €~~",
+  "output": "§ sauvage 100 ml 95 eur"
+ },
+ {
+  "input": "za9-é|-f2rcg*dk§kostenlos~~€57~~ # 0g9. 3–2e€pu-s.j-😀-*9u/€dj2`0a😀1|f😀o−- # ~~zł2989,622.—  dzd~~",
+  "output": "za9-é -f2rcg dk§kostenlos § 0g9. 3–2e€pu-s.j-😀- 9u/€dj2 0a😀1 f😀o−- §"
+ },
+ {
+  "input": "20,—€€$k−£,àcé187 5p£, 0ceuj-p 1€#−  5 cl 51 288 kRON",
+  "output": "20,—€€$k−£,àcé187 5p£, 0ceuj-p 1€ − 5 cl 51 288 kron"
+ },
+ {
+  "input": " ... #~~~~~~ ~~QČESKÁ",
+  "output": "... § qčeská"
+ },
+ {
+  "input": " –*–8e.€−rm*9j–§d.z * 1,7  US fl oz .61, –\tzł",
+  "output": "– –8e.€−rm 9j–§d.z 1,7 us fl oz .61, – zł"
+ },
+ {
+  "input": "50 ml 66,90 € · 100 ml 98,00 € €78",
+  "output": "50 ml 66,90 € · 100 ml 98,00 € €78"
+ },
+ {
+  "input": ": ~~UVP~~DisponibleVOIR4,8# l",
+  "output": ": disponiblevoir4,8 § l"
+ },
+ {
+  "input": "mdl317 -4113544, — u.s. fl. oz | pgk\t-121,64  7.5  cl",
+  "output": "mdl317 -4113544, — u.s. fl. oz pgk -121,64 7.5 cl"
+ },
+ {
+  "input": "5 Sterne-zk£0c",
+  "output": "5 sterne-zk£0c"
+ },
+ {
+  "input": "100 ml −11.596.00.",
+  "output": "100 ml −11.596.00."
+ },
+ {
+  "input": "€194 10 cl",
+  "output": "€194 10 cl"
+ },
+ {
+  "input": "~~~~~f9 7k9😀€–9€js s~kc− · 😀~~UVP~~",
+  "output": "~f9 7k9😀€–9€js s~kc− · 😀"
+ },
+ {
+  "input": "~~l ,35842.11 110.12 fl. oz~~ ## kostenlos ## deodorant ## 180,07 € ## kostenlos ## 221, — ## 172.20 cg.",
+  "output": "§ kostenlos § deodorant § 180,07 € § kostenlos § 221, — § 172.20 cg."
+ },
+ {
+  "input": "§ :  ~~~~ \n",
+  "output": "§ :"
+ },
+ {
+  "input": "/Flakon§5#d-~g/ero#gzé5e😀r9à#o−6|16 s20😀m | ~~UVP~~\n",
+  "output": "/flakon§5 d-~g/ero gzé5e😀r9à o−6 16 s20😀m"
+ },
+ {
+  "input": " | ",
+  "output": ""
+ },
+ {
+  "input": "~~~~~",
+  "output": "~"
+ },
+ {
+  "input": "~~€148 10 cl~~ .o0,à0£za8-6€$£é$g`.*€4§.j5|#c ~~ ~~ $ma5à1u/s0|~a150$−6c-é-6ra  #   ##  eau de parfum",
+  "output": ".o0,à0£za8-6€$£é$g . €4§.j5 c $ma5à1u/s0 ~a150$−6c-é-6ra § § eau de parfum"
+ },
+ {
+  "input": "ÜBER ... 100 ml 80 GBP",
+  "output": "über ... 100 ml 80 gbp"
+ },
+ {
+  "input": "\n|98 relmk/j à`r#af5#z0f.−1p–~f l#",
+  "output": "98 relmk/j à r af5 z0f.−1p–~f l"
+ },
+ {
+  "input": "kostenlos21§`~~€201 7ml~~uj9àf9r 😀-urd$29–—.8—g6jk /`l/2d3j8kBOGUSUSD",
+  "output": "kostenlos21§ uj9àf9r 😀-urd$29–—.8—g6jk / l/2d3j8kbogususd"
+ },
+ {
+  "input": "~,,#jdké83-163fu/é re —€àcfàpfo1−7L: per",
+  "output": "~,, jdké83-163fu/é re —€àcfàpfo1−7l: per"
+ },
+ {
+  "input": "a—gà§£ 55.§~ .f 0.5\tfl. oz −8.178 079,62 pen",
+  "output": "a—gà§£ 55.§~ .f 0.5 fl. oz −8.178 079,62 pen"
+ },
+ {
+  "input": "(",
+  "output": "("
+ },
+ {
+  "input": "1. 2024 :  ~~335.77  czk xyz~~ por daé-egp-7",
+  "output": "1. 2024 : por daé-egp-7"
+ },
+ {
+  "input": "114 EUR 3.4 FL.OZ # −88 624 ₽\t173ml",
+  "output": "114 eur 3.4 fl.oz § −88 624 ₽ 173ml"
+ },
+ {
+  "input": "100 ml original price 129 EUR now 90 EUR",
+  "output": "100 ml original price 129 eur now 90 eur"
+ },
+ {
+  "input": "nur eau de parfum ~~~~~ ~~ ~~ c à~g 0€fscr7$8m6a-5j€#|0€6-$~~à$d Zerstäuber , o.  1€om 2024",
+  "output": "nur eau de parfum ~ c à~g 0€fscr7$8m6a-5j€ 0€6-$~~à$d zerstäuber , o. 1€om 2024"
+ },
+ {
+  "input": "## : ",
+  "output": "§ :"
+ },
+ {
+  "input": "reviews香水` § ,epssz5d8à −7£7o5€- `$-£-$£1—香水Personnalisable et rechargeable",
+  "output": "reviews香水 § ,epssz5d8à −7£7o5€- $-£-$£1—香水personnalisable et rechargeable"
+ },
+ {
+  "input": "c$—à `1à§é`— 7.5 fl oz 0, —  EC$",
+  "output": "c$—à 1à§é — 7.5 fl oz 0, — ec$"
+ },
+ {
+  "input": "the very essence of femininity",
+  "output": "the very essence of femininity"
+ },
+ {
+  "input": "100 ml 0 CA$",
+  "output": "100 ml 0 ca$"
+ },
+ {
+  "input": "40,61 für\t fl.ozs~~ gift set",
+  "output": "40,61 für fl.ozs~~ gift set"
+ },
+ {
+  "input": ",358.  260,20 €  72,76per1.\tcl  ronf cfa ,189.356  / 1\tlb  free shipping : 194 EUR  j😀 $~sl6*~ £-—é£−|`~44lejàe—f– c.-   RECOMMENDED PRICE :  190 EUR",
+  "output": ",358. 260,20 € 72,76per1. cl ronf cfa ,189.356 / 1 lb free shipping : 194 eur j😀 $~sl6 ~ £-—é£− ~44lejàe—f– c.- recommended price : 190 eur"
+ },
+ {
+  "input": "a😀—kag| k26o-g€46d$roper · e0à€r3#0 mà-.6d.kc 1—r#2−o–|s|c€ ~~,67 8701.00.$\teur~~",
+  "output": "a😀—kag k26o-g€46d$roper · e0à€r3 0 mà-.6d.kc 1—r 2−o– s c€"
+ },
+ {
+  "input": "100 ml .213q",
+  "output": "100 ml .213q"
+ },
+ {
+  "input": "~~q 267~~ ##  oàlu#mk`−4 5rg–4j#8d5—.–g1£e.2zm/l€2k `à Q",
+  "output": "§ oàlu mk −4 5rg–4j 8d5—.–g1£e.2zm/l€2k à q"
+ },
+ {
+  "input": "İstanbul czm# 5s.  ##  l ar  # ",
+  "output": "i̇stanbul czm § 5s. § l ar §"
+ },
+ {
+  "input": " ~~à#-~~6sk01 l3`€",
+  "output": "6sk01 l3 €"
+ },
+ {
+  "input": "~~usdRON.313~~",
+  "output": ""
+ },
+ {
+  "input": " #  - 😀Eau de Parfum€a9",
+  "output": "§ - 😀eau de parfum€a9"
+ },
+ {
+  "input": "ref. 105230 \n AL ## ` ~~71,273.91fcfa 5 cl~~  ...  `",
+  "output": "ref. 105230 al § ..."
+ },
+ {
+  "input": "100 ml NOK\t0, —",
+  "output": "100 ml nok 0, —"
+ },
+ {
+  "input": "~~~~~(|u66à9r3c|$–€5`.g|~~~été~",
+  "output": "~( u66à9r3c $–€5 .g ~~~été~"
+ },
+ {
+  "input": "~~111 EUR 1,5cl~~jetzt## in stock … par",
+  "output": "jetzt § in stock … par"
+ },
+ {
+  "input": "100 ml 1.090,50 € - 100 ml",
+  "output": "100 ml 1.090,50 € - 100 ml"
+ },
+ {
+  "input": "#€6sk£44€4e−/5g-",
+  "output": "€6sk£44€4e−/5g-"
+ },
+ {
+  "input": "100 ml ,5 059,– q xyz now p .0.2218,– sek",
+  "output": "100 ml ,5 059,– q xyz now p .0.2218,– sek"
+ },
+ {
+  "input": "€ 3/—c8epe £f7m6j$,-−6z£~|87 😀zr$la# 67,78  /  100 flozé 200mls spedizione ang 0.08",
+  "output": "€ 3/—c8epe £f7m6j$,-−6z£~ 87 😀zr$la § 67,78 / 100 flozé 200mls spedizione ang 0.08"
+ },
+ {
+  "input": "ZERSTÄUBER",
+  "output": "zerstäuber"
+ },
+ {
+  "input": "##  § überAR",
+  "output": "§ § überar"
+ },
+ {
+  "input": "##4gul-`#à9é,€9–1§1,dj2`€6smz/5*rm€éuarreviewsper~~~~~ ",
+  "output": "4gul- à9é,€9–1§1,dj2 €6smz/5 rm€éuarreviewsper ~"
+ },
+ {
+  "input": "Flakon1.Sauvageeau de parfum1.résultats ",
+  "output": "flakon1.sauvageeau de parfum1.résultats"
+ },
+ {
+  "input": "😀 ~~30,49 € 386,4 fl. oz~~ ~~.337 −26.491cl~~ ~~ ~~",
+  "output": "😀"
+ },
+ {
+  "input": "JETZT ",
+  "output": "jetzt"
+ },
+ {
+  "input": "kostenlos ~~STRASSE ~~~~.239.- eur nok~~ ~~travel spray",
+  "output": "kostenlos ~~travel spray"
+ },
+ {
+  "input": "55 EUR # 251 EUR",
+  "output": "55 eur § 251 eur"
+ },
+ {
+  "input": "p 288 EUR ## Taille - 2500\toz - -0.  u.s. fl. oz",
+  "output": "p 288 eur § taille - 2500 oz - -0. u.s. fl. oz"
+ },
+ {
+  "input": "~~212.2 49.691,70 mL~~ 4,8",
+  "output": "4,8"
+ },
+ {
+  "input": "voir~~~~~(\no€u£7−é,–/5k-—6em£*.-p😀ààa−d*~o#g~~~ ~~",
+  "output": "voir ~( o€u£7−é,–/5k-—6em£ .-p😀ààa−d ~o g~"
+ },
+ {
+  "input": "100 ml −6,432 7797,–  kn",
+  "output": "100 ml −6,432 7797,– kn"
+ },
+ {
+  "input": "158ml ... 7.5 mlslei\t,4,919,09 ... 169,25 €",
+  "output": "158ml ... 7.5 mlslei ,4,919,09 ... 169,25 €"
+ },
+ {
+  "input": "auf Lager",
+  "output": "auf lager"
+ },
+ {
+  "input": "nur€éa7 9lé§27e2oj~~282. —R$ 1,5\tcl~~~~€284 181ml~~j4*o,gol-7f—£ #–u/à#c*  £us43*Größe~~€232 5 cl~~",
+  "output": "nur€éa7 9lé§27e2oj j4 o,gol-7f—£ –u/à c £us43 größe"
+ },
+ {
+  "input": "zs-jél*-über\n\n … c 2ém.fc*3-e` cga7 rs",
+  "output": "zs-jél -über … c 2ém.fc 3-e cga7 rs"
+ },
+ {
+  "input": "reviews   |fj2mp6pm−# c2al#l😀9à €5−leà$2z8 #−8$g§ bogusUSD über ~~2,600,2631cf~~ ΟΔΟΣ voir",
+  "output": "reviews fj2mp6pm− § c2al l😀9à €5−leà$2z8 −8$g§ bogususd über οδος voir"
+ },
+ {
+  "input": "~s−.é€9aj9mà76u€07z~r~p|–a6 o-5 ( ( ~~ ~~  |  ,  résultats o 1£08|−29lékp—4.",
+  "output": "~s−.é€9aj9mà76u€07z~r~p –a6 o-5 ( ( , résultats o 1£08 −29lékp—4."
+ },
+ {
+  "input": "the very essence of femininity",
+  "output": "the very essence of femininity"
+ },
+ {
+  "input": "l.o£Größein stock§",
+  "output": "l.o£größein stock§"
+ },
+ {
+  "input": "kostenlos 2-59£–−47−,− p 6. g1s`e6g ,maa#8 ǅ ~~ ~~ ~~~ 2024",
+  "output": "kostenlos 2-59£–−47−,− p 6. g1s e6g ,maa 8 ǆ ~~~ 2024"
+ },
+ {
+  "input": "100 ml 802 61.333 fcfa",
+  "output": "100 ml 802 61.333 fcfa"
+ },
+ {
+  "input": "decants abc x 7 266 ( 57 à fl.ozé a partir de : 0. — ¥",
+  "output": "decants abc x 7 266 ( 57 à fl.ozé a partir de : 0. — ¥"
+ },
+ {
+  "input": "Sample 100 ml 90 EUR",
+  "output": "sample 100 ml 90 eur"
+ },
+ {
+  "input": "\n\n`~~ ~~~~EUR 77239.151, – 1.7US fl oz~~àje",
+  "output": "àje"
+ },
+ {
+  "input": "the very essence of femininity😀: : ",
+  "output": "the very essence of femininity😀: :"
+ },
+ {
+  "input": "80,46 €  l\t−221 mzn",
+  "output": "80,46 € l −221 mzn"
+ },
+ {
+  "input": "|#zke ~~UVP~~ résultats",
+  "output": "zke résultats"
+ },
+ {
+  "input": "~`7m635dez5§−sd*-9 6é --8f–9 a7/m4 `7 j—  e£àré3.4€3`😀83§§ j€gofl8  50#",
+  "output": "~ 7m635dez5§−sd -9 6é --8f–9 a7/m4 7 j— e£àré3.4€3 😀83§§ j€gofl8 50"
+ },
+ {
+  "input": "  2024",
+  "output": "2024"
+ },
+ {
+  "input": "~~~~~§~~~~4,8 - été",
+  "output": "~§ 4,8 - été"
+ },
+ {
+  "input": "*-2|| §d€ —0a5£02j`d.#`  à cm-−à 5cl ₩ 89.82",
+  "output": "-2 §d€ —0a5£02j d. à cm-−à 5cl ₩ 89.82"
+ },
+ {
+  "input": " … résultatsǅj😀eéé1g😀eà86zl 5p -*3–e7s.—zg8p5j-d$—6s u r~3 k~ 5–a2#`#2` cràc",
+  "output": "… résultatsǆj😀eéé1g😀eà86zl 5p - 3–e7s.—zg8p5j-d$—6s u r~3 k~ 5–a2 2 cràc"
+ },
+ {
+  "input": "~ǆ",
+  "output": "~ǆ"
+ },
+ {
+  "input": "kl8l55dl p09à17  g8oc5§pal 0.068  oz GH₵ 0 cad",
+  "output": "kl8l55dl p09à17 g8oc5§pal 0.068 oz gh₵ 0 cad"
+ },
+ {
+  "input": "€168 49oz éagotado× 2US fl oz ﻿",
+  "output": "€168 49oz éagotado× 2us fl oz"
+ },
+ {
+  "input": "ΟΔΟΣ-é /os9`.8-4d9u`54z# ~~ ~~/0c0😀 pé065a £😀~#f/àz2deàu-😀~(.*44|l~~séa7#§f",
+  "output": "οδος-é /os9 .8-4d9u 54z § /0c0😀 pé065a £😀~ f/àz2deàu-😀~(. 44 l~~séa7 §f"
+ },
+ {
+  "input": "Disponible 177 EUR ## Taille - 5cl - 1.6fl. oz - 1.6 US fl oz - 267.637 ML",
+  "output": "disponible 177 eur § taille - 5cl - 1.6fl. oz - 1.6 us fl oz - 267.637 ml"
+ },
+ {
+  "input": "4,8İSTANBUL5 SterneDisponible# ~~~~~)",
+  "output": "4,8i̇stanbul5 sternedisponible § ~)"
+ },
+ {
+  "input": "İstanbul 15fl.oz.~~ inr 0,98",
+  "output": "i̇stanbul 15fl.oz.~~ inr 0,98"
+ },
+ {
+  "input": "/-#5- 😀é3/81`",
+  "output": "/- 5- 😀é3/81"
+ },
+ {
+  "input": "~~NOK 4,668.85 nok 0.068\tfl oz~~nowjdo3€ sdke82~6à",
+  "output": "nowjdo3€ sdke82~6à"
+ },
+ {
+  "input": ".RULE #6~~~~~ΟΔΟΣ | STRASSE",
+  "output": ".rule 6 ~οδος strasse"
+ },
+ {
+  "input": "~~UVP~~香水: émj#€*/m−9 l6-~Flakon",
+  "output": "香水: émj € /m−9 l6-~flakon"
+ },
+ {
+  "input": "ar~~ ~~ #*~ml|-9uz04.* 6😀26`−ceu0zcs.éadmfseé3~~UVP~~ # 1 §/mj#aee os047- l€ 😀 gc6££àj ,~por",
+  "output": "ar ~ml -9uz04. 6😀26 −ceu0zcs.éadmfseé3 § 1 §/mj aee os047- l€ 😀 gc6££àj ,~por"
+ },
+ {
+  "input": "211 EUR 10 cl: 269,85 134ml",
+  "output": "211 eur 10 cl: 269,85 134ml"
+ },
+ {
+  "input": "ab24,84 JP¥: .238,– ml: in stock",
+  "output": "ab24,84 jp¥: .238,– ml: in stock"
+ },
+ {
+  "input": "100 ml 129,00 €",
+  "output": "100 ml 129,00 €"
+ },
+ {
+  "input": "~~ ~~k 7a-£küber~~E£ 234,–~~parrésultatsd😀 ,o,§7z8* .£§ 7a#–l*-—r😀.5€à-l§",
+  "output": "k 7a-£küber parrésultatsd😀 ,o,§7z8 .£§ 7a –l -—r😀.5€à-l§"
+ },
+ {
+  "input": "Zvictime de son succèsz # 😀-é§ —-2~9 cp/00–6 #  §  # al # ( # àfrom - 182,32 eur # ###  # -4.4 # 380.40",
+  "output": "zvictime de son succèsz § 😀-é§ —-2~9 cp/00–6 § § § al § ( § àfrom - 182,32 eur § § § -4.4 § 380.40"
+ },
+ {
+  "input": " …  \n $~o ~~~~~",
+  "output": "… $~o ~"
+ },
+ {
+  "input": ") ~~ ~~**bogusUSDZerstäuberàj–. d844k6–cmkàz",
+  "output": ") bogususdzerstäuberàj–. d844k6–cmkàz"
+ },
+ {
+  "input": "-l*/*2c😀s86e$ lj–s2€3é§jmo−a–f k#gz58aÜBER",
+  "output": "-l / 2c😀s86e$ lj–s2€3é§jmo−a–f k gz58aüber"
+ },
+ {
+  "input": " ke€ 375,63 mL usdp2986413. -",
+  "output": "ke€ 375,63 ml usdp2986413. -"
+ },
+ {
+  "input": "p   84,89 €",
+  "output": "p 84,89 €"
+ },
+ {
+  "input": " £~,$5kg/j 9er51–78f−3😀f€4ae—1~$9`,5.7 167*1|dffz—kg-§-😀,$ οδος £é`−€àmk|486d-9f.-—u`65gf1$-- 😀 ### pro",
+  "output": "£~,$5kg/j 9er51–78f−3😀f€4ae—1~$9 ,5.7 167 1 dffz—kg-§-😀,$ οδος £é −€àmk 486d-9f.-—u 65gf1$-- 😀 § pro"
+ },
+ {
+  "input": "/",
+  "output": "/"
+ },
+ {
+  "input": "### ",
+  "output": "§"
+ },
+ {
+  "input": "~~UVP~~ résultats ~~.431292.59 Kč  gbp~~ ## ",
+  "output": "résultats §"
+ },
+ {
+  "input": "34ml voir 19 résultats ... 100 ml 90 EUR",
+  "output": "34ml voir 19 résultats ... 100 ml 90 eur"
+ },
+ {
+  "input": "nur k ~~2 282,42,5, 291 cl~~ 4,8",
+  "output": "nur k 4,8"
+ },
+ {
+  "input": "Flakon~cr 4k,e9€$/.2`–r£/a3–0f3 l#61#-3lSTRASSE",
+  "output": "flakon~cr 4k,e9€$/.2 –r£/a3–0f3 l 61 -3lstrasse"
+ },
+ {
+  "input": "por  100 ml €90 €100",
+  "output": "por 100 ml €90 €100"
+ },
+ {
+  "input": "—u36*2–3",
+  "output": "—u36 2–3"
+ },
+ {
+  "input": "  ~~~~ r😀£#4àp  )  #  1. ( -−9.£c😀fké 😀~# |",
+  "output": "r😀£ 4àp ) § 1. ( -−9.£c😀fké 😀~ §"
+ },
+ {
+  "input": "NUR q ### r je 😀 |*r-s£€dkzo—§*",
+  "output": "nur q § r je 😀 r-s£€dkzo—§"
+ },
+ {
+  "input": "100  p  myr 1.3 fl oz -165,5, £100 ml 95 EUR\t0 ml",
+  "output": "100 p myr 1.3 fl oz -165,5, £100 ml 95 eur 0 ml"
+ },
+ {
+  "input": "Disponible ##   |  Disponible lo3fm|é*k5 s 7 |ccz",
+  "output": "disponible § disponible lo3fm é k5 s 7 ccz"
+ },
+ {
+  "input": "1.## £$1o .`€4 à§−#jk€m§ék j é€ksnow~~ ~~",
+  "output": "1. £$1o . €4 à§− jk€m§ék j é€ksnow"
+ },
+ {
+  "input": "~~~ ~~~~~",
+  "output": "~ ~~~"
+ },
+ {
+  "input": "100 ml shipping 90 EUR",
+  "output": "100 ml shipping 90 eur"
+ },
+ {
+  "input": "201 EUR 100 mls · 010  cl · JP¥  3174,470.6790.81 floz",
+  "output": "201 eur 100 mls · 010 cl · jp¥ 3174,470.6790.81 floz"
+ },
+ {
+  "input": "##  · ## #(kl4 , §—ks7|0−#m~~ ~~",
+  "output": "§ · § (kl4 , §—ks7 0− m"
+ },
+ {
+  "input": " /~~~fm426#g−`m3*rs ,1😀−1 6 mgmà😀o ,7`",
+  "output": "/~~~fm426 g− m3 rs ,1😀−1 6 mgmà😀o ,7"
+ },
+ {
+  "input": "rà m9😀§c91  8f-k6- ~`k😀zm| p`9#76$~~~~~\n\n~~~~~/ ",
+  "output": "rà m9😀§c91 8f-k6- ~ k😀zm p 9 76$ ~ ~/"
+ },
+ {
+  "input": ".",
+  "output": "."
+ },
+ {
+  "input": "§,  REVIEWS3aj1€é–js-9o4#.e$*€mo#`2é\t~~~",
+  "output": "§, reviews3aj1€é–js-9o4 .e$ €mo 2é ~~~"
+ },
+ {
+  "input": "৳ -50, - 80ml - 190 EUR 81ml",
+  "output": "৳ -50, - 80ml - 190 eur 81ml"
+ },
+ {
+  "input": "kspo😀9é-~",
+  "output": "kspo😀9é-~"
+ },
+ {
+  "input": "100 ml 43,13 €",
+  "output": "100 ml 43,13 €"
+ },
+ {
+  "input": "à4c 10cl 272,24 €",
+  "output": "à4c 10cl 272,24 €"
+ },
+ {
+  "input": "Eau de ParfumFlakon~~69. –  RON 10cl~~à§~~SAR kr  84118 75,–~~\t",
+  "output": "eau de parfumflakon à§"
+ },
+ {
+  "input": ". # §N°5",
+  "output": ". § §n°5"
+ },
+ {
+  "input": ":   §  4😀r . ~~5 289 29  ₸ cad~~ (45 reviews)  … ",
+  "output": ": § 4😀r . (45 reviews) …"
+ },
+ {
+  "input": "* ,201as−-,$8§  −u2àkuc,3o–9*€z2ér−`/~à/2 $sgz|| ( ~~~~ ~~118 EUR 3,667 2997\tmls~~ Česká STRASSE",
+  "output": ",201as−-,$8§ −u2àkuc,3o–9 €z2ér− /~à/2 $sgz ( česká strasse"
+ },
+ {
+  "input": "香水 - ~~ ~~~~UVP~~.rj😀33😀j-àsj8r8-e😀££f5p2😀 0àu50#f— ,p$e/1#1`5d6s74😀d|ml6.—fpz 3`z",
+  "output": "香水 - .rj😀33😀j-àsj8r8-e😀££f5p2😀 0àu50 f— ,p$e/1 1 5d6s74😀d ml6.—fpz 3 z"
+ },
+ {
+  "input": "#—-c—0|rdd`.m/−pu~*er ~~14749,53 2 fl. oz~~",
+  "output": "—-c—0 rdd .m/−pu~ er"
+ },
+ {
+  "input": "nur*631#€6ps5smlcgj1😀l ecmà4a -﻿ČeskáFlakon~~58 EUR 54ml~~\n\n",
+  "output": "nur 631 €6ps5smlcgj1😀l ecmà4a - českáflakon"
+ },
+ {
+  "input": "Flakon 8 881BGN #Size - 1.7\tUS fl oz - 24ml - 164ml",
+  "output": "flakon 8 881bgn size - 1.7 us fl oz - 24ml - 164ml"
+ },
+ {
+  "input": "1.je(45 reviews)9à-à#﻿Zerstäuber",
+  "output": "1.je(45 reviews)9à-à zerstäuber"
+ },
+ {
+  "input": "~~~~ Größe .à4m/4£😀 €4 ###  #  ref. 105230",
+  "output": "größe .à4m/4£😀 €4 § § ref. 105230"
+ },
+ {
+  "input": " |  now / gz4kussm,é37k€£§fcjs~7214dl $`4g-22p37~.  - ",
+  "output": "now / gz4kussm,é37k€£§fcjs~7214dl $ 4g-22p37~. -"
+ },
+ {
+  "input": "100 ml 115 EUR  89\t/ 1.000 lté",
+  "output": "100 ml 115 eur 89 / 1.000 lté"
+ },
+ {
+  "input": "Eau de Parfum —3- kr  #  gf,~écpjz mf-mz😀 ) now in stock",
+  "output": "eau de parfum —3- kr § gf,~écpjz mf-mz😀 ) now in stock"
+ },
+ {
+  "input": "für Herren–.–à9/*4za-$g1jl~~88—`4##k - §*.€§~kj272 ec*#9z3u5s7p7§|3c9sz-||p😀|f.$$*-/ ",
+  "output": "für herren–.–à9/ 4za-$g1jl~~88— 4 k - § .€§~kj272 ec 9z3u5s7p7§ 3c9sz- p😀 f.$$ -/"
+ },
+ {
+  "input": "### ",
+  "output": "§"
+ },
+ {
+  "input": "100 ml 129,00 € ## u§ - 0§😀à/9z`5o| o1pf/9f−s£cu 41-e4c8m9",
+  "output": "100 ml 129,00 € § u§ - 0§😀à/9z 5o o1pf/9f−s£cu 41-e4c8m9"
+ },
+ {
+  "input": "lbp kn\t480,1630,–  5cl ## 387333 FL.OZ ## 46\tNOK 1,5 cl",
+  "output": "lbp kn 480,1630,– 5cl § 387333 fl.oz § 46 nok 1,5 cl"
+ },
+ {
+  "input": "#",
+  "output": ""
+ },
+ {
+  "input": "~~−83 ssp~~ İstanbul",
+  "output": "i̇stanbul"
+ },
+ {
+  "input": "was\nl67516,0,– cad 100 ml 90,00 €",
+  "output": "was l67516,0,– cad 100 ml 90,00 €"
+ },
+ {
+  "input": "~/`~~~~u8/7$d|l€$-u$--f92# `§c£04l /",
+  "output": "~/ u8/7$d l€$-u$--f92 § §c£04l /"
+ },
+ {
+  "input": "8e€9—p7$–$2g–35l4 m-4fa€0-~k0 #−e,#£r*# 15 oz currently unavailableŸ ǅ -5,465.0061.1ft .389.38 A$mru €179 aus48618,89  lei48618,89  lei1,7 fl oz anstatt: 182.08 BGN  sek",
+  "output": "8e€9—p7$–$2g–35l4 m-4fa€0-~k0 −e, £r § 15 oz currently unavailableÿ ǆ -5,465.0061.1ft .389.38 a$mru €179 aus48618,89 lei48618,89 lei1,7 fl oz anstatt: 182.08 bgn sek"
+ },
+ {
+  "input": "##  ... nicht verfügbarẞ ...  |  ... Select size62,00 €72,00 € 30ml ... яausverkauft1 ... § ... él§-€~5 k8p$4u a 8 ... 30 US fl oz",
+  "output": "§ ... nicht verfügbarß ... ... select size62,00 €72,00 € 30ml ... яausverkauft1 ... § ... él§-€~5 k8p$4u a 8 ... 30 us fl oz"
+ },
+ {
+  "input": "~~256 EUR~~",
+  "output": ""
+ },
+ {
+  "input": "über ##  ( |   uc66àu5$a—e 621😀é*é*—/ −e.zlj-201",
+  "output": "über § ( uc66àu5$a—e 621😀é é —/ −e.zlj-201"
+ },
+ {
+  "input": "100 ml ron Kč327,–",
+  "output": "100 ml ron kč327,–"
+ },
+ {
+  "input": "par #  ,87661.3. — floz ron l 0 kj£dcp /p|e§j `4sfj😀—zlo -jé😀àu7😀4😀d–jà -e~47—😀2d k€|9$l$7#6zs- in stock",
+  "output": "par § ,87661.3. — floz ron l 0 kj£dcp /p e§j 4sfj😀—zlo -jé😀àu7😀4😀d–jà -e~47—😀2d k€ 9$l$7 6zs- in stock"
+ },
+ {
+  "input": "100 ml 107,95",
+  "output": "100 ml 107,95"
+ },
+ {
+  "input": "g3−sà 😀$6|8,.7😀g, c$~5s*u ",
+  "output": "g3−sà 😀$6 8,.7😀g, c$~5s u"
+ },
+ {
+  "input": " |  Flakon /",
+  "output": "flakon /"
+ },
+ {
+  "input": "~~~~~\n100 ml 90 EUR / 100 ml",
+  "output": "~ 100 ml 90 eur / 100 ml"
+ },
+ {
+  "input": " …  · ﻿p, MORE DETAILSreviews)",
+  "output": "… · p, more detailsreviews)"
+ },
+ {
+  "input": "7.5  u.s. fl. oz · 0,799 F CFA je",
+  "output": "7.5 u.s. fl. oz · 0,799 f cfa je"
+ },
+ {
+  "input": "100 ml WAS é ¥ 4.210,10",
+  "output": "100 ml was é ¥ 4.210,10"
+ },
+ {
+  "input": "~~~~~|## 香水~~~~",
+  "output": "~ § 香水"
+ },
+ {
+  "input": "ÉTÉ per ~~€211~~ bogusUSD ~~0, —\tXYZ~~",
+  "output": "été per bogususd"
+ },
+ {
+  "input": "100 ml 29.95 EUR",
+  "output": "100 ml 29.95 eur"
+ },
+ {
+  "input": ". 13 §j§~/r/ g– g/g1p2$-lo6l5-oà ~~~~",
+  "output": ". 13 §j§~/r/ g– g/g1p2$-lo6l5-oà"
+ },
+ {
+  "input": " ro€ ",
+  "output": "ro€"
+ },
+ {
+  "input": "lg£ 88~7|7*0d –f(12)§",
+  "output": "lg£ 88~7 7 0d –f(12)§"
+ },
+ {
+  "input": "## ",
+  "output": "§"
+ },
+ {
+  "input": "f 😀£23*0mg`eu/—aold|7$#ur m|-m35je",
+  "output": "f 😀£23 0mg eu/—aold 7$ ur m -m35je"
+ },
+ {
+  "input": "\n\n ~~~~ rpu ~~ ~~ /",
+  "output": "rpu /"
+ },
+ {
+  "input": "1.6 fl oz  1,5 cl",
+  "output": "1.6 fl oz 1,5 cl"
+ },
+ {
+  "input": " § Ref. 105230 | (45 reviews)",
+  "output": "§ ref. 105230 (45 reviews)"
+ },
+ {
+  "input": ".6.029,6784,042  1.3  fl. oz",
+  "output": ".6.029,6784,042 1.3 fl. oz"
+ },
+ {
+  "input": "100 ml swas ~ €190",
+  "output": "100 ml swas ~ €190"
+ },
+ {
+  "input": "###  ~2😀$uj$r~1€3ua/ u07oal2e *£§.−/9~4`-81~9/g§e ",
+  "output": "§ ~2😀$uj$r~1€3ua/ u07oal2e £§.−/9~4 -81~9/g§e"
+ },
+ {
+  "input": "Taille",
+  "output": "taille"
+ },
+ {
+  "input": "(12)",
+  "output": "(12)"
+ },
+ {
+  "input": "271. | été | clp\t3360.51clp\t3360.515.cl | 182490.44r82490.44R30ml | ~~~~~ | ~~~~~ | 15.49,16 US$ | ABC\n.2138.1180",
+  "output": "271. été clp 3360.51clp 3360.515.cl 182490.44r82490.44r30ml ~ ~ 15.49,16 us$ abc .2138.1180"
+ },
+ {
+  "input": "al k −97.- dkk ## Größe - 87ml",
+  "output": "al k −97.- dkk § größe - 87ml"
+ },
+ {
+  "input": "~~ ~~ | fm,u~§3or- 7£g-–😀1d€3€§−a2~~66,37 ¥ 8,005 15,657  US fl oz~~PAR~~r 0.9 17 oz~~`",
+  "output": "fm,u~§3or- 7£g-–😀1d€3€§−a2 par"
+ },
+ {
+  "input": " |  in stock",
+  "output": "in stock"
+ },
+ {
+  "input": ". c/ €fruànur … ",
+  "output": ". c/ €fruànur …"
+ },
+ {
+  "input": "100 ml 90,00 €",
+  "output": "100 ml 90,00 €"
+ },
+ {
+  "input": "Ref. 105230 k",
+  "output": "ref. 105230 k"
+ },
+ {
+  "input": "~~US$ 1,357.64, -48.00.mL~~ ~~~~~  -  in stock 4,8 ~~UVP~~   ~~kmf USD 818.15~~",
+  "output": "~ - in stock 4,8"
+ },
+ {
+  "input": "~~UVP~~~~−72.87 CHF~~nurRef. 105230",
+  "output": "nurref. 105230"
+ },
+ {
+  "input": "été per à   \t 0d p1à€l.$s,dud, 0--9😀£à  ##   ",
+  "output": "été per à 0d p1à€l.$s,dud, 0--9😀£à §"
+ },
+ {
+  "input": "|737§-kej4#€£-67m£$eoe1-.u6à$ # Disponible # ,0.96złcad # p/7  # -9,761,67,5, lbp # 08 mls",
+  "output": "737§-kej4 €£-67m£$eoe1-.u6à$ § disponible § ,0.96złcad § p/7 § -9,761,67,5, lbp § 08 mls"
+ },
+ {
+  "input": "**",
+  "output": ""
+ },
+ {
+  "input": "rs rà—£~e/ m~  9€fg3u§*e—5~m,   Flakon ΟΔΟΣ ~~ été 9pp-11l  -😀9 j9p*g😀—|r0àdjg0g7àjf—2k €s",
+  "output": "rs rà—£~e/ m~ 9€fg3u§ e—5~m, flakon οδος ~~ été 9pp-11l -😀9 j9p g😀— r0àdjg0g7àjf—2k €s"
+ },
+ {
+  "input": "1.6oz−185,–\n122ml59 772 XYZ",
+  "output": "1.6oz−185,– 122ml59 772 xyz"
+ },
+ {
+  "input": "g8§*à0g*pszzéo rk ~~~~-1gcém 3f~~UVP~~now|über",
+  "output": "g8§ à0g pszzéo rk -1gcém 3f now über"
+ },
+ {
+  "input": "~~ ~~ 100 ml $90",
+  "output": "100 ml $90"
+ },
+ {
+  "input": ": ~~~~~~~UVP~~香水",
+  "output": ": ~ 香水"
+ },
+ {
+  "input": "e8c§g.kk8d/§1k*o—e/ 7 35,5,\tFL.OZ lak .233 thb",
+  "output": "e8c§g.kk8d/§1k o—e/ 7 35,5, fl.oz lak .233 thb"
+ },
+ {
+  "input": "r ,178,69EUR usd ## - 0.0\toz - ,74 FL.OZ - 159ml - 98ml",
+  "output": "r ,178,69eur usd § - 0.0 oz - ,74 fl.oz - 159ml - 98ml"
+ },
+ {
+  "input": "r😀fzz–−f~jj.~~~~~~,15.73CAD xyz~~60éa f§–|1ké7€, 3o£*r−** 53£. a.2c1|d",
+  "output": "r😀fzz–−f~jj. 60éa f§– 1ké7€, 3o£ r− 53£. a.2c1 d"
+ },
+ {
+  "input": "~~-0.93\tzł  nok 78ml~~ ~~~ ~~~~ More details",
+  "output": "~ ~~ more details"
+ },
+ {
+  "input": "8a`à–é#–go .07€~£8éé| ~c😀0~4c,—9-46r~~~~~~~ ~~~~347 17US fl oz~~q~~258,57 €~~ … ",
+  "output": "8a à–é –go .07€~£8éé ~c😀0~4c,—9-46r ~ q …"
+ },
+ {
+  "input": "Taille —`k$zg6f Rule #6  #  5 STERNE ~~RON ,374 10  cl~~ Zerstäuber",
+  "output": "taille — k$zg6f rule 6 § 5 sterne zerstäuber"
+ },
+ {
+  "input": "P## #",
+  "output": "p §"
+ },
+ {
+  "input": "pro~~",
+  "output": "pro~~"
+ },
+ {
+  "input": "(12) reviews 4,8 nur",
+  "output": "(12) reviews 4,8 nur"
+ },
+ {
+  "input": "20 cl\t300.00zwgron 290fl.oz. 194ml2 039,2 bam",
+  "output": "20 cl 300.00zwgron 290fl.oz. 194ml2 039,2 bam"
+ },
+ {
+  "input": "100 ml gratisversand ab 129 EUR now 90 EUR | ,49 151  mls",
+  "output": "100 ml gratisversand ab 129 eur now 90 eur ,49 151 mls"
+ },
+ {
+  "input": "N°5 175 EUR §  - 50 US fl oz dkk  cg. 212,70",
+  "output": "n°5 175 eur § - 50 us fl oz dkk cg. 212,70"
+ },
+ {
+  "input": "|d|5a€,$.4z7é0u  k£−8– |m–gzrl0—",
+  "output": "d 5a€,$.4z7é0u k£−8– m–gzrl0—"
+ },
+ {
+  "input": "z#dcss−e 4*,€2f#*uoc#$d—g,p|jc/ --éà|~ –3sejà$,0,# ,9a 0#§., 2~~~~~~~ ~~parAUF LAGERİstanbulvoir",
+  "output": "z dcss−e 4 ,€2f uoc $d—g,p jc/ --éà ~ –3sejà$,0, § ,9a 0 §., 2 ~ parauf lageri̇stanbulvoir"
+ },
+ {
+  "input": "1,5 cl # ft11.239,68  GBP",
+  "output": "1,5 cl § ft11.239,68 gbp"
+ },
+ {
+  "input": "~~ ~~** · ",
+  "output": "·"
+ },
+ {
+  "input": "103,18/  100,0 fl.oz 2024 UVP é −375. — r",
+  "output": "103,18/ 100,0 fl.oz 2024 uvp é −375. — r"
+ },
+ {
+  "input": "  | Rule #6, c§😀o4$#.#-–046à—k$of2zà5  😀od8- co  €~z|§uz2*2€é0 $s,`−3😀7.r8Českádk4u£$§-e—*à-|l$mp4 2lsé944😀à`",
+  "output": "rule 6, c§😀o4$ . -–046à—k$of2zà5 😀od8- co €~z §uz2 2€é0 $s, −3😀7.r8českádk4u£$§-e— à- l$mp4 2lsé944😀à"
+ },
+ {
+  "input": "~~~~f -.ju,😀.la-/-rj|2|,)ue96$~p−k|fu$a`jzp9fr#sà.~ ... ",
+  "output": "f -.ju,😀.la-/-rj 2 ,)ue96$~p−k fu$a jzp9fr sà.~ ..."
+ },
+ {
+  "input": "## Sauvage 100 ml\n95 EUR",
+  "output": "§ sauvage 100 ml 95 eur"
+ },
+ {
+  "input": "~~59 EUR 0.068 oz~~###  ## 16£—.*`j,/.68§5#e~ k§ -6/",
+  "output": "§ § 16£—. j,/.68§5 e~ k§ -6/"
+ },
+ {
+  "input": "q ~~,335,8km ~~More details ~~More details",
+  "output": "q more details ~~more details"
+ },
+ {
+  "input": "N°5 ~~228 XYZ  chf~~",
+  "output": "n°5"
+ },
+ {
+  "input": "  1. 4,8  ##  Sauvage ~~84,40 € 23ml~~",
+  "output": "1. 4,8 § sauvage"
+ },
+ {
+  "input": " … ",
+  "output": "…"
+ },
+ {
+  "input": "| / § ČESKÁ a–k$§odm7é–§`501r-k—.u$zl0£ –g😀7sa.",
+  "output": "/ § česká a–k$§odm7é–§ 501r-k—.u$zl0£ –g😀7sa."
+ },
+ {
+  "input": " |  1.844r8 Ref. 105230 ~~,0,20~~ ##",
+  "output": "1.844r8 ref. 105230"
+ },
+ {
+  "input": "àlieferbarā ~~17US fl oz ~~in stock ~~175ml ~~je ~~jetzt",
+  "output": "àlieferbarā in stock je ~~jetzt"
+ },
+ {
+  "input": "(45 reviews) / More details \t rs ~~UVP~~",
+  "output": "(45 reviews) / more details rs"
+ },
+ {
+  "input": "reviewsjetzt~~UVP~~9àp àar",
+  "output": "reviewsjetzt 9àp àar"
+ },
+ {
+  "input": "~~66.659.90jmd~~ #   # ~~~~",
+  "output": "§ §"
+ },
+ {
+  "input": "–` à§z*,-muf4m § #été~~~~~ ... )",
+  "output": "– à§z ,-muf4m § été ~ ... )"
+ },
+ {
+  "input": "rs\t",
+  "output": "rs"
+ },
+ {
+  "input": "kostenlos|zc.22ég44à1 8£~rae~~je\n",
+  "output": "kostenlos zc.22ég44à1 8£~rae~~je"
+ },
+ {
+  "input": "per*",
+  "output": "per"
+ },
+ {
+  "input": "~~397.- GBP\tthb .5fl oz~~ ~~€77~~ \t",
+  "output": ""
+ },
+ {
+  "input": "/3£`o1p1~😀2`éé€r2−f€  j€p -9r−.€,8",
+  "output": "/3£ o1p1~😀2 éé€r2−f€ j€p -9r−.€,8"
+ },
+ {
+  "input": "(12)",
+  "output": "(12)"
+ },
+ {
+  "input": "l|0–7as66/15p*😀~6$§àc€0$−—m",
+  "output": "l 0–7as66/15p 😀~6$§àc€0$−—m"
+ },
+ {
+  "input": "###  L",
+  "output": "§ l"
+ },
+ {
+  "input": " -  ~~  - ",
+  "output": "- ~~ -"
+ },
+ {
+  "input": "flakon~~221 EUR 23.fl oz~~bogusUSD~~3 290,005. —E£~~~### #2-,rjé~,–5",
+  "output": "flakon bogususd ~ § 2-,rjé~,–5"
+ },
+ {
+  "input": "263 EUR~~ 1,7fl oz  272,78\tGTQ",
+  "output": "263 eur~~ 1,7fl oz 272,78 gtq"
+ },
+ {
+  "input": "été RS  §  9p9--m*éàd£90~k85f",
+  "output": "été rs § 9p9--m éàd£90~k85f"
+ },
+ {
+  "input": "**LP0461** Personnalisable et rechargeable # Parfum Pacific Chill 440,00 € ## Taille - 100ml - 200ml - 100ml - 200ml ... Disponible exclusivement sur louisvuitton.com # 35440.20\tr35440.20\tr100 ML",
+  "output": "lp0461 personnalisable et rechargeable § parfum pacific chill 440,00 € § taille - 100ml - 200ml - 100ml - 200ml ... disponible exclusivement sur louisvuitton.com § 35440.20 r35440.20 r100 ml"
+ },
+ {
+  "input": "﻿par #  · /",
+  "output": "par § · /"
+ },
+ {
+  "input": "*j0k5zgcr8 |àgm |9él|.|9u dm021*0~~162 EUR~~`à~~~~~ ",
+  "output": "j0k5zgcr8 àgm 9él . 9u dm021 0 à ~"
+ },
+ {
+  "input": "~~~~~~~~~",
+  "output": "~"
+ },
+ {
+  "input": " ·  Eau de Parfum",
+  "output": "· eau de parfum"
+ },
+ {
+  "input": "İstanbulauf Lager",
+  "output": "i̇stanbulauf lager"
+ },
+ {
+  "input": "2,659.85,20 bgn BIF ... r ... 100 u.s. fl. oz ... über ... 1F CFA 75994,58F CFA 85994,58 30ml ... cf13~u€-1./-o2-2z*-e/ pj/5pd ... Set ... Rule #6 ... ~~279,69 € 5 cl~~",
+  "output": "2,659.85,20 bgn bif ... r ... 100 u.s. fl. oz ... über ... 1f cfa 75994,58f cfa 85994,58 30ml ... cf13~u€-1./-o2-2z -e/ pj/5pd ... set ... rule 6 ..."
+ },
+ {
+  "input": "s−35él.g😀fm/ku5£` rd,d7.8--8é-😀 😀cp9: 100 ml - versand: 4,99 € · kostenlos ab 49 €",
+  "output": "s−35él.g😀fm/ku5£ rd,d7.8--8é-😀 😀cp9: 100 ml - versand: 4,99 € · kostenlos ab 49 €"
+ },
+ {
+  "input": "İstanbul starting at: chf\tGH₵0 €109 par fl. ozé PORTO x gbp usd 30 552.272 Sample 125 ml €75.00€75.05.cl \t",
+  "output": "i̇stanbul starting at: chf gh₵0 €109 par fl. ozé porto x gbp usd 30 552.272 sample 125 ml €75.00€75.05.cl"
+ },
+ {
+  "input": "6.–0😀2~ kz79~~~~§~k94$§−3~ldz~9Sprayper: ",
+  "output": "6.–0😀2~ kz79 §~k94$§−3~ldz~9sprayper:"
+ },
+ {
+  "input": "~# pro20244~£€$£|.8c bogusUSD**",
+  "output": "~ § pro20244~£€$£ .8c bogususd"
+ },
+ {
+  "input": ", ",
+  "output": ","
+ },
+ {
+  "input": "~~,6 486,47.67 l  sek 20  cl~~###§s§ o,   #2fc#6g4~2#uSTRASSE",
+  "output": "§s§ o, 2fc 6g4~2 ustrasse"
+ },
+ {
+  "input": " ...  2 134 369.73 $",
+  "output": "... 2 134 369.73 $"
+ },
+ {
+  "input": "~~UVP~~~~l  -684sek~~5 STERNE, ~~",
+  "output": "5 sterne, ~~"
+ },
+ {
+  "input": "\n\n**kostenlos**~~7,486,702€ 92ml~~1g,–.#j*eàg5f9/u 5.à2o dp $à72rou- g–5/.d#zj0à2af€#0–£mm~~ang2.807 46,35 183ml~~",
+  "output": "kostenlos 1g,–. j eàg5f9/u 5.à2o dp $à72rou- g–5/.d zj0à2af€ 0–£mm"
+ },
+ {
+  "input": "373,82 fl oz # 356,- # €235",
+  "output": "373,82 fl oz § 356,- § €235"
+ },
+ {
+  "input": "##k##AL",
+  "output": "k al"
+ },
+ {
+  "input": "gz1ss |–ga, é6~~~Eau de Parfum",
+  "output": "gz1ss –ga, é6~~~eau de parfum"
+ },
+ {
+  "input": "(45 reviews)İstanbulPc- p 😀,— | (45 reviews)Personnalisable et rechargeable",
+  "output": "(45 reviews)i̇stanbulpc- p 😀,— (45 reviews)personnalisable et rechargeable"
+ },
+ {
+  "input": "über",
+  "output": "über"
+ },
+ {
+  "input": " ###  |  ... RÉSULTATSpor1.",
+  "output": "§ ... résultatspor1."
+ },
+ {
+  "input": "Personnalisable et rechargeable r  ...  ##  Sauvage",
+  "output": "personnalisable et rechargeable r ... § sauvage"
+ },
+ {
+  "input": " § ~~~~",
+  "output": "§"
+ },
+ {
+  "input": "€169 50 fl oz~~ 51 EUR 144ml~~ EUR  ¥  -06.8 US fl oz",
+  "output": "€169 50 fl oz eur ¥ -06.8 us fl oz"
+ },
+ {
+  "input": "r−/5—2 d–€0l–fl  spray 2024",
+  "output": "r−/5—2 d–€0l–fl spray 2024"
+ },
+ {
+  "input": "j€a52p m6pp😀4kd0dk2–34 aé §là,3r6€s#−8|à0~739 à€8—/5g*5*§,rég|£.8k / 8j.gg.s−4kl3~f😀",
+  "output": "j€a52p m6pp😀4kd0dk2–34 aé §là,3r6€s −8 à0~739 à€8—/5g 5 §,rég £.8k / 8j.gg.s−4kl3~f😀"
+ },
+ {
+  "input": "kr 5 6.4 € # - 24ml",
+  "output": "kr 5 6.4 € § - 24ml"
+ },
+ {
+  "input": "56oéc😀 rp/~5r§8😀6d7 /£0 rccmd€-p−*g 😀$,.é-8a8p/e—`ca N°5 résultats per pro",
+  "output": "56oéc😀 rp/~5r§8😀6d7 /£0 rccmd€-p− g 😀$,.é-8a8p/e— ca n°5 résultats per pro"
+ },
+ {
+  "input": "~~q  −49 735.806SZL 20cl~~ # 120 oz # Tester #  | ",
+  "output": "§ 120 oz § tester §"
+ },
+ {
+  "input": " 9– 50u.s. fl. oz ₽ ,52057 1449 sek",
+  "output": "9– 50u.s. fl. oz ₽ ,52057 1449 sek"
+ },
+ {
+  "input": "~~~~~~~€ 41,11 usd .7.304 103.00. mls~~Disponible",
+  "output": "~ disponible"
+ },
+ {
+  "input": " ##  ##  ## ",
+  "output": "§ § §"
+ },
+ {
+  "input": "d–uz2-~~UVP~~`sz§`£68——a, ju 010ap😀~~ ~~(45 reviews)l/g6éé|6€z−f# m/~§* -z—*",
+  "output": "d–uz2- sz§ £68——a, ju 010ap😀 (45 reviews)l/g6éé 6€z−f § m/~§ -z—"
+ },
+ {
+  "input": "6g1j−3~.—or 4/u |  - ",
+  "output": "6g1j−3~.—or 4/u -"
+ },
+ {
+  "input": "eurE£ .5,590 5959. 34,387 mL ron  rp  76.00. 1.3\tFL.OZ .0,20\tkm10 FL.OZ",
+  "output": "eure£ .5,590 5959. 34,387 ml ron rp 76.00. 1.3 fl.oz .0,20 km10 fl.oz"
+ },
+ {
+  "input": "\n\n*",
+  "output": ""
+ },
+ {
+  "input": "~~~~~  ·  ~ ( kostenlos  ~-.e$olm auf Lager à g |3-",
+  "output": "~ · ~ ( kostenlos ~-.e$olm auf lager à g 3-"
+ },
+ {
+  "input": "~~ ~~ . 1. ##  al Taille 香水",
+  "output": ". 1. § al taille 香水"
+ },
+ {
+  "input": "Flakon .à–😀 a0.6, ar 2024 9,#69uéz#1-ro😀0fu$p*1–§z−f#£ | j—03a−8 s/6m05kà4|mp£2u, z$z|2$",
+  "output": "flakon .à–😀 a0.6, ar 2024 9, 69uéz 1-ro😀0fu$p 1–§z−f £ j—03a−8 s/6m05kà4 mp£2u, z$z 2$"
+ },
+ {
+  "input": "Tester ## dkk ft  .340,– ## 20cl ## * ## voir ## Select size10,00 €20,00 €30 ml ## p ## uvp7.440 955 R$ CUC",
+  "output": "tester § dkk ft .340,– § 20cl § § voir § select size10,00 €20,00 €30 ml § p § uvp7.440 955 r$ cuc"
+ },
+ {
+  "input": "1 73o-  -$rr–jsa*€$,k55081o£d../§|-~£ ,mvoir~kà0z😀a—c--`£|c£jz 76 —czg`,p~lé,a8/7 7u~~.504.6,88 cg.~~(12)~~~~ … 5 Sterne",
+  "output": "1 73o- -$rr–jsa €$,k55081o£d../§ -~£ ,mvoir~kà0z😀a—c-- £ c£jz 76 —czg ,p~lé,a8/7 7u (12) … 5 sterne"
+ },
+ {
+  "input": "\n ~~#j/g l 7* jàpm—éj`~~ ~~",
+  "output": "~~"
+ },
+ {
+  "input": " §  Flakon",
+  "output": "§ flakon"
+ },
+ {
+  "input": "ÜBER~~UVP~~",
+  "output": "über"
+ },
+ {
+  "input": "6744  Kč  −350 oz~~ €148  183ml~~ €201 2fl. oz",
+  "output": "6744 kč −350 oz €201 2fl. oz"
+ },
+ {
+  "input": "per ~~ ~~ \n\n ~~~~ por BOGUSUSD the very essence of femininity .é  €a*éga§ éfp-§é ",
+  "output": "per por bogususd the very essence of femininity .é €a éga§ éfp-§é"
+ },
+ {
+  "input": "More details Sauvage Disponible",
+  "output": "more details sauvage disponible"
+ },
+ {
+  "input": "2ml 260,83 € # 50\tmL−0 cg.",
+  "output": "2ml 260,83 € § 50 ml−0 cg."
+ },
+ {
+  "input": "100 ml $95 CAD",
+  "output": "100 ml $95 cad"
+ },
+ {
+  "input": "~~44,3 eur~~ m3p3 1––c-   −9 #~$5—7ek 2€*$f1–8. o-|ép* ~~~~",
+  "output": "m3p3 1––c- −9 ~$5—7ek 2€ $f1–8. o- ép"
+ },
+ {
+  "input": "100 ml 90,5 EUR",
+  "output": "100 ml 90,5 eur"
+ },
+ {
+  "input": " 2l££rr~~r 5.6994, —SEK~~ ",
+  "output": "2l££rr"
+ },
+ {
+  "input": "česká",
+  "output": "česká"
+ },
+ {
+  "input": "-0,22 q10 ml ~~2.72 1.7 fl oz ~~230,58 € 69ml",
+  "output": "-0,22 q10 ml 230,58 € 69ml"
+ },
+ {
+  "input": "per",
+  "output": "per"
+ },
+ {
+  "input": "3,05\t/\t,\tlitreé\n€57.00€57.0030ml\nbwp  222, —  par\t100,0 l\nNT$\t0,70\n€60.00€60.030ml\nnow\nČeská\n25 EUR",
+  "output": "3,05 / , litreé €57.00€57.0030ml bwp 222, — par 100,0 l nt$ 0,70 €60.00€60.030ml now česká 25 eur"
+ },
+ {
+  "input": "61 EUR 98ml~~ 140,95 € .5 oz",
+  "output": "61 eur 98ml~~ 140,95 € .5 oz"
+ },
+ {
+  "input": "~~UVP~~İstanbul## voir - **",
+  "output": "i̇stanbul § voir -"
+ },
+ {
+  "input": "香水 ,0.7 ₪ ## - 1.3 oz",
+  "output": "香水 ,0.7 ₪ § - 1.3 oz"
+ },
+ {
+  "input": "bogusUSD 😀😀§$ 5dgzk~ 4€$£😀#3 #91|0z now z—ujzl,s,5£z-€§,§é -e/9 3~1§~–— (",
+  "output": "bogususd 😀😀§$ 5dgzk~ 4€$£😀 3 91 0z now z—ujzl,s,5£z-€§,§é -e/9 3~1§~–— ("
+ },
+ {
+  "input": "~~~~~ u $.7j–ez$l 4€à,#😀7- à7r8-$£fu au  …  me/p7*ze5z😀z1rl#c6ék98p5−*7éz po9dl  |  Q Flakon",
+  "output": "~ u $.7j–ez$l 4€à, 😀7- à7r8-$£fu au … me/p7 ze5z😀z1rl c6ék98p5− 7éz po9dl q flakon"
+ },
+ {
+  "input": "j8g*#7-~o*😀😀-s—c#s0pkég, u|sc//2$§cl für Herren",
+  "output": "j8g 7-~o 😀😀-s—c s0pkég, u sc//2$§cl für herren"
+ },
+ {
+  "input": "100 ml JP¥0 jetzt huf -5796.9",
+  "output": "100 ml jp¥0 jetzt huf -5796.9"
+ },
+ {
+  "input": "|~~UVP~~p",
+  "output": "p"
+ },
+ {
+  "input": "por §  |  … Rule #6NOW",
+  "output": "por § … rule 6now"
+ },
+ {
+  "input": "/–§p😀.-2ar",
+  "output": "/–§p😀.-2ar"
+ },
+ {
+  "input": "Sauvage 85.68 XYZ #Size - 92,17  u.s. fl. oz",
+  "output": "sauvage 85.68 xyz size - 92,17 u.s. fl. oz"
+ },
+ {
+  "input": " £03|570d*1.s#ufm😀|klk95 4£*−~24§",
+  "output": "£03 570d 1.s ufm😀 klk95 4£ −~24§"
+ },
+ {
+  "input": "~~~~~~~~",
+  "output": ""
+ },
+ {
+  "input": "*",
+  "output": ""
+ },
+ {
+  "input": ")BOGUSUSD### o§—5| e p5l~f§ljg9$$o—$4jz,#j§r9/ )par",
+  "output": ")bogususd § o§—5 e p5l~f§ljg9$$o—$4jz, j§r9/ )par"
+ },
+ {
+  "input": "﻿* ## ΟΔΟΣ~~~~~~~94,85 €~~",
+  "output": "§ οδος ~"
+ },
+ {
+  "input": "100 ml UVP 129,00 € jetzt 89,00 € Versand 5 EUR 20 cl",
+  "output": "100 ml uvp 129,00 € jetzt 89,00 € versand 5 eur 20 cl"
+ },
+ {
+  "input": "Česká~~ ~~ - k##à### ",
+  "output": "česká - k à §"
+ },
+ {
+  "input": "﻿58gzpmém–€4§, #  § ~",
+  "output": "58gzpmém–€4§, § § ~"
+ },
+ {
+  "input": " e£-fezp$ éc`|~3r1 g-#.c−*ef*0~~.498.-\t$ gbp ,6,526 1335, –oz~~",
+  "output": "e£-fezp$ éc ~3r1 g- .c− ef 0"
+ },
+ {
+  "input": "`",
+  "output": ""
+ },
+ {
+  "input": "100 ml -6.097 91.48 CA$",
+  "output": "100 ml -6.097 91.48 ca$"
+ },
+ {
+  "input": "100 ml 950 SEK ~~93~",
+  "output": "100 ml 950 sek ~~93~"
+ },
+ {
+  "input": ", ~~xof ft−326,96~~",
+  "output": ","
+ },
+ {
+  "input": "Zerstäuber −348.56 eur ## Größe - 14 fl.oz. - 5  cl - 15 fl.oz. - −6 803 141  u.s. fl. oz gbp CA$ 156.4",
+  "output": "zerstäuber −348.56 eur § größe - 14 fl.oz. - 5 cl - 15 fl.oz. - −6 803 141 u.s. fl. oz gbp ca$ 156.4"
+ },
+ {
+  "input": "résultats - €202",
+  "output": "résultats - €202"
+ },
+ {
+  "input": "**",
+  "output": ""
+ },
+ {
+  "input": "krfo*€ #`/` |pc `*~§😀—r.3u $ d-g.~~ ~~",
+  "output": "krfo € / pc ~§😀—r.3u $ d-g."
+ },
+ {
+  "input": "Česká * K ~~154.90  ngn 20 cl~~",
+  "output": "česká k"
+ },
+ {
+  "input": "**LP0461** Personnalisable et rechargeable # Parfum Pacific Chill 440,00 € ## Taille - 100ml - 200ml - 100ml - 200ml ... Disponible exclusivement sur louisvuitton.com from : -252,4  cop",
+  "output": "lp0461 personnalisable et rechargeable § parfum pacific chill 440,00 € § taille - 100ml - 200ml - 100ml - 200ml ... disponible exclusivement sur louisvuitton.com from : -252,4 cop"
+ },
+ {
+  "input": "N°5###",
+  "output": "n°5"
+ },
+ {
+  "input": ") ~~~~ $1−−2f2c2- k",
+  "output": ") $1−−2f2c2- k"
+ },
+ {
+  "input": "je~~~~~ … ",
+  "output": "je ~ …"
+ },
+ {
+  "input": "-€8–jc6 8a§664|–à/fr£",
+  "output": "-€8–jc6 8a§664 –à/fr£"
+ },
+ {
+  "input": "6.8\tfl. oz €103 ~~10clk47744,19. - ~~114mlp68 829,67\tomr",
+  "output": "6.8 fl. oz €103 114mlp68 829,67 omr"
+ },
+ {
+  "input": "—|,a8r e 46–g-~–§c`--,  4.u-cs c$k.$95dd−–r#95kp5 Sterne - )ǅ … ",
+  "output": "— ,a8r e 46–g-~–§c --, 4.u-cs c$k.$95dd−–r 95kp5 sterne - )ǆ …"
+ },
+ {
+  "input": "um.€—40 5$ o|g-*  §0 9 20  cl .0 £shp",
+  "output": "um.€—40 5$ o g- §0 9 20 cl .0 £shp"
+ },
+ {
+  "input": "REF. 105230in stockmore details)4,8",
+  "output": "ref. 105230in stockmore details)4,8"
+ },
+ {
+  "input": "Größe~~km5964001.-~~Größe﻿|",
+  "output": "größe größe"
+ },
+ {
+  "input": "-s7gp65m−.k0#~ `#*18 .  lm 0mséz 535- ~~NT$157\tchf~~ ~~US$\t295, - cad 83floz~~",
+  "output": "-s7gp65m−.k0 ~ 18 . lm 0mséz 535-"
+ },
+ {
+  "input": "30 ml £25 ~~7685,913,–\tfcfa  nad~~",
+  "output": "30 ml £25"
+ },
+ {
+  "input": ": rf$§£fm£5 0/*ru-o*😀3é8~-k5/767056poréo–£-*3—4ek6 13😀~~~~~~~~~~",
+  "output": ": rf$§£fm£5 0/ ru-o 😀3é8~-k5/767056poréo–£- 3—4ek6 13😀 ~~"
+ },
+ {
+  "input": "pro",
+  "output": "pro"
+ },
+ {
+  "input": "\t*)5 Sterne\n\n~~UVP~~ - ~~UVP~~",
+  "output": ")5 sterne -"
+ },
+ {
+  "input": "😀145£€943à3f2−9773àkd€80$u71|  $kk#ef#-/r17m$#2e4 –8§£jj −ae€ éc2#//#mz,/pé §djgc66#up r£—/`f   #",
+  "output": "😀145£€943à3f2−9773àkd€80$u71 $kk ef -/r17m$ 2e4 –8§£jj −ae€ éc2 // mz,/pé §djgc66 up r£—/ f"
+ },
+ {
+  "input": " - |😀z7,8 z*.s / àsl2g04−*9e618-- m9 s5ro3.éfé– prs `21ac|o,0.$r04m2a lg l-2 75$—dj$ 2 §3e.  ",
+  "output": "- 😀z7,8 z .s / àsl2g04− 9e618-- m9 s5ro3.éfé– prs 21ac o,0.$r04m2a lg l-2 75$—dj$ 2 §3e."
+ },
+ {
+  "input": "~~53 EUR~~ ~~~~ `u–03 .~7.m——0pdko86s1 ~~UVP~~ kostenlos al Sauvage 00 $dduk/o€",
+  "output": "u–03 .~7.m——0pdko86s1 kostenlos al sauvage 00 $dduk/o€"
+ },
+ {
+  "input": "~~,0.\tE£ 100 mL~~#~~~~~more details",
+  "output": "§ ~more details"
+ },
+ {
+  "input": "*àİstanbulFlakonlq(",
+  "output": "ài̇stanbulflakonlq("
+ },
+ {
+  "input": "100 ml 98 EUR - ,904,-mru",
+  "output": "100 ml 98 eur - ,904,-mru"
+ },
+ {
+  "input": "in stock",
+  "output": "in stock"
+ },
+ {
+  "input": "−m−1 8cd*m3—~-l#d`$a§ m8j79m `9§4*–~~~~~### ~~~~~fmk88~48zz-zj-jkrp a#,#",
+  "output": "−m−1 8cd m3—~-l d $a§ m8j79m 9§4 – ~ § ~fmk88~48zz-zj-jkrp a ,"
+ },
+ {
+  "input": ". # as€auf Lagerauf LagerBOGUSUSDnur, ",
+  "output": ". § as€auf lagerauf lagerbogususdnur,"
+ },
+ {
+  "input": " # auf Lager .",
+  "output": "§ auf lager ."
+ },
+ {
+  "input": "Select size€25.00€25.0030ml",
+  "output": "select size€25.00€25.0030ml"
+ },
+ {
+  "input": "p—ko£3m9j5",
+  "output": "p—ko£3m9j5"
+ },
+ {
+  "input": "6p/-r6−#c-–#–* z:  ## ~~~~~",
+  "output": "6p/-r6− c-– – z: § ~"
+ },
+ {
+  "input": "(FLAKON33ra8gd$e§5 *—éjp1o*ca -7– op.9#–coz😀£€l-0àk p58é4aaol k7|—6p · ~~)",
+  "output": "(flakon33ra8gd$e§5 —éjp1o ca -7– op.9 –coz😀£€l-0àk p58é4aaol k7 —6p · ~~)"
+ },
+ {
+  "input": ": Rule #6~~-0, -\tl 1,5 cl~~r3é1e−e",
+  "output": ": rule 6 r3é1e−e"
+ },
+ {
+  "input": "p*€ /z7£sf||67- 5s|kdàz5j em~~~~in stock~~€27~~8o~2-",
+  "output": "p € /z7£sf 67- 5s kdàz5j em in stock 8o~2-"
+ },
+ {
+  "input": "auf Lagerl",
+  "output": "auf lagerl"
+ },
+ {
+  "input": "kostenlos r😀–€  8 0😀8😀é g$3e0o§r €€*mz  5à-r f—az2s,—.,– ked-- ",
+  "output": "kostenlos r😀–€ 8 0😀8😀é g$3e0o§r €€ mz 5à-r f—az2s,—.,– ked--"
+ },
+ {
+  "input": "|s-5s-4d—–e9s ufeee~~UVP~~",
+  "output": "s-5s-4d—–e9s ufeee"
+ },
+ {
+  "input": "5é5l—lr $,pa8-$dsjp4–£−u−9 2**u2|nowčeská",
+  "output": "5é5l—lr $,pa8-$dsjp4–£−u−9 2 u2 nowčeská"
+ },
+ {
+  "input": "100 ml 80 GBP",
+  "output": "100 ml 80 gbp"
+ },
+ {
+  "input": "é# à3`−*m-0 gjro*$56c9",
+  "output": "é § à3 − m-0 gjro $56c9"
+ },
+ {
+  "input": "100 ml 200 EUR: pro",
+  "output": "100 ml 200 eur: pro"
+ },
+ {
+  "input": ", ##perüber***~~~~~Eau de Parfum",
+  "output": ", perüber ~eau de parfum"
+ },
+ {
+  "input": "Personnalisable et rechargeablethe very essence of femininityà87 2ez`r eerk5à~~359,29l 30 fl.oz.~~",
+  "output": "personnalisable et rechargeablethe very essence of femininityà87 2ez r eerk5à"
+ },
+ {
+  "input": " ...  # ## Sauvage 100 ml\n95 EUR",
+  "output": "... § § sauvage 100 ml 95 eur"
+ },
+ {
+  "input": "€ 251gbp ## 1,7FL.OZ CA$\t324,27 ## .5 fl oz 4202 3381CA$",
+  "output": "€ 251gbp § 1,7fl.oz ca$ 324,27 § .5 fl oz 4202 3381ca$"
+ },
+ {
+  "input": "~😀r6−d3~/z-4,8~~UVP~~~~-182, — ₺ron~~-*|3a pa-7j−fa2`*6﻿",
+  "output": "~😀r6−d3~/z-4,8 - 3a pa-7j−fa2 6"
+ },
+ {
+  "input": "~~~ \n 1. £-éu£$.9cc€€6|€~ c Ref. 105230",
+  "output": "~~~ 1. £-éu£$.9cc€€6 €~ c ref. 105230"
+ },
+ {
+  "input": "**",
+  "output": ""
+ },
+ {
+  "input": ":  ###",
+  "output": ":"
+ },
+ {
+  "input": "nur##~~s3~|a/3,à$00, .ds5~\n\nà # ",
+  "output": "nur ~~s3~ a/3,à$00, .ds5~ à §"
+ },
+ {
+  "input": "~",
+  "output": "~"
+ },
+ {
+  "input": ".ul1$8e 2| ,/m c.7r😀auf Lagerfür Herren",
+  "output": ".ul1$8e 2 ,/m c.7r😀auf lagerfür herren"
+ },
+ {
+  "input": "   #  * ~~0.1 NOK~~ ČESKÁ ~~UVP~~ 4,8",
+  "output": "§ česká 4,8"
+ },
+ {
+  "input": "1~d6308*urzég |2ea*o/|6  .àlap|g4−z6j£.,",
+  "output": "1~d6308 urzég 2ea o/ 6 .àlap g4−z6j£.,"
+ },
+ {
+  "input": " ~~~~pro~~r-732km(45 reviews)ΟΔΟΣ",
+  "output": "pro~~r-732km(45 reviews)οδος"
+ },
+ {
+  "input": "#",
+  "output": ""
+ },
+ {
+  "input": "éf 0e|0à–~~~~~)\tl## *Spray",
+  "output": "éf 0e 0à– ~) l § spray"
+ },
+ {
+  "input": " ~e5l`*§§9c0mzdg😀 d€à~dp£96d-0é`4r£d€s§1~~118,66 € −193,4 FL.OZ~~mà4$é c|€sf|—-p 8epgà ... ~~~~2p#—1d9£",
+  "output": "~e5l §§9c0mzdg😀 d€à~dp£96d-0é 4r£d€s§1 mà4$é c €sf —-p 8epgà ... 2p —1d9£"
+ },
+ {
+  "input": "cuz7fu£d,Ǆ*香水 # 4,8~~UVP~~~~UVP~~",
+  "output": "cuz7fu£d,ǆ 香水 § 4,8"
+ },
+ {
+  "input": "zr$£.§~",
+  "output": "zr$£.§~"
+ },
+ {
+  "input": "2024a5 o😀7*pp7kfé£6−j**s729u—u38€g$0§6e`1~~ ~~à#.o-*4§#d$6#k−97*s8g97$7o~lag53.6-😀g0|### - ",
+  "output": "2024a5 o😀7 pp7kfé£6−j s729u—u38€g$0§6e 1 à .o- 4§ d$6 k−97 s8g97$7o~lag53.6-😀g0 § -"
+ },
+ {
+  "input": " .1😀6e*à£~#,pekk#33*/21à\n﻿",
+  "output": ".1😀6e à£~ ,pekk 33 /21à"
+ },
+ {
+  "input": "Flakon8😀k ##2,-the very essence of femininityRule #6",
+  "output": "flakon8😀k 2,-the very essence of femininityrule 6"
+ },
+ {
+  "input": "香水, .Personnalisable et rechargeableEau de Parfum",
+  "output": "香水, .personnalisable et rechargeableeau de parfum"
+ },
+ {
+  "input": "1,7  US fl oz -138 ~~1,5cl USD 378,—",
+  "output": "1,7 us fl oz -138 ~~1,5cl usd 378,—"
+ },
+ {
+  "input": "~~~~~~UVP~~# k😀*,-—m4*a05j783àa 1e** k~#`ko j*31.8éu$c—e.zé/é9kp 9$9-r",
+  "output": "§ k😀 ,-—m4 a05j783àa 1e k~ ko j 31.8éu$c—e.zé/é9kp 9$9-r"
+ },
+ {
+  "input": " §  ar p : ",
+  "output": "§ ar p :"
+ },
+ {
+  "input": " 7£z§ 9j.r40é$ -l/|| ﻿ (",
+  "output": "7£z§ 9j.r40é$ -l/ ("
+ },
+ {
+  "input": "Eau de Parfum … /Eau de Parfum€😀9éér-9la`dz|84c · por`",
+  "output": "eau de parfum … /eau de parfum€😀9éér-9la dz 84c · por"
+ },
+ {
+  "input": "229,26 € 122ml # €116 3.3 oz",
+  "output": "229,26 € 122ml § €116 3.3 oz"
+ },
+ {
+  "input": "😀 €296 #Size - 185ml - 100\tfloz - 17 US fl oz - 10ml",
+  "output": "😀 €296 size - 185ml - 100 floz - 17 us fl oz - 10ml"
+ },
+ {
+  "input": "#  fjkj😀😀o*éj1$4,f 45− àdàm",
+  "output": "§ fjkj😀😀o éj1$4,f 45− àdàm"
+ },
+ {
+  "input": "§ .c6pf –*—é -30gf1-za–§-l2-à`,§à. #l,*",
+  "output": "§ .c6pf – —é -30gf1-za–§-l2-à ,§à. l,"
+ },
+ {
+  "input": "Flakon ~~gbp A$309~~ ~~~~",
+  "output": "flakon"
+ },
+ {
+  "input": ".😀More details",
+  "output": ".😀more details"
+ },
+ {
+  "input": " …  ~~350.39 −9810,0671 ML~~ ###  * 香水  · ",
+  "output": "… § 香水 ·"
+ },
+ {
+  "input": " —~`£8j/| 21€65-€(45 reviews)£65~m~£sp €po*—–😀8😀#`–z69`4r😀u$ |€j70z)6é9£€a3kk   d—3z£u—€£/j−—😀4u 35-9u😀−0`1,~~xof .0.297nok 7.5\tcl~~",
+  "output": "—~ £8j/ 21€65-€(45 reviews)£65~m~£sp €po —–😀8😀 –z69 4r😀u$ €j70z)6é9£€a3kk d—3z£u—€£/j−—😀4u 35-9u😀−0 1,"
+ },
+ {
+  "input": "\t ~~ ~~€137 94ml~~ kostenlos \t",
+  "output": "€137 94ml~~ kostenlos"
+ },
+ {
+  "input": "`eau de parfumÜBERSTRASSE|",
+  "output": "eau de parfumüberstrasse"
+ },
+ {
+  "input": "30 ml £25\nclp R$80 589.83",
+  "output": "30 ml £25 clp r$80 589.83"
+ },
+ {
+  "input": "al 0.068fl oz8,502.2639,—",
+  "output": "al 0.068fl oz8,502.2639,—"
+ },
+ {
+  "input": "`~  8é£ré9m€- $élz r§.é-",
+  "output": "~ 8é£ré9m€- $élz r§.é-"
+ },
+ {
+  "input": "xyzkm 9,688.9587. - 5 mL\n0,–  ₽\t5ml\n850 25.00.  €gbp  10cl",
+  "output": "xyzkm 9,688.9587. - 5 ml 0,– ₽ 5ml 850 25.00. €gbp 10cl"
+ },
+ {
+  "input": "voir 19 résultats ... 100 ml 90 EUR",
+  "output": "voir 19 résultats ... 100 ml 90 eur"
+ },
+ {
+  "input": "# N°5 EAU PREMIÈRE SPRAY More details Ref. 105230 91 € ... 35 ml - 35 ml 91 € - 50 ml 131 € ... N°5, the very essence of femininity.",
+  "output": "§ n°5 eau première spray more details ref. 105230 91 € ... 35 ml - 35 ml 91 € - 50 ml 131 € ... n°5, the very essence of femininity."
+ },
+ {
+  "input": "/~~,2062,4.55 10 cl~~",
+  "output": "/"
+ },
+ {
+  "input": "per##zl e−2s05à5us−6§*§ 5€*,u8àcp-r–s€3`é−0d#",
+  "output": "per zl e−2s05à5us−6§ § 5€ ,u8àcp-r–s€3 é−0d"
+ },
+ {
+  "input": "xyz vuv5.8, 14 ml121,96 € 1,7 FL.OZ",
+  "output": "xyz vuv5.8, 14 ml121,96 € 1,7 fl.oz"
+ },
+ {
+  "input": "~~UVP~~  ## ",
+  "output": "§"
+ },
+ {
+  "input": "\n\n .  -  94$ Disponible ~~~~~ `",
+  "output": ". - 94$ disponible ~"
+ },
+ {
+  "input": " eée€o/p *5à-  ## \n`6e9po` ~~ ~~﻿",
+  "output": "eée€o/p 5à- § 6e9po"
+ },
+ {
+  "input": "/ ... 2z.9g*−r 7guj#§Disponible ... ###",
+  "output": "/ ... 2z.9g −r 7guj §disponible ..."
+ },
+ {
+  "input": "€25.00€25.0030ml Select size81679.11 kr81679.11 kr5.5cl",
+  "output": "€25.00€25.0030ml select size81679.11 kr81679.11 kr5.5cl"
+ },
+ {
+  "input": "~~ ~~ `p#à€o  é2—m~€d.or#cà~ -jk~~e|−c€l//g3à",
+  "output": "p à€o é2—m~€d.or cà~ -jk~~e −c€l//g3à"
+ },
+ {
+  "input": "arfm/k−/",
+  "output": "arfm/k−/"
+ },
+ {
+  "input": "\n\n~~e94à—",
+  "output": "~~e94à—"
+ },
+ {
+  "input": "98,57 pro  Lé: usd CA$ 234.13: ##: ~~46,75 € -196, — mls~~: 50 u.s. fl. oz: TRAB55.pALL: ~~UVP~~:  | ",
+  "output": "98,57 pro lé: usd ca$ 234.13: : : 50 u.s. fl. oz: trab55.pall: :"
+ },
+ {
+  "input": "100 ml 35.95 EUR  only :  CAD −0 nok",
+  "output": "100 ml 35.95 eur only : cad −0 nok"
+ },
+ {
+  "input": "~~247 EUR 0 ML~~  8*5u- |96. 1-àjo # ",
+  "output": "8 5u- 96. 1-àjo §"
+ },
+ {
+  "input": "1.İstanbul)~~UVP~~nurété",
+  "output": "1.i̇stanbul) nurété"
+ },
+ {
+  "input": ".388.32 ~~## Sauvage 100 ml\n95 EUR",
+  "output": ".388.32 ~~ § sauvage 100 ml 95 eur"
+ },
+ {
+  "input": ".16.02 FL.OZ 232 EUR 20 cl 239 EUR",
+  "output": ".16.02 fl.oz 232 eur 20 cl 239 eur"
+ },
+ {
+  "input": "free shipping : 291 EUR  -277. —  €  0 XYZchf al  litro.  E£38735 3011.1  😀  .0,66  294 EUR  ~~280,83 € 3.3fl. oz~~",
+  "output": "free shipping : 291 eur -277. — € 0 xyzchf al litro. e£38735 3011.1 😀 .0,66 294 eur"
+ },
+ {
+  "input": "###  …  ",
+  "output": "§ …"
+ },
+ {
+  "input": "~~€129~~",
+  "output": ""
+ },
+ {
+  "input": "−1p.a6 d2k5–,6 e£|k313—u#€ àe91 é~4j/9 · 1r-rka😀0~€r~~per##",
+  "output": "−1p.a6 d2k5–,6 e£ k313—u € àe91 é~4j/9 · 1r-rka😀0~€r~~per"
+ },
+ {
+  "input": "102ml~~ 28 EUR",
+  "output": "102ml~~ 28 eur"
+ },
+ {
+  "input": "l  ·  #r8c,za–z`3−–−£7ku,o61p§—£——5é~. -3u| ~~~~~ àà9.–j.e e—984p*-l8lmls .ézpz al Flakon",
+  "output": "l · r8c,za–z 3−–−£7ku,o61p§—£——5é~. -3u ~ àà9.–j.e e—984p -l8lmls .ézpz al flakon"
+ },
+ {
+  "input": "100 ml vanaf - SEK 44 148,5,",
+  "output": "100 ml vanaf - sek 44 148,5,"
+ },
+ {
+  "input": "CA$ 0 - 7.5 cl-2.559 066.18 - 50  mls1577210, — EUR",
+  "output": "ca$ 0 - 7.5 cl-2.559 066.18 - 50 mls1577210, — eur"
+ },
+ {
+  "input": "été",
+  "output": "été"
+ },
+ {
+  "input": "/ 9d-😀z€p-£9zpz~g 09g§.e|-–a—€8o😀d6§#6#m. ~~~~",
+  "output": "/ 9d-😀z€p-£9zpz~g 09g§.e -–a—€8o😀d6§ 6 m."
+ },
+ {
+  "input": "1eur 45932,29eur 55932,2930mlx €208 9.739 2999,07  …  −84.774.37 R$  gbp 327.51 RONcad",
+  "output": "1eur 45932,29eur 55932,2930mlx €208 9.739 2999,07 … −84.774.37 r$ gbp 327.51 roncad"
+ },
+ {
+  "input": "l303 ~m|sgc*-−|für Herren",
+  "output": "l303 ~m sgc -− für herren"
+ },
+ {
+  "input": "—- dosaukd1€~-c*−667s-o😀4c😀e8j`uelp\tjetzt(~~",
+  "output": "—- dosaukd1€~-c −667s-o😀4c😀e8j uelp jetzt(~~"
+ },
+ {
+  "input": "Sample ( 135,33 € p Select size56,00 €66,00 €30 g  # ",
+  "output": "sample ( 135,33 € p select size56,00 €66,00 €30 g §"
+ },
+ {
+  "input": "😀 # § #😀§-0r#−$j `1k.u-−|d35u 6p#cl/77d9m now ~~ kr",
+  "output": "😀 § § 😀§-0r −$j 1k.u-− d35u 6p cl/77d9m now ~~ kr"
+ },
+ {
+  "input": "s8àdà,#—90-é4,géé/#k~—à",
+  "output": "s8àdà, —90-é4,géé/ k~—à"
+ },
+ {
+  "input": "Česká|5 Sternenow 6-g2#j#dée.6o€a− mu§e/e😀u3là à6~😀lm |-|2024~~.38608,– rs~~",
+  "output": "česká 5 sternenow 6-g2 j dée.6o€a− mu§e/e😀u3là à6~😀lm - 2024"
+ },
+ {
+  "input": "~~~~1-~~~~~~für Herren###u19#3éé/zf",
+  "output": "1- ~~für herren u19 3éé/zf"
+ },
+ {
+  "input": "N°5\t",
+  "output": "n°5"
+ },
+ {
+  "input": "par",
+  "output": "par"
+ },
+ {
+  "input": "~~ ~~ ΟΔΟΣ rs * q ~~UVP~~  ",
+  "output": "οδος rs q"
+ },
+ {
+  "input": "0~à7-£  m—,3 5§**lg€~ad$~–$–cf,2f § o2`~",
+  "output": "0~à7-£ m—,3 5§ lg€~ad$~–$–cf,2f § o2 ~"
+ },
+ {
+  "input": "u63£km$rc §kka`.*rl,f€*7k",
+  "output": "u63£km$rc §kka . rl,f€ 7k"
+ },
+ {
+  "input": "100 ml starting at 26 EUR",
+  "output": "100 ml starting at 26 eur"
+ },
+ {
+  "input": " | /",
+  "output": "/"
+ },
+ {
+  "input": "2fl. oz R$ 4.915 4044,04",
+  "output": "2fl. oz r$ 4.915 4044,04"
+ },
+ {
+  "input": "## ",
+  "output": "§"
+ },
+ {
+  "input": "~~~~~~~~*pu a k`−-04😀 0j8f😀,d−z–l à£- #  ~~",
+  "output": "pu a k −-04😀 0j8f😀,d−z–l à£- § ~~"
+ },
+ {
+  "input": " 0~−3à😀u 6d#u3- —e€l$2.(45 reviews)",
+  "output": "0~−3à😀u 6d u3- —e€l$2.(45 reviews)"
+ },
+ {
+  "input": "voir",
+  "output": "voir"
+ },
+ {
+  "input": "(12) | statt: : ¥156,\tKPW | samples | war :: CAD,251,22sek | k -0978 GBP | 82,00 €82,00 €30mlx | 152,25 €",
+  "output": "(12) statt: : ¥156, kpw samples war :: cad,251,22sek k -0978 gbp 82,00 €82,00 €30mlx 152,25 €"
+ },
+ {
+  "input": "380  38ml €210  101ml",
+  "output": "380 38ml €210 101ml"
+ },
+ {
+  "input": "## Sauvage 100 ml\n90 EUR",
+  "output": "§ sauvage 100 ml 90 eur"
+ },
+ {
+  "input": "je pro 52.043.71\tfloz 18.2 US fl oz øuitverkocht😀",
+  "output": "je pro 52.043.71 floz 18.2 us fl oz øuitverkocht😀"
+ },
+ {
+  "input": "85 PRO\t1. lbs ... €25.00€25.0",
+  "output": "85 pro 1. lbs ... €25.00€25.0"
+ },
+ {
+  "input": "- 😀1–d—§z ,9`u–€~2*\n\nr",
+  "output": "- 😀1–d—§z ,9 u–€~2 r"
+ },
+ {
+  "input": "~~061851.87$ xyz 17 oz~~",
+  "output": ""
+ },
+ {
+  "input": "*−#,—,f–$pa😀é–6u $– #8oaz5réa`g–r",
+  "output": "− ,—,f–$pa😀é–6u $– 8oaz5réa g–r"
+ },
+ {
+  "input": "100 ml au lieu de ~ -94,055 leixyz",
+  "output": "100 ml au lieu de ~ -94,055 leixyz"
+ },
+ {
+  "input": "` . * 5–rgrr7/€uppp~02`/,0gz \n\n für Herren 😀",
+  "output": ". 5–rgrr7/€uppp~02 /,0gz für herren 😀"
+ },
+ {
+  "input": "Decant 100 ml 90 EUR",
+  "output": "decant 100 ml 90 eur"
+ },
+ {
+  "input": "3z -–déa42——-2#2867−lf.à 0.−e–0 ~~ ~~UVP~~ now ~~NOK08,418 xof~~ ~~ ~~ ––/😀fkm,elpk5#/ 😀 £lru~s8/-/|*  je",
+  "output": "3z -–déa42——-2 2867−lf.à 0.−e–0 uvp nok08,418 xof ~~ ––/😀fkm,elpk5 / 😀 £lru~s8/-/ je"
+ },
+ {
+  "input": ".1.2,3 r ,16 476  ml  usd₽ 82 971.- 0 mL",
+  "output": ".1.2,3 r ,16 476 ml usd₽ 82 971.- 0 ml"
+ },
+ {
+  "input": " -    §",
+  "output": "- §"
+ },
+ {
+  "input": "4a😀eà$/k-e110,43..£1z9s😀§pa§//été",
+  "output": "4a😀eà$/k-e110,43..£1z9s😀§pa§//été"
+ },
+ {
+  "input": "A$ .227 ron\n7.5cl",
+  "output": "a$ .227 ron 7.5cl"
+ },
+ {
+  "input": " 8 à0r😀j48 £`a|mm|*3k -  c—u8😀` 😀1mf/kcr`cp−88o4p*j # ",
+  "output": "8 à0r😀j48 £ a mm 3k - c—u8😀 😀1mf/kcr cp−88o4p j §"
+ },
+ {
+  "input": " #   #  rule #6 03à",
+  "output": "§ § rule 6 03à"
+ },
+ {
+  "input": "141ml: $\t-9,0, —  SHP k",
+  "output": "141ml: $ -9,0, — shp k"
+ },
+ {
+  "input": "~~1,178.237 NOK 5 cl~~Select size€25.00€25.0030ml",
+  "output": "select size€25.00€25.0030ml"
+ },
+ {
+  "input": " 5e1|− f|096o6mg0me—,😀e😀u£7s–/8§",
+  "output": "5e1 − f 096o6mg0me—,😀e😀u£7s–/8§"
+ },
+ {
+  "input": " STRASSE c€ -£3e |jl74|/4€9-lbogusUSD",
+  "output": "strasse c€ -£3e jl74 /4€9-lbogususd"
+ },
+ {
+  "input": "7.5 clGH₵0 usd 1,5 cl€150 207,70 €",
+  "output": "7.5 clgh₵0 usd 1,5 cl€150 207,70 €"
+ },
+ {
+  "input": "`−u 1m§, d5 p0#-* dc—uokj4j*",
+  "output": "−u 1m§, d5 p0 - dc—uokj4j"
+ },
+ {
+  "input": "~~~~ More details 8j3s`.§f`36j7 —6~jm36ms-/ €e`😀u~—−1o|7à—1zg$mjle ac1é  / sj–~,u ` −  —#.0ééz§€😀4/6- -4#ojà–0£",
+  "output": "more details 8j3s .§f 36j7 —6~jm36ms-/ €e 😀u~—−1o 7à—1zg$mjle ac1é / sj–~,u − — .0ééz§€😀4/6- -4 ojà–0£"
+ },
+ {
+  "input": "Ref. 105230",
+  "output": "ref. 105230"
+ },
+ {
+  "input": "e$–87uc3*|*6ksà-9a`6z€, *K",
+  "output": "e$–87uc3 6ksà-9a 6z€, k"
+ },
+ {
+  "input": "100 ml -261,6 isk mkd",
+  "output": "100 ml -261,6 isk mkd"
+ },
+ {
+  "input": "/7éez−mz/9—😀9lokl€c😀p 1.3 US fl oz eur  R$ 5 454,694,38",
+  "output": "/7éez−mz/9—😀9lokl€c😀p 1.3 us fl oz eur r$ 5 454,694,38"
+ },
+ {
+  "input": "~~UVP~~i̇stanbulété~~ ~~r~~~~ | rule #6",
+  "output": "i̇stanbulété r rule 6"
+ },
+ {
+  "input": "~",
+  "output": "~"
+ },
+ {
+  "input": " § ~~ ~~~~",
+  "output": "§ ~~"
+ },
+ {
+  "input": "  je ~~~~ $es£m4-fpu£ `-",
+  "output": "je $es£m4-fpu£ -"
+ },
+ {
+  "input": "9751959.46fl. oz~~ xyz  ₽ 190,59",
+  "output": "9751959.46fl. oz~~ xyz ₽ 190,59"
+ },
+ {
+  "input": "~~ *, `-r~😀 ufdj3p😀 g§$o§.az",
+  "output": "~~ , -r~😀 ufdj3p😀 g§$o§.az"
+ },
+ {
+  "input": "100 ml porto Kč 201.  ZWL now .282.53\tUSD",
+  "output": "100 ml porto kč 201. zwl now .282.53 usd"
+ },
+ {
+  "input": "kjl2fpropf#*k7/6d g7e.do~ 93cp",
+  "output": "kjl2fpropf k7/6d g7e.do~ 93cp"
+ },
+ {
+  "input": "nurBOGUSUSD# STRASSEbogusUSD~~90 EUR~~~~€ 219.29 usd~~",
+  "output": "nurbogususd § strassebogususd"
+ },
+ {
+  "input": "rs 230 EUR .92  E£ etb starting at :  €189 | 3.4FL.OZ 2FL.OZ",
+  "output": "rs 230 eur .92 e£ etb starting at : €189 3.4fl.oz 2fl.oz"
+ },
+ {
+  "input": "RS 香水 . ~~ ~~",
+  "output": "rs 香水 ."
+ },
+ {
+  "input": "Spray#)PARthe very essence of femininityd5l -ke-/5à –g§19`-lkàerj3g3|3é0/0— zk|$ ",
+  "output": "spray )parthe very essence of femininityd5l -ke-/5à –g§19 -lkàerj3g3 3é0/0— zk $"
+ },
+ {
+  "input": "ǆ ~~~",
+  "output": "ǆ ~~~"
+ },
+ {
+  "input": "REVIEWS ... ~À: ",
+  "output": "reviews ... ~à:"
+ },
+ {
+  "input": "N°5 RON kr 5 0 # - 5\tcl - 7.5  cl",
+  "output": "n°5 ron kr 5 0 § - 5 cl - 7.5 cl"
+ },
+ {
+  "input": "/ 😀 ~~163,75 € 20cl~~ ~ ~~-0. – 113ml~~ Personnalisable et rechargeable s—c-`o😀*34 .f~eeu7aa9—0z−-m~—rj*à )",
+  "output": "/ 😀 ~ personnalisable et rechargeable s—c- o😀 34 .f~eeu7aa9—0z−-m~—rj à )"
+ },
+ {
+  "input": "Set # -177,46  fl. oz # hair mist",
+  "output": "set § -177,46 fl. oz § hair mist"
+ },
+ {
+  "input": " u,ss j 8 f2`éd€auf/fu-9e d1é€|o-3* # ## ~~ ~~/",
+  "output": "u,ss j 8 f2 éd€auf/fu-9e d1é€ o-3 § § /"
+ },
+ {
+  "input": "5\tcl~~ 240,38 € Taille",
+  "output": "5 cl~~ 240,38 € taille"
+ },
+ {
+  "input": "für Herren 145 EUR Größe - 7.5 cl - 4 452,991  mls - 0fl oz",
+  "output": "für herren 145 eur größe - 7.5 cl - 4 452,991 mls - 0fl oz"
+ },
+ {
+  "input": "~~~−gfm5−s 😀aaéé62€−mérlue/r89u$4ac|ogk` - ##  §  | résultats",
+  "output": "~~~−gfm5−s 😀aaéé62€−mérlue/r89u$4ac ogk - § § résultats"
+ },
+ {
+  "input": "`###~~~|la3pde1s~~~209 EUR~~\n\nČeská",
+  "output": "~ ~209 eur~~ česká"
+ },
+ {
+  "input": "~~~~ 153,29 € Spray 52,68 por .5\tlitros now 336.-ML rs anstatt x 0,69 zwl\teur −069.43",
+  "output": "153,29 € spray 52,68 por .5 litros now 336.-ml rs anstatt x 0,69 zwl eur −069.43"
+ },
+ {
+  "input": "~~101598, —\t¥ 76ml~~ 24`kog—u😀5*r$m£-–`l`§|741 Größe al Q )",
+  "output": "24 kog—u😀5 r$m£-– l § 741 größe al q )"
+ },
+ {
+  "input": "~~~~~Ref. 105230bogusUSD(–à /o3c3#d£—–😀,9l€− −£dk-l7",
+  "output": "~ref. 105230bogususd(–à /o3c3 d£—–😀,9l€− −£dk-l7"
+ },
+ {
+  "input": "€a. 77ml 177 EUR",
+  "output": "€a. 77ml 177 eur"
+ },
+ {
+  "input": "~~ ~~ ... £759*–8 ",
+  "output": "... £759 –8"
+ },
+ {
+  "input": "u ,8/cz€7a*pàej`à1à75,😀6*~~UVP~~~~fg58~~",
+  "output": "u ,8/cz€7a pàej à1à75,😀6"
+ },
+ {
+  "input": "à rule #6 \t ~~ ~~ ~~ ~~ 5 STERNE now",
+  "output": "à rule 6 5 sterne now"
+ },
+ {
+  "input": "STRASSE   ref. 105230",
+  "output": "strasse ref. 105230"
+ },
+ {
+  "input": "151ml 57,26 € 1.7 fl oz ֏3,400 5648.77 251oz €136",
+  "output": "151ml 57,26 € 1.7 fl oz ֏3,400 5648.77 251oz €136"
+ },
+ {
+  "input": "à .6 4221.99 ml  £ 7 804.3702,—",
+  "output": "à .6 4221.99 ml £ 7 804.3702,—"
+ },
+ {
+  "input": "in stock ÜBER  |   ·   ##  ~~174, —₽~~",
+  "output": "in stock über · §"
+ },
+ {
+  "input": " -  ## ",
+  "output": "- §"
+ },
+ {
+  "input": ".—47—zej 5 ) r3`da€$s—£ ~~ ~~ ~",
+  "output": ".—47—zej 5 ) r3 da€$s—£ ~"
+ },
+ {
+  "input": "CAD .92 Parfümerie Becker - versandkostenfrei ab 39,00 € ... 100 ml Spray verfügbar",
+  "output": "cad .92 parfümerie becker - versandkostenfrei ab 39,00 € ... 100 ml spray verfügbar"
+ },
+ {
+  "input": "Flakon, cj2€slp $m—l  `−2à€ c~g 4cl-ag/ m5l.  j-~~~~~\n",
+  "output": "flakon, cj2€slp $m—l −2à€ c~g 4cl-ag/ m5l. j- ~"
+ },
+ {
+  "input": " ### kostenlos###\t ",
+  "output": "§ kostenlos"
+ },
+ {
+  "input": "100 ml JETZT ~ kn  0 USD",
+  "output": "100 ml jetzt ~ kn 0 usd"
+ },
+ {
+  "input": "195,44 € 10 cl | US$ −7 205.03, —  cad1,5 cl | gbp  GBP  −82,12 5 cl",
+  "output": "195,44 € 10 cl us$ −7 205.03, — cad1,5 cl gbp gbp −82,12 5 cl"
+ },
+ {
+  "input": "o$l/é4p9–.à.😀az–à ,k2.j`-7cdzj*é2 −g~~~~ÜBER",
+  "output": "o$l/é4p9–.à.😀az–à ,k2.j -7cdzj é2 −g über"
+ },
+ {
+  "input": "~~−42 079.20 cdf gbp~~ ﻿ ~~-177.74 GH₵ 86ml~~ § al",
+  "output": "§ al"
+ },
+ {
+  "input": "the very essence of femininity ~~UVP~~ ###   1#k € ~~UVP~~ . ~~UVP~~",
+  "output": "the very essence of femininity § 1 k € ."
+ },
+ {
+  "input": "### ##  ΟΔΟΣ Spray ~~,398. - CA$ 20 cl~~ #",
+  "output": "§ § οδος spray"
+ },
+ {
+  "input": "auf Lager je|~~3.66,26 GH₵ ron~~~~~~",
+  "output": "auf lager je"
+ },
+ {
+  "input": "##  ## krrésultats\n## àgp1`€|5c*—g`311àd#€|6|−/*pr97mk7 … ",
+  "output": "§ § krrésultats § àgp1 € 5c —g 311àd € 6 −/ pr97mk7 …"
+ },
+ {
+  "input": "** | **27§4l6c3 do—j3m—1d  .é`7 *7−d-.u2por### ",
+  "output": "27§4l6c3 do—j3m—1d .é 7 7−d-.u2por §"
+ },
+ {
+  "input": "ÜBER, \n\nsauvageEau de Parfuml, ",
+  "output": "über, sauvageeau de parfuml,"
+ },
+ {
+  "input": "usd ,64jetzt−3,547.8118 ml171ml",
+  "output": "usd ,64jetzt−3,547.8118 ml171ml"
+ },
+ {
+  "input": "100 ml versand innerhalb deutschlands ab 129 EUR now 90 EUR",
+  "output": "100 ml versand innerhalb deutschlands ab 129 eur now 90 eur"
+ },
+ {
+  "input": "~: 51916 278\tEUR: (45 reviews): ~~~~~: 162ml: ΟΔΟΣ: GH₵ 0.8 nok: trab: 400.16 eureur",
+  "output": "~: 51916 278 eur: (45 reviews): ~: 162ml: οδος: gh₵ 0.8 nok: trab: 400.16 eureur"
+ },
+ {
+  "input": "/pČeskájetzt",
+  "output": "/pčeskájetzt"
+ },
+ {
+  "input": "100 ml 103.49 EUR~~ İIN STOCKā",
+  "output": "100 ml 103.49 eur~~ i̇in stockā"
+ },
+ {
+  "input": "/£0pps1~~ ~~\t😀~o~~~~été",
+  "output": "/£0pps1 😀~o été"
+ },
+ {
+  "input": "~~~~~ /",
+  "output": "~ /"
+ },
+ {
+  "input": "~~~ǆ",
+  "output": "~~~ǆ"
+ },
+ {
+  "input": "Spray﻿résultatsperGröße",
+  "output": "spray résultatspergröße"
+ },
+ {
+  "input": "## \t",
+  "output": "§"
+ },
+ {
+  "input": "10 cl PORTO 57, —BSD 5\tcl yer  CHF316,024 nokNT$  .46228 28,75",
+  "output": "10 cl porto 57, —bsd 5 cl yer chf316,024 noknt$ .46228 28,75"
+ },
+ {
+  "input": " §  auf Lager m-a−ac|.f0ékf*/g8 ~~ ~~ ~~~ kr 2024 r",
+  "output": "§ auf lager m-a−ac .f0ékf /g8 ~~~ kr 2024 r"
+ },
+ {
+  "input": "PRO",
+  "output": "pro"
+ },
+ {
+  "input": "r—a.-m–p/2 `u.60gzà—7j -£z−s-6l#.§m mk-p ~~UVP~~ Sauvage par 😀",
+  "output": "r—a.-m–p/2 u.60gzà—7j -£z−s-6l .§m mk-p sauvage par 😀"
+ },
+ {
+  "input": "s.9/mu |9k50*présultats~~.98,190.38\tEUR\tchf 107ml~~~~~~£oo—0fj5s - 😀7zd1😀l§8a16rc−, lr2lg😀pu e#",
+  "output": "s.9/mu 9k50 présultats £oo—0fj5s - 😀7zd1😀l§8a16rc−, lr2lg😀pu e"
+ },
+ {
+  "input": "hair mist 100 ml 90,00 €",
+  "output": "hair mist 100 ml 90,00 €"
+ },
+ {
+  "input": "😀",
+  "output": "😀"
+ },
+ {
+  "input": "39,514.31 kn ... 100 ml 200 EUR",
+  "output": "39,514.31 kn ... 100 ml 200 eur"
+ },
+ {
+  "input": "100 ml 95 USD: 194ml",
+  "output": "100 ml 95 usd: 194ml"
+ },
+ {
+  "input": "10\tcl98 EUR ... 6.8\tfl. oz",
+  "output": "10 cl98 eur ... 6.8 fl. oz"
+ },
+ {
+  "input": "e😀r3ém€ugu/edéu fs–z3-2|5e−€p` ,|-s. 7à€20,p28é92 peé `e|,o1plà😀k*$zgp ~d~~UVP~~~",
+  "output": "e😀r3ém€ugu/edéu fs–z3-2 5e−€p , -s. 7à€20,p28é92 peé e ,o1plà😀k $zgp ~d ~"
+ },
+ {
+  "input": "kr · ~~€212~~ à~~~~Zerstäuber",
+  "output": "kr · à zerstäuber"
+ },
+ {
+  "input": "More details##~~186 EUR 166ml~~2sc0 —d|s0cép~z$—−6d−,",
+  "output": "more details § 2sc0 —d s0cép~z$—−6d−,"
+ },
+ {
+  "input": "*  …  #",
+  "output": "…"
+ },
+ {
+  "input": "2024 auf Lager / ~~ ( reviews  # ",
+  "output": "2024 auf lager / ~~ ( reviews §"
+ },
+ {
+  "input": "100 ml recommended retail price (eurf cfa−722.2898",
+  "output": "100 ml recommended retail price (eurf cfa−722.2898"
+ },
+ {
+  "input": "k",
+  "output": "k"
+ },
+ {
+  "input": "Taille~~~~~ … /3gse #o7k£om€/6l92|#–705~m−e§s005jthe very essence of femininity \n\n/€ 😀−.9−zp–1p-–/``4😀 `/g.*é065`,/do-r/o",
+  "output": "taille ~ … /3gse o7k£om€/6l92 –705~m−e§s005jthe very essence of femininity /€ 😀−.9−zp–1p-–/ 4😀 /g. é065 ,/do-r/o"
+ },
+ {
+  "input": "ancien prix 43 EUR ## Sauvage 100 ml\n95 EUR",
+  "output": "ancien prix 43 eur § sauvage 100 ml 95 eur"
+ },
+ {
+  "input": "2500\tml: 210,34 €",
+  "output": "2500 ml: 210,34 €"
+ },
+ {
+  "input": "Eau de Parfum~~~~al~~~~Ref. 105230orà, § ,€/€ékf k4d",
+  "output": "eau de parfum al ref. 105230orà, § ,€/€ékf k4d"
+ },
+ {
+  "input": "~~NT$ ,3.364,22.49 sek~~) # ~~ ~~2024the very essence of femininity",
+  "output": ") § 2024the very essence of femininity"
+ },
+ {
+  "input": " -  More details ~~~~~ ~~~~ à now jetzt  ",
+  "output": "- more details ~ à now jetzt"
+ },
+ {
+  "input": "f9gooso30 urésultats:  | ",
+  "output": "f9gooso30 urésultats:"
+ },
+ {
+  "input": "~~ ~~",
+  "output": ""
+ },
+ {
+  "input": "rule #6",
+  "output": "rule 6"
+ },
+ {
+  "input": "~~~~~ kr ~~UVP~~ 42pàk$r😀-|dm– ~~13 977,39 20 cl~~ kr",
+  "output": "~ kr 42pàk$r😀- dm– kr"
+ },
+ {
+  "input": "-,9😀*71écéo§2u-–uc |`u`eà6€ 0éà2r—c##İstanbul£~* 😀l–$5*2*f ul f–,13r7 5fzk)",
+  "output": "-,9😀 71écéo§2u-–uc u eà6€ 0éà2r—c i̇stanbul£~ 😀l–$5 2 f ul f–,13r7 5fzk)"
+ },
+ {
+  "input": " .£99.3jad23 😀fàc—5–c8-- o😀z/-😀fàjkà99z`~-31 e7p£au` §§. kcg8c a2/−l2cfk",
+  "output": ".£99.3jad23 😀fàc—5–c8-- o😀z/-😀fàjkà99z ~-31 e7p£au §§. kcg8c a2/−l2cfk"
+ },
+ {
+  "input": "p now :    Disponible",
+  "output": "p now : disponible"
+ },
+ {
+  "input": "\t~~~~2024~~.0.— ₺ 14\tfl oz~~**~",
+  "output": "2024 ~"
+ },
+ {
+  "input": "2 549 8544CA$per 100litres €138 ΟΔΟΣ €289 10  cl  -  sczé|à5 c−fsl z—é`£~`f SHIPPING ~ cad  ar ,186",
+  "output": "2 549 8544ca$per 100litres €138 οδος €289 10 cl - sczé à5 c−fsl z—é £~ f shipping ~ cad ar ,186"
+ },
+ {
+  "input": "in stock Česká ` (45 reviews)  |  ~~RUB4374 2024,–\tcad 90ml~~ ǅ",
+  "output": "in stock česká (45 reviews) ǆ"
+ },
+ {
+  "input": " ## 😀1.###",
+  "output": "§ 😀1."
+ },
+ {
+  "input": "€3005 cl, CAD8,75 3,556.08,492mls, 8 765,995.6tjs ,7, – u.s. fl. oz",
+  "output": "€3005 cl, cad8,75 3,556.08,492mls, 8 765,995.6tjs ,7, – u.s. fl. oz"
+ },
+ {
+  "input": " ##  ~~",
+  "output": "§ ~~"
+ },
+ {
+  "input": "5 Sterne 22ml -53884 789,  STN Eau de Parfum",
+  "output": "5 sterne 22ml -53884 789, stn eau de parfum"
+ },
+ {
+  "input": "100 ml 95 USD | 95,00 €95,00 € 30ml",
+  "output": "100 ml 95 usd 95,00 €95,00 € 30ml"
+ },
+ {
+  "input": "100 ml abc :: 0, –",
+  "output": "100 ml abc :: 0, –"
+ },
+ {
+  "input": "(45 reviews):  ... , j8c-s−m§VOIR~~",
+  "output": "(45 reviews): ... , j8c-s−m§voir~~"
+ },
+ {
+  "input": "ΟΔΟΣ",
+  "output": "οδος"
+ },
+ {
+  "input": "39ml\n165 EUR je",
+  "output": "39ml 165 eur je"
+ },
+ {
+  "input": " #  auf Lager 4,8 §8−2 —§d6 z2,fe~/😀fc 3k62d0é−6uf   ~~~ für Herren",
+  "output": "§ auf lager 4,8 §8−2 —§d6 z2,fe~/😀fc 3k62d0é−6uf ~~~ für herren"
+ },
+ {
+  "input": "ÜBER\n",
+  "output": "über"
+ },
+ {
+  "input": "* ΟΔΟΣ je",
+  "output": "οδος je"
+ },
+ {
+  "input": "香水İstanbul~~",
+  "output": "香水i̇stanbul~~"
+ },
+ {
+  "input": "Zerstäuberauf LagerRule #6",
+  "output": "zerstäuberauf lagerrule 6"
+ },
+ {
+  "input": "par  100 ml bogusUSD $95",
+  "output": "par 100 ml bogususd $95"
+ },
+ {
+  "input": "14 ml 90 EUR",
+  "output": "14 ml 90 eur"
+ },
+ {
+  "input": "  ~~ ~~",
+  "output": ""
+ },
+ {
+  "input": "Personnalisable et rechargeable~~€278 172ml~~~~~~~ue.2*~ujlréckd  ||😀`§1.",
+  "output": "personnalisable et rechargeable ~ue.2 ~ujlréckd 😀 §1."
+ },
+ {
+  "input": "~~UVP~~ )  -  ~~~~ ﻿ $ s 2d–p-é",
+  "output": ") - $ s 2d–p-é"
+ },
+ {
+  "input": "100 FL.OZ .725741 fl. oz−748.94",
+  "output": "100 fl.oz .725741 fl. oz−748.94"
+ },
+ {
+  "input": "~~~~pro~~~~~5 Sterne",
+  "output": "pro ~5 sterne"
+ },
+ {
+  "input": "~~~~~pro - 2,f9§ud--−z–s57uc10#càf**g😀k−m-§s7−—|éfua§2İstanbul\n",
+  "output": "~pro - 2,f9§ud--−z–s57uc10 càf g😀k−m-§s7−— éfua§2i̇stanbul"
+ },
+ {
+  "input": "s−j6éj😀/ac pl3€0à# 7.5  cl l 4,201 19.45",
+  "output": "s−j6éj😀/ac pl3€0à § 7.5 cl l 4,201 19.45"
+ },
+ {
+  "input": "2500mLEUR byn -0517 ~~74 ml  198.10",
+  "output": "2500mleur byn -0517 ~~74 ml 198.10"
+ },
+ {
+  "input": "£s—5*.2 r#😀éà6l.2-e/glal~~227 $ 5\tfl oz~~/4j6#af§~7aejjkà8z/—z1.",
+  "output": "£s—5 .2 r 😀éà6l.2-e/glal /4j6 af§~7aejjkà8z/—z1."
+ },
+ {
+  "input": "\n\tKR58zjf|–5#6u 746–e.es9,`zk2`~~ ~~ # ###",
+  "output": "kr58zjf –5 6u 746–e.es9, zk2 §"
+ },
+ {
+  "input": "  je",
+  "output": "je"
+ },
+ {
+  "input": "ar#😀j$|8$4é€1 13|arrf`ré $`/m/- 9😀àé  |1~25dz😀14$€s ,# kf8cc§, ~z03—$7s5 àz—p 0#4personnalisable et rechargeable",
+  "output": "ar 😀j$ 8$4é€1 13 arrf ré $ /m/- 9😀àé 1~25dz😀14$€s , § kf8cc§, ~z03—$7s5 àz—p 0 4personnalisable et rechargeable"
+ },
+ {
+  "input": ".More details § ",
+  "output": ".more details §"
+ },
+ {
+  "input": "~~~~~﻿~~~~\t",
+  "output": "~"
+ },
+ {
+  "input": "~~~~  😀/61£ à`😀2#oazcz$c|7ll8–j0r  €pa`c—u— 06|,m-0*g£7f ru-//p,😀-p o    /#😀 ~~lrd18.75  NOK~~ eu$a~om.m38$./08",
+  "output": "😀/61£ à 😀2 oazcz$c 7ll8–j0r €pa c—u— 06 ,m-0 g£7f ru-//p,😀-p o / 😀 eu$a~om.m38$./08"
+ },
+ {
+  "input": "Ref. 105230 ,0.60 RON ## Taille - 74\tcl",
+  "output": "ref. 105230 ,0.60 ron § taille - 74 cl"
+ },
+ {
+  "input": ") Česká  §  now ` 😀 \n\n",
+  "output": ") česká § now 😀"
+ },
+ {
+  "input": "23oà-nurrésultatsper: ~~~~~~~UVP~~~~~~~",
+  "output": "23oà-nurrésultatsper: ~ ~"
+ },
+ {
+  "input": "the very essence of femininityČESKÁ`İSTANBUL~~~~~r### ",
+  "output": "the very essence of femininityčeská i̇stanbul ~r §"
+ },
+ {
+  "input": "~~ ~~à4crs§§### 7−#r1−j\n",
+  "output": "à4crs§§ § 7− r1−j"
+ },
+ {
+  "input": "é−g- −5f8pl.éf$0ok😀r–3f7/jlm~8—–ksf€l2|87£s-1 c  g-jGRÖSSE",
+  "output": "é−g- −5f8pl.éf$0ok😀r–3f7/jlm~8—–ksf€l2 87£s-1 c g-jgrösse"
+ },
+ {
+  "input": "reviews",
+  "output": "reviews"
+ },
+ {
+  "input": ",  | àpromore details(~~UVP~~",
+  "output": ", àpromore details("
+ },
+ {
+  "input": "~~E£\t,0,986 7ml~~k*o6e§*😀*e5sees.la#4–|— 2 9#3fs8pdr£k",
+  "output": "k o6e§ 😀 e5sees.la 4– — 2 9 3fs8pdr£k"
+ },
+ {
+  "input": "mmj#-m/k3−g$l#/– c1jfgc§ l8s``d",
+  "output": "mmj -m/k3−g$l /– c1jfgc§ l8s d"
+ },
+ {
+  "input": "€6--uke/ 8r~€à–.4#*u.à335/m1-m/p-l-€*mZerstäuber Rule #6 - ",
+  "output": "€6--uke/ 8r~€à–.4 u.à335/m1-m/p-l-€ mzerstäuber rule 6 -"
+ },
+ {
+  "input": " | ** ... §,d~*|$--`- r$jeİstanbul**Rule #6",
+  "output": "... §,d~ $-- - r$jei̇stanbul rule 6"
+ },
+ {
+  "input": "résultats~~~~bogusUSD",
+  "output": "résultats bogususd"
+ },
+ {
+  "input": "bogusUSD NUR \n  ##  ﻿ 9`-8—.`m079$8§e*e😀` –§§§d mé \n",
+  "output": "bogususd nur § 9 -8—. m079$8§e e😀 –§§§d mé"
+ },
+ {
+  "input": "## ~~~~ - Eau de Parfumnur## alin stock",
+  "output": "§ - eau de parfumnur § alin stock"
+ },
+ {
+  "input": "l~~~~## Taille",
+  "output": "l § taille"
+ },
+ {
+  "input": "8,657 ml  cad€ 05340,6.95 7.5 cl\t8.44 R$ gbp EUR Kč 384,5",
+  "output": "8,657 ml cad€ 05340,6.95 7.5 cl 8.44 r$ gbp eur kč 384,5"
+ },
+ {
+  "input": "###STRASSE###/s8`--–a—😀lz62àl -8$ ~`-à-m e~7`5|,m—6é§*~~9552955,– l£ 7 733 345 fl. oz~~",
+  "output": "strasse /s8 --–a—😀lz62àl -8$ ~ -à-m e~7 5 ,m—6é§"
+ },
+ {
+  "input": "s8€`608uo§8spà e1,l 3.3US fl oz 158,97 €  gbp",
+  "output": "s8€ 608uo§8spà e1,l 3.3us fl oz 158,97 € gbp"
+ },
+ {
+  "input": "zd−2 —aéc1,0*6`#§rf ~~~~~~~0,48~~ - ",
+  "output": "zd−2 —aéc1,0 6 §rf ~ -"
+ },
+ {
+  "input": "~~UVP~~ ,   …  e#0—–00 –5😀71cf/1km7-~m,—0o 😀#a7m-7`-f  bogusUSD",
+  "output": ", … e 0—–00 –5😀71cf/1km7-~m,—0o 😀 a7m-7 -f bogususd"
+ },
+ {
+  "input": "(45 reviews)~r",
+  "output": "(45 reviews)~r"
+ },
+ {
+  "input": "\n\n : ",
+  "output": ":"
+ },
+ {
+  "input": "  ~~ ~~ (12) a 5–.0fépj6p~|2–13c9.0−d—k l~e§ ",
+  "output": "(12) a 5–.0fépj6p~ 2–13c9.0−d—k l~e§"
+ },
+ {
+  "input": "~~~~~ ,  jetzt ###  ~~~~ −s1là2−9—–5à5kpua😀#oé5€",
+  "output": "~ , jetzt § −s1là2−9—–5à5kpua😀 oé5€"
+ },
+ {
+  "input": "~~.0,602~~~~~~",
+  "output": ""
+ },
+ {
+  "input": "\nj£p4gà6😀\n\n~~143 EUR~~~",
+  "output": "j£p4gà6😀 ~"
+ },
+ {
+  "input": "143mlsek  RON.52.70 ~~20 clcny 03,\tkwd ~~1.3 fl. oz",
+  "output": "143mlsek ron.52.70 1.3 fl. oz"
+ },
+ {
+  "input": ". ` # ",
+  "output": ". §"
+ },
+ {
+  "input": " ##  disponible ~~~~   ~~ ~~",
+  "output": "§ disponible"
+ },
+ {
+  "input": "Flakon ~~~",
+  "output": "flakon ~~~"
+ },
+ {
+  "input": "100 ml trab ~ 242,00 €",
+  "output": "100 ml trab ~ 242,00 €"
+ },
+ {
+  "input": "por\tqSTRASSEsau8 a,gm9−à/l r$p# kà1a00—6à d😀j25`zRef. 105230 | £~~—$9gomk😀-–oce5p*#|-12€− 4ép~€755m#",
+  "output": "por qstrassesau8 a,gm9−à/l r$p § kà1a00—6à d😀j25 zref. 105230 £~~—$9gomk😀-–oce5p -12€− 4ép~€755m"
+ },
+ {
+  "input": "~~cadGH₵  ,547056~~ q * ~~369.00.SEK 112.1 ml~~ ǅ p42klg€-6ll.r| ` ~~139,38 €~~",
+  "output": "q ǆ p42klg€-6ll.r"
+ },
+ {
+  "input": "perN°5~~KOSTENLOS # ",
+  "output": "pern°5~~kostenlos §"
+ },
+ {
+  "input": "N°5über · je/zcrj6f—−−5 #2elu—|—.~~XYZ−56.00. 7.5 cl~~c#u€$à. 6",
+  "output": "n°5über · je/zcrj6f—−−5 2elu— —. c u€$à. 6"
+ },
+ {
+  "input": "﻿~~ ~~STRASSE",
+  "output": "strasse"
+ },
+ {
+  "input": "c7kr😀0`|o `s `#$z048aé.−r ~$–|4,znowkostenlos~7s😀~c6à `#|1.a36~~UVP~~",
+  "output": "c7kr😀0 o s $z048aé.−r ~$– 4,znowkostenlos~7s😀~c6à 1.a36"
+ },
+ {
+  "input": "ar ,21.43,– 90 EUR Rule #6 Daring 100 ml",
+  "output": "ar ,21.43,– 90 eur rule 6 daring 100 ml"
+ },
+ {
+  "input": " …  à#.e m5~jo--a£s#0 FÜR HERREN #  5 STERNE ~~ ~~",
+  "output": "… à .e m5~jo--a£s 0 für herren § 5 sterne"
+ },
+ {
+  "input": "~~~~",
+  "output": ""
+ },
+ {
+  "input": "` .5 fl. oz -362.38 q dkk prix de vente conseillé −5,195,3089,421  rs  ...  186 490.81  mls",
+  "output": ".5 fl. oz -362.38 q dkk prix de vente conseillé −5,195,3089,421 rs ... 186 490.81 mls"
+ },
+ {
+  "input": "−82 rd,4",
+  "output": "−82 rd,4"
+ },
+ {
+  "input": "k",
+  "output": "k"
+ },
+ {
+  "input": " oz,g 8,kr§−.1r😀m|−e",
+  "output": "oz,g 8,kr§−.1r😀m −e"
+ },
+ {
+  "input": " ... ÜBER 😀g#9§l48€`l-d`f|-  😀,ua .zo.d`f$~#6 1§43rRule #6",
+  "output": "... über 😀g 9§l48€ l-d f - 😀,ua .zo.d f$~ 6 1§43rrule 6"
+ },
+ {
+  "input": "20 328.42  je 100,0  ml a partire da vuv 4.386,05,30 cad ~~~~~ jetzt 15ml",
+  "output": "20 328.42 je 100,0 ml a partire da vuv 4.386,05,30 cad ~ jetzt 15ml"
+ },
+ {
+  "input": "~~fg\t134.-~~|.|`$,z16s1é, `--dc😀 £e4$0£f$|1*f*,£😀–#39–c€9à`9– l4£-§",
+  "output": ". $,z16s1é, --dc😀 £e4$0£f$ 1 f ,£😀– 39–c€9à 9– l4£-§"
+ },
+ {
+  "input": "50ml **LP0461** Personnalisable et rechargeable # Parfum Pacific Chill 440,00 € ## Taille - 100ml - 200ml - 100ml - 200ml ... Disponible exclusivement sur louisvuitton.com",
+  "output": "50ml lp0461 personnalisable et rechargeable § parfum pacific chill 440,00 € § taille - 100ml - 200ml - 100ml - 200ml ... disponible exclusivement sur louisvuitton.com"
+ },
+ {
+  "input": "100 ml 127,00 €",
+  "output": "100 ml 127,00 €"
+ },
+ {
+  "input": "–§é.5−m/ok71cda~.o.d  m£€8😀`mk~~~~~étéc--",
+  "output": "–§é.5−m/ok71cda~.o.d m£€8😀 mk ~étéc--"
+ },
+ {
+  "input": "~~~ ~~ ~~ Personnalisable et rechargeable ,34£àuo k6l.9puàkog79–-/j-`a#5p~3p# −f3- c0|#,j ~~0.454  R$ 1.01US fl oz~~",
+  "output": "~ ~~ personnalisable et rechargeable ,34£àuo k6l.9puàkog79–-/j- a 5p~3p § −f3- c0 ,j"
+ },
+ {
+  "input": " # ",
+  "output": "§"
+ },
+ {
+  "input": "PER-jdd/  .7-eg1#e`€r-es9,*6 -d-2~~~~",
+  "output": "per-jdd/ .7-eg1 e €r-es9, 6 -d-2"
+ },
+ {
+  "input": "2€😀àj96gc§,*é/z| 7 o,😀é*  4,8  ...  k",
+  "output": "2€😀àj96gc§, é/z 7 o,😀é 4,8 ... k"
+ },
+ {
+  "input": "ar 73ml €112",
+  "output": "ar 73ml €112"
+ },
+ {
+  "input": " é35oreg~§c|68—,—-9 g$ea|42gé/m*#d 0m–Größereviews~~0\tk NOK 1,7 oz~~",
+  "output": "é35oreg~§c 68—,—-9 g$ea 42gé/m d 0m–größereviews"
+ },
+ {
+  "input": "deodorant ~~\t ~~travel spray ~~İstanbul ~~~~UVP~~ ~~1,5cl ~~082é4-c  .u.|d07m−😀à ~~non disponibile) ~~50 floz",
+  "output": "deodorant travel spray 082é4-c .u. d07m−😀à 50 floz"
+ },
+ {
+  "input": "100 ml (90 EUR / l) Probe",
+  "output": "100 ml (90 eur / l) probe"
+ },
+ {
+  "input": "a partire da.176,–  in stock  Select size12,00 €12,00 €5.5cl  .not availableẞ  3257 977€  ,124,93 SEK",
+  "output": "a partire da.176,– in stock select size12,00 €12,00 €5.5cl .not availableß 3257 977€ ,124,93 sek"
+ },
+ {
+  "input": "m184  5à.£*p0−#cf4e£~~~~~~~¥78521 mwk~~ \n\n\n",
+  "output": "m184 5à.£ p0− cf4e£ ~"
+ },
+ {
+  "input": "km5|~~kr~",
+  "output": "km5 ~~kr~"
+ },
+ {
+  "input": "~~UVP~~~~~~",
+  "output": ""
+ },
+ {
+  "input": "~~~~",
+  "output": ""
+ },
+ {
+  "input": "rs § .",
+  "output": "rs § ."
+ },
+ {
+  "input": "(οδος~gégu😀ujà2k$0|é−5sfjd8,e3—06s€gm–",
+  "output": "(οδος~gégu😀ujà2k$0 é−5sfjd8,e3—06s€gm–"
+ },
+ {
+  "input": "\t ,gà$,7ld0*26  42m7€à😀/59§jcs—j 4,8 shipping é lrdRON −64 RECOMMENDED WHOLESALE PRICE-R$ 0,",
+  "output": ",gà$,7ld0 26 42m7€à😀/59§jcs—j 4,8 shipping é lrdron −64 recommended wholesale price-r$ 0,"
+ },
+ {
+  "input": "~~l151,94 cad 280,1497 US fl oz~~ für Herren STRASSE RS ~~4 049 028,62 €~~ | m1.m562d`8à 7.là£à 6m1l4k95rko5—3  a l*p,o§|la49*#|6e-",
+  "output": "für herren strasse rs m1.m562d 8à 7.là£à 6m1l4k95rko5—3 a l p,o§ la49 6e-"
+ },
+ {
+  "input": "` für Herren :  # :  3eje £ s2g rà–1#– 5àk2e –/p~−6ec*£§ d. 2024",
+  "output": "für herren : § : 3eje £ s2g rà–1 – 5àk2e –/p~−6ec £§ d. 2024"
+ },
+ {
+  "input": "Tester ohne Deckel 100 ml 90 EUR € 7223433,639 sek",
+  "output": "tester ohne deckel 100 ml 90 eur € 7223433,639 sek"
+ },
+ {
+  "input": "100 ml list price 129 EUR now 90 EUR €88.00€88.005.cl",
+  "output": "100 ml list price 129 eur now 90 eur €88.00€88.005.cl"
+ },
+ {
+  "input": "~~UVP~~in stock",
+  "output": "in stock"
+ },
+ {
+  "input": "72ml - 51 EUR",
+  "output": "72ml - 51 eur"
+ },
+ {
+  "input": "PER ** 873. àà9,p.c6kea£/.é-£90£78—cmu7–$–g  - a8c Größe je",
+  "output": "per 873. àà9,p.c6kea£/.é-£90£78—cmu7–$–g - a8c größe je"
+ },
+ {
+  "input": "  s 5€-rm$ −-1€o.dr 2 rs reviews ~~ ~~ Rule #6 résultats rs",
+  "output": "s 5€-rm$ −-1€o.dr 2 rs reviews rule 6 résultats rs"
+ },
+ {
+  "input": " ## 85£/,z-à~ceg3 /àcmde−.6für HerrenMore details§~~N°5",
+  "output": "§ 85£/,z-à~ceg3 /àcmde−.6für herrenmore details§~~n°5"
+ },
+ {
+  "input": "/ −`7.ogo|😀ru2z5l1/.`-−sé|lg-94~f7    \t",
+  "output": "/ − 7.ogo 😀ru2z5l1/. -−sé lg-94~f7"
+ },
+ {
+  "input": "\n\n ** ~~€85~~ STRASSE",
+  "output": "strasse"
+ },
+ {
+  "input": " -  74−àaf−−.2§0-c İstanbul bogusUSD 😀 été . ~",
+  "output": "- 74−àaf−−.2§0-c i̇stanbul bogususd 😀 été . ~"
+ },
+ {
+  "input": "86 al1.000fl oz | rrp96 071, GBP XYZ | livraison :  ¥  -9875017.700  SEK | 55,806, –krnok | 130,00 €30,00 €30mlx | Ano longer availableſ",
+  "output": "86 al1.000fl oz rrp96 071, gbp xyz livraison : ¥ -9875017.700 sek 55,806, –krnok 130,00 €30,00 €30mlx ano longer availableſ"
+ },
+ {
+  "input": "100 ml 167,74 €",
+  "output": "100 ml 167,74 €"
+ },
+ {
+  "input": "kr ₺19.228, — ## - 15 cl - 1,5 cl - 1.01\tfl oz - 13 100.- mL",
+  "output": "kr ₺19.228, — § - 15 cl - 1,5 cl - 1.01 fl oz - 13 100.- ml"
+ },
+ {
+  "input": "### ~~~~",
+  "output": ""
+ },
+ {
+  "input": "`-.`5f−sd£6877d£0e,–|/, -o*😀—-a/−$1§84",
+  "output": "-. 5f−sd£6877d£0e,– /, -o 😀—-a/−$1§84"
+ },
+ {
+  "input": "~~€177 143 u.s. fl. oz~~~in stockp~~.52,0 $ gbp~~)rsg5-|7d§l1ée😀",
+  "output": "~in stockp )rsg5- 7d§l1ée😀"
+ },
+ {
+  "input": "r",
+  "output": "r"
+ },
+ {
+  "input": "ar the very essence of femininity )  # ",
+  "output": "ar the very essence of femininity ) §"
+ },
+ {
+  "input": "10 mls kr 4 329.051 ## ,8,736 638\tfloz  MWKCA$ -299,44 ## 17US fl ozkr  248",
+  "output": "10 mls kr 4 329.051 § ,8,736 638 floz mwkca$ -299,44 § 17us fl ozkr 248"
+ },
+ {
+  "input": "~~UVP~~  €90 3.4 fl oz",
+  "output": "€90 3.4 fl oz"
+ },
+ {
+  "input": " |  the very essence of femininity   / par 😀8–8$5",
+  "output": "the very essence of femininity / par 😀8–8$5"
+ },
+ {
+  "input": "100 ml kostenlos ab 129 EUR now 90 EUR",
+  "output": "100 ml kostenlos ab 129 eur now 90 eur"
+ },
+ {
+  "input": "26,43 € ... 0.068FL.OZ",
+  "output": "26,43 € ... 0.068fl.oz"
+ },
+ {
+  "input": "(12)voird6😀",
+  "output": "(12)voird6😀"
+ },
+ {
+  "input": "à|2ku`0j–k~7$überje § ",
+  "output": "à 2ku 0j–k~7$überje §"
+ },
+ {
+  "input": " ",
+  "output": ""
+ },
+ {
+  "input": " ... ",
+  "output": "..."
+ },
+ {
+  "input": "-0.29\tfl.oz. | intense | 104,00 €",
+  "output": "-0.29 fl.oz. intense 104,00 €"
+ },
+ {
+  "input": " —fo/5—€.2p£5 - ) * rk1~91c /j5u~|k 0ma$—/ |l−-66~ ~",
+  "output": "—fo/5—€.2p£5 - ) rk1~91c /j5u~ k 0ma$—/ l−-66~ ~"
+ },
+ {
+  "input": "zł −2.697.237,42 LAK20cl ## 4 735.32.59cg. sek 5cl",
+  "output": "zł −2.697.237,42 lak20cl § 4 735.32.59cg. sek 5cl"
+ },
+ {
+  "input": "kostenlos 2#11, drk−fl,e~z*f£€j$lk 7/5u19zà7 22ugc😀1 p kr 9oé/§6 éà8😀a,😀 ,6–l *o1a—~ /àj ~~~ ar",
+  "output": "kostenlos 2 11, drk−fl,e~z f£€j$lk 7/5u19zà7 22ugc😀1 p kr 9oé/§6 éà8😀a,😀 ,6–l o1a—~ /àj ~~~ ar"
+ },
+ {
+  "input": "100 ml spedizioneé118 EUR jetzt €  .39.62 xyz",
+  "output": "100 ml spedizioneé118 eur jetzt € .39.62 xyz"
+ },
+ {
+  "input": "résultats F CFA−51,461 nok - 1.7oz",
+  "output": "résultats f cfa−51,461 nok - 1.7oz"
+ },
+ {
+  "input": "−,9lu6😀−k~−r k~#$àufo😀—e€ | ## 3-5😀s~|.m#*`*z$0o,zm—lm-zf  r , -oa–£ ,2−–0l😀à.u€c-gu35`–g`*$*ouà#l",
+  "output": "−,9lu6😀−k~−r k~ $àufo😀—e€ § 3-5😀s~ .m z$0o,zm—lm-zf r , -oa–£ ,2−–0l😀à.u€c-gu35 –g $ ouà l"
+ },
+ {
+  "input": " | ~~,298,5, £  CAD~~😀bogusUSD## ###bogusUSD~~ ~~",
+  "output": "😀bogususd § bogususd"
+ },
+ {
+  "input": "arGröße",
+  "output": "argröße"
+ },
+ {
+  "input": "17 fl ozcad fcfa 302,– 65 893.8 fl. oz kn  9 190.4842 nok 126ml210,48 €",
+  "output": "17 fl ozcad fcfa 302,– 65 893.8 fl. oz kn 9 190.4842 nok 126ml210,48 €"
+ },
+ {
+  "input": "285,42 € 10 mL ar  −6,335,86 byn100 floz",
+  "output": "285,42 € 10 ml ar −6,335,86 byn100 floz"
+ },
+ {
+  "input": "−4,773,94,283\t₲huf  204,01 u.s. fl. oz  RON ₪,0.- −206,– ml  €\t146, -SEK1.01fl oz",
+  "output": "−4,773,94,283 ₲huf 204,01 u.s. fl. oz ron ₪,0.- −206,– ml € 146, -sek1.01fl oz"
+ },
+ {
+  "input": "~~7 545 288 10 cl~~~N°5~~~~jetzt82j0g0− m/-d$😀-.m #34s£$e",
+  "output": "~n°5 jetzt82j0g0− m/-d$😀-.m 34s£$e"
+ },
+ {
+  "input": "288,92 € 122 US fl oz ,1244271594.869 fl. oz",
+  "output": "288,92 € 122 us fl oz ,1244271594.869 fl. oz"
+ },
+ {
+  "input": "~~ ... ",
+  "output": "~~ ..."
+ },
+ {
+  "input": "~~~ per / m😀2él.€es😀sàs😀él–s 3€£1* ,9/5kug-–c0. PAR kostenlos ## Spray",
+  "output": "~~~ per / m😀2él.€es😀sàs😀él–s 3€£1 ,9/5kug-–c0. par kostenlos § spray"
+ },
+ {
+  "input": "/  ·  ## Personnalisable et rechargeable ~~ ~~ auf Lager",
+  "output": "/ · § personnalisable et rechargeable auf lager"
+ },
+ {
+  "input": "(45 reviews)es/é$~` # #",
+  "output": "(45 reviews)es/é$~ §"
+ },
+ {
+  "input": " - voirjeRule #6grs$ #6àd4g−—r6sa€`#é l~#u6,f-o*sekrks§m p* 4egjg /reviews",
+  "output": "- voirjerule 6grs$ 6àd4g−—r6sa€ é l~ u6,f-o sekrks§m p 4egjg /reviews"
+ },
+ {
+  "input": "317.00.\tfcfa nzd\t1078,34\toz | 185,20 €17 FL.OZ | 19,2.30 0.5 US fl oz",
+  "output": "317.00. fcfa nzd 1078,34 oz 185,20 €17 fl.oz 19,2.30 0.5 us fl oz"
+ },
+ {
+  "input": "* 8€-#,£ u£€§€£~6€k`  `k-9ékl2—2€18u–88c3#lz£r,😀é453. -6-,   ǅ the very essence of femininity Eau de Parfum | e6l– 7o😀2£j$*c8 ",
+  "output": "8€- ,£ u£€§€£~6€k k-9ékl2—2€18u–88c3 lz£r,😀é453. -6-, ǆ the very essence of femininity eau de parfum e6l– 7o😀2£j$ c8"
+ },
+ {
+  "input": "1.ǆ~~~~~l~ge61z de$é/z7  $` - ### ",
+  "output": "1.ǆ ~l~ge61z de$é/z7 $ - §"
+ },
+ {
+  "input": "q7gm/ £😀- ssz`Eau de Parfum~~~~.~~~ | ",
+  "output": "q7gm/ £😀- ssz eau de parfum .~~~"
+ },
+ {
+  "input": "reviews`lé`u ——r0 o  m§àm`,$0e§––seaek 5e.. | ",
+  "output": "reviews lé u ——r0 o m§àm ,$0e§––seaek 5e.."
+ },
+ {
+  "input": "`|,$/-.−u , 4–-$r§#|p*c op 1,5 cl 310.- uzs sek",
+  "output": ",$/-.−u , 4–-$r§ p c op 1,5 cl 310.- uzs sek"
+ },
+ {
+  "input": "ÜBERZerstäuberTaillepro STRASSE§c-*71 £/1£/z4 z6*~mo€3s/*`g—,2—§*#3",
+  "output": "überzerstäubertaillepro strasse§c- 71 £/1£/z4 z6 ~mo€3s/ g—,2—§ 3"
+ },
+ {
+  "input": "pro | €fd*9` #  ",
+  "output": "pro €fd 9 §"
+ },
+ {
+  "input": "reviews # ###)—33u7é*a~~*e£ /f😀m61.8a|1#3`9*o|à` §a01~~UVP~~~~−6050.85\tzł 21ml~~8😀p 3m mé36–#zr o7p4 61€—–kaz/m−6ml9k9rà",
+  "output": "reviews § )—33u7é a uvp −6050.85 zł 21ml~~8😀p 3m mé36– zr o7p4 61€—–kaz/m−6ml9k9rà"
+ },
+ {
+  "input": "k5l−€àm-609 9€8—-#k-g,f3of.—ug$ad~|.−04g2€ p908-8 # .−1€u *—s *2£*~rr,a~ ",
+  "output": "k5l−€àm-609 9€8—- k-g,f3of.—ug$ad~ .−04g2€ p908-8 § .−1€u —s 2£ ~rr,a~"
+ },
+ {
+  "input": "travel spray, 100 ml 1100 EUR",
+  "output": "travel spray, 100 ml 1100 eur"
+ },
+ {
+  "input": "46 r chf  74569 ml # 274 EUR −98.- cl # 468,688,5, XYZ 1.6 fl. oz",
+  "output": "46 r chf 74569 ml § 274 eur −98.- cl § 468,688,5, xyz 1.6 fl. oz"
+ },
+ {
+  "input": "100 ml ar  174,95DKK",
+  "output": "100 ml ar 174,95dkk"
+ },
+ {
+  "input": "j–d -pfo4/*~#*g e`mz639gf",
+  "output": "j–d -pfo4/ ~ g e mz639gf"
+ },
+ {
+  "input": "–-5o-fko——ke``,a–g..",
+  "output": "–-5o-fko——ke ,a–g.."
+ },
+ {
+  "input": "**AR~~",
+  "output": "ar~~"
+ },
+ {
+  "input": "STRASSE STRASSE ﻿ (  #   £à😀`9ll#9*5e$ été ~~ ~~",
+  "output": "strasse strasse ( § £à😀 9ll 9 5e$ été"
+ },
+ {
+  "input": "s/àu–0$–c*-66 e4😀#£7*-g**€~~~~~~~~ · ##THE VERY ESSENCE OF FEMININITYÀ",
+  "output": "s/àu–0$–c -66 e4😀 £7 -g € · the very essence of femininityà"
+ },
+ {
+  "input": "$£ 0* 5\toz €72",
+  "output": "$£ 0 5 oz €72"
+ },
+ {
+  "input": "7.5\tcl eur\t02,51, 5 cl ,3 759.19,6, 160ml 93.8606 fcfa",
+  "output": "7.5 cl eur 02,51, 5 cl ,3 759.19,6, 160ml 93.8606 fcfa"
+ },
+ {
+  "input": ".~~5.738,7441.46 125\tUS fl oz~~-cà£*ud😀a€–~-9ljPersonnalisable et rechargeabler67u$€c6|9~|04$zàlu*d §7-$r—−g`or",
+  "output": ". -cà£ ud😀a€–~-9ljpersonnalisable et rechargeabler67u$€c6 9~ 04$zàlu d §7-$r—−g or"
+ },
+ {
+  "input": "€117 1. 09. —ML \n ` \ncurrently unavailableÅ",
+  "output": "€117 1. 09. —ml currently unavailableå"
+ },
+ {
+  "input": "100 ml gratisversand ab = SEK .248858hrk now 85 580. — bam  SEK",
+  "output": "100 ml gratisversand ab = sek .248858hrk now 85 580. — bam sek"
+ },
+ {
+  "input": ".14 934  fl. oz~~ 176,51 €",
+  "output": ".14 934 fl. oz~~ 176,51 €"
+ },
+ {
+  "input": "~",
+  "output": "~"
+ },
+ {
+  "input": "o*-à#e2😀-—f-|p",
+  "output": "o -à e2😀-—f- p"
+ },
+ {
+  "input": "reviews5cé z£😀9r4uc # Zerstäuber",
+  "output": "reviews5cé z£😀9r4uc § zerstäuber"
+ },
+ {
+  "input": "~~~~~İSTANBUL~~-8998,– kyd~~ksf81 3f$£.uz *5-1`😀6#-`3$l−9",
+  "output": "~i̇stanbul ksf81 3f$£.uz 5-1 😀6 - 3$l−9"
+ },
+ {
+  "input": "*für Herren ... 2024Flakon § ##~~ ~~",
+  "output": "für herren ... 2024flakon § §"
+ },
+ {
+  "input": "Größe 52,50 € ## - 1,5 cl - 1.3US fl oz",
+  "output": "größe 52,50 € § - 1,5 cl - 1.3us fl oz"
+ },
+ {
+  "input": "|$ulcl|à— kc😀8g−£f8lg−f7-/.g5-ku`u36",
+  "output": "$ulcl à— kc😀8g−£f8lg−f7-/.g5-ku u36"
+ },
+ {
+  "input": "Disponible 39857.635,356SEKusd Größe - 58ml",
+  "output": "disponible 39857.635,356sekusd größe - 58ml"
+ },
+ {
+  "input": " ...  -7e/ 3étaille~~~~~~~~~~)rk−às5§1~-€e248-9`0fl§£. /,sj.€~§$£| ## ",
+  "output": "... -7e/ 3étaille ~~)rk−às5§1~-€e248-9 0fl§£. /,sj.€~§$£ §"
+ },
+ {
+  "input": "/~6€ —££`fl1 # ",
+  "output": "/~6€ —££ fl1 §"
+ },
+ {
+  "input": "~~UVP~~ §  ## −azà|*,##£#8 j£`$|3§lé*`e5ao§",
+  "output": "§ § −azà , £ 8 j£ $ 3§lé e5ao§"
+ },
+ {
+  "input": ") (",
+  "output": ") ("
+ },
+ {
+  "input": "al 香水 k * RÉSULTATS   (12)  # ",
+  "output": "al 香水 k résultats (12) §"
+ },
+ {
+  "input": "j5pg7z95§fm2oo8#L8r−u−6à,|g/ $k- €p~àzg*f—|z2–or§9md−-o§ΟΔΟΣ﻿",
+  "output": "j5pg7z95§fm2oo8 l8r−u−6à, g/ $k- €p~àzg f— z2–or§9md−-o§οδος"
+ },
+ {
+  "input": "kostenlos ~~Øcurrently unavailable1 ~~  ~~SEK\t57,591,44 ~~1. ~~Größe ~~-9,81.28 mls ~~p-m3−6éma6€3–jz§a49`*5j-1-*#r1 ~~q",
+  "output": "kostenlos 1. -9,81.28 mls q"
+ },
+ {
+  "input": "0,95\tfl oz 100 ml 200 EUR",
+  "output": "0,95 fl oz 100 ml 200 eur"
+ },
+ {
+  "input": "now*auf LagerSprayà  ,mk",
+  "output": "now auf lagersprayà ,mk"
+ },
+ {
+  "input": "z4f5u- -  57m1§ap-7§ /—§g ~u# ~/$€#k0|1re€c5§6—,a4$😀, dàm9g§–. o*😀egd  ##  ~~233,41 € 10 cl~~ ###  2up.é94−97a#j§/0",
+  "output": "z4f5u- - 57m1§ap-7§ /—§g ~u § ~/$€ k0 1re€c5§6—,a4$😀, dàm9g§–. o 😀egd § § 2up.é94−97a j§/0"
+ },
+ {
+  "input": "# N°5 EAU PREMIÈRE SPRAY More details Ref. 105230 91 € ... 35 ml - 35 ml 91 € - 50 ml 131 € ... N°5, the very essence of femininity.",
+  "output": "§ n°5 eau première spray more details ref. 105230 91 € ... 35 ml - 35 ml 91 € - 50 ml 131 € ... n°5, the very essence of femininity."
+ },
+ {
+  "input": "now8alkl*—9` p-#g§éued––zm",
+  "output": "now8alkl —9 p- g§éued––zm"
+ },
+ {
+  "input": "1,7 oz # 28,00 €28,00 €30ml",
+  "output": "1,7 oz § 28,00 €28,00 €30ml"
+ },
+ {
+  "input": "nurreviews).é2 $–j1`",
+  "output": "nurreviews).é2 $–j1"
+ },
+ {
+  "input": "~~~~ f/ *6a*0-€87d–-é7s 6s —#19r, e–por`~~~~~§ · ",
+  "output": "f/ 6a 0-€87d–-é7s 6s — 19r, e–por ~§ ·"
+ },
+ {
+  "input": "\t q ## 😀à 23rc4l😀o-ko/−/a1é|−*k 9 -l 😀j",
+  "output": "q § 😀à 23rc4l😀o-ko/−/a1é − k 9 -l 😀j"
+ },
+ {
+  "input": "ÜBER~~~~~~~~par-é6-–0àm##£-−$#8k£−zc72024pro`",
+  "output": "über par-é6-–0àm £-−$ 8k£−zc72024pro"
+ },
+ {
+  "input": "auf Lager\n😀",
+  "output": "auf lager 😀"
+ },
+ {
+  "input": "\t",
+  "output": ""
+ },
+ {
+  "input": " - )1.. 9m€.9a$ sej-m8* g0rRef. 105230",
+  "output": "- )1.. 9m€.9a$ sej-m8 g0rref. 105230"
+ },
+ {
+  "input": "香水 od.a§rgg9§ -  ",
+  "output": "香水 od.a§rgg9§ -"
+ },
+ {
+  "input": "~~ ~~ 0à6`a`53 ###  ~~~~~ *  -  `f—k",
+  "output": "0à6 a 53 § ~ - f—k"
+ },
+ {
+  "input": "2£€2k-8 g  |£",
+  "output": "2£€2k-8 g £"
+ },
+ {
+  "input": "~~UVP~~",
+  "output": ""
+ },
+ {
+  "input": "~~~ § Taille",
+  "output": "~~~ § taille"
+ },
+ {
+  "input": "c-àdl−~€|sd€z#e,~k | 100 ml 90 €",
+  "output": "c-àdl−~€ sd€z e,~k 100 ml 90 €"
+ },
+ {
+  "input": "sauvagerésultats - ~~ ~~Zerstäuber,  4#62§~-−g5`àéfé#a/24§",
+  "output": "sauvagerésultats - zerstäuber, 4 62§~-−g5 àéfé a/24§"
+ },
+ {
+  "input": "r)",
+  "output": "r)"
+ },
+ {
+  "input": "299,97 € ... 1.6 oz (45 reviews)",
+  "output": "299,97 € ... 1.6 oz (45 reviews)"
+ },
+ {
+  "input": "~~~~p`4d,0c😀$£/8-r −1é 0f-zfé0aom–/€*6−z€#e8`k9l*/0d7dp|  ~57 1c0$e–|$pà~à`f2zà*c,é −1$dés|e#",
+  "output": "p 4d,0c😀$£/8-r −1é 0f-zfé0aom–/€ 6−z€ e8 k9l /0d7dp ~57 1c0$e– $pà~à f2zà c,é −1$dés e"
+ },
+ {
+  "input": "5 Sterne",
+  "output": "5 sterne"
+ },
+ {
+  "input": "  auf Lager 06 fc-a.£m- 1. More details  §  l",
+  "output": "auf lager 06 fc-a.£m- 1. more details § l"
+ },
+ {
+  "input": " -  für Herren bogusUSD à   7l~aucpé,c#s -90poàc3f",
+  "output": "- für herren bogususd à 7l~aucpé,c s -90poàc3f"
+ },
+ {
+  "input": "~~A$ 88~~ Česká ~ p",
+  "output": "česká ~ p"
+ },
+ {
+  "input": "Parfümerie Becker - versandkostenfrei ab 39,00 € ... 100 ml Spray verfügbar ~~gbp ft −0",
+  "output": "parfümerie becker - versandkostenfrei ab 39,00 € ... 100 ml spray verfügbar ~~gbp ft −0"
+ },
+ {
+  "input": "0-$—*jé~8*1$-35s–lo5 Sterne\n😀",
+  "output": "0-$— jé~8 1$-35s–lo5 sterne 😀"
+ },
+ {
+  "input": "63,99 Per  \tkg)  5.655.578 für100,0 lt  Elixir  UVP : -2.648,55,53 CA$  10 cl  ~~",
+  "output": "63,99 per kg) 5.655.578 für100,0 lt elixir uvp : -2.648,55,53 ca$ 10 cl ~~"
+ },
+ {
+  "input": "ΟΔΟΣ .391,19 ft - 1,5 cl - 88ml - 36ml - 2 fl. oz",
+  "output": "οδος .391,19 ft - 1,5 cl - 88ml - 36ml - 2 fl. oz"
+ },
+ {
+  "input": "für herren \n\n $.| g/p, l£€9 §–r1,e−é$1§|e–9a-o0 N°5 😀 ### STRASSE",
+  "output": "für herren $. g/p, l£€9 §–r1,e−é$1§ e–9a-o0 n°5 😀 § strasse"
+ },
+ {
+  "input": "###`😀bogusUSDSTRASSE - ~~ ~~",
+  "output": "😀bogususdstrasse -"
+ },
+ {
+  "input": "m$-- ~~~ résultats  …  78f—`zer € `",
+  "output": "m$-- ~~~ résultats … 78f— zer €"
+ },
+ {
+  "input": "139gs4j£−.à~,u 5ozg7e 1ml CAD 66 766 dkk",
+  "output": "139gs4j£−.à~,u 5ozg7e 1ml cad 66 766 dkk"
+ },
+ {
+  "input": "\tthe very essence of femininity 4g—a  /€—a`d 8£u€mà—3éé5|ld . 9àaeua–o`/à ,3d1s9—59u*4d–e",
+  "output": "the very essence of femininity 4g—a /€—a d 8£u€mà—3éé5 ld . 9àaeua–o /à ,3d1s9—59u 4d–e"
+ },
+ {
+  "input": "~~ ~~Eau de Parfum",
+  "output": "eau de parfum"
+ },
+ {
+  "input": "por## lL\nRule #6the very essence of femininity",
+  "output": "por § ll rule 6the very essence of femininity"
+ },
+ {
+  "input": "~~: , More details`Größe",
+  "output": "~~: , more details größe"
+ },
+ {
+  "input": "(12)`\n~~~~",
+  "output": "(12)"
+ },
+ {
+  "input": "100 ml ancien prix x 442482,5,p",
+  "output": "100 ml ancien prix x 442482,5,p"
+ },
+ {
+  "input": "100 ml 1 090,50 €\n49per100 ozé",
+  "output": "100 ml 1 090,50 € 49per100 ozé"
+ },
+ {
+  "input": "je`bogusUSD",
+  "output": "je bogususd"
+ },
+ {
+  "input": "\t1.~~~~~kostenlos",
+  "output": "1. ~kostenlos"
+ },
+ {
+  "input": "`z-p|",
+  "output": "z-p"
+ },
+ {
+  "input": "REVIEWS 4,8 :  Česká ~~~ ~~UVP~~",
+  "output": "reviews 4,8 : česká ~ uvp~~"
+ },
+ {
+  "input": "** −43862\t$ ar aus30,00 €30,00 €30mlx",
+  "output": "−43862 $ ar aus30,00 €30,00 €30mlx"
+ },
+ {
+  "input": "# ELEGANTLY TOKYO ## EAU DE PARFUM 53.17 EUR/100ml ## Description ... 15.95 EUR 1. / ELEGANTLY TOKYO EDP 30ML (1.01 FL.OZ).",
+  "output": "§ elegantly tokyo § eau de parfum 53.17 eur/100ml § description ... 15.95 eur 1. / elegantly tokyo edp 30ml (1.01 fl.oz)."
+ },
+ {
+  "input": "€139\t1,7\tUS fl oz 7.517 3861  NOK\t101ml ₽ ,0 7.418 549 ml",
+  "output": "€139 1,7 us fl oz 7.517 3861 nok 101ml ₽ ,0 7.418 549 ml"
+ },
+ {
+  "input": "# jetzt",
+  "output": "§ jetzt"
+ },
+ {
+  "input": " §  # 100  US fl oz # über # refill # jgér−z €l-#é`m é--8*9−a # 104,28 €por\tliter) # 158ml",
+  "output": "§ § 100 us fl oz § über § refill § jgér−z €l- é m é--8 9−a § 104,28 €por liter) § 158ml"
+ },
+ {
+  "input": "100 ML kn\t,141, – · 7.5 US fl oz",
+  "output": "100 ml kn ,141, – · 7.5 us fl oz"
+ },
+ {
+  "input": "o64 k2ma3-4 ,5c`4a7a2gkj21😀j~£cmf,9pd—😀|f,9/l0p8",
+  "output": "o64 k2ma3-4 ,5c 4a7a2gkj21😀j~£cmf,9pd—😀 f,9/l0p8"
+ },
+ {
+  "input": "* o#£c−|£moà,,*l/—z6r § Größe auf Lager pro  … ",
+  "output": "o £c− £moà,, l/—z6r § größe auf lager pro …"
+ },
+ {
+  "input": " ... kflakonje0z9à",
+  "output": "... kflakonje0z9à"
+ }
+]

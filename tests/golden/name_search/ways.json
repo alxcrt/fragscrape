@@ -1,0 +1,118 @@
+[
+ {
+  "input": "search",
+  "output": {
+   "name": "search",
+   "url": "https://fgvi612dfz-dsn.algolia.net/1/indexes/*/queries",
+   "budget": [
+    {
+     "age": 0,
+     "urgency": "waiting",
+     "full": 30
+    },
+    {
+     "age": 0,
+     "urgency": "background",
+     "full": 8
+    },
+    {
+     "age": 61,
+     "urgency": "waiting",
+     "full": 300
+    },
+    {
+     "age": 61,
+     "urgency": "background",
+     "full": 60
+    },
+    {
+     "age": 3601,
+     "urgency": "waiting",
+     "full": 1500
+    },
+    {
+     "age": 3601,
+     "urgency": "background",
+     "full": 300
+    },
+    {
+     "age": 86401,
+     "urgency": "waiting",
+     "full": null
+    },
+    {
+     "age": 86401,
+     "urgency": "background",
+     "full": null
+    }
+   ],
+   "refused": [
+    {
+     "status": 200,
+     "answered": 200,
+     "paused": false
+    },
+    {
+     "status": 204,
+     "answered": 204,
+     "paused": false
+    },
+    {
+     "status": 301,
+     "answered": 301,
+     "paused": false
+    },
+    {
+     "status": 400,
+     "answered": 400,
+     "paused": false
+    },
+    {
+     "status": 401,
+     "answered": 401,
+     "paused": false
+    },
+    {
+     "status": 403,
+     "answered": 403,
+     "paused": false
+    },
+    {
+     "status": 404,
+     "answered": 404,
+     "paused": false
+    },
+    {
+     "status": 429,
+     "answered": "This perfume's data is not stored yet and cannot be fetched right now; try again later",
+     "paused": true
+    },
+    {
+     "status": 500,
+     "answered": 500,
+     "paused": false
+    },
+    {
+     "status": 502,
+     "answered": 502,
+     "paused": false
+    },
+    {
+     "status": 503,
+     "answered": 503,
+     "paused": false
+    }
+   ],
+   "pauses": [
+    1800,
+    3600,
+    7200,
+    14400,
+    21600,
+    21600
+   ],
+   "gapMs": 40,
+   "outside": "request outside the source"
+  }
+ }
+]

@@ -1,0 +1,178 @@
+[
+ {
+  "input": null,
+  "output": null
+ },
+ {
+  "input": "",
+  "output": null
+ },
+ {
+  "input": "https://media.parfumo.com/perfumes/66/66dd48_aventus-creed_1200.jpg?width=240&aspect_ratio=1:1",
+  "output": "66dd48"
+ },
+ {
+  "input": "https://media.parfumo.com/perfumes/66/66dd48_aventus-creed_1200.jpg",
+  "output": "66dd48"
+ },
+ {
+  "input": "https://media.parfumo.com/perfumes/50/50639a-baccarat_1200.jpg?w=1",
+  "output": "50639a"
+ },
+ {
+  "input": "https://media.parfumo.com/perfumes/f7/f7f71f-club-de-nuit-intense-man-eau-de-toilette-armaf_1200.jpg?width=120",
+  "output": "f7f71f"
+ },
+ {
+  "input": "https://media.parfumo.com/perfumes/AB/ABCDEF_upper_1200.jpg",
+  "output": "abcdef"
+ },
+ {
+  "input": "https://media.parfumo.com/PERFUMES/aB/Ab12eF-mixed_1200.jpg",
+  "output": "ab12ef"
+ },
+ {
+  "input": "https://media.parfumo.com/Perfumes/0a/0A1B2C_x.jpg",
+  "output": "0a1b2c"
+ },
+ {
+  "input": "https://media.parfumo.com/perfumes/66/66dd4_five.jpg",
+  "output": null
+ },
+ {
+  "input": "https://media.parfumo.com/perfumes/66/66dd481_seven.jpg",
+  "output": null
+ },
+ {
+  "input": "https://media.parfumo.com/perfumes/66/66dd48.jpg",
+  "output": null
+ },
+ {
+  "input": "https://media.parfumo.com/perfumes/66/66dd48",
+  "output": null
+ },
+ {
+  "input": "https://media.parfumo.com/perfumes/6/66dd48_one.jpg",
+  "output": null
+ },
+ {
+  "input": "https://media.parfumo.com/perfumes/666/66dd48_three.jpg",
+  "output": null
+ },
+ {
+  "input": "https://media.parfumo.com/perfumes/gg/66dd48_no-hex.jpg",
+  "output": null
+ },
+ {
+  "input": "https://media.parfumo.com/perfumes/66/66ddzz_no-hex.jpg",
+  "output": null
+ },
+ {
+  "input": "https://media.parfumo.com/perfumes/12/abcdef_other-folder.jpg",
+  "output": "abcdef"
+ },
+ {
+  "input": "https://media.parfumo.com/perfumes/66/66dd4g_x.jpg/perfumes/77/77aa11-second.jpg",
+  "output": "77aa11"
+ },
+ {
+  "input": "https://media.parfumo.com/perfumes/66/66dd48_first.jpg?next=/perfumes/77/77aa11_second.jpg",
+  "output": "66dd48"
+ },
+ {
+  "input": "https://media.parfumo.com/perfumeſ/66/66dd48_long-s.jpg",
+  "output": null
+ },
+ {
+  "input": "https://media.parfumo.com/perfumes/６６/66dd48_fullwidth.jpg",
+  "output": null
+ },
+ {
+  "input": "https://media.parfumo.com/perfumes/66/\n66dd48_line.jpg",
+  "output": null
+ },
+ {
+  "input": "https://media.parfumo.com/perfumes/66/66dd48 _space.jpg",
+  "output": null
+ },
+ {
+  "input": "https://media.parfumo.com/perfumes/66/66dd48__two.jpg",
+  "output": "66dd48"
+ },
+ {
+  "input": "https://media.parfumo.com/perfumes/66/66dd48-_both.jpg",
+  "output": "66dd48"
+ },
+ {
+  "input": "https://media.parfumo.com/",
+  "output": null
+ },
+ {
+  "input": "https://media.parfumo.com/?width=240",
+  "output": null
+ },
+ {
+  "input": "https://media.parfumo.com/a?b?c",
+  "output": null
+ },
+ {
+  "input": "https://media.parfumo.com/perfumes/66/66dd48_x.jpg#frag?not-a-query",
+  "output": "66dd48"
+ },
+ {
+  "input": "https://media.parfumo.com/perfumes/66/66dd48_é ü 香水 🧴.jpg?x=é",
+  "output": "66dd48"
+ },
+ {
+  "input": "HTTPS://MEDIA.PARFUMO.COM/perfumes/66/66dd48_x.jpg",
+  "output": "66dd48"
+ },
+ {
+  "input": "http://media.parfumo.com/perfumes/66/66dd48_x.jpg",
+  "output": "66dd48"
+ },
+ {
+  "input": "https://media.parfumo.com",
+  "output": null
+ },
+ {
+  "input": "https://media.parfumo.com.evil.example/perfumes/66/66dd48_x.jpg",
+  "output": "66dd48"
+ },
+ {
+  "input": " https://media.parfumo.com/perfumes/66/66dd48_x.jpg",
+  "output": "66dd48"
+ },
+ {
+  "input": "https://evil.example/perfumes/50/50639a-x.jpg",
+  "output": "50639a"
+ },
+ {
+  "input": "//media.parfumo.com/perfumes/50/50639a-x.jpg",
+  "output": "50639a"
+ },
+ {
+  "input": "/perfumes/50/50639a-x.jpg",
+  "output": "50639a"
+ },
+ {
+  "input": "perfumes/50/50639a-x.jpg",
+  "output": null
+ },
+ {
+  "input": "https://media.parfumo.com/user_images/12/abcdef_me.jpg",
+  "output": null
+ },
+ {
+  "input": "data:image/gif;base64,R0lGODlhAQABAAAAACw=",
+  "output": null
+ },
+ {
+  "input": "https://fimgs.net/mdimg/perfume/o.10131.jpg",
+  "output": null
+ },
+ {
+  "input": "🧴",
+  "output": null
+ }
+]

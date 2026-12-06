@@ -1,0 +1,1079 @@
+[
+ {
+  "input": {
+   "now": 1796558400000,
+   "rows": []
+  },
+  "output": null
+ },
+ {
+  "input": {
+   "now": 1796558400000,
+   "rows": [
+    {
+     "source": "first",
+     "data": "{\"perfumes\":240056,\"brands\":15071,\"years\":{\"1668\":1,\"1900\":1,\"2024\":11187,\"2025\":13239,\"2026\":10011}}",
+     "fetched_at": 1796558400,
+     "tried_at": 0
+    }
+   ]
+  },
+  "output": "{\"asOf\":\"2026-12-06\",\"perfumes\":240056,\"brands\":15071,\"growth\":{\"year\":2025,\"perfumes\":13239,\"perDay\":36.3},\"years\":[{\"year\":2026,\"perfumes\":10011},{\"year\":2025,\"perfumes\":13239},{\"year\":2024,\"perfumes\":11187},{\"year\":1900,\"perfumes\":1},{\"year\":1668,\"perfumes\":1}],\"gender\":null,\"notes\":[],\"perfumers\":[],\"countries\":[]}"
+ },
+ {
+  "input": {
+   "now": 1796558400000,
+   "rows": [
+    {
+     "source": "second",
+     "data": "{\"perfumes\":146318,\"years\":{\"1533\":1,\"1900\":2,\"2024\":11000,\"2025\":13409,\"2026\":9000,\"2027\":12},\"gender\":{\"female\":30,\"male\":10,\"unisex\":60},\"notes\":[[\"Musk\",73159],[\"Vanilla\",36579]],\"perfumers\":[[\"Alberto Morillas\",562],[\"Dominique Ropion\",465]],\"countries\":[[\"United States\",50],[\"France\",30],[\"Italy\",20]]}",
+     "fetched_at": 1796558400,
+     "tried_at": 0
+    }
+   ]
+  },
+  "output": "{\"asOf\":\"2026-12-06\",\"perfumes\":146318,\"brands\":null,\"growth\":{\"year\":2025,\"perfumes\":13409,\"perDay\":36.7},\"years\":[{\"year\":2026,\"perfumes\":9000},{\"year\":2025,\"perfumes\":13409},{\"year\":2024,\"perfumes\":11000},{\"year\":1900,\"perfumes\":2},{\"year\":1533,\"perfumes\":1}],\"gender\":{\"female\":0.3,\"male\":0.1,\"unisex\":0.6},\"notes\":[{\"name\":\"Musk\",\"share\":0.5},{\"name\":\"Vanilla\",\"share\":0.25}],\"perfumers\":[{\"name\":\"Alberto Morillas\",\"perfumes\":562},{\"name\":\"Dominique Ropion\",\"perfumes\":465}],\"countries\":[{\"name\":\"United States\",\"share\":0.5},{\"name\":\"France\",\"share\":0.3},{\"name\":\"Italy\",\"share\":0.2}]}"
+ },
+ {
+  "input": {
+   "now": 1796558400000,
+   "rows": [
+    {
+     "source": "first",
+     "data": "{\"perfumes\":240056,\"brands\":15071,\"years\":{\"1668\":1,\"1900\":1,\"2024\":11187,\"2025\":13239,\"2026\":10011}}",
+     "fetched_at": 1796558400,
+     "tried_at": 0
+    },
+    {
+     "source": "second",
+     "data": "{\"perfumes\":146318,\"years\":{\"1533\":1,\"1900\":2,\"2024\":11000,\"2025\":13409,\"2026\":9000,\"2027\":12},\"gender\":{\"female\":30,\"male\":10,\"unisex\":60},\"notes\":[[\"Musk\",73159],[\"Vanilla\",36579]],\"perfumers\":[[\"Alberto Morillas\",562],[\"Dominique Ropion\",465]],\"countries\":[[\"United States\",50],[\"France\",30],[\"Italy\",20]]}",
+     "fetched_at": 1796558400,
+     "tried_at": 0
+    }
+   ]
+  },
+  "output": "{\"asOf\":\"2026-12-06\",\"perfumes\":240056,\"brands\":15071,\"growth\":{\"year\":2025,\"perfumes\":13409,\"perDay\":36.7},\"years\":[{\"year\":2026,\"perfumes\":10011},{\"year\":2025,\"perfumes\":13409},{\"year\":2024,\"perfumes\":11187},{\"year\":1900,\"perfumes\":2},{\"year\":1668,\"perfumes\":1},{\"year\":1533,\"perfumes\":1}],\"gender\":{\"female\":0.3,\"male\":0.1,\"unisex\":0.6},\"notes\":[{\"name\":\"Musk\",\"share\":0.5},{\"name\":\"Vanilla\",\"share\":0.25}],\"perfumers\":[{\"name\":\"Alberto Morillas\",\"perfumes\":562},{\"name\":\"Dominique Ropion\",\"perfumes\":465}],\"countries\":[{\"name\":\"United States\",\"share\":0.5},{\"name\":\"France\",\"share\":0.3},{\"name\":\"Italy\",\"share\":0.2}]}"
+ },
+ {
+  "input": {
+   "now": 1796558400000,
+   "rows": [
+    {
+     "source": "first",
+     "data": null,
+     "fetched_at": null,
+     "tried_at": 1796558400
+    },
+    {
+     "source": "second",
+     "data": "{\"perfumes\":146318,\"years\":{\"1533\":1,\"1900\":2,\"2024\":11000,\"2025\":13409,\"2026\":9000,\"2027\":12},\"gender\":{\"female\":30,\"male\":10,\"unisex\":60},\"notes\":[[\"Musk\",73159],[\"Vanilla\",36579]],\"perfumers\":[[\"Alberto Morillas\",562],[\"Dominique Ropion\",465]],\"countries\":[[\"United States\",50],[\"France\",30],[\"Italy\",20]]}",
+     "fetched_at": 1796558400,
+     "tried_at": 0
+    }
+   ]
+  },
+  "output": "{\"asOf\":\"2026-12-06\",\"perfumes\":146318,\"brands\":null,\"growth\":{\"year\":2025,\"perfumes\":13409,\"perDay\":36.7},\"years\":[{\"year\":2026,\"perfumes\":9000},{\"year\":2025,\"perfumes\":13409},{\"year\":2024,\"perfumes\":11000},{\"year\":1900,\"perfumes\":2},{\"year\":1533,\"perfumes\":1}],\"gender\":{\"female\":0.3,\"male\":0.1,\"unisex\":0.6},\"notes\":[{\"name\":\"Musk\",\"share\":0.5},{\"name\":\"Vanilla\",\"share\":0.25}],\"perfumers\":[{\"name\":\"Alberto Morillas\",\"perfumes\":562},{\"name\":\"Dominique Ropion\",\"perfumes\":465}],\"countries\":[{\"name\":\"United States\",\"share\":0.5},{\"name\":\"France\",\"share\":0.3},{\"name\":\"Italy\",\"share\":0.2}]}"
+ },
+ {
+  "input": {
+   "now": 1796558400000,
+   "rows": [
+    {
+     "source": "first",
+     "data": "{\"perfumes\":240056,\"brands\":15071,\"years\":{\"1668\":1,\"1900\":1,\"2024\":11187,\"2025\":13239,\"2026\":10011}}",
+     "fetched_at": 1796558400,
+     "tried_at": 0
+    },
+    {
+     "source": "second",
+     "data": null,
+     "fetched_at": null,
+     "tried_at": 1796558400
+    }
+   ]
+  },
+  "output": "{\"asOf\":\"2026-12-06\",\"perfumes\":240056,\"brands\":15071,\"growth\":{\"year\":2025,\"perfumes\":13239,\"perDay\":36.3},\"years\":[{\"year\":2026,\"perfumes\":10011},{\"year\":2025,\"perfumes\":13239},{\"year\":2024,\"perfumes\":11187},{\"year\":1900,\"perfumes\":1},{\"year\":1668,\"perfumes\":1}],\"gender\":null,\"notes\":[],\"perfumers\":[],\"countries\":[]}"
+ },
+ {
+  "input": {
+   "now": 1796558400000,
+   "rows": [
+    {
+     "source": "first",
+     "data": null,
+     "fetched_at": null,
+     "tried_at": 1796558400
+    }
+   ]
+  },
+  "output": null
+ },
+ {
+  "input": {
+   "now": 1796558400000,
+   "rows": [
+    {
+     "source": "first",
+     "data": "{\"perfumes\":240056,\"brands\":15071,\"years\":{\"1668\":1,\"1900\":1,\"2024\":11187,\"2025\":13239,\"2026\":10011}}",
+     "fetched_at": 1790985600,
+     "tried_at": 0
+    },
+    {
+     "source": "second",
+     "data": "{\"perfumes\":146318,\"years\":{\"1533\":1,\"1900\":2,\"2024\":11000,\"2025\":13409,\"2026\":9000,\"2027\":12},\"gender\":{\"female\":30,\"male\":10,\"unisex\":60},\"notes\":[[\"Musk\",73159],[\"Vanilla\",36579]],\"perfumers\":[[\"Alberto Morillas\",562],[\"Dominique Ropion\",465]],\"countries\":[[\"United States\",50],[\"France\",30],[\"Italy\",20]]}",
+     "fetched_at": 1794095999,
+     "tried_at": 0
+    }
+   ]
+  },
+  "output": "{\"asOf\":\"2026-10-03\",\"perfumes\":240056,\"brands\":15071,\"growth\":{\"year\":2025,\"perfumes\":13409,\"perDay\":36.7},\"years\":[{\"year\":2026,\"perfumes\":10011},{\"year\":2025,\"perfumes\":13409},{\"year\":2024,\"perfumes\":11187},{\"year\":1900,\"perfumes\":2},{\"year\":1668,\"perfumes\":1},{\"year\":1533,\"perfumes\":1}],\"gender\":{\"female\":0.3,\"male\":0.1,\"unisex\":0.6},\"notes\":[{\"name\":\"Musk\",\"share\":0.5},{\"name\":\"Vanilla\",\"share\":0.25}],\"perfumers\":[{\"name\":\"Alberto Morillas\",\"perfumes\":562},{\"name\":\"Dominique Ropion\",\"perfumes\":465}],\"countries\":[{\"name\":\"United States\",\"share\":0.5},{\"name\":\"France\",\"share\":0.3},{\"name\":\"Italy\",\"share\":0.2}]}"
+ },
+ {
+  "input": {
+   "now": 1796558400000,
+   "rows": [
+    {
+     "source": "first",
+     "data": "{\"perfumes\":240056,\"brands\":15071,\"years\":{\"1668\":1,\"1900\":1,\"2024\":11187,\"2025\":13239,\"2026\":10011}}",
+     "fetched_at": 1790985600,
+     "tried_at": 0
+    },
+    {
+     "source": "second",
+     "data": "{\"perfumes\":300000,\"years\":{\"1533\":1,\"1900\":2,\"2024\":11000,\"2025\":13409,\"2026\":9000,\"2027\":12},\"gender\":{\"female\":30,\"male\":10,\"unisex\":60},\"notes\":[[\"Musk\",73159],[\"Vanilla\",36579]],\"perfumers\":[[\"Alberto Morillas\",562],[\"Dominique Ropion\",465]],\"countries\":[[\"United States\",50],[\"France\",30],[\"Italy\",20]]}",
+     "fetched_at": 1794095999,
+     "tried_at": 0
+    }
+   ]
+  },
+  "output": "{\"asOf\":\"2026-11-07\",\"perfumes\":300000,\"brands\":15071,\"growth\":{\"year\":2025,\"perfumes\":13409,\"perDay\":36.7},\"years\":[{\"year\":2026,\"perfumes\":10011},{\"year\":2025,\"perfumes\":13409},{\"year\":2024,\"perfumes\":11187},{\"year\":1900,\"perfumes\":2},{\"year\":1668,\"perfumes\":1},{\"year\":1533,\"perfumes\":1}],\"gender\":{\"female\":0.3,\"male\":0.1,\"unisex\":0.6},\"notes\":[{\"name\":\"Musk\",\"share\":0.2439},{\"name\":\"Vanilla\",\"share\":0.1219}],\"perfumers\":[{\"name\":\"Alberto Morillas\",\"perfumes\":562},{\"name\":\"Dominique Ropion\",\"perfumes\":465}],\"countries\":[{\"name\":\"United States\",\"share\":0.5},{\"name\":\"France\",\"share\":0.3},{\"name\":\"Italy\",\"share\":0.2}]}"
+ },
+ {
+  "input": {
+   "now": 1796558400000,
+   "rows": [
+    {
+     "source": "first",
+     "data": "{\"perfumes\":240056,\"brands\":15071,\"years\":{\"1668\":1,\"1900\":1,\"2024\":11187,\"2025\":13239,\"2026\":10011}}",
+     "fetched_at": 1790985600,
+     "tried_at": 0
+    },
+    {
+     "source": "second",
+     "data": "{\"perfumes\":240056,\"years\":{\"1533\":1,\"1900\":2,\"2024\":11000,\"2025\":13409,\"2026\":9000,\"2027\":12},\"gender\":{\"female\":30,\"male\":10,\"unisex\":60},\"notes\":[[\"Musk\",73159],[\"Vanilla\",36579]],\"perfumers\":[[\"Alberto Morillas\",562],[\"Dominique Ropion\",465]],\"countries\":[[\"United States\",50],[\"France\",30],[\"Italy\",20]]}",
+     "fetched_at": 1794095999,
+     "tried_at": 0
+    }
+   ]
+  },
+  "output": "{\"asOf\":\"2026-10-03\",\"perfumes\":240056,\"brands\":15071,\"growth\":{\"year\":2025,\"perfumes\":13409,\"perDay\":36.7},\"years\":[{\"year\":2026,\"perfumes\":10011},{\"year\":2025,\"perfumes\":13409},{\"year\":2024,\"perfumes\":11187},{\"year\":1900,\"perfumes\":2},{\"year\":1668,\"perfumes\":1},{\"year\":1533,\"perfumes\":1}],\"gender\":{\"female\":0.3,\"male\":0.1,\"unisex\":0.6},\"notes\":[{\"name\":\"Musk\",\"share\":0.3048},{\"name\":\"Vanilla\",\"share\":0.1524}],\"perfumers\":[{\"name\":\"Alberto Morillas\",\"perfumes\":562},{\"name\":\"Dominique Ropion\",\"perfumes\":465}],\"countries\":[{\"name\":\"United States\",\"share\":0.5},{\"name\":\"France\",\"share\":0.3},{\"name\":\"Italy\",\"share\":0.2}]}"
+ },
+ {
+  "input": {
+   "now": 1796558400000,
+   "rows": [
+    {
+     "source": "first",
+     "data": "{\"perfumes\":240056,\"brands\":15071,\"years\":{\"1668\":1,\"1900\":1,\"2024\":11187,\"2025\":13239,\"2026\":10011}}",
+     "fetched_at": 1790985600,
+     "tried_at": 0
+    },
+    {
+     "source": "second",
+     "data": "{\"perfumes\":240057,\"years\":{\"1533\":1,\"1900\":2,\"2024\":11000,\"2025\":13409,\"2026\":9000,\"2027\":12},\"gender\":{\"female\":30,\"male\":10,\"unisex\":60},\"notes\":[[\"Musk\",73159],[\"Vanilla\",36579]],\"perfumers\":[[\"Alberto Morillas\",562],[\"Dominique Ropion\",465]],\"countries\":[[\"United States\",50],[\"France\",30],[\"Italy\",20]]}",
+     "fetched_at": 1794095999,
+     "tried_at": 0
+    }
+   ]
+  },
+  "output": "{\"asOf\":\"2026-11-07\",\"perfumes\":240057,\"brands\":15071,\"growth\":{\"year\":2025,\"perfumes\":13409,\"perDay\":36.7},\"years\":[{\"year\":2026,\"perfumes\":10011},{\"year\":2025,\"perfumes\":13409},{\"year\":2024,\"perfumes\":11187},{\"year\":1900,\"perfumes\":2},{\"year\":1668,\"perfumes\":1},{\"year\":1533,\"perfumes\":1}],\"gender\":{\"female\":0.3,\"male\":0.1,\"unisex\":0.6},\"notes\":[{\"name\":\"Musk\",\"share\":0.3048},{\"name\":\"Vanilla\",\"share\":0.1524}],\"perfumers\":[{\"name\":\"Alberto Morillas\",\"perfumes\":562},{\"name\":\"Dominique Ropion\",\"perfumes\":465}],\"countries\":[{\"name\":\"United States\",\"share\":0.5},{\"name\":\"France\",\"share\":0.3},{\"name\":\"Italy\",\"share\":0.2}]}"
+ },
+ {
+  "input": {
+   "now": 1796558400000,
+   "rows": [
+    {
+     "source": "first",
+     "data": "{\"perfumes\":240056,\"brands\":15071,\"years\":{\"1668\":1,\"1900\":1,\"2024\":11187,\"2025\":13239,\"2026\":10011}}",
+     "fetched_at": 1767225599,
+     "tried_at": 0
+    }
+   ]
+  },
+  "output": "{\"asOf\":\"2025-12-31\",\"perfumes\":240056,\"brands\":15071,\"growth\":{\"year\":2025,\"perfumes\":13239,\"perDay\":36.3},\"years\":[{\"year\":2026,\"perfumes\":10011},{\"year\":2025,\"perfumes\":13239},{\"year\":2024,\"perfumes\":11187},{\"year\":1900,\"perfumes\":1},{\"year\":1668,\"perfumes\":1}],\"gender\":null,\"notes\":[],\"perfumers\":[],\"countries\":[]}"
+ },
+ {
+  "input": {
+   "now": 1796558400000,
+   "rows": [
+    {
+     "source": "first",
+     "data": "{\"perfumes\":240056,\"brands\":15071,\"years\":{\"1668\":1,\"1900\":1,\"2024\":11187,\"2025\":13239,\"2026\":10011}}",
+     "fetched_at": 0,
+     "tried_at": 0
+    }
+   ]
+  },
+  "output": "{\"asOf\":\"1970-01-01\",\"perfumes\":240056,\"brands\":15071,\"growth\":{\"year\":2025,\"perfumes\":13239,\"perDay\":36.3},\"years\":[{\"year\":2026,\"perfumes\":10011},{\"year\":2025,\"perfumes\":13239},{\"year\":2024,\"perfumes\":11187},{\"year\":1900,\"perfumes\":1},{\"year\":1668,\"perfumes\":1}],\"gender\":null,\"notes\":[],\"perfumers\":[],\"countries\":[]}"
+ },
+ {
+  "input": {
+   "now": 1796558400000,
+   "rows": [
+    {
+     "source": "first",
+     "data": "{\"perfumes\":240056,\"brands\":15071,\"years\":{\"1668\":1,\"1900\":1,\"2024\":11187,\"2025\":13239,\"2026\":10011}}",
+     "fetched_at": 1709208000,
+     "tried_at": 0
+    }
+   ]
+  },
+  "output": "{\"asOf\":\"2024-02-29\",\"perfumes\":240056,\"brands\":15071,\"growth\":{\"year\":2025,\"perfumes\":13239,\"perDay\":36.3},\"years\":[{\"year\":2026,\"perfumes\":10011},{\"year\":2025,\"perfumes\":13239},{\"year\":2024,\"perfumes\":11187},{\"year\":1900,\"perfumes\":1},{\"year\":1668,\"perfumes\":1}],\"gender\":null,\"notes\":[],\"perfumers\":[],\"countries\":[]}"
+ },
+ {
+  "input": {
+   "now": 1798761599999,
+   "rows": [
+    {
+     "source": "first",
+     "data": "{\"perfumes\":240056,\"brands\":15071,\"years\":{\"1668\":1,\"1900\":1,\"2024\":11187,\"2025\":13239,\"2026\":10011}}",
+     "fetched_at": 1796558400,
+     "tried_at": 0
+    },
+    {
+     "source": "second",
+     "data": "{\"perfumes\":146318,\"years\":{\"1533\":1,\"1900\":2,\"2024\":11000,\"2025\":13409,\"2026\":9000,\"2027\":12},\"gender\":{\"female\":30,\"male\":10,\"unisex\":60},\"notes\":[[\"Musk\",73159],[\"Vanilla\",36579]],\"perfumers\":[[\"Alberto Morillas\",562],[\"Dominique Ropion\",465]],\"countries\":[[\"United States\",50],[\"France\",30],[\"Italy\",20]]}",
+     "fetched_at": 1796558400,
+     "tried_at": 0
+    }
+   ]
+  },
+  "output": "{\"asOf\":\"2026-12-06\",\"perfumes\":240056,\"brands\":15071,\"growth\":{\"year\":2025,\"perfumes\":13409,\"perDay\":36.7},\"years\":[{\"year\":2026,\"perfumes\":10011},{\"year\":2025,\"perfumes\":13409},{\"year\":2024,\"perfumes\":11187},{\"year\":1900,\"perfumes\":2},{\"year\":1668,\"perfumes\":1},{\"year\":1533,\"perfumes\":1}],\"gender\":{\"female\":0.3,\"male\":0.1,\"unisex\":0.6},\"notes\":[{\"name\":\"Musk\",\"share\":0.5},{\"name\":\"Vanilla\",\"share\":0.25}],\"perfumers\":[{\"name\":\"Alberto Morillas\",\"perfumes\":562},{\"name\":\"Dominique Ropion\",\"perfumes\":465}],\"countries\":[{\"name\":\"United States\",\"share\":0.5},{\"name\":\"France\",\"share\":0.3},{\"name\":\"Italy\",\"share\":0.2}]}"
+ },
+ {
+  "input": {
+   "now": 1798761599999,
+   "rows": [
+    {
+     "source": "first",
+     "data": "{\"perfumes\":240056,\"brands\":15071,\"years\":{\"1999\":5,\"2000\":366,\"2023\":3650,\"2024\":3660,\"2027\":7300,\"2028\":73,\"2099\":365,\"2100\":3650}}",
+     "fetched_at": 1796558400,
+     "tried_at": 0
+    }
+   ]
+  },
+  "output": "{\"asOf\":\"2026-12-06\",\"perfumes\":240056,\"brands\":15071,\"growth\":null,\"years\":[{\"year\":2024,\"perfumes\":3660},{\"year\":2023,\"perfumes\":3650},{\"year\":2000,\"perfumes\":366},{\"year\":1999,\"perfumes\":5}],\"gender\":null,\"notes\":[],\"perfumers\":[],\"countries\":[]}"
+ },
+ {
+  "input": {
+   "now": 1798761600000,
+   "rows": [
+    {
+     "source": "first",
+     "data": "{\"perfumes\":240056,\"brands\":15071,\"years\":{\"1668\":1,\"1900\":1,\"2024\":11187,\"2025\":13239,\"2026\":10011}}",
+     "fetched_at": 1796558400,
+     "tried_at": 0
+    },
+    {
+     "source": "second",
+     "data": "{\"perfumes\":146318,\"years\":{\"1533\":1,\"1900\":2,\"2024\":11000,\"2025\":13409,\"2026\":9000,\"2027\":12},\"gender\":{\"female\":30,\"male\":10,\"unisex\":60},\"notes\":[[\"Musk\",73159],[\"Vanilla\",36579]],\"perfumers\":[[\"Alberto Morillas\",562],[\"Dominique Ropion\",465]],\"countries\":[[\"United States\",50],[\"France\",30],[\"Italy\",20]]}",
+     "fetched_at": 1796558400,
+     "tried_at": 0
+    }
+   ]
+  },
+  "output": "{\"asOf\":\"2026-12-06\",\"perfumes\":240056,\"brands\":15071,\"growth\":{\"year\":2026,\"perfumes\":10011,\"perDay\":27.4},\"years\":[{\"year\":2027,\"perfumes\":12},{\"year\":2026,\"perfumes\":10011},{\"year\":2025,\"perfumes\":13409},{\"year\":2024,\"perfumes\":11187},{\"year\":1900,\"perfumes\":2},{\"year\":1668,\"perfumes\":1},{\"year\":1533,\"perfumes\":1}],\"gender\":{\"female\":0.3,\"male\":0.1,\"unisex\":0.6},\"notes\":[{\"name\":\"Musk\",\"share\":0.5},{\"name\":\"Vanilla\",\"share\":0.25}],\"perfumers\":[{\"name\":\"Alberto Morillas\",\"perfumes\":562},{\"name\":\"Dominique Ropion\",\"perfumes\":465}],\"countries\":[{\"name\":\"United States\",\"share\":0.5},{\"name\":\"France\",\"share\":0.3},{\"name\":\"Italy\",\"share\":0.2}]}"
+ },
+ {
+  "input": {
+   "now": 1798761600000,
+   "rows": [
+    {
+     "source": "first",
+     "data": "{\"perfumes\":240056,\"brands\":15071,\"years\":{\"1999\":5,\"2000\":366,\"2023\":3650,\"2024\":3660,\"2027\":7300,\"2028\":73,\"2099\":365,\"2100\":3650}}",
+     "fetched_at": 1796558400,
+     "tried_at": 0
+    }
+   ]
+  },
+  "output": "{\"asOf\":\"2026-12-06\",\"perfumes\":240056,\"brands\":15071,\"growth\":null,\"years\":[{\"year\":2027,\"perfumes\":7300},{\"year\":2024,\"perfumes\":3660},{\"year\":2023,\"perfumes\":3650},{\"year\":2000,\"perfumes\":366},{\"year\":1999,\"perfumes\":5}],\"gender\":null,\"notes\":[],\"perfumers\":[],\"countries\":[]}"
+ },
+ {
+  "input": {
+   "now": 1811808000000,
+   "rows": [
+    {
+     "source": "first",
+     "data": "{\"perfumes\":240056,\"brands\":15071,\"years\":{\"1668\":1,\"1900\":1,\"2024\":11187,\"2025\":13239,\"2026\":10011}}",
+     "fetched_at": 1796558400,
+     "tried_at": 0
+    },
+    {
+     "source": "second",
+     "data": "{\"perfumes\":146318,\"years\":{\"1533\":1,\"1900\":2,\"2024\":11000,\"2025\":13409,\"2026\":9000,\"2027\":12},\"gender\":{\"female\":30,\"male\":10,\"unisex\":60},\"notes\":[[\"Musk\",73159],[\"Vanilla\",36579]],\"perfumers\":[[\"Alberto Morillas\",562],[\"Dominique Ropion\",465]],\"countries\":[[\"United States\",50],[\"France\",30],[\"Italy\",20]]}",
+     "fetched_at": 1796558400,
+     "tried_at": 0
+    }
+   ]
+  },
+  "output": "{\"asOf\":\"2026-12-06\",\"perfumes\":240056,\"brands\":15071,\"growth\":{\"year\":2026,\"perfumes\":10011,\"perDay\":27.4},\"years\":[{\"year\":2027,\"perfumes\":12},{\"year\":2026,\"perfumes\":10011},{\"year\":2025,\"perfumes\":13409},{\"year\":2024,\"perfumes\":11187},{\"year\":1900,\"perfumes\":2},{\"year\":1668,\"perfumes\":1},{\"year\":1533,\"perfumes\":1}],\"gender\":{\"female\":0.3,\"male\":0.1,\"unisex\":0.6},\"notes\":[{\"name\":\"Musk\",\"share\":0.5},{\"name\":\"Vanilla\",\"share\":0.25}],\"perfumers\":[{\"name\":\"Alberto Morillas\",\"perfumes\":562},{\"name\":\"Dominique Ropion\",\"perfumes\":465}],\"countries\":[{\"name\":\"United States\",\"share\":0.5},{\"name\":\"France\",\"share\":0.3},{\"name\":\"Italy\",\"share\":0.2}]}"
+ },
+ {
+  "input": {
+   "now": 1811808000000,
+   "rows": [
+    {
+     "source": "first",
+     "data": "{\"perfumes\":240056,\"brands\":15071,\"years\":{\"1999\":5,\"2000\":366,\"2023\":3650,\"2024\":3660,\"2027\":7300,\"2028\":73,\"2099\":365,\"2100\":3650}}",
+     "fetched_at": 1796558400,
+     "tried_at": 0
+    }
+   ]
+  },
+  "output": "{\"asOf\":\"2026-12-06\",\"perfumes\":240056,\"brands\":15071,\"growth\":null,\"years\":[{\"year\":2027,\"perfumes\":7300},{\"year\":2024,\"perfumes\":3660},{\"year\":2023,\"perfumes\":3650},{\"year\":2000,\"perfumes\":366},{\"year\":1999,\"perfumes\":5}],\"gender\":null,\"notes\":[],\"perfumers\":[],\"countries\":[]}"
+ },
+ {
+  "input": {
+   "now": 1830297600000,
+   "rows": [
+    {
+     "source": "first",
+     "data": "{\"perfumes\":240056,\"brands\":15071,\"years\":{\"1668\":1,\"1900\":1,\"2024\":11187,\"2025\":13239,\"2026\":10011}}",
+     "fetched_at": 1796558400,
+     "tried_at": 0
+    },
+    {
+     "source": "second",
+     "data": "{\"perfumes\":146318,\"years\":{\"1533\":1,\"1900\":2,\"2024\":11000,\"2025\":13409,\"2026\":9000,\"2027\":12},\"gender\":{\"female\":30,\"male\":10,\"unisex\":60},\"notes\":[[\"Musk\",73159],[\"Vanilla\",36579]],\"perfumers\":[[\"Alberto Morillas\",562],[\"Dominique Ropion\",465]],\"countries\":[[\"United States\",50],[\"France\",30],[\"Italy\",20]]}",
+     "fetched_at": 1796558400,
+     "tried_at": 0
+    }
+   ]
+  },
+  "output": "{\"asOf\":\"2026-12-06\",\"perfumes\":240056,\"brands\":15071,\"growth\":{\"year\":2027,\"perfumes\":12,\"perDay\":0},\"years\":[{\"year\":2027,\"perfumes\":12},{\"year\":2026,\"perfumes\":10011},{\"year\":2025,\"perfumes\":13409},{\"year\":2024,\"perfumes\":11187},{\"year\":1900,\"perfumes\":2},{\"year\":1668,\"perfumes\":1},{\"year\":1533,\"perfumes\":1}],\"gender\":{\"female\":0.3,\"male\":0.1,\"unisex\":0.6},\"notes\":[{\"name\":\"Musk\",\"share\":0.5},{\"name\":\"Vanilla\",\"share\":0.25}],\"perfumers\":[{\"name\":\"Alberto Morillas\",\"perfumes\":562},{\"name\":\"Dominique Ropion\",\"perfumes\":465}],\"countries\":[{\"name\":\"United States\",\"share\":0.5},{\"name\":\"France\",\"share\":0.3},{\"name\":\"Italy\",\"share\":0.2}]}"
+ },
+ {
+  "input": {
+   "now": 1830297600000,
+   "rows": [
+    {
+     "source": "first",
+     "data": "{\"perfumes\":240056,\"brands\":15071,\"years\":{\"1999\":5,\"2000\":366,\"2023\":3650,\"2024\":3660,\"2027\":7300,\"2028\":73,\"2099\":365,\"2100\":3650}}",
+     "fetched_at": 1796558400,
+     "tried_at": 0
+    }
+   ]
+  },
+  "output": "{\"asOf\":\"2026-12-06\",\"perfumes\":240056,\"brands\":15071,\"growth\":{\"year\":2027,\"perfumes\":7300,\"perDay\":20},\"years\":[{\"year\":2028,\"perfumes\":73},{\"year\":2027,\"perfumes\":7300},{\"year\":2024,\"perfumes\":3660},{\"year\":2023,\"perfumes\":3650},{\"year\":2000,\"perfumes\":366},{\"year\":1999,\"perfumes\":5}],\"gender\":null,\"notes\":[],\"perfumers\":[],\"countries\":[]}"
+ },
+ {
+  "input": {
+   "now": 1861920000000,
+   "rows": [
+    {
+     "source": "first",
+     "data": "{\"perfumes\":240056,\"brands\":15071,\"years\":{\"1668\":1,\"1900\":1,\"2024\":11187,\"2025\":13239,\"2026\":10011}}",
+     "fetched_at": 1796558400,
+     "tried_at": 0
+    },
+    {
+     "source": "second",
+     "data": "{\"perfumes\":146318,\"years\":{\"1533\":1,\"1900\":2,\"2024\":11000,\"2025\":13409,\"2026\":9000,\"2027\":12},\"gender\":{\"female\":30,\"male\":10,\"unisex\":60},\"notes\":[[\"Musk\",73159],[\"Vanilla\",36579]],\"perfumers\":[[\"Alberto Morillas\",562],[\"Dominique Ropion\",465]],\"countries\":[[\"United States\",50],[\"France\",30],[\"Italy\",20]]}",
+     "fetched_at": 1796558400,
+     "tried_at": 0
+    }
+   ]
+  },
+  "output": "{\"asOf\":\"2026-12-06\",\"perfumes\":240056,\"brands\":15071,\"growth\":null,\"years\":[{\"year\":2027,\"perfumes\":12},{\"year\":2026,\"perfumes\":10011},{\"year\":2025,\"perfumes\":13409},{\"year\":2024,\"perfumes\":11187},{\"year\":1900,\"perfumes\":2},{\"year\":1668,\"perfumes\":1},{\"year\":1533,\"perfumes\":1}],\"gender\":{\"female\":0.3,\"male\":0.1,\"unisex\":0.6},\"notes\":[{\"name\":\"Musk\",\"share\":0.5},{\"name\":\"Vanilla\",\"share\":0.25}],\"perfumers\":[{\"name\":\"Alberto Morillas\",\"perfumes\":562},{\"name\":\"Dominique Ropion\",\"perfumes\":465}],\"countries\":[{\"name\":\"United States\",\"share\":0.5},{\"name\":\"France\",\"share\":0.3},{\"name\":\"Italy\",\"share\":0.2}]}"
+ },
+ {
+  "input": {
+   "now": 1861920000000,
+   "rows": [
+    {
+     "source": "first",
+     "data": "{\"perfumes\":240056,\"brands\":15071,\"years\":{\"1999\":5,\"2000\":366,\"2023\":3650,\"2024\":3660,\"2027\":7300,\"2028\":73,\"2099\":365,\"2100\":3650}}",
+     "fetched_at": 1796558400,
+     "tried_at": 0
+    }
+   ]
+  },
+  "output": "{\"asOf\":\"2026-12-06\",\"perfumes\":240056,\"brands\":15071,\"growth\":{\"year\":2028,\"perfumes\":73,\"perDay\":0.2},\"years\":[{\"year\":2028,\"perfumes\":73},{\"year\":2027,\"perfumes\":7300},{\"year\":2024,\"perfumes\":3660},{\"year\":2023,\"perfumes\":3650},{\"year\":2000,\"perfumes\":366},{\"year\":1999,\"perfumes\":5}],\"gender\":null,\"notes\":[],\"perfumers\":[],\"countries\":[]}"
+ },
+ {
+  "input": {
+   "now": 1735689600000,
+   "rows": [
+    {
+     "source": "first",
+     "data": "{\"perfumes\":240056,\"brands\":15071,\"years\":{\"1668\":1,\"1900\":1,\"2024\":11187,\"2025\":13239,\"2026\":10011}}",
+     "fetched_at": 1796558400,
+     "tried_at": 0
+    },
+    {
+     "source": "second",
+     "data": "{\"perfumes\":146318,\"years\":{\"1533\":1,\"1900\":2,\"2024\":11000,\"2025\":13409,\"2026\":9000,\"2027\":12},\"gender\":{\"female\":30,\"male\":10,\"unisex\":60},\"notes\":[[\"Musk\",73159],[\"Vanilla\",36579]],\"perfumers\":[[\"Alberto Morillas\",562],[\"Dominique Ropion\",465]],\"countries\":[[\"United States\",50],[\"France\",30],[\"Italy\",20]]}",
+     "fetched_at": 1796558400,
+     "tried_at": 0
+    }
+   ]
+  },
+  "output": "{\"asOf\":\"2026-12-06\",\"perfumes\":240056,\"brands\":15071,\"growth\":{\"year\":2024,\"perfumes\":11187,\"perDay\":30.6},\"years\":[{\"year\":2025,\"perfumes\":13409},{\"year\":2024,\"perfumes\":11187},{\"year\":1900,\"perfumes\":2},{\"year\":1668,\"perfumes\":1},{\"year\":1533,\"perfumes\":1}],\"gender\":{\"female\":0.3,\"male\":0.1,\"unisex\":0.6},\"notes\":[{\"name\":\"Musk\",\"share\":0.5},{\"name\":\"Vanilla\",\"share\":0.25}],\"perfumers\":[{\"name\":\"Alberto Morillas\",\"perfumes\":562},{\"name\":\"Dominique Ropion\",\"perfumes\":465}],\"countries\":[{\"name\":\"United States\",\"share\":0.5},{\"name\":\"France\",\"share\":0.3},{\"name\":\"Italy\",\"share\":0.2}]}"
+ },
+ {
+  "input": {
+   "now": 1735689600000,
+   "rows": [
+    {
+     "source": "first",
+     "data": "{\"perfumes\":240056,\"brands\":15071,\"years\":{\"1999\":5,\"2000\":366,\"2023\":3650,\"2024\":3660,\"2027\":7300,\"2028\":73,\"2099\":365,\"2100\":3650}}",
+     "fetched_at": 1796558400,
+     "tried_at": 0
+    }
+   ]
+  },
+  "output": "{\"asOf\":\"2026-12-06\",\"perfumes\":240056,\"brands\":15071,\"growth\":{\"year\":2024,\"perfumes\":3660,\"perDay\":10},\"years\":[{\"year\":2024,\"perfumes\":3660},{\"year\":2023,\"perfumes\":3650},{\"year\":2000,\"perfumes\":366},{\"year\":1999,\"perfumes\":5}],\"gender\":null,\"notes\":[],\"perfumers\":[],\"countries\":[]}"
+ },
+ {
+  "input": {
+   "now": 1735689599000,
+   "rows": [
+    {
+     "source": "first",
+     "data": "{\"perfumes\":240056,\"brands\":15071,\"years\":{\"1668\":1,\"1900\":1,\"2024\":11187,\"2025\":13239,\"2026\":10011}}",
+     "fetched_at": 1796558400,
+     "tried_at": 0
+    },
+    {
+     "source": "second",
+     "data": "{\"perfumes\":146318,\"years\":{\"1533\":1,\"1900\":2,\"2024\":11000,\"2025\":13409,\"2026\":9000,\"2027\":12},\"gender\":{\"female\":30,\"male\":10,\"unisex\":60},\"notes\":[[\"Musk\",73159],[\"Vanilla\",36579]],\"perfumers\":[[\"Alberto Morillas\",562],[\"Dominique Ropion\",465]],\"countries\":[[\"United States\",50],[\"France\",30],[\"Italy\",20]]}",
+     "fetched_at": 1796558400,
+     "tried_at": 0
+    }
+   ]
+  },
+  "output": "{\"asOf\":\"2026-12-06\",\"perfumes\":240056,\"brands\":15071,\"growth\":null,\"years\":[{\"year\":2024,\"perfumes\":11187},{\"year\":1900,\"perfumes\":2},{\"year\":1668,\"perfumes\":1},{\"year\":1533,\"perfumes\":1}],\"gender\":{\"female\":0.3,\"male\":0.1,\"unisex\":0.6},\"notes\":[{\"name\":\"Musk\",\"share\":0.5},{\"name\":\"Vanilla\",\"share\":0.25}],\"perfumers\":[{\"name\":\"Alberto Morillas\",\"perfumes\":562},{\"name\":\"Dominique Ropion\",\"perfumes\":465}],\"countries\":[{\"name\":\"United States\",\"share\":0.5},{\"name\":\"France\",\"share\":0.3},{\"name\":\"Italy\",\"share\":0.2}]}"
+ },
+ {
+  "input": {
+   "now": 1735689599000,
+   "rows": [
+    {
+     "source": "first",
+     "data": "{\"perfumes\":240056,\"brands\":15071,\"years\":{\"1999\":5,\"2000\":366,\"2023\":3650,\"2024\":3660,\"2027\":7300,\"2028\":73,\"2099\":365,\"2100\":3650}}",
+     "fetched_at": 1796558400,
+     "tried_at": 0
+    }
+   ]
+  },
+  "output": "{\"asOf\":\"2026-12-06\",\"perfumes\":240056,\"brands\":15071,\"growth\":{\"year\":2023,\"perfumes\":3650,\"perDay\":10},\"years\":[{\"year\":2024,\"perfumes\":3660},{\"year\":2023,\"perfumes\":3650},{\"year\":2000,\"perfumes\":366},{\"year\":1999,\"perfumes\":5}],\"gender\":null,\"notes\":[],\"perfumers\":[],\"countries\":[]}"
+ },
+ {
+  "input": {
+   "now": 925862400000,
+   "rows": [
+    {
+     "source": "first",
+     "data": "{\"perfumes\":240056,\"brands\":15071,\"years\":{\"1668\":1,\"1900\":1,\"2024\":11187,\"2025\":13239,\"2026\":10011}}",
+     "fetched_at": 1796558400,
+     "tried_at": 0
+    },
+    {
+     "source": "second",
+     "data": "{\"perfumes\":146318,\"years\":{\"1533\":1,\"1900\":2,\"2024\":11000,\"2025\":13409,\"2026\":9000,\"2027\":12},\"gender\":{\"female\":30,\"male\":10,\"unisex\":60},\"notes\":[[\"Musk\",73159],[\"Vanilla\",36579]],\"perfumers\":[[\"Alberto Morillas\",562],[\"Dominique Ropion\",465]],\"countries\":[[\"United States\",50],[\"France\",30],[\"Italy\",20]]}",
+     "fetched_at": 1796558400,
+     "tried_at": 0
+    }
+   ]
+  },
+  "output": "{\"asOf\":\"2026-12-06\",\"perfumes\":240056,\"brands\":15071,\"growth\":null,\"years\":[{\"year\":1900,\"perfumes\":2},{\"year\":1668,\"perfumes\":1},{\"year\":1533,\"perfumes\":1}],\"gender\":{\"female\":0.3,\"male\":0.1,\"unisex\":0.6},\"notes\":[{\"name\":\"Musk\",\"share\":0.5},{\"name\":\"Vanilla\",\"share\":0.25}],\"perfumers\":[{\"name\":\"Alberto Morillas\",\"perfumes\":562},{\"name\":\"Dominique Ropion\",\"perfumes\":465}],\"countries\":[{\"name\":\"United States\",\"share\":0.5},{\"name\":\"France\",\"share\":0.3},{\"name\":\"Italy\",\"share\":0.2}]}"
+ },
+ {
+  "input": {
+   "now": 925862400000,
+   "rows": [
+    {
+     "source": "first",
+     "data": "{\"perfumes\":240056,\"brands\":15071,\"years\":{\"1999\":5,\"2000\":366,\"2023\":3650,\"2024\":3660,\"2027\":7300,\"2028\":73,\"2099\":365,\"2100\":3650}}",
+     "fetched_at": 1796558400,
+     "tried_at": 0
+    }
+   ]
+  },
+  "output": "{\"asOf\":\"2026-12-06\",\"perfumes\":240056,\"brands\":15071,\"growth\":null,\"years\":[{\"year\":1999,\"perfumes\":5}],\"gender\":null,\"notes\":[],\"perfumers\":[],\"countries\":[]}"
+ },
+ {
+  "input": {
+   "now": 4102444800000,
+   "rows": [
+    {
+     "source": "first",
+     "data": "{\"perfumes\":240056,\"brands\":15071,\"years\":{\"1668\":1,\"1900\":1,\"2024\":11187,\"2025\":13239,\"2026\":10011}}",
+     "fetched_at": 1796558400,
+     "tried_at": 0
+    },
+    {
+     "source": "second",
+     "data": "{\"perfumes\":146318,\"years\":{\"1533\":1,\"1900\":2,\"2024\":11000,\"2025\":13409,\"2026\":9000,\"2027\":12},\"gender\":{\"female\":30,\"male\":10,\"unisex\":60},\"notes\":[[\"Musk\",73159],[\"Vanilla\",36579]],\"perfumers\":[[\"Alberto Morillas\",562],[\"Dominique Ropion\",465]],\"countries\":[[\"United States\",50],[\"France\",30],[\"Italy\",20]]}",
+     "fetched_at": 1796558400,
+     "tried_at": 0
+    }
+   ]
+  },
+  "output": "{\"asOf\":\"2026-12-06\",\"perfumes\":240056,\"brands\":15071,\"growth\":null,\"years\":[{\"year\":2027,\"perfumes\":12},{\"year\":2026,\"perfumes\":10011},{\"year\":2025,\"perfumes\":13409},{\"year\":2024,\"perfumes\":11187},{\"year\":1900,\"perfumes\":2},{\"year\":1668,\"perfumes\":1},{\"year\":1533,\"perfumes\":1}],\"gender\":{\"female\":0.3,\"male\":0.1,\"unisex\":0.6},\"notes\":[{\"name\":\"Musk\",\"share\":0.5},{\"name\":\"Vanilla\",\"share\":0.25}],\"perfumers\":[{\"name\":\"Alberto Morillas\",\"perfumes\":562},{\"name\":\"Dominique Ropion\",\"perfumes\":465}],\"countries\":[{\"name\":\"United States\",\"share\":0.5},{\"name\":\"France\",\"share\":0.3},{\"name\":\"Italy\",\"share\":0.2}]}"
+ },
+ {
+  "input": {
+   "now": 4102444800000,
+   "rows": [
+    {
+     "source": "first",
+     "data": "{\"perfumes\":240056,\"brands\":15071,\"years\":{\"1999\":5,\"2000\":366,\"2023\":3650,\"2024\":3660,\"2027\":7300,\"2028\":73,\"2099\":365,\"2100\":3650}}",
+     "fetched_at": 1796558400,
+     "tried_at": 0
+    }
+   ]
+  },
+  "output": "{\"asOf\":\"2026-12-06\",\"perfumes\":240056,\"brands\":15071,\"growth\":{\"year\":2099,\"perfumes\":365,\"perDay\":1},\"years\":[{\"year\":2100,\"perfumes\":3650},{\"year\":2099,\"perfumes\":365},{\"year\":2028,\"perfumes\":73},{\"year\":2027,\"perfumes\":7300},{\"year\":2024,\"perfumes\":3660},{\"year\":2023,\"perfumes\":3650},{\"year\":2000,\"perfumes\":366},{\"year\":1999,\"perfumes\":5}],\"gender\":null,\"notes\":[],\"perfumers\":[],\"countries\":[]}"
+ },
+ {
+  "input": {
+   "now": 4139078400000,
+   "rows": [
+    {
+     "source": "first",
+     "data": "{\"perfumes\":240056,\"brands\":15071,\"years\":{\"1668\":1,\"1900\":1,\"2024\":11187,\"2025\":13239,\"2026\":10011}}",
+     "fetched_at": 1796558400,
+     "tried_at": 0
+    },
+    {
+     "source": "second",
+     "data": "{\"perfumes\":146318,\"years\":{\"1533\":1,\"1900\":2,\"2024\":11000,\"2025\":13409,\"2026\":9000,\"2027\":12},\"gender\":{\"female\":30,\"male\":10,\"unisex\":60},\"notes\":[[\"Musk\",73159],[\"Vanilla\",36579]],\"perfumers\":[[\"Alberto Morillas\",562],[\"Dominique Ropion\",465]],\"countries\":[[\"United States\",50],[\"France\",30],[\"Italy\",20]]}",
+     "fetched_at": 1796558400,
+     "tried_at": 0
+    }
+   ]
+  },
+  "output": "{\"asOf\":\"2026-12-06\",\"perfumes\":240056,\"brands\":15071,\"growth\":null,\"years\":[{\"year\":2027,\"perfumes\":12},{\"year\":2026,\"perfumes\":10011},{\"year\":2025,\"perfumes\":13409},{\"year\":2024,\"perfumes\":11187},{\"year\":1900,\"perfumes\":2},{\"year\":1668,\"perfumes\":1},{\"year\":1533,\"perfumes\":1}],\"gender\":{\"female\":0.3,\"male\":0.1,\"unisex\":0.6},\"notes\":[{\"name\":\"Musk\",\"share\":0.5},{\"name\":\"Vanilla\",\"share\":0.25}],\"perfumers\":[{\"name\":\"Alberto Morillas\",\"perfumes\":562},{\"name\":\"Dominique Ropion\",\"perfumes\":465}],\"countries\":[{\"name\":\"United States\",\"share\":0.5},{\"name\":\"France\",\"share\":0.3},{\"name\":\"Italy\",\"share\":0.2}]}"
+ },
+ {
+  "input": {
+   "now": 4139078400000,
+   "rows": [
+    {
+     "source": "first",
+     "data": "{\"perfumes\":240056,\"brands\":15071,\"years\":{\"1999\":5,\"2000\":366,\"2023\":3650,\"2024\":3660,\"2027\":7300,\"2028\":73,\"2099\":365,\"2100\":3650}}",
+     "fetched_at": 1796558400,
+     "tried_at": 0
+    }
+   ]
+  },
+  "output": "{\"asOf\":\"2026-12-06\",\"perfumes\":240056,\"brands\":15071,\"growth\":{\"year\":2100,\"perfumes\":3650,\"perDay\":10},\"years\":[{\"year\":2100,\"perfumes\":3650},{\"year\":2099,\"perfumes\":365},{\"year\":2028,\"perfumes\":73},{\"year\":2027,\"perfumes\":7300},{\"year\":2024,\"perfumes\":3660},{\"year\":2023,\"perfumes\":3650},{\"year\":2000,\"perfumes\":366},{\"year\":1999,\"perfumes\":5}],\"gender\":null,\"notes\":[],\"perfumers\":[],\"countries\":[]}"
+ },
+ {
+  "input": {
+   "now": 1796558400000,
+   "rows": [
+    {
+     "source": "first",
+     "data": "{\"perfumes\":240056,\"brands\":15071,\"years\":{\"0\":1,\"20\":6,\"1070\":5,\"1499\":9,\"1500\":8,\"1501\":7,\"2026\":4,\"2027\":3,\"9999\":2}}",
+     "fetched_at": 1796558400,
+     "tried_at": 0
+    }
+   ]
+  },
+  "output": "{\"asOf\":\"2026-12-06\",\"perfumes\":240056,\"brands\":15071,\"growth\":null,\"years\":[{\"year\":2026,\"perfumes\":4},{\"year\":1501,\"perfumes\":7},{\"year\":1500,\"perfumes\":8}],\"gender\":null,\"notes\":[],\"perfumers\":[],\"countries\":[]}"
+ },
+ {
+  "input": {
+   "now": 1796558400000,
+   "rows": [
+    {
+     "source": "first",
+     "data": "{\"perfumes\":240056,\"brands\":15071,\"years\":{\"1999\":7,\"0999\":9,\"0000\":8}}",
+     "fetched_at": 1796558400,
+     "tried_at": 0
+    },
+    {
+     "source": "second",
+     "data": "{\"perfumes\":146318,\"years\":{\"2000\":1,\"01999\":99},\"gender\":{\"female\":30,\"male\":10,\"unisex\":60},\"notes\":[[\"Musk\",73159],[\"Vanilla\",36579]],\"perfumers\":[[\"Alberto Morillas\",562],[\"Dominique Ropion\",465]],\"countries\":[[\"United States\",50],[\"France\",30],[\"Italy\",20]]}",
+     "fetched_at": 1796558400,
+     "tried_at": 0
+    }
+   ]
+  },
+  "output": "{\"asOf\":\"2026-12-06\",\"perfumes\":240056,\"brands\":15071,\"growth\":null,\"years\":[{\"year\":2000,\"perfumes\":1},{\"year\":1999,\"perfumes\":99}],\"gender\":{\"female\":0.3,\"male\":0.1,\"unisex\":0.6},\"notes\":[{\"name\":\"Musk\",\"share\":0.5},{\"name\":\"Vanilla\",\"share\":0.25}],\"perfumers\":[{\"name\":\"Alberto Morillas\",\"perfumes\":562},{\"name\":\"Dominique Ropion\",\"perfumes\":465}],\"countries\":[{\"name\":\"United States\",\"share\":0.5},{\"name\":\"France\",\"share\":0.3},{\"name\":\"Italy\",\"share\":0.2}]}"
+ },
+ {
+  "input": {
+   "now": 1796558400000,
+   "rows": [
+    {
+     "source": "first",
+     "data": "{\"perfumes\":240056,\"brands\":15071,\"years\":{\"2024\":5,\"2025\":0}}",
+     "fetched_at": 1796558400,
+     "tried_at": 0
+    },
+    {
+     "source": "second",
+     "data": "{\"perfumes\":146318,\"years\":{\"2025\":0},\"gender\":{\"female\":30,\"male\":10,\"unisex\":60},\"notes\":[[\"Musk\",73159],[\"Vanilla\",36579]],\"perfumers\":[[\"Alberto Morillas\",562],[\"Dominique Ropion\",465]],\"countries\":[[\"United States\",50],[\"France\",30],[\"Italy\",20]]}",
+     "fetched_at": 1796558400,
+     "tried_at": 0
+    }
+   ]
+  },
+  "output": "{\"asOf\":\"2026-12-06\",\"perfumes\":240056,\"brands\":15071,\"growth\":null,\"years\":[{\"year\":2025,\"perfumes\":0},{\"year\":2024,\"perfumes\":5}],\"gender\":{\"female\":0.3,\"male\":0.1,\"unisex\":0.6},\"notes\":[{\"name\":\"Musk\",\"share\":0.5},{\"name\":\"Vanilla\",\"share\":0.25}],\"perfumers\":[{\"name\":\"Alberto Morillas\",\"perfumes\":562},{\"name\":\"Dominique Ropion\",\"perfumes\":465}],\"countries\":[{\"name\":\"United States\",\"share\":0.5},{\"name\":\"France\",\"share\":0.3},{\"name\":\"Italy\",\"share\":0.2}]}"
+ },
+ {
+  "input": {
+   "now": 1796558400000,
+   "rows": [
+    {
+     "source": "first",
+     "data": "{\"perfumes\":240056,\"brands\":15071,\"years\":{\"2025\":0}}",
+     "fetched_at": 1796558400,
+     "tried_at": 0
+    }
+   ]
+  },
+  "output": "{\"asOf\":\"2026-12-06\",\"perfumes\":240056,\"brands\":15071,\"growth\":null,\"years\":[{\"year\":2025,\"perfumes\":0}],\"gender\":null,\"notes\":[],\"perfumers\":[],\"countries\":[]}"
+ },
+ {
+  "input": {
+   "now": 1796558400000,
+   "rows": [
+    {
+     "source": "first",
+     "data": "{\"perfumes\":240056,\"brands\":15071,\"years\":{}}",
+     "fetched_at": 1796558400,
+     "tried_at": 0
+    },
+    {
+     "source": "second",
+     "data": "{\"perfumes\":146318,\"years\":{},\"gender\":{\"female\":30,\"male\":10,\"unisex\":60},\"notes\":[[\"Musk\",73159],[\"Vanilla\",36579]],\"perfumers\":[[\"Alberto Morillas\",562],[\"Dominique Ropion\",465]],\"countries\":[[\"United States\",50],[\"France\",30],[\"Italy\",20]]}",
+     "fetched_at": 1796558400,
+     "tried_at": 0
+    }
+   ]
+  },
+  "output": "{\"asOf\":\"2026-12-06\",\"perfumes\":240056,\"brands\":15071,\"growth\":null,\"years\":[],\"gender\":{\"female\":0.3,\"male\":0.1,\"unisex\":0.6},\"notes\":[{\"name\":\"Musk\",\"share\":0.5},{\"name\":\"Vanilla\",\"share\":0.25}],\"perfumers\":[{\"name\":\"Alberto Morillas\",\"perfumes\":562},{\"name\":\"Dominique Ropion\",\"perfumes\":465}],\"countries\":[{\"name\":\"United States\",\"share\":0.5},{\"name\":\"France\",\"share\":0.3},{\"name\":\"Italy\",\"share\":0.2}]}"
+ },
+ {
+  "input": {
+   "now": 1796558400000,
+   "rows": [
+    {
+     "source": "first",
+     "data": "{\"perfumes\":240056,\"brands\":15071,\"years\":{\"2025\":7}}",
+     "fetched_at": 1796558400,
+     "tried_at": 0
+    },
+    {
+     "source": "second",
+     "data": "{\"perfumes\":146318,\"years\":{\"2024\":1,\"2025\":7},\"gender\":{\"female\":30,\"male\":10,\"unisex\":60},\"notes\":[[\"Musk\",73159],[\"Vanilla\",36579]],\"perfumers\":[[\"Alberto Morillas\",562],[\"Dominique Ropion\",465]],\"countries\":[[\"United States\",50],[\"France\",30],[\"Italy\",20]]}",
+     "fetched_at": 1796558400,
+     "tried_at": 0
+    }
+   ]
+  },
+  "output": "{\"asOf\":\"2026-12-06\",\"perfumes\":240056,\"brands\":15071,\"growth\":{\"year\":2025,\"perfumes\":7,\"perDay\":0},\"years\":[{\"year\":2025,\"perfumes\":7},{\"year\":2024,\"perfumes\":1}],\"gender\":{\"female\":0.3,\"male\":0.1,\"unisex\":0.6},\"notes\":[{\"name\":\"Musk\",\"share\":0.5},{\"name\":\"Vanilla\",\"share\":0.25}],\"perfumers\":[{\"name\":\"Alberto Morillas\",\"perfumes\":562},{\"name\":\"Dominique Ropion\",\"perfumes\":465}],\"countries\":[{\"name\":\"United States\",\"share\":0.5},{\"name\":\"France\",\"share\":0.3},{\"name\":\"Italy\",\"share\":0.2}]}"
+ },
+ {
+  "input": {
+   "now": 1796558400000,
+   "rows": [
+    {
+     "source": "first",
+     "data": "{\"perfumes\":240056,\"brands\":15071,\"years\":{\"2025\":365}}",
+     "fetched_at": 1796558400,
+     "tried_at": 0
+    }
+   ]
+  },
+  "output": "{\"asOf\":\"2026-12-06\",\"perfumes\":240056,\"brands\":15071,\"growth\":{\"year\":2025,\"perfumes\":365,\"perDay\":1},\"years\":[{\"year\":2025,\"perfumes\":365}],\"gender\":null,\"notes\":[],\"perfumers\":[],\"countries\":[]}"
+ },
+ {
+  "input": {
+   "now": 1796558400000,
+   "rows": [
+    {
+     "source": "first",
+     "data": "{\"perfumes\":240056,\"brands\":15071,\"years\":{\"2025\":36500}}",
+     "fetched_at": 1796558400,
+     "tried_at": 0
+    }
+   ]
+  },
+  "output": "{\"asOf\":\"2026-12-06\",\"perfumes\":240056,\"brands\":15071,\"growth\":{\"year\":2025,\"perfumes\":36500,\"perDay\":100},\"years\":[{\"year\":2025,\"perfumes\":36500}],\"gender\":null,\"notes\":[],\"perfumers\":[],\"countries\":[]}"
+ },
+ {
+  "input": {
+   "now": 1796558400000,
+   "rows": [
+    {
+     "source": "first",
+     "data": "{\"perfumes\":240056,\"brands\":15071,\"years\":{\"2025\":18}}",
+     "fetched_at": 1796558400,
+     "tried_at": 0
+    }
+   ]
+  },
+  "output": "{\"asOf\":\"2026-12-06\",\"perfumes\":240056,\"brands\":15071,\"growth\":{\"year\":2025,\"perfumes\":18,\"perDay\":0},\"years\":[{\"year\":2025,\"perfumes\":18}],\"gender\":null,\"notes\":[],\"perfumers\":[],\"countries\":[]}"
+ },
+ {
+  "input": {
+   "now": 1796558400000,
+   "rows": [
+    {
+     "source": "first",
+     "data": "{\"perfumes\":240056,\"brands\":15071,\"years\":{\"2025\":1}}",
+     "fetched_at": 1796558400,
+     "tried_at": 0
+    }
+   ]
+  },
+  "output": "{\"asOf\":\"2026-12-06\",\"perfumes\":240056,\"brands\":15071,\"growth\":{\"year\":2025,\"perfumes\":1,\"perDay\":0},\"years\":[{\"year\":2025,\"perfumes\":1}],\"gender\":null,\"notes\":[],\"perfumers\":[],\"countries\":[]}"
+ },
+ {
+  "input": {
+   "now": 1740960000000,
+   "rows": [
+    {
+     "source": "first",
+     "data": "{\"perfumes\":240056,\"brands\":15071,\"years\":{\"2024\":18}}",
+     "fetched_at": 1796558400,
+     "tried_at": 0
+    }
+   ]
+  },
+  "output": "{\"asOf\":\"2026-12-06\",\"perfumes\":240056,\"brands\":15071,\"growth\":{\"year\":2024,\"perfumes\":18,\"perDay\":0},\"years\":[{\"year\":2024,\"perfumes\":18}],\"gender\":null,\"notes\":[],\"perfumers\":[],\"countries\":[]}"
+ },
+ {
+  "input": {
+   "now": 1740960000000,
+   "rows": [
+    {
+     "source": "first",
+     "data": "{\"perfumes\":240056,\"brands\":15071,\"years\":{\"2024\":13409}}",
+     "fetched_at": 1796558400,
+     "tried_at": 0
+    },
+    {
+     "source": "second",
+     "data": "{\"perfumes\":146318,\"years\":{\"1533\":1,\"1900\":2,\"2024\":11000,\"2025\":13409,\"2026\":9000,\"2027\":12},\"gender\":{\"female\":30,\"male\":10,\"unisex\":60},\"notes\":[[\"Musk\",73159],[\"Vanilla\",36579]],\"perfumers\":[[\"Alberto Morillas\",562],[\"Dominique Ropion\",465]],\"countries\":[[\"United States\",50],[\"France\",30],[\"Italy\",20]]}",
+     "fetched_at": 1796558400,
+     "tried_at": 0
+    }
+   ]
+  },
+  "output": "{\"asOf\":\"2026-12-06\",\"perfumes\":240056,\"brands\":15071,\"growth\":{\"year\":2024,\"perfumes\":13409,\"perDay\":36.6},\"years\":[{\"year\":2025,\"perfumes\":13409},{\"year\":2024,\"perfumes\":13409},{\"year\":1900,\"perfumes\":2},{\"year\":1533,\"perfumes\":1}],\"gender\":{\"female\":0.3,\"male\":0.1,\"unisex\":0.6},\"notes\":[{\"name\":\"Musk\",\"share\":0.5},{\"name\":\"Vanilla\",\"share\":0.25}],\"perfumers\":[{\"name\":\"Alberto Morillas\",\"perfumes\":562},{\"name\":\"Dominique Ropion\",\"perfumes\":465}],\"countries\":[{\"name\":\"United States\",\"share\":0.5},{\"name\":\"France\",\"share\":0.3},{\"name\":\"Italy\",\"share\":0.2}]}"
+ },
+ {
+  "input": {
+   "now": 1796558400000,
+   "rows": [
+    {
+     "source": "second",
+     "data": "{\"perfumes\":146318,\"years\":{\"1533\":1,\"1900\":2,\"2024\":11000,\"2025\":13409,\"2026\":9000,\"2027\":12},\"gender\":{\"female\":0,\"male\":0,\"unisex\":0},\"notes\":[[\"Musk\",73159],[\"Vanilla\",36579]],\"perfumers\":[[\"Alberto Morillas\",562],[\"Dominique Ropion\",465]],\"countries\":[[\"United States\",50],[\"France\",30],[\"Italy\",20]]}",
+     "fetched_at": 1796558400,
+     "tried_at": 0
+    }
+   ]
+  },
+  "output": "{\"asOf\":\"2026-12-06\",\"perfumes\":146318,\"brands\":null,\"growth\":{\"year\":2025,\"perfumes\":13409,\"perDay\":36.7},\"years\":[{\"year\":2026,\"perfumes\":9000},{\"year\":2025,\"perfumes\":13409},{\"year\":2024,\"perfumes\":11000},{\"year\":1900,\"perfumes\":2},{\"year\":1533,\"perfumes\":1}],\"gender\":null,\"notes\":[{\"name\":\"Musk\",\"share\":0.5},{\"name\":\"Vanilla\",\"share\":0.25}],\"perfumers\":[{\"name\":\"Alberto Morillas\",\"perfumes\":562},{\"name\":\"Dominique Ropion\",\"perfumes\":465}],\"countries\":[{\"name\":\"United States\",\"share\":0.5},{\"name\":\"France\",\"share\":0.3},{\"name\":\"Italy\",\"share\":0.2}]}"
+ },
+ {
+  "input": {
+   "now": 1796558400000,
+   "rows": [
+    {
+     "source": "second",
+     "data": "{\"perfumes\":146318,\"years\":{\"1533\":1,\"1900\":2,\"2024\":11000,\"2025\":13409,\"2026\":9000,\"2027\":12},\"gender\":{\"female\":1,\"male\":1,\"unisex\":1},\"notes\":[[\"Musk\",73159],[\"Vanilla\",36579]],\"perfumers\":[[\"Alberto Morillas\",562],[\"Dominique Ropion\",465]],\"countries\":[[\"United States\",50],[\"France\",30],[\"Italy\",20]]}",
+     "fetched_at": 1796558400,
+     "tried_at": 0
+    }
+   ]
+  },
+  "output": "{\"asOf\":\"2026-12-06\",\"perfumes\":146318,\"brands\":null,\"growth\":{\"year\":2025,\"perfumes\":13409,\"perDay\":36.7},\"years\":[{\"year\":2026,\"perfumes\":9000},{\"year\":2025,\"perfumes\":13409},{\"year\":2024,\"perfumes\":11000},{\"year\":1900,\"perfumes\":2},{\"year\":1533,\"perfumes\":1}],\"gender\":{\"female\":0.3333,\"male\":0.3333,\"unisex\":0.3333},\"notes\":[{\"name\":\"Musk\",\"share\":0.5},{\"name\":\"Vanilla\",\"share\":0.25}],\"perfumers\":[{\"name\":\"Alberto Morillas\",\"perfumes\":562},{\"name\":\"Dominique Ropion\",\"perfumes\":465}],\"countries\":[{\"name\":\"United States\",\"share\":0.5},{\"name\":\"France\",\"share\":0.3},{\"name\":\"Italy\",\"share\":0.2}]}"
+ },
+ {
+  "input": {
+   "now": 1796558400000,
+   "rows": [
+    {
+     "source": "second",
+     "data": "{\"perfumes\":146318,\"years\":{\"1533\":1,\"1900\":2,\"2024\":11000,\"2025\":13409,\"2026\":9000,\"2027\":12},\"gender\":{\"female\":1,\"male\":0,\"unisex\":0},\"notes\":[[\"Musk\",73159],[\"Vanilla\",36579]],\"perfumers\":[[\"Alberto Morillas\",562],[\"Dominique Ropion\",465]],\"countries\":[[\"United States\",50],[\"France\",30],[\"Italy\",20]]}",
+     "fetched_at": 1796558400,
+     "tried_at": 0
+    }
+   ]
+  },
+  "output": "{\"asOf\":\"2026-12-06\",\"perfumes\":146318,\"brands\":null,\"growth\":{\"year\":2025,\"perfumes\":13409,\"perDay\":36.7},\"years\":[{\"year\":2026,\"perfumes\":9000},{\"year\":2025,\"perfumes\":13409},{\"year\":2024,\"perfumes\":11000},{\"year\":1900,\"perfumes\":2},{\"year\":1533,\"perfumes\":1}],\"gender\":{\"female\":1,\"male\":0,\"unisex\":0},\"notes\":[{\"name\":\"Musk\",\"share\":0.5},{\"name\":\"Vanilla\",\"share\":0.25}],\"perfumers\":[{\"name\":\"Alberto Morillas\",\"perfumes\":562},{\"name\":\"Dominique Ropion\",\"perfumes\":465}],\"countries\":[{\"name\":\"United States\",\"share\":0.5},{\"name\":\"France\",\"share\":0.3},{\"name\":\"Italy\",\"share\":0.2}]}"
+ },
+ {
+  "input": {
+   "now": 1796558400000,
+   "rows": [
+    {
+     "source": "second",
+     "data": "{\"perfumes\":146318,\"years\":{\"1533\":1,\"1900\":2,\"2024\":11000,\"2025\":13409,\"2026\":9000,\"2027\":12},\"gender\":{\"female\":1,\"male\":2,\"unisex\":4},\"notes\":[[\"Musk\",73159],[\"Vanilla\",36579]],\"perfumers\":[[\"Alberto Morillas\",562],[\"Dominique Ropion\",465]],\"countries\":[[\"United States\",50],[\"France\",30],[\"Italy\",20]]}",
+     "fetched_at": 1796558400,
+     "tried_at": 0
+    }
+   ]
+  },
+  "output": "{\"asOf\":\"2026-12-06\",\"perfumes\":146318,\"brands\":null,\"growth\":{\"year\":2025,\"perfumes\":13409,\"perDay\":36.7},\"years\":[{\"year\":2026,\"perfumes\":9000},{\"year\":2025,\"perfumes\":13409},{\"year\":2024,\"perfumes\":11000},{\"year\":1900,\"perfumes\":2},{\"year\":1533,\"perfumes\":1}],\"gender\":{\"female\":0.1429,\"male\":0.2857,\"unisex\":0.5714},\"notes\":[{\"name\":\"Musk\",\"share\":0.5},{\"name\":\"Vanilla\",\"share\":0.25}],\"perfumers\":[{\"name\":\"Alberto Morillas\",\"perfumes\":562},{\"name\":\"Dominique Ropion\",\"perfumes\":465}],\"countries\":[{\"name\":\"United States\",\"share\":0.5},{\"name\":\"France\",\"share\":0.3},{\"name\":\"Italy\",\"share\":0.2}]}"
+ },
+ {
+  "input": {
+   "now": 1796558400000,
+   "rows": [
+    {
+     "source": "second",
+     "data": "{\"perfumes\":146318,\"years\":{\"1533\":1,\"1900\":2,\"2024\":11000,\"2025\":13409,\"2026\":9000,\"2027\":12},\"gender\":{\"female\":33333,\"male\":33333,\"unisex\":33334},\"notes\":[[\"Musk\",73159],[\"Vanilla\",36579]],\"perfumers\":[[\"Alberto Morillas\",562],[\"Dominique Ropion\",465]],\"countries\":[[\"United States\",50],[\"France\",30],[\"Italy\",20]]}",
+     "fetched_at": 1796558400,
+     "tried_at": 0
+    }
+   ]
+  },
+  "output": "{\"asOf\":\"2026-12-06\",\"perfumes\":146318,\"brands\":null,\"growth\":{\"year\":2025,\"perfumes\":13409,\"perDay\":36.7},\"years\":[{\"year\":2026,\"perfumes\":9000},{\"year\":2025,\"perfumes\":13409},{\"year\":2024,\"perfumes\":11000},{\"year\":1900,\"perfumes\":2},{\"year\":1533,\"perfumes\":1}],\"gender\":{\"female\":0.3333,\"male\":0.3333,\"unisex\":0.3333},\"notes\":[{\"name\":\"Musk\",\"share\":0.5},{\"name\":\"Vanilla\",\"share\":0.25}],\"perfumers\":[{\"name\":\"Alberto Morillas\",\"perfumes\":562},{\"name\":\"Dominique Ropion\",\"perfumes\":465}],\"countries\":[{\"name\":\"United States\",\"share\":0.5},{\"name\":\"France\",\"share\":0.3},{\"name\":\"Italy\",\"share\":0.2}]}"
+ },
+ {
+  "input": {
+   "now": 1796558400000,
+   "rows": [
+    {
+     "source": "second",
+     "data": "{\"perfumes\":146318,\"years\":{\"1533\":1,\"1900\":2,\"2024\":11000,\"2025\":13409,\"2026\":9000,\"2027\":12},\"gender\":{\"female\":1,\"male\":19999,\"unisex\":0},\"notes\":[[\"Musk\",73159],[\"Vanilla\",36579]],\"perfumers\":[[\"Alberto Morillas\",562],[\"Dominique Ropion\",465]],\"countries\":[[\"United States\",50],[\"France\",30],[\"Italy\",20]]}",
+     "fetched_at": 1796558400,
+     "tried_at": 0
+    }
+   ]
+  },
+  "output": "{\"asOf\":\"2026-12-06\",\"perfumes\":146318,\"brands\":null,\"growth\":{\"year\":2025,\"perfumes\":13409,\"perDay\":36.7},\"years\":[{\"year\":2026,\"perfumes\":9000},{\"year\":2025,\"perfumes\":13409},{\"year\":2024,\"perfumes\":11000},{\"year\":1900,\"perfumes\":2},{\"year\":1533,\"perfumes\":1}],\"gender\":{\"female\":0.0001,\"male\":1,\"unisex\":0},\"notes\":[{\"name\":\"Musk\",\"share\":0.5},{\"name\":\"Vanilla\",\"share\":0.25}],\"perfumers\":[{\"name\":\"Alberto Morillas\",\"perfumes\":562},{\"name\":\"Dominique Ropion\",\"perfumes\":465}],\"countries\":[{\"name\":\"United States\",\"share\":0.5},{\"name\":\"France\",\"share\":0.3},{\"name\":\"Italy\",\"share\":0.2}]}"
+ },
+ {
+  "input": {
+   "now": 1796558400000,
+   "rows": [
+    {
+     "source": "second",
+     "data": "{\"perfumes\":146318,\"years\":{\"1533\":1,\"1900\":2,\"2024\":11000,\"2025\":13409,\"2026\":9000,\"2027\":12},\"gender\":{\"female\":3,\"male\":19997,\"unisex\":20000},\"notes\":[[\"Musk\",73159],[\"Vanilla\",36579]],\"perfumers\":[[\"Alberto Morillas\",562],[\"Dominique Ropion\",465]],\"countries\":[[\"United States\",50],[\"France\",30],[\"Italy\",20]]}",
+     "fetched_at": 1796558400,
+     "tried_at": 0
+    }
+   ]
+  },
+  "output": "{\"asOf\":\"2026-12-06\",\"perfumes\":146318,\"brands\":null,\"growth\":{\"year\":2025,\"perfumes\":13409,\"perDay\":36.7},\"years\":[{\"year\":2026,\"perfumes\":9000},{\"year\":2025,\"perfumes\":13409},{\"year\":2024,\"perfumes\":11000},{\"year\":1900,\"perfumes\":2},{\"year\":1533,\"perfumes\":1}],\"gender\":{\"female\":0.0001,\"male\":0.4999,\"unisex\":0.5},\"notes\":[{\"name\":\"Musk\",\"share\":0.5},{\"name\":\"Vanilla\",\"share\":0.25}],\"perfumers\":[{\"name\":\"Alberto Morillas\",\"perfumes\":562},{\"name\":\"Dominique Ropion\",\"perfumes\":465}],\"countries\":[{\"name\":\"United States\",\"share\":0.5},{\"name\":\"France\",\"share\":0.3},{\"name\":\"Italy\",\"share\":0.2}]}"
+ },
+ {
+  "input": {
+   "now": 1796558400000,
+   "rows": [
+    {
+     "source": "second",
+     "data": "{\"perfumes\":146318,\"years\":{\"1533\":1,\"1900\":2,\"2024\":11000,\"2025\":13409,\"2026\":9000,\"2027\":12},\"gender\":{\"female\":60457,\"male\":26301,\"unisex\":59560},\"notes\":[[\"Musk\",73159],[\"Vanilla\",36579]],\"perfumers\":[[\"Alberto Morillas\",562],[\"Dominique Ropion\",465]],\"countries\":[[\"United States\",50],[\"France\",30],[\"Italy\",20]]}",
+     "fetched_at": 1796558400,
+     "tried_at": 0
+    }
+   ]
+  },
+  "output": "{\"asOf\":\"2026-12-06\",\"perfumes\":146318,\"brands\":null,\"growth\":{\"year\":2025,\"perfumes\":13409,\"perDay\":36.7},\"years\":[{\"year\":2026,\"perfumes\":9000},{\"year\":2025,\"perfumes\":13409},{\"year\":2024,\"perfumes\":11000},{\"year\":1900,\"perfumes\":2},{\"year\":1533,\"perfumes\":1}],\"gender\":{\"female\":0.4132,\"male\":0.1798,\"unisex\":0.4071},\"notes\":[{\"name\":\"Musk\",\"share\":0.5},{\"name\":\"Vanilla\",\"share\":0.25}],\"perfumers\":[{\"name\":\"Alberto Morillas\",\"perfumes\":562},{\"name\":\"Dominique Ropion\",\"perfumes\":465}],\"countries\":[{\"name\":\"United States\",\"share\":0.5},{\"name\":\"France\",\"share\":0.3},{\"name\":\"Italy\",\"share\":0.2}]}"
+ },
+ {
+  "input": {
+   "now": 1796558400000,
+   "rows": [
+    {
+     "source": "second",
+     "data": "{\"perfumes\":146318,\"years\":{\"1533\":1,\"1900\":2,\"2024\":11000,\"2025\":13409,\"2026\":9000,\"2027\":12},\"gender\":{\"female\":30,\"male\":10,\"unisex\":60},\"notes\":[[\"Musk\",146318],[\"Amber\",48772],[\"Rose\",1],[\"Oud\",2],[\"Iris\",3],[\"Fig\",7],[\"Tea\",146317],[\"Hay\",25]],\"perfumers\":[[\"Alberto Morillas\",562],[\"Dominique Ropion\",465]],\"countries\":[[\"United States\",50],[\"France\",30],[\"Italy\",20]]}",
+     "fetched_at": 1796558400,
+     "tried_at": 0
+    }
+   ]
+  },
+  "output": "{\"asOf\":\"2026-12-06\",\"perfumes\":146318,\"brands\":null,\"growth\":{\"year\":2025,\"perfumes\":13409,\"perDay\":36.7},\"years\":[{\"year\":2026,\"perfumes\":9000},{\"year\":2025,\"perfumes\":13409},{\"year\":2024,\"perfumes\":11000},{\"year\":1900,\"perfumes\":2},{\"year\":1533,\"perfumes\":1}],\"gender\":{\"female\":0.3,\"male\":0.1,\"unisex\":0.6},\"notes\":[{\"name\":\"Musk\",\"share\":1},{\"name\":\"Amber\",\"share\":0.3333},{\"name\":\"Rose\",\"share\":0},{\"name\":\"Oud\",\"share\":0},{\"name\":\"Iris\",\"share\":0},{\"name\":\"Fig\",\"share\":0},{\"name\":\"Tea\",\"share\":1},{\"name\":\"Hay\",\"share\":0.0002}],\"perfumers\":[{\"name\":\"Alberto Morillas\",\"perfumes\":562},{\"name\":\"Dominique Ropion\",\"perfumes\":465}],\"countries\":[{\"name\":\"United States\",\"share\":0.5},{\"name\":\"France\",\"share\":0.3},{\"name\":\"Italy\",\"share\":0.2}]}"
+ },
+ {
+  "input": {
+   "now": 1796558400000,
+   "rows": [
+    {
+     "source": "second",
+     "data": "{\"perfumes\":50000,\"years\":{\"1533\":1,\"1900\":2,\"2024\":11000,\"2025\":13409,\"2026\":9000,\"2027\":12},\"gender\":{\"female\":30,\"male\":10,\"unisex\":60},\"notes\":[[\"Musk\",50000],[\"Amber\",16666],[\"Rose\",1],[\"Oud\",2],[\"Iris\",3],[\"Fig\",7],[\"Tea\",49999],[\"Hay\",25]],\"perfumers\":[[\"Alberto Morillas\",562],[\"Dominique Ropion\",465]],\"countries\":[[\"United States\",50],[\"France\",30],[\"Italy\",20]]}",
+     "fetched_at": 1796558400,
+     "tried_at": 0
+    }
+   ]
+  },
+  "output": "{\"asOf\":\"2026-12-06\",\"perfumes\":50000,\"brands\":null,\"growth\":{\"year\":2025,\"perfumes\":13409,\"perDay\":36.7},\"years\":[{\"year\":2026,\"perfumes\":9000},{\"year\":2025,\"perfumes\":13409},{\"year\":2024,\"perfumes\":11000},{\"year\":1900,\"perfumes\":2},{\"year\":1533,\"perfumes\":1}],\"gender\":{\"female\":0.3,\"male\":0.1,\"unisex\":0.6},\"notes\":[{\"name\":\"Musk\",\"share\":1},{\"name\":\"Amber\",\"share\":0.3333},{\"name\":\"Rose\",\"share\":0},{\"name\":\"Oud\",\"share\":0},{\"name\":\"Iris\",\"share\":0.0001},{\"name\":\"Fig\",\"share\":0.0001},{\"name\":\"Tea\",\"share\":1},{\"name\":\"Hay\",\"share\":0.0005}],\"perfumers\":[{\"name\":\"Alberto Morillas\",\"perfumes\":562},{\"name\":\"Dominique Ropion\",\"perfumes\":465}],\"countries\":[{\"name\":\"United States\",\"share\":0.5},{\"name\":\"France\",\"share\":0.3},{\"name\":\"Italy\",\"share\":0.2}]}"
+ },
+ {
+  "input": {
+   "now": 1796558400000,
+   "rows": [
+    {
+     "source": "second",
+     "data": "{\"perfumes\":60001,\"years\":{\"1533\":1,\"1900\":2,\"2024\":11000,\"2025\":13409,\"2026\":9000,\"2027\":12},\"gender\":{\"female\":30,\"male\":10,\"unisex\":60},\"notes\":[[\"Musk\",60001],[\"Amber\",20000],[\"Rose\",1],[\"Oud\",2],[\"Iris\",3],[\"Fig\",7],[\"Tea\",60000],[\"Hay\",25]],\"perfumers\":[[\"Alberto Morillas\",562],[\"Dominique Ropion\",465]],\"countries\":[[\"United States\",50],[\"France\",30],[\"Italy\",20]]}",
+     "fetched_at": 1796558400,
+     "tried_at": 0
+    }
+   ]
+  },
+  "output": "{\"asOf\":\"2026-12-06\",\"perfumes\":60001,\"brands\":null,\"growth\":{\"year\":2025,\"perfumes\":13409,\"perDay\":36.7},\"years\":[{\"year\":2026,\"perfumes\":9000},{\"year\":2025,\"perfumes\":13409},{\"year\":2024,\"perfumes\":11000},{\"year\":1900,\"perfumes\":2},{\"year\":1533,\"perfumes\":1}],\"gender\":{\"female\":0.3,\"male\":0.1,\"unisex\":0.6},\"notes\":[{\"name\":\"Musk\",\"share\":1},{\"name\":\"Amber\",\"share\":0.3333},{\"name\":\"Rose\",\"share\":0},{\"name\":\"Oud\",\"share\":0},{\"name\":\"Iris\",\"share\":0},{\"name\":\"Fig\",\"share\":0.0001},{\"name\":\"Tea\",\"share\":1},{\"name\":\"Hay\",\"share\":0.0004}],\"perfumers\":[{\"name\":\"Alberto Morillas\",\"perfumes\":562},{\"name\":\"Dominique Ropion\",\"perfumes\":465}],\"countries\":[{\"name\":\"United States\",\"share\":0.5},{\"name\":\"France\",\"share\":0.3},{\"name\":\"Italy\",\"share\":0.2}]}"
+ },
+ {
+  "input": {
+   "now": 1796558400000,
+   "rows": [
+    {
+     "source": "second",
+     "data": "{\"perfumes\":4999999,\"years\":{\"1533\":1,\"1900\":2,\"2024\":11000,\"2025\":13409,\"2026\":9000,\"2027\":12},\"gender\":{\"female\":30,\"male\":10,\"unisex\":60},\"notes\":[[\"Musk\",4999999],[\"Amber\",1666666],[\"Rose\",1],[\"Oud\",2],[\"Iris\",3],[\"Fig\",7],[\"Tea\",4999998],[\"Hay\",25]],\"perfumers\":[[\"Alberto Morillas\",562],[\"Dominique Ropion\",465]],\"countries\":[[\"United States\",50],[\"France\",30],[\"Italy\",20]]}",
+     "fetched_at": 1796558400,
+     "tried_at": 0
+    }
+   ]
+  },
+  "output": "{\"asOf\":\"2026-12-06\",\"perfumes\":4999999,\"brands\":null,\"growth\":{\"year\":2025,\"perfumes\":13409,\"perDay\":36.7},\"years\":[{\"year\":2026,\"perfumes\":9000},{\"year\":2025,\"perfumes\":13409},{\"year\":2024,\"perfumes\":11000},{\"year\":1900,\"perfumes\":2},{\"year\":1533,\"perfumes\":1}],\"gender\":{\"female\":0.3,\"male\":0.1,\"unisex\":0.6},\"notes\":[{\"name\":\"Musk\",\"share\":1},{\"name\":\"Amber\",\"share\":0.3333},{\"name\":\"Rose\",\"share\":0},{\"name\":\"Oud\",\"share\":0},{\"name\":\"Iris\",\"share\":0},{\"name\":\"Fig\",\"share\":0},{\"name\":\"Tea\",\"share\":1},{\"name\":\"Hay\",\"share\":0}],\"perfumers\":[{\"name\":\"Alberto Morillas\",\"perfumes\":562},{\"name\":\"Dominique Ropion\",\"perfumes\":465}],\"countries\":[{\"name\":\"United States\",\"share\":0.5},{\"name\":\"France\",\"share\":0.3},{\"name\":\"Italy\",\"share\":0.2}]}"
+ },
+ {
+  "input": {
+   "now": 1796558400000,
+   "rows": [
+    {
+     "source": "second",
+     "data": "{\"perfumes\":146318,\"years\":{\"1533\":1,\"1900\":2,\"2024\":11000,\"2025\":13409,\"2026\":9000,\"2027\":12},\"gender\":{\"female\":30,\"male\":10,\"unisex\":60},\"notes\":[[\"Musk\",73159],[\"Vanilla\",36579]],\"perfumers\":[[\"Alberto Morillas\",562],[\"Dominique Ropion\",465]],\"countries\":[]}",
+     "fetched_at": 1796558400,
+     "tried_at": 0
+    }
+   ]
+  },
+  "output": "{\"asOf\":\"2026-12-06\",\"perfumes\":146318,\"brands\":null,\"growth\":{\"year\":2025,\"perfumes\":13409,\"perDay\":36.7},\"years\":[{\"year\":2026,\"perfumes\":9000},{\"year\":2025,\"perfumes\":13409},{\"year\":2024,\"perfumes\":11000},{\"year\":1900,\"perfumes\":2},{\"year\":1533,\"perfumes\":1}],\"gender\":{\"female\":0.3,\"male\":0.1,\"unisex\":0.6},\"notes\":[{\"name\":\"Musk\",\"share\":0.5},{\"name\":\"Vanilla\",\"share\":0.25}],\"perfumers\":[{\"name\":\"Alberto Morillas\",\"perfumes\":562},{\"name\":\"Dominique Ropion\",\"perfumes\":465}],\"countries\":[]}"
+ },
+ {
+  "input": {
+   "now": 1796558400000,
+   "rows": [
+    {
+     "source": "second",
+     "data": "{\"perfumes\":146318,\"years\":{\"1533\":1,\"1900\":2,\"2024\":11000,\"2025\":13409,\"2026\":9000,\"2027\":12},\"gender\":{\"female\":30,\"male\":10,\"unisex\":60},\"notes\":[[\"Musk\",73159],[\"Vanilla\",36579]],\"perfumers\":[[\"Alberto Morillas\",562],[\"Dominique Ropion\",465]],\"countries\":[[\"France\",1]]}",
+     "fetched_at": 1796558400,
+     "tried_at": 0
+    }
+   ]
+  },
+  "output": "{\"asOf\":\"2026-12-06\",\"perfumes\":146318,\"brands\":null,\"growth\":{\"year\":2025,\"perfumes\":13409,\"perDay\":36.7},\"years\":[{\"year\":2026,\"perfumes\":9000},{\"year\":2025,\"perfumes\":13409},{\"year\":2024,\"perfumes\":11000},{\"year\":1900,\"perfumes\":2},{\"year\":1533,\"perfumes\":1}],\"gender\":{\"female\":0.3,\"male\":0.1,\"unisex\":0.6},\"notes\":[{\"name\":\"Musk\",\"share\":0.5},{\"name\":\"Vanilla\",\"share\":0.25}],\"perfumers\":[{\"name\":\"Alberto Morillas\",\"perfumes\":562},{\"name\":\"Dominique Ropion\",\"perfumes\":465}],\"countries\":[{\"name\":\"France\",\"share\":1}]}"
+ },
+ {
+  "input": {
+   "now": 1796558400000,
+   "rows": [
+    {
+     "source": "second",
+     "data": "{\"perfumes\":146318,\"years\":{\"1533\":1,\"1900\":2,\"2024\":11000,\"2025\":13409,\"2026\":9000,\"2027\":12},\"gender\":{\"female\":30,\"male\":10,\"unisex\":60},\"notes\":[[\"Musk\",73159],[\"Vanilla\",36579]],\"perfumers\":[[\"Alberto Morillas\",562],[\"Dominique Ropion\",465]],\"countries\":[[\"France\",1],[\"Italy\",1],[\"Spain\",1]]}",
+     "fetched_at": 1796558400,
+     "tried_at": 0
+    }
+   ]
+  },
+  "output": "{\"asOf\":\"2026-12-06\",\"perfumes\":146318,\"brands\":null,\"growth\":{\"year\":2025,\"perfumes\":13409,\"perDay\":36.7},\"years\":[{\"year\":2026,\"perfumes\":9000},{\"year\":2025,\"perfumes\":13409},{\"year\":2024,\"perfumes\":11000},{\"year\":1900,\"perfumes\":2},{\"year\":1533,\"perfumes\":1}],\"gender\":{\"female\":0.3,\"male\":0.1,\"unisex\":0.6},\"notes\":[{\"name\":\"Musk\",\"share\":0.5},{\"name\":\"Vanilla\",\"share\":0.25}],\"perfumers\":[{\"name\":\"Alberto Morillas\",\"perfumes\":562},{\"name\":\"Dominique Ropion\",\"perfumes\":465}],\"countries\":[{\"name\":\"France\",\"share\":0.3333},{\"name\":\"Italy\",\"share\":0.3333},{\"name\":\"Spain\",\"share\":0.3333}]}"
+ },
+ {
+  "input": {
+   "now": 1796558400000,
+   "rows": [
+    {
+     "source": "second",
+     "data": "{\"perfumes\":146318,\"years\":{\"1533\":1,\"1900\":2,\"2024\":11000,\"2025\":13409,\"2026\":9000,\"2027\":12},\"gender\":{\"female\":30,\"male\":10,\"unisex\":60},\"notes\":[[\"Musk\",73159],[\"Vanilla\",36579]],\"perfumers\":[[\"Alberto Morillas\",562],[\"Dominique Ropion\",465]],\"countries\":[[\"France\",2],[\"Italy\",1]]}",
+     "fetched_at": 1796558400,
+     "tried_at": 0
+    }
+   ]
+  },
+  "output": "{\"asOf\":\"2026-12-06\",\"perfumes\":146318,\"brands\":null,\"growth\":{\"year\":2025,\"perfumes\":13409,\"perDay\":36.7},\"years\":[{\"year\":2026,\"perfumes\":9000},{\"year\":2025,\"perfumes\":13409},{\"year\":2024,\"perfumes\":11000},{\"year\":1900,\"perfumes\":2},{\"year\":1533,\"perfumes\":1}],\"gender\":{\"female\":0.3,\"male\":0.1,\"unisex\":0.6},\"notes\":[{\"name\":\"Musk\",\"share\":0.5},{\"name\":\"Vanilla\",\"share\":0.25}],\"perfumers\":[{\"name\":\"Alberto Morillas\",\"perfumes\":562},{\"name\":\"Dominique Ropion\",\"perfumes\":465}],\"countries\":[{\"name\":\"France\",\"share\":0.6667},{\"name\":\"Italy\",\"share\":0.3333}]}"
+ },
+ {
+  "input": {
+   "now": 1796558400000,
+   "rows": [
+    {
+     "source": "second",
+     "data": "{\"perfumes\":146318,\"years\":{\"1533\":1,\"1900\":2,\"2024\":11000,\"2025\":13409,\"2026\":9000,\"2027\":12},\"gender\":{\"female\":30,\"male\":10,\"unisex\":60},\"notes\":[[\"Musk\",73159],[\"Vanilla\",36579]],\"perfumers\":[[\"Alberto Morillas\",562],[\"Dominique Ropion\",465]],\"countries\":[[\"United States\",31001],[\"France\",20999],[\"Italy\",3],[\"Oman\",1]]}",
+     "fetched_at": 1796558400,
+     "tried_at": 0
+    }
+   ]
+  },
+  "output": "{\"asOf\":\"2026-12-06\",\"perfumes\":146318,\"brands\":null,\"growth\":{\"year\":2025,\"perfumes\":13409,\"perDay\":36.7},\"years\":[{\"year\":2026,\"perfumes\":9000},{\"year\":2025,\"perfumes\":13409},{\"year\":2024,\"perfumes\":11000},{\"year\":1900,\"perfumes\":2},{\"year\":1533,\"perfumes\":1}],\"gender\":{\"female\":0.3,\"male\":0.1,\"unisex\":0.6},\"notes\":[{\"name\":\"Musk\",\"share\":0.5},{\"name\":\"Vanilla\",\"share\":0.25}],\"perfumers\":[{\"name\":\"Alberto Morillas\",\"perfumes\":562},{\"name\":\"Dominique Ropion\",\"perfumes\":465}],\"countries\":[{\"name\":\"United States\",\"share\":0.5961},{\"name\":\"France\",\"share\":0.4038},{\"name\":\"Italy\",\"share\":0.0001},{\"name\":\"Oman\",\"share\":0}]}"
+ },
+ {
+  "input": {
+   "now": 1796558400000,
+   "rows": [
+    {
+     "source": "second",
+     "data": "{\"perfumes\":146318,\"years\":{\"1533\":1,\"1900\":2,\"2024\":11000,\"2025\":13409,\"2026\":9000,\"2027\":12},\"gender\":{\"female\":30,\"male\":10,\"unisex\":60},\"notes\":[[\"Musk\",73159],[\"Vanilla\",36579]],\"perfumers\":[[\"Alberto Morillas\",562],[\"Dominique Ropion\",465]],\"countries\":[[\"France\",1],[\"Italy\",19999]]}",
+     "fetched_at": 1796558400,
+     "tried_at": 0
+    }
+   ]
+  },
+  "output": "{\"asOf\":\"2026-12-06\",\"perfumes\":146318,\"brands\":null,\"growth\":{\"year\":2025,\"perfumes\":13409,\"perDay\":36.7},\"years\":[{\"year\":2026,\"perfumes\":9000},{\"year\":2025,\"perfumes\":13409},{\"year\":2024,\"perfumes\":11000},{\"year\":1900,\"perfumes\":2},{\"year\":1533,\"perfumes\":1}],\"gender\":{\"female\":0.3,\"male\":0.1,\"unisex\":0.6},\"notes\":[{\"name\":\"Musk\",\"share\":0.5},{\"name\":\"Vanilla\",\"share\":0.25}],\"perfumers\":[{\"name\":\"Alberto Morillas\",\"perfumes\":562},{\"name\":\"Dominique Ropion\",\"perfumes\":465}],\"countries\":[{\"name\":\"France\",\"share\":0.0001},{\"name\":\"Italy\",\"share\":1}]}"
+ },
+ {
+  "input": {
+   "now": 1796558400000,
+   "rows": [
+    {
+     "source": "second",
+     "data": "{\"perfumes\":146318,\"years\":{\"1533\":1,\"1900\":2,\"2024\":11000,\"2025\":13409,\"2026\":9000,\"2027\":12},\"gender\":{\"female\":30,\"male\":10,\"unisex\":60},\"notes\":[[\"Musk\",73159],[\"Vanilla\",36579]],\"perfumers\":[[\"Alberto Morillas\",562],[\"Dominique Ropion\",465]],\"countries\":[[\"France\",3],[\"Italy\",39997]]}",
+     "fetched_at": 1796558400,
+     "tried_at": 0
+    }
+   ]
+  },
+  "output": "{\"asOf\":\"2026-12-06\",\"perfumes\":146318,\"brands\":null,\"growth\":{\"year\":2025,\"perfumes\":13409,\"perDay\":36.7},\"years\":[{\"year\":2026,\"perfumes\":9000},{\"year\":2025,\"perfumes\":13409},{\"year\":2024,\"perfumes\":11000},{\"year\":1900,\"perfumes\":2},{\"year\":1533,\"perfumes\":1}],\"gender\":{\"female\":0.3,\"male\":0.1,\"unisex\":0.6},\"notes\":[{\"name\":\"Musk\",\"share\":0.5},{\"name\":\"Vanilla\",\"share\":0.25}],\"perfumers\":[{\"name\":\"Alberto Morillas\",\"perfumes\":562},{\"name\":\"Dominique Ropion\",\"perfumes\":465}],\"countries\":[{\"name\":\"France\",\"share\":0.0001},{\"name\":\"Italy\",\"share\":0.9999}]}"
+ },
+ {
+  "input": {
+   "now": 1796558400000,
+   "rows": [
+    {
+     "source": "second",
+     "data": "{\"perfumes\":146318,\"years\":{\"1533\":1,\"1900\":2,\"2024\":11000,\"2025\":13409,\"2026\":9000,\"2027\":12},\"gender\":{\"female\":30,\"male\":10,\"unisex\":60},\"notes\":[],\"perfumers\":[],\"countries\":[]}",
+     "fetched_at": 1796558400,
+     "tried_at": 0
+    }
+   ]
+  },
+  "output": "{\"asOf\":\"2026-12-06\",\"perfumes\":146318,\"brands\":null,\"growth\":{\"year\":2025,\"perfumes\":13409,\"perDay\":36.7},\"years\":[{\"year\":2026,\"perfumes\":9000},{\"year\":2025,\"perfumes\":13409},{\"year\":2024,\"perfumes\":11000},{\"year\":1900,\"perfumes\":2},{\"year\":1533,\"perfumes\":1}],\"gender\":{\"female\":0.3,\"male\":0.1,\"unisex\":0.6},\"notes\":[],\"perfumers\":[],\"countries\":[]}"
+ },
+ {
+  "input": {
+   "now": 1796558400000,
+   "rows": [
+    {
+     "source": "second",
+     "data": "{\"perfumes\":146318,\"years\":{\"1533\":1,\"1900\":2,\"2024\":11000,\"2025\":13409,\"2026\":9000,\"2027\":12},\"gender\":{\"female\":30,\"male\":10,\"unisex\":60},\"notes\":[[\"Note 0\",100000],[\"Note 1\",99003],[\"Note 2\",98006],[\"Note 3\",97009],[\"Note 4\",96012],[\"Note 5\",95015],[\"Note 6\",94018],[\"Note 7\",93021],[\"Note 8\",92024],[\"Note 9\",91027],[\"Note 10\",90030],[\"Note 11\",89033],[\"Note 12\",88036],[\"Note 13\",87039],[\"Note 14\",86042],[\"Note 15\",85045],[\"Note 16\",84048],[\"Note 17\",83051],[\"Note 18\",82054],[\"Note 19\",81057],[\"Note 20\",80060],[\"Note 21\",79063],[\"Note 22\",78066],[\"Note 23\",77069],[\"Note 24\",76072],[\"Note 25\",75075],[\"Note 26\",74078],[\"Note 27\",73081],[\"Note 28\",72084],[\"Note 29\",71087],[\"Note 30\",70090],[\"Note 31\",69093],[\"Note 32\",68096],[\"Note 33\",67099],[\"Note 34\",66102],[\"Note 35\",65105],[\"Note 36\",64108],[\"Note 37\",63111],[\"Note 38\",62114],[\"Note 39\",61117],[\"Note 40\",60120],[\"Note 41\",59123],[\"Note 42\",58126],[\"Note 43\",57129],[\"Note 44\",56132],[\"Note 45\",55135],[\"Note 46\",54138],[\"Note 47\",53141],[\"Note 48\",52144],[\"Note 49\",51147],[\"Note 50\",50150],[\"Note 51\",49153],[\"Note 52\",48156],[\"Note 53\",47159],[\"Note 54\",46162],[\"Note 55\",45165],[\"Note 56\",44168],[\"Note 57\",43171],[\"Note 58\",42174],[\"Note 59\",41177],[\"Note 60\",40180],[\"Note 61\",39183],[\"Note 62\",38186],[\"Note 63\",37189],[\"Note 64\",36192],[\"Note 65\",35195],[\"Note 66\",34198],[\"Note 67\",33201],[\"Note 68\",32204],[\"Note 69\",31207],[\"Note 70\",30210],[\"Note 71\",29213],[\"Note 72\",28216],[\"Note 73\",27219],[\"Note 74\",26222],[\"Note 75\",25225],[\"Note 76\",24228],[\"Note 77\",23231],[\"Note 78\",22234],[\"Note 79\",21237],[\"Note 80\",20240],[\"Note 81\",19243],[\"Note 82\",18246],[\"Note 83\",17249],[\"Note 84\",16252],[\"Note 85\",15255],[\"Note 86\",14258],[\"Note 87\",13261],[\"Note 88\",12264],[\"Note 89\",11267],[\"Note 90\",10270],[\"Note 91\",9273],[\"Note 92\",8276],[\"Note 93\",7279],[\"Note 94\",6282],[\"Note 95\",5285],[\"Note 96\",4288],[\"Note 97\",3291],[\"Note 98\",2294],[\"Note 99\",1297]],\"perfumers\":[[\"Nose é \\\"0\\\"\",1000],[\"Nose é \\\"1\\\"\",999],[\"Nose é \\\"2\\\"\",998],[\"Nose é \\\"3\\\"\",997],[\"Nose é \\\"4\\\"\",996],[\"Nose é \\\"5\\\"\",995],[\"Nose é \\\"6\\\"\",994],[\"Nose é \\\"7\\\"\",993],[\"Nose é \\\"8\\\"\",992],[\"Nose é \\\"9\\\"\",991],[\"Nose é \\\"10\\\"\",990],[\"Nose é \\\"11\\\"\",989],[\"Nose é \\\"12\\\"\",988],[\"Nose é \\\"13\\\"\",987],[\"Nose é \\\"14\\\"\",986],[\"Nose é \\\"15\\\"\",985],[\"Nose é \\\"16\\\"\",984],[\"Nose é \\\"17\\\"\",983],[\"Nose é \\\"18\\\"\",982],[\"Nose é \\\"19\\\"\",981],[\"Nose é \\\"20\\\"\",980],[\"Nose é \\\"21\\\"\",979],[\"Nose é \\\"22\\\"\",978],[\"Nose é \\\"23\\\"\",977],[\"Nose é \\\"24\\\"\",976],[\"Nose é \\\"25\\\"\",975],[\"Nose é \\\"26\\\"\",974],[\"Nose é \\\"27\\\"\",973],[\"Nose é \\\"28\\\"\",972],[\"Nose é \\\"29\\\"\",971],[\"Nose é \\\"30\\\"\",970],[\"Nose é \\\"31\\\"\",969],[\"Nose é \\\"32\\\"\",968],[\"Nose é \\\"33\\\"\",967],[\"Nose é \\\"34\\\"\",966],[\"Nose é \\\"35\\\"\",965],[\"Nose é \\\"36\\\"\",964],[\"Nose é \\\"37\\\"\",963],[\"Nose é \\\"38\\\"\",962],[\"Nose é \\\"39\\\"\",961],[\"Nose é \\\"40\\\"\",960],[\"Nose é \\\"41\\\"\",959],[\"Nose é \\\"42\\\"\",958],[\"Nose é \\\"43\\\"\",957],[\"Nose é \\\"44\\\"\",956],[\"Nose é \\\"45\\\"\",955],[\"Nose é \\\"46\\\"\",954],[\"Nose é \\\"47\\\"\",953],[\"Nose é \\\"48\\\"\",952],[\"Nose é \\\"49\\\"\",951],[\"Nose é \\\"50\\\"\",950],[\"Nose é \\\"51\\\"\",949],[\"Nose é \\\"52\\\"\",948],[\"Nose é \\\"53\\\"\",947],[\"Nose é \\\"54\\\"\",946],[\"Nose é \\\"55\\\"\",945],[\"Nose é \\\"56\\\"\",944],[\"Nose é \\\"57\\\"\",943],[\"Nose é \\\"58\\\"\",942],[\"Nose é \\\"59\\\"\",941],[\"Nose é \\\"60\\\"\",940],[\"Nose é \\\"61\\\"\",939],[\"Nose é \\\"62\\\"\",938],[\"Nose é \\\"63\\\"\",937],[\"Nose é \\\"64\\\"\",936],[\"Nose é \\\"65\\\"\",935],[\"Nose é \\\"66\\\"\",934],[\"Nose é \\\"67\\\"\",933],[\"Nose é \\\"68\\\"\",932],[\"Nose é \\\"69\\\"\",931],[\"Nose é \\\"70\\\"\",930],[\"Nose é \\\"71\\\"\",929],[\"Nose é \\\"72\\\"\",928],[\"Nose é \\\"73\\\"\",927],[\"Nose é \\\"74\\\"\",926],[\"Nose é \\\"75\\\"\",925],[\"Nose é \\\"76\\\"\",924],[\"Nose é \\\"77\\\"\",923],[\"Nose é \\\"78\\\"\",922],[\"Nose é \\\"79\\\"\",921],[\"Nose é \\\"80\\\"\",920],[\"Nose é \\\"81\\\"\",919],[\"Nose é \\\"82\\\"\",918],[\"Nose é \\\"83\\\"\",917],[\"Nose é \\\"84\\\"\",916],[\"Nose é \\\"85\\\"\",915],[\"Nose é \\\"86\\\"\",914],[\"Nose é \\\"87\\\"\",913],[\"Nose é \\\"88\\\"\",912],[\"Nose é \\\"89\\\"\",911],[\"Nose é \\\"90\\\"\",910],[\"Nose é \\\"91\\\"\",909],[\"Nose é \\\"92\\\"\",908],[\"Nose é \\\"93\\\"\",907],[\"Nose é \\\"94\\\"\",906],[\"Nose é \\\"95\\\"\",905],[\"Nose é \\\"96\\\"\",904],[\"Nose é \\\"97\\\"\",903],[\"Nose é \\\"98\\\"\",902],[\"Nose é \\\"99\\\"\",901]],\"countries\":[[\"United States\",50],[\"France\",30],[\"Italy\",20]]}",
+     "fetched_at": 1796558400,
+     "tried_at": 0
+    }
+   ]
+  },
+  "output": "{\"asOf\":\"2026-12-06\",\"perfumes\":146318,\"brands\":null,\"growth\":{\"year\":2025,\"perfumes\":13409,\"perDay\":36.7},\"years\":[{\"year\":2026,\"perfumes\":9000},{\"year\":2025,\"perfumes\":13409},{\"year\":2024,\"perfumes\":11000},{\"year\":1900,\"perfumes\":2},{\"year\":1533,\"perfumes\":1}],\"gender\":{\"female\":0.3,\"male\":0.1,\"unisex\":0.6},\"notes\":[{\"name\":\"Note 0\",\"share\":0.6834},{\"name\":\"Note 1\",\"share\":0.6766},{\"name\":\"Note 2\",\"share\":0.6698},{\"name\":\"Note 3\",\"share\":0.663},{\"name\":\"Note 4\",\"share\":0.6562},{\"name\":\"Note 5\",\"share\":0.6494},{\"name\":\"Note 6\",\"share\":0.6426},{\"name\":\"Note 7\",\"share\":0.6357},{\"name\":\"Note 8\",\"share\":0.6289},{\"name\":\"Note 9\",\"share\":0.6221},{\"name\":\"Note 10\",\"share\":0.6153},{\"name\":\"Note 11\",\"share\":0.6085},{\"name\":\"Note 12\",\"share\":0.6017},{\"name\":\"Note 13\",\"share\":0.5949},{\"name\":\"Note 14\",\"share\":0.588},{\"name\":\"Note 15\",\"share\":0.5812},{\"name\":\"Note 16\",\"share\":0.5744},{\"name\":\"Note 17\",\"share\":0.5676},{\"name\":\"Note 18\",\"share\":0.5608},{\"name\":\"Note 19\",\"share\":0.554},{\"name\":\"Note 20\",\"share\":0.5472},{\"name\":\"Note 21\",\"share\":0.5404},{\"name\":\"Note 22\",\"share\":0.5335},{\"name\":\"Note 23\",\"share\":0.5267},{\"name\":\"Note 24\",\"share\":0.5199},{\"name\":\"Note 25\",\"share\":0.5131},{\"name\":\"Note 26\",\"share\":0.5063},{\"name\":\"Note 27\",\"share\":0.4995},{\"name\":\"Note 28\",\"share\":0.4927},{\"name\":\"Note 29\",\"share\":0.4858},{\"name\":\"Note 30\",\"share\":0.479},{\"name\":\"Note 31\",\"share\":0.4722},{\"name\":\"Note 32\",\"share\":0.4654},{\"name\":\"Note 33\",\"share\":0.4586},{\"name\":\"Note 34\",\"share\":0.4518},{\"name\":\"Note 35\",\"share\":0.445},{\"name\":\"Note 36\",\"share\":0.4381},{\"name\":\"Note 37\",\"share\":0.4313},{\"name\":\"Note 38\",\"share\":0.4245},{\"name\":\"Note 39\",\"share\":0.4177},{\"name\":\"Note 40\",\"share\":0.4109},{\"name\":\"Note 41\",\"share\":0.4041},{\"name\":\"Note 42\",\"share\":0.3973},{\"name\":\"Note 43\",\"share\":0.3904},{\"name\":\"Note 44\",\"share\":0.3836},{\"name\":\"Note 45\",\"share\":0.3768},{\"name\":\"Note 46\",\"share\":0.37},{\"name\":\"Note 47\",\"share\":0.3632},{\"name\":\"Note 48\",\"share\":0.3564},{\"name\":\"Note 49\",\"share\":0.3496},{\"name\":\"Note 50\",\"share\":0.3427},{\"name\":\"Note 51\",\"share\":0.3359},{\"name\":\"Note 52\",\"share\":0.3291},{\"name\":\"Note 53\",\"share\":0.3223},{\"name\":\"Note 54\",\"share\":0.3155},{\"name\":\"Note 55\",\"share\":0.3087},{\"name\":\"Note 56\",\"share\":0.3019},{\"name\":\"Note 57\",\"share\":0.295},{\"name\":\"Note 58\",\"share\":0.2882},{\"name\":\"Note 59\",\"share\":0.2814},{\"name\":\"Note 60\",\"share\":0.2746},{\"name\":\"Note 61\",\"share\":0.2678},{\"name\":\"Note 62\",\"share\":0.261},{\"name\":\"Note 63\",\"share\":0.2542},{\"name\":\"Note 64\",\"share\":0.2474},{\"name\":\"Note 65\",\"share\":0.2405},{\"name\":\"Note 66\",\"share\":0.2337},{\"name\":\"Note 67\",\"share\":0.2269},{\"name\":\"Note 68\",\"share\":0.2201},{\"name\":\"Note 69\",\"share\":0.2133},{\"name\":\"Note 70\",\"share\":0.2065},{\"name\":\"Note 71\",\"share\":0.1997},{\"name\":\"Note 72\",\"share\":0.1928},{\"name\":\"Note 73\",\"share\":0.186},{\"name\":\"Note 74\",\"share\":0.1792},{\"name\":\"Note 75\",\"share\":0.1724},{\"name\":\"Note 76\",\"share\":0.1656},{\"name\":\"Note 77\",\"share\":0.1588},{\"name\":\"Note 78\",\"share\":0.152},{\"name\":\"Note 79\",\"share\":0.1451},{\"name\":\"Note 80\",\"share\":0.1383},{\"name\":\"Note 81\",\"share\":0.1315},{\"name\":\"Note 82\",\"share\":0.1247},{\"name\":\"Note 83\",\"share\":0.1179},{\"name\":\"Note 84\",\"share\":0.1111},{\"name\":\"Note 85\",\"share\":0.1043},{\"name\":\"Note 86\",\"share\":0.0974},{\"name\":\"Note 87\",\"share\":0.0906},{\"name\":\"Note 88\",\"share\":0.0838},{\"name\":\"Note 89\",\"share\":0.077},{\"name\":\"Note 90\",\"share\":0.0702},{\"name\":\"Note 91\",\"share\":0.0634},{\"name\":\"Note 92\",\"share\":0.0566},{\"name\":\"Note 93\",\"share\":0.0497},{\"name\":\"Note 94\",\"share\":0.0429},{\"name\":\"Note 95\",\"share\":0.0361},{\"name\":\"Note 96\",\"share\":0.0293},{\"name\":\"Note 97\",\"share\":0.0225},{\"name\":\"Note 98\",\"share\":0.0157},{\"name\":\"Note 99\",\"share\":0.0089}],\"perfumers\":[{\"name\":\"Nose é \\\"0\\\"\",\"perfumes\":1000},{\"name\":\"Nose é \\\"1\\\"\",\"perfumes\":999},{\"name\":\"Nose é \\\"2\\\"\",\"perfumes\":998},{\"name\":\"Nose é \\\"3\\\"\",\"perfumes\":997},{\"name\":\"Nose é \\\"4\\\"\",\"perfumes\":996},{\"name\":\"Nose é \\\"5\\\"\",\"perfumes\":995},{\"name\":\"Nose é \\\"6\\\"\",\"perfumes\":994},{\"name\":\"Nose é \\\"7\\\"\",\"perfumes\":993},{\"name\":\"Nose é \\\"8\\\"\",\"perfumes\":992},{\"name\":\"Nose é \\\"9\\\"\",\"perfumes\":991},{\"name\":\"Nose é \\\"10\\\"\",\"perfumes\":990},{\"name\":\"Nose é \\\"11\\\"\",\"perfumes\":989},{\"name\":\"Nose é \\\"12\\\"\",\"perfumes\":988},{\"name\":\"Nose é \\\"13\\\"\",\"perfumes\":987},{\"name\":\"Nose é \\\"14\\\"\",\"perfumes\":986},{\"name\":\"Nose é \\\"15\\\"\",\"perfumes\":985},{\"name\":\"Nose é \\\"16\\\"\",\"perfumes\":984},{\"name\":\"Nose é \\\"17\\\"\",\"perfumes\":983},{\"name\":\"Nose é \\\"18\\\"\",\"perfumes\":982},{\"name\":\"Nose é \\\"19\\\"\",\"perfumes\":981},{\"name\":\"Nose é \\\"20\\\"\",\"perfumes\":980},{\"name\":\"Nose é \\\"21\\\"\",\"perfumes\":979},{\"name\":\"Nose é \\\"22\\\"\",\"perfumes\":978},{\"name\":\"Nose é \\\"23\\\"\",\"perfumes\":977},{\"name\":\"Nose é \\\"24\\\"\",\"perfumes\":976},{\"name\":\"Nose é \\\"25\\\"\",\"perfumes\":975},{\"name\":\"Nose é \\\"26\\\"\",\"perfumes\":974},{\"name\":\"Nose é \\\"27\\\"\",\"perfumes\":973},{\"name\":\"Nose é \\\"28\\\"\",\"perfumes\":972},{\"name\":\"Nose é \\\"29\\\"\",\"perfumes\":971},{\"name\":\"Nose é \\\"30\\\"\",\"perfumes\":970},{\"name\":\"Nose é \\\"31\\\"\",\"perfumes\":969},{\"name\":\"Nose é \\\"32\\\"\",\"perfumes\":968},{\"name\":\"Nose é \\\"33\\\"\",\"perfumes\":967},{\"name\":\"Nose é \\\"34\\\"\",\"perfumes\":966},{\"name\":\"Nose é \\\"35\\\"\",\"perfumes\":965},{\"name\":\"Nose é \\\"36\\\"\",\"perfumes\":964},{\"name\":\"Nose é \\\"37\\\"\",\"perfumes\":963},{\"name\":\"Nose é \\\"38\\\"\",\"perfumes\":962},{\"name\":\"Nose é \\\"39\\\"\",\"perfumes\":961},{\"name\":\"Nose é \\\"40\\\"\",\"perfumes\":960},{\"name\":\"Nose é \\\"41\\\"\",\"perfumes\":959},{\"name\":\"Nose é \\\"42\\\"\",\"perfumes\":958},{\"name\":\"Nose é \\\"43\\\"\",\"perfumes\":957},{\"name\":\"Nose é \\\"44\\\"\",\"perfumes\":956},{\"name\":\"Nose é \\\"45\\\"\",\"perfumes\":955},{\"name\":\"Nose é \\\"46\\\"\",\"perfumes\":954},{\"name\":\"Nose é \\\"47\\\"\",\"perfumes\":953},{\"name\":\"Nose é \\\"48\\\"\",\"perfumes\":952},{\"name\":\"Nose é \\\"49\\\"\",\"perfumes\":951},{\"name\":\"Nose é \\\"50\\\"\",\"perfumes\":950},{\"name\":\"Nose é \\\"51\\\"\",\"perfumes\":949},{\"name\":\"Nose é \\\"52\\\"\",\"perfumes\":948},{\"name\":\"Nose é \\\"53\\\"\",\"perfumes\":947},{\"name\":\"Nose é \\\"54\\\"\",\"perfumes\":946},{\"name\":\"Nose é \\\"55\\\"\",\"perfumes\":945},{\"name\":\"Nose é \\\"56\\\"\",\"perfumes\":944},{\"name\":\"Nose é \\\"57\\\"\",\"perfumes\":943},{\"name\":\"Nose é \\\"58\\\"\",\"perfumes\":942},{\"name\":\"Nose é \\\"59\\\"\",\"perfumes\":941},{\"name\":\"Nose é \\\"60\\\"\",\"perfumes\":940},{\"name\":\"Nose é \\\"61\\\"\",\"perfumes\":939},{\"name\":\"Nose é \\\"62\\\"\",\"perfumes\":938},{\"name\":\"Nose é \\\"63\\\"\",\"perfumes\":937},{\"name\":\"Nose é \\\"64\\\"\",\"perfumes\":936},{\"name\":\"Nose é \\\"65\\\"\",\"perfumes\":935},{\"name\":\"Nose é \\\"66\\\"\",\"perfumes\":934},{\"name\":\"Nose é \\\"67\\\"\",\"perfumes\":933},{\"name\":\"Nose é \\\"68\\\"\",\"perfumes\":932},{\"name\":\"Nose é \\\"69\\\"\",\"perfumes\":931},{\"name\":\"Nose é \\\"70\\\"\",\"perfumes\":930},{\"name\":\"Nose é \\\"71\\\"\",\"perfumes\":929},{\"name\":\"Nose é \\\"72\\\"\",\"perfumes\":928},{\"name\":\"Nose é \\\"73\\\"\",\"perfumes\":927},{\"name\":\"Nose é \\\"74\\\"\",\"perfumes\":926},{\"name\":\"Nose é \\\"75\\\"\",\"perfumes\":925},{\"name\":\"Nose é \\\"76\\\"\",\"perfumes\":924},{\"name\":\"Nose é \\\"77\\\"\",\"perfumes\":923},{\"name\":\"Nose é \\\"78\\\"\",\"perfumes\":922},{\"name\":\"Nose é \\\"79\\\"\",\"perfumes\":921},{\"name\":\"Nose é \\\"80\\\"\",\"perfumes\":920},{\"name\":\"Nose é \\\"81\\\"\",\"perfumes\":919},{\"name\":\"Nose é \\\"82\\\"\",\"perfumes\":918},{\"name\":\"Nose é \\\"83\\\"\",\"perfumes\":917},{\"name\":\"Nose é \\\"84\\\"\",\"perfumes\":916},{\"name\":\"Nose é \\\"85\\\"\",\"perfumes\":915},{\"name\":\"Nose é \\\"86\\\"\",\"perfumes\":914},{\"name\":\"Nose é \\\"87\\\"\",\"perfumes\":913},{\"name\":\"Nose é \\\"88\\\"\",\"perfumes\":912},{\"name\":\"Nose é \\\"89\\\"\",\"perfumes\":911},{\"name\":\"Nose é \\\"90\\\"\",\"perfumes\":910},{\"name\":\"Nose é \\\"91\\\"\",\"perfumes\":909},{\"name\":\"Nose é \\\"92\\\"\",\"perfumes\":908},{\"name\":\"Nose é \\\"93\\\"\",\"perfumes\":907},{\"name\":\"Nose é \\\"94\\\"\",\"perfumes\":906},{\"name\":\"Nose é \\\"95\\\"\",\"perfumes\":905},{\"name\":\"Nose é \\\"96\\\"\",\"perfumes\":904},{\"name\":\"Nose é \\\"97\\\"\",\"perfumes\":903},{\"name\":\"Nose é \\\"98\\\"\",\"perfumes\":902},{\"name\":\"Nose é \\\"99\\\"\",\"perfumes\":901}],\"countries\":[{\"name\":\"United States\",\"share\":0.5},{\"name\":\"France\",\"share\":0.3},{\"name\":\"Italy\",\"share\":0.2}]}"
+ },
+ {
+  "input": {
+   "now": 1796558400000,
+   "rows": [
+    {
+     "source": "second",
+     "data": "{\"perfumes\":0,\"years\":{\"1533\":1,\"1900\":2,\"2024\":11000,\"2025\":13409,\"2026\":9000,\"2027\":12},\"gender\":{\"female\":30,\"male\":10,\"unisex\":60},\"notes\":[[\"Musk\",73159],[\"Vanilla\",36579]],\"perfumers\":[[\"Alberto Morillas\",562],[\"Dominique Ropion\",465]],\"countries\":[[\"United States\",50],[\"France\",30],[\"Italy\",20]]}",
+     "fetched_at": 1796558400,
+     "tried_at": 0
+    }
+   ]
+  },
+  "output": "{\"asOf\":\"2026-12-06\",\"perfumes\":0,\"brands\":null,\"growth\":{\"year\":2025,\"perfumes\":13409,\"perDay\":36.7},\"years\":[{\"year\":2026,\"perfumes\":9000},{\"year\":2025,\"perfumes\":13409},{\"year\":2024,\"perfumes\":11000},{\"year\":1900,\"perfumes\":2},{\"year\":1533,\"perfumes\":1}],\"gender\":{\"female\":0.3,\"male\":0.1,\"unisex\":0.6},\"notes\":[{\"name\":\"Musk\",\"share\":null},{\"name\":\"Vanilla\",\"share\":null}],\"perfumers\":[{\"name\":\"Alberto Morillas\",\"perfumes\":562},{\"name\":\"Dominique Ropion\",\"perfumes\":465}],\"countries\":[{\"name\":\"United States\",\"share\":0.5},{\"name\":\"France\",\"share\":0.3},{\"name\":\"Italy\",\"share\":0.2}]}"
+ }
+]

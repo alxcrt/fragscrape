@@ -1,0 +1,284 @@
+[
+ {
+  "input": "image_variant/files/jest-photo-bottle.jpg",
+  "output": {
+   "x": 0.34765625,
+   "y": 0.19921875,
+   "w": 0.3046875,
+   "h": 0.703125
+  }
+ },
+ {
+  "input": "image_variant/files/jest-photo-empty.jpg",
+  "output": null
+ },
+ {
+  "input": "image_variant/files/jest-cutout-400.webp",
+  "output": {
+   "x": 0.25,
+   "y": 0.09765625,
+   "w": 0.25,
+   "h": 0.8046875
+  }
+ },
+ {
+  "input": "image_process/photos/bottle-1600-outline.jpg",
+  "output": {
+   "x": 0.2890625,
+   "y": 0.09765625,
+   "w": 0.421875,
+   "h": 0.8125
+  }
+ },
+ {
+  "input": "image_process/photos/bottle-2400-outline.jpg",
+  "output": {
+   "x": 0.2890625,
+   "y": 0.09765625,
+   "w": 0.421875,
+   "h": 0.8125
+  }
+ },
+ {
+  "input": "image_process/photos/bottle-500-outline.jpg",
+  "output": {
+   "x": 0.2890625,
+   "y": 0.09765625,
+   "w": 0.421875,
+   "h": 0.8125
+  }
+ },
+ {
+  "input": "image_process/photos/bottle-800-outline.jpg",
+  "output": {
+   "x": 0.2890625,
+   "y": 0.09765625,
+   "w": 0.421875,
+   "h": 0.8125
+  }
+ },
+ {
+  "input": "image_process/photos/bottle-800-washed.jpg",
+  "output": {
+   "x": 0.33984375,
+   "y": 0.09765625,
+   "w": 0.3203125,
+   "h": 0.60546875
+  }
+ },
+ {
+  "input": "image_process/photos/boxed-2400.jpg",
+  "output": {
+   "x": 0.2109375,
+   "y": 0.07421875,
+   "w": 0.59375,
+   "h": 0.83203125
+  }
+ },
+ {
+  "input": "image_process/photos/boxed-800.jpg",
+  "output": {
+   "x": 0.2109375,
+   "y": 0.07421875,
+   "w": 0.59375,
+   "h": 0.83203125
+  }
+ },
+ {
+  "input": "image_process/photos/coming-soon-300.jpg",
+  "output": {
+   "x": 0.17543859649122806,
+   "y": 0.1171875,
+   "w": 0.6491228070175439,
+   "h": 0.7578125
+  }
+ },
+ {
+  "input": "image_process/photos/coming-soon-cropped.webp",
+  "output": {
+   "x": 0.16374269005847952,
+   "y": 0.1015625,
+   "w": 0.672514619883041,
+   "h": 0.7890625
+  }
+ },
+ {
+  "input": "image_process/photos/coming-soon.png",
+  "output": {
+   "x": 0.17543859649122806,
+   "y": 0.1171875,
+   "w": 0.6491228070175439,
+   "h": 0.7578125
+  }
+ },
+ {
+  "input": "image_process/photos/cutout-rose-600.png",
+  "output": {
+   "x": 0.328125,
+   "y": 0.09765625,
+   "w": 0.34375,
+   "h": 0.8359375
+  }
+ },
+ {
+  "input": "image_process/photos/grey-400x600.png",
+  "output": null
+ },
+ {
+  "input": "image_process/photos/plain-bottle.jpg",
+  "output": {
+   "x": 0.24561403508771928,
+   "y": 0.1328125,
+   "w": 0.5087719298245614,
+   "h": 0.7578125
+  }
+ },
+ {
+  "input": "image_process/photos/scene-800.jpg",
+  "output": {
+   "x": 0,
+   "y": 0.24609375,
+   "w": 1,
+   "h": 0.75390625
+  }
+ },
+ {
+  "input": "image_process/photos/studio-amber-1200.jpg",
+  "output": {
+   "x": 0.265625,
+   "y": 0.078125,
+   "w": 0.51171875,
+   "h": 0.859375
+  }
+ },
+ {
+  "input": "image_process/photos/studio-amber-160.jpg",
+  "output": {
+   "x": 0.265625,
+   "y": 0.0703125,
+   "w": 0.48046875,
+   "h": 0.83984375
+  }
+ },
+ {
+  "input": "image_process/photos/studio-clear-1000.jpg",
+  "output": {
+   "x": 0.296875,
+   "y": 0.05859375,
+   "w": 0.44921875,
+   "h": 0.8984375
+  }
+ },
+ {
+  "input": "image_process/photos/studio-grey.jpg",
+  "output": {
+   "x": 0.296875,
+   "y": 0.05859375,
+   "w": 0.44921875,
+   "h": 0.8984375
+  }
+ },
+ {
+  "input": "image_process/photos/studio-rose-900x1200.jpg",
+  "output": {
+   "x": 0.328125,
+   "y": 0.09765625,
+   "w": 0.390625,
+   "h": 0.86328125
+  }
+ },
+ {
+  "input": "image_process/photos/studio-tall-700x1400.webp",
+  "output": {
+   "x": 0.3984375,
+   "y": 0.0390625,
+   "w": 0.25,
+   "h": 0.94140625
+  }
+ },
+ {
+  "input": "image_process/photos/white-200.png",
+  "output": null
+ },
+ {
+  "input": "pixels/files/rgb.png",
+  "output": {
+   "x": 0.26953125,
+   "y": 0.07291666666666667,
+   "w": 0.51171875,
+   "h": 0.859375
+  }
+ },
+ {
+  "input": "pixels/files/rgba.png",
+  "output": {
+   "x": 0.328125,
+   "y": 0.09765625,
+   "w": 0.34765625,
+   "h": 0.84375
+  }
+ },
+ {
+  "input": "pixels/files/baseline.jpg",
+  "output": {
+   "x": 0.26953125,
+   "y": 0.07291666666666667,
+   "w": 0.51171875,
+   "h": 0.8645833333333334
+  }
+ },
+ {
+  "input": "pixels/files/odd-157x113.jpg",
+  "output": {
+   "x": 0.39453125,
+   "y": 0.021739130434782608,
+   "w": 0.24609375,
+   "h": 0.967391304347826
+  }
+ },
+ {
+  "input": "pixels/files/grey.jpg",
+  "output": {
+   "x": 0.26953125,
+   "y": 0.078125,
+   "w": 0.51171875,
+   "h": 0.859375
+  }
+ },
+ {
+  "input": "pixels/files/lossy.webp",
+  "output": {
+   "x": 0.26953125,
+   "y": 0.06770833333333333,
+   "w": 0.51171875,
+   "h": 0.8697916666666666
+  }
+ },
+ {
+  "input": "pixels/files/opaque.gif",
+  "output": {
+   "x": 0.26953125,
+   "y": 0.07291666666666667,
+   "w": 0.515625,
+   "h": 0.8645833333333334
+  }
+ },
+ {
+  "input": "pixels/files/encode-flat.webp",
+  "output": {
+   "x": 0.265625,
+   "y": 0.078125,
+   "w": 0.46875,
+   "h": 0.82421875
+  }
+ },
+ {
+  "input": "pixels/files/encode-cutout.webp",
+  "output": {
+   "x": 0.265625,
+   "y": 0.078125,
+   "w": 0.46875,
+   "h": 0.82421875
+  }
+ }
+]

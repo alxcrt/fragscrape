@@ -1,0 +1,4 @@
+{
+  "name": "typescript",
+  "command": ["{node}", "{oracle}/dist/index.js"]
+}

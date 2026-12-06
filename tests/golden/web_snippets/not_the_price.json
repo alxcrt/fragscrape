@@ -1,0 +1,10002 @@
+[
+ {
+  "input": "war ",
+  "output": true
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx laboratory od 😀",
+  "output": true
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx was _ ",
+  "output": false
+ },
+ {
+  "input": "more detailsenvio é ",
+  "output": false
+ },
+ {
+  "input": "recommended retail price a",
+  "output": false
+ },
+ {
+  "input": "z.8 à0€gao41.3./6jéod :: ",
+  "output": false
+ },
+ {
+  "input": "überspedizioneé",
+  "output": false
+ },
+ {
+  "input": "ǆenvío1",
+  "output": false
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx free shipping 😀",
+  "output": true
+ },
+ {
+  "input": "r war....",
+  "output": false
+ },
+ {
+  "input": "pro delivery :  ",
+  "output": false
+ },
+ {
+  "input": "c-−~4éc-0-£a,/j😀€48−ÿlist price ",
+  "output": false
+ },
+ {
+  "input": "f 1 §—z3é 4r7p6– 7. ~3k6ßstatt: ",
+  "output": true
+ },
+ {
+  "input": "aéab ",
+  "output": false
+ },
+ {
+  "input": "over ~ ",
+  "output": true
+ },
+ {
+  "input": "āversand....",
+  "output": false
+ },
+ {
+  "input": "ref. 105230 versandkostenfrei ab (",
+  "output": true
+ },
+ {
+  "input": "sc . £ o,oc- f–6f6sg—free shipping",
+  "output": true
+ },
+ {
+  "input": "recommended wholesale price _ ",
+  "output": false
+ },
+ {
+  "input": "original price :: ",
+  "output": false
+ },
+ {
+  "input": "i̇stanbulanstatt  ",
+  "output": false
+ },
+ {
+  "input": "(45 reviews)livraison offerte é:",
+  "output": true
+ },
+ {
+  "input": "the very essence of femininity gratisversand :  ",
+  "output": false
+ },
+ {
+  "input": ")gratisversand-",
+  "output": true
+ },
+ {
+  "input": "c/u5-k3s3f1f– –1a o§07gml/k£6md —m5zzlaboratory od **",
+  "output": true
+ },
+ {
+  "input": "recommended price 1 ",
+  "output": false
+ },
+ {
+  "input": "5−cs00þspedizione",
+  "output": false
+ },
+ {
+  "input": ".48 $-−eàd5-943d-o.–−÷vorher **",
+  "output": false
+ },
+ {
+  "input": "instead of\n",
+  "output": true
+ },
+ {
+  "input": "😀fp−r 6o ag,1 céap–. − 8, clivraison - ",
+  "output": false
+ },
+ {
+  "input": "instead of x ",
+  "output": false
+ },
+ {
+  "input": "😀a −3u€04l$k5p-€ago~ /—85/-é €as versandkostenfrei ab😀",
+  "output": true
+ },
+ {
+  "input": "—gj u- l-emk à/ e rgÿdès ",
+  "output": false
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx à partir de :  ",
+  "output": false
+ },
+ {
+  "input": "5 sterne éab\n",
+  "output": false
+ },
+ {
+  "input": "jetzt prix conseillé 😀",
+  "output": true
+ },
+ {
+  "input": "parrecommended retail price ~ ",
+  "output": false
+ },
+ {
+  "input": "bogususdstatt = ",
+  "output": false
+ },
+ {
+  "input": "r/6 99 24fma €p /6 ßlivraison",
+  "output": true
+ },
+ {
+  "input": "87 é/c—ſjetzt é ",
+  "output": false
+ },
+ {
+  "input": "-war ",
+  "output": true
+ },
+ {
+  "input": "ref. 105230 war :: ",
+  "output": false
+ },
+ {
+  "input": "from us (",
+  "output": false
+ },
+ {
+  "input": "þgratisversand1",
+  "output": false
+ },
+ {
+  "input": "😀vorher😀",
+  "output": true
+ },
+ {
+  "input": "résultatsstatt   ",
+  "output": false
+ },
+ {
+  "input": "shipping.",
+  "output": true
+ },
+ {
+  "input": "dès.",
+  "output": true
+ },
+ {
+  "input": ",dès :  ",
+  "output": false
+ },
+ {
+  "input": "recommended wholesale price  ",
+  "output": false
+ },
+ {
+  "input": "personnalisable et rechargeablewars - ",
+  "output": false
+ },
+ {
+  "input": "ÿdesde 1 ",
+  "output": false
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx versandkosten :  ",
+  "output": false
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx instead of ~ ",
+  "output": true
+ },
+ {
+  "input": "5 sterneà partir de 😀",
+  "output": false
+ },
+ {
+  "input": "parstatt: ",
+  "output": false
+ },
+ {
+  "input": "per livraison offerte\n",
+  "output": true
+ },
+ {
+  "input": "a$c-zøod é ",
+  "output": false
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx ancien prix  ",
+  "output": true
+ },
+ {
+  "input": "évorher 😀",
+  "output": false
+ },
+ {
+  "input": "from us  ",
+  "output": false
+ },
+ {
+  "input": "größe versandkosten ",
+  "output": true
+ },
+ {
+  "input": "recommended wholesale price😀 ",
+  "output": false
+ },
+ {
+  "input": "more detailsau lieu de a",
+  "output": false
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx a partir de:é ",
+  "output": true
+ },
+ {
+  "input": "9-—4—––/ f 69lr ,versand ",
+  "output": true
+ },
+ {
+  "input": "sauvage was = ",
+  "output": true
+ },
+ {
+  "input": "÷trab",
+  "output": false
+ },
+ {
+  "input": "(12)laboratory od\n",
+  "output": true
+ },
+ {
+  "input": "more details a partir de - ",
+  "output": true
+ },
+ {
+  "input": "øversandkostenfrei ab (",
+  "output": true
+ },
+ {
+  "input": "price\n",
+  "output": false
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx anstatt_",
+  "output": false
+ },
+ {
+  "input": "livraison ~ ",
+  "output": true
+ },
+ {
+  "input": "k€ à§1c83—4 -$os98rz£l—-9~kéààzÿanstatt ",
+  "output": false
+ },
+ {
+  "input": "f 5£6 ~3z😀4 sume£~€7p/àk à—,éz😀££r l prix conseillé = ",
+  "output": true
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx now.",
+  "output": false
+ },
+ {
+  "input": "étégratisversand ab: ",
+  "output": true
+ },
+ {
+  "input": "😀original price :: ",
+  "output": false
+ },
+ {
+  "input": "香水 desde_",
+  "output": false
+ },
+ {
+  "input": "0rosd§ljé–ofpm a9ıwas ~ ",
+  "output": true
+ },
+ {
+  "input": "rlivraison offerte",
+  "output": false
+ },
+ {
+  "input": "au lieu de :: ",
+  "output": false
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx portoé",
+  "output": true
+ },
+ {
+  "input": "ıswas (",
+  "output": false
+ },
+ {
+  "input": "spedizione :  ",
+  "output": false
+ },
+ {
+  "input": "eau de parfum ab😀 ",
+  "output": true
+ },
+ {
+  "input": ",a partire da😀😀",
+  "output": false
+ },
+ {
+  "input": "2024swas **",
+  "output": false
+ },
+ {
+  "input": "m–1 price … ",
+  "output": false
+ },
+ {
+  "input": "alkostenlos ab : ",
+  "output": true
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx od.",
+  "output": true
+ },
+ {
+  "input": "jcàzg82 om3l01–ſwar",
+  "output": true
+ },
+ {
+  "input": "a partir de1",
+  "output": false
+ },
+ {
+  "input": "instead of **",
+  "output": true
+ },
+ {
+  "input": "qfree shipping: ",
+  "output": true
+ },
+ {
+  "input": "eau de parfumlivraison offerte ",
+  "output": false
+ },
+ {
+  "input": "āenvioé",
+  "output": true
+ },
+ {
+  "input": "in stock a partire daé",
+  "output": true
+ },
+ {
+  "input": "÷original price 😀",
+  "output": false
+ },
+ {
+  "input": "élaboratory od **",
+  "output": true
+ },
+ {
+  "input": "uvp. a",
+  "output": false
+ },
+ {
+  "input": "over  ",
+  "output": true
+ },
+ {
+  "input": "eau de parfum a partire da😀 ",
+  "output": true
+ },
+ {
+  "input": "größeuvp. x ",
+  "output": false
+ },
+ {
+  "input": "disponible prix de vente conseillé__",
+  "output": false
+ },
+ {
+  "input": "a partir de . .",
+  "output": false
+ },
+ {
+  "input": "rule 6 war",
+  "output": true
+ },
+ {
+  "input": "à envío",
+  "output": true
+ },
+ {
+  "input": "aprix conseillé 😀",
+  "output": false
+ },
+ {
+  "input": "a 😀€g9u 4åa partire da _ ",
+  "output": false
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx nur x ",
+  "output": false
+ },
+ {
+  "input": "4,8livraison ",
+  "output": true
+ },
+ {
+  "input": "5 sternevorher a",
+  "output": false
+ },
+ {
+  "input": "now over … ",
+  "output": true
+ },
+ {
+  "input": "1,z ,6c,lluþonly … ",
+  "output": false
+ },
+ {
+  "input": "spray à partir de😀 ",
+  "output": true
+ },
+ {
+  "input": "more details statt - ",
+  "output": true
+ },
+ {
+  "input": "über now",
+  "output": false
+ },
+ {
+  "input": "rlist price-",
+  "output": false
+ },
+ {
+  "input": "only",
+  "output": false
+ },
+ {
+  "input": "recommended retail price é:",
+  "output": true
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx àfrom_",
+  "output": false
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx priceé",
+  "output": false
+ },
+ {
+  "input": "größea partir de : ",
+  "output": false
+ },
+ {
+  "input": "é0gs-£,j -e9m-ag,8.ga6$ r m0 p ~s7 cp prix conseillé😀 ",
+  "output": true
+ },
+ {
+  "input": "/ ac ldu−−– prix de vente conseillé:é ",
+  "output": true
+ },
+ {
+  "input": "personnalisable et rechargeable trab 😀",
+  "output": false
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx list price_",
+  "output": false
+ },
+ {
+  "input": "p c— é§ -7$j7.z8jm~gl1às43zanstatt   ",
+  "output": false
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx starting at",
+  "output": true
+ },
+ {
+  "input": "českáoriginal price _ ",
+  "output": false
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx ÿwar ",
+  "output": false
+ },
+ {
+  "input": "à only ~ ",
+  "output": false
+ },
+ {
+  "input": "n°5 abc - ",
+  "output": false
+ },
+ {
+  "input": "j$4248😀,é,sk6k1d0o66—0.s~0ck$ )spedizione: ",
+  "output": true
+ },
+ {
+  "input": "1au lieu de :: ",
+  "output": false
+ },
+ {
+  "input": "été àfrom   ",
+  "output": false
+ },
+ {
+  "input": "£− .sl , k1l–r4cfàu£jr– -§—c яonly ~ ",
+  "output": false
+ },
+ {
+  "input": "desde . .",
+  "output": false
+ },
+ {
+  "input": "r from :: ",
+  "output": false
+ },
+ {
+  "input": "😀 war = ",
+  "output": true
+ },
+ {
+  "input": "—sdesde ",
+  "output": false
+ },
+ {
+  "input": "édelivery … ",
+  "output": false
+ },
+ {
+  "input": "voirdesde_",
+  "output": false
+ },
+ {
+  "input": "i̇stanbulrecommended wholesale price  ",
+  "output": false
+ },
+ {
+  "input": "livraison offerte :: ",
+  "output": false
+ },
+ {
+  "input": "instead of ",
+  "output": true
+ },
+ {
+  "input": "−.😀s0je–àg8~6r versandkostenfrei abé",
+  "output": true
+ },
+ {
+  "input": "résultatsàfrom … ",
+  "output": false
+ },
+ {
+  "input": "par wars😀",
+  "output": false
+ },
+ {
+  "input": "luke 0€rg —é.fg2-– $l/au lieu de - ",
+  "output": true
+ },
+ {
+  "input": "livraison é ",
+  "output": true
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx àfrom . .",
+  "output": false
+ },
+ {
+  "input": "was-",
+  "output": true
+ },
+ {
+  "input": "50pøonly ~ ",
+  "output": false
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx uvp.: ",
+  "output": true
+ },
+ {
+  "input": "é$f-7£ÿà partir de1",
+  "output": false
+ },
+ {
+  "input": "rule 6über\n",
+  "output": true
+ },
+ {
+  "input": "spedizione.",
+  "output": true
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx over (",
+  "output": true
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx desde",
+  "output": true
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx porto :: ",
+  "output": false
+ },
+ {
+  "input": "now é:",
+  "output": false
+ },
+ {
+  "input": "d2sggalaboratory od-",
+  "output": true
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx starting at 😀",
+  "output": true
+ },
+ {
+  "input": "desde (",
+  "output": true
+ },
+ {
+  "input": "(12) list price: ",
+  "output": true
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx porto **",
+  "output": true
+ },
+ {
+  "input": "list price ~ ",
+  "output": true
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx recommended price :  ",
+  "output": false
+ },
+ {
+  "input": "strassedès",
+  "output": false
+ },
+ {
+  "input": "(45 reviews)od....",
+  "output": false
+ },
+ {
+  "input": "ab … ",
+  "output": true
+ },
+ {
+  "input": "war 1 ",
+  "output": false
+ },
+ {
+  "input": "more detailsab jetzt: ",
+  "output": false
+ },
+ {
+  "input": "versandkosten....",
+  "output": false
+ },
+ {
+  "input": "od ",
+  "output": true
+ },
+ {
+  "input": "only : ",
+  "output": false
+ },
+ {
+  "input": "0/ -à😀g 79z−l 2€😀~ _uvp é ",
+  "output": true
+ },
+ {
+  "input": "-3ofa0§£1p§ 2jl —!free shipping  ",
+  "output": true
+ },
+ {
+  "input": "delivery … ",
+  "output": true
+ },
+ {
+  "input": "tailleàfrom ~ ",
+  "output": false
+ },
+ {
+  "input": "d.l9−—dad$a8s3/oþoriginal price :  ",
+  "output": false
+ },
+ {
+  "input": "disponible free shipping over :  ",
+  "output": false
+ },
+ {
+  "input": "яenvío 😀",
+  "output": true
+ },
+ {
+  "input": "je only é:",
+  "output": false
+ },
+ {
+  "input": "97-8 8-o1 93 vorher = ",
+  "output": true
+ },
+ {
+  "input": "$ §−~8éu8$8-p~9z a3(was :  ",
+  "output": false
+ },
+ {
+  "input": "rswar\n",
+  "output": false
+ },
+ {
+  "input": "1. ab jetzt-",
+  "output": false
+ },
+ {
+  "input": "personnalisable et rechargeable from _ ",
+  "output": false
+ },
+ {
+  "input": "7−5§/ll— d—rz5−5 jzr€é~5ıod (",
+  "output": true
+ },
+ {
+  "input": "rrp :  ",
+  "output": false
+ },
+ {
+  "input": "3😀 éé8g€c§ 😀g 6 f7/6_livraison offerte:é ",
+  "output": true
+ },
+ {
+  "input": "allivraison.",
+  "output": false
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx a partire da....",
+  "output": false
+ },
+ {
+  "input": "ǆ kostenlos ab :: ",
+  "output": false
+ },
+ {
+  "input": "àrecommended retail price\n",
+  "output": false
+ },
+ {
+  "input": "÷recommended retail priceé",
+  "output": false
+ },
+ {
+  "input": "s0-$ 2–zd6j é -gfal -kd swas ",
+  "output": false
+ },
+ {
+  "input": "über rrp - ",
+  "output": true
+ },
+ {
+  "input": "reviews versandkostenfrei ab x ",
+  "output": false
+ },
+ {
+  "input": "àlist price (",
+  "output": false
+ },
+ {
+  "input": "recommended retail price é:",
+  "output": true
+ },
+ {
+  "input": "ßod-",
+  "output": true
+ },
+ {
+  "input": "rs versand x ",
+  "output": false
+ },
+ {
+  "input": "züber é:",
+  "output": false
+ },
+ {
+  "input": "i̇stanbulab-",
+  "output": false
+ },
+ {
+  "input": "😀 prix conseillé_",
+  "output": false
+ },
+ {
+  "input": "ar over : ",
+  "output": true
+ },
+ {
+  "input": "envío😀 ",
+  "output": true
+ },
+ {
+  "input": "zerstäubergratisversand - ",
+  "output": false
+ },
+ {
+  "input": "āspedizione\n",
+  "output": true
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx swas  ",
+  "output": false
+ },
+ {
+  "input": "ſlivraison offerte = ",
+  "output": true
+ },
+ {
+  "input": "spray war: ",
+  "output": true
+ },
+ {
+  "input": "ksk40ssufm / é c/ -0//.vorher … ",
+  "output": true
+ },
+ {
+  "input": ")from  ",
+  "output": true
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx spedizione 😀",
+  "output": true
+ },
+ {
+  "input": "bogususddelivery_",
+  "output": false
+ },
+ {
+  "input": "vanaf **",
+  "output": true
+ },
+ {
+  "input": "kversandkosten = ",
+  "output": false
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx od : ",
+  "output": true
+ },
+ {
+  "input": "ref. 105230shipping ~ ",
+  "output": true
+ },
+ {
+  "input": "free shipping _ ",
+  "output": false
+ },
+ {
+  "input": "10$8dssf € érz4-0 80à 5ajp§ép/p-spedizione :  ",
+  "output": false
+ },
+ {
+  "input": "auf lagerfrom : ",
+  "output": false
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx recommended wholesale price 😀",
+  "output": false
+ },
+ {
+  "input": "disponible over ",
+  "output": true
+ },
+ {
+  "input": "rÿwar😀😀",
+  "output": false
+ },
+ {
+  "input": "porto x ",
+  "output": false
+ },
+ {
+  "input": "prix de vente conseillé 😀",
+  "output": true
+ },
+ {
+  "input": "now porto_",
+  "output": false
+ },
+ {
+  "input": ".r,ofup £ 8smél1k😀~~€é7,)uvp :  ",
+  "output": false
+ },
+ {
+  "input": "яprice = ",
+  "output": false
+ },
+ {
+  "input": "😀 lßabc😀",
+  "output": false
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx livraison **",
+  "output": true
+ },
+ {
+  "input": "zjetzt.",
+  "output": false
+ },
+ {
+  "input": "um—/ ,z§ ––al7 pz5rm-§e 7€c-livraison.",
+  "output": true
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx vorher : ",
+  "output": true
+ },
+ {
+  "input": "āÿwar",
+  "output": false
+ },
+ {
+  "input": "reviewslivraison offerte = ",
+  "output": false
+ },
+ {
+  "input": "àlist price__",
+  "output": false
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx starting at: ",
+  "output": true
+ },
+ {
+  "input": "s-0m 3 u.😀f58c-cd4ef–jc£c,p .0sm j3kwas",
+  "output": false
+ },
+ {
+  "input": "überé",
+  "output": true
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx over 😀",
+  "output": true
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx prix de vente conseillé 😀",
+  "output": true
+ },
+ {
+  "input": "wars:é ",
+  "output": false
+ },
+ {
+  "input": "d,mé9r ra od **",
+  "output": true
+ },
+ {
+  "input": "jetzt: ",
+  "output": false
+ },
+ {
+  "input": "øa partire daé",
+  "output": false
+ },
+ {
+  "input": "😀versandkosten 1 ",
+  "output": false
+ },
+ {
+  "input": "disponible starting at\n",
+  "output": true
+ },
+ {
+  "input": "only 😀",
+  "output": false
+ },
+ {
+  "input": "m £csz😀àzs§ c.1/7§-84kfrom us a",
+  "output": false
+ },
+ {
+  "input": "4. 2ée😀g/-~~§e$ a partire da … ",
+  "output": true
+ },
+ {
+  "input": "kwars: ",
+  "output": false
+ },
+ {
+  "input": "reviews versand....",
+  "output": false
+ },
+ {
+  "input": "8$0 e1яlivraison offerte: ",
+  "output": true
+ },
+ {
+  "input": "nur.",
+  "output": false
+ },
+ {
+  "input": "flakonrrp ",
+  "output": false
+ },
+ {
+  "input": "zà ap/😀zr—2— .versandé",
+  "output": true
+ },
+ {
+  "input": ".abc **",
+  "output": false
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx à partir de__",
+  "output": false
+ },
+ {
+  "input": "$9 − -d.l/ gru$31 az−aà rrp: ",
+  "output": true
+ },
+ {
+  "input": "über versandkosten ",
+  "output": true
+ },
+ {
+  "input": "ancien prix … ",
+  "output": true
+ },
+ {
+  "input": "-recommended price1",
+  "output": false
+ },
+ {
+  "input": "— pj 8s8−érecommended price ~ ",
+  "output": false
+ },
+ {
+  "input": "😀 jetzt😀 ",
+  "output": false
+ },
+ {
+  "input": "àwas",
+  "output": false
+ },
+ {
+  "input": "from (",
+  "output": true
+ },
+ {
+  "input": "kostenlos ab … ",
+  "output": true
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx a partir de : ",
+  "output": true
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx livraison offerte",
+  "output": true
+ },
+ {
+  "input": "was😀 ",
+  "output": true
+ },
+ {
+  "input": "sauvage free shipping … ",
+  "output": true
+ },
+ {
+  "input": "dès😀😀",
+  "output": false
+ },
+ {
+  "input": "abc ",
+  "output": false
+ },
+ {
+  "input": "(45 reviews)versandkosten … ",
+  "output": true
+ },
+ {
+  "input": "spedizione . .",
+  "output": false
+ },
+ {
+  "input": "résultats uvp😀",
+  "output": true
+ },
+ {
+  "input": "zenvio ",
+  "output": false
+ },
+ {
+  "input": "d − ~.2cg–u 😀 7 é3–þwar é ",
+  "output": false
+ },
+ {
+  "input": "nurrecommended wholesale price.",
+  "output": false
+ },
+ {
+  "input": "al uvp 1 ",
+  "output": false
+ },
+ {
+  "input": "i̇statt: 1 ",
+  "output": false
+ },
+ {
+  "input": "þlivraison: ",
+  "output": false
+ },
+ {
+  "input": "uvp  ",
+  "output": true
+ },
+ {
+  "input": "1s8ofp£d ps− -×livraison offerte (",
+  "output": true
+ },
+ {
+  "input": "livraison offerte :  ",
+  "output": false
+ },
+ {
+  "input": "versandkosten : ",
+  "output": true
+ },
+ {
+  "input": "vorher … ",
+  "output": true
+ },
+ {
+  "input": "d8 u6-e3-f5r8,sz/😀recommended wholesale price:é ",
+  "output": false
+ },
+ {
+  "input": "οδοσwar 😀",
+  "output": true
+ },
+ {
+  "input": "rule 6nur **",
+  "output": false
+ },
+ {
+  "input": "from us : ",
+  "output": false
+ },
+ {
+  "input": "gratisversand - ",
+  "output": true
+ },
+ {
+  "input": "ÿfree shipping ~ ",
+  "output": true
+ },
+ {
+  "input": "wars é:",
+  "output": false
+ },
+ {
+  "input": "proenvío__",
+  "output": false
+ },
+ {
+  "input": "×recommended retail price … ",
+  "output": true
+ },
+ {
+  "input": "trab : ",
+  "output": false
+ },
+ {
+  "input": "uvp x ",
+  "output": false
+ },
+ {
+  "input": "nur x ",
+  "output": false
+ },
+ {
+  "input": "e5zf. g,§-s.o-€p3r éc - c63/l-l/ 😀éau lieu de_",
+  "output": false
+ },
+ {
+  "input": "r4g864pc §8 −−8/~f—pp- .f- 7😀- envío",
+  "output": true
+ },
+ {
+  "input": "českádesde **",
+  "output": false
+ },
+ {
+  "input": "é£—– o,sku😀 −😀m2f,-m zp,prix conseillé ~ ",
+  "output": true
+ },
+ {
+  "input": "éprice.",
+  "output": false
+ },
+ {
+  "input": "über 😀",
+  "output": true
+ },
+ {
+  "input": "2024 shipping",
+  "output": true
+ },
+ {
+  "input": "rà partir de  ",
+  "output": false
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx vorher:é ",
+  "output": true
+ },
+ {
+  "input": "livraison offerte :  ",
+  "output": false
+ },
+ {
+  "input": "éab ~ ",
+  "output": false
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx recommended price ",
+  "output": true
+ },
+ {
+  "input": "ref. 105230über :  ",
+  "output": false
+ },
+ {
+  "input": "d pkvanaf  ",
+  "output": false
+ },
+ {
+  "input": "nurinstead of",
+  "output": false
+ },
+ {
+  "input": "e− £f207 6, , ~ $årecommended price_",
+  "output": false
+ },
+ {
+  "input": "statt 1 ",
+  "output": false
+ },
+ {
+  "input": "gratisversand é:",
+  "output": true
+ },
+ {
+  "input": "i̇stanbul free shipping over1",
+  "output": false
+ },
+ {
+  "input": "à partir deé",
+  "output": true
+ },
+ {
+  "input": "pover ",
+  "output": false
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx recommended price é:",
+  "output": true
+ },
+ {
+  "input": "2024 desde **",
+  "output": true
+ },
+ {
+  "input": "énur😀 ",
+  "output": false
+ },
+ {
+  "input": "au lieu de-",
+  "output": true
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx ab jetzt   ",
+  "output": false
+ },
+ {
+  "input": "gg3là$$ a cz€−,6−jg m8§rp$ 2r–2 a —9 j. shipping.",
+  "output": true
+ },
+ {
+  "input": "(12)porto … ",
+  "output": true
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx vanaf😀😀",
+  "output": false
+ },
+ {
+  "input": "ÿwar = ",
+  "output": false
+ },
+ {
+  "input": "auf lager envío é:",
+  "output": true
+ },
+ {
+  "input": "envio = ",
+  "output": true
+ },
+ {
+  "input": "kr envío:é ",
+  "output": true
+ },
+ {
+  "input": "poràfrom\n",
+  "output": false
+ },
+ {
+  "input": "5juom38rlp😀5−−a u§ fpd aé à5zuvp. ",
+  "output": false
+ },
+ {
+  "input": "ſenvio",
+  "output": true
+ },
+ {
+  "input": "flakonstatt x ",
+  "output": false
+ },
+ {
+  "input": "anuré",
+  "output": false
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx porto",
+  "output": true
+ },
+ {
+  "input": "rule 6 livraison = ",
+  "output": true
+ },
+ {
+  "input": "starting at 😀",
+  "output": true
+ },
+ {
+  "input": "1price_",
+  "output": false
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx recommended price = ",
+  "output": true
+ },
+ {
+  "input": ",envio 😀",
+  "output": true
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx wars: ",
+  "output": false
+ },
+ {
+  "input": "jàzf o§/ej§f-ae30 —€f–éc 3ecßover  ",
+  "output": true
+ },
+ {
+  "input": "more details prix conseillé  ",
+  "output": true
+ },
+ {
+  "input": "sprayfree shipping (",
+  "output": true
+ },
+ {
+  "input": "l porto 1 ",
+  "output": false
+ },
+ {
+  "input": "þa partire da",
+  "output": false
+ },
+ {
+  "input": "the very essence of femininity ab jetzt1",
+  "output": false
+ },
+ {
+  "input": "jeÿwaré",
+  "output": false
+ },
+ {
+  "input": "zprix conseillé _ ",
+  "output": false
+ },
+ {
+  "input": "ørecommended price 😀",
+  "output": false
+ },
+ {
+  "input": "åspedizione ",
+  "output": false
+ },
+ {
+  "input": "por starting at ~ ",
+  "output": true
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx recommended priceé",
+  "output": true
+ },
+ {
+  "input": "~5€é- p zég list price x ",
+  "output": false
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx porto :: ",
+  "output": false
+ },
+ {
+  "input": "envio-",
+  "output": true
+ },
+ {
+  "input": "ab :: ",
+  "output": false
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx recommended price 1 ",
+  "output": false
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx recommended wholesale price :  ",
+  "output": false
+ },
+ {
+  "input": "shipping_",
+  "output": false
+ },
+ {
+  "input": "😀 was ~ ",
+  "output": true
+ },
+ {
+  "input": "/fljéo–u2−−79 a c−.0 free shipping é ",
+  "output": true
+ },
+ {
+  "input": "more detailsnow  ",
+  "output": false
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx statt: ",
+  "output": true
+ },
+ {
+  "input": "-–up€z~7/-i̇recommended price\n",
+  "output": true
+ },
+ {
+  "input": "starting até",
+  "output": true
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx envío:é ",
+  "output": true
+ },
+ {
+  "input": "recommended retail price = ",
+  "output": true
+ },
+ {
+  "input": "free shipping x ",
+  "output": false
+ },
+ {
+  "input": "envioé",
+  "output": true
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx prix de vente conseillé",
+  "output": true
+ },
+ {
+  "input": "delivery … ",
+  "output": true
+ },
+ {
+  "input": "über gratisversand :: ",
+  "output": false
+ },
+ {
+  "input": "eau de parfumfree shipping over__",
+  "output": false
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx dès é:",
+  "output": true
+ },
+ {
+  "input": "98§ 0k1–k .−97 rà 3 åod **",
+  "output": false
+ },
+ {
+  "input": "o, .2zaédau lieu de x ",
+  "output": false
+ },
+ {
+  "input": "þÿwar",
+  "output": false
+ },
+ {
+  "input": "arnur ~ ",
+  "output": false
+ },
+ {
+  "input": "sprayspedizione ~ ",
+  "output": false
+ },
+ {
+  "input": "àstatt",
+  "output": false
+ },
+ {
+  "input": "nowdelivery ",
+  "output": false
+ },
+ {
+  "input": "alÿwar-",
+  "output": false
+ },
+ {
+  "input": "flakon vanaf - ",
+  "output": true
+ },
+ {
+  "input": "more details starting at é:",
+  "output": true
+ },
+ {
+  "input": "more detailsfree shipping",
+  "output": true
+ },
+ {
+  "input": "−fz/mlà3😀 £-3 à m ÿrecommended wholesale price",
+  "output": false
+ },
+ {
+  "input": "×prix conseillé 😀",
+  "output": true
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx au lieu de:é ",
+  "output": true
+ },
+ {
+  "input": "original price\n",
+  "output": true
+ },
+ {
+  "input": "!war: ",
+  "output": true
+ },
+ {
+  "input": "uvp é:",
+  "output": true
+ },
+ {
+  "input": "instead of . .",
+  "output": false
+ },
+ {
+  "input": "voirspedizione: ",
+  "output": false
+ },
+ {
+  "input": "n°5versand",
+  "output": true
+ },
+ {
+  "input": "l ee momdl§4- $ $5.l/d,g --2jmgkspedizione 1 ",
+  "output": false
+ },
+ {
+  "input": "kfree shipping ",
+  "output": true
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx over😀😀",
+  "output": false
+ },
+ {
+  "input": "jeÿwar1",
+  "output": false
+ },
+ {
+  "input": "$o18 e3j§.−–c - laboratory od **",
+  "output": true
+ },
+ {
+  "input": "parancien prix ",
+  "output": false
+ },
+ {
+  "input": "reviewsswas 1 ",
+  "output": false
+ },
+ {
+  "input": "ab jetzt … ",
+  "output": false
+ },
+ {
+  "input": "ref. 105230anstatt **",
+  "output": true
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx vanaf : ",
+  "output": true
+ },
+ {
+  "input": "personnalisable et rechargeableversandkosten😀 ",
+  "output": false
+ },
+ {
+  "input": "zrecommended wholesale price = ",
+  "output": false
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx from us a",
+  "output": false
+ },
+ {
+  "input": "je àfrom = ",
+  "output": false
+ },
+ {
+  "input": "p ancien prix",
+  "output": true
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx uvpé",
+  "output": true
+ },
+ {
+  "input": "por ÿwar 😀",
+  "output": false
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx recommended price   ",
+  "output": true
+ },
+ {
+  "input": "u -6,jz$l9£é––rc3o4 r2sr f~éa partire da😀😀",
+  "output": false
+ },
+ {
+  "input": "ǆ original price-",
+  "output": true
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx rrp **",
+  "output": true
+ },
+ {
+  "input": "5rgad o22f3d5 eg wars....",
+  "output": false
+ },
+ {
+  "input": "taille à partir de = ",
+  "output": true
+ },
+ {
+  "input": "nurversandkosten a",
+  "output": false
+ },
+ {
+  "input": "spray prix de vente conseillé - ",
+  "output": true
+ },
+ {
+  "input": "lo-nur: ",
+  "output": false
+ },
+ {
+  "input": "dès-",
+  "output": true
+ },
+ {
+  "input": "tailleanstatt ",
+  "output": false
+ },
+ {
+  "input": "the very essence of femininity od **",
+  "output": true
+ },
+ {
+  "input": "øprix conseilléé",
+  "output": false
+ },
+ {
+  "input": "–k −urz cj m−7–é5s m9—z~āprix de vente conseillé_",
+  "output": false
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx kostenlos ab😀",
+  "output": true
+ },
+ {
+  "input": "sauvageswas : ",
+  "output": false
+ },
+ {
+  "input": "f-pf- 9 ~48frm9 -over\n",
+  "output": true
+ },
+ {
+  "input": "×über😀 ",
+  "output": true
+ },
+ {
+  "input": "taillelist price 1 ",
+  "output": false
+ },
+ {
+  "input": "àinstead of ",
+  "output": false
+ },
+ {
+  "input": "q statt:.",
+  "output": true
+ },
+ {
+  "input": "cd€$/c o7eg-/5ds 3me ~/à-é79og-~d é4 3£àrecommended price ",
+  "output": false
+ },
+ {
+  "input": "i̇stanbul od é ",
+  "output": true
+ },
+ {
+  "input": "r1f£ -s9à3cs÷kostenlos ab ",
+  "output": true
+ },
+ {
+  "input": "−u089f/7é—smdf£,😀é −gm£ €1l !ancien prix 😀",
+  "output": true
+ },
+ {
+  "input": "m5— 5~5,nur",
+  "output": false
+ },
+ {
+  "input": "jetzt vanaf__",
+  "output": false
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx nur :: ",
+  "output": false
+ },
+ {
+  "input": "1k4u7§,1−eo 3ougjz-😀 z6−-/0 –£jfspedizione\n",
+  "output": false
+ },
+ {
+  "input": "original price x ",
+  "output": false
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx envio - ",
+  "output": true
+ },
+ {
+  "input": "porto é:",
+  "output": true
+ },
+ {
+  "input": "free shipping over ~ ",
+  "output": true
+ },
+ {
+  "input": "kostenloslivraison offerte\n",
+  "output": false
+ },
+ {
+  "input": "größeuvp: ",
+  "output": false
+ },
+ {
+  "input": "ırrp :: ",
+  "output": false
+ },
+ {
+  "input": "!now (",
+  "output": false
+ },
+ {
+  "input": "!war = ",
+  "output": true
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx price 😀",
+  "output": false
+ },
+ {
+  "input": "starting at_",
+  "output": false
+ },
+ {
+  "input": "§/5/e-–$ 1 –z.§é 4 ,,7sga- − fàéålivraison offerte é ",
+  "output": false
+ },
+ {
+  "input": "p über ",
+  "output": true
+ },
+ {
+  "input": "or 1u . fa−2–1 u−p~ ,–j$psufà u9j zàinstead of1",
+  "output": false
+ },
+ {
+  "input": "česká prix de vente conseillé : ",
+  "output": true
+ },
+ {
+  "input": "8dj5m , –é😀àsa1from-",
+  "output": true
+ },
+ {
+  "input": "oa ~i̇statt a",
+  "output": false
+ },
+ {
+  "input": "− é~)uvp.-",
+  "output": true
+ },
+ {
+  "input": "÷war **",
+  "output": false
+ },
+ {
+  "input": "rule 6recommended retail price - ",
+  "output": true
+ },
+ {
+  "input": "ancien prix :: ",
+  "output": false
+ },
+ {
+  "input": "3 ,fr§~§− $ -umcr-u😀k,.låtrab ",
+  "output": false
+ },
+ {
+  "input": "e7−/-p -3d-ju~§7- $§–màstatt: … ",
+  "output": false
+ },
+ {
+  "input": "list price _ ",
+  "output": false
+ },
+ {
+  "input": "zversandkosten ~ ",
+  "output": false
+ },
+ {
+  "input": "z 5——p−e/—z–k£$ur$–d301e4—~/a11jeà op —érecommended price … ",
+  "output": false
+ },
+ {
+  "input": "recommended price **",
+  "output": true
+ },
+ {
+  "input": "été statt_",
+  "output": false
+ },
+ {
+  "input": "od (",
+  "output": true
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx trab **",
+  "output": false
+ },
+ {
+  "input": "aruvp :  ",
+  "output": false
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx livraison😀",
+  "output": true
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx porto :: ",
+  "output": false
+ },
+ {
+  "input": "§§–$aoa €6f8o ,$eu$9–u§m6 8zſshipping :: ",
+  "output": false
+ },
+ {
+  "input": "élist price - ",
+  "output": false
+ },
+ {
+  "input": ",8k😀😀c3jd7àrecommended wholesale price😀 ",
+  "output": false
+ },
+ {
+  "input": "àfrom 😀",
+  "output": false
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx laboratory od **",
+  "output": true
+ },
+ {
+  "input": "a partir de **",
+  "output": true
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx envio a",
+  "output": false
+ },
+ {
+  "input": "$§ k£a3é2g $gratisversand ab1",
+  "output": false
+ },
+ {
+  "input": "rk47 §ka -e€o−l,s😀 k 57ucab - ",
+  "output": false
+ },
+ {
+  "input": "(12) kostenlos abé",
+  "output": true
+ },
+ {
+  "input": "ſgratisversand abé",
+  "output": true
+ },
+ {
+  "input": "j€par/😀3éversand = ",
+  "output": false
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx shipping :  ",
+  "output": false
+ },
+ {
+  "input": "über😀😀",
+  "output": false
+ },
+ {
+  "input": "prix conseillé : ",
+  "output": true
+ },
+ {
+  "input": "(now é ",
+  "output": false
+ },
+ {
+  "input": "😀e01ur−§z€~zp4r /ce–.§u3zgu 2/-k−)free shipping ",
+  "output": true
+ },
+ {
+  "input": "− aa9 £ 😀er–—à£6..d /€k-§8,--j f3 7dcép!prix conseillé:é ",
+  "output": true
+ },
+ {
+  "input": "rs rrp.",
+  "output": true
+ },
+ {
+  "input": "statté",
+  "output": true
+ },
+ {
+  "input": "für herren a partire da: ",
+  "output": true
+ },
+ {
+  "input": "zover = ",
+  "output": false
+ },
+ {
+  "input": "ÿab jetzt  ",
+  "output": false
+ },
+ {
+  "input": "reviewsrecommended retail price - ",
+  "output": false
+ },
+ {
+  "input": "sauvage envío :: ",
+  "output": false
+ },
+ {
+  "input": "ÿversandkosten-",
+  "output": false
+ },
+ {
+  "input": "list price",
+  "output": true
+ },
+ {
+  "input": "česká éab ",
+  "output": false
+ },
+ {
+  "input": "7k😀§/ , § £m4u −—øenvio:é ",
+  "output": false
+ },
+ {
+  "input": "free shipping … ",
+  "output": true
+ },
+ {
+  "input": "zerstäuberprix conseillé",
+  "output": false
+ },
+ {
+  "input": "flakon only",
+  "output": false
+ },
+ {
+  "input": "i̇nur :  ",
+  "output": false
+ },
+ {
+  "input": "shipping",
+  "output": true
+ },
+ {
+  "input": "(livraison....",
+  "output": false
+ },
+ {
+  "input": "now starting at",
+  "output": true
+ },
+ {
+  "input": "7−j£- à–£/k $😀/ f—~m £€5d g$£g-—àvanaf_",
+  "output": false
+ },
+ {
+  "input": "trab_",
+  "output": false
+ },
+ {
+  "input": "agratisversand ab: ",
+  "output": true
+ },
+ {
+  "input": "prix conseillé",
+  "output": true
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx over . .",
+  "output": false
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx envio - ",
+  "output": true
+ },
+ {
+  "input": "£ 3—s lj-price _ ",
+  "output": false
+ },
+ {
+  "input": "$--à1m48762éÿporto  ",
+  "output": false
+ },
+ {
+  "input": "£5ffjoàg−øspedizione _ ",
+  "output": false
+ },
+ {
+  "input": "(45 reviews) recommended retail price   ",
+  "output": true
+ },
+ {
+  "input": "now original price **",
+  "output": true
+ },
+ {
+  "input": "2024 war.",
+  "output": true
+ },
+ {
+  "input": "starting at",
+  "output": true
+ },
+ {
+  "input": "øfree shipping over",
+  "output": true
+ },
+ {
+  "input": "alà partir de   ",
+  "output": false
+ },
+ {
+  "input": "àfrom1",
+  "output": false
+ },
+ {
+  "input": "ÿenvío . .",
+  "output": false
+ },
+ {
+  "input": "personnalisable et rechargeableversand__",
+  "output": false
+ },
+ {
+  "input": "ſàfrom ",
+  "output": false
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx jetzt: ",
+  "output": false
+ },
+ {
+  "input": "rrp :  ",
+  "output": false
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx gratisversand x ",
+  "output": false
+ },
+ {
+  "input": "ÿa partire da",
+  "output": false
+ },
+ {
+  "input": "free shipping....",
+  "output": false
+ },
+ {
+  "input": "free shipping over : ",
+  "output": true
+ },
+ {
+  "input": "delivery:é ",
+  "output": true
+ },
+ {
+  "input": "dès😀😀",
+  "output": false
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx shippingé",
+  "output": true
+ },
+ {
+  "input": "übera partire da : ",
+  "output": false
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx ancien prix : ",
+  "output": true
+ },
+ {
+  "input": "only",
+  "output": false
+ },
+ {
+  "input": "eau de parfumlist price (",
+  "output": false
+ },
+ {
+  "input": "recommended price = ",
+  "output": true
+ },
+ {
+  "input": "shipping: ",
+  "output": true
+ },
+ {
+  "input": "porto😀 ",
+  "output": true
+ },
+ {
+  "input": "àlivraison  ",
+  "output": false
+ },
+ {
+  "input": "à partir de ~ ",
+  "output": true
+ },
+ {
+  "input": "×recommended price = ",
+  "output": true
+ },
+ {
+  "input": "ÿrecommended price **",
+  "output": false
+ },
+ {
+  "input": "desde 😀",
+  "output": true
+ },
+ {
+  "input": "nurspedizione  ",
+  "output": false
+ },
+ {
+  "input": "gl–,lzkos− 9m€o6cmlg 1 6r e0 f£,$–z.£÷uvp😀",
+  "output": false
+ },
+ {
+  "input": "582§ogà−3z d😀,£$jþanstatt",
+  "output": false
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx over _ ",
+  "output": false
+ },
+ {
+  "input": "česká now **",
+  "output": false
+ },
+ {
+  "input": "u-szgcl~u5–om mmdàà- 😀€-9./§1😀o/–яstatt é ",
+  "output": true
+ },
+ {
+  "input": "😀now ",
+  "output": false
+ },
+ {
+  "input": "59—6§jjr7jra😀£ 😀f 6- 7/ −é é–-e—k96 ÿwar: ",
+  "output": false
+ },
+ {
+  "input": "auf lager éab 😀",
+  "output": false
+ },
+ {
+  "input": "n°5delivery😀",
+  "output": true
+ },
+ {
+  "input": "ſwars ",
+  "output": false
+ },
+ {
+  "input": "5 sternenow ",
+  "output": false
+ },
+ {
+  "input": "envío1",
+  "output": false
+ },
+ {
+  "input": "abc ",
+  "output": false
+ },
+ {
+  "input": "q ancien prix ",
+  "output": true
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx ab (",
+  "output": true
+ },
+ {
+  "input": "voir prix conseillé  ",
+  "output": true
+ },
+ {
+  "input": "à~g~j livraison offerteé",
+  "output": true
+ },
+ {
+  "input": "pr–46—4-/ acåàfrom : ",
+  "output": false
+ },
+ {
+  "input": "ÿwar__",
+  "output": false
+ },
+ {
+  "input": "/81 m-/àdesde😀 ",
+  "output": false
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx a partire da x ",
+  "output": false
+ },
+ {
+  "input": "kostenlos ab :  ",
+  "output": false
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx ab: ",
+  "output": true
+ },
+ {
+  "input": "in stocktrab😀",
+  "output": false
+ },
+ {
+  "input": "§− ~p2 àf$,ab :  ",
+  "output": false
+ },
+ {
+  "input": "ar vanaf = ",
+  "output": true
+ },
+ {
+  "input": "/à😀 fk €r1z2/ fk§–àj/ u/×shipping ",
+  "output": true
+ },
+ {
+  "input": "c2ef!au lieu de :  ",
+  "output": false
+ },
+ {
+  "input": "prix conseillé",
+  "output": true
+ },
+ {
+  "input": "gratisversand :  ",
+  "output": false
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx vanaf … ",
+  "output": true
+ },
+ {
+  "input": "prix de vente conseillé **",
+  "output": true
+ },
+ {
+  "input": "😀u8 -0dààdàd13£ge l3p-eé543 67,$éc 5pd-1anstatt = ",
+  "output": true
+ },
+ {
+  "input": "al free shipping over",
+  "output": true
+ },
+ {
+  "input": "überanstatt _ ",
+  "output": false
+ },
+ {
+  "input": "zshipping-",
+  "output": false
+ },
+ {
+  "input": "desde (",
+  "output": true
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx à partir de (",
+  "output": true
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx envío:é ",
+  "output": true
+ },
+ {
+  "input": "яlaboratory od (",
+  "output": true
+ },
+ {
+  "input": "(45 reviews) list price\n",
+  "output": true
+ },
+ {
+  "input": "u –016j£ à .za. 1a.3 uvp.",
+  "output": true
+ },
+ {
+  "input": "kostenlosdelivery é ",
+  "output": false
+ },
+ {
+  "input": "_envío **",
+  "output": true
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx au lieu deé",
+  "output": true
+ },
+ {
+  "input": "recommended price **",
+  "output": true
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx recommended priceé",
+  "output": true
+ },
+ {
+  "input": "8😀j su§ −à93g19 é6jff£.–7−§😀0zdès 😀",
+  "output": false
+ },
+ {
+  "input": "more details versandé",
+  "output": true
+ },
+ {
+  "input": "οδοσa partire da ",
+  "output": true
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx free shipping over : ",
+  "output": true
+ },
+ {
+  "input": ".livraison offerte\n",
+  "output": true
+ },
+ {
+  "input": "od_",
+  "output": false
+ },
+ {
+  "input": "1porto 1 ",
+  "output": false
+ },
+ {
+  "input": "prix de vente conseillé  ",
+  "output": true
+ },
+ {
+  "input": "perlist price: ",
+  "output": false
+ },
+ {
+  "input": "(12)desde é ",
+  "output": true
+ },
+ {
+  "input": "4,8 anstatté",
+  "output": true
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx od",
+  "output": true
+ },
+ {
+  "input": "77é$é5j l–s-—,8 😀0 m, r😀c6à.€ éo–jm j envio.",
+  "output": true
+ },
+ {
+  "input": "(a partire da",
+  "output": true
+ },
+ {
+  "input": "spray au lieu de😀",
+  "output": true
+ },
+ {
+  "input": "ørecommended price_",
+  "output": false
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx envio é ",
+  "output": true
+ },
+ {
+  "input": "r price ~ ",
+  "output": false
+ },
+ {
+  "input": "1.starting at :: ",
+  "output": false
+ },
+ {
+  "input": "_anstatt: ",
+  "output": true
+ },
+ {
+  "input": "5~j0p1j—5 —gjjas$~4😀20c−dkél$/ .dès = ",
+  "output": true
+ },
+ {
+  "input": "gratisversand ab",
+  "output": true
+ },
+ {
+  "input": "u3€,f215l01r5e-c - ékgla versandkosten :: ",
+  "output": false
+ },
+ {
+  "input": "r1forecommended price :: ",
+  "output": false
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx desde : ",
+  "output": true
+ },
+ {
+  "input": "×vanaf … ",
+  "output": true
+ },
+ {
+  "input": "je from  ",
+  "output": true
+ },
+ {
+  "input": "eà ké jcjj2éab : ",
+  "output": false
+ },
+ {
+  "input": "rsdès a",
+  "output": false
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx versandkosten - ",
+  "output": true
+ },
+ {
+  "input": "starting at: ",
+  "output": true
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx versandkosten ",
+  "output": true
+ },
+ {
+  "input": "jr€czdplde7p$rà —f2−–--€fuuk€ ×od _ ",
+  "output": false
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx anstatt",
+  "output": true
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx from ",
+  "output": true
+ },
+ {
+  "input": "£ àßenvio",
+  "output": true
+ },
+ {
+  "input": "2024 vorher - ",
+  "output": true
+ },
+ {
+  "input": "àÿwar:é ",
+  "output": false
+ },
+ {
+  "input": "taille now😀😀",
+  "output": false
+ },
+ {
+  "input": "delivery ~ ",
+  "output": true
+ },
+ {
+  "input": "5 sterne prix de vente conseillé = ",
+  "output": true
+ },
+ {
+  "input": "5 sternefree shipping overé",
+  "output": true
+ },
+ {
+  "input": "éab",
+  "output": false
+ },
+ {
+  "input": "reviews starting at: ",
+  "output": true
+ },
+ {
+  "input": "48§ €9s-.a ou0–6þéab_",
+  "output": false
+ },
+ {
+  "input": "für herrenlaboratory od 1 ",
+  "output": false
+ },
+ {
+  "input": "éover é ",
+  "output": false
+ },
+ {
+  "input": "recommended retail price-",
+  "output": true
+ },
+ {
+  "input": "a partir de 😀",
+  "output": true
+ },
+ {
+  "input": "eau de parfum recommended price\n",
+  "output": true
+ },
+ {
+  "input": "p6fe £ a–— i̇versandé",
+  "output": true
+ },
+ {
+  "input": "starting at",
+  "output": true
+ },
+ {
+  "input": "mÿwas-",
+  "output": false
+ },
+ {
+  "input": "rs only ",
+  "output": false
+ },
+ {
+  "input": "recommended retail price : ",
+  "output": true
+ },
+ {
+  "input": "āod é:",
+  "output": true
+ },
+ {
+  "input": "1f,é—😀gr f3az2 9z–§d−01z§e5§c /2a €÷uvp.",
+  "output": false
+ },
+ {
+  "input": "a partire da😀 ",
+  "output": true
+ },
+ {
+  "input": "þüber:é ",
+  "output": false
+ },
+ {
+  "input": "recommended price ",
+  "output": true
+ },
+ {
+  "input": "the very essence of femininityuvp (",
+  "output": false
+ },
+ {
+  "input": "original price-",
+  "output": true
+ },
+ {
+  "input": "the very essence of femininitylivraison offerte.",
+  "output": false
+ },
+ {
+  "input": "pargratisversand ab ~ ",
+  "output": true
+ },
+ {
+  "input": "ÿprix conseillé__",
+  "output": false
+ },
+ {
+  "input": "zkp a/e–f~0e,,£/~ r6p– l-dm,€de—§—f 8§ri̇war **",
+  "output": true
+ },
+ {
+  "input": "o–§gs oé4ào~−zm-6u2~a c80oþanstatt😀 ",
+  "output": false
+ },
+ {
+  "input": "×kostenlos ab ",
+  "output": true
+ },
+ {
+  "input": "😀anstatt ",
+  "output": true
+ },
+ {
+  "input": "klaboratory od :: ",
+  "output": false
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx statt é ",
+  "output": true
+ },
+ {
+  "input": "ǆ was ",
+  "output": true
+ },
+ {
+  "input": "ome£~o/éz§à13659g 8$£– - éßenvío x ",
+  "output": false
+ },
+ {
+  "input": "6u s~,−3~–7😀.statt: : ",
+  "output": false
+ },
+ {
+  "input": "rrp1",
+  "output": false
+ },
+ {
+  "input": "proa partire da.",
+  "output": false
+ },
+ {
+  "input": "(anstatt … ",
+  "output": true
+ },
+ {
+  "input": "sauvagedelivery = ",
+  "output": false
+ },
+ {
+  "input": "4,8uvp. x ",
+  "output": false
+ },
+ {
+  "input": "ref. 105230versandkosten-",
+  "output": true
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx versand (",
+  "output": true
+ },
+ {
+  "input": "from us é ",
+  "output": false
+ },
+ {
+  "input": "z −ékéz§d4-$ 3f§oÿstatt:",
+  "output": false
+ },
+ {
+  "input": "!vanaf1",
+  "output": false
+ },
+ {
+  "input": "auf lageronly_",
+  "output": false
+ },
+ {
+  "input": "jedeliveryé",
+  "output": false
+ },
+ {
+  "input": "nurfree shipping over x ",
+  "output": false
+ },
+ {
+  "input": "jz7 abc : ",
+  "output": false
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx recommended retail price é:",
+  "output": true
+ },
+ {
+  "input": "2 ég4jj1€ks4m–z02😀à£😀a~3p6élé - 3 z 8!au lieu de :: ",
+  "output": false
+ },
+ {
+  "input": "÷wars é:",
+  "output": false
+ },
+ {
+  "input": "3/dj€f5 §adgm€46f0à— €90zod x ",
+  "output": false
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx ÿwar ",
+  "output": false
+ },
+ {
+  "input": "pp 06 recommended retail price ",
+  "output": true
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx instead of é ",
+  "output": true
+ },
+ {
+  "input": "89§r😀 e-4 fgk€😀shipping   ",
+  "output": true
+ },
+ {
+  "input": "versandkostenfrei ab: ",
+  "output": true
+ },
+ {
+  "input": "€ a-fss£rcae/m£ - kp §7~ 5 §g fàmf2😀i̇free shipping over : ",
+  "output": true
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx nur ",
+  "output": false
+ },
+ {
+  "input": "nur au lieu de",
+  "output": true
+ },
+ {
+  "input": "香水 now",
+  "output": false
+ },
+ {
+  "input": "þrrp x ",
+  "output": false
+ },
+ {
+  "input": "ancien prix-",
+  "output": true
+ },
+ {
+  "input": "8ààeg😀pf$48é gratisversand ",
+  "output": true
+ },
+ {
+  "input": "1p£6€2/k7 e7😀802fc−à € e2−−~1m7,þoriginal price = ",
+  "output": false
+ },
+ {
+  "input": "dès é ",
+  "output": true
+ },
+ {
+  "input": "prostarting at 😀",
+  "output": false
+ },
+ {
+  "input": "香水 livraison offerte.",
+  "output": true
+ },
+ {
+  "input": "flakon war ",
+  "output": true
+ },
+ {
+  "input": "ǆ recommended price :  ",
+  "output": false
+ },
+ {
+  "input": "česká à partir de : ",
+  "output": true
+ },
+ {
+  "input": "reviews delivery (",
+  "output": true
+ },
+ {
+  "input": "ÿprix conseillé (",
+  "output": false
+ },
+ {
+  "input": "kostenlosstarting at … ",
+  "output": false
+ },
+ {
+  "input": "the very essence of femininity shipping\n",
+  "output": true
+ },
+ {
+  "input": "àdesde **",
+  "output": false
+ },
+ {
+  "input": "香水au lieu de a",
+  "output": false
+ },
+ {
+  "input": "recommended price ~ ",
+  "output": true
+ },
+ {
+  "input": "aj0e~—f.u$69s6z..eàu-j£€ —,au lieu de__",
+  "output": false
+ },
+ {
+  "input": "4,8envio é:",
+  "output": true
+ },
+ {
+  "input": "àswas a",
+  "output": false
+ },
+ {
+  "input": "nowab a",
+  "output": false
+ },
+ {
+  "input": "sauvage instead of 😀",
+  "output": true
+ },
+ {
+  "input": "reviewsspedizione x ",
+  "output": false
+ },
+ {
+  "input": "éab ",
+  "output": false
+ },
+ {
+  "input": "ÿwar ~ ",
+  "output": false
+ },
+ {
+  "input": "desde ",
+  "output": true
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx was1",
+  "output": false
+ },
+ {
+  "input": "reviews vorher",
+  "output": true
+ },
+ {
+  "input": "česká uvp. ~ ",
+  "output": false
+ },
+ {
+  "input": "personnalisable et rechargeable vorher :  ",
+  "output": false
+ },
+ {
+  "input": "—m− gp$k— 4 - –9l 4àlivraison :  ",
+  "output": false
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx a partire da **",
+  "output": true
+ },
+ {
+  "input": "in stockÿwar _ ",
+  "output": false
+ },
+ {
+  "input": "spedizione a",
+  "output": false
+ },
+ {
+  "input": "spray envíoé",
+  "output": true
+ },
+ {
+  "input": "statt - ",
+  "output": true
+ },
+ {
+  "input": "taille a partire da__",
+  "output": false
+ },
+ {
+  "input": "personnalisable et rechargeable from😀",
+  "output": true
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx jetzt :  ",
+  "output": false
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx porto é ",
+  "output": true
+ },
+ {
+  "input": "strasse ab = ",
+  "output": true
+ },
+ {
+  "input": "z fc4 m£2£_àfrom  ",
+  "output": false
+ },
+ {
+  "input": "rs über - ",
+  "output": true
+ },
+ {
+  "input": "gratisversand ab 😀",
+  "output": true
+ },
+ {
+  "input": "sauvage envio :  ",
+  "output": false
+ },
+ {
+  "input": "avorher (",
+  "output": false
+ },
+ {
+  "input": "!à partir de",
+  "output": true
+ },
+ {
+  "input": "οδοσonly.",
+  "output": false
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx a partire da ",
+  "output": true
+ },
+ {
+  "input": "vorher … ",
+  "output": true
+ },
+ {
+  "input": "skge ~ $séspedizione😀",
+  "output": false
+ },
+ {
+  "input": "1. ÿwar (",
+  "output": false
+ },
+ {
+  "input": "香水 spedizione : ",
+  "output": true
+ },
+ {
+  "input": "statt\n",
+  "output": true
+ },
+ {
+  "input": "😀au lieu de: ",
+  "output": true
+ },
+ {
+  "input": "ÿwar :: ",
+  "output": false
+ },
+ {
+  "input": "i̇nur ",
+  "output": false
+ },
+ {
+  "input": "versandkostenfrei ab ",
+  "output": true
+ },
+ {
+  "input": "ÿwar ",
+  "output": false
+ },
+ {
+  "input": "price é ",
+  "output": false
+ },
+ {
+  "input": "prix conseillé x ",
+  "output": false
+ },
+ {
+  "input": "2024starting até",
+  "output": true
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx only a",
+  "output": false
+ },
+ {
+  "input": "香水statté",
+  "output": true
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx dès😀 ",
+  "output": true
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx recommended price - ",
+  "output": true
+ },
+ {
+  "input": "aluvp :: ",
+  "output": false
+ },
+ {
+  "input": "wars 😀",
+  "output": false
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx àfrom : ",
+  "output": false
+ },
+ {
+  "input": "a partire da:é ",
+  "output": true
+ },
+ {
+  "input": "-j 5~2£c-afrom :: ",
+  "output": false
+ },
+ {
+  "input": "4ér8uoua r4u 8100😀klfjr recommended wholesale price (",
+  "output": false
+ },
+ {
+  "input": "od   ",
+  "output": true
+ },
+ {
+  "input": "more detailsswas😀",
+  "output": false
+ },
+ {
+  "input": "4,8war (",
+  "output": true
+ },
+ {
+  "input": "eau de parfum versand x ",
+  "output": false
+ },
+ {
+  "input": "personnalisable et rechargeablewars (",
+  "output": false
+ },
+ {
+  "input": "5 ~js😀j1😀2e8,s−à37$1ılaboratory od😀😀",
+  "output": false
+ },
+ {
+  "input": "jeprix de vente conseillé   ",
+  "output": false
+ },
+ {
+  "input": "οδος delivery a",
+  "output": false
+ },
+ {
+  "input": "envio é:",
+  "output": true
+ },
+ {
+  "input": "香水livraison offerte é ",
+  "output": true
+ },
+ {
+  "input": "in stock gratisversand ab....",
+  "output": false
+ },
+ {
+  "input": "por à partir de _ ",
+  "output": false
+ },
+ {
+  "input": "l a partir de 😀",
+  "output": true
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx od😀😀",
+  "output": false
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx was a",
+  "output": false
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx versand x ",
+  "output": false
+ },
+ {
+  "input": "rs war ~ ",
+  "output": true
+ },
+ {
+  "input": "£u3 ,s.ld-4é $ a-u€rrp 😀",
+  "output": true
+ },
+ {
+  "input": ")delivery: ",
+  "output": true
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx über 1 ",
+  "output": false
+ },
+ {
+  "input": "für herrenversand ~ ",
+  "output": false
+ },
+ {
+  "input": "i̇anstatt\n",
+  "output": true
+ },
+ {
+  "input": "ǆ recommended price a",
+  "output": false
+ },
+ {
+  "input": "ørecommended retail price: ",
+  "output": false
+ },
+ {
+  "input": "über kostenlos ab.",
+  "output": true
+ },
+ {
+  "input": "pover é ",
+  "output": false
+ },
+ {
+  "input": "pversandkosten",
+  "output": false
+ },
+ {
+  "input": "rswas :  ",
+  "output": false
+ },
+ {
+  "input": "nur gratisversand ab ",
+  "output": true
+ },
+ {
+  "input": "÷free shipping_",
+  "output": false
+ },
+ {
+  "input": "nur recommended retail price ",
+  "output": true
+ },
+ {
+  "input": "livraison offerte :  ",
+  "output": false
+ },
+ {
+  "input": "4,8only_",
+  "output": false
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx livraison offerte é:",
+  "output": true
+ },
+ {
+  "input": "_a partire da__",
+  "output": false
+ },
+ {
+  "input": "οδοσstarting at  ",
+  "output": true
+ },
+ {
+  "input": "rule 6au lieu de 1 ",
+  "output": false
+ },
+ {
+  "input": "þenvio _ ",
+  "output": false
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx àfrom😀😀",
+  "output": false
+ },
+ {
+  "input": "kostenlosanstatt😀 ",
+  "output": false
+ },
+ {
+  "input": "1. swas😀",
+  "output": false
+ },
+ {
+  "input": "×now - ",
+  "output": false
+ },
+ {
+  "input": "a partire da : ",
+  "output": true
+ },
+ {
+  "input": "4,8 wars😀 ",
+  "output": false
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx ÿwar__",
+  "output": false
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx vorher :  ",
+  "output": false
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx prix conseillé 😀",
+  "output": true
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx gratisversand ab",
+  "output": true
+ },
+ {
+  "input": "českálist price",
+  "output": false
+ },
+ {
+  "input": "яvanaf … ",
+  "output": true
+ },
+ {
+  "input": "zdelivery",
+  "output": false
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx delivery-",
+  "output": true
+ },
+ {
+  "input": "o8e$km€ué 9ku–9lek z do😀£ap–e~—e1ÿrecommended retail price ",
+  "output": false
+ },
+ {
+  "input": "prix de vente conseillé … ",
+  "output": true
+ },
+ {
+  "input": "(12) ab jetzt = ",
+  "output": false
+ },
+ {
+  "input": "/.33u §5uà9 l053ug 2-€€/o−ég ßabc é ",
+  "output": false
+ },
+ {
+  "input": "szuj1 uo×versandkostenfrei ab a",
+  "output": false
+ },
+ {
+  "input": "spray versandkostenfrei ab.",
+  "output": true
+ },
+ {
+  "input": "spray shipping . .",
+  "output": false
+ },
+ {
+  "input": "versandkosten (",
+  "output": true
+ },
+ {
+  "input": "lfà— -£1versand é:",
+  "output": true
+ },
+ {
+  "input": "l a partir de",
+  "output": true
+ },
+ {
+  "input": "a partir de   ",
+  "output": true
+ },
+ {
+  "input": "😀 od ",
+  "output": true
+ },
+ {
+  "input": "n°5 livraison: ",
+  "output": true
+ },
+ {
+  "input": "rod ~ ",
+  "output": false
+ },
+ {
+  "input": "nur swas",
+  "output": false
+ },
+ {
+  "input": "×shipping é ",
+  "output": true
+ },
+ {
+  "input": "rf4o7rg07.−37−o/-3 ~ ugk3 l 3é-😀from :: ",
+  "output": false
+ },
+ {
+  "input": "d— −6€z-zaz−fgà£,$–g£9 7− 53vorher ~ ",
+  "output": true
+ },
+ {
+  "input": "ıshipping",
+  "output": true
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx war 😀",
+  "output": true
+ },
+ {
+  "input": "starting at\n",
+  "output": true
+ },
+ {
+  "input": "-eo3rc×waré",
+  "output": true
+ },
+ {
+  "input": "aprix de vente conseillé-",
+  "output": false
+ },
+ {
+  "input": "koriginal price = ",
+  "output": false
+ },
+ {
+  "input": "£€kàeé—kc£z3 f§m65$£1a1 u~sà.§0,9p−f😀3$ÿswas ",
+  "output": false
+ },
+ {
+  "input": "českáéab = ",
+  "output": false
+ },
+ {
+  "input": "øjetzt ",
+  "output": false
+ },
+ {
+  "input": "pwas ",
+  "output": false
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx versandkosten.",
+  "output": true
+ },
+ {
+  "input": "über ",
+  "output": true
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx éab :  ",
+  "output": false
+ },
+ {
+  "input": "i̇wars",
+  "output": false
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx vanaf ",
+  "output": true
+ },
+ {
+  "input": "(vanaf....",
+  "output": false
+ },
+ {
+  "input": "(45 reviews)from us é ",
+  "output": false
+ },
+ {
+  "input": "4,8recommended price-",
+  "output": true
+ },
+ {
+  "input": ",0à–9ps c-−£j$l €😀 26×prix de vente conseillé :  ",
+  "output": false
+ },
+ {
+  "input": "5 sterne envío.",
+  "output": true
+ },
+ {
+  "input": "i̇prix de vente conseillé: ",
+  "output": true
+ },
+ {
+  "input": "porto = ",
+  "output": true
+ },
+ {
+  "input": "pd.15à7a§m6 mz2 k~ up428−ac279o é aoriginal price 😀",
+  "output": false
+ },
+ {
+  "input": "porto ",
+  "output": true
+ },
+ {
+  "input": "in stockgratisversand :: ",
+  "output": false
+ },
+ {
+  "input": "price.",
+  "output": false
+ },
+ {
+  "input": "4,8vorher 😀",
+  "output": true
+ },
+ {
+  "input": "voir war - ",
+  "output": true
+ },
+ {
+  "input": ",z– –z~ojmz3p~ rm£o2a€0$1kgd😀starting at ",
+  "output": true
+ },
+ {
+  "input": "~€9s-1 l14ÿfree shipping-",
+  "output": true
+ },
+ {
+  "input": "größe anstatt",
+  "output": true
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx od😀",
+  "output": true
+ },
+ {
+  "input": "(12)ab  ",
+  "output": true
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx uvp-",
+  "output": true
+ },
+ {
+  "input": "in stock shipping (",
+  "output": true
+ },
+ {
+  "input": "àover :  ",
+  "output": false
+ },
+ {
+  "input": "§–~7ou o-4 8/e −6£j1,e6cé1rrp a",
+  "output": false
+ },
+ {
+  "input": ",livraison\n",
+  "output": true
+ },
+ {
+  "input": "pro gratisversand.",
+  "output": true
+ },
+ {
+  "input": "bogususd livraison offerte (",
+  "output": true
+ },
+ {
+  "input": "a~a2a-5 -−rgd aeà§.gu7$é£-spedizione … ",
+  "output": true
+ },
+ {
+  "input": "anstatt :: ",
+  "output": false
+ },
+ {
+  "input": "i̇ÿwar … ",
+  "output": false
+ },
+ {
+  "input": "spedizione (",
+  "output": true
+ },
+ {
+  "input": "香水uvp (",
+  "output": true
+ },
+ {
+  "input": "versandkostenfrei ab1",
+  "output": false
+ },
+ {
+  "input": "original price....",
+  "output": false
+ },
+ {
+  "input": "a partir de 😀",
+  "output": true
+ },
+ {
+  "input": "l4e$uec oc. 6 z😀l4$d,sà l1€47øabc ",
+  "output": false
+ },
+ {
+  "input": "the very essence of femininityover😀",
+  "output": false
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx ancien prix **",
+  "output": true
+ },
+ {
+  "input": "ſdelivery_",
+  "output": false
+ },
+ {
+  "input": "àlivraison offerte ",
+  "output": false
+ },
+ {
+  "input": "kostenlos ab **",
+  "output": true
+ },
+ {
+  "input": "rs spedizione   ",
+  "output": true
+ },
+ {
+  "input": "ørecommended retail price : ",
+  "output": false
+ },
+ {
+  "input": "over😀😀",
+  "output": false
+ },
+ {
+  "input": "-f /gz76r0414/-8-a-war_",
+  "output": false
+ },
+ {
+  "input": "war é ",
+  "output": true
+ },
+ {
+  "input": "d 7g0−7-lm$mma , u ,rk j ujfr7g d4€(war ",
+  "output": true
+ },
+ {
+  "input": "2,7 — mk6 o65 😀 , k€– a😀 re-d o—cggſfree shipping :: ",
+  "output": false
+ },
+ {
+  "input": "taille instead of - ",
+  "output": true
+ },
+ {
+  "input": "überrecommended price😀 ",
+  "output": false
+ },
+ {
+  "input": "porÿwar-",
+  "output": false
+ },
+ {
+  "input": "rsprice **",
+  "output": false
+ },
+ {
+  "input": "à partir de ~ ",
+  "output": true
+ },
+ {
+  "input": "disponible was ~ ",
+  "output": true
+ },
+ {
+  "input": "(45 reviews)au lieu de....",
+  "output": false
+ },
+ {
+  "input": "pvanaf (",
+  "output": false
+ },
+ {
+  "input": "original price",
+  "output": true
+ },
+ {
+  "input": "i̇stanbulswas",
+  "output": false
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx livraison offerte x ",
+  "output": false
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx recommended price  ",
+  "output": true
+ },
+ {
+  "input": "ǆversandkostenfrei ab😀😀",
+  "output": false
+ },
+ {
+  "input": "gratisversand-",
+  "output": true
+ },
+ {
+  "input": "9€0 0màfg2zr r-7-u. raap/😀e k£§0og9,livraison = ",
+  "output": true
+ },
+ {
+  "input": "–à😀p3$£ep5s06$~ 4—4,ace😀j−6-2l😀ancien prix ~ ",
+  "output": true
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx ab jetzt = ",
+  "output": false
+ },
+ {
+  "input": "arshipping é ",
+  "output": false
+ },
+ {
+  "input": "i̇stanbul rrp ~ ",
+  "output": true
+ },
+ {
+  "input": "à partir de :: ",
+  "output": false
+ },
+ {
+  "input": "eé-−− emàjzl16z§2sec–-z😀 §p–lversand\n",
+  "output": false
+ },
+ {
+  "input": "spraylist price **",
+  "output": false
+ },
+ {
+  "input": "aenvío (",
+  "output": false
+ },
+ {
+  "input": "the very essence of femininitylivraison offerte a",
+  "output": false
+ },
+ {
+  "input": "up.àc0éz g,ocj–82j 7fé€−à$d-fd1£3k § 6þgratisversand :  ",
+  "output": false
+ },
+ {
+  "input": "proversandkosten 😀",
+  "output": false
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx kostenlos ab",
+  "output": true
+ },
+ {
+  "input": "þkostenlos ab__",
+  "output": false
+ },
+ {
+  "input": "7-€g129–-aà- £jrzinstead of.",
+  "output": false
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx od\n",
+  "output": true
+ },
+ {
+  "input": "sauvage laboratory od - ",
+  "output": true
+ },
+ {
+  "input": "porto … ",
+  "output": true
+ },
+ {
+  "input": "香水 vanaf x ",
+  "output": false
+ },
+ {
+  "input": "livraison  ",
+  "output": true
+ },
+ {
+  "input": "bogususd au lieu de1",
+  "output": false
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx from1",
+  "output": false
+ },
+ {
+  "input": "k,-4😀 3,/, m28😀 àg€5cs1.7,9,§–l5€/$£p 1÷recommended retail price1",
+  "output": false
+ },
+ {
+  "input": "more details a partir de",
+  "output": true
+ },
+ {
+  "input": "strassea partir de ",
+  "output": false
+ },
+ {
+  "input": "–lg😀o566ànow . .",
+  "output": false
+ },
+ {
+  "input": "al was - ",
+  "output": true
+ },
+ {
+  "input": "à uvp\n",
+  "output": true
+ },
+ {
+  "input": "voirversandkosten😀😀",
+  "output": false
+ },
+ {
+  "input": "größeau lieu de__",
+  "output": false
+ },
+ {
+  "input": "gratisversand ab (",
+  "output": true
+ },
+ {
+  "input": "versand: ",
+  "output": true
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx kostenlos ab😀",
+  "output": true
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx a partire da é ",
+  "output": true
+ },
+ {
+  "input": "list price 😀",
+  "output": true
+ },
+ {
+  "input": "gratisversand x ",
+  "output": false
+ },
+ {
+  "input": "per livraisoné",
+  "output": true
+ },
+ {
+  "input": "zerstäuber dès1",
+  "output": false
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx a partir de : ",
+  "output": true
+ },
+ {
+  "input": "1. over😀",
+  "output": true
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx à partir de  ",
+  "output": true
+ },
+ {
+  "input": "zerstäuberuvp_",
+  "output": false
+ },
+ {
+  "input": "ÿnur ",
+  "output": false
+ },
+ {
+  "input": "1od é ",
+  "output": true
+ },
+ {
+  "input": "ßstatt: : ",
+  "output": false
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx versand\n",
+  "output": true
+ },
+ {
+  "input": "€umo0 c §z–§ga3 kàg -c-7o.llo-£l.7z 3 þfrom us ~ ",
+  "output": false
+ },
+ {
+  "input": "für herrenspedizione ",
+  "output": false
+ },
+ {
+  "input": "auf lagerspedizione … ",
+  "output": false
+ },
+ {
+  "input": "3m3s3😀😀z1/§àe£-ssg—1.,eg —3 mf à8 i̇recommended wholesale price : ",
+  "output": false
+ },
+ {
+  "input": "a partire da - ",
+  "output": true
+ },
+ {
+  "input": "éab = ",
+  "output": false
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx ancien prix :: ",
+  "output": false
+ },
+ {
+  "input": "(12) à partir de",
+  "output": true
+ },
+ {
+  "input": "яshipping  ",
+  "output": true
+ },
+ {
+  "input": "ref. 105230wars 1 ",
+  "output": false
+ },
+ {
+  "input": "nurab . .",
+  "output": false
+ },
+ {
+  "input": "àtrab",
+  "output": false
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx recommended retail price",
+  "output": true
+ },
+ {
+  "input": ",wars :: ",
+  "output": false
+ },
+ {
+  "input": "zerstäuberwas",
+  "output": false
+ },
+ {
+  "input": "økostenlos ab1",
+  "output": false
+ },
+ {
+  "input": "größe war (",
+  "output": true
+ },
+ {
+  "input": "übera partir de ",
+  "output": false
+ },
+ {
+  "input": "swas ",
+  "output": false
+ },
+ {
+  "input": "-recommended price_",
+  "output": false
+ },
+ {
+  "input": "uz,—j€😀£p570årecommended price x ",
+  "output": false
+ },
+ {
+  "input": "ǆ recommended price: ",
+  "output": true
+ },
+ {
+  "input": "prix de vente conseillé....",
+  "output": false
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx porto :: ",
+  "output": false
+ },
+ {
+  "input": "versand é ",
+  "output": true
+ },
+ {
+  "input": "aprix conseillé x ",
+  "output": false
+ },
+ {
+  "input": "rrp é:",
+  "output": true
+ },
+ {
+  "input": "–72a9€−4k1~1ou £.dès1",
+  "output": false
+ },
+ {
+  "input": "à~/ 3à/😀z d ~_war-",
+  "output": true
+ },
+ {
+  "input": "jetzt ab jetzt : ",
+  "output": false
+ },
+ {
+  "input": "personnalisable et rechargeablegratisversand = ",
+  "output": false
+ },
+ {
+  "input": "résultats original price a",
+  "output": false
+ },
+ {
+  "input": "éab😀😀",
+  "output": false
+ },
+ {
+  "input": ".laboratory od",
+  "output": true
+ },
+ {
+  "input": "f😀k41 7-a€5–$ d£08slørecommended retail price x ",
+  "output": false
+ },
+ {
+  "input": "×versandkosten :: ",
+  "output": false
+ },
+ {
+  "input": "bogususdlivraison offerte x ",
+  "output": false
+ },
+ {
+  "input": "c/à1. pa -ekonly ",
+  "output": false
+ },
+ {
+  "input": "sauvagefree shipping-",
+  "output": true
+ },
+ {
+  "input": "οδοσenvío ~ ",
+  "output": true
+ },
+ {
+  "input": "über àfrom_",
+  "output": false
+ },
+ {
+  "input": "rs delivery ",
+  "output": true
+ },
+ {
+  "input": "þover :  ",
+  "output": false
+ },
+ {
+  "input": "zerstäuber gratisversand-",
+  "output": true
+ },
+ {
+  "input": "!a partir de . .",
+  "output": false
+ },
+ {
+  "input": ",1ok£k. u$8cà—g216p8à4c€ ac2dp , g,ab jetzt :  ",
+  "output": false
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx original price x ",
+  "output": false
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx versandkosten: ",
+  "output": true
+ },
+ {
+  "input": "zerstäuber free shipping over: ",
+  "output": true
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx from  ",
+  "output": true
+ },
+ {
+  "input": "voirabc (",
+  "output": false
+ },
+ {
+  "input": "jetzt recommended price  ",
+  "output": true
+ },
+ {
+  "input": "zerstäuber à partir de :: ",
+  "output": false
+ },
+ {
+  "input": "f6 3😀. 03.3 jsff 8el0—r,e§a8r4k g£6ufÿkostenlos abé",
+  "output": true
+ },
+ {
+  "input": "strasse uvp 1 ",
+  "output": false
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx vorher (",
+  "output": true
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx gratisversand ab.",
+  "output": true
+ },
+ {
+  "input": "over__",
+  "output": false
+ },
+ {
+  "input": "étéanstatt a",
+  "output": false
+ },
+ {
+  "input": "the very essence of femininitywars : ",
+  "output": false
+ },
+ {
+  "input": "au lieu deé",
+  "output": true
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx was ~ ",
+  "output": true
+ },
+ {
+  "input": "eau de parfum au lieu de : ",
+  "output": true
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx laboratory od 😀",
+  "output": true
+ },
+ {
+  "input": "pro nur ~ ",
+  "output": false
+ },
+ {
+  "input": "jetzt gratisversand ~ ",
+  "output": true
+ },
+ {
+  "input": "pro über ",
+  "output": true
+ },
+ {
+  "input": "ÿvanaf . .",
+  "output": false
+ },
+ {
+  "input": "disponible spedizione a",
+  "output": false
+ },
+ {
+  "input": "arab jetzt 😀",
+  "output": false
+ },
+ {
+  "input": "warsé",
+  "output": false
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx trab:é ",
+  "output": false
+ },
+ {
+  "input": "7eos/ p2j£uk5 $j c4ßlivraison1",
+  "output": false
+ },
+ {
+  "input": "original price _ ",
+  "output": false
+ },
+ {
+  "input": "(12) vanafé",
+  "output": true
+ },
+ {
+  "input": "versand :  ",
+  "output": false
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx über:é ",
+  "output": true
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx shipping _ ",
+  "output": false
+ },
+ {
+  "input": "versand 1 ",
+  "output": false
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx a partir de",
+  "output": true
+ },
+ {
+  "input": "from-",
+  "output": true
+ },
+ {
+  "input": "e ,3 –§g8 2,vanaf__",
+  "output": false
+ },
+ {
+  "input": "in stockanstatt",
+  "output": false
+ },
+ {
+  "input": "ef dépj— 6l 6z😀é-😀kà partir de_",
+  "output": false
+ },
+ {
+  "input": "par recommended retail priceé",
+  "output": true
+ },
+ {
+  "input": "÷abc: ",
+  "output": false
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx dès x ",
+  "output": false
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx gratisversand ab_",
+  "output": false
+ },
+ {
+  "input": "- r § –s /—7m0€$e19e 😀s8-—389eg g£z−45þswas",
+  "output": false
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx versandkostené",
+  "output": true
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx was (",
+  "output": true
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx ab :  ",
+  "output": false
+ },
+ {
+  "input": "vanaf … ",
+  "output": true
+ },
+ {
+  "input": "l vanaf.",
+  "output": true
+ },
+ {
+  "input": "øfree shipping over . .",
+  "output": false
+ },
+ {
+  "input": "statt x ",
+  "output": false
+ },
+ {
+  "input": "al ancien prix é ",
+  "output": true
+ },
+ {
+  "input": "😀statt: a",
+  "output": false
+ },
+ {
+  "input": "reviewsancien prix = ",
+  "output": false
+ },
+ {
+  "input": "pro envio - ",
+  "output": true
+ },
+ {
+  "input": "i̇statt:_",
+  "output": false
+ },
+ {
+  "input": "rrecommended price....",
+  "output": false
+ },
+ {
+  "input": "þwars - ",
+  "output": false
+ },
+ {
+  "input": "à kostenlos ab ",
+  "output": true
+ },
+ {
+  "input": "por au lieu de.",
+  "output": true
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx gratisversand (",
+  "output": true
+ },
+ {
+  "input": "1. recommended wholesale price é ",
+  "output": false
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx free shipping over . .",
+  "output": false
+ },
+ {
+  "input": "qdesde (",
+  "output": false
+ },
+ {
+  "input": "rwars-",
+  "output": false
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx only ~ ",
+  "output": false
+ },
+ {
+  "input": "dès   ",
+  "output": true
+ },
+ {
+  "input": "prowas\n",
+  "output": false
+ },
+ {
+  "input": "recommended retail price  ",
+  "output": true
+ },
+ {
+  "input": "!gratisversand ab : ",
+  "output": true
+ },
+ {
+  "input": "étéstarting at = ",
+  "output": false
+ },
+ {
+  "input": "auf lager desde a",
+  "output": false
+ },
+ {
+  "input": "1uvp. . .",
+  "output": false
+ },
+ {
+  "input": "p prix de vente conseillé = ",
+  "output": true
+ },
+ {
+  "input": "-statt ",
+  "output": true
+ },
+ {
+  "input": "prix de vente conseillé__",
+  "output": false
+ },
+ {
+  "input": "6o1øversandkostenfrei ab😀 ",
+  "output": true
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx over ",
+  "output": true
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx rrp\n",
+  "output": true
+ },
+ {
+  "input": "perenvio ~ ",
+  "output": false
+ },
+ {
+  "input": "香水 rrp é ",
+  "output": true
+ },
+ {
+  "input": "überé",
+  "output": true
+ },
+ {
+  "input": "rule 6 from é ",
+  "output": true
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx price :: ",
+  "output": false
+ },
+ {
+  "input": "élivraison offerte😀 ",
+  "output": false
+ },
+ {
+  "input": "$érgogpja—~~alaboratory od 😀",
+  "output": true
+ },
+ {
+  "input": "− j$0u£45$ /9😀c8p,årecommended price 1 ",
+  "output": false
+ },
+ {
+  "input": "þprix conseillé ~ ",
+  "output": false
+ },
+ {
+  "input": "recommended price-",
+  "output": true
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx only é ",
+  "output": false
+ },
+ {
+  "input": "āversand = ",
+  "output": true
+ },
+ {
+  "input": "spedizione :  ",
+  "output": false
+ },
+ {
+  "input": "-über - ",
+  "output": true
+ },
+ {
+  "input": "à partir de: ",
+  "output": true
+ },
+ {
+  "input": "versandkostenfrei ab: ",
+  "output": true
+ },
+ {
+  "input": "envío\n",
+  "output": true
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx was :  ",
+  "output": false
+ },
+ {
+  "input": "7mc—4k—j6z~15§l9zp,ancien prixé",
+  "output": true
+ },
+ {
+  "input": "1uozsojm–5c –a😀aÿwar ",
+  "output": false
+ },
+ {
+  "input": "statt 😀",
+  "output": true
+ },
+ {
+  "input": "u /fmp6d €/f4/ u852£ 😀g7ſlist price _ ",
+  "output": false
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx über",
+  "output": true
+ },
+ {
+  "input": "recommended price😀",
+  "output": true
+ },
+ {
+  "input": "_rrp :  ",
+  "output": false
+ },
+ {
+  "input": "livraison__",
+  "output": false
+ },
+ {
+  "input": "/jf/6uk.cıshipping ~ ",
+  "output": true
+ },
+ {
+  "input": "dès....",
+  "output": false
+ },
+ {
+  "input": "pro free shipping....",
+  "output": false
+ },
+ {
+  "input": "recommended wholesale price ~ ",
+  "output": false
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx a partir de x ",
+  "output": false
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx wars ~ ",
+  "output": false
+ },
+ {
+  "input": ", m kksm90§2zà ab :  ",
+  "output": false
+ },
+ {
+  "input": "ancien prix ~ ",
+  "output": true
+ },
+ {
+  "input": ")original price é:",
+  "output": true
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx au lieu de (",
+  "output": true
+ },
+ {
+  "input": "wars **",
+  "output": false
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx vorher = ",
+  "output": true
+ },
+ {
+  "input": "für herrennur.",
+  "output": false
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx prix conseillé-",
+  "output": true
+ },
+ {
+  "input": "ÿrecommended price 😀",
+  "output": false
+ },
+ {
+  "input": "5 sternestatt:",
+  "output": false
+ },
+ {
+  "input": "ref. 105230desde ",
+  "output": true
+ },
+ {
+  "input": "dès **",
+  "output": true
+ },
+ {
+  "input": "e u5sj 15,kc àøinstead of a",
+  "output": false
+ },
+ {
+  "input": "bogususd statt: ",
+  "output": true
+ },
+ {
+  "input": "ÿgratisversand **",
+  "output": false
+ },
+ {
+  "input": "sauvage dès x ",
+  "output": false
+ },
+ {
+  "input": "reviewsover … ",
+  "output": false
+ },
+ {
+  "input": "z~ 8€a47o~o kg6/6 g.à,recommended retail price  ",
+  "output": true
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx list price ~ ",
+  "output": true
+ },
+ {
+  "input": ",anstatt 😀",
+  "output": true
+ },
+ {
+  "input": "uvp1",
+  "output": false
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx delivery - ",
+  "output": true
+ },
+ {
+  "input": "q ab.",
+  "output": true
+ },
+ {
+  "input": "ſa partire da",
+  "output": true
+ },
+ {
+  "input": "anstatt (",
+  "output": true
+ },
+ {
+  "input": "i̇stanbul statt:: ",
+  "output": true
+ },
+ {
+  "input": "überab **",
+  "output": false
+ },
+ {
+  "input": "strasse was_",
+  "output": false
+ },
+ {
+  "input": "qancien prix ~ ",
+  "output": false
+ },
+ {
+  "input": "rule 6versandkostenfrei ab ~ ",
+  "output": true
+ },
+ {
+  "input": "je envio . .",
+  "output": false
+ },
+ {
+  "input": "édesde😀 ",
+  "output": false
+ },
+ {
+  "input": "×desde",
+  "output": true
+ },
+ {
+  "input": "über über ",
+  "output": true
+ },
+ {
+  "input": "8u6 c.4go5k6−a9 l0s😀r,rejp oc . o9€./3kfrom:é ",
+  "output": false
+ },
+ {
+  "input": "l instead of = ",
+  "output": true
+ },
+ {
+  "input": "au lieu de ",
+  "output": true
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx envio x ",
+  "output": false
+ },
+ {
+  "input": "ref. 105230 gratisversand ab _ ",
+  "output": false
+ },
+ {
+  "input": "pporto.",
+  "output": false
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx swas = ",
+  "output": false
+ },
+ {
+  "input": "k§k80£ c, 1$l j05$e/m9§1— 6×versand: ",
+  "output": true
+ },
+ {
+  "input": "ǆ starting até",
+  "output": true
+ },
+ {
+  "input": "more detailsab ",
+  "output": false
+ },
+ {
+  "input": "jetzt rrp x ",
+  "output": false
+ },
+ {
+  "input": "érecommended price",
+  "output": false
+ },
+ {
+  "input": "shipping :  ",
+  "output": false
+ },
+ {
+  "input": "– é~8go9p~-5😀anstatt ~ ",
+  "output": true
+ },
+ {
+  "input": "rwar.",
+  "output": false
+ },
+ {
+  "input": "οδος jetzt😀",
+  "output": false
+ },
+ {
+  "input": "éporto :  ",
+  "output": false
+ },
+ {
+  "input": "spray war1",
+  "output": false
+ },
+ {
+  "input": "zerstäuberuvp.😀 ",
+  "output": false
+ },
+ {
+  "input": "voirswas",
+  "output": false
+ },
+ {
+  "input": "àfrom = ",
+  "output": false
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx uvp.😀 ",
+  "output": false
+ },
+ {
+  "input": "envío 😀",
+  "output": true
+ },
+ {
+  "input": "livraison😀😀",
+  "output": false
+ },
+ {
+  "input": "zerstäuber uvp: ",
+  "output": true
+ },
+ {
+  "input": "over 😀",
+  "output": true
+ },
+ {
+  "input": "free shipping",
+  "output": true
+ },
+ {
+  "input": "free shipping a",
+  "output": false
+ },
+ {
+  "input": "þkostenlos ab : ",
+  "output": true
+ },
+ {
+  "input": "/ckj69😀−zgratisversand   ",
+  "output": false
+ },
+ {
+  "input": "pvanaf é:",
+  "output": false
+ },
+ {
+  "input": "ǆ laboratory od😀 ",
+  "output": true
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx au lieu de-",
+  "output": true
+ },
+ {
+  "input": "résultats ab 1 ",
+  "output": false
+ },
+ {
+  "input": "ÿinstead of__",
+  "output": false
+ },
+ {
+  "input": "über versand😀",
+  "output": true
+ },
+ {
+  "input": "οδοσonly   ",
+  "output": false
+ },
+ {
+  "input": "over a",
+  "output": false
+ },
+ {
+  "input": "sauvage rrp ",
+  "output": true
+ },
+ {
+  "input": "1c §2,lem$j m −яswas\n",
+  "output": false
+ },
+ {
+  "input": "o-u€, a−s$u g6r§é£d§jpkonly: ",
+  "output": false
+ },
+ {
+  "input": "5 sterneüber 😀",
+  "output": false
+ },
+ {
+  "input": ".−a4 now\n",
+  "output": false
+ },
+ {
+  "input": "over (",
+  "output": true
+ },
+ {
+  "input": "pancien prix....",
+  "output": false
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx instead of ",
+  "output": true
+ },
+ {
+  "input": "the very essence of femininity dès ",
+  "output": true
+ },
+ {
+  "input": "àoriginal price_",
+  "output": false
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx prix conseillé ",
+  "output": true
+ },
+ {
+  "input": "zerstäuberod",
+  "output": false
+ },
+ {
+  "input": "4 0cd– ,−–,6àversand - ",
+  "output": false
+ },
+ {
+  "input": "ref. 105230 spedizione 😀",
+  "output": true
+ },
+ {
+  "input": "d1zàrrp - ",
+  "output": false
+ },
+ {
+  "input": "au lieu de  ",
+  "output": true
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx ab jetzt-",
+  "output": false
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx ab jetzt-",
+  "output": false
+ },
+ {
+  "input": "arecommended retail price é ",
+  "output": false
+ },
+ {
+  "input": "dès😀",
+  "output": true
+ },
+ {
+  "input": "香水delivery 1 ",
+  "output": false
+ },
+ {
+  "input": "česká free shipping = ",
+  "output": true
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx prix conseillé\n",
+  "output": true
+ },
+ {
+  "input": "(delivery:é ",
+  "output": true
+ },
+ {
+  "input": "nur free shipping 😀",
+  "output": true
+ },
+ {
+  "input": "8 60 lkl£.s 19z !recommended retail price … ",
+  "output": true
+ },
+ {
+  "input": "statt . .",
+  "output": false
+ },
+ {
+  "input": "~ éf—.§–øversandkosten é:",
+  "output": false
+ },
+ {
+  "input": "kod = ",
+  "output": false
+ },
+ {
+  "input": "zràp£.6é k. −z e instead of … ",
+  "output": true
+ },
+ {
+  "input": "~~ —dklm😀2cāversandkostenfrei ab - ",
+  "output": true
+ },
+ {
+  "input": "desde.",
+  "output": true
+ },
+ {
+  "input": "οδος only_",
+  "output": false
+ },
+ {
+  "input": "jetztrrp é ",
+  "output": false
+ },
+ {
+  "input": "-£~😀uljrà€ /àp–£z,3g$dp-l9ss- j àÿnur__",
+  "output": false
+ },
+ {
+  "input": "2u-–6/—0££4szenvio é ",
+  "output": false
+ },
+ {
+  "input": "perversandkostenfrei ab - ",
+  "output": true
+ },
+ {
+  "input": "nur ab: ",
+  "output": true
+ },
+ {
+  "input": "4 §s9 g k/ 12àu§0p 8 z−à$— €o73mþuvp",
+  "output": false
+ },
+ {
+  "input": "strasse a partir de : ",
+  "output": true
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx ab jetzt **",
+  "output": false
+ },
+ {
+  "input": "envio  ",
+  "output": true
+ },
+ {
+  "input": "recommended price.",
+  "output": true
+ },
+ {
+  "input": "2024 shipping : ",
+  "output": true
+ },
+ {
+  "input": "résultatsstatt😀 ",
+  "output": false
+ },
+ {
+  "input": "яporto:é ",
+  "output": true
+ },
+ {
+  "input": "25-d8ul ~ 6 u1_ancien prix",
+  "output": true
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx envio 1 ",
+  "output": false
+ },
+ {
+  "input": "40e2 r uk6sz~ ep i̇gratisversand ab   ",
+  "output": true
+ },
+ {
+  "input": "à recommended wholesale price1",
+  "output": false
+ },
+ {
+  "input": "-€dga–/ -$1gjāenvío - ",
+  "output": true
+ },
+ {
+  "input": "ÿlivraison 😀",
+  "output": false
+ },
+ {
+  "input": "åà partir de ",
+  "output": false
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx odé",
+  "output": true
+ },
+ {
+  "input": "ab … ",
+  "output": true
+ },
+ {
+  "input": "taille recommended retail price 😀",
+  "output": true
+ },
+ {
+  "input": "more detailsgratisversand-",
+  "output": false
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx vanaf 😀",
+  "output": true
+ },
+ {
+  "input": "jeuvp.-",
+  "output": false
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx envíoé",
+  "output": true
+ },
+ {
+  "input": "l spedizione-",
+  "output": true
+ },
+ {
+  "input": "résultats od 1 ",
+  "output": false
+ },
+ {
+  "input": "pgratisversand ab-",
+  "output": true
+ },
+ {
+  "input": "65a €-aa partire da é ",
+  "output": false
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx au lieu de 😀",
+  "output": true
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx odé",
+  "output": true
+ },
+ {
+  "input": "voirrrp😀 ",
+  "output": false
+ },
+ {
+  "input": "from us😀",
+  "output": false
+ },
+ {
+  "input": "z, 9€ £8s😀$eds6àps5~l😀pjetzt ",
+  "output": false
+ },
+ {
+  "input": "disponiblejetzt ~ ",
+  "output": false
+ },
+ {
+  "input": "krecommended retail price ",
+  "output": false
+ },
+ {
+  "input": "4,8 jetzté",
+  "output": false
+ },
+ {
+  "input": "ǆjetzt = ",
+  "output": false
+ },
+ {
+  "input": "é 53😀,p d😀fcà-pf 8jc0$−u−j$😀z —8€ ke7,vanaf 😀",
+  "output": true
+ },
+ {
+  "input": "eau de parfumgratisversand ab😀 ",
+  "output": true
+ },
+ {
+  "input": "parversandkosten :  ",
+  "output": false
+ },
+ {
+  "input": "香水 versandkostenfrei ab é ",
+  "output": true
+ },
+ {
+  "input": "þa partire da (",
+  "output": false
+ },
+ {
+  "input": "od :  ",
+  "output": false
+ },
+ {
+  "input": "–§£ ,6—jz dp😀k😀 /8-1p.—s,8j$àp9/ 9яvorher :  ",
+  "output": false
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx statt 😀",
+  "output": true
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx from:é ",
+  "output": true
+ },
+ {
+  "input": "p a partire da . .",
+  "output": false
+ },
+ {
+  "input": "£cd é8/u§9—/ .–31p$ jrp—19§−zwas ~ ",
+  "output": false
+ },
+ {
+  "input": "voirlaboratory od - ",
+  "output": true
+ },
+ {
+  "input": "£—f6àl é r leee,rul- 1–ÿlaboratory od😀",
+  "output": true
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx desdeé",
+  "output": true
+ },
+ {
+  "input": "pro ÿwar: ",
+  "output": false
+ },
+ {
+  "input": "яenvio (",
+  "output": true
+ },
+ {
+  "input": "über uvp.:é ",
+  "output": false
+ },
+ {
+  "input": "1war :: ",
+  "output": false
+ },
+ {
+  "input": "5 sternewars - ",
+  "output": false
+ },
+ {
+  "input": "-àfrom-",
+  "output": false
+ },
+ {
+  "input": "-livraison offerte😀",
+  "output": true
+ },
+ {
+  "input": "sauvage od (",
+  "output": true
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx a partire da (",
+  "output": true
+ },
+ {
+  "input": "résultats rrp   ",
+  "output": true
+ },
+ {
+  "input": "ſenvío ~ ",
+  "output": true
+ },
+ {
+  "input": "perau lieu de … ",
+  "output": false
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx über = ",
+  "output": true
+ },
+ {
+  "input": "voirdesde … ",
+  "output": false
+ },
+ {
+  "input": "pazà partir de ",
+  "output": false
+ },
+ {
+  "input": "pro war :  ",
+  "output": false
+ },
+ {
+  "input": "voir prix conseillé\n",
+  "output": true
+ },
+ {
+  "input": "1 €−7-3 d a –-, –àzdesde_",
+  "output": false
+ },
+ {
+  "input": "p was **",
+  "output": true
+ },
+ {
+  "input": "statt.",
+  "output": true
+ },
+ {
+  "input": "over\n",
+  "output": true
+ },
+ {
+  "input": "pronow ",
+  "output": false
+ },
+ {
+  "input": "porto\n",
+  "output": true
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx versandkosten:é ",
+  "output": true
+ },
+ {
+  "input": "8~–glg,recommended price\n",
+  "output": true
+ },
+ {
+  "input": "kostenlos prix conseillé 😀",
+  "output": true
+ },
+ {
+  "input": "£k7-7f 9l7o—0 o--l−éer1😀95cāau lieu de 😀",
+  "output": true
+ },
+ {
+  "input": "from : ",
+  "output": true
+ },
+ {
+  "input": "-—c—m,zrsj cgs/ks j6j~j,u k5pz−a–-à l ,7-from x ",
+  "output": false
+ },
+ {
+  "input": "strasse recommended wholesale price: ",
+  "output": false
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx instead of … ",
+  "output": true
+ },
+ {
+  "input": "r3 0l2 r8zr. 10😀 7pp$,þab é ",
+  "output": false
+ },
+ {
+  "input": "k5 0,– 3,dès = ",
+  "output": true
+ },
+ {
+  "input": "pardès :: ",
+  "output": false
+ },
+ {
+  "input": "ſoriginal price :  ",
+  "output": false
+ },
+ {
+  "input": "résultatsprix de vente conseillé a",
+  "output": false
+ },
+ {
+  "input": "free shipping-",
+  "output": true
+ },
+ {
+  "input": "the very essence of femininity starting at:é ",
+  "output": true
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx portoé",
+  "output": true
+ },
+ {
+  "input": "recommended price ",
+  "output": true
+ },
+ {
+  "input": "flakonkostenlos ab😀 ",
+  "output": true
+ },
+ {
+  "input": "ārrp **",
+  "output": true
+ },
+ {
+  "input": "the very essence of femininityod",
+  "output": false
+ },
+ {
+  "input": "bogususduvp. … ",
+  "output": false
+ },
+ {
+  "input": "versandé",
+  "output": true
+ },
+ {
+  "input": "zab jetzt1",
+  "output": false
+ },
+ {
+  "input": "aversandkosten :  ",
+  "output": false
+ },
+ {
+  "input": "4auzprix de vente conseillé ",
+  "output": false
+ },
+ {
+  "input": "résultatsdesde _ ",
+  "output": false
+ },
+ {
+  "input": "aab jetzt....",
+  "output": false
+ },
+ {
+  "input": "n°5 versandkosten_",
+  "output": false
+ },
+ {
+  "input": "яstarting at - ",
+  "output": true
+ },
+ {
+  "input": "reviewsrecommended price … ",
+  "output": false
+ },
+ {
+  "input": "ßfrom us … ",
+  "output": false
+ },
+ {
+  "input": "ſenvio = ",
+  "output": true
+ },
+ {
+  "input": "p5 cjez –$§jpf cma~$s e-$cmsl els1ékaenvioé",
+  "output": false
+ },
+ {
+  "input": "flakon ab\n",
+  "output": true
+ },
+ {
+  "input": "étéüber ~ ",
+  "output": false
+ },
+ {
+  "input": "qprix conseillé ",
+  "output": false
+ },
+ {
+  "input": "5 sterne odé",
+  "output": true
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx over - ",
+  "output": true
+ },
+ {
+  "input": "more details kostenlos ab",
+  "output": true
+ },
+ {
+  "input": "香水 statt: **",
+  "output": false
+ },
+ {
+  "input": "douf smdgz😀-àmc3€c.3 £ doßnow é ",
+  "output": false
+ },
+ {
+  "input": "starting at 😀",
+  "output": true
+ },
+ {
+  "input": "n°5war_",
+  "output": false
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx prix conseillé :: ",
+  "output": false
+ },
+ {
+  "input": "résultatsoriginal price - ",
+  "output": false
+ },
+ {
+  "input": "vorher **",
+  "output": true
+ },
+ {
+  "input": "οδοσonly é:",
+  "output": false
+ },
+ {
+  "input": "àwas = ",
+  "output": false
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx ab jetzt _ ",
+  "output": false
+ },
+ {
+  "input": "über gratisversand  ",
+  "output": true
+ },
+ {
+  "input": "delivery :  ",
+  "output": false
+ },
+ {
+  "input": "dès😀",
+  "output": true
+ },
+ {
+  "input": "(12) uvp.",
+  "output": true
+ },
+ {
+  "input": "a partir de 😀",
+  "output": true
+ },
+ {
+  "input": "statt: :: ",
+  "output": false
+ },
+ {
+  "input": "recommended price  ",
+  "output": true
+ },
+ {
+  "input": "s43 73 s😀d0–c-—3l£7-statt: 😀",
+  "output": false
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx rrp: ",
+  "output": true
+ },
+ {
+  "input": "ıvanaf ~ ",
+  "output": true
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx prix de vente conseillé.",
+  "output": true
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx over **",
+  "output": true
+ },
+ {
+  "input": "r over 😀",
+  "output": true
+ },
+ {
+  "input": "ÿstatt: 😀",
+  "output": false
+ },
+ {
+  "input": "free shipping :: ",
+  "output": false
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx vanaf....",
+  "output": false
+ },
+ {
+  "input": "gratisversand = ",
+  "output": true
+ },
+ {
+  "input": "original price",
+  "output": true
+ },
+ {
+  "input": "pertrab-",
+  "output": false
+ },
+ {
+  "input": "55–9ecp8,0—l3—fſporto é ",
+  "output": true
+ },
+ {
+  "input": "z$r6~o.§ll0spm 9-s9§ £þwars",
+  "output": false
+ },
+ {
+  "input": "ßinstead of....",
+  "output": false
+ },
+ {
+  "input": "recommended price😀",
+  "output": true
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx versandkosten-",
+  "output": true
+ },
+ {
+  "input": "$19k45àsjm9zp6km😀list price_",
+  "output": false
+ },
+ {
+  "input": "original price",
+  "output": true
+ },
+ {
+  "input": "àdelivery😀😀",
+  "output": false
+ },
+ {
+  "input": "n°5delivery **",
+  "output": true
+ },
+ {
+  "input": "1vorher . .",
+  "output": false
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx shipping_",
+  "output": false
+ },
+ {
+  "input": "þvanafé",
+  "output": false
+ },
+ {
+  "input": "(12) instead of-",
+  "output": true
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx a partir de  ",
+  "output": true
+ },
+ {
+  "input": "überrecommended retail price :: ",
+  "output": false
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx desde-",
+  "output": true
+ },
+ {
+  "input": "-2c6a$c2.$aràs us u .–u s,po4/s1😀c £~au lieu de : ",
+  "output": true
+ },
+ {
+  "input": "éstatt: - ",
+  "output": false
+ },
+ {
+  "input": "i̇stanbul list price : ",
+  "output": true
+ },
+ {
+  "input": "jeprice (",
+  "output": false
+ },
+ {
+  "input": "4,8 kostenlos ab . .",
+  "output": false
+ },
+ {
+  "input": "shipping ",
+  "output": true
+ },
+ {
+  "input": "für herren prix conseillé 😀",
+  "output": true
+ },
+ {
+  "input": "jewar😀 ",
+  "output": false
+ },
+ {
+  "input": "größe livraison offerte . .",
+  "output": false
+ },
+ {
+  "input": "the very essence of femininitylaboratory od  ",
+  "output": true
+ },
+ {
+  "input": "swas _ ",
+  "output": false
+ },
+ {
+  "input": "ÿa partire da 1 ",
+  "output": false
+ },
+ {
+  "input": "prix conseillé _ ",
+  "output": false
+ },
+ {
+  "input": "disponible prix conseillé😀",
+  "output": true
+ },
+ {
+  "input": "list price . .",
+  "output": false
+ },
+ {
+  "input": "éonly😀😀",
+  "output": false
+ },
+ {
+  "input": "sà7j €fsé$m—£s€ l1 02sle58§ 4jjà dc😀÷ab :  ",
+  "output": false
+ },
+ {
+  "input": "avorher = ",
+  "output": false
+ },
+ {
+  "input": "českáenvío **",
+  "output": false
+ },
+ {
+  "input": "größejetzt-",
+  "output": false
+ },
+ {
+  "input": "4,~ o8—sd r−-7—-6s ×uvp1",
+  "output": false
+ },
+ {
+  "input": "perfree shipping :: ",
+  "output": false
+ },
+ {
+  "input": "fd2 f—m😀 zaod:é ",
+  "output": false
+ },
+ {
+  "input": "ſstatt::é ",
+  "output": false
+ },
+ {
+  "input": "0é 1 l€ p!free shipping = ",
+  "output": true
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx über - ",
+  "output": true
+ },
+ {
+  "input": "😀from = ",
+  "output": true
+ },
+ {
+  "input": "envio 😀",
+  "output": true
+ },
+ {
+  "input": "od - ",
+  "output": true
+ },
+ {
+  "input": "prix de vente conseillé:é ",
+  "output": true
+ },
+ {
+  "input": "ßprix de vente conseillé1",
+  "output": false
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx starting at:é ",
+  "output": true
+ },
+ {
+  "input": "zab (",
+  "output": false
+ },
+ {
+  "input": "1rrp :  ",
+  "output": false
+ },
+ {
+  "input": "4 -sf4—um– −àp $ - pf—p5 72 e—e,recommended price - ",
+  "output": true
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx statt é ",
+  "output": true
+ },
+ {
+  "input": "progratisversand-",
+  "output": false
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx now:é ",
+  "output": false
+ },
+ {
+  "input": "!od é:",
+  "output": true
+ },
+ {
+  "input": "from us 😀",
+  "output": false
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx porto-",
+  "output": true
+ },
+ {
+  "input": "ancien prix 😀",
+  "output": true
+ },
+ {
+  "input": "now ",
+  "output": false
+ },
+ {
+  "input": "prix conseillé :: ",
+  "output": false
+ },
+ {
+  "input": "0l z -desde:é ",
+  "output": true
+ },
+ {
+  "input": "je vorher",
+  "output": true
+ },
+ {
+  "input": "from us ~ ",
+  "output": false
+ },
+ {
+  "input": "résultatsuvp.   ",
+  "output": false
+ },
+ {
+  "input": "überjetzt 😀",
+  "output": false
+ },
+ {
+  "input": "k prix conseillé … ",
+  "output": true
+ },
+ {
+  "input": "prood é:",
+  "output": false
+ },
+ {
+  "input": "~éé-p 45lÿenvío",
+  "output": false
+ },
+ {
+  "input": "zerstäubera partir de\n",
+  "output": false
+ },
+ {
+  "input": "0 7 😀à4 9p,1.aversandkosten :  ",
+  "output": false
+ },
+ {
+  "input": "spedizione - ",
+  "output": true
+ },
+ {
+  "input": "taille recommended retail price: ",
+  "output": true
+ },
+ {
+  "input": "q rrp é ",
+  "output": true
+ },
+ {
+  "input": "5 sterne gratisversand:é ",
+  "output": true
+ },
+ {
+  "input": "original price\n",
+  "output": true
+ },
+ {
+  "input": "pdu1 1 4~pd j,2f-d 0−—ud 333—ozà😀 u−ÿanstatt ",
+  "output": false
+ },
+ {
+  "input": "pororiginal price  ",
+  "output": false
+ },
+ {
+  "input": "kwas **",
+  "output": false
+ },
+ {
+  "input": "pro a partir de = ",
+  "output": true
+ },
+ {
+  "input": "original price 😀",
+  "output": true
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx from....",
+  "output": false
+ },
+ {
+  "input": "4- m2d8£oàk48āab :  ",
+  "output": false
+ },
+ {
+  "input": "ref. 105230 only 😀",
+  "output": false
+ },
+ {
+  "input": "pékc—osldminstead of … ",
+  "output": false
+ },
+ {
+  "input": "i̇over",
+  "output": true
+ },
+ {
+  "input": "instead of :: ",
+  "output": false
+ },
+ {
+  "input": "überoriginal price ",
+  "output": false
+ },
+ {
+  "input": "§65g–g méc0op😀/4,d md --–d 7-klivraison offerte ~ ",
+  "output": false
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx anstatt - ",
+  "output": true
+ },
+ {
+  "input": "ÿÿwar\n",
+  "output": false
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx war-",
+  "output": true
+ },
+ {
+  "input": "a partir de = ",
+  "output": true
+ },
+ {
+  "input": "øshipping_",
+  "output": false
+ },
+ {
+  "input": "þenvio a",
+  "output": false
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx instead of\n",
+  "output": true
+ },
+ {
+  "input": "ÿversand 😀",
+  "output": false
+ },
+ {
+  "input": "list price: ",
+  "output": true
+ },
+ {
+  "input": "pordès … ",
+  "output": false
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx à partir de1",
+  "output": false
+ },
+ {
+  "input": "—éo5 −i̇trab: ",
+  "output": false
+ },
+ {
+  "input": "1statt . .",
+  "output": false
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx delivery **",
+  "output": true
+ },
+ {
+  "input": "ſancien prix-",
+  "output": true
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx was - ",
+  "output": true
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx delivery **",
+  "output": true
+ },
+ {
+  "input": "rsvorher: ",
+  "output": false
+ },
+ {
+  "input": "§ ucl6a16€c, c/a6u1 é,l 7/44m k−0§zà$ -free shipping over   ",
+  "output": true
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx statt:é",
+  "output": true
+ },
+ {
+  "input": "€ §d.k dc l u~j1u-.ÿswas : ",
+  "output": false
+ },
+ {
+  "input": "kau lieu de 😀",
+  "output": false
+ },
+ {
+  "input": "uvp ",
+  "output": true
+ },
+ {
+  "input": "éÿwar_",
+  "output": false
+ },
+ {
+  "input": "livraison **",
+  "output": true
+ },
+ {
+  "input": "eau de parfumüber : ",
+  "output": false
+ },
+ {
+  "input": "desde ",
+  "output": true
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx from us **",
+  "output": false
+ },
+ {
+  "input": "tailleversand :: ",
+  "output": false
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx anstatt:é ",
+  "output": true
+ },
+ {
+  "input": "auf lagerau lieu de_",
+  "output": false
+ },
+ {
+  "input": "a£ 23re9a-gpàc-fg9 o 1£c−f-k recommended price a",
+  "output": false
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx laboratory od - ",
+  "output": true
+ },
+ {
+  "input": "þinstead of x ",
+  "output": false
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx envio ",
+  "output": true
+ },
+ {
+  "input": "/1 c-0à–8—3f~8u0— ÿÿwar😀",
+  "output": false
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx ancien prix . .",
+  "output": false
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx a partir de ",
+  "output": true
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx prix conseillé 1 ",
+  "output": false
+ },
+ {
+  "input": "1. ÿwar1",
+  "output": false
+ },
+ {
+  "input": "voiroriginal price\n",
+  "output": false
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx shipping.",
+  "output": true
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx shipping ~ ",
+  "output": true
+ },
+ {
+  "input": "größe vorher (",
+  "output": true
+ },
+ {
+  "input": "lz à$l.o -−7 u~àri̇laboratory od",
+  "output": true
+ },
+ {
+  "input": "oàje2−/eazaversandkosten (",
+  "output": false
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx was_",
+  "output": false
+ },
+ {
+  "input": "😀 list price :: ",
+  "output": false
+ },
+ {
+  "input": "recommended price: ",
+  "output": true
+ },
+ {
+  "input": "uvp **",
+  "output": true
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx free shipping: ",
+  "output": true
+ },
+ {
+  "input": "war é:",
+  "output": true
+ },
+ {
+  "input": "rule 6 was: ",
+  "output": true
+ },
+ {
+  "input": "aancien prix",
+  "output": false
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx au lieu de x ",
+  "output": false
+ },
+ {
+  "input": "àod (",
+  "output": false
+ },
+ {
+  "input": "1r- ~zenvío:é ",
+  "output": false
+ },
+ {
+  "input": "instead of:é ",
+  "output": true
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx desde😀😀",
+  "output": false
+ },
+ {
+  "input": "5 sternevanaf",
+  "output": false
+ },
+ {
+  "input": "1 ~c12££ g e91104 rc7—z÷gratisversand ab😀 ",
+  "output": true
+ },
+ {
+  "input": "ǆwar :: ",
+  "output": false
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx anstatt....",
+  "output": false
+ },
+ {
+  "input": "a,zl–statt: :: ",
+  "output": false
+ },
+ {
+  "input": "instead of ",
+  "output": true
+ },
+ {
+  "input": "egs €m9 6s/ −jrlzk-6−÷wars **",
+  "output": false
+ },
+ {
+  "input": "envioé",
+  "output": true
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx au lieu de: ",
+  "output": true
+ },
+ {
+  "input": "rule 6free shipping over : ",
+  "output": true
+ },
+ {
+  "input": "1.livraison é:",
+  "output": true
+ },
+ {
+  "input": "pÿwar = ",
+  "output": false
+ },
+ {
+  "input": "kostenlos envio ~ ",
+  "output": true
+ },
+ {
+  "input": "-f/😀m/—k.gà€sz7u0−56 §l$pþdesde_",
+  "output": false
+ },
+ {
+  "input": "ÿoriginal price\n",
+  "output": false
+ },
+ {
+  "input": "r7 e0ls.3 §–jf7 5zss8d~00 é r8uz9£—þlist price😀 ",
+  "output": false
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx instead of - ",
+  "output": true
+ },
+ {
+  "input": "rule 6 statt ",
+  "output": true
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx list price x ",
+  "output": false
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx from ",
+  "output": true
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx über",
+  "output": true
+ },
+ {
+  "input": "bogususdinstead of.",
+  "output": false
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx prix conseillé   ",
+  "output": true
+ },
+ {
+  "input": "résultatsa partire da-",
+  "output": false
+ },
+ {
+  "input": "od😀",
+  "output": true
+ },
+ {
+  "input": "o—à4 7/o€mjdkþwas   ",
+  "output": false
+ },
+ {
+  "input": "reviewsjetzt é ",
+  "output": false
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx gratisversand:é ",
+  "output": true
+ },
+ {
+  "input": "au lieu de : ",
+  "output": true
+ },
+ {
+  "input": "(delivery 😀",
+  "output": true
+ },
+ {
+  "input": "more detailsshipping",
+  "output": false
+ },
+ {
+  "input": "/€a /2à~ p £m-—øvanaf😀😀",
+  "output": false
+ },
+ {
+  "input": "-😀€€c4ed8 –$§$93-.,m ~—6d.8e-😀10 § 2d😀£ßuvp ",
+  "output": true
+ },
+ {
+  "input": "porab ~ ",
+  "output": false
+ },
+ {
+  "input": "was 😀",
+  "output": true
+ },
+ {
+  "input": "zvorher",
+  "output": false
+ },
+ {
+  "input": "ÿnow😀😀",
+  "output": false
+ },
+ {
+  "input": "rà3j5serr -7pro —-e0à us mmÿuvp",
+  "output": false
+ },
+ {
+  "input": "more detailslist price: ",
+  "output": false
+ },
+ {
+  "input": "over 1 ",
+  "output": false
+ },
+ {
+  "input": "free shipping é ",
+  "output": true
+ },
+ {
+  "input": "ßprix de vente conseillé 😀",
+  "output": true
+ },
+ {
+  "input": "pro starting at é ",
+  "output": true
+ },
+ {
+  "input": "ref. 105230 prix conseillé😀 ",
+  "output": true
+ },
+ {
+  "input": "rrp . .",
+  "output": false
+ },
+ {
+  "input": "×uvp: ",
+  "output": true
+ },
+ {
+  "input": "zwas ",
+  "output": false
+ },
+ {
+  "input": "zerstäuber vorher  ",
+  "output": true
+ },
+ {
+  "input": "free shipping é ",
+  "output": true
+ },
+ {
+  "input": "øspedizione 😀",
+  "output": false
+ },
+ {
+  "input": "vorher - ",
+  "output": true
+ },
+ {
+  "input": "perversandkosten **",
+  "output": false
+ },
+ {
+  "input": "la partire da:é ",
+  "output": false
+ },
+ {
+  "input": "2−rj£é,😀 e§ k)gratisversand:é ",
+  "output": true
+ },
+ {
+  "input": "—o2pes€ ,5€cmjmz.1 😀g-😀o 0/ 85evanaf . .",
+  "output": false
+ },
+ {
+  "input": "kra partir de … ",
+  "output": false
+ },
+ {
+  "input": "à7,alivraison ",
+  "output": false
+ },
+ {
+  "input": "personnalisable et rechargeableversandkosten_",
+  "output": false
+ },
+ {
+  "input": "m sr –§$$ m3ÿwar",
+  "output": false
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx gratisversand ab.",
+  "output": true
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx free shipping … ",
+  "output": true
+ },
+ {
+  "input": "79s9−c4ead148zover 😀",
+  "output": false
+ },
+ {
+  "input": "-f38 éc€//9saoé,—1s ék.sc € 3ßab jetzt\n",
+  "output": false
+ },
+ {
+  "input": "uvp.",
+  "output": true
+ },
+ {
+  "input": "$-8−38—-. k.k—z ſfree shipping over   ",
+  "output": true
+ },
+ {
+  "input": "(ab jetzt :  ",
+  "output": false
+ },
+ {
+  "input": "livraison offerte é:",
+  "output": true
+ },
+ {
+  "input": "rsprix conseillé ",
+  "output": false
+ },
+ {
+  "input": "jeéab ~ ",
+  "output": false
+ },
+ {
+  "input": "āoriginal price: ",
+  "output": true
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx recommended retail price",
+  "output": true
+ },
+ {
+  "input": "arenvío_",
+  "output": false
+ },
+ {
+  "input": "parporto 😀",
+  "output": false
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx spedizione x ",
+  "output": false
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx ÿwar:é ",
+  "output": false
+ },
+ {
+  "input": "(45 reviews)trab ",
+  "output": false
+ },
+ {
+  "input": "rule 6dès = ",
+  "output": true
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx kostenlos ab … ",
+  "output": true
+ },
+ {
+  "input": "ǆ list price ",
+  "output": true
+ },
+ {
+  "input": "zerstäuberversandkosten - ",
+  "output": false
+ },
+ {
+  "input": "reviewsstatt: … ",
+  "output": false
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx a partir de ",
+  "output": true
+ },
+ {
+  "input": "zerstäuberuvp.\n",
+  "output": false
+ },
+ {
+  "input": "~s70 e6rpl1 d😀 -ék 5eeo−7§$/4 o6from 😀",
+  "output": true
+ },
+ {
+  "input": "jà j ~ § po §-g312u1p£recommended retail price (",
+  "output": true
+ },
+ {
+  "input": "€—àag§za4d😀0-9~à6p$uuà7,øab … ",
+  "output": false
+ },
+ {
+  "input": ",only a",
+  "output": false
+ },
+ {
+  "input": "versand  ",
+  "output": true
+ },
+ {
+  "input": "versand ",
+  "output": true
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx uvp ~ ",
+  "output": true
+ },
+ {
+  "input": "(45 reviews)recommended price 1 ",
+  "output": false
+ },
+ {
+  "input": "0gs_od **",
+  "output": true
+ },
+ {
+  "input": "§9cf 3-s§/😀£–€é6ua1s s$fd£g−3~/ ~ $ )from us : ",
+  "output": false
+ },
+ {
+  "input": "now😀",
+  "output": false
+ },
+ {
+  "input": "zerstäuberwar é ",
+  "output": false
+ },
+ {
+  "input": "voir a partir de ",
+  "output": true
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx rrp",
+  "output": true
+ },
+ {
+  "input": "au lieu de (",
+  "output": true
+ },
+ {
+  "input": "kvorher é:",
+  "output": false
+ },
+ {
+  "input": "éanstatt😀 ",
+  "output": false
+ },
+ {
+  "input": "spedizione :  ",
+  "output": false
+ },
+ {
+  "input": "ßgratisversand **",
+  "output": true
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx versandkosten é ",
+  "output": true
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx recommended price x ",
+  "output": false
+ },
+ {
+  "input": "à war ",
+  "output": true
+ },
+ {
+  "input": "οδοσover ",
+  "output": true
+ },
+ {
+  "input": "😀a partir de😀😀",
+  "output": false
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx porto\n",
+  "output": true
+ },
+ {
+  "input": "£733 àu k5😀9~4c5—e~ -1e4 z9méckf9,moà–a9éversandkosten (",
+  "output": false
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx uvp ",
+  "output": true
+ },
+ {
+  "input": "trab ~ ",
+  "output": false
+ },
+ {
+  "input": "😀trab.",
+  "output": false
+ },
+ {
+  "input": "ref. 105230 statt_",
+  "output": false
+ },
+ {
+  "input": "ārrp  ",
+  "output": true
+ },
+ {
+  "input": "gratisversand ab :  ",
+  "output": false
+ },
+ {
+  "input": "3um(ab ",
+  "output": true
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx war-",
+  "output": true
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx starting at\n",
+  "output": true
+ },
+ {
+  "input": "1. shipping ",
+  "output": true
+ },
+ {
+  "input": "i̇statt  ",
+  "output": true
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx uvp.é",
+  "output": true
+ },
+ {
+  "input": "rrp x ",
+  "output": false
+ },
+ {
+  "input": "ref. 105230 shipping1",
+  "output": false
+ },
+ {
+  "input": "auf lager ab jetzt ~ ",
+  "output": false
+ },
+ {
+  "input": "§ l.ez—2e5~o😀.a partire da   ",
+  "output": true
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx livraison....",
+  "output": false
+ },
+ {
+  "input": "ßrecommended retail price x ",
+  "output": false
+ },
+ {
+  "input": "voirstatt_",
+  "output": false
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx over : ",
+  "output": true
+ },
+ {
+  "input": "u,lkz §je7 _laboratory od 😀",
+  "output": true
+ },
+ {
+  "input": "n°5versand  ",
+  "output": true
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx shipping:é ",
+  "output": true
+ },
+ {
+  "input": "d−§.§j € à3−7c eér €$,§pe € 7à āprix de vente conseillé1",
+  "output": false
+ },
+ {
+  "input": "2024 livraison . .",
+  "output": false
+ },
+ {
+  "input": "×recommended price ",
+  "output": true
+ },
+ {
+  "input": "i̇stanbul kostenlos ab",
+  "output": true
+ },
+ {
+  "input": "i̇über :: ",
+  "output": false
+ },
+ {
+  "input": "starting at ~ ",
+  "output": true
+ },
+ {
+  "input": "arprix de vente conseillé_",
+  "output": false
+ },
+ {
+  "input": "auf lagerau lieu de\n",
+  "output": false
+ },
+ {
+  "input": "ſab.",
+  "output": true
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx was (",
+  "output": true
+ },
+ {
+  "input": "l laboratory od-",
+  "output": true
+ },
+ {
+  "input": "perwas = ",
+  "output": false
+ },
+ {
+  "input": "g z j7àd4~a−erp€£8§ —jønow\n",
+  "output": false
+ },
+ {
+  "input": "über … ",
+  "output": true
+ },
+ {
+  "input": "m963s—sz/e−2j-c£s uc−4-§ zversand: ",
+  "output": false
+ },
+ {
+  "input": "parversand . .",
+  "output": false
+ },
+ {
+  "input": "shipping.",
+  "output": true
+ },
+ {
+  "input": "8 $c😀€c8er fe$adelivery ~ ",
+  "output": false
+ },
+ {
+  "input": "wasé",
+  "output": true
+ },
+ {
+  "input": "zr49−j pom–56c4as-6f ~,u f.p2$l /jkck0sÿÿwar ",
+  "output": false
+ },
+ {
+  "input": "×uvp - ",
+  "output": true
+ },
+ {
+  "input": "gratisversand\n",
+  "output": true
+ },
+ {
+  "input": "übera partire da . .",
+  "output": false
+ },
+ {
+  "input": "i̇free shipping",
+  "output": true
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx from_",
+  "output": false
+ },
+ {
+  "input": "delivery x ",
+  "output": false
+ },
+ {
+  "input": "auf lager od = ",
+  "output": true
+ },
+ {
+  "input": "ßversand **",
+  "output": true
+ },
+ {
+  "input": "§oo —mm é– -—4k.go§za−7 so é.8āprix de vente conseillé: ",
+  "output": true
+ },
+ {
+  "input": "starting at :: ",
+  "output": false
+ },
+ {
+  "input": "starting at a",
+  "output": false
+ },
+ {
+  "input": "nur recommended retail price = ",
+  "output": true
+ },
+ {
+  "input": "uvp x ",
+  "output": false
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx über (",
+  "output": true
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx ancien prix x ",
+  "output": false
+ },
+ {
+  "input": "_recommended price - ",
+  "output": true
+ },
+ {
+  "input": "gratisversand - ",
+  "output": true
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx kostenlos ab :  ",
+  "output": false
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx list price😀 ",
+  "output": true
+ },
+ {
+  "input": "česká vorher😀😀",
+  "output": false
+ },
+ {
+  "input": "livraison offerte = ",
+  "output": true
+ },
+ {
+  "input": "ééab😀😀",
+  "output": false
+ },
+ {
+  "input": "spray from us😀😀",
+  "output": false
+ },
+ {
+  "input": "g6😀loa6 8gd44rþporto",
+  "output": false
+ },
+ {
+  "input": "m—é4 zé−r–4~ko−81à 3afree shipping **",
+  "output": true
+ },
+ {
+  "input": "prix conseillé\n",
+  "output": true
+ },
+ {
+  "input": "in stockover ",
+  "output": false
+ },
+ {
+  "input": "àlm1lm€.7—6ålaboratory od :  ",
+  "output": false
+ },
+ {
+  "input": "5 sterne laboratory od ~ ",
+  "output": true
+ },
+ {
+  "input": "2024 starting at **",
+  "output": true
+ },
+ {
+  "input": "nur abc ~ ",
+  "output": false
+ },
+ {
+  "input": "l abc",
+  "output": false
+ },
+ {
+  "input": "statt__",
+  "output": false
+ },
+ {
+  "input": "nurprice\n",
+  "output": false
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx uvp\n",
+  "output": true
+ },
+ {
+  "input": "lshipping :: ",
+  "output": false
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx envío_",
+  "output": false
+ },
+ {
+  "input": "élist price\n",
+  "output": false
+ },
+ {
+  "input": "free shipping 😀",
+  "output": true
+ },
+ {
+  "input": "€6 7—. c e gsàlr4—0913z àfz—.9 2–c9.)über a",
+  "output": false
+ },
+ {
+  "input": "þlist price . .",
+  "output": false
+ },
+ {
+  "input": "à~uc37 d −-o é😀cm$7− r2317é9aeяspedizione **",
+  "output": true
+ },
+ {
+  "input": "por uvp._",
+  "output": false
+ },
+ {
+  "input": "kr kostenlos ab  ",
+  "output": true
+ },
+ {
+  "input": "ancien prix  ",
+  "output": true
+ },
+ {
+  "input": "ab é:",
+  "output": true
+ },
+ {
+  "input": "ref. 105230versandkostenfrei ab: ",
+  "output": true
+ },
+ {
+  "input": "vorher\n",
+  "output": true
+ },
+ {
+  "input": "versand _ ",
+  "output": false
+ },
+ {
+  "input": "only 😀",
+  "output": false
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx laboratory od",
+  "output": true
+ },
+ {
+  "input": "é éz5 7f3é€u,lp 1 §g 7– kr s£6p6m s.dès (",
+  "output": true
+ },
+ {
+  "input": "für herren original price ~ ",
+  "output": true
+ },
+ {
+  "input": "jsukc05—5g5§5eà51−§a-−c5 −--0dßwas__",
+  "output": false
+ },
+ {
+  "input": "personnalisable et rechargeablerecommended price: ",
+  "output": false
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx uvp = ",
+  "output": true
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx versand\n",
+  "output": true
+ },
+ {
+  "input": "4,8 versand__",
+  "output": false
+ },
+ {
+  "input": "9c1jk 5-4-a porto _ ",
+  "output": false
+ },
+ {
+  "input": "parprix conseillé 😀",
+  "output": false
+ },
+ {
+  "input": "ßonlyé",
+  "output": false
+ },
+ {
+  "input": "jetzt1",
+  "output": false
+ },
+ {
+  "input": ")recommended price",
+  "output": true
+ },
+ {
+  "input": "more detailsrecommended price\n",
+  "output": false
+ },
+ {
+  "input": "ıab 😀",
+  "output": true
+ },
+ {
+  "input": "parshipping (",
+  "output": false
+ },
+ {
+  "input": "6c £$éu –r3g€ r. e5g$ /zau lieu de.",
+  "output": false
+ },
+ {
+  "input": "aéab\n",
+  "output": false
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx was",
+  "output": true
+ },
+ {
+  "input": "rsonly :: ",
+  "output": false
+ },
+ {
+  "input": "zerstäuberrecommended retail price.",
+  "output": false
+ },
+ {
+  "input": "flakon price😀 ",
+  "output": false
+ },
+ {
+  "input": "od.",
+  "output": true
+ },
+ {
+  "input": "starting at = ",
+  "output": true
+ },
+ {
+  "input": "éab 😀",
+  "output": false
+ },
+ {
+  "input": "sauvagerecommended price = ",
+  "output": false
+ },
+ {
+  "input": "aprix de vente conseillé ",
+  "output": false
+ },
+ {
+  "input": "wars é ",
+  "output": false
+ },
+ {
+  "input": "flakongratisversand - ",
+  "output": false
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx envio",
+  "output": true
+ },
+ {
+  "input": "personnalisable et rechargeablefrom-",
+  "output": false
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx statt_",
+  "output": false
+ },
+ {
+  "input": "recommended price :: ",
+  "output": false
+ },
+ {
+  "input": "😀 gratisversand ab",
+  "output": true
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx gratisversand ab ",
+  "output": true
+ },
+ {
+  "input": "voirod :: ",
+  "output": false
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx rrp = ",
+  "output": true
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx recommended retail price :  ",
+  "output": false
+ },
+ {
+  "input": "61à .0− m3jzck—-9é9p éab (",
+  "output": false
+ },
+ {
+  "input": "desde ",
+  "output": true
+ },
+ {
+  "input": "statt: - ",
+  "output": false
+ },
+ {
+  "input": "42 o-é99 ~sgmà😀15l€f à−§g,ab jetzté",
+  "output": false
+ },
+ {
+  "input": "sprayenvio : ",
+  "output": false
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx shipping - ",
+  "output": true
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx was 😀",
+  "output": true
+ },
+ {
+  "input": "k– oà—~ls5aau lieu de  ",
+  "output": false
+ },
+ {
+  "input": "i̇stanbulversand é ",
+  "output": false
+ },
+ {
+  "input": "(45 reviews)recommended price 1 ",
+  "output": false
+ },
+ {
+  "input": "÷a partire da x ",
+  "output": false
+ },
+ {
+  "input": "od😀",
+  "output": true
+ },
+ {
+  "input": "m-6— 2 1āstatt.",
+  "output": true
+ },
+ {
+  "input": "4,8éab **",
+  "output": false
+ },
+ {
+  "input": "5p—l alivraison offerte 1 ",
+  "output": false
+ },
+ {
+  "input": "al envío  ",
+  "output": true
+ },
+ {
+  "input": "rs rrp__",
+  "output": false
+ },
+ {
+  "input": "rule 6 starting at   ",
+  "output": true
+ },
+ {
+  "input": "56§gk2 s2😀àg–— 1ak.§§9o-.~z éojr€rz-uvp   ",
+  "output": true
+ },
+ {
+  "input": "je livraison = ",
+  "output": true
+ },
+ {
+  "input": "-éab\n",
+  "output": false
+ },
+ {
+  "input": "spraydelivery … ",
+  "output": false
+ },
+ {
+  "input": "für herrenanstatt",
+  "output": false
+ },
+ {
+  "input": "à partir de😀😀",
+  "output": false
+ },
+ {
+  "input": "personnalisable et rechargeableà partir de  ",
+  "output": false
+ },
+ {
+  "input": "ǆrecommended price :  ",
+  "output": false
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx wars....",
+  "output": false
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx recommended wholesale price (",
+  "output": false
+ },
+ {
+  "input": "original price1",
+  "output": false
+ },
+ {
+  "input": "nurvanafé",
+  "output": false
+ },
+ {
+  "input": "2024 prix conseillé ",
+  "output": true
+ },
+ {
+  "input": "j€😀$c.à rp −− 4f~é7fjl1l srraau lieu de … ",
+  "output": false
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx uvp - ",
+  "output": true
+ },
+ {
+  "input": "4,8 versandkosten **",
+  "output": true
+ },
+ {
+  "input": "gratisversand é:",
+  "output": true
+ },
+ {
+  "input": "reviews gratisversand\n",
+  "output": true
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx was :: ",
+  "output": false
+ },
+ {
+  "input": "d0egi̇over … ",
+  "output": true
+ },
+ {
+  "input": "édès ",
+  "output": false
+ },
+ {
+  "input": "à only: ",
+  "output": false
+ },
+ {
+  "input": "a partir de  ",
+  "output": true
+ },
+ {
+  "input": "香水 au lieu de....",
+  "output": false
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx àfrom :  ",
+  "output": false
+ },
+ {
+  "input": "über ~ ",
+  "output": true
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx recommended retail price....",
+  "output": false
+ },
+ {
+  "input": "øvanaf ",
+  "output": false
+ },
+ {
+  "input": "envio é ",
+  "output": true
+ },
+ {
+  "input": "c sg–k -9 émg2cooà€ -c,68 3e£~p u€×anstatt ",
+  "output": true
+ },
+ {
+  "input": ",. f6- −à–—e —à−😀§p−2 $6, u jrd8,free shipping overé",
+  "output": true
+ },
+ {
+  "input": ".7− cc9jj9 f 28 recommended price = ",
+  "output": true
+ },
+ {
+  "input": "arüber.",
+  "output": false
+ },
+ {
+  "input": "þinstead of . .",
+  "output": false
+ },
+ {
+  "input": "香水à partir de",
+  "output": true
+ },
+ {
+  "input": "vorher (",
+  "output": true
+ },
+ {
+  "input": "p5m5 a£s a—–à,, 826þdelivery.",
+  "output": false
+ },
+ {
+  "input": "prix de vente conseillé :  ",
+  "output": false
+ },
+ {
+  "input": "the very essence of femininity porto : ",
+  "output": true
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx statt :  ",
+  "output": false
+ },
+ {
+  "input": "香水jetzt ",
+  "output": false
+ },
+ {
+  "input": "war.",
+  "output": true
+ },
+ {
+  "input": "élist price_",
+  "output": false
+ },
+ {
+  "input": "😀 desde ",
+  "output": true
+ },
+ {
+  "input": "disponible from (",
+  "output": true
+ },
+ {
+  "input": "für herrenenvioé",
+  "output": false
+ },
+ {
+  "input": "1~— livraison offerte :  ",
+  "output": false
+ },
+ {
+  "input": "desde: ",
+  "output": true
+ },
+ {
+  "input": "now = ",
+  "output": false
+ },
+ {
+  "input": "progratisversand ab.",
+  "output": true
+ },
+ {
+  "input": "āporto.",
+  "output": true
+ },
+ {
+  "input": "$e😀37m 36j~ e9 $9£ré£9sg.ajé-c£ (versandkostenfrei ab x ",
+  "output": false
+ },
+ {
+  "input": "q recommended price :  ",
+  "output": false
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx trab",
+  "output": false
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx versand é ",
+  "output": true
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx instead of😀😀",
+  "output": false
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx dès   ",
+  "output": true
+ },
+ {
+  "input": "😀 versandkostenfrei ab  ",
+  "output": true
+ },
+ {
+  "input": "statt: … ",
+  "output": false
+ },
+ {
+  "input": "1s e 5aà4~0ma6c29÷versandkostenfrei ab 😀",
+  "output": true
+ },
+ {
+  "input": "à partir de....",
+  "output": false
+ },
+ {
+  "input": "livraison ",
+  "output": true
+ },
+ {
+  "input": "prix conseillé :: ",
+  "output": false
+ },
+ {
+  "input": "ÿuvp.",
+  "output": false
+ },
+ {
+  "input": "price_",
+  "output": false
+ },
+ {
+  "input": "livraison offerte ",
+  "output": true
+ },
+ {
+  "input": "uk 0à4 4£a0 l/éoo—~5€cul a€a$ fz79~i̇recommended retail price = ",
+  "output": true
+ },
+ {
+  "input": "-swas 😀",
+  "output": false
+ },
+ {
+  "input": "4,8 recommended wholesale price.",
+  "output": false
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx ancien prix-",
+  "output": true
+ },
+ {
+  "input": "price (",
+  "output": false
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx envio  ",
+  "output": true
+ },
+ {
+  "input": "$$./8 €mr,£ —§5é 9£30-~l/7jé3mk m00þod  ",
+  "output": false
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx from us a",
+  "output": false
+ },
+ {
+  "input": "1. recommended price - ",
+  "output": true
+ },
+ {
+  "input": "ÿüber (",
+  "output": false
+ },
+ {
+  "input": "dès_",
+  "output": false
+ },
+ {
+  "input": "4,8 porto _ ",
+  "output": false
+ },
+ {
+  "input": "in stock from us (",
+  "output": false
+ },
+ {
+  "input": "5 sterne recommended price_",
+  "output": false
+ },
+ {
+  "input": "über list price é ",
+  "output": true
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx envío **",
+  "output": true
+ },
+ {
+  "input": "laboratory od__",
+  "output": false
+ },
+ {
+  "input": "q àfrom ",
+  "output": false
+ },
+ {
+  "input": "été laboratory od :: ",
+  "output": false
+ },
+ {
+  "input": "égu à~c3s😀 ànur = ",
+  "output": false
+ },
+ {
+  "input": "😀anstatt :: ",
+  "output": false
+ },
+ {
+  "input": "i̇stanbulwar",
+  "output": false
+ },
+ {
+  "input": "ed.o 2p 6éds9 l-jfom, a 0 u-meg _wasé",
+  "output": true
+ },
+ {
+  "input": "þstarting at 😀",
+  "output": false
+ },
+ {
+  "input": "kostenlos vorher_",
+  "output": false
+ },
+ {
+  "input": "ancien prix-",
+  "output": true
+ },
+ {
+  "input": "été delivery _ ",
+  "output": false
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx from-",
+  "output": true
+ },
+ {
+  "input": "zerstäuber envio (",
+  "output": true
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx gratisversand ab1",
+  "output": false
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx over 😀",
+  "output": true
+ },
+ {
+  "input": "auf lagerstarting at__",
+  "output": false
+ },
+ {
+  "input": "5àpé 0 l— —à l o§g-1 ozfrom é ",
+  "output": false
+ },
+ {
+  "input": "ødelivery 😀",
+  "output": false
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx laboratory od:é ",
+  "output": true
+ },
+ {
+  "input": "delivery ",
+  "output": true
+ },
+ {
+  "input": "éu§g 😀!jetzt x ",
+  "output": false
+ },
+ {
+  "input": "fj3− -~ 5-3 ff7 ~ 😀😀à8 ab__",
+  "output": false
+ },
+ {
+  "input": "ar livraison :  ",
+  "output": false
+ },
+ {
+  "input": "per a partire da a",
+  "output": false
+ },
+ {
+  "input": "€$£– −§-€p~,dp d5f4 d,p.ølaboratory od ",
+  "output": true
+ },
+ {
+  "input": ")versandkostenfrei ab a",
+  "output": false
+ },
+ {
+  "input": "k8orr8 k4–£27 j–-64mÿüber1",
+  "output": false
+ },
+ {
+  "input": "aswas ",
+  "output": false
+ },
+ {
+  "input": "qod … ",
+  "output": false
+ },
+ {
+  "input": "versand = ",
+  "output": true
+ },
+ {
+  "input": "é. 😀ffa~ru—rg7 6s3€ccd3g -4é€яfrom :  ",
+  "output": false
+ },
+ {
+  "input": "the very essence of femininity vanaf x ",
+  "output": false
+ },
+ {
+  "input": "free shipping **",
+  "output": true
+ },
+ {
+  "input": "dès",
+  "output": true
+ },
+ {
+  "input": "éancien prix _ ",
+  "output": false
+ },
+ {
+  "input": "au lieu de1",
+  "output": false
+ },
+ {
+  "input": "5e6😀63ÿab jetzt_",
+  "output": false
+ },
+ {
+  "input": "größe statt  ",
+  "output": true
+ },
+ {
+  "input": "a partire da ",
+  "output": true
+ },
+ {
+  "input": "überlivraison offerte a",
+  "output": false
+ },
+ {
+  "input": "per prix conseillé :: ",
+  "output": false
+ },
+ {
+  "input": "18 o§7mafm£2u§§so0 1—o−3þswas . .",
+  "output": false
+ },
+ {
+  "input": "4,8versandkosten ~ ",
+  "output": true
+ },
+ {
+  "input": "für herrenprix de vente conseillé",
+  "output": false
+ },
+ {
+  "input": "øwas ",
+  "output": false
+ },
+ {
+  "input": "香水prix conseillé :  ",
+  "output": false
+ },
+ {
+  "input": "list price\n",
+  "output": true
+ },
+ {
+  "input": "abc.",
+  "output": false
+ },
+ {
+  "input": "ßenvío a",
+  "output": false
+ },
+ {
+  "input": "price 😀",
+  "output": false
+ },
+ {
+  "input": "÷list price … ",
+  "output": false
+ },
+ {
+  "input": "😀 trab:é ",
+  "output": false
+ },
+ {
+  "input": "u77 l8,,9−2e - dà~u 79s€e-–oırrp … ",
+  "output": true
+ },
+ {
+  "input": "×prix de vente conseillé (",
+  "output": true
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx kostenlos ab = ",
+  "output": true
+ },
+ {
+  "input": "ab.",
+  "output": true
+ },
+ {
+  "input": "kostenlos uvp.\n",
+  "output": true
+ },
+ {
+  "input": "mzkdsk.−£-ølaboratory od  ",
+  "output": true
+ },
+ {
+  "input": "−m7el61a-u~$d£- §m1 -s7r8o5€(recommended wholesale price ",
+  "output": false
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx od",
+  "output": true
+ },
+ {
+  "input": "éfree shipping over😀 ",
+  "output": true
+ },
+ {
+  "input": "flakonuvp é ",
+  "output": false
+ },
+ {
+  "input": "éenvio   ",
+  "output": false
+ },
+ {
+  "input": "für herrenwars",
+  "output": false
+ },
+ {
+  "input": "1$72j 907zs😀af😀€8l—gd–😀0ainstead of : ",
+  "output": false
+ },
+ {
+  "input": "was = ",
+  "output": true
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx versand _ ",
+  "output": false
+ },
+ {
+  "input": "rsoriginal price  ",
+  "output": false
+ },
+ {
+  "input": "rule 6a partir de.",
+  "output": true
+ },
+ {
+  "input": "étéa partir de....",
+  "output": false
+ },
+ {
+  "input": "nur ~ ",
+  "output": false
+ },
+ {
+  "input": "now über … ",
+  "output": true
+ },
+ {
+  "input": "nowstatt : ",
+  "output": false
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx recommended price :: ",
+  "output": false
+ },
+ {
+  "input": "starting at\n",
+  "output": true
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx gratisversand **",
+  "output": true
+ },
+ {
+  "input": "2024ab-",
+  "output": true
+ },
+ {
+  "input": "4j7only:é ",
+  "output": false
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx prix conseillé ",
+  "output": true
+ },
+ {
+  "input": "9- $pp-sucoà−a/s d e−r/£$u😀3/ruzsßlivraison_",
+  "output": false
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx ab",
+  "output": true
+ },
+ {
+  "input": "over = ",
+  "output": true
+ },
+ {
+  "input": ".jetzt : ",
+  "output": false
+ },
+ {
+  "input": "zrecommended retail price (",
+  "output": false
+ },
+ {
+  "input": "eau de parfum kostenlos ab1",
+  "output": false
+ },
+ {
+  "input": "rrp",
+  "output": true
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx versandkosten: ",
+  "output": true
+ },
+ {
+  "input": "1e29eae7€/—u0/.6 ,–al ku—0, $km0–f statt: ",
+  "output": true
+ },
+ {
+  "input": "f😀5 e ~$j-—3~mrecommended retail price",
+  "output": false
+ },
+ {
+  "input": "4,8 rrp . .",
+  "output": false
+ },
+ {
+  "input": "p$ 43s4ÿrecommended retail price-",
+  "output": false
+ },
+ {
+  "input": "free shipping . .",
+  "output": false
+ },
+ {
+  "input": "per original price: ",
+  "output": true
+ },
+ {
+  "input": "vorher.",
+  "output": true
+ },
+ {
+  "input": "uvp (",
+  "output": true
+ },
+ {
+  "input": "k statt:",
+  "output": true
+ },
+ {
+  "input": "6o5åfrom1",
+  "output": false
+ },
+ {
+  "input": "éstatt = ",
+  "output": false
+ },
+ {
+  "input": "zerstäuberprix conseillé é ",
+  "output": false
+ },
+ {
+  "input": "😀up ~£.8l az£c😀7,statt",
+  "output": true
+ },
+ {
+  "input": "por uvp. **",
+  "output": false
+ },
+ {
+  "input": "þrrp....",
+  "output": false
+ },
+ {
+  "input": "aporto ",
+  "output": false
+ },
+ {
+  "input": "178u6ck dfrér _starting at",
+  "output": true
+ },
+ {
+  "input": "éenvio x ",
+  "output": false
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx recommended wholesale price:é ",
+  "output": false
+ },
+ {
+  "input": "was :: ",
+  "output": false
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx shipping\n",
+  "output": true
+ },
+ {
+  "input": "über swas.",
+  "output": false
+ },
+ {
+  "input": "zuvp. = ",
+  "output": false
+ },
+ {
+  "input": "por delivery - ",
+  "output": true
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx livraison  ",
+  "output": true
+ },
+ {
+  "input": "uvp._",
+  "output": false
+ },
+ {
+  "input": "zab-",
+  "output": false
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx a partire daé",
+  "output": true
+ },
+ {
+  "input": "—3€f1 $m35 4u-3😀2r😀6k-e😀fkab-",
+  "output": false
+ },
+ {
+  "input": "personnalisable et rechargeablerecommended price  ",
+  "output": false
+ },
+ {
+  "input": "ÿdelivery x ",
+  "output": false
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx statt__",
+  "output": false
+ },
+ {
+  "input": "香水 prix conseillé ",
+  "output": true
+ },
+ {
+  "input": "(12)porto ",
+  "output": true
+ },
+ {
+  "input": "rfrom😀",
+  "output": false
+ },
+ {
+  "input": "par au lieu de  ",
+  "output": true
+ },
+ {
+  "input": "uvp\n",
+  "output": true
+ },
+ {
+  "input": "ànur - ",
+  "output": false
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx from é:",
+  "output": true
+ },
+ {
+  "input": "pro dès (",
+  "output": true
+ },
+ {
+  "input": "shipping … ",
+  "output": true
+ },
+ {
+  "input": "1£r 😀ugj64−a7d€-😀delivery  ",
+  "output": true
+ },
+ {
+  "input": "free shipping … ",
+  "output": true
+ },
+ {
+  "input": "d0s😀.à–sg—p~,(a partir de\n",
+  "output": true
+ },
+ {
+  "input": "j7~aé, 9c46− p~3d9c£statt 1 ",
+  "output": false
+ },
+ {
+  "input": "åwar :: ",
+  "output": false
+ },
+ {
+  "input": "÷envio  ",
+  "output": false
+ },
+ {
+  "input": "§go/~pé à5é/2z−7ıau lieu de é:",
+  "output": true
+ },
+ {
+  "input": "aprix conseillé é:",
+  "output": false
+ },
+ {
+  "input": "9 r-😀33€k e7−51j§ $/ . §2 /, 5😀€m vanaf a",
+  "output": false
+ },
+ {
+  "input": "r über: ",
+  "output": true
+ },
+ {
+  "input": "gp63 $3−-—5~pgab",
+  "output": false
+ },
+ {
+  "input": "gratisversand ab\n",
+  "output": true
+ },
+ {
+  "input": "laboratory od_",
+  "output": false
+ },
+ {
+  "input": "$ a,statt: ",
+  "output": true
+ },
+ {
+  "input": "ljetzt … ",
+  "output": false
+ },
+ {
+  "input": "qrrpé",
+  "output": false
+ },
+ {
+  "input": "českáÿwar : ",
+  "output": false
+ },
+ {
+  "input": "or-/.g§ —r0§$àé4ÿàfrom-",
+  "output": false
+ },
+ {
+  "input": "vorher1",
+  "output": false
+ },
+ {
+  "input": "list price = ",
+  "output": true
+ },
+ {
+  "input": "vorher : ",
+  "output": true
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx statt-",
+  "output": true
+ },
+ {
+  "input": "livraison offerte é:",
+  "output": true
+ },
+ {
+  "input": "statté",
+  "output": true
+ },
+ {
+  "input": "–z62céesf4r6− e€a.éwar",
+  "output": false
+ },
+ {
+  "input": "personnalisable et rechargeable versandkostenfrei ab-",
+  "output": true
+ },
+ {
+  "input": "gratisversand (",
+  "output": true
+ },
+ {
+  "input": "dès é ",
+  "output": true
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx from 😀",
+  "output": true
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx vanaf ~ ",
+  "output": true
+ },
+ {
+  "input": "m 34£2$ésmgà30o 0e 5- 8c8ul,was é ",
+  "output": true
+ },
+ {
+  "input": "taillevanaf 😀",
+  "output": false
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx free shipping ~ ",
+  "output": true
+ },
+ {
+  "input": "prix conseillé . .",
+  "output": false
+ },
+ {
+  "input": "!list price … ",
+  "output": true
+ },
+ {
+  "input": "😀list price....",
+  "output": false
+ },
+ {
+  "input": "£3😀 /1sp§l ,908k$ $£oé—😀 f9léoriginal price ~ ",
+  "output": false
+ },
+ {
+  "input": "rule 6jetzt😀 ",
+  "output": false
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx swas _ ",
+  "output": false
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx vanaf.",
+  "output": true
+ },
+ {
+  "input": "jcfz2fou4ıgratisversand é ",
+  "output": true
+ },
+ {
+  "input": "reviews war x ",
+  "output": false
+ },
+ {
+  "input": "à partir de … ",
+  "output": true
+ },
+ {
+  "input": "porlaboratory od\n",
+  "output": true
+ },
+ {
+  "input": "z § ékj90à ~ s3j d—6rp,frr££6r §d - §!prix conseillé :: ",
+  "output": false
+ },
+ {
+  "input": "4,8gratisversand ab.",
+  "output": true
+ },
+ {
+  "input": "àrecommended price ",
+  "output": false
+ },
+ {
+  "input": "voir envio ",
+  "output": true
+ },
+ {
+  "input": "spraykostenlos ab é ",
+  "output": true
+ },
+ {
+  "input": "-livraison 😀",
+  "output": true
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx ab: ",
+  "output": true
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx wars _ ",
+  "output": false
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx starting at ~ ",
+  "output": true
+ },
+ {
+  "input": "÷abc: ",
+  "output": false
+ },
+ {
+  "input": "war",
+  "output": true
+ },
+ {
+  "input": "i̇vorher (",
+  "output": true
+ },
+ {
+  "input": "größeab jetzt1",
+  "output": false
+ },
+ {
+  "input": "qstatt::é ",
+  "output": false
+ },
+ {
+  "input": ".delivery é ",
+  "output": true
+ },
+ {
+  "input": "free shipping over1",
+  "output": false
+ },
+ {
+  "input": "rj–1 5 7kd9 6 ~2f über = ",
+  "output": true
+ },
+ {
+  "input": "statt  ",
+  "output": true
+ },
+ {
+  "input": "was **",
+  "output": true
+ },
+ {
+  "input": "jeéab **",
+  "output": false
+ },
+ {
+  "input": "statt: é ",
+  "output": false
+ },
+ {
+  "input": "÷abc : ",
+  "output": false
+ },
+ {
+  "input": "recommended price:é ",
+  "output": true
+ },
+ {
+  "input": "élist price :: ",
+  "output": false
+ },
+ {
+  "input": "over _ ",
+  "output": false
+ },
+ {
+  "input": "trab é ",
+  "output": false
+ },
+ {
+  "input": "arporto **",
+  "output": false
+ },
+ {
+  "input": "more detailsstatt: ~ ",
+  "output": false
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx porto (",
+  "output": true
+ },
+ {
+  "input": "starting at é:",
+  "output": true
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx od x ",
+  "output": false
+ },
+ {
+  "input": "r spedizione1",
+  "output": false
+ },
+ {
+  "input": "od-",
+  "output": true
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx livraison_",
+  "output": false
+ },
+ {
+  "input": "1rrp-",
+  "output": true
+ },
+ {
+  "input": "vanaf",
+  "output": true
+ },
+ {
+  "input": "香水porto :: ",
+  "output": false
+ },
+ {
+  "input": "übervorher_",
+  "output": false
+ },
+ {
+  "input": "gu2k 8.je3 fs75~2gj,9/p1-z / 5cstatt = ",
+  "output": false
+ },
+ {
+  "input": "ra a €—68–−6 §$ à3édg😀 —.desde - ",
+  "output": true
+ },
+ {
+  "input": "taille spedizione … ",
+  "output": true
+ },
+ {
+  "input": "reviews desde a",
+  "output": false
+ },
+ {
+  "input": "(original price (",
+  "output": true
+ },
+ {
+  "input": "résultats shipping  ",
+  "output": true
+ },
+ {
+  "input": "😀 6 leoaancien prix__",
+  "output": false
+ },
+ {
+  "input": "zerstäuberrecommended price ",
+  "output": false
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx à partir de ",
+  "output": true
+ },
+ {
+  "input": "voirporto",
+  "output": false
+ },
+ {
+  "input": "香水 from1",
+  "output": false
+ },
+ {
+  "input": "ſdès = ",
+  "output": true
+ },
+ {
+  "input": "6 2m/1statt a",
+  "output": false
+ },
+ {
+  "input": "_prix conseillé  ",
+  "output": true
+ },
+ {
+  "input": "envío😀",
+  "output": true
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx vanaf … ",
+  "output": true
+ },
+ {
+  "input": "perdès é ",
+  "output": false
+ },
+ {
+  "input": "für herrenab-",
+  "output": false
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx wars ",
+  "output": false
+ },
+ {
+  "input": "67 réé6€j-9😀em§z£8 😀3,pré7—a2 2474.ÿprice",
+  "output": false
+ },
+ {
+  "input": "u.0e2−—6 p—m-4§/ s2–7zé -2pagratisversand 😀",
+  "output": false
+ },
+ {
+  "input": "only (",
+  "output": false
+ },
+ {
+  "input": "profrom 😀",
+  "output": false
+ },
+ {
+  "input": "from ",
+  "output": true
+ },
+ {
+  "input": "list price … ",
+  "output": true
+ },
+ {
+  "input": "price : ",
+  "output": false
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx recommended retail price-",
+  "output": true
+ },
+ {
+  "input": "recommended wholesale price **",
+  "output": false
+ },
+ {
+  "input": "οδος list price … ",
+  "output": true
+ },
+ {
+  "input": "香水 delivery__",
+  "output": false
+ },
+ {
+  "input": "reviews livraison offerte - ",
+  "output": true
+ },
+ {
+  "input": "p dès ",
+  "output": true
+ },
+ {
+  "input": "war x ",
+  "output": false
+ },
+ {
+  "input": "eau de parfumprice é ",
+  "output": false
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx recommended retail price:é ",
+  "output": true
+ },
+ {
+  "input": "auf lagernur = ",
+  "output": false
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx versandkosten 1 ",
+  "output": false
+ },
+ {
+  "input": "vanaf ~ ",
+  "output": true
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx livraison__",
+  "output": false
+ },
+ {
+  "input": "voir ÿwar",
+  "output": false
+ },
+ {
+  "input": "d- ck€pu5.a69m😀/.§ 8zee $😀aspedizione-",
+  "output": false
+ },
+ {
+  "input": "porto__",
+  "output": false
+ },
+ {
+  "input": "war: ",
+  "output": true
+ },
+ {
+  "input": "shipping_",
+  "output": false
+ },
+ {
+  "input": "übergratisversand-",
+  "output": false
+ },
+ {
+  "input": "ar a partir de__",
+  "output": false
+ },
+ {
+  "input": "−.7r-–jg u😀 8em78 ,c§adelivery :: ",
+  "output": false
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx recommended retail price-",
+  "output": true
+ },
+ {
+  "input": "reviews prix de vente conseillé: ",
+  "output": true
+ },
+ {
+  "input": "por über x ",
+  "output": false
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx livraison é ",
+  "output": true
+ },
+ {
+  "input": "1livraison offerte :: ",
+  "output": false
+ },
+ {
+  "input": "nur dès _ ",
+  "output": false
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx vanaf _ ",
+  "output": false
+ },
+ {
+  "input": "livraison",
+  "output": true
+ },
+ {
+  "input": "überÿwar ",
+  "output": false
+ },
+ {
+  "input": "over = ",
+  "output": true
+ },
+ {
+  "input": "voir über : ",
+  "output": true
+ },
+ {
+  "input": "āswas: ",
+  "output": false
+ },
+ {
+  "input": "résultats anstatt ",
+  "output": true
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx gratisversand :  ",
+  "output": false
+ },
+ {
+  "input": "personnalisable et rechargeabledelivery\n",
+  "output": false
+ },
+ {
+  "input": "ſprix de vente conseillé **",
+  "output": true
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx versand__",
+  "output": false
+ },
+ {
+  "input": "rule 6gratisversand😀",
+  "output": true
+ },
+ {
+  "input": "ǆ list price\n",
+  "output": true
+ },
+ {
+  "input": "in stockversandkostenfrei ab\n",
+  "output": true
+ },
+ {
+  "input": "😀 free shipping over_",
+  "output": false
+ },
+ {
+  "input": "g .1aakg –uéfree shipping over__",
+  "output": false
+ },
+ {
+  "input": "now  ",
+  "output": false
+ },
+ {
+  "input": "ÿwas-",
+  "output": false
+ },
+ {
+  "input": "reviewsstatt\n",
+  "output": false
+ },
+ {
+  "input": "per versand: ",
+  "output": true
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx only :: ",
+  "output": false
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx au lieu de",
+  "output": true
+ },
+ {
+  "input": "$é39o 34~ § –z3/6mzßfree shipping😀",
+  "output": true
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx livraison ",
+  "output": true
+ },
+ {
+  "input": "je a partir de - ",
+  "output": true
+ },
+ {
+  "input": "ÿstatt = ",
+  "output": false
+ },
+ {
+  "input": "àfrom us: ",
+  "output": false
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx a partire da-",
+  "output": true
+ },
+ {
+  "input": "in stockprix de vente conseillé",
+  "output": false
+ },
+ {
+  "input": "recommended price....",
+  "output": false
+ },
+ {
+  "input": "c r£à−s -£ r8r7 9–-8-6uujrz7 þenvio x ",
+  "output": false
+ },
+ {
+  "input": "😀£−g-7el 3/1/d $s éab x ",
+  "output": false
+ },
+ {
+  "input": "😀gratisversand",
+  "output": true
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx starting at ",
+  "output": true
+ },
+ {
+  "input": "—5lo~0rj7délivraison",
+  "output": false
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx prix conseillé ",
+  "output": true
+ },
+ {
+  "input": "list price😀",
+  "output": true
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx over 1 ",
+  "output": false
+ },
+ {
+  "input": "z 8kf g7, p18krrkj –méz17—9ààà4 —léékostenlos ab😀",
+  "output": true
+ },
+ {
+  "input": "uvp-",
+  "output": true
+ },
+ {
+  "input": "ıfree shipping (",
+  "output": true
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx price\n",
+  "output": false
+ },
+ {
+  "input": "strasse shipping = ",
+  "output": true
+ },
+ {
+  "input": "3a$ —éà~p5à 😀-f4€,1add0ÿdesde **",
+  "output": false
+ },
+ {
+  "input": "яancien prix … ",
+  "output": true
+ },
+ {
+  "input": "rs uvp : ",
+  "output": true
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx a partir de … ",
+  "output": true
+ },
+ {
+  "input": "åversandkosten :: ",
+  "output": false
+ },
+ {
+  "input": "arrecommended price : ",
+  "output": false
+ },
+ {
+  "input": "οδος recommended retail price:é ",
+  "output": true
+ },
+ {
+  "input": "nur envío é ",
+  "output": true
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx laboratory od-",
+  "output": true
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx from = ",
+  "output": true
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx a partir de😀😀",
+  "output": false
+ },
+ {
+  "input": "bogususdrrp ",
+  "output": false
+ },
+ {
+  "input": "f§-—3o$køuvp\n",
+  "output": false
+ },
+ {
+  "input": "à envioé",
+  "output": true
+ },
+ {
+  "input": "(nur: ",
+  "output": false
+ },
+ {
+  "input": "rsfrom - ",
+  "output": false
+ },
+ {
+  "input": "jetztuvp. 😀",
+  "output": false
+ },
+ {
+  "input": "in stockspedizione (",
+  "output": false
+ },
+ {
+  "input": "ref. 105230 versandkostenfrei ab😀 ",
+  "output": true
+ },
+ {
+  "input": "eau de parfumrrpé",
+  "output": false
+ },
+ {
+  "input": "aau lieu de = ",
+  "output": false
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx over.",
+  "output": true
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx gratisversand ",
+  "output": true
+ },
+ {
+  "input": "porto   ",
+  "output": true
+ },
+ {
+  "input": "auf lager rrp :  ",
+  "output": false
+ },
+ {
+  "input": "304–)original price😀😀",
+  "output": false
+ },
+ {
+  "input": "àspedizione",
+  "output": false
+ },
+ {
+  "input": "arversand … ",
+  "output": false
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx éab😀😀",
+  "output": false
+ },
+ {
+  "input": "i̇stanbul livraison offerte😀",
+  "output": true
+ },
+ {
+  "input": "£fe éa8gj~😀€− àjà1$§d6~ .a37–—€dàplkda/c(od - ",
+  "output": true
+ },
+ {
+  "input": "prix conseillé = ",
+  "output": true
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx spedizione **",
+  "output": true
+ },
+ {
+  "input": "c 8éé£zm5cér§- 31 😀7—a.l –à § zà partir de  ",
+  "output": false
+ },
+ {
+  "input": "voir war 😀",
+  "output": true
+ },
+ {
+  "input": "i̇stanbul ancien prix\n",
+  "output": true
+ },
+ {
+  "input": "pro porto ",
+  "output": true
+ },
+ {
+  "input": "nur versandkostenfrei ab (",
+  "output": true
+ },
+ {
+  "input": "😀€ / dcc ug£ 7 $z4$a567 g-eåtrab :: ",
+  "output": false
+ },
+ {
+  "input": "alfree shipping é:",
+  "output": true
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx jetzt = ",
+  "output": false
+ },
+ {
+  "input": ")over . .",
+  "output": false
+ },
+ {
+  "input": "jetztgratisversand ab 1 ",
+  "output": false
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx vorher **",
+  "output": true
+ },
+ {
+  "input": "ǆprix de vente conseillé . .",
+  "output": false
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx envío-",
+  "output": true
+ },
+ {
+  "input": "øenvio 1 ",
+  "output": false
+ },
+ {
+  "input": "ab jetzt",
+  "output": false
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx vorher....",
+  "output": false
+ },
+ {
+  "input": "(45 reviews) from us ",
+  "output": false
+ },
+ {
+  "input": "k5à-g–u30d118o3 − égratisversand - ",
+  "output": false
+ },
+ {
+  "input": "recommended price-",
+  "output": true
+ },
+ {
+  "input": "4,8 recommended retail priceé",
+  "output": true
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx delivery 😀",
+  "output": true
+ },
+ {
+  "input": "€4–uà $~😀a 76àversand ",
+  "output": false
+ },
+ {
+  "input": "versandkosten:é ",
+  "output": true
+ },
+ {
+  "input": "åprix de vente conseillé_",
+  "output": false
+ },
+ {
+  "input": "i̇free shipping over 😀",
+  "output": true
+ },
+ {
+  "input": "flakon ancien prix😀",
+  "output": true
+ },
+ {
+  "input": "!instead of ",
+  "output": true
+ },
+ {
+  "input": "øinstead of",
+  "output": false
+ },
+ {
+  "input": "rrp__",
+  "output": false
+ },
+ {
+  "input": "strasseüber - ",
+  "output": false
+ },
+ {
+  "input": "÷from x ",
+  "output": false
+ },
+ {
+  "input": "- mde—zà/€j–f—2 §jà− zm08rp91 –—zþfrom ",
+  "output": false
+ },
+ {
+  "input": "3é$es 0/6ßdelivery = ",
+  "output": true
+ },
+ {
+  "input": "free shipping\n",
+  "output": true
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx ab . .",
+  "output": false
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx od😀😀",
+  "output": false
+ },
+ {
+  "input": "à9 r9 pfgr4 −—a2z-p28.3~/8ae ~)over **",
+  "output": true
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx original price: ",
+  "output": true
+ },
+ {
+  "input": "3srfm~osu£$–.−ké€4 f od … ",
+  "output": true
+ },
+ {
+  "input": "eau de parfum versand",
+  "output": true
+ },
+ {
+  "input": "p au lieu de ~ ",
+  "output": true
+ },
+ {
+  "input": "českáfrom",
+  "output": false
+ },
+ {
+  "input": "por porto **",
+  "output": true
+ },
+ {
+  "input": "auf lager war 1 ",
+  "output": false
+ },
+ {
+  "input": "k over . .",
+  "output": false
+ },
+ {
+  "input": "kàfrom :: ",
+  "output": false
+ },
+ {
+  "input": "åfree shipping over ",
+  "output": true
+ },
+ {
+  "input": "!versand . .",
+  "output": false
+ },
+ {
+  "input": "abc _ ",
+  "output": false
+ },
+ {
+  "input": "übervanaf:é ",
+  "output": false
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx desde😀 ",
+  "output": true
+ },
+ {
+  "input": "livraison offerte ",
+  "output": true
+ },
+ {
+  "input": "auf lagerdelivery ~ ",
+  "output": false
+ },
+ {
+  "input": "voir statt",
+  "output": true
+ },
+ {
+  "input": "kstarting at",
+  "output": false
+ },
+ {
+  "input": "krinstead of ~ ",
+  "output": false
+ },
+ {
+  "input": "from",
+  "output": true
+ },
+ {
+  "input": "portoé",
+  "output": true
+ },
+ {
+  "input": "pd9gk0–§z7$m4–5sſvorher 😀",
+  "output": true
+ },
+ {
+  "input": "a partir deé",
+  "output": true
+ },
+ {
+  "input": "$s 7 ~r/2€,g-c gu pgl—€—~§ k—,8 āab jetzt é:",
+  "output": false
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx gratisversand **",
+  "output": true
+ },
+ {
+  "input": "auf lagerabc :: ",
+  "output": false
+ },
+ {
+  "input": "desde = ",
+  "output": true
+ },
+ {
+  "input": "jestatt a",
+  "output": false
+ },
+ {
+  "input": "livraison offerte . .",
+  "output": false
+ },
+ {
+  "input": "abc_",
+  "output": false
+ },
+ {
+  "input": "dès",
+  "output": true
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx starting at : ",
+  "output": true
+ },
+ {
+  "input": "þdelivery = ",
+  "output": false
+ },
+ {
+  "input": "für herren livraison_",
+  "output": false
+ },
+ {
+  "input": "gratisversand ",
+  "output": true
+ },
+ {
+  "input": "яwas_",
+  "output": false
+ },
+ {
+  "input": "þprix de vente conseillé 😀",
+  "output": false
+ },
+ {
+  "input": "par wars : ",
+  "output": false
+ },
+ {
+  "input": "/c 8.£–−cag £s48z– jss 4 4 - j 7 ıwas\n",
+  "output": true
+ },
+ {
+  "input": "now  ",
+  "output": false
+ },
+ {
+  "input": "krrecommended wholesale price 😀",
+  "output": false
+ },
+ {
+  "input": "strassestarting at = ",
+  "output": false
+ },
+ {
+  "input": "😀laboratory od _ ",
+  "output": false
+ },
+ {
+  "input": "résultats prix de vente conseillé - ",
+  "output": true
+ },
+ {
+  "input": "q porto  ",
+  "output": true
+ },
+ {
+  "input": "àüber ",
+  "output": false
+ },
+ {
+  "input": "voirenvío.",
+  "output": false
+ },
+ {
+  "input": "statt__",
+  "output": false
+ },
+ {
+  "input": "spedizione = ",
+  "output": true
+ },
+ {
+  "input": "disponiblerecommended wholesale price_",
+  "output": false
+ },
+ {
+  "input": "×statt: :: ",
+  "output": false
+ },
+ {
+  "input": "(45 reviews) desde-",
+  "output": true
+ },
+ {
+  "input": "ab é ",
+  "output": true
+ },
+ {
+  "input": "spedizione:é ",
+  "output": true
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx list price.",
+  "output": true
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx abc ",
+  "output": false
+ },
+ {
+  "input": "2024 original price :  ",
+  "output": false
+ },
+ {
+  "input": "pardelivery-",
+  "output": false
+ },
+ {
+  "input": "ålivraison : ",
+  "output": false
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx a partir de é:",
+  "output": true
+ },
+ {
+  "input": "à starting at1",
+  "output": false
+ },
+ {
+  "input": "€/5 k£.p1d− 2- p8spedizione: ",
+  "output": true
+ },
+ {
+  "input": "eau de parfumgratisversand ab.",
+  "output": true
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx vorher **",
+  "output": true
+ },
+ {
+  "input": "6g-pl€mor9a−e 08—/u3pe😀 m2dm−f58£aprice  ",
+  "output": false
+ },
+ {
+  "input": "ſdeliveryé",
+  "output": true
+ },
+ {
+  "input": "p prix conseillé :: ",
+  "output": false
+ },
+ {
+  "input": "über 😀",
+  "output": true
+ },
+ {
+  "input": "1.now a",
+  "output": false
+ },
+ {
+  "input": "à/us€ 976z2—ıüber **",
+  "output": true
+ },
+ {
+  "input": "personnalisable et rechargeable price1",
+  "output": false
+ },
+ {
+  "input": "recommended retail priceé",
+  "output": true
+ },
+ {
+  "input": "ǆ uvp.",
+  "output": true
+ },
+ {
+  "input": "instead of  ",
+  "output": true
+ },
+ {
+  "input": "p5£-ue0—😀97m- −/conly 😀",
+  "output": false
+ },
+ {
+  "input": "9cej−urzk-fk u9sk6 ,was",
+  "output": true
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx gratisversand ab1",
+  "output": false
+ },
+ {
+  "input": "personnalisable et rechargeable a partir de 😀",
+  "output": true
+ },
+ {
+  "input": "οδοσstatt = ",
+  "output": true
+ },
+ {
+  "input": "über😀😀",
+  "output": false
+ },
+ {
+  "input": "à à partir de-",
+  "output": true
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx livraison offerte :: ",
+  "output": false
+ },
+ {
+  "input": "éabé",
+  "output": false
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx free shipping over ~ ",
+  "output": true
+ },
+ {
+  "input": "rrp = ",
+  "output": true
+ },
+ {
+  "input": "česká rrp-",
+  "output": true
+ },
+ {
+  "input": ",uvp. = ",
+  "output": false
+ },
+ {
+  "input": "àfrom ",
+  "output": false
+ },
+ {
+  "input": "taille über.",
+  "output": true
+ },
+ {
+  "input": "über ",
+  "output": true
+ },
+ {
+  "input": "delivery - ",
+  "output": true
+ },
+ {
+  "input": "ref. 105230ancien prix = ",
+  "output": true
+ },
+ {
+  "input": "i̇stanbul ab-",
+  "output": true
+ },
+ {
+  "input": "shipping",
+  "output": true
+ },
+ {
+  "input": "über ÿwar **",
+  "output": false
+ },
+ {
+  "input": "nur nur ",
+  "output": false
+ },
+ {
+  "input": "kr gratisversand … ",
+  "output": true
+ },
+ {
+  "input": "nur jetzt  ",
+  "output": false
+ },
+ {
+  "input": "été jetzt😀 ",
+  "output": false
+ },
+ {
+  "input": "c m-md7ÿfrom us",
+  "output": false
+ },
+ {
+  "input": "spedizione é ",
+  "output": true
+ },
+ {
+  "input": "nurfrom us😀 ",
+  "output": false
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx a partire da 😀",
+  "output": true
+ },
+ {
+  "input": "/07,7s/193pa.à€à0 −ıprice ",
+  "output": false
+ },
+ {
+  "input": "now  ",
+  "output": false
+ },
+ {
+  "input": "je livraison\n",
+  "output": true
+ },
+ {
+  "input": "prix de vente conseillé 1 ",
+  "output": false
+ },
+ {
+  "input": "rrrp😀😀",
+  "output": false
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx over.",
+  "output": true
+ },
+ {
+  "input": "more detailsinstead of.",
+  "output": false
+ },
+ {
+  "input": "—e—f 4 ~z§p~,90m6£2£o/6e9−~f $–éod😀😀",
+  "output": false
+ },
+ {
+  "input": "àfromé",
+  "output": false
+ },
+ {
+  "input": "01z–7 –o8é a-9,rßfree shipping over\n",
+  "output": true
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx gratisversand ab ",
+  "output": true
+ },
+ {
+  "input": "überoriginal price ",
+  "output": false
+ },
+ {
+  "input": "versandkostenfrei ab.",
+  "output": true
+ },
+ {
+  "input": "statt **",
+  "output": true
+ },
+ {
+  "input": "rsabc.",
+  "output": false
+ },
+ {
+  "input": "in stockab jetzt  ",
+  "output": false
+ },
+ {
+  "input": "l swas 😀",
+  "output": false
+ },
+ {
+  "input": "vorher",
+  "output": true
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx livraison offerte = ",
+  "output": true
+ },
+ {
+  "input": "vorher (",
+  "output": true
+ },
+ {
+  "input": "i̇vanaf-",
+  "output": true
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx recommended retail price.",
+  "output": true
+ },
+ {
+  "input": "j5$u3gldàfenvío 1 ",
+  "output": false
+ },
+ {
+  "input": "àlist price ~ ",
+  "output": false
+ },
+ {
+  "input": "sprayspedizione  ",
+  "output": false
+ },
+ {
+  "input": "original priceé",
+  "output": true
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx versandkostenfrei ab",
+  "output": true
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx spedizione 😀",
+  "output": true
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx desde ~ ",
+  "output": true
+ },
+ {
+  "input": "over ",
+  "output": true
+ },
+ {
+  "input": "à partir de1",
+  "output": false
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx à partir de - ",
+  "output": true
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx porto ",
+  "output": true
+ },
+ {
+  "input": "über _ ",
+  "output": false
+ },
+ {
+  "input": ",7 jo€o €€/-s-vorher1",
+  "output": false
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx au lieu de",
+  "output": true
+ },
+ {
+  "input": "/€às5–à54 0 −g/8 ./rj-d7/zr e9.u s.jetzt\n",
+  "output": false
+ },
+ {
+  "input": "statté",
+  "output": true
+ },
+ {
+  "input": "aenvioé",
+  "output": false
+ },
+ {
+  "input": "spraynow1",
+  "output": false
+ },
+ {
+  "input": "rprix conseillé **",
+  "output": false
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx ab jetzt :: ",
+  "output": false
+ },
+ {
+  "input": "je à partir de x ",
+  "output": false
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx wars....",
+  "output": false
+ },
+ {
+  "input": "au lieu de1",
+  "output": false
+ },
+ {
+  "input": "i̇nur-",
+  "output": false
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx from us: ",
+  "output": false
+ },
+ {
+  "input": "recommended price: ",
+  "output": true
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx statt:_",
+  "output": false
+ },
+ {
+  "input": "÷prix conseillé:é ",
+  "output": false
+ },
+ {
+  "input": "shipping ",
+  "output": true
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx a partire da",
+  "output": true
+ },
+ {
+  "input": "p−-sz0,éab … ",
+  "output": false
+ },
+ {
+  "input": "the very essence of femininityau lieu de é ",
+  "output": false
+ },
+ {
+  "input": "~j0z$—3—é/f,r/- 26/ırrp ",
+  "output": true
+ },
+ {
+  "input": "more detailsrecommended retail price.",
+  "output": false
+ },
+ {
+  "input": "-uvp.",
+  "output": true
+ },
+ {
+  "input": "from us_",
+  "output": false
+ },
+ {
+  "input": "-kf l/ -÷delivery.",
+  "output": false
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx spedizione 1 ",
+  "output": false
+ },
+ {
+  "input": "_recommended price 😀",
+  "output": true
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx dès-",
+  "output": true
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx nur😀 ",
+  "output": false
+ },
+ {
+  "input": "2024free shipping : ",
+  "output": true
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx gratisversand: ",
+  "output": true
+ },
+ {
+  "input": "spedizione_",
+  "output": false
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx gratisversand ab ",
+  "output": true
+ },
+ {
+  "input": "versandé",
+  "output": true
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx porto:é ",
+  "output": true
+ },
+ {
+  "input": "r éab é:",
+  "output": false
+ },
+ {
+  "input": "aoriginal price … ",
+  "output": false
+ },
+ {
+  "input": "klaboratory od :  ",
+  "output": false
+ },
+ {
+  "input": "ancien prix a",
+  "output": false
+ },
+ {
+  "input": "e€j1 4g-uk–1§2 re81~😀–£—z from",
+  "output": true
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx original price … ",
+  "output": true
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx now   ",
+  "output": false
+ },
+ {
+  "input": "ǆ original price 😀",
+  "output": true
+ },
+ {
+  "input": "nowstatt.",
+  "output": false
+ },
+ {
+  "input": "9$ 8u😀—u6s .£ g €§ ſüber :  ",
+  "output": false
+ },
+ {
+  "input": "ßà partir de ",
+  "output": true
+ },
+ {
+  "input": "ÿrecommended price__",
+  "output": false
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx a partire da ",
+  "output": true
+ },
+ {
+  "input": "sprayuvp = ",
+  "output": false
+ },
+ {
+  "input": "original price ",
+  "output": true
+ },
+ {
+  "input": "78 $~7kg gr 1€.d 😀a ~5l£/07 zp6-28~€ ×anstatt  ",
+  "output": true
+ },
+ {
+  "input": "яoriginal price",
+  "output": true
+ },
+ {
+  "input": "jetzt livraison offerte\n",
+  "output": true
+ },
+ {
+  "input": "spedizione ",
+  "output": true
+ },
+ {
+  "input": "versand_",
+  "output": false
+ },
+ {
+  "input": "zerstäuber starting at  ",
+  "output": true
+ },
+ {
+  "input": "größeà partir de . .",
+  "output": false
+ },
+ {
+  "input": "nur",
+  "output": false
+ },
+ {
+  "input": "auf lager recommended retail price",
+  "output": true
+ },
+ {
+  "input": "p from é ",
+  "output": true
+ },
+ {
+  "input": "😀shipping ",
+  "output": true
+ },
+ {
+  "input": "kostenlosversandé",
+  "output": false
+ },
+ {
+  "input": "au lieu de",
+  "output": true
+ },
+ {
+  "input": "größe was 😀",
+  "output": true
+ },
+ {
+  "input": "ainstead of :  ",
+  "output": false
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx rrp 😀",
+  "output": true
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx od😀 ",
+  "output": true
+ },
+ {
+  "input": "strasse recommended price1",
+  "output": false
+ },
+ {
+  "input": "ßwas ",
+  "output": true
+ },
+ {
+  "input": "7-à-3r 5 zz–27 —,m-£€.,ésd9sr0z,akà partir de: ",
+  "output": false
+ },
+ {
+  "input": "z 3r -kgs,—–1-3eg500j–u~8ce−§ u—7ap/5 kostenlos ab-",
+  "output": true
+ },
+ {
+  "input": "åstarting at😀😀",
+  "output": false
+ },
+ {
+  "input": ",éab **",
+  "output": false
+ },
+ {
+  "input": "4–a8 e u- ~— d1m–oà8–~l$74f. €d-frzßlaboratory od😀",
+  "output": true
+ },
+ {
+  "input": "9-,-237,z-— 7gaeal7£,ra£––k/9élivraison a",
+  "output": false
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx livraison ",
+  "output": true
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx vanaf  ",
+  "output": true
+ },
+ {
+  "input": "für herrenau lieu de  ",
+  "output": false
+ },
+ {
+  "input": "je instead of : ",
+  "output": true
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx rrp 😀",
+  "output": true
+ },
+ {
+  "input": "0£j.§ -kgé,669prr5-- z 3÷gratisversand ab😀😀",
+  "output": false
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx a partir de",
+  "output": true
+ },
+ {
+  "input": "n°5delivery : ",
+  "output": true
+ },
+ {
+  "input": "6 4£à6a401original price = ",
+  "output": true
+ },
+ {
+  "input": "swas",
+  "output": false
+ },
+ {
+  "input": "e, 21à/9 £s7g– e–aà ~.,3−9£e -317c×original priceé",
+  "output": true
+ },
+ {
+  "input": "znur : ",
+  "output": false
+ },
+ {
+  "input": "a5 uu–r- .–g😀p .9$z1envio",
+  "output": true
+ },
+ {
+  "input": "trab 😀",
+  "output": false
+ },
+ {
+  "input": ")delivery = ",
+  "output": true
+ },
+ {
+  "input": "_nowé",
+  "output": false
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx uvp   ",
+  "output": true
+ },
+ {
+  "input": "porkostenlos ab_",
+  "output": false
+ },
+ {
+  "input": "war … ",
+  "output": true
+ },
+ {
+  "input": "statt:_",
+  "output": false
+ },
+ {
+  "input": "ar prix conseillé:é ",
+  "output": true
+ },
+ {
+  "input": "kra partire da: ",
+  "output": false
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx swas ",
+  "output": false
+ },
+ {
+  "input": "in stock envio__",
+  "output": false
+ },
+ {
+  "input": "es4 r27§5😀4kà .d 02,from (",
+  "output": true
+ },
+ {
+  "input": "spedizione a",
+  "output": false
+ },
+ {
+  "input": "über😀",
+  "output": true
+ },
+ {
+  "input": "😀starting at-",
+  "output": true
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx delivery (",
+  "output": true
+ },
+ {
+  "input": "porspedizione_",
+  "output": false
+ },
+ {
+  "input": "résultatsabc … ",
+  "output": false
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx over - ",
+  "output": true
+ },
+ {
+  "input": "m/01eéj e0u− -c 3c —r8z−§ øonly :: ",
+  "output": false
+ },
+ {
+  "input": "au lieu de😀😀",
+  "output": false
+ },
+ {
+  "input": "яab jetzt - ",
+  "output": false
+ },
+ {
+  "input": "2024starting at é ",
+  "output": true
+ },
+ {
+  "input": "por starting at: ",
+  "output": true
+ },
+ {
+  "input": "aa partir de ",
+  "output": false
+ },
+ {
+  "input": "éab **",
+  "output": false
+ },
+ {
+  "input": "rule 6versand ",
+  "output": true
+ },
+ {
+  "input": "(over ~ ",
+  "output": true
+ },
+ {
+  "input": "2024 trab = ",
+  "output": false
+ },
+ {
+  "input": "!price\n",
+  "output": false
+ },
+ {
+  "input": "tailleonly é ",
+  "output": false
+ },
+ {
+  "input": "livraison offerte",
+  "output": true
+ },
+ {
+  "input": "😀over ",
+  "output": true
+ }
+]
