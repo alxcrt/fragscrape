@@ -92,7 +92,7 @@ export const MAX_PRICE = 100000;
  * "75 ml" at three). Millilitres printed on a bottle or typed by its owner are taken as
  * they stand: nobody worked those back from ounces.
  */
-function millilitres(amount: number, unit: 'ml' | 'cl' | 'oz', decimals = 0, shopLabel = false): number | null {
+function millilitres(amount: number, unit: 'ml' | 'cl' | 'oz', decimals: number, shopLabel: boolean): number | null {
   let ml = unit === 'cl' ? amount * 10 : amount;
   if (unit === 'oz') {
     ml = amount * ML_PER_OZ;

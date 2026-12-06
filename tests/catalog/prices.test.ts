@@ -10,7 +10,7 @@ import {
   held, store, storeUnread, refreshRates, startRates, rates, needsRates, mainCurrency, Offer,
   ownOffers, givesPrice, history, settled, takeOver, listedNow,
 } from '../../src/catalog/prices';
-import { marketOrder, marketFor, marketCurrency, MARKETS } from '../../src/catalog/markets';
+import { marketOrder, marketFor, marketCurrency, marketSearch, MARKETS } from '../../src/catalog/markets';
 
 const HOUR = 3600, DAY = 24 * HOUR;
 const now = () => Math.floor(Date.now() / 1000);
@@ -363,6 +363,17 @@ describe('which offers are the perfume\'s own bottle', () => {
     expect(ownOffers([at('c.com', 'x-%E0%A4%A-tester')], { house: 'Anything', name: '' })).toEqual([]);
     expect(ownOffers([], { house: 'Anything', name: '' })).toEqual([]);
   });
+
+  it('reads the title of an offer whose address cannot be read; one with neither says nothing', () => {
+    const unreadable = (shop: string, title?: string): Offer => ({ shop, ml: 105, price: 40, currency: 'EUR', link: 'not an address', ...(title ? { title } : {}) });
+    // The title says it is a tester: left out, as it is when the address says so
+    expect(ownOffers([unreadable('a.com', 'Sauvage Tester 100 ml')], { house: 'Dior', name: 'Sauvage' })).toEqual([]);
+    // Neither an address nor a title: it goes with a list that is the other strength throughout, as an offer without a link does
+    const toilette = [at('notino.de', 'armaf-club-de-nuit-intense-man-eau-de-toilette', 105), at('beautycos.de', 'armaf-club-de-nuit-intense-man-edt-105-ml', 105)];
+    const parfum = { house: 'Armaf', name: 'Club de Nuit Intense Man', version: 'Parfum' };
+    expect(ownOffers([...toilette, unreadable('b.com')], parfum)).toEqual([]);
+    expect(shops(ownOffers([toilette[0], unreadable('b.com')], parfum))).toEqual(['b.com 40']);
+  });
 });
 
 describe('the markets', () => {
@@ -370,6 +381,9 @@ describe('the markets', () => {
   it('are the EU\'s shops, asking in euros, and the US\'s, asking in dollars', () => {
     expect([...MARKETS].sort()).toEqual(['eu', 'us']);
     expect(MARKETS.map(marketCurrency)).toEqual(MARKETS.map((market) => ({ eu: 'EUR', us: 'USD' })[market]));
+    // On the web each is searched as from a country of its own, its shops named to the search
+    expect(marketSearch('eu')).toEqual({ country: 'DE', shops: 'online shops in the European Union' });
+    expect(marketSearch('us')).toEqual({ country: 'US', shops: 'online shops in the United States' });
   });
   it('a price is asked first of the shops nearest its currency: the US\'s for an American one, the EU\'s for any other', () => {
     expect(['USD', 'CAD', 'MXN', 'BRL'].map(marketFor)).toEqual(['us', 'us', 'us', 'us']);
@@ -868,6 +882,15 @@ describe('offers found by a web search', () => {
     expect(mem.prepare('SELECT COUNT(*) AS n FROM price_history').get()).toEqual({ n: 0 });
   });
 
+  it('that no page confirmed are let go after a week; what a page confirmed beside them stays', () => {
+    const claimed: Offer = { shop: 'claim.example', ml: 100, price: 80, currency: 'EUR', link: 'https://claim.example/x', title: 'X 100 ml', verified: false };
+    store(6, [...web, claimed], 'eu', 'search');
+    mem.prepare('UPDATE web_offers SET seen_at = ?, fetched_at = ? WHERE id = 6').run(now() - 6 * DAY, now() - 6 * DAY);
+    expect(held(6, 'eu', 'search')!.offers).toEqual([...web, claimed]);
+    mem.prepare('UPDATE web_offers SET seen_at = ?, fetched_at = ? WHERE id = 6').run(now() - 7 * DAY, now() - 7 * DAY);
+    expect(held(6, 'eu', 'search')).toMatchObject({ offers: web, fresh: false, due: true });
+  });
+
   it('are searched for again after a month, where a shop list is read again after a week', () => {
     store(2, web, 'eu', 'search');
     store(2, [{ shop: 'douglas.de', ml: 100, price: 90, currency: 'EUR', link: null }], 'eu');
@@ -1016,6 +1039,18 @@ describe('the answer', () => {
     expect(answer(7, mixed, { ml: 100 }, null)).not.toHaveProperty('verified');
     const unconvertible = { ...stored, offers: [...offers, { ...o('claim.com', 100, 100), currency: 'EUR', verified: false as const }] };
     expect(answer(7, unconvertible, { currency: 'USD' }, null)).not.toHaveProperty('verified');
+    // ...also when the same shop's price for another size is in the answer
+    const otherSize = { ...unconvertible, offers: [...unconvertible.offers, o('claim.com', 50, 80)] };
+    expect(answer(7, otherSize, { currency: 'USD' }, null)).not.toHaveProperty('verified');
+  });
+
+  it('labels an estimate worked out from other sizes by the sizes it uses: a bottle\'s by the bottles, from 15 ml up; a sample\'s by every size', () => {
+    const sample = { ...stored, offers: [...offers, { ...o('claim.com', 5, 20), verified: false as const }] };
+    expect(answer(7, sample, { ml: 75 }, null)).not.toHaveProperty('verified');
+    expect(answer(7, sample, { ml: 15 }, null)).not.toHaveProperty('verified');
+    expect(answer(7, sample, { ml: 10 }, null)).toMatchObject({ verified: false, estimate: { ml: 10, basis: 'scaled' } });
+    const smallestBottle = { ...stored, offers: [...offers, { ...o('claim.com', 15, 40), verified: false as const }] };
+    expect(answer(7, smallestBottle, { ml: 75 }, null)).toMatchObject({ verified: false, estimate: { ml: 75, basis: 'scaled' } });
   });
 
   it('is in the shops\' currency, for the usual bottle, with every size and offer', () => {
