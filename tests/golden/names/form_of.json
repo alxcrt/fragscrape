@@ -1,0 +1,8122 @@
+[
+ {
+  "input": {
+   "name": "Baccarat Rouge 540 Scented Hair Mist",
+   "base": "Baccarat Rouge 540"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Philosykos Solid Perfume",
+   "base": "Philosykos"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Debaser Pocket Perfume",
+   "base": "Debaser"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Aventus Oil",
+   "base": "Aventus"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Not a Perfume Hair & Body Mist",
+   "base": "Not a Perfume"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Sauvage Parfum",
+   "base": "Sauvage"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Sauvage Elixir",
+   "base": "Sauvage"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Aventus Cologne",
+   "base": "Aventus"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Philosykos Limited Edition",
+   "base": "Philosykos"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Oil Fiction",
+   "base": "Oil"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Aventus",
+   "base": "Aventus"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Body Kouros",
+   "base": "Kouros"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "",
+   "base": ""
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Oil",
+   "base": ""
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "",
+   "base": "Oil"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Hair Mist",
+   "base": "Hair"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Hair Mist",
+   "base": "Hair Mist"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Aventus  Oil",
+   "base": "aventus"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "AVENTUS OIL",
+   "base": "Aventus"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Aventus-Oil",
+   "base": "Aventus"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Aventus Oil 100ml",
+   "base": "Aventus 50ml"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Aventus & Oil",
+   "base": "Aventus"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Aventus and",
+   "base": "Aventus"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Aventus Perfume",
+   "base": "Aventus"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Aventus Perfume Oil",
+   "base": "Aventus"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Aventus Oil Perfume",
+   "base": "Aventus"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Aventus de la Oil",
+   "base": "Aventus"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Aventus pour le Parfum",
+   "base": "Aventus"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Élixir Hair Mist",
+   "base": "Elixir"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "L'Homme Hair Mist",
+   "base": "LHomme"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "N°5 Hair Mist",
+   "base": "No 5"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "No.5 Hair Mist",
+   "base": "N°5"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Aventus Roll On",
+   "base": "Aventus"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Aventus Rollerball",
+   "base": "Aventus"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Aventus Oil",
+   "base": "Aventus Oil"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Aventus Oil Oil",
+   "base": "Aventus Oil"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Aventus Cologne Oil",
+   "base": "Aventus"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Aventus Cologne Oil",
+   "base": "Aventus Cologne"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Oil Aventus",
+   "base": "Aventus"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Aventu Oil",
+   "base": "Aventus"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Aventus Powder Perfume",
+   "base": "Aventus"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Aventus Candle Powder Perfume",
+   "base": "Aventus"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Aventus Shower Gel",
+   "base": "Vanextasy Mâle Gorgeous"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Cologne Aventus",
+   "base": "Aventus"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "AVENTUS AFTER SHAVE BALM",
+   "base": "aventus"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Aventus de",
+   "base": "Aventus"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Aventus",
+   "base": "Aventus Eau de Parfum"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Aventus Cologne Oil",
+   "base": "Aventus Cologne"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Aventus Cologne Elixir Roll-On",
+   "base": "Aventus Cologne"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Aventus Cologne Powder Perfume",
+   "base": "Baccarat Rouge 540"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Brume pour les Cheveux Aventus Cologne",
+   "base": "Aventus Cologne"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "AVENTUS COLOGNE HUILE DE PARFUM",
+   "base": "aventus cologne"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Aventus Cologne Eau de Parfum",
+   "base": "Aventus"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Aventus Cologne",
+   "base": "Aventus Cologne Powder Perfume"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Baccante Cologne",
+   "base": "Baccante"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Baccante Soap Le Savon",
+   "base": "Baccante"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Baccante Travel Spray",
+   "base": "Jazz"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Eau de Parfum Baccante",
+   "base": "Baccante"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "BACCANTE HUILE DE PARFUM",
+   "base": "baccante"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Baccante Travel Spray",
+   "base": "Baccante"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Baccante",
+   "base": "Baccante Shower Gel"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Mon Paris Candle",
+   "base": "Mon Paris"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Mon Paris Parfum Shower Gel",
+   "base": "Mon Paris"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Mon Paris Powder Perfume",
+   "base": "Citron VII Rifaaqat"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Hair Mist Mon Paris",
+   "base": "Mon Paris"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "MON PARIS LIMITED EDITION",
+   "base": "mon paris"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Mon Paris Parfum",
+   "base": "Mon"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Mon Paris",
+   "base": "Mon Paris Oil"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "1 Million Eau de Parfum",
+   "base": "1 Million"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "1 Million Set Travel Spray",
+   "base": "1 Million"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "1 Million Hair Mist (2020)",
+   "base": "Baie"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Powder Perfume 1 Million",
+   "base": "1 Million"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "1 MILLION SET",
+   "base": "1 million"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "1 Million Talc",
+   "base": "1"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "1 Million",
+   "base": "1 Million and"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Honor & Glory Pocket Perfume",
+   "base": "Honor & Glory"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Honor & Glory Powder Perfume Powder Perfume",
+   "base": "Honor & Glory"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Honor & Glory Shower Gel",
+   "base": "I_Ristretto"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Set Honor & Glory",
+   "base": "Honor & Glory"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "HONOR & GLORY MIST HAIR",
+   "base": "honor & glory"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Honor & Glory Cologne",
+   "base": "Honor"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Honor & Glory",
+   "base": "Honor & Glory Roll-On"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Malachite After Shave Balm",
+   "base": "Malachite"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Malachite Hair Mist 30ml Deodorant Stick",
+   "base": "Malachite"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Malachite Perfume",
+   "base": "L'Homme Gio"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "and Malachite",
+   "base": "Malachite"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "MALACHITE AND",
+   "base": "malachite"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Malachite Shower Gel",
+   "base": "Malachite"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Malachite",
+   "base": "Malachite la Bougie"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Skin Hair Mist",
+   "base": "Skin"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Skin Candle Soap",
+   "base": "Skin"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Skin Talc",
+   "base": "19 Vanille d'Ambra"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "After Shave Balm Skin",
+   "base": "Skin"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "SKIN OIL",
+   "base": "skin"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Skin Brume pour les Cheveux",
+   "base": "Skin"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Skin",
+   "base": "Skin Candle"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Black Forest Oil",
+   "base": "Black Forest"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Black Forest Pocket Perfume Perfume",
+   "base": "Black Forest"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Black Forest Elixir",
+   "base": "Blossom Radio Eau"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Hair Mist 30ml Black Forest",
+   "base": "Black Forest"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "BLACK FOREST LA BOUGIE",
+   "base": "black forest"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Black Forest Brume pour les Cheveux",
+   "base": "Black"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Black Forest",
+   "base": "Black Forest Soap"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Aquatica Solid Perfume",
+   "base": "Aquatica"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Aquatica Perfume Soap",
+   "base": "Aquatica"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Aquatica Le Savon",
+   "base": "Grey Man"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Huile de Parfum Aquatica",
+   "base": "Aquatica"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "AQUATICA AND",
+   "base": "aquatica"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Aquatica Hair Mist (2020)",
+   "base": "Aquatica"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Aquatica",
+   "base": "Aquatica After Shave Balm"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Valentina Eau de Parfum",
+   "base": "Valentina"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Valentina Set Limited Edition",
+   "base": "Valentina"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Valentina Hair Mist",
+   "base": "Emeer"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Solid Perfume Valentina",
+   "base": "Valentina"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "VALENTINA BODY",
+   "base": "valentina"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Valentina Set",
+   "base": "Valentina"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Valentina",
+   "base": "Valentina Parfum"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Molecule 01 Hair Mist",
+   "base": "Molecule 01"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Molecule 01 Eau de Parfum Hair & Body Mist",
+   "base": "Molecule 01"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Molecule 01 Solid Perfume",
+   "base": "Ô Sandalwood"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Le Savon Molecule 01",
+   "base": "Molecule 01"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "MOLECULE 01 TRAVEL SPRAY",
+   "base": "molecule 01"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Molecule 01 Solid Perfume",
+   "base": "Molecule"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Molecule 01",
+   "base": "Molecule 01 Refill"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Dubai Musk Soap",
+   "base": "Dubai Musk"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Dubai Musk Perfume Scented Hair Mist",
+   "base": "Dubai Musk"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Dubai Musk Pocket Perfume",
+   "base": "Impérial Because Reflection"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Scented Hair Mist Dubai Musk",
+   "base": "Dubai Musk"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "DUBAI MUSK BODY",
+   "base": "dubai musk"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Dubai Musk Cologne",
+   "base": "Dubai"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Dubai Musk",
+   "base": "Dubai Musk Le Savon"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Musk Hair Mist",
+   "base": "Musk"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Musk la Bougie Deodorant Stick",
+   "base": "Musk"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Musk Mist Hair",
+   "base": "Club Miss Supremacy"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Perfume Musk",
+   "base": "Musk"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "MUSK EAU DE PARFUM",
+   "base": "musk"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Musk Hair Mist (2020)",
+   "base": "Musk"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Musk",
+   "base": "Musk la Bougie"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Divine Eau de Parfum",
+   "base": "Divine"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Divine Roll-On Huile de Parfum",
+   "base": "Divine"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Divine Hair Mist 30ml",
+   "base": "Aiguilles Santal Raghba"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Limited Edition Divine",
+   "base": "Divine"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "DIVINE TALC",
+   "base": "divine"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Divine Scented Hair Mist",
+   "base": "Divine"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Divine",
+   "base": "Divine Travel Spray"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Sauvage Scented Hair Mist",
+   "base": "Sauvage"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Sauvage Candle Deodorant Stick",
+   "base": "Sauvage"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Sauvage Hair & Body Mist",
+   "base": "Fraîche"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Eau de Parfum Sauvage",
+   "base": "Sauvage"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "SAUVAGE CANDLE",
+   "base": "sauvage"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Sauvage Shower Gel",
+   "base": "Sauvage"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Sauvage",
+   "base": "Sauvage Scented Hair Mist"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Dior Homme Intense Hair Mist (2020)",
+   "base": "Dior Homme Intense"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Dior Homme Intense Oil Solid Perfume",
+   "base": "Dior Homme Intense"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Dior Homme Intense Set",
+   "base": "Rose 540 No.22"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Scented Hair Mist Dior Homme Intense",
+   "base": "Dior Homme Intense"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "DIOR HOMME INTENSE EAU DE PARFUM",
+   "base": "dior homme intense"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Dior Homme Intense Roll-On",
+   "base": "Dior"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Dior Homme Intense",
+   "base": "Dior Homme Intense Talc"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Noir Extreme de",
+   "base": "Noir Extreme"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Noir Extreme Solid Perfume Refill",
+   "base": "Noir Extreme"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Noir Extreme la Bougie",
+   "base": "Aura Poison Ô"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Set Noir Extreme",
+   "base": "Noir Extreme"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "NOIR EXTREME SHOWER GEL",
+   "base": "noir extreme"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Noir Extreme de",
+   "base": "Noir"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Noir Extreme",
+   "base": "Noir Extreme Brume pour les Cheveux"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Noir After Shave Balm",
+   "base": "Noir"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Noir Refill and",
+   "base": "Noir"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Noir Body",
+   "base": "Santal Blue"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Pocket Perfume Noir",
+   "base": "Noir"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "NOIR LA BOUGIE",
+   "base": "noir"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Noir Shower Gel",
+   "base": "Noir"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Noir",
+   "base": "Noir and"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Yerbamate Solid Perfume",
+   "base": "Yerbamate"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Yerbamate Pocket Perfume Hair & Body Mist",
+   "base": "Yerbamate"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Yerbamate Hair Mist (2020)",
+   "base": "Rare Reef"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Refill Yerbamate",
+   "base": "Yerbamate"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "YERBAMATE POWDER PERFUME",
+   "base": "yerbamate"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Yerbamate Set",
+   "base": "Yerbamate"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Yerbamate",
+   "base": "Yerbamate Solid Perfume"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Reef 21 Refill",
+   "base": "Reef 21"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Reef 21 Parfum de",
+   "base": "Reef 21"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Reef 21 Hair & Body Mist",
+   "base": "Supremacy 22 Fabulous"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Solid Perfume Reef 21",
+   "base": "Reef 21"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "REEF 21 OIL",
+   "base": "reef 21"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Reef 21 Candle",
+   "base": "Reef"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Reef 21",
+   "base": "Reef 21 Le Savon"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Reef 31 de",
+   "base": "Reef 31"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Reef 31 Elixir Le Savon",
+   "base": "Reef 31"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Reef 31 Hair Mist 30ml",
+   "base": "Club de Nuit Intense Man"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Talc Reef 31",
+   "base": "Reef 31"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "REEF 31 HAIR MIST (2020)",
+   "base": "reef 31"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Reef 31 Deodorant Stick",
+   "base": "Reef"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Reef 31",
+   "base": "Reef 31 Elixir"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Reef 11 Body",
+   "base": "Reef 11"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Reef 11 Huile de Parfum Shower Gel",
+   "base": "Reef 11"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Reef 11 Huile de Parfum",
+   "base": "Bracken Light"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Soap Reef 11",
+   "base": "Reef 11"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "REEF 11 REFILL",
+   "base": "reef 11"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Reef 11 After Shave Balm",
+   "base": "Reef"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Reef 11",
+   "base": "Reef 11 Deodorant Stick"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Zafira Pocket Perfume",
+   "base": "Zafira"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Zafira Hair Mist (2020) Set",
+   "base": "Zafira"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Zafira Hair Mist (2020)",
+   "base": "Aura Blond"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Parfum Zafira",
+   "base": "Zafira"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "ZAFIRA BODY",
+   "base": "zafira"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Zafira Talc",
+   "base": "Zafira"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Zafira",
+   "base": "Zafira After Shave Balm"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Black Orchid Hair Mist (2020)",
+   "base": "Black Orchid"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Black Orchid Scented Hair Mist Hair Mist 30ml",
+   "base": "Black Orchid"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Black Orchid Brume pour les Cheveux",
+   "base": "Not Layton Fico"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Powder Perfume Black Orchid",
+   "base": "Black Orchid"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "BLACK ORCHID LA BOUGIE",
+   "base": "black orchid"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Black Orchid Talc",
+   "base": "Black"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Black Orchid",
+   "base": "Black Orchid Soap"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Tonka 25 Powder Perfume",
+   "base": "Tonka 25"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Tonka 25 Elixir Set",
+   "base": "Tonka 25"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Tonka 25 Powder Perfume",
+   "base": "APOM Homme"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Pocket Perfume Tonka 25",
+   "base": "Tonka 25"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "TONKA 25 HUILE DE PARFUM",
+   "base": "tonka 25"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Tonka 25 Perfume",
+   "base": "Tonka"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Tonka 25",
+   "base": "Tonka 25 la Bougie"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Club de Nuit Intense Man Cologne",
+   "base": "Club de Nuit Intense Man"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Club de Nuit Intense Man Mist Hair la Bougie",
+   "base": "Club de Nuit Intense Man"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Club de Nuit Intense Man Pocket Perfume",
+   "base": "Intensa"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Cologne Club de Nuit Intense Man",
+   "base": "Club de Nuit Intense Man"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "CLUB DE NUIT INTENSE MAN HUILE DE PARFUM",
+   "base": "club de nuit intense man"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Club de Nuit Intense Man Scented Hair Mist",
+   "base": "Club"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Club de Nuit Intense Man",
+   "base": "Club de Nuit Intense Man Roll-On"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "I_Ristretto Mist Hair",
+   "base": "I_Ristretto"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "I_Ristretto Mist Hair After Shave Balm",
+   "base": "I_Ristretto"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "I_Ristretto Hair Mist",
+   "base": "Rare Reef"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Travel Spray I_Ristretto",
+   "base": "I_Ristretto"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "I_RISTRETTO TRAVEL SPRAY",
+   "base": "i_ristretto"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "I_Ristretto Shower Gel",
+   "base": "I_Ristretto"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "I_Ristretto",
+   "base": "I_Ristretto Shower Gel"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Tobacco Vanille de",
+   "base": "Tobacco Vanille"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Tobacco Vanille Cologne Talc",
+   "base": "Tobacco Vanille"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Tobacco Vanille Hair Mist",
+   "base": "Allure Belle Essenza"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Huile de Parfum Tobacco Vanille",
+   "base": "Tobacco Vanille"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "TOBACCO VANILLE MIST HAIR",
+   "base": "tobacco vanille"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Tobacco Vanille Refill",
+   "base": "Tobacco"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Tobacco Vanille",
+   "base": "Tobacco Vanille Cologne"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Chelsea Morning Soap",
+   "base": "Chelsea Morning"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Chelsea Morning Eau de Parfum Set",
+   "base": "Chelsea Morning"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Chelsea Morning Deodorant Stick",
+   "base": "Faubourg Hypnotic Sport"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Refill Chelsea Morning",
+   "base": "Chelsea Morning"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "CHELSEA MORNING REFILL",
+   "base": "chelsea morning"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Chelsea Morning Roll-On",
+   "base": "Chelsea"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Chelsea Morning",
+   "base": "Chelsea Morning Body Lotion"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Gray Ash Hair Mist (2020)",
+   "base": "Gray Ash"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Gray Ash de Hair & Body Mist",
+   "base": "Gray Ash"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Gray Ash Le Savon",
+   "base": "Alien Nebras Rose"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Shower Gel Gray Ash",
+   "base": "Gray Ash"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "GRAY ASH HAIR MIST 30ML",
+   "base": "gray ash"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Gray Ash de",
+   "base": "Gray"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Gray Ash",
+   "base": "Gray Ash Travel Spray"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "403 Myrrh Shadow Travel Spray",
+   "base": "403 Myrrh Shadow"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "403 Myrrh Shadow la Bougie Parfum",
+   "base": "403 Myrrh Shadow"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "403 Myrrh Shadow Limited Edition",
+   "base": "Impérial Because Reflection"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Brume pour les Cheveux 403 Myrrh Shadow",
+   "base": "403 Myrrh Shadow"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "403 MYRRH SHADOW SET",
+   "base": "403 myrrh shadow"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "403 Myrrh Shadow Travel Spray",
+   "base": "403"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "403 Myrrh Shadow",
+   "base": "403 Myrrh Shadow Travel Spray"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Layton Le Savon",
+   "base": "Layton"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Layton Elixir Mist Hair",
+   "base": "Layton"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Layton Talc",
+   "base": "Tuscan Enclave"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Set Layton",
+   "base": "Layton"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "LAYTON AFTER SHAVE BALM",
+   "base": "layton"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Layton Huile de Parfum",
+   "base": "Layton"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Layton",
+   "base": "Layton Cologne"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Naxos Hair & Body Mist",
+   "base": "Naxos"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Naxos Huile de Parfum Mist Hair",
+   "base": "Naxos"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Naxos Powder Perfume",
+   "base": "Imitation du"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Solid Perfume Naxos",
+   "base": "Naxos"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "NAXOS SET",
+   "base": "naxos"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Naxos de",
+   "base": "Naxos"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Naxos",
+   "base": "Naxos Body Lotion"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Khamrah Body",
+   "base": "Khamrah"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Khamrah Body Lotion Cologne",
+   "base": "Khamrah"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Khamrah Hair Mist",
+   "base": "Yerbamate"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "After Shave Balm Khamrah",
+   "base": "Khamrah"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "KHAMRAH POCKET PERFUME",
+   "base": "khamrah"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Khamrah Body Lotion",
+   "base": "Khamrah"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Khamrah",
+   "base": "Khamrah la Bougie"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Imitation du Soap",
+   "base": "Imitation du"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Imitation du Brume pour les Cheveux Body Lotion",
+   "base": "Imitation du"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Imitation du Le Savon",
+   "base": "Black"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Limited Edition Imitation du",
+   "base": "Imitation du"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "IMITATION DU CANDLE",
+   "base": "imitation du"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Imitation du Hair Mist 30ml",
+   "base": "Imitation"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Imitation du",
+   "base": "Imitation du Refill"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Habit Imperial for Women Hair Mist 30ml",
+   "base": "Habit Imperial for Women"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Habit Imperial for Women Body Lotion Brume pour les Cheveux",
+   "base": "Habit Imperial for Women"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Habit Imperial for Women Roll-On",
+   "base": "Blond Rocks Blue"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Eau de Parfum Habit Imperial for Women",
+   "base": "Habit Imperial for Women"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "HABIT IMPERIAL FOR WOMEN TRAVEL SPRAY",
+   "base": "habit imperial for women"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Habit Imperial for Women Roll-On",
+   "base": "Habit"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Habit Imperial for Women",
+   "base": "Habit Imperial for Women Limited Edition"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "N°5 Shower Gel",
+   "base": "N°5"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "N°5 Body Huile de Parfum",
+   "base": "N°5"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "N°5 Oil",
+   "base": "Aventus Cologne"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "and N°5",
+   "base": "N°5"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "N°5 HAIR MIST (2020)",
+   "base": "n°5"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "N°5 Eau de Parfum",
+   "base": "N°5"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "N°5",
+   "base": "N°5 Cologne"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Vanille Shower Gel",
+   "base": "Vanille"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Vanille Talc Body",
+   "base": "Vanille"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Vanille Mist Hair",
+   "base": "Garden Millésime"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Body Vanille",
+   "base": "Vanille"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "VANILLE CANDLE",
+   "base": "vanille"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Vanille Hair Mist (2020)",
+   "base": "Vanille"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Vanille",
+   "base": "Vanille Powder Perfume"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "9pm Cherry Daarej Travel Spray",
+   "base": "9pm Cherry Daarej"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "9pm Cherry Daarej Soap Roll-On",
+   "base": "9pm Cherry Daarej"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "9pm Cherry Daarej Cologne",
+   "base": "Bloom Cedar"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Hair Mist 9pm Cherry Daarej",
+   "base": "9pm Cherry Daarej"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "9PM CHERRY DAAREJ LA BOUGIE",
+   "base": "9pm cherry daarej"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "9pm Cherry Daarej Scented Hair Mist",
+   "base": "9pm"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "9pm Cherry Daarej",
+   "base": "9pm Cherry Daarej Eau de Parfum"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Blossom Radio Eau and",
+   "base": "Blossom Radio Eau"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Blossom Radio Eau Elixir Refill",
+   "base": "Blossom Radio Eau"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Blossom Radio Eau Perfume",
+   "base": "Red"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Parfum Blossom Radio Eau",
+   "base": "Blossom Radio Eau"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "BLOSSOM RADIO EAU HAIR MIST",
+   "base": "blossom radio eau"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Blossom Radio Eau Hair Mist 30ml",
+   "base": "Blossom"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Blossom Radio Eau",
+   "base": "Blossom Radio Eau Shower Gel"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "1957 and",
+   "base": "1957"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "1957 Refill Le Savon",
+   "base": "1957"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "1957 Le Savon",
+   "base": "Bois Impérial"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Parfum 1957",
+   "base": "1957"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "1957 POCKET PERFUME",
+   "base": "1957"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "1957 After Shave Balm",
+   "base": "1957"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "1957",
+   "base": "1957 Candle"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Irish Journey Honor Refill",
+   "base": "Irish Journey Honor"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Irish Journey Honor Hair Mist Refill",
+   "base": "Irish Journey Honor"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Irish Journey Honor Cologne",
+   "base": "Layton"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Huile de Parfum Irish Journey Honor",
+   "base": "Irish Journey Honor"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "IRISH JOURNEY HONOR POCKET PERFUME",
+   "base": "irish journey honor"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Irish Journey Honor and",
+   "base": "Irish"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Irish Journey Honor",
+   "base": "Irish Journey Honor Scented Hair Mist"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Zafira Pegasus Original Hair Mist",
+   "base": "Zafira Pegasus Original"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Zafira Pegasus Original Perfume Elixir",
+   "base": "Zafira Pegasus Original"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Zafira Pegasus Original Soap",
+   "base": "Tuscan Enclave"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Eau de Parfum Zafira Pegasus Original",
+   "base": "Zafira Pegasus Original"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "ZAFIRA PEGASUS ORIGINAL REFILL",
+   "base": "zafira pegasus original"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Zafira Pegasus Original Solid Perfume",
+   "base": "Zafira"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Zafira Pegasus Original",
+   "base": "Zafira Pegasus Original Shower Gel"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Khän No.22 d'une Brume pour les Cheveux",
+   "base": "Khän No.22 d'une"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Khän No.22 d'une Pocket Perfume de",
+   "base": "Khän No.22 d'une"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Khän No.22 d'une Huile de Parfum",
+   "base": "Baccarat"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Oil Khän No.22 d'une",
+   "base": "Khän No.22 d'une"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "KHÄN NO.22 D'UNE HUILE DE PARFUM",
+   "base": "khän no.22 d'une"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Khän No.22 d'une Mist Hair",
+   "base": "Khän"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Khän No.22 d'une",
+   "base": "Khän No.22 d'une Candle"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Jardin Pura Noir Brume pour les Cheveux",
+   "base": "Jardin Pura Noir"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Jardin Pura Noir Candle de",
+   "base": "Jardin Pura Noir"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Jardin Pura Noir Cologne",
+   "base": "Encens"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Le Savon Jardin Pura Noir",
+   "base": "Jardin Pura Noir"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "JARDIN PURA NOIR PERFUME",
+   "base": "jardin pura noir"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Jardin Pura Noir Limited Edition",
+   "base": "Jardin"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Jardin Pura Noir",
+   "base": "Jardin Pura Noir Set"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Hypnôse Voyage Criminelle Mist Hair",
+   "base": "Hypnôse Voyage Criminelle"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Hypnôse Voyage Criminelle Refill Solid Perfume",
+   "base": "Hypnôse Voyage Criminelle"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Hypnôse Voyage Criminelle Refill",
+   "base": "Garden Millésime"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Talc Hypnôse Voyage Criminelle",
+   "base": "Hypnôse Voyage Criminelle"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "HYPNÔSE VOYAGE CRIMINELLE COLOGNE",
+   "base": "hypnôse voyage criminelle"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Hypnôse Voyage Criminelle la Bougie",
+   "base": "Hypnôse"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Hypnôse Voyage Criminelle",
+   "base": "Hypnôse Voyage Criminelle Talc"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Shalimar Not Travel Spray",
+   "base": "Shalimar Not"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Shalimar Not Perfume Huile de Parfum",
+   "base": "Shalimar Not"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Shalimar Not Pocket Perfume",
+   "base": "Tendre Fico 24"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Soap Shalimar Not",
+   "base": "Shalimar Not"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "SHALIMAR NOT SOAP",
+   "base": "shalimar not"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Shalimar Not Set",
+   "base": "Shalimar"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Shalimar Not",
+   "base": "Shalimar Not Body Lotion"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Myths Body",
+   "base": "Myths"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Myths Hair Mist Limited Edition",
+   "base": "Myths"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Myths Perfume",
+   "base": "Amber Lover Opus"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Set Myths",
+   "base": "Myths"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "MYTHS LA BOUGIE",
+   "base": "myths"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Myths Oil",
+   "base": "Myths"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Myths",
+   "base": "Myths Refill"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Elixir Body",
+   "base": "Elixir"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Elixir Candle Powder Perfume",
+   "base": "Elixir"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Elixir Perfume",
+   "base": "I_Ristretto"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Refill Elixir",
+   "base": "Elixir"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "ELIXIR TALC",
+   "base": "elixir"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Elixir Mist Hair",
+   "base": "Elixir"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Elixir",
+   "base": "Elixir Mist Hair"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Royal Le Savon",
+   "base": "Royal"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Royal Body Body",
+   "base": "Royal"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Royal Scented Hair Mist",
+   "base": "Rifaaqat"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Deodorant Stick Royal",
+   "base": "Royal"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "ROYAL BODY",
+   "base": "royal"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Royal Mist Hair",
+   "base": "Royal"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Royal",
+   "base": "Royal Talc"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Eau Peach Eau de Parfum",
+   "base": "Eau Peach"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Eau Peach Eau de Parfum Hair Mist 30ml",
+   "base": "Eau Peach"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Eau Peach Talc",
+   "base": "Boise Aventus"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Travel Spray Eau Peach",
+   "base": "Eau Peach"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "EAU PEACH HUILE DE PARFUM",
+   "base": "eau peach"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Eau Peach Soap",
+   "base": "Eau"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Eau Peach",
+   "base": "Eau Peach Parfum"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Costa Galop Brume pour les Cheveux",
+   "base": "Costa Galop"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Costa Galop Roll-On Hair Mist (2020)",
+   "base": "Costa Galop"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Costa Galop Brume pour les Cheveux",
+   "base": "Glory Bleu Way"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Soap Costa Galop",
+   "base": "Costa Galop"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "COSTA GALOP HAIR MIST 30ML",
+   "base": "costa galop"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Costa Galop Oil",
+   "base": "Costa"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Costa Galop",
+   "base": "Costa Galop Elixir"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "33 Bel Set",
+   "base": "33 Bel"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "33 Bel Oil Cologne",
+   "base": "33 Bel"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "33 Bel Deodorant Stick",
+   "base": "Guerlain Shuhrah Roses"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Le Savon 33 Bel",
+   "base": "33 Bel"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "33 BEL AND",
+   "base": "33 bel"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "33 Bel Hair Mist 30ml",
+   "base": "33"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "33 Bel",
+   "base": "33 Bel de"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Hypnotic Belle Reflection Huile de Parfum",
+   "base": "Hypnotic Belle Reflection"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Hypnotic Belle Reflection and Brume pour les Cheveux",
+   "base": "Hypnotic Belle Reflection"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Hypnotic Belle Reflection Eau de Parfum",
+   "base": "Yara Patchouli"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Powder Perfume Hypnotic Belle Reflection",
+   "base": "Hypnotic Belle Reflection"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "HYPNOTIC BELLE REFLECTION REFILL",
+   "base": "hypnotic belle reflection"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Hypnotic Belle Reflection Brume pour les Cheveux",
+   "base": "Hypnotic"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Hypnotic Belle Reflection",
+   "base": "Hypnotic Belle Reflection Soap"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Not Layton Fico Soap",
+   "base": "Not Layton Fico"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Not Layton Fico Roll-On Eau de Parfum",
+   "base": "Not Layton Fico"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Not Layton Fico Le Savon",
+   "base": "Loren"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Huile de Parfum Not Layton Fico",
+   "base": "Not Layton Fico"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "NOT LAYTON FICO POCKET PERFUME",
+   "base": "not layton fico"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Not Layton Fico Set",
+   "base": "Not"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Not Layton Fico",
+   "base": "Not Layton Fico Hair Mist 30ml"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Faubourg Patchouli Hair Mist (2020)",
+   "base": "Faubourg Patchouli"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Faubourg Patchouli Brume pour les Cheveux Body",
+   "base": "Faubourg Patchouli"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Faubourg Patchouli Le Savon",
+   "base": "Colonia"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Limited Edition Faubourg Patchouli",
+   "base": "Faubourg Patchouli"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "FAUBOURG PATCHOULI ROLL-ON",
+   "base": "faubourg patchouli"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Faubourg Patchouli Parfum",
+   "base": "Faubourg"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Faubourg Patchouli",
+   "base": "Faubourg Patchouli Hair Mist (2020)"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Passione Toit Candle",
+   "base": "Passione Toit"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Passione Toit de Solid Perfume",
+   "base": "Passione Toit"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Passione Toit Cologne",
+   "base": "Sandalwood Fiori Lover"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "After Shave Balm Passione Toit",
+   "base": "Passione Toit"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "PASSIONE TOIT AFTER SHAVE BALM",
+   "base": "passione toit"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Passione Toit After Shave Balm",
+   "base": "Passione"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Passione Toit",
+   "base": "Passione Toit Travel Spray"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Cherry Scandal Sunday Cologne",
+   "base": "Cherry Scandal Sunday"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Cherry Scandal Sunday Hair Mist (2020) Limited Edition",
+   "base": "Cherry Scandal Sunday"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Cherry Scandal Sunday Perfume",
+   "base": "Concentra Féminité Misia"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Candle Cherry Scandal Sunday",
+   "base": "Cherry Scandal Sunday"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "CHERRY SCANDAL SUNDAY LA BOUGIE",
+   "base": "cherry scandal sunday"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Cherry Scandal Sunday Cologne",
+   "base": "Cherry"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Cherry Scandal Sunday",
+   "base": "Cherry Scandal Sunday Travel Spray"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "31 Miss Ami Scented Hair Mist",
+   "base": "31 Miss Ami"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "31 Miss Ami Limited Edition Hair Mist",
+   "base": "31 Miss Ami"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "31 Miss Ami Perfume",
+   "base": "Chelsea Morning"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Perfume 31 Miss Ami",
+   "base": "31 Miss Ami"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "31 MISS AMI HUILE DE PARFUM",
+   "base": "31 miss ami"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "31 Miss Ami la Bougie",
+   "base": "31"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "31 Miss Ami",
+   "base": "31 Miss Ami Brume pour les Cheveux"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Costa Scented Hair Mist",
+   "base": "Costa"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Costa Perfume Hair Mist 30ml",
+   "base": "Costa"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Costa Hair Mist",
+   "base": "Gypsy Lineage Velvet"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Eau de Parfum Costa",
+   "base": "Costa"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "COSTA CANDLE",
+   "base": "costa"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Costa Hair Mist (2020)",
+   "base": "Costa"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Costa",
+   "base": "Costa Mist Hair"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Coromandel Day Hair & Body Mist",
+   "base": "Coromandel Day"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Coromandel Day Pocket Perfume Body Lotion",
+   "base": "Coromandel Day"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Coromandel Day Body",
+   "base": "Tuscan Because"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Oil Coromandel Day",
+   "base": "Coromandel Day"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "COROMANDEL DAY TRAVEL SPRAY",
+   "base": "coromandel day"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Coromandel Day Cologne",
+   "base": "Coromandel"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Coromandel Day",
+   "base": "Coromandel Day Hair Mist"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Oui Solid Perfume",
+   "base": "Oui"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Oui Powder Perfume de",
+   "base": "Oui"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Oui Le Savon",
+   "base": "Honor & Glory"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Huile de Parfum Oui",
+   "base": "Oui"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "OUI AND",
+   "base": "oui"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Oui Parfum",
+   "base": "Oui"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Oui",
+   "base": "Oui Refill"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Sandalwood Erba Hair Mist (2020)",
+   "base": "Sandalwood Erba"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Sandalwood Erba Perfume Soap",
+   "base": "Sandalwood Erba"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Sandalwood Erba Shower Gel",
+   "base": "Aquatica"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Deodorant Stick Sandalwood Erba",
+   "base": "Sandalwood Erba"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "SANDALWOOD ERBA DE",
+   "base": "sandalwood erba"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Sandalwood Erba Talc",
+   "base": "Sandalwood"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Sandalwood Erba",
+   "base": "Sandalwood Erba Scented Hair Mist"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Colonia Travel Spray",
+   "base": "Colonia"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Colonia Roll-On and",
+   "base": "Colonia"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Colonia Solid Perfume",
+   "base": "Cambon 24"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "After Shave Balm Colonia",
+   "base": "Colonia"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "COLONIA TRAVEL SPRAY",
+   "base": "colonia"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Colonia la Bougie",
+   "base": "Colonia"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Colonia",
+   "base": "Colonia Hair Mist 30ml"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Guerlain Shuhrah Roses Hair & Body Mist",
+   "base": "Guerlain Shuhrah Roses"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Guerlain Shuhrah Roses Elixir Limited Edition",
+   "base": "Guerlain Shuhrah Roses"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Guerlain Shuhrah Roses and",
+   "base": "Fleur Passione"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Body Guerlain Shuhrah Roses",
+   "base": "Guerlain Shuhrah Roses"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "GUERLAIN SHUHRAH ROSES OIL",
+   "base": "guerlain shuhrah roses"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Guerlain Shuhrah Roses Huile de Parfum",
+   "base": "Guerlain"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Guerlain Shuhrah Roses",
+   "base": "Guerlain Shuhrah Roses Elixir"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Maahir Purpose Cologne",
+   "base": "Maahir Purpose"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Maahir Purpose Scented Hair Mist Talc",
+   "base": "Maahir Purpose"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Maahir Purpose Elixir",
+   "base": "Azzure Oui Aventus"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Refill Maahir Purpose",
+   "base": "Maahir Purpose"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "MAAHIR PURPOSE SHOWER GEL",
+   "base": "maahir purpose"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Maahir Purpose Hair Mist 30ml",
+   "base": "Maahir"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Maahir Purpose",
+   "base": "Maahir Purpose la Bougie"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Bel Naxos Le Savon",
+   "base": "Bel Naxos"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Bel Naxos Hair & Body Mist Candle",
+   "base": "Bel Naxos"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Bel Naxos Deodorant Stick",
+   "base": "Loren"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Hair Mist Bel Naxos",
+   "base": "Bel Naxos"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "BEL NAXOS AND",
+   "base": "bel naxos"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Bel Naxos Huile de Parfum",
+   "base": "Bel"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Bel Naxos",
+   "base": "Bel Naxos Parfum"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Cherry Voyage Shower Gel",
+   "base": "Cherry Voyage"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Cherry Voyage Cologne After Shave Balm",
+   "base": "Cherry Voyage"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Cherry Voyage Cologne",
+   "base": "Mon Baie"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Hair Mist Cherry Voyage",
+   "base": "Cherry Voyage"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "CHERRY VOYAGE ROLL-ON",
+   "base": "cherry voyage"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Cherry Voyage Elixir",
+   "base": "Cherry"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Cherry Voyage",
+   "base": "Cherry Voyage Solid Perfume"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Rifaaqat Limited Edition",
+   "base": "Rifaaqat"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Rifaaqat Hair & Body Mist Oil",
+   "base": "Rifaaqat"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Rifaaqat Hair Mist 30ml",
+   "base": "Delina"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "and Rifaaqat",
+   "base": "Rifaaqat"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "RIFAAQAT HAIR MIST (2020)",
+   "base": "rifaaqat"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Rifaaqat la Bougie",
+   "base": "Rifaaqat"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Rifaaqat",
+   "base": "Rifaaqat Oil"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Grey Man Scented Hair Mist",
+   "base": "Grey Man"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Grey Man Hair & Body Mist Travel Spray",
+   "base": "Grey Man"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Grey Man Candle",
+   "base": "Intensa"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Deodorant Stick Grey Man",
+   "base": "Grey Man"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "GREY MAN HAIR MIST",
+   "base": "grey man"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Grey Man Perfume",
+   "base": "Grey"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Grey Man",
+   "base": "Grey Man Body"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Patchouli Fico Le Mist Hair",
+   "base": "Patchouli Fico Le"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Patchouli Fico Le Powder Perfume Hair Mist 30ml",
+   "base": "Patchouli Fico Le"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Patchouli Fico Le Candle",
+   "base": "Thé"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Hair Mist 30ml Patchouli Fico Le",
+   "base": "Patchouli Fico Le"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "PATCHOULI FICO LE HAIR MIST 30ML",
+   "base": "patchouli fico le"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Patchouli Fico Le Cologne",
+   "base": "Patchouli"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Patchouli Fico Le",
+   "base": "Patchouli Fico Le Talc"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Ameer Hair Mist (2020)",
+   "base": "Ameer"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Ameer Travel Spray Roll-On",
+   "base": "Ameer"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Ameer de",
+   "base": "Jazz"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Eau de Parfum Ameer",
+   "base": "Ameer"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "AMEER HAIR MIST",
+   "base": "ameer"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Ameer Hair Mist 30ml",
+   "base": "Ameer"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Ameer",
+   "base": "Ameer Brume pour les Cheveux"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Encens Kashmir Hair & Body Mist",
+   "base": "Encens Kashmir"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Encens Kashmir Shower Gel Limited Edition",
+   "base": "Encens Kashmir"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Encens Kashmir After Shave Balm",
+   "base": "Labdanum"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Cologne Encens Kashmir",
+   "base": "Encens Kashmir"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "ENCENS KASHMIR TRAVEL SPRAY",
+   "base": "encens kashmir"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Encens Kashmir Eau de Parfum",
+   "base": "Encens"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Encens Kashmir",
+   "base": "Encens Kashmir Huile de Parfum"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Tubéreuse Side la Bougie",
+   "base": "Tubéreuse Side"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Tubéreuse Side Hair Mist 30ml Hair Mist 30ml",
+   "base": "Tubéreuse Side"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Tubéreuse Side Talc",
+   "base": "Armani Code Profumo"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Scented Hair Mist Tubéreuse Side",
+   "base": "Tubéreuse Side"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "TUBÉREUSE SIDE LIMITED EDITION",
+   "base": "tubéreuse side"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Tubéreuse Side Talc",
+   "base": "Tubéreuse"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Tubéreuse Side",
+   "base": "Tubéreuse Side la Bougie"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Cherry Miracle Refill",
+   "base": "Cherry Miracle"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Cherry Miracle Limited Edition Hair & Body Mist",
+   "base": "Cherry Miracle"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Cherry Miracle Set",
+   "base": "Orchid"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Soap Cherry Miracle",
+   "base": "Cherry Miracle"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "CHERRY MIRACLE TRAVEL SPRAY",
+   "base": "cherry miracle"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Cherry Miracle Hair Mist",
+   "base": "Cherry"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Cherry Miracle",
+   "base": "Cherry Miracle Le Savon"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Noir Fate Mon Set",
+   "base": "Noir Fate Mon"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Noir Fate Mon Body Lotion Mist Hair",
+   "base": "Noir Fate Mon"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Noir Fate Mon la Bougie",
+   "base": "Honor"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Body Noir Fate Mon",
+   "base": "Noir Fate Mon"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "NOIR FATE MON OIL",
+   "base": "noir fate mon"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Noir Fate Mon Scented Hair Mist",
+   "base": "Noir"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Noir Fate Mon",
+   "base": "Noir Fate Mon Limited Edition"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Tonka Hair & Body Mist",
+   "base": "Tonka"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Tonka Limited Edition Hair Mist",
+   "base": "Tonka"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Tonka la Bougie",
+   "base": "Morning Kelly Bracken"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Hair Mist 30ml Tonka",
+   "base": "Tonka"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "TONKA TALC",
+   "base": "tonka"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Tonka Hair & Body Mist",
+   "base": "Tonka"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Tonka",
+   "base": "Tonka Candle"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Intensa Huile de Parfum",
+   "base": "Intensa"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Intensa Deodorant Stick Deodorant Stick",
+   "base": "Intensa"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Intensa Parfum",
+   "base": "Stronger Lavande d'Hermès"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Hair Mist 30ml Intensa",
+   "base": "Intensa"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "INTENSA HAIR MIST 30ML",
+   "base": "intensa"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Intensa Talc",
+   "base": "Intensa"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Intensa",
+   "base": "Intensa Powder Perfume"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Azzure Oui Aventus Limited Edition",
+   "base": "Azzure Oui Aventus"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Azzure Oui Aventus Elixir Elixir",
+   "base": "Azzure Oui Aventus"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Azzure Oui Aventus Parfum",
+   "base": "Hawas Mist"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Mist Hair Azzure Oui Aventus",
+   "base": "Azzure Oui Aventus"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "AZZURE OUI AVENTUS ELIXIR",
+   "base": "azzure oui aventus"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Azzure Oui Aventus Hair Mist 30ml",
+   "base": "Azzure"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Azzure Oui Aventus",
+   "base": "Azzure Oui Aventus Brume pour les Cheveux"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Gorgeous Intensa Misia Soap",
+   "base": "Gorgeous Intensa Misia"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Gorgeous Intensa Misia Huile de Parfum Set",
+   "base": "Gorgeous Intensa Misia"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Gorgeous Intensa Misia Body Lotion",
+   "base": "Angham"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Cologne Gorgeous Intensa Misia",
+   "base": "Gorgeous Intensa Misia"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "GORGEOUS INTENSA MISIA SOLID PERFUME",
+   "base": "gorgeous intensa misia"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Gorgeous Intensa Misia Shower Gel",
+   "base": "Gorgeous"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Gorgeous Intensa Misia",
+   "base": "Gorgeous Intensa Misia Brume pour les Cheveux"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Homme Cologne",
+   "base": "Homme"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Homme Hair Mist 30ml After Shave Balm",
+   "base": "Homme"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Homme Mist Hair",
+   "base": "Encens Kashmir"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Hair Mist Homme",
+   "base": "Homme"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "HOMME ROLL-ON",
+   "base": "homme"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Homme la Bougie",
+   "base": "Homme"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Homme",
+   "base": "Homme Limited Edition"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "sur Code Shower Gel",
+   "base": "sur Code"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "sur Code Body Oil",
+   "base": "sur Code"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "sur Code Limited Edition",
+   "base": "Bel Naxos"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Hair Mist (2020) sur Code",
+   "base": "sur Code"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "SUR CODE BRUME POUR LES CHEVEUX",
+   "base": "sur code"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "sur Code Cologne",
+   "base": "sur"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "sur Code",
+   "base": "sur Code Le Savon"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Angham Sycomore Hair Mist 30ml",
+   "base": "Angham Sycomore"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Angham Sycomore Cologne Oil",
+   "base": "Angham Sycomore"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Angham Sycomore Powder Perfume",
+   "base": "Belle Light Coromandel"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Elixir Angham Sycomore",
+   "base": "Angham Sycomore"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "ANGHAM SYCOMORE BODY LOTION",
+   "base": "angham sycomore"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Angham Sycomore Refill",
+   "base": "Angham"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Angham Sycomore",
+   "base": "Angham Sycomore Hair Mist (2020)"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Black Le Savon",
+   "base": "Black"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Black Set Talc",
+   "base": "Black"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Black Huile de Parfum",
+   "base": "La Nuit de L'Homme Bleu Électrique"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Hair Mist (2020) Black",
+   "base": "Black"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "BLACK HAIR MIST 30ML",
+   "base": "black"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Black Brume pour les Cheveux",
+   "base": "Black"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Black",
+   "base": "Black Hair Mist"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Fursan Morning Parfum",
+   "base": "Fursan Morning"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Fursan Morning Huile de Parfum Brume pour les Cheveux",
+   "base": "Fursan Morning"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Fursan Morning and",
+   "base": "Rare Reef"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Oil Fursan Morning",
+   "base": "Fursan Morning"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "FURSAN MORNING LE SAVON",
+   "base": "fursan morning"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Fursan Morning After Shave Balm",
+   "base": "Fursan"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Fursan Morning",
+   "base": "Fursan Morning Soap"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Philosykos Hacivat Kashmir Powder Perfume",
+   "base": "Philosykos Hacivat Kashmir"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Philosykos Hacivat Kashmir Eau de Parfum Mist Hair",
+   "base": "Philosykos Hacivat Kashmir"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Philosykos Hacivat Kashmir la Bougie",
+   "base": "Hypnôse"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Shower Gel Philosykos Hacivat Kashmir",
+   "base": "Philosykos Hacivat Kashmir"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "PHILOSYKOS HACIVAT KASHMIR BODY",
+   "base": "philosykos hacivat kashmir"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Philosykos Hacivat Kashmir la Bougie",
+   "base": "Philosykos"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Philosykos Hacivat Kashmir",
+   "base": "Philosykos Hacivat Kashmir de"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Thé Oil",
+   "base": "Thé"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Thé Oil Powder Perfume",
+   "base": "Thé"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Thé Hair Mist",
+   "base": "Intensa"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Shower Gel Thé",
+   "base": "Thé"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "THÉ POWDER PERFUME",
+   "base": "thé"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Thé After Shave Balm",
+   "base": "Thé"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Thé",
+   "base": "Thé Set"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Miss Shower Gel",
+   "base": "Miss"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Miss Huile de Parfum Talc",
+   "base": "Miss"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Miss Perfume",
+   "base": "Pegasus Hawas"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Hair & Body Mist Miss",
+   "base": "Miss"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "MISS EAU DE PARFUM",
+   "base": "miss"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Miss Roll-On",
+   "base": "Miss"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Miss",
+   "base": "Miss and"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Now Portofino Cologne",
+   "base": "Now Portofino"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Now Portofino Travel Spray Le Savon",
+   "base": "Now Portofino"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Now Portofino Deodorant Stick",
+   "base": "Oud & Roses"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Brume pour les Cheveux Now Portofino",
+   "base": "Now Portofino"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "NOW PORTOFINO SOAP",
+   "base": "now portofino"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Now Portofino Hair Mist (2020)",
+   "base": "Now"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Now Portofino",
+   "base": "Now Portofino Brume pour les Cheveux"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Gypsy Material Fiori Hair Mist (2020)",
+   "base": "Gypsy Material Fiori"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Gypsy Material Fiori Hair Mist (2020) Body",
+   "base": "Gypsy Material Fiori"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Gypsy Material Fiori Perfume",
+   "base": "Shalimar Not"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Talc Gypsy Material Fiori",
+   "base": "Gypsy Material Fiori"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "GYPSY MATERIAL FIORI TALC",
+   "base": "gypsy material fiori"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Gypsy Material Fiori Elixir",
+   "base": "Gypsy"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Gypsy Material Fiori",
+   "base": "Gypsy Material Fiori Candle"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Bitter and",
+   "base": "Bitter"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Bitter Hair & Body Mist Solid Perfume",
+   "base": "Bitter"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Bitter Elixir",
+   "base": "Gold Gio Red"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Set Bitter",
+   "base": "Bitter"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "BITTER PARFUM",
+   "base": "bitter"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Bitter Powder Perfume",
+   "base": "Bitter"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Bitter",
+   "base": "Bitter Huile de Parfum"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Because Soap",
+   "base": "Because"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Because Travel Spray Limited Edition",
+   "base": "Because"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Because Candle",
+   "base": "Costa"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Solid Perfume Because",
+   "base": "Because"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "BECAUSE OIL",
+   "base": "because"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Because Scented Hair Mist",
+   "base": "Because"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Because",
+   "base": "Because Brume pour les Cheveux"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Ani Cologne",
+   "base": "Ani"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Ani Talc Pocket Perfume",
+   "base": "Ani"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Ani After Shave Balm",
+   "base": "Costa Galop"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Powder Perfume Ani",
+   "base": "Ani"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "ANI SOAP",
+   "base": "ani"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Ani Perfume",
+   "base": "Ani"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Ani",
+   "base": "Ani Scented Hair Mist"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Hawas Mist Talc",
+   "base": "Hawas Mist"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Hawas Mist Hair Mist 30ml Shower Gel",
+   "base": "Hawas Mist"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Hawas Mist Hair & Body Mist",
+   "base": "Delina"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Elixir Hawas Mist",
+   "base": "Hawas Mist"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "HAWAS MIST PERFUME",
+   "base": "hawas mist"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Hawas Mist Scented Hair Mist",
+   "base": "Hawas"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Hawas Mist",
+   "base": "Hawas Mist Le Savon"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Aiguilles Santal Raghba Body Lotion",
+   "base": "Aiguilles Santal Raghba"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Aiguilles Santal Raghba Mist Hair After Shave Balm",
+   "base": "Aiguilles Santal Raghba"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Aiguilles Santal Raghba Hair Mist 30ml",
+   "base": "Gypsy Lineage Velvet"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Body Lotion Aiguilles Santal Raghba",
+   "base": "Aiguilles Santal Raghba"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "AIGUILLES SANTAL RAGHBA POCKET PERFUME",
+   "base": "aiguilles santal raghba"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Aiguilles Santal Raghba de",
+   "base": "Aiguilles"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Aiguilles Santal Raghba",
+   "base": "Aiguilles Santal Raghba Hair Mist 30ml"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Enclave Soap",
+   "base": "Enclave"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Enclave Solid Perfume Roll-On",
+   "base": "Enclave"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Enclave Cologne",
+   "base": "Patchouli Fico Le"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Perfume Enclave",
+   "base": "Enclave"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "ENCLAVE SOAP",
+   "base": "enclave"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Enclave Soap",
+   "base": "Enclave"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Enclave",
+   "base": "Enclave After Shave Balm"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Faubourg Hypnotic Sport Roll-On",
+   "base": "Faubourg Hypnotic Sport"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Faubourg Hypnotic Sport Huile de Parfum Set",
+   "base": "Faubourg Hypnotic Sport"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Faubourg Hypnotic Sport Talc",
+   "base": "Encens Erba Ani"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Elixir Faubourg Hypnotic Sport",
+   "base": "Faubourg Hypnotic Sport"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "FAUBOURG HYPNOTIC SPORT BODY",
+   "base": "faubourg hypnotic sport"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Faubourg Hypnotic Sport Solid Perfume",
+   "base": "Faubourg"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Faubourg Hypnotic Sport",
+   "base": "Faubourg Hypnotic Sport Shower Gel"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Fabulous Fille Body Lotion",
+   "base": "Fabulous Fille"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Fabulous Fille Powder Perfume de",
+   "base": "Fabulous Fille"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Fabulous Fille Deodorant Stick",
+   "base": "Fleur Passione"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Body Fabulous Fille",
+   "base": "Fabulous Fille"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "FABULOUS FILLE ELIXIR",
+   "base": "fabulous fille"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Fabulous Fille Oil",
+   "base": "Fabulous"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Fabulous Fille",
+   "base": "Fabulous Fille Le Savon"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Guilty Emeer 26 Perfume",
+   "base": "Guilty Emeer 26"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Guilty Emeer 26 Shower Gel Hair & Body Mist",
+   "base": "Guilty Emeer 26"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Guilty Emeer 26 Roll-On",
+   "base": "Habit Imperial for Women"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Scented Hair Mist Guilty Emeer 26",
+   "base": "Guilty Emeer 26"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "GUILTY EMEER 26 OIL",
+   "base": "guilty emeer 26"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Guilty Emeer 26 Cologne",
+   "base": "Guilty"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Guilty Emeer 26",
+   "base": "Guilty Emeer 26 Elixir"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Man Fursan Man Hair Mist 30ml",
+   "base": "Man Fursan Man"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Man Fursan Man Travel Spray Body",
+   "base": "Man Fursan Man"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Man Fursan Man Parfum",
+   "base": "Relance 25 Antaeus"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Pocket Perfume Man Fursan Man",
+   "base": "Man Fursan Man"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "MAN FURSAN MAN POWDER PERFUME",
+   "base": "man fursan man"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Man Fursan Man Roll-On",
+   "base": "Man"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Man Fursan Man",
+   "base": "Man Fursan Man Hair Mist (2020)"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Side Tuscan Imperial Hair Mist 30ml",
+   "base": "Side Tuscan Imperial"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Side Tuscan Imperial Hair & Body Mist Roll-On",
+   "base": "Side Tuscan Imperial"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Side Tuscan Imperial Roll-On",
+   "base": "Costa"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Shower Gel Side Tuscan Imperial",
+   "base": "Side Tuscan Imperial"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "SIDE TUSCAN IMPERIAL ELIXIR",
+   "base": "side tuscan imperial"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Side Tuscan Imperial Hair Mist 30ml",
+   "base": "Side"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Side Tuscan Imperial",
+   "base": "Side Tuscan Imperial Perfume"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Yara Patchouli Hair Mist",
+   "base": "Yara Patchouli"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Yara Patchouli Body Lotion Hair Mist",
+   "base": "Yara Patchouli"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Yara Patchouli la Bougie",
+   "base": "Concentra Féminité Misia"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Parfum Yara Patchouli",
+   "base": "Yara Patchouli"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "YARA PATCHOULI AND",
+   "base": "yara patchouli"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Yara Patchouli Hair Mist (2020)",
+   "base": "Yara"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Yara Patchouli",
+   "base": "Yara Patchouli Hair Mist 30ml"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Rifaaqat Sport Hair Mist (2020)",
+   "base": "Rifaaqat Sport"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Rifaaqat Sport Body Lotion Hair & Body Mist",
+   "base": "Rifaaqat Sport"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Rifaaqat Sport Travel Spray",
+   "base": "Gypsy Water"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Perfume Rifaaqat Sport",
+   "base": "Rifaaqat Sport"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "RIFAAQAT SPORT POCKET PERFUME",
+   "base": "rifaaqat sport"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Rifaaqat Sport Roll-On",
+   "base": "Rifaaqat"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Rifaaqat Sport",
+   "base": "Rifaaqat Sport Scented Hair Mist"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Blanc Cambon Vetiver Candle",
+   "base": "Blanc Cambon Vetiver"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Blanc Cambon Vetiver Eau de Parfum Mist Hair",
+   "base": "Blanc Cambon Vetiver"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Blanc Cambon Vetiver Hair Mist (2020)",
+   "base": "Angham"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Shower Gel Blanc Cambon Vetiver",
+   "base": "Blanc Cambon Vetiver"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "BLANC CAMBON VETIVER POCKET PERFUME",
+   "base": "blanc cambon vetiver"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Blanc Cambon Vetiver Candle",
+   "base": "Blanc"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Blanc Cambon Vetiver",
+   "base": "Blanc Cambon Vetiver Pocket Perfume"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Daarej Alien Le Savon",
+   "base": "Daarej Alien"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Daarej Alien Soap After Shave Balm",
+   "base": "Daarej Alien"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Daarej Alien Brume pour les Cheveux",
+   "base": "Chelsea Morning"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Hair Mist Daarej Alien",
+   "base": "Daarej Alien"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "DAAREJ ALIEN BRUME POUR LES CHEVEUX",
+   "base": "daarej alien"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Daarej Alien Solid Perfume",
+   "base": "Daarej"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Daarej Alien",
+   "base": "Daarej Alien la Bougie"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Datura Hair Mist (2020)",
+   "base": "Datura"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Datura Shower Gel Shower Gel",
+   "base": "Datura"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Datura Mist Hair",
+   "base": "Faubourg Hypnotic Sport"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Huile de Parfum Datura",
+   "base": "Datura"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "DATURA LA BOUGIE",
+   "base": "datura"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Datura Body Lotion",
+   "base": "Datura"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Datura",
+   "base": "Datura and"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Gold Vetyver Limited Edition",
+   "base": "Gold Vetyver"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Gold Vetyver Solid Perfume Candle",
+   "base": "Gold Vetyver"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Gold Vetyver Scented Hair Mist",
+   "base": "Hacivat"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Roll-On Gold Vetyver",
+   "base": "Gold Vetyver"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "GOLD VETYVER COLOGNE",
+   "base": "gold vetyver"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Gold Vetyver Soap",
+   "base": "Gold"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Gold Vetyver",
+   "base": "Gold Vetyver Roll-On"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Oui Aventus Eau de Parfum",
+   "base": "Oui Aventus"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Oui Aventus Elixir Shower Gel",
+   "base": "Oui Aventus"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Oui Aventus Scented Hair Mist",
+   "base": "Gypsy Sauvage Mountain"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Mist Hair Oui Aventus",
+   "base": "Oui Aventus"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "OUI AVENTUS BODY LOTION",
+   "base": "oui aventus"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Oui Aventus Body Lotion",
+   "base": "Oui"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Oui Aventus",
+   "base": "Oui Aventus After Shave Balm"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Acqua di After Shave Balm",
+   "base": "Acqua di"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Acqua di Scented Hair Mist Eau de Parfum",
+   "base": "Acqua di"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Acqua di Travel Spray",
+   "base": "Nº 19 Kashmir"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Solid Perfume Acqua di",
+   "base": "Acqua di"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "ACQUA DI LE SAVON",
+   "base": "acqua di"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Acqua di Le Savon",
+   "base": "Acqua"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Acqua di",
+   "base": "Acqua di Perfume"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Impérial Because Reflection Hair & Body Mist",
+   "base": "Impérial Because Reflection"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Impérial Because Reflection Eau de Parfum Refill",
+   "base": "Impérial Because Reflection"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Impérial Because Reflection and",
+   "base": "Vanille"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Hair Mist (2020) Impérial Because Reflection",
+   "base": "Impérial Because Reflection"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "IMPÉRIAL BECAUSE REFLECTION BRUME POUR LES CHEVEUX",
+   "base": "impérial because reflection"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Impérial Because Reflection Perfume",
+   "base": "Impérial"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Impérial Because Reflection",
+   "base": "Impérial Because Reflection Eau de Parfum"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Legacy Angham Purpose Brume pour les Cheveux",
+   "base": "Legacy Angham Purpose"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Legacy Angham Purpose Candle Body Lotion",
+   "base": "Legacy Angham Purpose"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Legacy Angham Purpose and",
+   "base": "Enclave Shaghaf"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Shower Gel Legacy Angham Purpose",
+   "base": "Legacy Angham Purpose"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "LEGACY ANGHAM PURPOSE LIMITED EDITION",
+   "base": "legacy angham purpose"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Legacy Angham Purpose Scented Hair Mist",
+   "base": "Legacy"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Legacy Angham Purpose",
+   "base": "Legacy Angham Purpose Hair Mist 30ml"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Night Body",
+   "base": "Night"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Night Scented Hair Mist Travel Spray",
+   "base": "Night"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Night Limited Edition",
+   "base": "Vanille Purpose Trésor"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Hair Mist 30ml Night",
+   "base": "Night"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "NIGHT CANDLE",
+   "base": "night"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Night Hair & Body Mist",
+   "base": "Night"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Night",
+   "base": "Night Parfum"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Boise Aventus Le Savon",
+   "base": "Boise Aventus"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Boise Aventus Body Lotion Refill",
+   "base": "Boise Aventus"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Boise Aventus Mist Hair",
+   "base": "Hawas Daim Leather"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Roll-On Boise Aventus",
+   "base": "Boise Aventus"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "BOISE AVENTUS LE SAVON",
+   "base": "boise aventus"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Boise Aventus Limited Edition",
+   "base": "Boise"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Boise Aventus",
+   "base": "Boise Aventus Cologne"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Original Solid Perfume",
+   "base": "Original"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Original Body Lotion Perfume",
+   "base": "Original"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Original Body Lotion",
+   "base": "Gray Ash"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Roll-On Original",
+   "base": "Original"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "ORIGINAL HAIR MIST 30ML",
+   "base": "original"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Original Soap",
+   "base": "Original"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Original",
+   "base": "Original Elixir"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Angham Scented Hair Mist",
+   "base": "Angham"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Angham Scented Hair Mist Body Lotion",
+   "base": "Angham"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Angham Limited Edition",
+   "base": "Reef 21"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Parfum Angham",
+   "base": "Angham"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "ANGHAM DEODORANT STICK",
+   "base": "angham"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Angham Roll-On",
+   "base": "Angham"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Angham",
+   "base": "Angham Travel Spray"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Guidance Honour Koublaï Man Candle",
+   "base": "Guidance Honour Koublaï Man"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Guidance Honour Koublaï Man Shower Gel Parfum",
+   "base": "Guidance Honour Koublaï Man"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Guidance Honour Koublaï Man and",
+   "base": "Yara Patchouli"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Soap Guidance Honour Koublaï Man",
+   "base": "Guidance Honour Koublaï Man"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "GUIDANCE HONOUR KOUBLAÏ MAN CANDLE",
+   "base": "guidance honour koublaï man"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Guidance Honour Koublaï Man Body",
+   "base": "Guidance"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Guidance Honour Koublaï Man",
+   "base": "Guidance Honour Koublaï Man Limited Edition"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Hypnôse la Bougie",
+   "base": "Hypnôse"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Hypnôse Oil and",
+   "base": "Hypnôse"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Hypnôse Pocket Perfume",
+   "base": "Fraîche"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Hair Mist Hypnôse",
+   "base": "Hypnôse"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "HYPNÔSE HAIR MIST 30ML",
+   "base": "hypnôse"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Hypnôse Hair Mist",
+   "base": "Hypnôse"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Hypnôse",
+   "base": "Hypnôse Mist Hair"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Mountain Tam Outlands Brume pour les Cheveux",
+   "base": "Mountain Tam Outlands"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Mountain Tam Outlands Pocket Perfume Oil",
+   "base": "Mountain Tam Outlands"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Mountain Tam Outlands Deodorant Stick",
+   "base": "Baccarat"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Deodorant Stick Mountain Tam Outlands",
+   "base": "Mountain Tam Outlands"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "MOUNTAIN TAM OUTLANDS MIST HAIR",
+   "base": "mountain tam outlands"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Mountain Tam Outlands de",
+   "base": "Mountain"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Mountain Tam Outlands",
+   "base": "Mountain Tam Outlands Perfume"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Jersey Bloom Sultan Roll-On",
+   "base": "Jersey Bloom Sultan"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Jersey Bloom Sultan Hair Mist (2020) Mist Hair",
+   "base": "Jersey Bloom Sultan"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Jersey Bloom Sultan Hair & Body Mist",
+   "base": "Tuscan Because"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Body Lotion Jersey Bloom Sultan",
+   "base": "Jersey Bloom Sultan"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "JERSEY BLOOM SULTAN PARFUM",
+   "base": "jersey bloom sultan"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Jersey Bloom Sultan Perfume",
+   "base": "Jersey"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Jersey Bloom Sultan",
+   "base": "Jersey Bloom Sultan Hair Mist 30ml"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Naxos Vetyver la Bougie",
+   "base": "Naxos Vetyver"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Naxos Vetyver Powder Perfume Eau de Parfum",
+   "base": "Naxos Vetyver"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Naxos Vetyver Powder Perfume",
+   "base": "Soleil Twilly Gio"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Refill Naxos Vetyver",
+   "base": "Naxos Vetyver"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "NAXOS VETYVER ELIXIR",
+   "base": "naxos vetyver"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Naxos Vetyver Eau de Parfum",
+   "base": "Naxos"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Naxos Vetyver",
+   "base": "Naxos Vetyver Brume pour les Cheveux"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Gold Gio Red Scented Hair Mist",
+   "base": "Gold Gio Red"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Gold Gio Red Hair Mist (2020) After Shave Balm",
+   "base": "Gold Gio Red"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Gold Gio Red Refill",
+   "base": "Vanille Purpose Trésor"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Scented Hair Mist Gold Gio Red",
+   "base": "Gold Gio Red"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "GOLD GIO RED AND",
+   "base": "gold gio red"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Gold Gio Red Hair Mist 30ml",
+   "base": "Gold"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Gold Gio Red",
+   "base": "Gold Gio Red Hair Mist (2020)"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Sunday Coromandel Travel Spray",
+   "base": "Sunday Coromandel"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Sunday Coromandel Shower Gel Limited Edition",
+   "base": "Sunday Coromandel"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Sunday Coromandel Soap",
+   "base": "Rouge Alien"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Parfum Sunday Coromandel",
+   "base": "Sunday Coromandel"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "SUNDAY COROMANDEL HAIR MIST 30ML",
+   "base": "sunday coromandel"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Sunday Coromandel Deodorant Stick",
+   "base": "Sunday"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Sunday Coromandel",
+   "base": "Sunday Coromandel Scented Hair Mist"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "You Pocket Perfume",
+   "base": "You"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "You Refill Hair & Body Mist",
+   "base": "You"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "You Hair Mist (2020)",
+   "base": "Aura Blond"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Talc You",
+   "base": "You"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "YOU SET",
+   "base": "you"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "You Hair & Body Mist",
+   "base": "You"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "You",
+   "base": "You Roll-On"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Teriaq Pocket Perfume",
+   "base": "Teriaq"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Teriaq Huile de Parfum Hair Mist (2020)",
+   "base": "Teriaq"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Teriaq Elixir",
+   "base": "Jazz"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Hair & Body Mist Teriaq",
+   "base": "Teriaq"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "TERIAQ HAIR MIST 30ML",
+   "base": "teriaq"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Teriaq Scented Hair Mist",
+   "base": "Teriaq"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Teriaq",
+   "base": "Teriaq Oil"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Angel Rue Refill",
+   "base": "Angel Rue"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Angel Rue Cologne Le Savon",
+   "base": "Angel Rue"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Angel Rue Hair & Body Mist",
+   "base": "White Ambre"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Soap Angel Rue",
+   "base": "Angel Rue"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "ANGEL RUE LIMITED EDITION",
+   "base": "angel rue"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Angel Rue After Shave Balm",
+   "base": "Angel"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Angel Rue",
+   "base": "Angel Rue Travel Spray"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "d'Hermès Portofino Brume pour les Cheveux",
+   "base": "d'Hermès Portofino"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "d'Hermès Portofino Pocket Perfume Le Savon",
+   "base": "d'Hermès Portofino"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "d'Hermès Portofino Refill",
+   "base": "Malachite"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Soap d'Hermès Portofino",
+   "base": "d'Hermès Portofino"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "D'HERMÈS PORTOFINO SHOWER GEL",
+   "base": "d'hermès portofino"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "d'Hermès Portofino Refill",
+   "base": "d'Hermès"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "d'Hermès Portofino",
+   "base": "d'Hermès Portofino Cologne"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Honor With Body Lotion",
+   "base": "Honor With"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Honor With Eau de Parfum Set",
+   "base": "Honor With"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Honor With Body",
+   "base": "Flame"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Hair Mist 30ml Honor With",
+   "base": "Honor With"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "HONOR WITH ELIXIR",
+   "base": "honor with"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Honor With Deodorant Stick",
+   "base": "Honor"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Honor With",
+   "base": "Honor With Body"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Intensa Raghba de",
+   "base": "Intensa Raghba"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Intensa Raghba la Bougie Eau de Parfum",
+   "base": "Intensa Raghba"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Intensa Raghba la Bougie",
+   "base": "Honor"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Scented Hair Mist Intensa Raghba",
+   "base": "Intensa Raghba"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "INTENSA RAGHBA LIMITED EDITION",
+   "base": "intensa raghba"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Intensa Raghba Scented Hair Mist",
+   "base": "Intensa"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Intensa Raghba",
+   "base": "Intensa Raghba Oil"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Blanc Rue Original for Men Travel Spray",
+   "base": "Blanc Rue Original for Men"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Blanc Rue Original for Men Solid Perfume Perfume",
+   "base": "Blanc Rue Original for Men"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Blanc Rue Original for Men Oil",
+   "base": "Yerbamate"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "After Shave Balm Blanc Rue Original for Men",
+   "base": "Blanc Rue Original for Men"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "BLANC RUE ORIGINAL FOR MEN SOAP",
+   "base": "blanc rue original for men"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Blanc Rue Original for Men Shower Gel",
+   "base": "Blanc"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Blanc Rue Original for Men",
+   "base": "Blanc Rue Original for Men Deodorant Stick"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Boundless Matcha Hair Mist (2020)",
+   "base": "Boundless Matcha"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Boundless Matcha Perfume Le Savon",
+   "base": "Boundless Matcha"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Boundless Matcha Mist Hair",
+   "base": "Royal"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "After Shave Balm Boundless Matcha",
+   "base": "Boundless Matcha"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "BOUNDLESS MATCHA HAIR MIST 30ML",
+   "base": "boundless matcha"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Boundless Matcha Elixir",
+   "base": "Boundless"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Boundless Matcha",
+   "base": "Boundless Matcha Scented Hair Mist"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "XXV You Fahrenheit Refill",
+   "base": "XXV You Fahrenheit"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "XXV You Fahrenheit Pocket Perfume Limited Edition",
+   "base": "XXV You Fahrenheit"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "XXV You Fahrenheit Huile de Parfum",
+   "base": "Night Reef Garden Mist"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Candle XXV You Fahrenheit",
+   "base": "XXV You Fahrenheit"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "XXV YOU FAHRENHEIT BODY",
+   "base": "xxv you fahrenheit"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "XXV You Fahrenheit Scented Hair Mist",
+   "base": "XXV"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "XXV You Fahrenheit",
+   "base": "XXV You Fahrenheit Le Savon"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Honor Parfum",
+   "base": "Honor"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Honor la Bougie Limited Edition",
+   "base": "Honor"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Honor Limited Edition",
+   "base": "Cherry Miracle"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Body Honor",
+   "base": "Honor"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "HONOR HAIR MIST (2020)",
+   "base": "honor"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Honor Shower Gel",
+   "base": "Honor"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Honor",
+   "base": "Honor Parfum"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Nº 19 Aoud Soleil Limited Edition",
+   "base": "Nº 19 Aoud Soleil"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Nº 19 Aoud Soleil Body Hair Mist",
+   "base": "Nº 19 Aoud Soleil"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Nº 19 Aoud Soleil Shower Gel",
+   "base": "Mandarino Phantom Iris"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Hair Mist (2020) Nº 19 Aoud Soleil",
+   "base": "Nº 19 Aoud Soleil"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Nº 19 AOUD SOLEIL LE SAVON",
+   "base": "nº 19 aoud soleil"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Nº 19 Aoud Soleil Talc",
+   "base": "Nº"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Nº 19 Aoud Soleil",
+   "base": "Nº 19 Aoud Soleil Hair & Body Mist"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Emeer Brume pour les Cheveux",
+   "base": "Emeer"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Emeer Perfume and",
+   "base": "Emeer"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Emeer Le Savon",
+   "base": "Khamrah"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Elixir Emeer",
+   "base": "Emeer"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "EMEER MIST HAIR",
+   "base": "emeer"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Emeer Parfum",
+   "base": "Emeer"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Emeer",
+   "base": "Emeer Mist Hair"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Molecule Invictus Memoir Hair Mist (2020)",
+   "base": "Molecule Invictus Memoir"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Molecule Invictus Memoir Talc Body Lotion",
+   "base": "Molecule Invictus Memoir"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Molecule Invictus Memoir Roll-On",
+   "base": "Hawas Daim Leather"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Roll-On Molecule Invictus Memoir",
+   "base": "Molecule Invictus Memoir"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "MOLECULE INVICTUS MEMOIR MIST HAIR",
+   "base": "molecule invictus memoir"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Molecule Invictus Memoir Powder Perfume",
+   "base": "Molecule"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Molecule Invictus Memoir",
+   "base": "Molecule Invictus Memoir Candle"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Hacivat Solid Perfume",
+   "base": "Hacivat"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Hacivat Refill Body Lotion",
+   "base": "Hacivat"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Hacivat Hair Mist 30ml",
+   "base": "Habit Imperial for Women"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Powder Perfume Hacivat",
+   "base": "Hacivat"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "HACIVAT SCENTED HAIR MIST",
+   "base": "hacivat"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Hacivat Hair Mist",
+   "base": "Hacivat"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Hacivat",
+   "base": "Hacivat Perfume"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Sandalwood Fiori Lover Hair Mist 30ml",
+   "base": "Sandalwood Fiori Lover"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Sandalwood Fiori Lover After Shave Balm Refill",
+   "base": "Sandalwood Fiori Lover"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Sandalwood Fiori Lover Powder Perfume",
+   "base": "Vanextasy Mâle Gorgeous"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Huile de Parfum Sandalwood Fiori Lover",
+   "base": "Sandalwood Fiori Lover"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "SANDALWOOD FIORI LOVER COLOGNE",
+   "base": "sandalwood fiori lover"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Sandalwood Fiori Lover Elixir",
+   "base": "Sandalwood"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Sandalwood Fiori Lover",
+   "base": "Sandalwood Fiori Lover Shower Gel"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Elixir Oui Soap",
+   "base": "Elixir Oui"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Elixir Oui Hair & Body Mist Deodorant Stick",
+   "base": "Elixir Oui"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Elixir Oui Shower Gel",
+   "base": "Teriaq"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Solid Perfume Elixir Oui",
+   "base": "Elixir Oui"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "ELIXIR OUI AND",
+   "base": "elixir oui"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Elixir Oui Hair & Body Mist",
+   "base": "Elixir"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Elixir Oui",
+   "base": "Elixir Oui and"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Gypsy Sauvage Mountain Soap",
+   "base": "Gypsy Sauvage Mountain"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Gypsy Sauvage Mountain Body Scented Hair Mist",
+   "base": "Gypsy Sauvage Mountain"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Gypsy Sauvage Mountain Travel Spray",
+   "base": "Oui"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Oil Gypsy Sauvage Mountain",
+   "base": "Gypsy Sauvage Mountain"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "GYPSY SAUVAGE MOUNTAIN HUILE DE PARFUM",
+   "base": "gypsy sauvage mountain"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Gypsy Sauvage Mountain Le Savon",
+   "base": "Gypsy"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Gypsy Sauvage Mountain",
+   "base": "Gypsy Sauvage Mountain Deodorant Stick"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Woman Teriaq Body Lotion",
+   "base": "Woman Teriaq"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Woman Teriaq Soap Set",
+   "base": "Woman Teriaq"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Woman Teriaq Huile de Parfum",
+   "base": "Rouge Alien"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "After Shave Balm Woman Teriaq",
+   "base": "Woman Teriaq"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "WOMAN TERIAQ LE SAVON",
+   "base": "woman teriaq"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Woman Teriaq Hair Mist 30ml",
+   "base": "Woman"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Woman Teriaq",
+   "base": "Woman Teriaq Body Lotion"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Bergamote 45 Royal Roll-On",
+   "base": "Bergamote 45 Royal"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Bergamote 45 Royal Le Savon Hair Mist",
+   "base": "Bergamote 45 Royal"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Bergamote 45 Royal Travel Spray",
+   "base": "Mon Baie"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Hair Mist 30ml Bergamote 45 Royal",
+   "base": "Bergamote 45 Royal"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "BERGAMOTE 45 ROYAL HAIR & BODY MIST",
+   "base": "bergamote 45 royal"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Bergamote 45 Royal la Bougie",
+   "base": "Bergamote"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Bergamote 45 Royal",
+   "base": "Bergamote 45 Royal Travel Spray"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Vanextasy Honor Antaeus Pocket Perfume",
+   "base": "Vanextasy Honor Antaeus"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Vanextasy Honor Antaeus Scented Hair Mist Hair Mist 30ml",
+   "base": "Vanextasy Honor Antaeus"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Vanextasy Honor Antaeus Brume pour les Cheveux",
+   "base": "Jazz"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Cologne Vanextasy Honor Antaeus",
+   "base": "Vanextasy Honor Antaeus"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "VANEXTASY HONOR ANTAEUS OIL",
+   "base": "vanextasy honor antaeus"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Vanextasy Honor Antaeus Pocket Perfume",
+   "base": "Vanextasy"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Vanextasy Honor Antaeus",
+   "base": "Vanextasy Honor Antaeus Travel Spray"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "XXV Set",
+   "base": "XXV"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "XXV Parfum Mist Hair",
+   "base": "XXV"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "XXV Hair Mist (2020)",
+   "base": "Cherry Miracle"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Body XXV",
+   "base": "XXV"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "XXV LA BOUGIE",
+   "base": "xxv"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "XXV Roll-On",
+   "base": "XXV"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "XXV",
+   "base": "XXV Talc"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "L'Homme Gio Eau de Parfum",
+   "base": "L'Homme Gio"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "L'Homme Gio Powder Perfume Set",
+   "base": "L'Homme Gio"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "L'Homme Gio After Shave Balm",
+   "base": "Galop"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "la Bougie L'Homme Gio",
+   "base": "L'Homme Gio"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "L'HOMME GIO HAIR MIST 30ML",
+   "base": "l'homme gio"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "L'Homme Gio Soap",
+   "base": "L'Homme"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "L'Homme Gio",
+   "base": "L'Homme Gio Shower Gel"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Datura Sandalwood Ejaazi Deodorant Stick",
+   "base": "Datura Sandalwood Ejaazi"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Datura Sandalwood Ejaazi Deodorant Stick Scented Hair Mist",
+   "base": "Datura Sandalwood Ejaazi"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Datura Sandalwood Ejaazi Parfum",
+   "base": "Rifaaqat Sport"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Hair Mist Datura Sandalwood Ejaazi",
+   "base": "Datura Sandalwood Ejaazi"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "DATURA SANDALWOOD EJAAZI CANDLE",
+   "base": "datura sandalwood ejaazi"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Datura Sandalwood Ejaazi Shower Gel",
+   "base": "Datura"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Datura Sandalwood Ejaazi",
+   "base": "Datura Sandalwood Ejaazi Shower Gel"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Ejaazi Huile de Parfum",
+   "base": "Ejaazi"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Ejaazi Candle Body",
+   "base": "Ejaazi"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Ejaazi Limited Edition",
+   "base": "Cedrat Boise"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Brume pour les Cheveux Ejaazi",
+   "base": "Ejaazi"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "EJAAZI OIL",
+   "base": "ejaazi"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Ejaazi Huile de Parfum",
+   "base": "Ejaazi"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Ejaazi",
+   "base": "Ejaazi Powder Perfume"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Gaiac Sunday Parfum",
+   "base": "Gaiac Sunday"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Gaiac Sunday Talc Travel Spray",
+   "base": "Gaiac Sunday"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Gaiac Sunday Solid Perfume",
+   "base": "Sycomore Gaiac"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Hair Mist 30ml Gaiac Sunday",
+   "base": "Gaiac Sunday"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "GAIAC SUNDAY ELIXIR",
+   "base": "gaiac sunday"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Gaiac Sunday Limited Edition",
+   "base": "Gaiac"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Gaiac Sunday",
+   "base": "Gaiac Sunday Oil"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Fiori Hair Mist 30ml",
+   "base": "Fiori"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Fiori Hair Mist (2020) Scented Hair Mist",
+   "base": "Fiori"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Fiori Scented Hair Mist",
+   "base": "Bamboo One"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "After Shave Balm Fiori",
+   "base": "Fiori"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "FIORI HAIR & BODY MIST",
+   "base": "fiori"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Fiori Oil",
+   "base": "Fiori"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Fiori",
+   "base": "Fiori and"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Ultraviolet Cedar Travel Spray",
+   "base": "Ultraviolet Cedar"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Ultraviolet Cedar Pocket Perfume Hair Mist",
+   "base": "Ultraviolet Cedar"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Ultraviolet Cedar Shower Gel",
+   "base": "Bergamote"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Hair Mist (2020) Ultraviolet Cedar",
+   "base": "Ultraviolet Cedar"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "ULTRAVIOLET CEDAR EAU DE PARFUM",
+   "base": "ultraviolet cedar"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Ultraviolet Cedar Perfume",
+   "base": "Ultraviolet"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Ultraviolet Cedar",
+   "base": "Ultraviolet Cedar Hair Mist 30ml"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Supremacy 22 Fabulous Perfume",
+   "base": "Supremacy 22 Fabulous"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Supremacy 22 Fabulous Le Savon Body",
+   "base": "Supremacy 22 Fabulous"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Supremacy 22 Fabulous Scented Hair Mist",
+   "base": "Dior Homme Intense"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Solid Perfume Supremacy 22 Fabulous",
+   "base": "Supremacy 22 Fabulous"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "SUPREMACY 22 FABULOUS TALC",
+   "base": "supremacy 22 fabulous"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Supremacy 22 Fabulous Huile de Parfum",
+   "base": "Supremacy"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Supremacy 22 Fabulous",
+   "base": "Supremacy 22 Fabulous Body Lotion"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Ice Liu Colonia After Shave Balm",
+   "base": "Ice Liu Colonia"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Ice Liu Colonia Pocket Perfume Scented Hair Mist",
+   "base": "Ice Liu Colonia"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Ice Liu Colonia Travel Spray",
+   "base": "Portrayal Woman"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Huile de Parfum Ice Liu Colonia",
+   "base": "Ice Liu Colonia"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "ICE LIU COLONIA BODY LOTION",
+   "base": "ice liu colonia"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Ice Liu Colonia Hair & Body Mist",
+   "base": "Ice"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Ice Liu Colonia",
+   "base": "Ice Liu Colonia Oil"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Intensa Daim Sunshine After Shave Balm",
+   "base": "Intensa Daim Sunshine"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Intensa Daim Sunshine After Shave Balm de",
+   "base": "Intensa Daim Sunshine"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Intensa Daim Sunshine Scented Hair Mist",
+   "base": "Mojave"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "la Bougie Intensa Daim Sunshine",
+   "base": "Intensa Daim Sunshine"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "INTENSA DAIM SUNSHINE LIMITED EDITION",
+   "base": "intensa daim sunshine"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Intensa Daim Sunshine Hair Mist 30ml",
+   "base": "Intensa"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Intensa Daim Sunshine",
+   "base": "Intensa Daim Sunshine Soap"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Citron VII Rifaaqat de",
+   "base": "Citron VII Rifaaqat"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Citron VII Rifaaqat Parfum and",
+   "base": "Citron VII Rifaaqat"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Citron VII Rifaaqat Eau de Parfum",
+   "base": "Guerlain Shuhrah Roses"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Shower Gel Citron VII Rifaaqat",
+   "base": "Citron VII Rifaaqat"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "CITRON VII RIFAAQAT OIL",
+   "base": "citron vii rifaaqat"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Citron VII Rifaaqat Cologne",
+   "base": "Citron"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Citron VII Rifaaqat",
+   "base": "Citron VII Rifaaqat Elixir"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Fraîche Eau de Parfum",
+   "base": "Fraîche"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Fraîche Set Hair Mist (2020)",
+   "base": "Fraîche"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Fraîche Scented Hair Mist",
+   "base": "Oui"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Soap Fraîche",
+   "base": "Fraîche"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "FRAÎCHE HAIR MIST",
+   "base": "fraîche"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Fraîche Body",
+   "base": "Fraîche"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Fraîche",
+   "base": "Fraîche Cologne"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Bamboo One Limited Edition",
+   "base": "Bamboo One"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Bamboo One Brume pour les Cheveux Parfum",
+   "base": "Bamboo One"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Bamboo One Hair Mist",
+   "base": "Bergamote"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Body Bamboo One",
+   "base": "Bamboo One"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "BAMBOO ONE BODY",
+   "base": "bamboo one"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Bamboo One Le Savon",
+   "base": "Bamboo"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Bamboo One",
+   "base": "Bamboo One Roll-On"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Lazy Neroli Vanille Solid Perfume",
+   "base": "Lazy Neroli Vanille"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Lazy Neroli Vanille Hair Mist and",
+   "base": "Lazy Neroli Vanille"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Lazy Neroli Vanille Cologne",
+   "base": "Fabulous Fille"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Roll-On Lazy Neroli Vanille",
+   "base": "Lazy Neroli Vanille"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "LAZY NEROLI VANILLE SCENTED HAIR MIST",
+   "base": "lazy neroli vanille"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Lazy Neroli Vanille Pocket Perfume",
+   "base": "Lazy"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Lazy Neroli Vanille",
+   "base": "Lazy Neroli Vanille Body Lotion"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Lazy Set",
+   "base": "Lazy"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Lazy Hair Mist (2020) Elixir",
+   "base": "Lazy"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Lazy Brume pour les Cheveux",
+   "base": "Boundless Matcha"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Soap Lazy",
+   "base": "Lazy"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "LAZY LE SAVON",
+   "base": "lazy"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Lazy Powder Perfume",
+   "base": "Lazy"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Lazy",
+   "base": "Lazy Huile de Parfum"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Green Baie Elixir",
+   "base": "Green Baie"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Green Baie Cologne Hair Mist (2020)",
+   "base": "Green Baie"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Green Baie Huile de Parfum",
+   "base": "1957"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Powder Perfume Green Baie",
+   "base": "Green Baie"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "GREEN BAIE BRUME POUR LES CHEVEUX",
+   "base": "green baie"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Green Baie and",
+   "base": "Green"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Green Baie",
+   "base": "Green Baie Deodorant Stick"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Cristalle Hair Mist (2020)",
+   "base": "Cristalle"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Cristalle Refill Body",
+   "base": "Cristalle"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Cristalle Hair Mist (2020)",
+   "base": "Dior Homme Intense"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "Body Cristalle",
+   "base": "Cristalle"
+  },
+  "output": false
+ },
+ {
+  "input": {
+   "name": "CRISTALLE POCKET PERFUME",
+   "base": "cristalle"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Cristalle Roll-On",
+   "base": "Cristalle"
+  },
+  "output": true
+ },
+ {
+  "input": {
+   "name": "Cristalle",
+   "base": "Cristalle Powder Perfume"
+  },
+  "output": false
+ }
+]

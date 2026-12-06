@@ -1,0 +1,247 @@
+[
+ {
+  "input": [
+   "perfumes/66/66dd48_aventus-creed_1200.jpg",
+   0
+  ],
+  "output": "https://media.parfumo.com/perfumes/66/66dd48_aventus-creed_1200.jpg?width=0&aspect_ratio=1:1"
+ },
+ {
+  "input": [
+   "perfumes/66/66dd48_aventus-creed_1200.jpg",
+   1
+  ],
+  "output": "https://media.parfumo.com/perfumes/66/66dd48_aventus-creed_1200.jpg?width=1&aspect_ratio=1:1"
+ },
+ {
+  "input": [
+   "perfumes/66/66dd48_aventus-creed_1200.jpg",
+   120
+  ],
+  "output": "https://media.parfumo.com/perfumes/66/66dd48_aventus-creed_1200.jpg?width=120&aspect_ratio=1:1"
+ },
+ {
+  "input": [
+   "perfumes/66/66dd48_aventus-creed_1200.jpg",
+   240
+  ],
+  "output": "https://media.parfumo.com/perfumes/66/66dd48_aventus-creed_1200.jpg?width=240&aspect_ratio=1:1"
+ },
+ {
+  "input": [
+   "perfumes/66/66dd48_aventus-creed_1200.jpg",
+   480
+  ],
+  "output": "https://media.parfumo.com/perfumes/66/66dd48_aventus-creed_1200.jpg?width=480&aspect_ratio=1:1"
+ },
+ {
+  "input": [
+   "perfumes/66/66dd48_aventus-creed_1200.jpg",
+   1200
+  ],
+  "output": "https://media.parfumo.com/perfumes/66/66dd48_aventus-creed_1200.jpg?width=1200&aspect_ratio=1:1"
+ },
+ {
+  "input": [
+   "perfumes/66/66dd48_aventus-creed_1200.jpg",
+   4294967295
+  ],
+  "output": "https://media.parfumo.com/perfumes/66/66dd48_aventus-creed_1200.jpg?width=4294967295&aspect_ratio=1:1"
+ },
+ {
+  "input": [
+   "",
+   0
+  ],
+  "output": "https://media.parfumo.com/?width=0&aspect_ratio=1:1"
+ },
+ {
+  "input": [
+   "",
+   1
+  ],
+  "output": "https://media.parfumo.com/?width=1&aspect_ratio=1:1"
+ },
+ {
+  "input": [
+   "",
+   120
+  ],
+  "output": "https://media.parfumo.com/?width=120&aspect_ratio=1:1"
+ },
+ {
+  "input": [
+   "",
+   240
+  ],
+  "output": "https://media.parfumo.com/?width=240&aspect_ratio=1:1"
+ },
+ {
+  "input": [
+   "",
+   480
+  ],
+  "output": "https://media.parfumo.com/?width=480&aspect_ratio=1:1"
+ },
+ {
+  "input": [
+   "",
+   1200
+  ],
+  "output": "https://media.parfumo.com/?width=1200&aspect_ratio=1:1"
+ },
+ {
+  "input": [
+   "",
+   4294967295
+  ],
+  "output": "https://media.parfumo.com/?width=4294967295&aspect_ratio=1:1"
+ },
+ {
+  "input": [
+   "a b/c?d",
+   0
+  ],
+  "output": "https://media.parfumo.com/a b/c?d?width=0&aspect_ratio=1:1"
+ },
+ {
+  "input": [
+   "a b/c?d",
+   1
+  ],
+  "output": "https://media.parfumo.com/a b/c?d?width=1&aspect_ratio=1:1"
+ },
+ {
+  "input": [
+   "a b/c?d",
+   120
+  ],
+  "output": "https://media.parfumo.com/a b/c?d?width=120&aspect_ratio=1:1"
+ },
+ {
+  "input": [
+   "a b/c?d",
+   240
+  ],
+  "output": "https://media.parfumo.com/a b/c?d?width=240&aspect_ratio=1:1"
+ },
+ {
+  "input": [
+   "a b/c?d",
+   480
+  ],
+  "output": "https://media.parfumo.com/a b/c?d?width=480&aspect_ratio=1:1"
+ },
+ {
+  "input": [
+   "a b/c?d",
+   1200
+  ],
+  "output": "https://media.parfumo.com/a b/c?d?width=1200&aspect_ratio=1:1"
+ },
+ {
+  "input": [
+   "a b/c?d",
+   4294967295
+  ],
+  "output": "https://media.parfumo.com/a b/c?d?width=4294967295&aspect_ratio=1:1"
+ },
+ {
+  "input": [
+   "perfumes/é/香水 🧴.jpg",
+   0
+  ],
+  "output": "https://media.parfumo.com/perfumes/é/香水 🧴.jpg?width=0&aspect_ratio=1:1"
+ },
+ {
+  "input": [
+   "perfumes/é/香水 🧴.jpg",
+   1
+  ],
+  "output": "https://media.parfumo.com/perfumes/é/香水 🧴.jpg?width=1&aspect_ratio=1:1"
+ },
+ {
+  "input": [
+   "perfumes/é/香水 🧴.jpg",
+   120
+  ],
+  "output": "https://media.parfumo.com/perfumes/é/香水 🧴.jpg?width=120&aspect_ratio=1:1"
+ },
+ {
+  "input": [
+   "perfumes/é/香水 🧴.jpg",
+   240
+  ],
+  "output": "https://media.parfumo.com/perfumes/é/香水 🧴.jpg?width=240&aspect_ratio=1:1"
+ },
+ {
+  "input": [
+   "perfumes/é/香水 🧴.jpg",
+   480
+  ],
+  "output": "https://media.parfumo.com/perfumes/é/香水 🧴.jpg?width=480&aspect_ratio=1:1"
+ },
+ {
+  "input": [
+   "perfumes/é/香水 🧴.jpg",
+   1200
+  ],
+  "output": "https://media.parfumo.com/perfumes/é/香水 🧴.jpg?width=1200&aspect_ratio=1:1"
+ },
+ {
+  "input": [
+   "perfumes/é/香水 🧴.jpg",
+   4294967295
+  ],
+  "output": "https://media.parfumo.com/perfumes/é/香水 🧴.jpg?width=4294967295&aspect_ratio=1:1"
+ },
+ {
+  "input": [
+   "/leading/slash.jpg",
+   0
+  ],
+  "output": "https://media.parfumo.com//leading/slash.jpg?width=0&aspect_ratio=1:1"
+ },
+ {
+  "input": [
+   "/leading/slash.jpg",
+   1
+  ],
+  "output": "https://media.parfumo.com//leading/slash.jpg?width=1&aspect_ratio=1:1"
+ },
+ {
+  "input": [
+   "/leading/slash.jpg",
+   120
+  ],
+  "output": "https://media.parfumo.com//leading/slash.jpg?width=120&aspect_ratio=1:1"
+ },
+ {
+  "input": [
+   "/leading/slash.jpg",
+   240
+  ],
+  "output": "https://media.parfumo.com//leading/slash.jpg?width=240&aspect_ratio=1:1"
+ },
+ {
+  "input": [
+   "/leading/slash.jpg",
+   480
+  ],
+  "output": "https://media.parfumo.com//leading/slash.jpg?width=480&aspect_ratio=1:1"
+ },
+ {
+  "input": [
+   "/leading/slash.jpg",
+   1200
+  ],
+  "output": "https://media.parfumo.com//leading/slash.jpg?width=1200&aspect_ratio=1:1"
+ },
+ {
+  "input": [
+   "/leading/slash.jpg",
+   4294967295
+  ],
+  "output": "https://media.parfumo.com//leading/slash.jpg?width=4294967295&aspect_ratio=1:1"
+ }
+]

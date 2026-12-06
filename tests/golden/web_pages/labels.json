@@ -1,0 +1,3710 @@
+[
+ {
+  "input": "unicode-1-1-utf-8",
+  "output": "utf-8"
+ },
+ {
+  "input": "unicode11utf8",
+  "output": "utf-8"
+ },
+ {
+  "input": "unicode20utf8",
+  "output": "utf-8"
+ },
+ {
+  "input": "utf-8",
+  "output": "utf-8"
+ },
+ {
+  "input": "utf8",
+  "output": "utf-8"
+ },
+ {
+  "input": "x-unicode20utf8",
+  "output": "utf-8"
+ },
+ {
+  "input": "866",
+  "output": "ibm866"
+ },
+ {
+  "input": "cp866",
+  "output": "ibm866"
+ },
+ {
+  "input": "csibm866",
+  "output": "ibm866"
+ },
+ {
+  "input": "ibm866",
+  "output": "ibm866"
+ },
+ {
+  "input": "csisolatin2",
+  "output": "iso-8859-2"
+ },
+ {
+  "input": "iso-8859-2",
+  "output": "iso-8859-2"
+ },
+ {
+  "input": "iso-ir-101",
+  "output": "iso-8859-2"
+ },
+ {
+  "input": "iso8859-2",
+  "output": "iso-8859-2"
+ },
+ {
+  "input": "iso88592",
+  "output": "iso-8859-2"
+ },
+ {
+  "input": "iso_8859-2",
+  "output": "iso-8859-2"
+ },
+ {
+  "input": "iso_8859-2:1987",
+  "output": "iso-8859-2"
+ },
+ {
+  "input": "l2",
+  "output": "iso-8859-2"
+ },
+ {
+  "input": "latin2",
+  "output": "iso-8859-2"
+ },
+ {
+  "input": "csisolatin3",
+  "output": "iso-8859-3"
+ },
+ {
+  "input": "iso-8859-3",
+  "output": "iso-8859-3"
+ },
+ {
+  "input": "iso-ir-109",
+  "output": "iso-8859-3"
+ },
+ {
+  "input": "iso8859-3",
+  "output": "iso-8859-3"
+ },
+ {
+  "input": "iso88593",
+  "output": "iso-8859-3"
+ },
+ {
+  "input": "iso_8859-3",
+  "output": "iso-8859-3"
+ },
+ {
+  "input": "iso_8859-3:1988",
+  "output": "iso-8859-3"
+ },
+ {
+  "input": "l3",
+  "output": "iso-8859-3"
+ },
+ {
+  "input": "latin3",
+  "output": "iso-8859-3"
+ },
+ {
+  "input": "csisolatin4",
+  "output": "iso-8859-4"
+ },
+ {
+  "input": "iso-8859-4",
+  "output": "iso-8859-4"
+ },
+ {
+  "input": "iso-ir-110",
+  "output": "iso-8859-4"
+ },
+ {
+  "input": "iso8859-4",
+  "output": "iso-8859-4"
+ },
+ {
+  "input": "iso88594",
+  "output": "iso-8859-4"
+ },
+ {
+  "input": "iso_8859-4",
+  "output": "iso-8859-4"
+ },
+ {
+  "input": "iso_8859-4:1988",
+  "output": "iso-8859-4"
+ },
+ {
+  "input": "l4",
+  "output": "iso-8859-4"
+ },
+ {
+  "input": "latin4",
+  "output": "iso-8859-4"
+ },
+ {
+  "input": "csisolatincyrillic",
+  "output": "iso-8859-5"
+ },
+ {
+  "input": "cyrillic",
+  "output": "iso-8859-5"
+ },
+ {
+  "input": "iso-8859-5",
+  "output": "iso-8859-5"
+ },
+ {
+  "input": "iso-ir-144",
+  "output": "iso-8859-5"
+ },
+ {
+  "input": "iso8859-5",
+  "output": "iso-8859-5"
+ },
+ {
+  "input": "iso88595",
+  "output": "iso-8859-5"
+ },
+ {
+  "input": "iso_8859-5",
+  "output": "iso-8859-5"
+ },
+ {
+  "input": "iso_8859-5:1988",
+  "output": "iso-8859-5"
+ },
+ {
+  "input": "arabic",
+  "output": "iso-8859-6"
+ },
+ {
+  "input": "asmo-708",
+  "output": "iso-8859-6"
+ },
+ {
+  "input": "csiso88596e",
+  "output": "iso-8859-6"
+ },
+ {
+  "input": "csiso88596i",
+  "output": "iso-8859-6"
+ },
+ {
+  "input": "csisolatinarabic",
+  "output": "iso-8859-6"
+ },
+ {
+  "input": "ecma-114",
+  "output": "iso-8859-6"
+ },
+ {
+  "input": "iso-8859-6",
+  "output": "iso-8859-6"
+ },
+ {
+  "input": "iso-8859-6-e",
+  "output": "iso-8859-6"
+ },
+ {
+  "input": "iso-8859-6-i",
+  "output": "iso-8859-6"
+ },
+ {
+  "input": "iso-ir-127",
+  "output": "iso-8859-6"
+ },
+ {
+  "input": "iso8859-6",
+  "output": "iso-8859-6"
+ },
+ {
+  "input": "iso88596",
+  "output": "iso-8859-6"
+ },
+ {
+  "input": "iso_8859-6",
+  "output": "iso-8859-6"
+ },
+ {
+  "input": "iso_8859-6:1987",
+  "output": "iso-8859-6"
+ },
+ {
+  "input": "csisolatingreek",
+  "output": "iso-8859-7"
+ },
+ {
+  "input": "ecma-118",
+  "output": "iso-8859-7"
+ },
+ {
+  "input": "elot_928",
+  "output": "iso-8859-7"
+ },
+ {
+  "input": "greek",
+  "output": "iso-8859-7"
+ },
+ {
+  "input": "greek8",
+  "output": "iso-8859-7"
+ },
+ {
+  "input": "iso-8859-7",
+  "output": "iso-8859-7"
+ },
+ {
+  "input": "iso-ir-126",
+  "output": "iso-8859-7"
+ },
+ {
+  "input": "iso8859-7",
+  "output": "iso-8859-7"
+ },
+ {
+  "input": "iso88597",
+  "output": "iso-8859-7"
+ },
+ {
+  "input": "iso_8859-7",
+  "output": "iso-8859-7"
+ },
+ {
+  "input": "iso_8859-7:1987",
+  "output": "iso-8859-7"
+ },
+ {
+  "input": "sun_eu_greek",
+  "output": "iso-8859-7"
+ },
+ {
+  "input": "csiso88598e",
+  "output": "iso-8859-8"
+ },
+ {
+  "input": "csisolatinhebrew",
+  "output": "iso-8859-8"
+ },
+ {
+  "input": "hebrew",
+  "output": "iso-8859-8"
+ },
+ {
+  "input": "iso-8859-8",
+  "output": "iso-8859-8"
+ },
+ {
+  "input": "iso-8859-8-e",
+  "output": "iso-8859-8"
+ },
+ {
+  "input": "iso-ir-138",
+  "output": "iso-8859-8"
+ },
+ {
+  "input": "iso8859-8",
+  "output": "iso-8859-8"
+ },
+ {
+  "input": "iso88598",
+  "output": "iso-8859-8"
+ },
+ {
+  "input": "iso_8859-8",
+  "output": "iso-8859-8"
+ },
+ {
+  "input": "iso_8859-8:1988",
+  "output": "iso-8859-8"
+ },
+ {
+  "input": "visual",
+  "output": "iso-8859-8"
+ },
+ {
+  "input": "csiso88598i",
+  "output": "iso-8859-8-i"
+ },
+ {
+  "input": "iso-8859-8-i",
+  "output": "iso-8859-8-i"
+ },
+ {
+  "input": "logical",
+  "output": "iso-8859-8-i"
+ },
+ {
+  "input": "csisolatin6",
+  "output": "iso-8859-10"
+ },
+ {
+  "input": "iso-8859-10",
+  "output": "iso-8859-10"
+ },
+ {
+  "input": "iso-ir-157",
+  "output": "iso-8859-10"
+ },
+ {
+  "input": "iso8859-10",
+  "output": "iso-8859-10"
+ },
+ {
+  "input": "iso885910",
+  "output": "iso-8859-10"
+ },
+ {
+  "input": "l6",
+  "output": "iso-8859-10"
+ },
+ {
+  "input": "latin6",
+  "output": "iso-8859-10"
+ },
+ {
+  "input": "iso-8859-13",
+  "output": "iso-8859-13"
+ },
+ {
+  "input": "iso8859-13",
+  "output": "iso-8859-13"
+ },
+ {
+  "input": "iso885913",
+  "output": "iso-8859-13"
+ },
+ {
+  "input": "iso-8859-14",
+  "output": "iso-8859-14"
+ },
+ {
+  "input": "iso8859-14",
+  "output": "iso-8859-14"
+ },
+ {
+  "input": "iso885914",
+  "output": "iso-8859-14"
+ },
+ {
+  "input": "csisolatin9",
+  "output": "iso-8859-15"
+ },
+ {
+  "input": "iso-8859-15",
+  "output": "iso-8859-15"
+ },
+ {
+  "input": "iso8859-15",
+  "output": "iso-8859-15"
+ },
+ {
+  "input": "iso885915",
+  "output": "iso-8859-15"
+ },
+ {
+  "input": "iso_8859-15",
+  "output": "iso-8859-15"
+ },
+ {
+  "input": "l9",
+  "output": "iso-8859-15"
+ },
+ {
+  "input": "iso-8859-16",
+  "output": null
+ },
+ {
+  "input": "cskoi8r",
+  "output": "koi8-r"
+ },
+ {
+  "input": "koi",
+  "output": "koi8-r"
+ },
+ {
+  "input": "koi8",
+  "output": "koi8-r"
+ },
+ {
+  "input": "koi8-r",
+  "output": "koi8-r"
+ },
+ {
+  "input": "koi8_r",
+  "output": "koi8-r"
+ },
+ {
+  "input": "koi8-ru",
+  "output": "koi8-u"
+ },
+ {
+  "input": "koi8-u",
+  "output": "koi8-u"
+ },
+ {
+  "input": "csmacintosh",
+  "output": "macintosh"
+ },
+ {
+  "input": "mac",
+  "output": "macintosh"
+ },
+ {
+  "input": "macintosh",
+  "output": "macintosh"
+ },
+ {
+  "input": "x-mac-roman",
+  "output": "macintosh"
+ },
+ {
+  "input": "dos-874",
+  "output": "windows-874"
+ },
+ {
+  "input": "iso-8859-11",
+  "output": "windows-874"
+ },
+ {
+  "input": "iso8859-11",
+  "output": "windows-874"
+ },
+ {
+  "input": "iso885911",
+  "output": "windows-874"
+ },
+ {
+  "input": "tis-620",
+  "output": "windows-874"
+ },
+ {
+  "input": "windows-874",
+  "output": "windows-874"
+ },
+ {
+  "input": "cp1250",
+  "output": "windows-1250"
+ },
+ {
+  "input": "windows-1250",
+  "output": "windows-1250"
+ },
+ {
+  "input": "x-cp1250",
+  "output": "windows-1250"
+ },
+ {
+  "input": "cp1251",
+  "output": "windows-1251"
+ },
+ {
+  "input": "windows-1251",
+  "output": "windows-1251"
+ },
+ {
+  "input": "x-cp1251",
+  "output": "windows-1251"
+ },
+ {
+  "input": "ansi_x3.4-1968",
+  "output": "windows-1252"
+ },
+ {
+  "input": "ascii",
+  "output": "windows-1252"
+ },
+ {
+  "input": "cp1252",
+  "output": "windows-1252"
+ },
+ {
+  "input": "cp819",
+  "output": "windows-1252"
+ },
+ {
+  "input": "csisolatin1",
+  "output": "windows-1252"
+ },
+ {
+  "input": "ibm819",
+  "output": "windows-1252"
+ },
+ {
+  "input": "iso-8859-1",
+  "output": "windows-1252"
+ },
+ {
+  "input": "iso-ir-100",
+  "output": "windows-1252"
+ },
+ {
+  "input": "iso8859-1",
+  "output": "windows-1252"
+ },
+ {
+  "input": "iso88591",
+  "output": "windows-1252"
+ },
+ {
+  "input": "iso_8859-1",
+  "output": "windows-1252"
+ },
+ {
+  "input": "iso_8859-1:1987",
+  "output": "windows-1252"
+ },
+ {
+  "input": "l1",
+  "output": "windows-1252"
+ },
+ {
+  "input": "latin1",
+  "output": "windows-1252"
+ },
+ {
+  "input": "us-ascii",
+  "output": "windows-1252"
+ },
+ {
+  "input": "windows-1252",
+  "output": "windows-1252"
+ },
+ {
+  "input": "x-cp1252",
+  "output": "windows-1252"
+ },
+ {
+  "input": "cp1253",
+  "output": "windows-1253"
+ },
+ {
+  "input": "windows-1253",
+  "output": "windows-1253"
+ },
+ {
+  "input": "x-cp1253",
+  "output": "windows-1253"
+ },
+ {
+  "input": "cp1254",
+  "output": "windows-1254"
+ },
+ {
+  "input": "csisolatin5",
+  "output": "windows-1254"
+ },
+ {
+  "input": "iso-8859-9",
+  "output": "windows-1254"
+ },
+ {
+  "input": "iso-ir-148",
+  "output": "windows-1254"
+ },
+ {
+  "input": "iso8859-9",
+  "output": "windows-1254"
+ },
+ {
+  "input": "iso88599",
+  "output": "windows-1254"
+ },
+ {
+  "input": "iso_8859-9",
+  "output": "windows-1254"
+ },
+ {
+  "input": "iso_8859-9:1989",
+  "output": "windows-1254"
+ },
+ {
+  "input": "l5",
+  "output": "windows-1254"
+ },
+ {
+  "input": "latin5",
+  "output": "windows-1254"
+ },
+ {
+  "input": "windows-1254",
+  "output": "windows-1254"
+ },
+ {
+  "input": "x-cp1254",
+  "output": "windows-1254"
+ },
+ {
+  "input": "cp1255",
+  "output": "windows-1255"
+ },
+ {
+  "input": "windows-1255",
+  "output": "windows-1255"
+ },
+ {
+  "input": "x-cp1255",
+  "output": "windows-1255"
+ },
+ {
+  "input": "cp1256",
+  "output": "windows-1256"
+ },
+ {
+  "input": "windows-1256",
+  "output": "windows-1256"
+ },
+ {
+  "input": "x-cp1256",
+  "output": "windows-1256"
+ },
+ {
+  "input": "cp1257",
+  "output": "windows-1257"
+ },
+ {
+  "input": "windows-1257",
+  "output": "windows-1257"
+ },
+ {
+  "input": "x-cp1257",
+  "output": "windows-1257"
+ },
+ {
+  "input": "cp1258",
+  "output": "windows-1258"
+ },
+ {
+  "input": "windows-1258",
+  "output": "windows-1258"
+ },
+ {
+  "input": "x-cp1258",
+  "output": "windows-1258"
+ },
+ {
+  "input": "x-mac-cyrillic",
+  "output": "x-mac-cyrillic"
+ },
+ {
+  "input": "x-mac-ukrainian",
+  "output": "x-mac-cyrillic"
+ },
+ {
+  "input": "chinese",
+  "output": "gbk"
+ },
+ {
+  "input": "csgb2312",
+  "output": "gbk"
+ },
+ {
+  "input": "csiso58gb231280",
+  "output": "gbk"
+ },
+ {
+  "input": "gb2312",
+  "output": "gbk"
+ },
+ {
+  "input": "gb_2312",
+  "output": "gbk"
+ },
+ {
+  "input": "gb_2312-80",
+  "output": "gbk"
+ },
+ {
+  "input": "gbk",
+  "output": "gbk"
+ },
+ {
+  "input": "iso-ir-58",
+  "output": "gbk"
+ },
+ {
+  "input": "x-gbk",
+  "output": "gbk"
+ },
+ {
+  "input": "gb18030",
+  "output": "gb18030"
+ },
+ {
+  "input": "big5",
+  "output": "big5"
+ },
+ {
+  "input": "big5-hkscs",
+  "output": "big5"
+ },
+ {
+  "input": "cn-big5",
+  "output": "big5"
+ },
+ {
+  "input": "csbig5",
+  "output": "big5"
+ },
+ {
+  "input": "x-x-big5",
+  "output": "big5"
+ },
+ {
+  "input": "cseucpkdfmtjapanese",
+  "output": "euc-jp"
+ },
+ {
+  "input": "euc-jp",
+  "output": "euc-jp"
+ },
+ {
+  "input": "x-euc-jp",
+  "output": "euc-jp"
+ },
+ {
+  "input": "csiso2022jp",
+  "output": "iso-2022-jp"
+ },
+ {
+  "input": "iso-2022-jp",
+  "output": "iso-2022-jp"
+ },
+ {
+  "input": "csshiftjis",
+  "output": "shift_jis"
+ },
+ {
+  "input": "ms932",
+  "output": "shift_jis"
+ },
+ {
+  "input": "ms_kanji",
+  "output": "shift_jis"
+ },
+ {
+  "input": "shift-jis",
+  "output": "shift_jis"
+ },
+ {
+  "input": "shift_jis",
+  "output": "shift_jis"
+ },
+ {
+  "input": "sjis",
+  "output": "shift_jis"
+ },
+ {
+  "input": "windows-31j",
+  "output": "shift_jis"
+ },
+ {
+  "input": "x-sjis",
+  "output": "shift_jis"
+ },
+ {
+  "input": "cseuckr",
+  "output": "euc-kr"
+ },
+ {
+  "input": "csksc56011987",
+  "output": "euc-kr"
+ },
+ {
+  "input": "euc-kr",
+  "output": "euc-kr"
+ },
+ {
+  "input": "iso-ir-149",
+  "output": "euc-kr"
+ },
+ {
+  "input": "korean",
+  "output": "euc-kr"
+ },
+ {
+  "input": "ks_c_5601-1987",
+  "output": "euc-kr"
+ },
+ {
+  "input": "ks_c_5601-1989",
+  "output": "euc-kr"
+ },
+ {
+  "input": "ksc5601",
+  "output": "euc-kr"
+ },
+ {
+  "input": "ksc_5601",
+  "output": "euc-kr"
+ },
+ {
+  "input": "windows-949",
+  "output": "euc-kr"
+ },
+ {
+  "input": "csiso2022kr",
+  "output": null
+ },
+ {
+  "input": "hz-gb-2312",
+  "output": null
+ },
+ {
+  "input": "iso-2022-cn",
+  "output": null
+ },
+ {
+  "input": "iso-2022-cn-ext",
+  "output": null
+ },
+ {
+  "input": "iso-2022-kr",
+  "output": null
+ },
+ {
+  "input": "replacement",
+  "output": null
+ },
+ {
+  "input": "unicodefffe",
+  "output": "utf-16be"
+ },
+ {
+  "input": "utf-16be",
+  "output": "utf-16be"
+ },
+ {
+  "input": "csunicode",
+  "output": "utf-16le"
+ },
+ {
+  "input": "iso-10646-ucs-2",
+  "output": "utf-16le"
+ },
+ {
+  "input": "ucs-2",
+  "output": "utf-16le"
+ },
+ {
+  "input": "unicode",
+  "output": "utf-16le"
+ },
+ {
+  "input": "unicodefeff",
+  "output": "utf-16le"
+ },
+ {
+  "input": "utf-16",
+  "output": "utf-16le"
+ },
+ {
+  "input": "utf-16le",
+  "output": "utf-16le"
+ },
+ {
+  "input": "x-user-defined",
+  "output": null
+ },
+ {
+  "input": "",
+  "output": null
+ },
+ {
+  "input": "utf-7",
+  "output": null
+ },
+ {
+  "input": "binary",
+  "output": null
+ },
+ {
+  "input": "utf-32",
+  "output": null
+ },
+ {
+  "input": "utf-32le",
+  "output": null
+ },
+ {
+  "input": "utf8mb4",
+  "output": null
+ },
+ {
+  "input": "none",
+  "output": null
+ },
+ {
+  "input": "iso-8859-1x",
+  "output": null
+ },
+ {
+  "input": "cp437",
+  "output": null
+ },
+ {
+  "input": "cp850",
+  "output": null
+ },
+ {
+  "input": "ibm850",
+  "output": null
+ },
+ {
+  "input": "iso-8859-12",
+  "output": null
+ },
+ {
+  "input": "utf_8",
+  "output": null
+ },
+ {
+  "input": "latin-1",
+  "output": null
+ },
+ {
+  "input": "x-mac-greek",
+  "output": null
+ },
+ {
+  "input": "us",
+  "output": null
+ },
+ {
+  "input": "unicode-2-0-utf-8",
+  "output": null
+ },
+ {
+  "input": "iso-8859-17",
+  "output": null
+ },
+ {
+  "input": "windows-1259",
+  "output": null
+ },
+ {
+  "input": "cp1252 ",
+  "output": "windows-1252"
+ },
+ {
+  "input": "utf-8;",
+  "output": null
+ },
+ {
+  "input": "text/html",
+  "output": null
+ },
+ {
+  "input": "utf 8",
+  "output": null
+ },
+ {
+  "input": "u",
+  "output": null
+ },
+ {
+  "input": "base64",
+  "output": null
+ },
+ {
+  "input": "hex",
+  "output": null
+ },
+ {
+  "input": "ucs2",
+  "output": null
+ },
+ {
+  "input": "utf16le",
+  "output": null
+ },
+ {
+  "input": "iso-8859-0",
+  "output": null
+ },
+ {
+  "input": "windows-125",
+  "output": null
+ },
+ {
+  "input": "8859-1",
+  "output": null
+ },
+ {
+  "input": "iso8859_1",
+  "output": null
+ },
+ {
+  "input": "cp-1252",
+  "output": null
+ },
+ {
+  "input": "win1252",
+  "output": null
+ },
+ {
+  "input": "windows1252",
+  "output": null
+ },
+ {
+  "input": "euc_jp",
+  "output": null
+ },
+ {
+  "input": "shiftjis",
+  "output": null
+ },
+ {
+  "input": "gb-2312",
+  "output": null
+ },
+ {
+  "input": "big-5",
+  "output": null
+ },
+ {
+  "input": "tis620",
+  "output": null
+ },
+ {
+  "input": "UNICODE-1-1-UTF-8",
+  "output": "utf-8"
+ },
+ {
+  "input": "uniCODE-1-1-uTF-8",
+  "output": "utf-8"
+ },
+ {
+  "input": " \t unicode-1-1-utf-8",
+  "output": "utf-8"
+ },
+ {
+  "input": "unicode-1-1-utf-8\"",
+  "output": null
+ },
+ {
+  "input": "csunicode-1-1-utf-8",
+  "output": null
+ },
+ {
+  "input": "UNICODE11UTF8",
+  "output": "utf-8"
+ },
+ {
+  "input": "UnICoDe11uTF8",
+  "output": "utf-8"
+ },
+ {
+  "input": "UNICODE20UTF8",
+  "output": "utf-8"
+ },
+ {
+  "input": "UNicoDE20UTf8",
+  "output": "utf-8"
+ },
+ {
+  "input": "UTF-8",
+  "output": "utf-8"
+ },
+ {
+  "input": "utF-8",
+  "output": "utf-8"
+ },
+ {
+  "input": " \t utf-8 ",
+  "output": "utf-8"
+ },
+ {
+  "input": "csutf-8",
+  "output": null
+ },
+ {
+  "input": "UTF8",
+  "output": "utf-8"
+ },
+ {
+  "input": "\tutf8 ",
+  "output": "utf-8"
+ },
+ {
+  "input": "X-UNICODE20UTF8",
+  "output": "utf-8"
+ },
+ {
+  "input": "x-uNIcoDe20UTf8",
+  "output": "utf-8"
+ },
+ {
+  "input": "\nx-unicode20utf8\r\n",
+  "output": "utf-8"
+ },
+ {
+  "input": "CP866",
+  "output": "ibm866"
+ },
+ {
+  "input": "cP866",
+  "output": "ibm866"
+ },
+ {
+  "input": "CSIBM866",
+  "output": "ibm866"
+ },
+ {
+  "input": "CsIBm866",
+  "output": "ibm866"
+ },
+ {
+  "input": "IBM866",
+  "output": "ibm866"
+ },
+ {
+  "input": "ibm866\u0000",
+  "output": null
+ },
+ {
+  "input": "CSISOLATIN2",
+  "output": "iso-8859-2"
+ },
+ {
+  "input": "CSisOLAtin2",
+  "output": "iso-8859-2"
+ },
+ {
+  "input": "csisolatin2-",
+  "output": null
+ },
+ {
+  "input": "ISO-8859-2",
+  "output": "iso-8859-2"
+ },
+ {
+  "input": "iSO-8859-2",
+  "output": "iso-8859-2"
+ },
+ {
+  "input": "ISO-IR-101",
+  "output": "iso-8859-2"
+ },
+ {
+  "input": "iSO-IR-101",
+  "output": "iso-8859-2"
+ },
+ {
+  "input": "ISO8859-2",
+  "output": "iso-8859-2"
+ },
+ {
+  "input": "ISo8859-2",
+  "output": "iso-8859-2"
+ },
+ {
+  "input": "ISO88592",
+  "output": "iso-8859-2"
+ },
+ {
+  "input": "ISO_8859-2",
+  "output": "iso-8859-2"
+ },
+ {
+  "input": "Iso_8859-2",
+  "output": "iso-8859-2"
+ },
+ {
+  "input": "\tiso_8859-2\r\n",
+  "output": "iso-8859-2"
+ },
+ {
+  "input": "ISO_8859-2:1987",
+  "output": "iso-8859-2"
+ },
+ {
+  "input": "iSO_8859-2:1987",
+  "output": "iso-8859-2"
+ },
+ {
+  "input": "L2",
+  "output": "iso-8859-2"
+ },
+ {
+  "input": "LATIN2",
+  "output": "iso-8859-2"
+ },
+ {
+  "input": "LaTiN2",
+  "output": "iso-8859-2"
+ },
+ {
+  "input": "\tlatin2\n",
+  "output": "iso-8859-2"
+ },
+ {
+  "input": "CSISOLATIN3",
+  "output": "iso-8859-3"
+ },
+ {
+  "input": "cSIsOLAtiN3",
+  "output": "iso-8859-3"
+ },
+ {
+  "input": "ISO-8859-3",
+  "output": "iso-8859-3"
+ },
+ {
+  "input": "iSO-8859-3",
+  "output": "iso-8859-3"
+ },
+ {
+  "input": "ISO-IR-109",
+  "output": "iso-8859-3"
+ },
+ {
+  "input": "ISO-ir-109",
+  "output": "iso-8859-3"
+ },
+ {
+  "input": "ISO8859-3",
+  "output": "iso-8859-3"
+ },
+ {
+  "input": "IsO8859-3",
+  "output": "iso-8859-3"
+ },
+ {
+  "input": "\riso8859-3 ",
+  "output": "iso-8859-3"
+ },
+ {
+  "input": "ISO88593",
+  "output": "iso-8859-3"
+ },
+ {
+  "input": "ISO_8859-3",
+  "output": "iso-8859-3"
+ },
+ {
+  "input": "\niso_8859-3\n",
+  "output": "iso-8859-3"
+ },
+ {
+  "input": "ISO_8859-3:1988",
+  "output": "iso-8859-3"
+ },
+ {
+  "input": "IsO_8859-3:1988",
+  "output": "iso-8859-3"
+ },
+ {
+  "input": "\fiso_8859-3:1988\n",
+  "output": "iso-8859-3"
+ },
+ {
+  "input": "L3",
+  "output": "iso-8859-3"
+ },
+ {
+  "input": "LATIN3",
+  "output": "iso-8859-3"
+ },
+ {
+  "input": "lATiN3",
+  "output": "iso-8859-3"
+ },
+ {
+  "input": "CSISOLATIN4",
+  "output": "iso-8859-4"
+ },
+ {
+  "input": "csiSOLaTIn4",
+  "output": "iso-8859-4"
+ },
+ {
+  "input": "csisolatin4;",
+  "output": null
+ },
+ {
+  "input": "ISO-8859-4",
+  "output": "iso-8859-4"
+ },
+ {
+  "input": "IsO-8859-4",
+  "output": "iso-8859-4"
+ },
+ {
+  "input": " iso-8859-4\r\n",
+  "output": "iso-8859-4"
+ },
+ {
+  "input": "\u000biso-8859-4",
+  "output": null
+ },
+ {
+  "input": "ISO-IR-110",
+  "output": "iso-8859-4"
+ },
+ {
+  "input": "isO-IR-110",
+  "output": "iso-8859-4"
+ },
+ {
+  "input": "ISO8859-4",
+  "output": "iso-8859-4"
+ },
+ {
+  "input": "ISo8859-4",
+  "output": "iso-8859-4"
+ },
+ {
+  "input": " iso8859-4 ",
+  "output": "iso-8859-4"
+ },
+ {
+  "input": "ISO88594",
+  "output": "iso-8859-4"
+ },
+ {
+  "input": "ISO_8859-4",
+  "output": "iso-8859-4"
+ },
+ {
+  "input": "ISo_8859-4",
+  "output": "iso-8859-4"
+ },
+ {
+  "input": "ISO_8859-4:1988",
+  "output": "iso-8859-4"
+ },
+ {
+  "input": "ISo_8859-4:1988",
+  "output": "iso-8859-4"
+ },
+ {
+  "input": "_iso_8859-4:1988",
+  "output": null
+ },
+ {
+  "input": "L4",
+  "output": "iso-8859-4"
+ },
+ {
+  "input": "LATIN4",
+  "output": "iso-8859-4"
+ },
+ {
+  "input": "LATin4",
+  "output": "iso-8859-4"
+ },
+ {
+  "input": "CSISOLATINCYRILLIC",
+  "output": "iso-8859-5"
+ },
+ {
+  "input": "csISOLatInCyriLLIc",
+  "output": "iso-8859-5"
+ },
+ {
+  "input": "cscsisolatincyrillic",
+  "output": null
+ },
+ {
+  "input": "CYRILLIC",
+  "output": "iso-8859-5"
+ },
+ {
+  "input": "CyrILlic",
+  "output": "iso-8859-5"
+ },
+ {
+  "input": "cyrillic\"",
+  "output": null
+ },
+ {
+  "input": "ISO-8859-5",
+  "output": "iso-8859-5"
+ },
+ {
+  "input": "iSO-8859-5",
+  "output": "iso-8859-5"
+ },
+ {
+  "input": "csiso-8859-5",
+  "output": null
+ },
+ {
+  "input": "ISO-IR-144",
+  "output": "iso-8859-5"
+ },
+ {
+  "input": "iso-iR-144",
+  "output": "iso-8859-5"
+ },
+ {
+  "input": "\u000biso-ir-144",
+  "output": null
+ },
+ {
+  "input": "ISO8859-5",
+  "output": "iso-8859-5"
+ },
+ {
+  "input": "ISo8859-5",
+  "output": "iso-8859-5"
+ },
+ {
+  "input": "ISO88595",
+  "output": "iso-8859-5"
+ },
+ {
+  "input": "isO88595",
+  "output": "iso-8859-5"
+ },
+ {
+  "input": "\riso88595\n",
+  "output": "iso-8859-5"
+ },
+ {
+  "input": "iso88595-",
+  "output": null
+ },
+ {
+  "input": "ISO_8859-5",
+  "output": "iso-8859-5"
+ },
+ {
+  "input": "ISO_8859-5:1988",
+  "output": "iso-8859-5"
+ },
+ {
+  "input": "isO_8859-5:1988",
+  "output": "iso-8859-5"
+ },
+ {
+  "input": "ARABIC",
+  "output": "iso-8859-6"
+ },
+ {
+  "input": "ARabic",
+  "output": "iso-8859-6"
+ },
+ {
+  "input": "arabic;",
+  "output": null
+ },
+ {
+  "input": "ASMO-708",
+  "output": "iso-8859-6"
+ },
+ {
+  "input": "aSmO-708",
+  "output": "iso-8859-6"
+ },
+ {
+  "input": "CSISO88596E",
+  "output": "iso-8859-6"
+ },
+ {
+  "input": "CSIso88596E",
+  "output": "iso-8859-6"
+ },
+ {
+  "input": "CSISO88596I",
+  "output": "iso-8859-6"
+ },
+ {
+  "input": "CsiSO88596i",
+  "output": "iso-8859-6"
+ },
+ {
+  "input": "\u000bcsiso88596i",
+  "output": null
+ },
+ {
+  "input": "CSISOLATINARABIC",
+  "output": "iso-8859-6"
+ },
+ {
+  "input": "CSisOlATinARAbic",
+  "output": "iso-8859-6"
+ },
+ {
+  "input": "x-csisolatinarabic",
+  "output": null
+ },
+ {
+  "input": "ECMA-114",
+  "output": "iso-8859-6"
+ },
+ {
+  "input": "ISO-8859-6",
+  "output": "iso-8859-6"
+ },
+ {
+  "input": "IsO-8859-6",
+  "output": "iso-8859-6"
+ },
+ {
+  "input": "ISO-8859-6-E",
+  "output": "iso-8859-6"
+ },
+ {
+  "input": "ISO-8859-6-I",
+  "output": "iso-8859-6"
+ },
+ {
+  "input": "IsO-8859-6-I",
+  "output": "iso-8859-6"
+ },
+ {
+  "input": "\riso-8859-6-i ",
+  "output": "iso-8859-6"
+ },
+ {
+  "input": "csiso-8859-6-i",
+  "output": null
+ },
+ {
+  "input": "ISO-IR-127",
+  "output": "iso-8859-6"
+ },
+ {
+  "input": "ISo-IR-127",
+  "output": "iso-8859-6"
+ },
+ {
+  "input": "iso-ir-127 ",
+  "output": null
+ },
+ {
+  "input": "ISO8859-6",
+  "output": "iso-8859-6"
+ },
+ {
+  "input": "iso8859-6;",
+  "output": null
+ },
+ {
+  "input": "\u000biso8859-6",
+  "output": null
+ },
+ {
+  "input": "ISO88596",
+  "output": "iso-8859-6"
+ },
+ {
+  "input": "ISo88596",
+  "output": "iso-8859-6"
+ },
+ {
+  "input": "ISO_8859-6",
+  "output": "iso-8859-6"
+ },
+ {
+  "input": "ISo_8859-6",
+  "output": "iso-8859-6"
+ },
+ {
+  "input": "\tiso_8859-6\r\n",
+  "output": "iso-8859-6"
+ },
+ {
+  "input": "ISO_8859-6:1987",
+  "output": "iso-8859-6"
+ },
+ {
+  "input": "ISo_8859-6:1987",
+  "output": "iso-8859-6"
+ },
+ {
+  "input": " \t iso_8859-6:1987\r\n",
+  "output": "iso-8859-6"
+ },
+ {
+  "input": "iso_8859-6:1987\u000b",
+  "output": null
+ },
+ {
+  "input": "CSISOLATINGREEK",
+  "output": "iso-8859-7"
+ },
+ {
+  "input": "csIsOlaTINGreEK",
+  "output": "iso-8859-7"
+ },
+ {
+  "input": "ECMA-118",
+  "output": "iso-8859-7"
+ },
+ {
+  "input": "Ecma-118",
+  "output": "iso-8859-7"
+ },
+ {
+  "input": "ELOT_928",
+  "output": "iso-8859-7"
+ },
+ {
+  "input": "eLOT_928",
+  "output": "iso-8859-7"
+ },
+ {
+  "input": " \t elot_928\r\n",
+  "output": "iso-8859-7"
+ },
+ {
+  "input": "GREEK",
+  "output": "iso-8859-7"
+ },
+ {
+  "input": "gReeK",
+  "output": "iso-8859-7"
+ },
+ {
+  "input": " \t greek\r\n",
+  "output": "iso-8859-7"
+ },
+ {
+  "input": "GREEK8",
+  "output": "iso-8859-7"
+ },
+ {
+  "input": "grEeK8",
+  "output": "iso-8859-7"
+ },
+ {
+  "input": "ISO-8859-7",
+  "output": "iso-8859-7"
+ },
+ {
+  "input": "IsO-8859-7",
+  "output": "iso-8859-7"
+ },
+ {
+  "input": "\u000biso-8859-7",
+  "output": null
+ },
+ {
+  "input": "ISO-IR-126",
+  "output": "iso-8859-7"
+ },
+ {
+  "input": "iSO-iR-126",
+  "output": "iso-8859-7"
+ },
+ {
+  "input": "\u000biso-ir-126",
+  "output": null
+ },
+ {
+  "input": "ISO8859-7",
+  "output": "iso-8859-7"
+ },
+ {
+  "input": "ISo8859-7",
+  "output": "iso-8859-7"
+ },
+ {
+  "input": "ISO88597",
+  "output": "iso-8859-7"
+ },
+ {
+  "input": "iSO88597",
+  "output": "iso-8859-7"
+ },
+ {
+  "input": "\fiso88597\n",
+  "output": "iso-8859-7"
+ },
+ {
+  "input": "ISO_8859-7",
+  "output": "iso-8859-7"
+ },
+ {
+  "input": "iso_8859-7\u000b",
+  "output": null
+ },
+ {
+  "input": "ISO_8859-7:1987",
+  "output": "iso-8859-7"
+ },
+ {
+  "input": "iSO_8859-7:1987",
+  "output": "iso-8859-7"
+ },
+ {
+  "input": "SUN_EU_GREEK",
+  "output": "iso-8859-7"
+ },
+ {
+  "input": "sUN_Eu_greEk",
+  "output": "iso-8859-7"
+ },
+ {
+  "input": "CSISO88598E",
+  "output": "iso-8859-8"
+ },
+ {
+  "input": "CsiSo88598e",
+  "output": "iso-8859-8"
+ },
+ {
+  "input": "\fcsiso88598e ",
+  "output": "iso-8859-8"
+ },
+ {
+  "input": "CSISOLATINHEBREW",
+  "output": "iso-8859-8"
+ },
+ {
+  "input": "cSISoLAtInHeBREw",
+  "output": "iso-8859-8"
+ },
+ {
+  "input": "HEBREW",
+  "output": "iso-8859-8"
+ },
+ {
+  "input": "HebReW",
+  "output": "iso-8859-8"
+ },
+ {
+  "input": "ISO-8859-8",
+  "output": "iso-8859-8"
+ },
+ {
+  "input": "\tiso-8859-8 ",
+  "output": "iso-8859-8"
+ },
+ {
+  "input": "ISO-8859-8-E",
+  "output": "iso-8859-8"
+ },
+ {
+  "input": "Iso-8859-8-e",
+  "output": "iso-8859-8"
+ },
+ {
+  "input": "_iso-8859-8-e",
+  "output": null
+ },
+ {
+  "input": "ISO-IR-138",
+  "output": "iso-8859-8"
+ },
+ {
+  "input": " iso-ir-138",
+  "output": null
+ },
+ {
+  "input": "ISO8859-8",
+  "output": "iso-8859-8"
+ },
+ {
+  "input": "IsO8859-8",
+  "output": "iso-8859-8"
+ },
+ {
+  "input": "\tiso8859-8\r\n",
+  "output": "iso-8859-8"
+ },
+ {
+  "input": "ISO88598",
+  "output": "iso-8859-8"
+ },
+ {
+  "input": "Iso88598",
+  "output": "iso-8859-8"
+ },
+ {
+  "input": " \t iso88598",
+  "output": "iso-8859-8"
+ },
+ {
+  "input": "ISO_8859-8",
+  "output": "iso-8859-8"
+ },
+ {
+  "input": "iSo_8859-8",
+  "output": "iso-8859-8"
+ },
+ {
+  "input": "\u000biso_8859-8",
+  "output": null
+ },
+ {
+  "input": "ISO_8859-8:1988",
+  "output": "iso-8859-8"
+ },
+ {
+  "input": "iSo_8859-8:1988",
+  "output": "iso-8859-8"
+ },
+ {
+  "input": " \t iso_8859-8:1988\n",
+  "output": "iso-8859-8"
+ },
+ {
+  "input": "csiso_8859-8:1988",
+  "output": null
+ },
+ {
+  "input": "VISUAL",
+  "output": "iso-8859-8"
+ },
+ {
+  "input": "visUAL",
+  "output": "iso-8859-8"
+ },
+ {
+  "input": "\u000bvisual",
+  "output": null
+ },
+ {
+  "input": "CSISO88598I",
+  "output": "iso-8859-8-i"
+ },
+ {
+  "input": "Csiso88598i",
+  "output": "iso-8859-8-i"
+ },
+ {
+  "input": "x-csiso88598i",
+  "output": null
+ },
+ {
+  "input": "ISO-8859-8-I",
+  "output": "iso-8859-8-i"
+ },
+ {
+  "input": "ISO-8859-8-i",
+  "output": "iso-8859-8-i"
+ },
+ {
+  "input": "_iso-8859-8-i",
+  "output": null
+ },
+ {
+  "input": "LOGICAL",
+  "output": "iso-8859-8-i"
+ },
+ {
+  "input": "lOgiCAl",
+  "output": "iso-8859-8-i"
+ },
+ {
+  "input": "\tlogical",
+  "output": "iso-8859-8-i"
+ },
+ {
+  "input": "CSISOLATIN6",
+  "output": "iso-8859-10"
+ },
+ {
+  "input": "CsisolATIN6",
+  "output": "iso-8859-10"
+ },
+ {
+  "input": "ISO-8859-10",
+  "output": "iso-8859-10"
+ },
+ {
+  "input": "ISo-8859-10",
+  "output": "iso-8859-10"
+ },
+ {
+  "input": "ISO-IR-157",
+  "output": "iso-8859-10"
+ },
+ {
+  "input": "ISo-IR-157",
+  "output": "iso-8859-10"
+ },
+ {
+  "input": "ISO8859-10",
+  "output": "iso-8859-10"
+ },
+ {
+  "input": "\niso8859-10\r\n",
+  "output": "iso-8859-10"
+ },
+ {
+  "input": "ISO885910",
+  "output": "iso-8859-10"
+ },
+ {
+  "input": "ISo885910",
+  "output": "iso-8859-10"
+ },
+ {
+  "input": "L6",
+  "output": "iso-8859-10"
+ },
+ {
+  "input": "\rl6 ",
+  "output": "iso-8859-10"
+ },
+ {
+  "input": "csl6",
+  "output": null
+ },
+ {
+  "input": "LATIN6",
+  "output": "iso-8859-10"
+ },
+ {
+  "input": "lATiN6",
+  "output": "iso-8859-10"
+ },
+ {
+  "input": " latin6\n",
+  "output": "iso-8859-10"
+ },
+ {
+  "input": "ISO-8859-13",
+  "output": "iso-8859-13"
+ },
+ {
+  "input": "csiso-8859-13",
+  "output": null
+ },
+ {
+  "input": "ISO8859-13",
+  "output": "iso-8859-13"
+ },
+ {
+  "input": "ISO885913",
+  "output": "iso-8859-13"
+ },
+ {
+  "input": "IsO885913",
+  "output": "iso-8859-13"
+ },
+ {
+  "input": " iso885913",
+  "output": "iso-8859-13"
+ },
+ {
+  "input": "ISO-8859-14",
+  "output": "iso-8859-14"
+ },
+ {
+  "input": "isO-8859-14",
+  "output": "iso-8859-14"
+ },
+ {
+  "input": "ISO8859-14",
+  "output": "iso-8859-14"
+ },
+ {
+  "input": "IsO8859-14",
+  "output": "iso-8859-14"
+ },
+ {
+  "input": " iso8859-14",
+  "output": "iso-8859-14"
+ },
+ {
+  "input": "iso8859-14\"",
+  "output": null
+ },
+ {
+  "input": "ISO885914",
+  "output": "iso-8859-14"
+ },
+ {
+  "input": "Iso885914",
+  "output": "iso-8859-14"
+ },
+ {
+  "input": "CSISOLATIN9",
+  "output": "iso-8859-15"
+ },
+ {
+  "input": "cSiSOLatiN9",
+  "output": "iso-8859-15"
+ },
+ {
+  "input": "\tcsisolatin9 ",
+  "output": "iso-8859-15"
+ },
+ {
+  "input": "\u000bcsisolatin9",
+  "output": null
+ },
+ {
+  "input": "ISO-8859-15",
+  "output": "iso-8859-15"
+ },
+ {
+  "input": "Iso-8859-15",
+  "output": "iso-8859-15"
+ },
+ {
+  "input": "ISO8859-15",
+  "output": "iso-8859-15"
+ },
+ {
+  "input": "IsO8859-15",
+  "output": "iso-8859-15"
+ },
+ {
+  "input": "ISO885915",
+  "output": "iso-8859-15"
+ },
+ {
+  "input": "Iso885915",
+  "output": "iso-8859-15"
+ },
+ {
+  "input": "\tiso885915 ",
+  "output": "iso-8859-15"
+ },
+ {
+  "input": "ISO_8859-15",
+  "output": "iso-8859-15"
+ },
+ {
+  "input": "isO_8859-15",
+  "output": "iso-8859-15"
+ },
+ {
+  "input": "L9",
+  "output": "iso-8859-15"
+ },
+ {
+  "input": "ISO-8859-16",
+  "output": null
+ },
+ {
+  "input": "isO-8859-16",
+  "output": null
+ },
+ {
+  "input": " iso-8859-16 ",
+  "output": null
+ },
+ {
+  "input": " iso-8859-16",
+  "output": null
+ },
+ {
+  "input": "CSKOI8R",
+  "output": "koi8-r"
+ },
+ {
+  "input": "csKOI8R",
+  "output": "koi8-r"
+ },
+ {
+  "input": "\tcskoi8r ",
+  "output": "koi8-r"
+ },
+ {
+  "input": "KOI",
+  "output": "koi8-r"
+ },
+ {
+  "input": "KOi",
+  "output": "koi8-r"
+ },
+ {
+  "input": "KOI8",
+  "output": "koi8-r"
+ },
+ {
+  "input": " koi8\n",
+  "output": "koi8-r"
+ },
+ {
+  "input": "KOI8-R",
+  "output": "koi8-r"
+ },
+ {
+  "input": "KOi8-R",
+  "output": "koi8-r"
+ },
+ {
+  "input": "\tkoi8-r ",
+  "output": "koi8-r"
+ },
+ {
+  "input": "KOI8_R",
+  "output": "koi8-r"
+ },
+ {
+  "input": "Koi8_r",
+  "output": "koi8-r"
+ },
+ {
+  "input": "KOI8-RU",
+  "output": "koi8-u"
+ },
+ {
+  "input": "KoI8-RU",
+  "output": "koi8-u"
+ },
+ {
+  "input": "\rkoi8-ru\r\n",
+  "output": "koi8-u"
+ },
+ {
+  "input": "KOI8-U",
+  "output": "koi8-u"
+ },
+ {
+  "input": "kOi8-u",
+  "output": "koi8-u"
+ },
+ {
+  "input": "CSMACINTOSH",
+  "output": "macintosh"
+ },
+ {
+  "input": "CSmACIntOsh",
+  "output": "macintosh"
+ },
+ {
+  "input": "MAC",
+  "output": "macintosh"
+ },
+ {
+  "input": "MaC",
+  "output": "macintosh"
+ },
+ {
+  "input": "MACINTOSH",
+  "output": "macintosh"
+ },
+ {
+  "input": "MAcintosh",
+  "output": "macintosh"
+ },
+ {
+  "input": "\rmacintosh\r\n",
+  "output": "macintosh"
+ },
+ {
+  "input": "macintosh\"",
+  "output": null
+ },
+ {
+  "input": "X-MAC-ROMAN",
+  "output": "macintosh"
+ },
+ {
+  "input": "x-MAC-RoMAN",
+  "output": "macintosh"
+ },
+ {
+  "input": "DOS-874",
+  "output": "windows-874"
+ },
+ {
+  "input": "dOS-874",
+  "output": "windows-874"
+ },
+ {
+  "input": "ISO-8859-11",
+  "output": "windows-874"
+ },
+ {
+  "input": "iSo-8859-11",
+  "output": "windows-874"
+ },
+ {
+  "input": "\fiso-8859-11",
+  "output": "windows-874"
+ },
+ {
+  "input": "ISO8859-11",
+  "output": "windows-874"
+ },
+ {
+  "input": "IsO8859-11",
+  "output": "windows-874"
+ },
+ {
+  "input": "ISO885911",
+  "output": "windows-874"
+ },
+ {
+  "input": "Iso885911",
+  "output": "windows-874"
+ },
+ {
+  "input": "\fiso885911\r\n",
+  "output": "windows-874"
+ },
+ {
+  "input": "TIS-620",
+  "output": "windows-874"
+ },
+ {
+  "input": "TIs-620",
+  "output": "windows-874"
+ },
+ {
+  "input": "\u000btis-620",
+  "output": null
+ },
+ {
+  "input": "WINDOWS-874",
+  "output": "windows-874"
+ },
+ {
+  "input": "WInDOws-874",
+  "output": "windows-874"
+ },
+ {
+  "input": "\fwindows-874\n",
+  "output": "windows-874"
+ },
+ {
+  "input": "windows-874\u000b",
+  "output": null
+ },
+ {
+  "input": "_windows-874",
+  "output": null
+ },
+ {
+  "input": "CP1250",
+  "output": "windows-1250"
+ },
+ {
+  "input": "WINDOWS-1250",
+  "output": "windows-1250"
+ },
+ {
+  "input": "wINdOws-1250",
+  "output": "windows-1250"
+ },
+ {
+  "input": "X-CP1250",
+  "output": "windows-1250"
+ },
+ {
+  "input": "X-cp1250",
+  "output": "windows-1250"
+ },
+ {
+  "input": "x-cp1250\u000b",
+  "output": null
+ },
+ {
+  "input": "CP1251",
+  "output": "windows-1251"
+ },
+ {
+  "input": " cp1251",
+  "output": null
+ },
+ {
+  "input": "WINDOWS-1251",
+  "output": "windows-1251"
+ },
+ {
+  "input": "windOWS-1251",
+  "output": "windows-1251"
+ },
+ {
+  "input": "X-CP1251",
+  "output": "windows-1251"
+ },
+ {
+  "input": "x-CP1251",
+  "output": "windows-1251"
+ },
+ {
+  "input": "\tx-cp1251 ",
+  "output": "windows-1251"
+ },
+ {
+  "input": "ANSI_X3.4-1968",
+  "output": "windows-1252"
+ },
+ {
+  "input": "ANsI_x3.4-1968",
+  "output": "windows-1252"
+ },
+ {
+  "input": "\nansi_x3.4-1968 ",
+  "output": "windows-1252"
+ },
+ {
+  "input": "ASCII",
+  "output": "windows-1252"
+ },
+ {
+  "input": "AsCII",
+  "output": "windows-1252"
+ },
+ {
+  "input": "CP1252",
+  "output": "windows-1252"
+ },
+ {
+  "input": "CP819",
+  "output": "windows-1252"
+ },
+ {
+  "input": " cp819",
+  "output": "windows-1252"
+ },
+ {
+  "input": "CSISOLATIN1",
+  "output": "windows-1252"
+ },
+ {
+  "input": "csIsOLAtiN1",
+  "output": "windows-1252"
+ },
+ {
+  "input": "\fcsisolatin1",
+  "output": "windows-1252"
+ },
+ {
+  "input": "IBM819",
+  "output": "windows-1252"
+ },
+ {
+  "input": "IbM819",
+  "output": "windows-1252"
+ },
+ {
+  "input": "\nibm819",
+  "output": "windows-1252"
+ },
+ {
+  "input": "ISO-8859-1",
+  "output": "windows-1252"
+ },
+ {
+  "input": "IsO-8859-1",
+  "output": "windows-1252"
+ },
+ {
+  "input": "ISO-IR-100",
+  "output": "windows-1252"
+ },
+ {
+  "input": "IsO-IR-100",
+  "output": "windows-1252"
+ },
+ {
+  "input": "iso-ir-100\"",
+  "output": null
+ },
+ {
+  "input": "csiso-ir-100",
+  "output": null
+ },
+ {
+  "input": "ISO8859-1",
+  "output": "windows-1252"
+ },
+ {
+  "input": "isO8859-1",
+  "output": "windows-1252"
+ },
+ {
+  "input": "ISO88591",
+  "output": "windows-1252"
+ },
+ {
+  "input": "iSo88591",
+  "output": "windows-1252"
+ },
+ {
+  "input": " iso88591",
+  "output": null
+ },
+ {
+  "input": "ISO_8859-1",
+  "output": "windows-1252"
+ },
+ {
+  "input": "\niso_8859-1",
+  "output": "windows-1252"
+ },
+ {
+  "input": "ISO_8859-1:1987",
+  "output": "windows-1252"
+ },
+ {
+  "input": "ISo_8859-1:1987",
+  "output": "windows-1252"
+ },
+ {
+  "input": "L1",
+  "output": "windows-1252"
+ },
+ {
+  "input": "LATIN1",
+  "output": "windows-1252"
+ },
+ {
+  "input": "LatiN1",
+  "output": "windows-1252"
+ },
+ {
+  "input": "US-ASCII",
+  "output": "windows-1252"
+ },
+ {
+  "input": "US-Ascii",
+  "output": "windows-1252"
+ },
+ {
+  "input": "us-ascii-",
+  "output": null
+ },
+ {
+  "input": "x-us-ascii",
+  "output": null
+ },
+ {
+  "input": "WINDOWS-1252",
+  "output": "windows-1252"
+ },
+ {
+  "input": "WindoWs-1252",
+  "output": "windows-1252"
+ },
+ {
+  "input": "X-CP1252",
+  "output": "windows-1252"
+ },
+ {
+  "input": "x-Cp1252",
+  "output": "windows-1252"
+ },
+ {
+  "input": "\rx-cp1252\r\n",
+  "output": "windows-1252"
+ },
+ {
+  "input": "CP1253",
+  "output": "windows-1253"
+ },
+ {
+  "input": "WINDOWS-1253",
+  "output": "windows-1253"
+ },
+ {
+  "input": "WinDOwS-1253",
+  "output": "windows-1253"
+ },
+ {
+  "input": "windows-1253-",
+  "output": null
+ },
+ {
+  "input": "X-CP1253",
+  "output": "windows-1253"
+ },
+ {
+  "input": "X-cp1253",
+  "output": "windows-1253"
+ },
+ {
+  "input": "CP1254",
+  "output": "windows-1254"
+ },
+ {
+  "input": " cp1254",
+  "output": null
+ },
+ {
+  "input": "CSISOLATIN5",
+  "output": "windows-1254"
+ },
+ {
+  "input": "cSIsOlatiN5",
+  "output": "windows-1254"
+ },
+ {
+  "input": "ISO-8859-9",
+  "output": "windows-1254"
+ },
+ {
+  "input": "ISO-IR-148",
+  "output": "windows-1254"
+ },
+ {
+  "input": "iso-Ir-148",
+  "output": "windows-1254"
+ },
+ {
+  "input": "ISO8859-9",
+  "output": "windows-1254"
+ },
+ {
+  "input": "ISo8859-9",
+  "output": "windows-1254"
+ },
+ {
+  "input": " \t iso8859-9 ",
+  "output": "windows-1254"
+ },
+ {
+  "input": "ISO88599",
+  "output": "windows-1254"
+ },
+ {
+  "input": "isO88599",
+  "output": "windows-1254"
+ },
+ {
+  "input": "\niso88599\n",
+  "output": "windows-1254"
+ },
+ {
+  "input": "iso88599\u0000",
+  "output": null
+ },
+ {
+  "input": "ISO_8859-9",
+  "output": "windows-1254"
+ },
+ {
+  "input": "iSO_8859-9",
+  "output": "windows-1254"
+ },
+ {
+  "input": "ISO_8859-9:1989",
+  "output": "windows-1254"
+ },
+ {
+  "input": "iSO_8859-9:1989",
+  "output": "windows-1254"
+ },
+ {
+  "input": "L5",
+  "output": "windows-1254"
+ },
+ {
+  "input": "LATIN5",
+  "output": "windows-1254"
+ },
+ {
+  "input": "LATIn5",
+  "output": "windows-1254"
+ },
+ {
+  "input": "WINDOWS-1254",
+  "output": "windows-1254"
+ },
+ {
+  "input": "wINDoWs-1254",
+  "output": "windows-1254"
+ },
+ {
+  "input": "\fwindows-1254 ",
+  "output": "windows-1254"
+ },
+ {
+  "input": "X-CP1254",
+  "output": "windows-1254"
+ },
+ {
+  "input": "X-Cp1254",
+  "output": "windows-1254"
+ },
+ {
+  "input": "CP1255",
+  "output": "windows-1255"
+ },
+ {
+  "input": "Cp1255",
+  "output": "windows-1255"
+ },
+ {
+  "input": "\ncp1255\r\n",
+  "output": "windows-1255"
+ },
+ {
+  "input": "WINDOWS-1255",
+  "output": "windows-1255"
+ },
+ {
+  "input": "WiNDOWs-1255",
+  "output": "windows-1255"
+ },
+ {
+  "input": "windows-1255\u000b",
+  "output": null
+ },
+ {
+  "input": "X-CP1255",
+  "output": "windows-1255"
+ },
+ {
+  "input": "CP1256",
+  "output": "windows-1256"
+ },
+ {
+  "input": "Cp1256",
+  "output": "windows-1256"
+ },
+ {
+  "input": "\tcp1256\r\n",
+  "output": "windows-1256"
+ },
+ {
+  "input": "WINDOWS-1256",
+  "output": "windows-1256"
+ },
+ {
+  "input": "WindOwS-1256",
+  "output": "windows-1256"
+ },
+ {
+  "input": "x-windows-1256",
+  "output": null
+ },
+ {
+  "input": "X-CP1256",
+  "output": "windows-1256"
+ },
+ {
+  "input": "x-Cp1256",
+  "output": "windows-1256"
+ },
+ {
+  "input": " x-cp1256 ",
+  "output": "windows-1256"
+ },
+ {
+  "input": "CP1257",
+  "output": "windows-1257"
+ },
+ {
+  "input": "Cp1257",
+  "output": "windows-1257"
+ },
+ {
+  "input": "WINDOWS-1257",
+  "output": "windows-1257"
+ },
+ {
+  "input": "wINdowS-1257",
+  "output": "windows-1257"
+ },
+ {
+  "input": "windows-1257\"",
+  "output": null
+ },
+ {
+  "input": "X-CP1257",
+  "output": "windows-1257"
+ },
+ {
+  "input": "x-CP1257",
+  "output": "windows-1257"
+ },
+ {
+  "input": "\u000bx-cp1257",
+  "output": null
+ },
+ {
+  "input": "CP1258",
+  "output": "windows-1258"
+ },
+ {
+  "input": "Cp1258",
+  "output": "windows-1258"
+ },
+ {
+  "input": "WINDOWS-1258",
+  "output": "windows-1258"
+ },
+ {
+  "input": "wiNdOWs-1258",
+  "output": "windows-1258"
+ },
+ {
+  "input": "windows-1258\u000b",
+  "output": null
+ },
+ {
+  "input": "X-CP1258",
+  "output": "windows-1258"
+ },
+ {
+  "input": "X-MAC-CYRILLIC",
+  "output": "x-mac-cyrillic"
+ },
+ {
+  "input": "X-mAC-cYriLLIC",
+  "output": "x-mac-cyrillic"
+ },
+ {
+  "input": "\tx-mac-cyrillic\r\n",
+  "output": "x-mac-cyrillic"
+ },
+ {
+  "input": "x-mac-cyrillic_",
+  "output": null
+ },
+ {
+  "input": " x-mac-cyrillic",
+  "output": null
+ },
+ {
+  "input": "X-MAC-UKRAINIAN",
+  "output": "x-mac-cyrillic"
+ },
+ {
+  "input": "x-MaC-ukrAINian",
+  "output": "x-mac-cyrillic"
+ },
+ {
+  "input": "x-x-mac-ukrainian",
+  "output": null
+ },
+ {
+  "input": "CHINESE",
+  "output": "gbk"
+ },
+ {
+  "input": "ChINEsE",
+  "output": "gbk"
+ },
+ {
+  "input": "CSGB2312",
+  "output": "gbk"
+ },
+ {
+  "input": "cSgb2312",
+  "output": "gbk"
+ },
+ {
+  "input": "\fcsgb2312\n",
+  "output": "gbk"
+ },
+ {
+  "input": "\u000bcsgb2312",
+  "output": null
+ },
+ {
+  "input": "CSISO58GB231280",
+  "output": "gbk"
+ },
+ {
+  "input": "CsisO58gb231280",
+  "output": "gbk"
+ },
+ {
+  "input": "GB2312",
+  "output": "gbk"
+ },
+ {
+  "input": "Gb2312",
+  "output": "gbk"
+ },
+ {
+  "input": "\fgb2312",
+  "output": "gbk"
+ },
+ {
+  "input": "GB_2312",
+  "output": "gbk"
+ },
+ {
+  "input": "gB_2312",
+  "output": "gbk"
+ },
+ {
+  "input": "gb_2312\u000b",
+  "output": null
+ },
+ {
+  "input": "GB_2312-80",
+  "output": "gbk"
+ },
+ {
+  "input": "Gb_2312-80",
+  "output": "gbk"
+ },
+ {
+  "input": "GBK",
+  "output": "gbk"
+ },
+ {
+  "input": "ISO-IR-58",
+  "output": "gbk"
+ },
+ {
+  "input": "Iso-iR-58",
+  "output": "gbk"
+ },
+ {
+  "input": " \t iso-ir-58\r\n",
+  "output": "gbk"
+ },
+ {
+  "input": "x-iso-ir-58",
+  "output": null
+ },
+ {
+  "input": "X-GBK",
+  "output": "gbk"
+ },
+ {
+  "input": "X-gBk",
+  "output": "gbk"
+ },
+ {
+  "input": " x-gbk",
+  "output": null
+ },
+ {
+  "input": "GB18030",
+  "output": "gb18030"
+ },
+ {
+  "input": "gb18030;",
+  "output": null
+ },
+ {
+  "input": "BIG5",
+  "output": "big5"
+ },
+ {
+  "input": "bIg5",
+  "output": "big5"
+ },
+ {
+  "input": "big5-",
+  "output": null
+ },
+ {
+  "input": "BIG5-HKSCS",
+  "output": "big5"
+ },
+ {
+  "input": "bIg5-hKScs",
+  "output": "big5"
+ },
+ {
+  "input": "CN-BIG5",
+  "output": "big5"
+ },
+ {
+  "input": "cN-Big5",
+  "output": "big5"
+ },
+ {
+  "input": "\fcn-big5",
+  "output": "big5"
+ },
+ {
+  "input": "CSBIG5",
+  "output": "big5"
+ },
+ {
+  "input": "CsBIG5",
+  "output": "big5"
+ },
+ {
+  "input": "X-X-BIG5",
+  "output": "big5"
+ },
+ {
+  "input": "x-X-big5",
+  "output": "big5"
+ },
+ {
+  "input": "\fx-x-big5",
+  "output": "big5"
+ },
+ {
+  "input": "x-x-big5-",
+  "output": null
+ },
+ {
+  "input": "CSEUCPKDFMTJAPANESE",
+  "output": "euc-jp"
+ },
+ {
+  "input": "CSEUCpkdfmTJAPANeSe",
+  "output": "euc-jp"
+ },
+ {
+  "input": "\fcseucpkdfmtjapanese\r\n",
+  "output": "euc-jp"
+ },
+ {
+  "input": "cseucpkdfmtjapanese\u0000",
+  "output": null
+ },
+ {
+  "input": "EUC-JP",
+  "output": "euc-jp"
+ },
+ {
+  "input": "eUc-jp",
+  "output": "euc-jp"
+ },
+ {
+  "input": "X-EUC-JP",
+  "output": "euc-jp"
+ },
+ {
+  "input": "X-EUc-jp",
+  "output": "euc-jp"
+ },
+ {
+  "input": " \t x-euc-jp",
+  "output": "euc-jp"
+ },
+ {
+  "input": "x-euc-jp-",
+  "output": null
+ },
+ {
+  "input": "CSISO2022JP",
+  "output": "iso-2022-jp"
+ },
+ {
+  "input": "cSiso2022jp",
+  "output": "iso-2022-jp"
+ },
+ {
+  "input": "ISO-2022-JP",
+  "output": "iso-2022-jp"
+ },
+ {
+  "input": "iso-2022-Jp",
+  "output": "iso-2022-jp"
+ },
+ {
+  "input": "CSSHIFTJIS",
+  "output": "shift_jis"
+ },
+ {
+  "input": "CsShIfTjiS",
+  "output": "shift_jis"
+ },
+ {
+  "input": "MS932",
+  "output": "shift_jis"
+ },
+ {
+  "input": " ms932\r\n",
+  "output": "shift_jis"
+ },
+ {
+  "input": "MS_KANJI",
+  "output": "shift_jis"
+ },
+ {
+  "input": "ms_kanJi",
+  "output": "shift_jis"
+ },
+ {
+  "input": "SHIFT-JIS",
+  "output": "shift_jis"
+ },
+ {
+  "input": "ShiFT-JIS",
+  "output": "shift_jis"
+ },
+ {
+  "input": "\rshift-jis\r\n",
+  "output": "shift_jis"
+ },
+ {
+  "input": "SHIFT_JIS",
+  "output": "shift_jis"
+ },
+ {
+  "input": "ShiFt_Jis",
+  "output": "shift_jis"
+ },
+ {
+  "input": "\fshift_jis\n",
+  "output": "shift_jis"
+ },
+ {
+  "input": "SJIS",
+  "output": "shift_jis"
+ },
+ {
+  "input": "sJIS",
+  "output": "shift_jis"
+ },
+ {
+  "input": "WINDOWS-31J",
+  "output": "shift_jis"
+ },
+ {
+  "input": "WindowS-31J",
+  "output": "shift_jis"
+ },
+ {
+  "input": " windows-31j\r\n",
+  "output": "shift_jis"
+ },
+ {
+  "input": "X-SJIS",
+  "output": "shift_jis"
+ },
+ {
+  "input": "X-sJis",
+  "output": "shift_jis"
+ },
+ {
+  "input": " \t x-sjis ",
+  "output": "shift_jis"
+ },
+ {
+  "input": "CSEUCKR",
+  "output": "euc-kr"
+ },
+ {
+  "input": "CSeuckr",
+  "output": "euc-kr"
+ },
+ {
+  "input": "CSKSC56011987",
+  "output": "euc-kr"
+ },
+ {
+  "input": "cSKSC56011987",
+  "output": "euc-kr"
+ },
+ {
+  "input": "EUC-KR",
+  "output": "euc-kr"
+ },
+ {
+  "input": "eUc-kR",
+  "output": "euc-kr"
+ },
+ {
+  "input": "\neuc-kr\n",
+  "output": "euc-kr"
+ },
+ {
+  "input": "ISO-IR-149",
+  "output": "euc-kr"
+ },
+ {
+  "input": "ISo-iR-149",
+  "output": "euc-kr"
+ },
+ {
+  "input": "KOREAN",
+  "output": "euc-kr"
+ },
+ {
+  "input": "kORean",
+  "output": "euc-kr"
+ },
+ {
+  "input": "KS_C_5601-1987",
+  "output": "euc-kr"
+ },
+ {
+  "input": "Ks_c_5601-1987",
+  "output": "euc-kr"
+ },
+ {
+  "input": "\nks_c_5601-1987\r\n",
+  "output": "euc-kr"
+ },
+ {
+  "input": "KS_C_5601-1989",
+  "output": "euc-kr"
+ },
+ {
+  "input": "kS_c_5601-1989",
+  "output": "euc-kr"
+ },
+ {
+  "input": "_ks_c_5601-1989",
+  "output": null
+ },
+ {
+  "input": "KSC5601",
+  "output": "euc-kr"
+ },
+ {
+  "input": "KsC5601",
+  "output": "euc-kr"
+ },
+ {
+  "input": "x-ksc5601",
+  "output": null
+ },
+ {
+  "input": "KSC_5601",
+  "output": "euc-kr"
+ },
+ {
+  "input": "ksC_5601",
+  "output": "euc-kr"
+ },
+ {
+  "input": "\rksc_5601",
+  "output": "euc-kr"
+ },
+ {
+  "input": "\u000bksc_5601",
+  "output": null
+ },
+ {
+  "input": "WINDOWS-949",
+  "output": "euc-kr"
+ },
+ {
+  "input": "winDOwS-949",
+  "output": "euc-kr"
+ },
+ {
+  "input": "\rwindows-949\r\n",
+  "output": "euc-kr"
+ },
+ {
+  "input": "CSISO2022KR",
+  "output": null
+ },
+ {
+  "input": "csISo2022KR",
+  "output": null
+ },
+ {
+  "input": "HZ-GB-2312",
+  "output": null
+ },
+ {
+  "input": "hZ-gb-2312",
+  "output": null
+ },
+ {
+  "input": "ISO-2022-CN",
+  "output": null
+ },
+ {
+  "input": "ISO-2022-CN-EXT",
+  "output": null
+ },
+ {
+  "input": "ISo-2022-Cn-ExT",
+  "output": null
+ },
+ {
+  "input": "ISO-2022-KR",
+  "output": null
+ },
+ {
+  "input": "ISo-2022-kR",
+  "output": null
+ },
+ {
+  "input": "\tiso-2022-kr",
+  "output": null
+ },
+ {
+  "input": "REPLACEMENT",
+  "output": null
+ },
+ {
+  "input": "REPlACEMeNT",
+  "output": null
+ },
+ {
+  "input": "replacement\u0000",
+  "output": null
+ },
+ {
+  "input": "csreplacement",
+  "output": null
+ },
+ {
+  "input": "UNICODEFFFE",
+  "output": "utf-16be"
+ },
+ {
+  "input": "unIcODefFfE",
+  "output": "utf-16be"
+ },
+ {
+  "input": "\runicodefffe\n",
+  "output": "utf-16be"
+ },
+ {
+  "input": "unicodefffe;",
+  "output": null
+ },
+ {
+  "input": "UTF-16BE",
+  "output": "utf-16be"
+ },
+ {
+  "input": "UtF-16Be",
+  "output": "utf-16be"
+ },
+ {
+  "input": "utf-16be-",
+  "output": null
+ },
+ {
+  "input": "csutf-16be",
+  "output": null
+ },
+ {
+  "input": "CSUNICODE",
+  "output": "utf-16le"
+ },
+ {
+  "input": "CsuNICodE",
+  "output": "utf-16le"
+ },
+ {
+  "input": " csunicode\r\n",
+  "output": "utf-16le"
+ },
+ {
+  "input": "ISO-10646-UCS-2",
+  "output": "utf-16le"
+ },
+ {
+  "input": "iso-10646-Ucs-2",
+  "output": "utf-16le"
+ },
+ {
+  "input": "UCS-2",
+  "output": "utf-16le"
+ },
+ {
+  "input": "uCS-2",
+  "output": "utf-16le"
+ },
+ {
+  "input": "UNICODE",
+  "output": "utf-16le"
+ },
+ {
+  "input": "UnicODE",
+  "output": "utf-16le"
+ },
+ {
+  "input": "UNICODEFEFF",
+  "output": "utf-16le"
+ },
+ {
+  "input": "UNICODefefF",
+  "output": "utf-16le"
+ },
+ {
+  "input": "UTF-16",
+  "output": "utf-16le"
+ },
+ {
+  "input": "uTf-16",
+  "output": "utf-16le"
+ },
+ {
+  "input": "utf-16 ",
+  "output": null
+ },
+ {
+  "input": "\u000butf-16",
+  "output": null
+ },
+ {
+  "input": "UTF-16LE",
+  "output": "utf-16le"
+ },
+ {
+  "input": "uTF-16le",
+  "output": "utf-16le"
+ },
+ {
+  "input": "utf-16le\u000b",
+  "output": null
+ },
+ {
+  "input": "X-USER-DEFINED",
+  "output": null
+ },
+ {
+  "input": "x-USer-DeFINEd",
+  "output": null
+ },
+ {
+  "input": "UTF-7",
+  "output": null
+ },
+ {
+  "input": "UTf-7",
+  "output": null
+ },
+ {
+  "input": "BINARY",
+  "output": null
+ },
+ {
+  "input": "bINarY",
+  "output": null
+ },
+ {
+  "input": "UTF-32",
+  "output": null
+ },
+ {
+  "input": "UTF-32LE",
+  "output": null
+ },
+ {
+  "input": "uTf-32le",
+  "output": null
+ },
+ {
+  "input": " utf-32le",
+  "output": null
+ },
+ {
+  "input": "UTF8MB4",
+  "output": null
+ },
+ {
+  "input": "UTf8MB4",
+  "output": null
+ },
+ {
+  "input": "\futf8mb4",
+  "output": null
+ },
+ {
+  "input": "NONE",
+  "output": null
+ },
+ {
+  "input": "NOnE",
+  "output": null
+ },
+ {
+  "input": "ISO-8859-1X",
+  "output": null
+ },
+ {
+  "input": "ISo-8859-1x",
+  "output": null
+ },
+ {
+  "input": "\u000biso-8859-1x",
+  "output": null
+ },
+ {
+  "input": "CP437",
+  "output": null
+ },
+ {
+  "input": "cP437",
+  "output": null
+ },
+ {
+  "input": "\ncp437\r\n",
+  "output": null
+ },
+ {
+  "input": "_cp437",
+  "output": null
+ },
+ {
+  "input": "CP850",
+  "output": null
+ },
+ {
+  "input": "IBM850",
+  "output": null
+ },
+ {
+  "input": "ibM850",
+  "output": null
+ },
+ {
+  "input": "\u000bibm850",
+  "output": null
+ },
+ {
+  "input": "ISO-8859-12",
+  "output": null
+ },
+ {
+  "input": "iSO-8859-12",
+  "output": null
+ },
+ {
+  "input": "iso-8859-12;",
+  "output": null
+ },
+ {
+  "input": "UTF_8",
+  "output": null
+ },
+ {
+  "input": "UTf_8",
+  "output": null
+ },
+ {
+  "input": "LATIN-1",
+  "output": null
+ },
+ {
+  "input": "latin-1\"",
+  "output": null
+ },
+ {
+  "input": "cslatin-1",
+  "output": null
+ },
+ {
+  "input": "X-MAC-GREEK",
+  "output": null
+ },
+ {
+  "input": "X-maC-GreEK",
+  "output": null
+ },
+ {
+  "input": "US",
+  "output": null
+ },
+ {
+  "input": "Us",
+  "output": null
+ },
+ {
+  "input": "UNICODE-2-0-UTF-8",
+  "output": null
+ },
+ {
+  "input": "uNICode-2-0-UTF-8",
+  "output": null
+ },
+ {
+  "input": "ISO-8859-17",
+  "output": null
+ },
+ {
+  "input": "_iso-8859-17",
+  "output": null
+ },
+ {
+  "input": "WINDOWS-1259",
+  "output": null
+ },
+ {
+  "input": "WiNDOWs-1259",
+  "output": null
+ },
+ {
+  "input": "windows-1259_",
+  "output": null
+ },
+ {
+  "input": "CP1252 ",
+  "output": "windows-1252"
+ },
+ {
+  "input": "Cp1252 ",
+  "output": "windows-1252"
+ },
+ {
+  "input": "UTF-8;",
+  "output": null
+ },
+ {
+  "input": "uTF-8;",
+  "output": null
+ },
+ {
+  "input": "TEXT/HTML",
+  "output": null
+ },
+ {
+  "input": "tExT/hTml",
+  "output": null
+ },
+ {
+  "input": "UTF 8",
+  "output": null
+ },
+ {
+  "input": "UTf 8",
+  "output": null
+ },
+ {
+  "input": "U",
+  "output": null
+ },
+ {
+  "input": "u ",
+  "output": null
+ },
+ {
+  "input": "BASE64",
+  "output": null
+ },
+ {
+  "input": "Base64",
+  "output": null
+ },
+ {
+  "input": "\fbase64\r\n",
+  "output": null
+ },
+ {
+  "input": "HEX",
+  "output": null
+ },
+ {
+  "input": "hEx",
+  "output": null
+ },
+ {
+  "input": " hex",
+  "output": null
+ },
+ {
+  "input": "UCS2",
+  "output": null
+ },
+ {
+  "input": "UTF16LE",
+  "output": null
+ },
+ {
+  "input": "UtF16le",
+  "output": null
+ },
+ {
+  "input": "\rutf16le\r\n",
+  "output": null
+ },
+ {
+  "input": "ISO-8859-0",
+  "output": null
+ },
+ {
+  "input": "iSo-8859-0",
+  "output": null
+ },
+ {
+  "input": "WINDOWS-125",
+  "output": null
+ },
+ {
+  "input": "WINDOwS-125",
+  "output": null
+ },
+ {
+  "input": "ISO8859_1",
+  "output": null
+ },
+ {
+  "input": "isO8859_1",
+  "output": null
+ },
+ {
+  "input": "CP-1252",
+  "output": null
+ },
+ {
+  "input": "cp-1252\u000b",
+  "output": null
+ },
+ {
+  "input": "WIN1252",
+  "output": null
+ },
+ {
+  "input": "WIn1252",
+  "output": null
+ },
+ {
+  "input": " win1252",
+  "output": null
+ },
+ {
+  "input": "win1252\"",
+  "output": null
+ },
+ {
+  "input": "_win1252",
+  "output": null
+ },
+ {
+  "input": "WINDOWS1252",
+  "output": null
+ },
+ {
+  "input": "WinDowS1252",
+  "output": null
+ },
+ {
+  "input": "EUC_JP",
+  "output": null
+ },
+ {
+  "input": "euc_JP",
+  "output": null
+ },
+ {
+  "input": "SHIFTJIS",
+  "output": null
+ },
+ {
+  "input": "sHiFtjiS",
+  "output": null
+ },
+ {
+  "input": "shiftjis\"",
+  "output": null
+ },
+ {
+  "input": " shiftjis",
+  "output": null
+ },
+ {
+  "input": "GB-2312",
+  "output": null
+ },
+ {
+  "input": "_gb-2312",
+  "output": null
+ },
+ {
+  "input": "BIG-5",
+  "output": null
+ },
+ {
+  "input": " big-5",
+  "output": null
+ },
+ {
+  "input": " big-5",
+  "output": null
+ },
+ {
+  "input": "TIS620",
+  "output": null
+ },
+ {
+  "input": "tiS620",
+  "output": null
+ },
+ {
+  "input": " \t tis620\n",
+  "output": null
+ }
+]

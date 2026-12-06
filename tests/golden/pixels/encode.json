@@ -1,0 +1,250 @@
+[
+ {
+  "input": {
+   "file": "files/encode-cutout.webp",
+   "format": "webp",
+   "quality": 85,
+   "alphaQuality": 95,
+   "effort": 4
+  },
+  "output": {
+   "bytes": 5774,
+   "psnr": 42.40889859998422,
+   "sha256": "83bbd91d5b5788d73f8b6ba2b97f8741d645c67dd3e45b0f1c7b3e05b9b26d51"
+  }
+ },
+ {
+  "input": {
+   "file": "files/encode-cutout.webp",
+   "format": "webp",
+   "quality": 85,
+   "alphaQuality": 95,
+   "effort": 5
+  },
+  "output": {
+   "bytes": 5684,
+   "psnr": 42.643386224035694,
+   "sha256": "977b9196b54dca95c487b7ccec3458f4a634a8bf38661b66f18b941d2053e82d"
+  }
+ },
+ {
+  "input": {
+   "file": "files/encode-cutout.webp",
+   "format": "avif",
+   "quality": 62,
+   "effort": 3
+  },
+  "output": {
+   "bytes": 4281,
+   "psnr": 48.987771547713386
+  }
+ },
+ {
+  "input": {
+   "file": "files/encode-cutout.webp",
+   "format": "png",
+   "compressionLevel": 1
+  },
+  "output": {
+   "bytes": 46005,
+   "psnr": null
+  }
+ },
+ {
+  "input": {
+   "file": "files/encode-cutout.webp",
+   "format": "png",
+   "compressionLevel": 8
+  },
+  "output": {
+   "bytes": 22822,
+   "psnr": null
+  }
+ },
+ {
+  "input": {
+   "file": "files/encode-flat.webp",
+   "format": "webp",
+   "quality": 85,
+   "alphaQuality": 95,
+   "effort": 4
+  },
+  "output": {
+   "bytes": 4128,
+   "psnr": 41.96391103788022,
+   "sha256": "21a6de3a920d9851ff36e9dc32dfcce312b4f0fe151a63358dd241320bd26d87"
+  }
+ },
+ {
+  "input": {
+   "file": "files/encode-flat.webp",
+   "format": "webp",
+   "quality": 85,
+   "alphaQuality": 95,
+   "effort": 5
+  },
+  "output": {
+   "bytes": 4114,
+   "psnr": 41.75577891422093,
+   "sha256": "748e267f8187cafd47105f85b2525d6b01de7aa568d3bdcf451692b8880149bc"
+  }
+ },
+ {
+  "input": {
+   "file": "files/encode-flat.webp",
+   "format": "png",
+   "compressionLevel": 1
+  },
+  "output": {
+   "bytes": 38912,
+   "psnr": null
+  }
+ },
+ {
+  "input": {
+   "file": "files/encode-flat.webp",
+   "format": "png",
+   "compressionLevel": 8
+  },
+  "output": {
+   "bytes": 20145,
+   "psnr": null
+  }
+ },
+ {
+  "input": {
+   "file": "files/encode-flat.webp",
+   "format": "jpeg",
+   "quality": 86,
+   "mozjpeg": true
+  },
+  "output": {
+   "bytes": 9839,
+   "psnr": 41.336226266739295
+  }
+ },
+ {
+  "input": {
+   "file": "files/rgba.png",
+   "format": "webp",
+   "quality": 85,
+   "alphaQuality": 95,
+   "effort": 4
+  },
+  "output": {
+   "bytes": 1470,
+   "psnr": 45.00145410648728,
+   "sha256": "19e55894f0d816549ac8cca3a0805bb17ba08c0c4803bd6dee59e29b9bbe62ef"
+  }
+ },
+ {
+  "input": {
+   "file": "files/rgba.png",
+   "format": "webp",
+   "quality": 85,
+   "alphaQuality": 95,
+   "effort": 5
+  },
+  "output": {
+   "bytes": 1454,
+   "psnr": 44.796353824405976,
+   "sha256": "0c58aa9a18a36c9a674716f15b48d8d9c76425ef78081245bd10169340050545"
+  }
+ },
+ {
+  "input": {
+   "file": "files/rgba.png",
+   "format": "png",
+   "compressionLevel": 1
+  },
+  "output": {
+   "bytes": 6392,
+   "psnr": null
+  }
+ },
+ {
+  "input": {
+   "file": "files/rgba.png",
+   "format": "png",
+   "compressionLevel": 8
+  },
+  "output": {
+   "bytes": 4386,
+   "psnr": null
+  }
+ },
+ {
+  "input": {
+   "file": "files/rgb.png",
+   "format": "webp",
+   "quality": 85,
+   "alphaQuality": 95,
+   "effort": 4
+  },
+  "output": {
+   "bytes": 1074,
+   "psnr": 37.06492283587832,
+   "sha256": "4d24c8209a53826a2646d1cefae3aea4e8e2cb91ff82786830fa23ce53436ea1"
+  }
+ },
+ {
+  "input": {
+   "file": "files/rgb.png",
+   "format": "webp",
+   "quality": 85,
+   "alphaQuality": 95,
+   "effort": 5
+  },
+  "output": {
+   "bytes": 1022,
+   "psnr": 36.87574245486558,
+   "sha256": "6a7e2996e73c69db78e5ab6a275d1d24f92c58d9b3882c690ec4e1fa57c02517"
+  }
+ },
+ {
+  "input": {
+   "file": "files/rgb.png",
+   "format": "avif",
+   "quality": 62,
+   "effort": 3
+  },
+  "output": {
+   "bytes": 1067,
+   "psnr": 43.77047539908976
+  }
+ },
+ {
+  "input": {
+   "file": "files/rgb.png",
+   "format": "png",
+   "compressionLevel": 1
+  },
+  "output": {
+   "bytes": 7226,
+   "psnr": null
+  }
+ },
+ {
+  "input": {
+   "file": "files/rgb.png",
+   "format": "png",
+   "compressionLevel": 8
+  },
+  "output": {
+   "bytes": 5322,
+   "psnr": null
+  }
+ },
+ {
+  "input": {
+   "file": "files/rgb.png",
+   "format": "jpeg",
+   "quality": 86,
+   "mozjpeg": true
+  },
+  "output": {
+   "bytes": 2122,
+   "psnr": 36.34123886456289
+  }
+ }
+]

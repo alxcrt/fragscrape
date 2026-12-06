@@ -1,0 +1,206 @@
+[
+ {
+  "input": "Le Labo",
+  "output": "https://www.fragrantica.com/designers/Le-Labo.html"
+ },
+ {
+  "input": "Kilian",
+  "output": "https://www.fragrantica.com/designers/Kilian.html"
+ },
+ {
+  "input": "By Kilian",
+  "output": "https://www.fragrantica.com/designers/By-Kilian.html"
+ },
+ {
+  "input": "Dolce & Gabbana",
+  "output": "https://www.fragrantica.com/designers/Dolce-Gabbana.html"
+ },
+ {
+  "input": "Dolce&Gabbana",
+  "output": "https://www.fragrantica.com/designers/Dolce-Gabbana.html"
+ },
+ {
+  "input": "D.S. & Durga",
+  "output": "https://www.fragrantica.com/designers/D-S-Durga.html"
+ },
+ {
+  "input": "Hermès",
+  "output": "https://www.fragrantica.com/designers/Hermes.html"
+ },
+ {
+  "input": "Hermès",
+  "output": "https://www.fragrantica.com/designers/Hermes.html"
+ },
+ {
+  "input": "L'Artisan Parfumeur",
+  "output": "https://www.fragrantica.com/designers/L-Artisan-Parfumeur.html"
+ },
+ {
+  "input": "Comme des Garçons",
+  "output": "https://www.fragrantica.com/designers/Comme-des-Garcons.html"
+ },
+ {
+  "input": "4711",
+  "output": "https://www.fragrantica.com/designers/4711.html"
+ },
+ {
+  "input": "Maison Francis Kurkdjian",
+  "output": "https://www.fragrantica.com/designers/Maison-Francis-Kurkdjian.html"
+ },
+ {
+  "input": "  Spaced  Out  ",
+  "output": "https://www.fragrantica.com/designers/Spaced-Out.html"
+ },
+ {
+  "input": "-Dash-",
+  "output": "https://www.fragrantica.com/designers/Dash.html"
+ },
+ {
+  "input": "--Two--Dashes--",
+  "output": "https://www.fragrantica.com/designers/Two-Dashes.html"
+ },
+ {
+  "input": "&",
+  "output": null
+ },
+ {
+  "input": "and",
+  "output": null
+ },
+ {
+  "input": "And And",
+  "output": null
+ },
+ {
+  "input": "",
+  "output": null
+ },
+ {
+  "input": "!!!",
+  "output": null
+ },
+ {
+  "input": "Ünïcödé",
+  "output": "https://www.fragrantica.com/designers/Unicode.html"
+ },
+ {
+  "input": "ﬁne",
+  "output": "https://www.fragrantica.com/designers/fine.html"
+ },
+ {
+  "input": "香水",
+  "output": null
+ },
+ {
+  "input": "香水 House",
+  "output": "https://www.fragrantica.com/designers/House.html"
+ },
+ {
+  "input": "Parfums de Marly",
+  "output": "https://www.fragrantica.com/designers/Parfums-de-Marly.html"
+ },
+ {
+  "input": "A.P.C.",
+  "output": "https://www.fragrantica.com/designers/A-P-C.html"
+ },
+ {
+  "input": "Jo Malone London",
+  "output": "https://www.fragrantica.com/designers/Jo-Malone-London.html"
+ },
+ {
+  "input": "Æsop",
+  "output": "https://www.fragrantica.com/designers/sop.html"
+ },
+ {
+  "input": "Straße",
+  "output": "https://www.fragrantica.com/designers/Stra-e.html"
+ },
+ {
+  "input": "№5",
+  "output": "https://www.fragrantica.com/designers/No5.html"
+ },
+ {
+  "input": "½ Half",
+  "output": "https://www.fragrantica.com/designers/1-2-Half.html"
+ },
+ {
+  "input": "Ⅻ Twelve",
+  "output": "https://www.fragrantica.com/designers/XII-Twelve.html"
+ },
+ {
+  "input": "① One",
+  "output": "https://www.fragrantica.com/designers/1-One.html"
+ },
+ {
+  "input": "🧴 Bottle",
+  "output": "https://www.fragrantica.com/designers/Bottle.html"
+ },
+ {
+  "input": "Zoologist",
+  "output": "https://www.fragrantica.com/designers/Zoologist.html"
+ },
+ {
+  "input": "M·A·C",
+  "output": "https://www.fragrantica.com/designers/M-A-C.html"
+ },
+ {
+  "input": "Yves Saint Laurent",
+  "output": "https://www.fragrantica.com/designers/Yves-Saint-Laurent.html"
+ },
+ {
+  "input": "Ex Nihilo",
+  "output": "https://www.fragrantica.com/designers/Ex-Nihilo.html"
+ },
+ {
+  "input": "N°5 Chanel",
+  "output": "https://www.fragrantica.com/designers/N-5-Chanel.html"
+ },
+ {
+  "input": "İstanbul",
+  "output": "https://www.fragrantica.com/designers/Istanbul.html"
+ },
+ {
+  "input": "Łódź",
+  "output": "https://www.fragrantica.com/designers/odz.html"
+ },
+ {
+  "input": "Ørsted",
+  "output": "https://www.fragrantica.com/designers/rsted.html"
+ },
+ {
+  "input": "Señor Ñ",
+  "output": "https://www.fragrantica.com/designers/Senor-N.html"
+ },
+ {
+  "input": "Ǆungla",
+  "output": "https://www.fragrantica.com/designers/DZungla.html"
+ },
+ {
+  "input": "á̂b",
+  "output": "https://www.fragrantica.com/designers/ab.html"
+ },
+ {
+  "input": "x​y",
+  "output": "https://www.fragrantica.com/designers/x-y.html"
+ },
+ {
+  "input": "Tab\tHouse",
+  "output": "https://www.fragrantica.com/designers/Tab-House.html"
+ },
+ {
+  "input": "Line\nHouse",
+  "output": "https://www.fragrantica.com/designers/Line-House.html"
+ },
+ {
+  "input": "UPPER lower 123",
+  "output": "https://www.fragrantica.com/designers/UPPER-lower-123.html"
+ },
+ {
+  "input": "The Dua Brand",
+  "output": "https://www.fragrantica.com/designers/The-Dua-Brand.html"
+ },
+ {
+  "input": "Dua Brand",
+  "output": "https://www.fragrantica.com/designers/Dua-Brand.html"
+ }
+]

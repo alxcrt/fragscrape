@@ -1,0 +1,6895 @@
+[
+ {
+  "input": {
+   "route": "GET /autocomplete",
+   "query": "q=cre"
+  },
+  "output": {
+   "ok": {
+    "query": {
+     "q": "cre",
+     "limit": 8
+    }
+   }
+  }
+ },
+ {
+  "input": {
+   "route": "GET /autocomplete",
+   "query": "q=cre&limit=8"
+  },
+  "output": {
+   "ok": {
+    "query": {
+     "q": "cre",
+     "limit": 8
+    }
+   }
+  }
+ },
+ {
+  "input": {
+   "route": "GET /autocomplete",
+   "query": "q=cre&limit=1"
+  },
+  "output": {
+   "ok": {
+    "query": {
+     "q": "cre",
+     "limit": 1
+    }
+   }
+  }
+ },
+ {
+  "input": {
+   "route": "GET /autocomplete",
+   "query": "q=cre&limit=50"
+  },
+  "output": {
+   "ok": {
+    "query": {
+     "q": "cre",
+     "limit": 50
+    }
+   }
+  }
+ },
+ {
+  "input": {
+   "route": "GET /autocomplete",
+   "query": "q=cre&limit=51"
+  },
+  "output": {
+   "error": "limit must be between 1 and 50",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "GET /autocomplete",
+   "query": "q=cre&limit=0"
+  },
+  "output": {
+   "error": "limit must be between 1 and 50",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "GET /autocomplete",
+   "query": "q=cre&limit=-1"
+  },
+  "output": {
+   "error": "limit must be between 1 and 50",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "GET /autocomplete",
+   "query": "q=cre&limit=abc"
+  },
+  "output": {
+   "error": "limit must be between 1 and 50",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "GET /autocomplete",
+   "query": "q=cre&limit="
+  },
+  "output": {
+   "ok": {
+    "query": {
+     "q": "cre",
+     "limit": 8
+    }
+   }
+  }
+ },
+ {
+  "input": {
+   "route": "GET /autocomplete",
+   "query": "q=cre&limit=8.9"
+  },
+  "output": {
+   "ok": {
+    "query": {
+     "q": "cre",
+     "limit": 8
+    }
+   }
+  }
+ },
+ {
+  "input": {
+   "route": "GET /autocomplete",
+   "query": "q=cre&limit=%208"
+  },
+  "output": {
+   "ok": {
+    "query": {
+     "q": "cre",
+     "limit": 8
+    }
+   }
+  }
+ },
+ {
+  "input": {
+   "route": "GET /autocomplete",
+   "query": "q=cre&limit=+8"
+  },
+  "output": {
+   "ok": {
+    "query": {
+     "q": "cre",
+     "limit": 8
+    }
+   }
+  }
+ },
+ {
+  "input": {
+   "route": "GET /autocomplete",
+   "query": "q=cre&limit=%2B8"
+  },
+  "output": {
+   "ok": {
+    "query": {
+     "q": "cre",
+     "limit": 8
+    }
+   }
+  }
+ },
+ {
+  "input": {
+   "route": "GET /autocomplete",
+   "query": "q=cre&limit=8abc"
+  },
+  "output": {
+   "ok": {
+    "query": {
+     "q": "cre",
+     "limit": 8
+    }
+   }
+  }
+ },
+ {
+  "input": {
+   "route": "GET /autocomplete",
+   "query": "q=cre&limit=0x10"
+  },
+  "output": {
+   "error": "limit must be between 1 and 50",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "GET /autocomplete",
+   "query": "q=cre&limit=1e1"
+  },
+  "output": {
+   "ok": {
+    "query": {
+     "q": "cre",
+     "limit": 1
+    }
+   }
+  }
+ },
+ {
+  "input": {
+   "route": "GET /autocomplete",
+   "query": "q=cre&limit=00012"
+  },
+  "output": {
+   "ok": {
+    "query": {
+     "q": "cre",
+     "limit": 12
+    }
+   }
+  }
+ },
+ {
+  "input": {
+   "route": "GET /autocomplete",
+   "query": "q=cre&limit=99999999999999999999"
+  },
+  "output": {
+   "error": "limit must be between 1 and 50",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "GET /autocomplete",
+   "query": "q=cre&limit=8&limit=9"
+  },
+  "output": {
+   "error": "limit: Invalid input: expected string, received array",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "GET /autocomplete",
+   "query": "q=cre&limit[]=8"
+  },
+  "output": {
+   "error": "limit: Invalid input: expected string, received array",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "GET /autocomplete",
+   "query": "q=cre&limit[a]=8"
+  },
+  "output": {
+   "error": "limit: Invalid input: expected string, received object",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "GET /autocomplete",
+   "query": ""
+  },
+  "output": {
+   "error": "q: Invalid input: expected string, received undefined",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "GET /autocomplete",
+   "query": "q="
+  },
+  "output": {
+   "error": "q: q is required",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "GET /autocomplete",
+   "query": "q=%20%20"
+  },
+  "output": {
+   "error": "q: q is required",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "GET /autocomplete",
+   "query": "q=+"
+  },
+  "output": {
+   "error": "q: q is required",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "GET /autocomplete",
+   "query": "q=%C2%A0"
+  },
+  "output": {
+   "error": "q: q is required",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "GET /autocomplete",
+   "query": "q=%EF%BB%BF"
+  },
+  "output": {
+   "error": "q: q is required",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "GET /autocomplete",
+   "query": "q=%20cre%20"
+  },
+  "output": {
+   "ok": {
+    "query": {
+     "q": "cre",
+     "limit": 8
+    }
+   }
+  }
+ },
+ {
+  "input": {
+   "route": "GET /autocomplete",
+   "query": "q=cre+ed"
+  },
+  "output": {
+   "ok": {
+    "query": {
+     "q": "cre ed",
+     "limit": 8
+    }
+   }
+  }
+ },
+ {
+  "input": {
+   "route": "GET /autocomplete",
+   "query": "q=Cr%C3%A9ed"
+  },
+  "output": {
+   "ok": {
+    "query": {
+     "q": "Créed",
+     "limit": 8
+    }
+   }
+  }
+ },
+ {
+  "input": {
+   "route": "GET /autocomplete",
+   "query": "q=%E2%9C%93"
+  },
+  "output": {
+   "ok": {
+    "query": {
+     "q": "✓",
+     "limit": 8
+    }
+   }
+  }
+ },
+ {
+  "input": {
+   "route": "GET /autocomplete",
+   "query": "q=%zz"
+  },
+  "output": {
+   "ok": {
+    "query": {
+     "q": "%zz",
+     "limit": 8
+    }
+   }
+  }
+ },
+ {
+  "input": {
+   "route": "GET /autocomplete",
+   "query": "q=100%"
+  },
+  "output": {
+   "ok": {
+    "query": {
+     "q": "100%",
+     "limit": 8
+    }
+   }
+  }
+ },
+ {
+  "input": {
+   "route": "GET /autocomplete",
+   "query": "q=a%26b%3Dc"
+  },
+  "output": {
+   "ok": {
+    "query": {
+     "q": "a&b=c",
+     "limit": 8
+    }
+   }
+  }
+ },
+ {
+  "input": {
+   "route": "GET /autocomplete",
+   "query": "q=xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+  },
+  "output": {
+   "ok": {
+    "query": {
+     "q": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+     "limit": 8
+    }
+   }
+  }
+ },
+ {
+  "input": {
+   "route": "GET /autocomplete",
+   "query": "q=xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+  },
+  "output": {
+   "error": "q: Too big: expected string to have <=100 characters",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "GET /autocomplete",
+   "query": "q=%20xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx%20"
+  },
+  "output": {
+   "ok": {
+    "query": {
+     "q": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+     "limit": 8
+    }
+   }
+  }
+ },
+ {
+  "input": {
+   "route": "GET /autocomplete",
+   "query": "q=%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80"
+  },
+  "output": {
+   "ok": {
+    "query": {
+     "q": "😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀",
+     "limit": 8
+    }
+   }
+  }
+ },
+ {
+  "input": {
+   "route": "GET /autocomplete",
+   "query": "q=%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80"
+  },
+  "output": {
+   "error": "q: Too big: expected string to have <=100 characters",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "GET /autocomplete",
+   "query": "q=%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80"
+  },
+  "output": {
+   "ok": {
+    "query": {
+     "q": "😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀",
+     "limit": 8
+    }
+   }
+  }
+ },
+ {
+  "input": {
+   "route": "GET /autocomplete",
+   "query": "q=a&q=b"
+  },
+  "output": {
+   "error": "q: Invalid input: expected string, received array",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "GET /autocomplete",
+   "query": "q[]=a"
+  },
+  "output": {
+   "error": "q: Invalid input: expected string, received array",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "GET /autocomplete",
+   "query": "q[0]=a"
+  },
+  "output": {
+   "error": "q: Invalid input: expected string, received array",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "GET /autocomplete",
+   "query": "q[x]=a"
+  },
+  "output": {
+   "error": "q: Invalid input: expected string, received object",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "GET /autocomplete",
+   "query": "q[x][y]=a"
+  },
+  "output": {
+   "error": "q: Invalid input: expected string, received object",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "GET /autocomplete",
+   "query": "q=a&q[x]=b"
+  },
+  "output": {
+   "error": "q: Invalid input: expected string, received array",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "GET /autocomplete",
+   "query": "Q=cre"
+  },
+  "output": {
+   "error": "q: Invalid input: expected string, received undefined",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "GET /autocomplete",
+   "query": "q=cre&other=1"
+  },
+  "output": {
+   "ok": {
+    "query": {
+     "q": "cre",
+     "limit": 8
+    }
+   }
+  }
+ },
+ {
+  "input": {
+   "route": "GET /autocomplete",
+   "query": "q=cre&&limit=3"
+  },
+  "output": {
+   "ok": {
+    "query": {
+     "q": "cre",
+     "limit": 3
+    }
+   }
+  }
+ },
+ {
+  "input": {
+   "route": "GET /autocomplete",
+   "query": "&q=cre"
+  },
+  "output": {
+   "ok": {
+    "query": {
+     "q": "cre",
+     "limit": 8
+    }
+   }
+  }
+ },
+ {
+  "input": {
+   "route": "GET /autocomplete",
+   "query": "q"
+  },
+  "output": {
+   "error": "q: q is required",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "GET /autocomplete",
+   "query": "q&limit=3"
+  },
+  "output": {
+   "error": "q: q is required",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "GET /autocomplete",
+   "query": "=cre"
+  },
+  "output": {
+   "error": "q: Invalid input: expected string, received undefined",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "GET /autocomplete",
+   "query": "q=cre&brand=Creed"
+  },
+  "output": {
+   "ok": {
+    "query": {
+     "q": "cre",
+     "limit": 8,
+     "brand": "Creed"
+    }
+   }
+  }
+ },
+ {
+  "input": {
+   "route": "GET /autocomplete",
+   "query": "q=cre&brand="
+  },
+  "output": {
+   "error": "brand: Too small: expected string to have >=1 characters",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "GET /autocomplete",
+   "query": "q=cre&brand=%20"
+  },
+  "output": {
+   "error": "brand: Too small: expected string to have >=1 characters",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "GET /autocomplete",
+   "query": "q=cre&brand=%20Tom%20Ford%20"
+  },
+  "output": {
+   "ok": {
+    "query": {
+     "q": "cre",
+     "limit": 8,
+     "brand": "Tom Ford"
+    }
+   }
+  }
+ },
+ {
+  "input": {
+   "route": "GET /autocomplete",
+   "query": "q=cre&brand=xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+  },
+  "output": {
+   "ok": {
+    "query": {
+     "q": "cre",
+     "limit": 8,
+     "brand": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+    }
+   }
+  }
+ },
+ {
+  "input": {
+   "route": "GET /autocomplete",
+   "query": "q=cre&brand=xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+  },
+  "output": {
+   "error": "brand: Too big: expected string to have <=100 characters",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "GET /autocomplete",
+   "query": "q=cre&brand=a&brand=b"
+  },
+  "output": {
+   "error": "brand: Invalid input: expected string, received array",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "GET /autocomplete",
+   "query": "q=cre&brand[x]=a"
+  },
+  "output": {
+   "error": "brand: Invalid input: expected string, received object",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "GET /autocomplete",
+   "query": "brand=Creed"
+  },
+  "output": {
+   "error": "q: Invalid input: expected string, received undefined",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "GET /autocomplete",
+   "query": "limit=3"
+  },
+  "output": {
+   "error": "q: Invalid input: expected string, received undefined",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "GET /autocomplete",
+   "query": "limit=abc"
+  },
+  "output": {
+   "error": "limit must be between 1 and 50",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "GET /autocomplete",
+   "query": "brand=&limit=abc"
+  },
+  "output": {
+   "error": "limit must be between 1 and 50",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "GET /autocomplete",
+   "query": "q=&brand="
+  },
+  "output": {
+   "error": "q: q is required, brand: Too small: expected string to have >=1 characters",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "GET /autocomplete",
+   "query": "q=&brand=&limit=99"
+  },
+  "output": {
+   "error": "limit must be between 1 and 50",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "GET /autocomplete",
+   "query": "q=xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx&brand=xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+  },
+  "output": {
+   "error": "q: Too big: expected string to have <=100 characters, brand: Too big: expected string to have <=100 characters",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "GET /autocomplete",
+   "query": "q=cre;limit=3"
+  },
+  "output": {
+   "ok": {
+    "query": {
+     "q": "cre;limit=3",
+     "limit": 8
+    }
+   }
+  }
+ },
+ {
+  "input": {
+   "route": "GET /autocomplete",
+   "query": "q=a=b"
+  },
+  "output": {
+   "ok": {
+    "query": {
+     "q": "a=b",
+     "limit": 8
+    }
+   }
+  }
+ },
+ {
+  "input": {
+   "route": "GET /autocomplete",
+   "query": "q=="
+  },
+  "output": {
+   "ok": {
+    "query": {
+     "q": "=",
+     "limit": 8
+    }
+   }
+  }
+ },
+ {
+  "input": {
+   "route": "GET /autocomplete",
+   "query": "limit=5&q=x&brand=y"
+  },
+  "output": {
+   "ok": {
+    "query": {
+     "q": "x",
+     "limit": 5,
+     "brand": "y"
+    }
+   }
+  }
+ },
+ {
+  "input": {
+   "route": "GET /autocomplete",
+   "query": "q=%00"
+  },
+  "output": {
+   "ok": {
+    "query": {
+     "q": "\u0000",
+     "limit": 8
+    }
+   }
+  }
+ },
+ {
+  "input": {
+   "route": "GET /autocomplete",
+   "query": "q=cre%0A"
+  },
+  "output": {
+   "ok": {
+    "query": {
+     "q": "cre",
+     "limit": 8
+    }
+   }
+  }
+ },
+ {
+  "input": {
+   "route": "GET /autocomplete",
+   "query": "q=%E0%A4%A"
+  },
+  "output": {
+   "ok": {
+    "query": {
+     "q": "%E0%A4%A",
+     "limit": 8
+    }
+   }
+  }
+ },
+ {
+  "input": {
+   "route": "GET /autocomplete",
+   "query": "q=%ff"
+  },
+  "output": {
+   "ok": {
+    "query": {
+     "q": "%ff",
+     "limit": 8
+    }
+   }
+  }
+ },
+ {
+  "input": {
+   "route": "GET /match",
+   "query": "text=Creed+Aventus"
+  },
+  "output": {
+   "ok": {
+    "query": {
+     "text": "Creed Aventus",
+     "limit": 5
+    }
+   }
+  }
+ },
+ {
+  "input": {
+   "route": "GET /match",
+   "query": "text=CREED%20AVENTUS%20eau%20de%20parfum%20100ml"
+  },
+  "output": {
+   "ok": {
+    "query": {
+     "text": "CREED AVENTUS eau de parfum 100ml",
+     "limit": 5
+    }
+   }
+  }
+ },
+ {
+  "input": {
+   "route": "GET /match",
+   "query": "text=x&limit=1"
+  },
+  "output": {
+   "ok": {
+    "query": {
+     "text": "x",
+     "limit": 1
+    }
+   }
+  }
+ },
+ {
+  "input": {
+   "route": "GET /match",
+   "query": "text=x&limit=10"
+  },
+  "output": {
+   "ok": {
+    "query": {
+     "text": "x",
+     "limit": 10
+    }
+   }
+  }
+ },
+ {
+  "input": {
+   "route": "GET /match",
+   "query": "text=x&limit=11"
+  },
+  "output": {
+   "error": "limit must be between 1 and 10",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "GET /match",
+   "query": "text=x&limit=0"
+  },
+  "output": {
+   "error": "limit must be between 1 and 10",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "GET /match",
+   "query": "text=x&limit="
+  },
+  "output": {
+   "ok": {
+    "query": {
+     "text": "x",
+     "limit": 5
+    }
+   }
+  }
+ },
+ {
+  "input": {
+   "route": "GET /match",
+   "query": "text=x&limit=five"
+  },
+  "output": {
+   "error": "limit must be between 1 and 10",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "GET /match",
+   "query": ""
+  },
+  "output": {
+   "error": "text: Invalid input: expected string, received undefined",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "GET /match",
+   "query": "text="
+  },
+  "output": {
+   "error": "text: text is required",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "GET /match",
+   "query": "text=%20"
+  },
+  "output": {
+   "error": "text: text is required",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "GET /match",
+   "query": "text=xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+  },
+  "output": {
+   "ok": {
+    "query": {
+     "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+     "limit": 5
+    }
+   }
+  }
+ },
+ {
+  "input": {
+   "route": "GET /match",
+   "query": "text=xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+  },
+  "output": {
+   "error": "text: Too big: expected string to have <=500 characters",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "GET /match",
+   "query": "text=%20xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+  },
+  "output": {
+   "ok": {
+    "query": {
+     "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+     "limit": 5
+    }
+   }
+  }
+ },
+ {
+  "input": {
+   "route": "GET /match",
+   "query": "text=a&text=b"
+  },
+  "output": {
+   "error": "text: Invalid input: expected string, received array",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "GET /match",
+   "query": "text[]=a"
+  },
+  "output": {
+   "error": "text: Invalid input: expected string, received array",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "GET /match",
+   "query": "limit=3"
+  },
+  "output": {
+   "error": "text: Invalid input: expected string, received undefined",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "GET /match",
+   "query": "limit=30"
+  },
+  "output": {
+   "error": "limit must be between 1 and 10",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "GET /match",
+   "query": "text=%09tab%09"
+  },
+  "output": {
+   "ok": {
+    "query": {
+     "text": "tab",
+     "limit": 5
+    }
+   }
+  }
+ },
+ {
+  "input": {
+   "route": "GET /match",
+   "query": "text=%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C"
+  },
+  "output": {
+   "ok": {
+    "query": {
+     "text": "𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜",
+     "limit": 5
+    }
+   }
+  }
+ },
+ {
+  "input": {
+   "route": "GET /match",
+   "query": "text=%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C%F0%9D%92%9C"
+  },
+  "output": {
+   "error": "text: Too big: expected string to have <=500 characters",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "POST /match",
+   "body": {
+    "text": "Creed Aventus"
+   }
+  },
+  "output": {
+   "ok": {
+    "body": {
+     "text": "Creed Aventus"
+    }
+   }
+  }
+ },
+ {
+  "input": {
+   "route": "POST /match",
+   "body": {
+    "text": "  Creed Aventus  "
+   }
+  },
+  "output": {
+   "ok": {
+    "body": {
+     "text": "Creed Aventus"
+    }
+   }
+  }
+ },
+ {
+  "input": {
+   "route": "POST /match",
+   "body": {
+    "text": "x",
+    "limit": 1
+   }
+  },
+  "output": {
+   "ok": {
+    "body": {
+     "text": "x",
+     "limit": 1
+    }
+   }
+  }
+ },
+ {
+  "input": {
+   "route": "POST /match",
+   "body": {
+    "text": "x",
+    "limit": 10
+   }
+  },
+  "output": {
+   "ok": {
+    "body": {
+     "text": "x",
+     "limit": 10
+    }
+   }
+  }
+ },
+ {
+  "input": {
+   "route": "POST /match",
+   "body": {
+    "text": "x",
+    "limit": 11
+   }
+  },
+  "output": {
+   "error": "limit: Too big: expected number to be <=10",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "POST /match",
+   "body": {
+    "text": "x",
+    "limit": 0
+   }
+  },
+  "output": {
+   "error": "limit: Too small: expected number to be >=1",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "POST /match",
+   "body": {
+    "text": "x",
+    "limit": 1.5
+   }
+  },
+  "output": {
+   "error": "limit: Invalid input: expected int, received number",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "POST /match",
+   "body": {
+    "text": "x",
+    "limit": "3"
+   }
+  },
+  "output": {
+   "error": "limit: Invalid input: expected number, received string",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "POST /match",
+   "body": {
+    "text": "x",
+    "limit": null
+   }
+  },
+  "output": {
+   "error": "limit: Invalid input: expected number, received null",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "POST /match",
+   "body": {
+    "text": "x",
+    "limit": -2
+   }
+  },
+  "output": {
+   "error": "limit: Too small: expected number to be >=1",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "POST /match",
+   "body": {
+    "text": "x",
+    "limit": 100000000000000000000
+   }
+  },
+  "output": {
+   "error": "limit: Too big: expected int to be <=9007199254740991, limit: Too big: expected number to be <=10",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "POST /match",
+   "body": {
+    "text": "x",
+    "limit": -100000000000000000000
+   }
+  },
+  "output": {
+   "error": "limit: Too small: expected int to be >=-9007199254740991, limit: Too small: expected number to be >=1",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "POST /match",
+   "body": {
+    "text": "x",
+    "limit": 3
+   }
+  },
+  "output": {
+   "ok": {
+    "body": {
+     "text": "x",
+     "limit": 3
+    }
+   }
+  }
+ },
+ {
+  "input": {
+   "route": "POST /match",
+   "body": {
+    "text": "x",
+    "limit": true
+   }
+  },
+  "output": {
+   "error": "limit: Invalid input: expected number, received boolean",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "POST /match",
+   "body": {
+    "text": "x",
+    "limit": [
+     3
+    ]
+   }
+  },
+  "output": {
+   "error": "limit: Invalid input: expected number, received array",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "POST /match",
+   "body": {
+    "text": "x",
+    "limit": 0.5
+   }
+  },
+  "output": {
+   "error": "limit: Invalid input: expected int, received number",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "POST /match",
+   "body": {
+    "text": "x",
+    "limit": 10.5
+   }
+  },
+  "output": {
+   "error": "limit: Invalid input: expected int, received number",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "POST /match",
+   "body": {
+    "text": ""
+   }
+  },
+  "output": {
+   "error": "text: Too small: expected string to have >=1 characters",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "POST /match",
+   "body": {
+    "text": "   "
+   }
+  },
+  "output": {
+   "error": "text: Too small: expected string to have >=1 characters",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "POST /match",
+   "body": {
+    "text": 5
+   }
+  },
+  "output": {
+   "error": "text: Invalid input: expected string, received number",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "POST /match",
+   "body": {
+    "text": null
+   }
+  },
+  "output": {
+   "error": "text: Invalid input: expected string, received null",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "POST /match",
+   "body": {
+    "text": [
+     "a"
+    ]
+   }
+  },
+  "output": {
+   "error": "text: Invalid input: expected string, received array",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "POST /match",
+   "body": {
+    "text": {
+     "a": 1
+    }
+   }
+  },
+  "output": {
+   "error": "text: Invalid input: expected string, received object",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "POST /match",
+   "body": {
+    "text": true
+   }
+  },
+  "output": {
+   "error": "text: Invalid input: expected string, received boolean",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "POST /match",
+   "body": {
+    "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+   }
+  },
+  "output": {
+   "ok": {
+    "body": {
+     "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+    }
+   }
+  }
+ },
+ {
+  "input": {
+   "route": "POST /match",
+   "body": {
+    "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+   }
+  },
+  "output": {
+   "error": "text: Too big: expected string to have <=2000 characters",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "POST /match",
+   "body": {
+    "text": " xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx "
+   }
+  },
+  "output": {
+   "ok": {
+    "body": {
+     "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+    }
+   }
+  }
+ },
+ {
+  "input": {
+   "route": "POST /match",
+   "body": {
+    "text": "😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀"
+   }
+  },
+  "output": {
+   "ok": {
+    "body": {
+     "text": "😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀"
+    }
+   }
+  }
+ },
+ {
+  "input": {
+   "route": "POST /match",
+   "body": {
+    "text": "😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀"
+   }
+  },
+  "output": {
+   "error": "text: Too big: expected string to have <=2000 characters",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "POST /match",
+   "body": {
+    "text": "x",
+    "extra": 1
+   }
+  },
+  "output": {
+   "ok": {
+    "body": {
+     "text": "x"
+    }
+   }
+  }
+ },
+ {
+  "input": {
+   "route": "POST /match",
+   "body": {
+    "texts": [
+     "Creed Aventus 100 ml",
+     "Creed Aventus"
+    ]
+   }
+  },
+  "output": {
+   "ok": {
+    "body": {
+     "texts": [
+      "Creed Aventus 100 ml",
+      "Creed Aventus"
+     ]
+    }
+   }
+  }
+ },
+ {
+  "input": {
+   "route": "POST /match",
+   "body": {
+    "texts": [
+     " a ",
+     "b"
+    ]
+   }
+  },
+  "output": {
+   "ok": {
+    "body": {
+     "texts": [
+      "a",
+      "b"
+     ]
+    }
+   }
+  }
+ },
+ {
+  "input": {
+   "route": "POST /match",
+   "body": {
+    "texts": []
+   }
+  },
+  "output": {
+   "error": "texts: Too small: expected array to have >=1 items",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "POST /match",
+   "body": {
+    "texts": [
+     "a",
+     ""
+    ]
+   }
+  },
+  "output": {
+   "error": "texts.1: Too small: expected string to have >=1 characters",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "POST /match",
+   "body": {
+    "texts": [
+     "",
+     ""
+    ]
+   }
+  },
+  "output": {
+   "error": "texts.0: Too small: expected string to have >=1 characters, texts.1: Too small: expected string to have >=1 characters",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "POST /match",
+   "body": {
+    "texts": "a"
+   }
+  },
+  "output": {
+   "error": "texts: Invalid input: expected array, received string",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "POST /match",
+   "body": {
+    "texts": [
+     1,
+     2
+    ]
+   }
+  },
+  "output": {
+   "error": "texts.0: Invalid input: expected string, received number, texts.1: Invalid input: expected string, received number",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "POST /match",
+   "body": {
+    "texts": [
+     "a",
+     2,
+     ""
+    ]
+   }
+  },
+  "output": {
+   "error": "texts.1: Invalid input: expected string, received number, texts.2: Too small: expected string to have >=1 characters",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "POST /match",
+   "body": {
+    "texts": [
+     null
+    ]
+   }
+  },
+  "output": {
+   "error": "texts.0: Invalid input: expected string, received null",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "POST /match",
+   "body": {
+    "texts": [
+     "Creed Aventus",
+     "Creed Aventus",
+     "Creed Aventus",
+     "Creed Aventus",
+     "Creed Aventus",
+     "Creed Aventus",
+     "Creed Aventus",
+     "Creed Aventus",
+     "Creed Aventus",
+     "Creed Aventus",
+     "Creed Aventus",
+     "Creed Aventus",
+     "Creed Aventus",
+     "Creed Aventus",
+     "Creed Aventus",
+     "Creed Aventus",
+     "Creed Aventus",
+     "Creed Aventus",
+     "Creed Aventus",
+     "Creed Aventus"
+    ]
+   }
+  },
+  "output": {
+   "ok": {
+    "body": {
+     "texts": [
+      "Creed Aventus",
+      "Creed Aventus",
+      "Creed Aventus",
+      "Creed Aventus",
+      "Creed Aventus",
+      "Creed Aventus",
+      "Creed Aventus",
+      "Creed Aventus",
+      "Creed Aventus",
+      "Creed Aventus",
+      "Creed Aventus",
+      "Creed Aventus",
+      "Creed Aventus",
+      "Creed Aventus",
+      "Creed Aventus",
+      "Creed Aventus",
+      "Creed Aventus",
+      "Creed Aventus",
+      "Creed Aventus",
+      "Creed Aventus"
+     ]
+    }
+   }
+  }
+ },
+ {
+  "input": {
+   "route": "POST /match",
+   "body": {
+    "texts": [
+     "Creed Aventus",
+     "Creed Aventus",
+     "Creed Aventus",
+     "Creed Aventus",
+     "Creed Aventus",
+     "Creed Aventus",
+     "Creed Aventus",
+     "Creed Aventus",
+     "Creed Aventus",
+     "Creed Aventus",
+     "Creed Aventus",
+     "Creed Aventus",
+     "Creed Aventus",
+     "Creed Aventus",
+     "Creed Aventus",
+     "Creed Aventus",
+     "Creed Aventus",
+     "Creed Aventus",
+     "Creed Aventus",
+     "Creed Aventus",
+     "Creed Aventus"
+    ]
+   }
+  },
+  "output": {
+   "error": "texts: Too big: expected array to have <=20 items",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "POST /match",
+   "body": {
+    "texts": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ]
+   }
+  },
+  "output": {
+   "error": "texts: Too big: expected array to have <=20 items",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "POST /match",
+   "body": {
+    "texts": [
+     " ",
+     " ",
+     " ",
+     " ",
+     " ",
+     " ",
+     " ",
+     " ",
+     " ",
+     " ",
+     " ",
+     " ",
+     " ",
+     " ",
+     " ",
+     " ",
+     " ",
+     " ",
+     " ",
+     " ",
+     " ",
+     " "
+    ]
+   }
+  },
+  "output": {
+   "error": "texts: Too big: expected array to have <=20 items",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "POST /match",
+   "body": {
+    "texts": [
+     "a"
+    ],
+    "limit": 5
+   }
+  },
+  "output": {
+   "ok": {
+    "body": {
+     "texts": [
+      "a"
+     ],
+     "limit": 5
+    }
+   }
+  }
+ },
+ {
+  "input": {
+   "route": "POST /match",
+   "body": {
+    "texts": [
+     "a"
+    ],
+    "limit": 0
+   }
+  },
+  "output": {
+   "error": "limit: Too small: expected number to be >=1",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "POST /match",
+   "body": {
+    "texts": [
+     "a"
+    ],
+    "limit": 1.5
+   }
+  },
+  "output": {
+   "error": "limit: Invalid input: expected int, received number",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "POST /match",
+   "body": {
+    "texts": [
+     "a"
+    ],
+    "limit": "x"
+   }
+  },
+  "output": {
+   "error": "limit: Invalid input: expected number, received string",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "POST /match",
+   "body": {
+    "texts": [
+     "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+    ]
+   }
+  },
+  "output": {
+   "error": "texts.0: Too big: expected string to have <=2000 characters",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "POST /match",
+   "body": {
+    "texts": [
+     "a",
+     "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+     ""
+    ]
+   }
+  },
+  "output": {
+   "error": "texts.1: Too big: expected string to have <=2000 characters, texts.2: Too small: expected string to have >=1 characters",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "POST /match",
+   "body": {
+    "texts": {
+     "0": "a"
+    }
+   }
+  },
+  "output": {
+   "error": "texts: Invalid input: expected array, received object",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "POST /match",
+   "body": {
+    "texts": null
+   }
+  },
+  "output": {
+   "error": "texts: Invalid input: expected array, received null",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "POST /match",
+   "body": {}
+  },
+  "output": {
+   "error": ": Invalid input",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "POST /match",
+   "body": []
+  },
+  "output": {
+   "error": ": Invalid input",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "POST /match",
+   "body": [
+    "a"
+   ]
+  },
+  "output": {
+   "error": ": Invalid input",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "POST /match",
+   "body": {
+    "limit": 3
+   }
+  },
+  "output": {
+   "error": ": Invalid input",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "POST /match",
+   "body": {
+    "limit": 0
+   }
+  },
+  "output": {
+   "error": ": Invalid input",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "POST /match",
+   "body": {
+    "limit": 1.5
+   }
+  },
+  "output": {
+   "error": ": Invalid input",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "POST /match",
+   "body": {
+    "limit": "x"
+   }
+  },
+  "output": {
+   "error": ": Invalid input",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "POST /match",
+   "body": {
+    "other": 1
+   }
+  },
+  "output": {
+   "error": ": Invalid input",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "POST /match",
+   "body": {
+    "text": "x",
+    "texts": [
+     "a"
+    ]
+   }
+  },
+  "output": {
+   "ok": {
+    "body": {
+     "text": "x"
+    }
+   }
+  }
+ },
+ {
+  "input": {
+   "route": "POST /match",
+   "body": {
+    "text": "",
+    "texts": [
+     "a"
+    ]
+   }
+  },
+  "output": {
+   "ok": {
+    "body": {
+     "texts": [
+      "a"
+     ]
+    }
+   }
+  }
+ },
+ {
+  "input": {
+   "route": "POST /match",
+   "body": {
+    "text": "x",
+    "texts": []
+   }
+  },
+  "output": {
+   "ok": {
+    "body": {
+     "text": "x"
+    }
+   }
+  }
+ },
+ {
+  "input": {
+   "route": "POST /match",
+   "body": {
+    "text": "",
+    "texts": []
+   }
+  },
+  "output": {
+   "error": ": Invalid input",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "POST /match",
+   "body": {
+    "text": "",
+    "texts": [
+     "",
+     "",
+     ""
+    ]
+   }
+  },
+  "output": {
+   "error": "text: Too small: expected string to have >=1 characters",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "POST /match",
+   "body": {
+    "text": "",
+    "limit": 0,
+    "texts": [
+     "a"
+    ]
+   }
+  },
+  "output": {
+   "error": "limit: Too small: expected number to be >=1",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "POST /match",
+   "body": {
+    "text": 5,
+    "texts": 5
+   }
+  },
+  "output": {
+   "error": ": Invalid input",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "POST /match",
+   "body": {
+    "text": "",
+    "texts": 5
+   }
+  },
+  "output": {
+   "error": "text: Too small: expected string to have >=1 characters",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "POST /match",
+   "body": {
+    "text": 5,
+    "texts": [
+     ""
+    ]
+   }
+  },
+  "output": {
+   "error": "texts.0: Too small: expected string to have >=1 characters",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "POST /match",
+   "body": {
+    "text": "",
+    "texts": [
+     ""
+    ]
+   }
+  },
+  "output": {
+   "error": ": Invalid input",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "POST /match",
+   "body": {
+    "text": "",
+    "texts": [
+     ""
+    ],
+    "limit": 0
+   }
+  },
+  "output": {
+   "error": ": Invalid input",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "POST /match",
+   "body": {
+    "text": "",
+    "limit": 1.5
+   }
+  },
+  "output": {
+   "error": "text: Too small: expected string to have >=1 characters, limit: Invalid input: expected int, received number",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "POST /match",
+   "body": {
+    "text": 5,
+    "limit": 0
+   }
+  },
+  "output": {
+   "error": "text: Invalid input: expected string, received number, limit: Too small: expected number to be >=1",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "POST /match",
+   "body": {
+    "text": "",
+    "texts": [
+     "a",
+     "a",
+     "a",
+     "a",
+     "a",
+     "a",
+     "a",
+     "a",
+     "a",
+     "a",
+     "a",
+     "a",
+     "a",
+     "a",
+     "a",
+     "a",
+     "a",
+     "a",
+     "a",
+     "a",
+     "a"
+    ]
+   }
+  },
+  "output": {
+   "error": "text: Too small: expected string to have >=1 characters",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "POST /match",
+   "body": {
+    "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+    "texts": [
+     "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+     "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+    ]
+   }
+  },
+  "output": {
+   "error": "text: Too big: expected string to have <=2000 characters",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "POST /match",
+   "body": {
+    "text": 5,
+    "texts": [
+     "a"
+    ],
+    "limit": 0
+   }
+  },
+  "output": {
+   "error": "limit: Too small: expected number to be >=1",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "POST /match",
+   "body": {
+    "text": "",
+    "limit": 0
+   }
+  },
+  "output": {
+   "error": "text: Too small: expected string to have >=1 characters, limit: Too small: expected number to be >=1",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "POST /match",
+   "body": {
+    "text": "",
+    "limit": "x"
+   }
+  },
+  "output": {
+   "error": "text: Too small: expected string to have >=1 characters, limit: Invalid input: expected number, received string",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "POST /match",
+   "body": {
+    "texts": [
+     ""
+    ],
+    "limit": 0
+   }
+  },
+  "output": {
+   "error": "texts.0: Too small: expected string to have >=1 characters, limit: Too small: expected number to be >=1",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "POST /match",
+   "body": {
+    "texts": [
+     ""
+    ],
+    "limit": 1.5
+   }
+  },
+  "output": {
+   "error": "texts.0: Too small: expected string to have >=1 characters, limit: Invalid input: expected int, received number",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "POST /match",
+   "body": {
+    "texts": [
+     5
+    ],
+    "limit": 0
+   }
+  },
+  "output": {
+   "error": "texts.0: Invalid input: expected string, received number, limit: Too small: expected number to be >=1",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "GET /perfumes",
+   "query": "ids=1,2,3"
+  },
+  "output": {
+   "ok": {
+    "query": {
+     "ids": [
+      1,
+      2,
+      3
+     ],
+     "include": []
+    }
+   }
+  }
+ },
+ {
+  "input": {
+   "route": "GET /perfumes",
+   "query": "ids=3,1,2"
+  },
+  "output": {
+   "ok": {
+    "query": {
+     "ids": [
+      3,
+      1,
+      2
+     ],
+     "include": []
+    }
+   }
+  }
+ },
+ {
+  "input": {
+   "route": "GET /perfumes",
+   "query": "ids=1"
+  },
+  "output": {
+   "ok": {
+    "query": {
+     "ids": [
+      1
+     ],
+     "include": []
+    }
+   }
+  }
+ },
+ {
+  "input": {
+   "route": "GET /perfumes",
+   "query": "ids=1,1,2,1"
+  },
+  "output": {
+   "ok": {
+    "query": {
+     "ids": [
+      1,
+      2
+     ],
+     "include": []
+    }
+   }
+  }
+ },
+ {
+  "input": {
+   "route": "GET /perfumes",
+   "query": "ids=007,7"
+  },
+  "output": {
+   "ok": {
+    "query": {
+     "ids": [
+      7
+     ],
+     "include": []
+    }
+   }
+  }
+ },
+ {
+  "input": {
+   "route": "GET /perfumes",
+   "query": "ids=0"
+  },
+  "output": {
+   "ok": {
+    "query": {
+     "ids": [
+      0
+     ],
+     "include": []
+    }
+   }
+  }
+ },
+ {
+  "input": {
+   "route": "GET /perfumes",
+   "query": "ids="
+  },
+  "output": {
+   "error": "ids: ids must be comma-separated numbers",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "GET /perfumes",
+   "query": ""
+  },
+  "output": {
+   "error": "ids: Invalid input: expected string, received undefined",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "GET /perfumes",
+   "query": "ids=1,"
+  },
+  "output": {
+   "error": "ids: ids must be comma-separated numbers",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "GET /perfumes",
+   "query": "ids=,1"
+  },
+  "output": {
+   "error": "ids: ids must be comma-separated numbers",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "GET /perfumes",
+   "query": "ids=1,,2"
+  },
+  "output": {
+   "error": "ids: ids must be comma-separated numbers",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "GET /perfumes",
+   "query": "ids=1%2C2"
+  },
+  "output": {
+   "ok": {
+    "query": {
+     "ids": [
+      1,
+      2
+     ],
+     "include": []
+    }
+   }
+  }
+ },
+ {
+  "input": {
+   "route": "GET /perfumes",
+   "query": "ids=1, 2"
+  },
+  "output": {
+   "error": "ids: ids must be comma-separated numbers",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "GET /perfumes",
+   "query": "ids=a"
+  },
+  "output": {
+   "error": "ids: ids must be comma-separated numbers",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "GET /perfumes",
+   "query": "ids=1.5"
+  },
+  "output": {
+   "error": "ids: ids must be comma-separated numbers",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "GET /perfumes",
+   "query": "ids=-1"
+  },
+  "output": {
+   "error": "ids: ids must be comma-separated numbers",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "GET /perfumes",
+   "query": "ids=1e3"
+  },
+  "output": {
+   "error": "ids: ids must be comma-separated numbers",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "GET /perfumes",
+   "query": "ids=%201"
+  },
+  "output": {
+   "error": "ids: ids must be comma-separated numbers",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "GET /perfumes",
+   "query": "ids=1%0A"
+  },
+  "output": {
+   "error": "ids: ids must be comma-separated numbers",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "GET /perfumes",
+   "query": "ids=1&ids=2"
+  },
+  "output": {
+   "error": "ids: Invalid input: expected string, received array",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "GET /perfumes",
+   "query": "ids[]=1"
+  },
+  "output": {
+   "error": "ids: Invalid input: expected string, received array",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "GET /perfumes",
+   "query": "ids=1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50"
+  },
+  "output": {
+   "ok": {
+    "query": {
+     "ids": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50
+     ],
+     "include": []
+    }
+   }
+  }
+ },
+ {
+  "input": {
+   "route": "GET /perfumes",
+   "query": "ids=1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51"
+  },
+  "output": {
+   "error": "ids: at most 50 ids",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "GET /perfumes",
+   "query": "ids=7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7"
+  },
+  "output": {
+   "ok": {
+    "query": {
+     "ids": [
+      7
+     ],
+     "include": []
+    }
+   }
+  }
+ },
+ {
+  "input": {
+   "route": "GET /perfumes",
+   "query": "ids=0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,0"
+  },
+  "output": {
+   "ok": {
+    "query": {
+     "ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49
+     ],
+     "include": []
+    }
+   }
+  }
+ },
+ {
+  "input": {
+   "route": "GET /perfumes",
+   "query": "ids=1&include=notes"
+  },
+  "output": {
+   "ok": {
+    "query": {
+     "ids": [
+      1
+     ],
+     "include": [
+      "notes"
+     ]
+    }
+   }
+  }
+ },
+ {
+  "input": {
+   "route": "GET /perfumes",
+   "query": "ids=1&include="
+  },
+  "output": {
+   "ok": {
+    "query": {
+     "ids": [
+      1
+     ],
+     "include": []
+    }
+   }
+  }
+ },
+ {
+  "input": {
+   "route": "GET /perfumes",
+   "query": "ids=1&include=notes,notes"
+  },
+  "output": {
+   "ok": {
+    "query": {
+     "ids": [
+      1
+     ],
+     "include": [
+      "notes",
+      "notes"
+     ]
+    }
+   }
+  }
+ },
+ {
+  "input": {
+   "route": "GET /perfumes",
+   "query": "ids=1&include=%20notes%20,"
+  },
+  "output": {
+   "ok": {
+    "query": {
+     "ids": [
+      1
+     ],
+     "include": [
+      "notes"
+     ]
+    }
+   }
+  }
+ },
+ {
+  "input": {
+   "route": "GET /perfumes",
+   "query": "ids=1&include=,,"
+  },
+  "output": {
+   "ok": {
+    "query": {
+     "ids": [
+      1
+     ],
+     "include": []
+    }
+   }
+  }
+ },
+ {
+  "input": {
+   "route": "GET /perfumes",
+   "query": "ids=1&include=notes,prices"
+  },
+  "output": {
+   "error": "include.1: include must be one of notes",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "GET /perfumes",
+   "query": "ids=1&include=prices"
+  },
+  "output": {
+   "error": "include.0: include must be one of notes",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "GET /perfumes",
+   "query": "ids=1&include=prices,notes,images"
+  },
+  "output": {
+   "error": "include.0: include must be one of notes, include.2: include must be one of notes",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "GET /perfumes",
+   "query": "ids=1&include=Notes"
+  },
+  "output": {
+   "error": "include.0: include must be one of notes",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "GET /perfumes",
+   "query": "ids=1&include=notes&include=notes"
+  },
+  "output": {
+   "error": "include: Invalid input: expected string, received array",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "GET /perfumes",
+   "query": "ids=1&include[]=notes"
+  },
+  "output": {
+   "error": "include: Invalid input: expected string, received array",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "GET /perfumes",
+   "query": "include=notes"
+  },
+  "output": {
+   "error": "ids: Invalid input: expected string, received undefined",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "GET /perfumes",
+   "query": "ids=x&include=prices"
+  },
+  "output": {
+   "error": "ids: ids must be comma-separated numbers, include.0: include must be one of notes",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "GET /perfumes",
+   "query": "ids=1&include=%20"
+  },
+  "output": {
+   "ok": {
+    "query": {
+     "ids": [
+      1
+     ],
+     "include": []
+    }
+   }
+  }
+ },
+ {
+  "input": {
+   "route": "GET /perfumes",
+   "query": "ids=1&include=a,,b"
+  },
+  "output": {
+   "error": "include.0: include must be one of notes, include.1: include must be one of notes",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "GET /perfumes",
+   "query": "ids=1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51&include=prices"
+  },
+  "output": {
+   "error": "ids: at most 50 ids, include.0: include must be one of notes",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "GET /perfumes",
+   "query": "ids=4294967296,9007199254740991"
+  },
+  "output": {
+   "ok": {
+    "query": {
+     "ids": [
+      4294967296,
+      9007199254740991
+     ],
+     "include": []
+    }
+   }
+  }
+ },
+ {
+  "input": {
+   "route": "GET /perfumes/:id",
+   "params": {
+    "id": "1"
+   }
+  },
+  "output": {
+   "ok": {
+    "params": {
+     "id": 1
+    }
+   }
+  }
+ },
+ {
+  "input": {
+   "route": "GET /perfumes/:id",
+   "params": {
+    "id": "12"
+   }
+  },
+  "output": {
+   "ok": {
+    "params": {
+     "id": 12
+    }
+   }
+  }
+ },
+ {
+  "input": {
+   "route": "GET /perfumes/:id",
+   "params": {
+    "id": "0"
+   }
+  },
+  "output": {
+   "error": "Invalid id",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "GET /perfumes/:id",
+   "params": {
+    "id": "-1"
+   }
+  },
+  "output": {
+   "error": "Invalid id",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "GET /perfumes/:id",
+   "params": {
+    "id": "abc"
+   }
+  },
+  "output": {
+   "error": "Invalid id",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "GET /perfumes/:id",
+   "params": {
+    "id": "12abc"
+   }
+  },
+  "output": {
+   "ok": {
+    "params": {
+     "id": 12
+    }
+   }
+  }
+ },
+ {
+  "input": {
+   "route": "GET /perfumes/:id",
+   "params": {
+    "id": "1.9"
+   }
+  },
+  "output": {
+   "ok": {
+    "params": {
+     "id": 1
+    }
+   }
+  }
+ },
+ {
+  "input": {
+   "route": "GET /perfumes/:id",
+   "params": {
+    "id": " 7"
+   }
+  },
+  "output": {
+   "ok": {
+    "params": {
+     "id": 7
+    }
+   }
+  }
+ },
+ {
+  "input": {
+   "route": "GET /perfumes/:id",
+   "params": {
+    "id": "+7"
+   }
+  },
+  "output": {
+   "ok": {
+    "params": {
+     "id": 7
+    }
+   }
+  }
+ },
+ {
+  "input": {
+   "route": "GET /perfumes/:id",
+   "params": {
+    "id": "007"
+   }
+  },
+  "output": {
+   "ok": {
+    "params": {
+     "id": 7
+    }
+   }
+  }
+ },
+ {
+  "input": {
+   "route": "GET /perfumes/:id",
+   "params": {
+    "id": "0x1A"
+   }
+  },
+  "output": {
+   "error": "Invalid id",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "GET /perfumes/:id",
+   "params": {
+    "id": "1e3"
+   }
+  },
+  "output": {
+   "ok": {
+    "params": {
+     "id": 1
+    }
+   }
+  }
+ },
+ {
+  "input": {
+   "route": "GET /perfumes/:id",
+   "params": {
+    "id": ""
+   }
+  },
+  "output": {
+   "error": "Invalid id",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "GET /perfumes/:id",
+   "params": {
+    "id": "9007199254740991"
+   }
+  },
+  "output": {
+   "ok": {
+    "params": {
+     "id": 9007199254740991
+    }
+   }
+  }
+ },
+ {
+  "input": {
+   "route": "GET /perfumes/:id",
+   "params": {
+    "id": "٣"
+   }
+  },
+  "output": {
+   "error": "Invalid id",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "GET /perfumes/:id",
+   "params": {
+    "id": "12 "
+   }
+  },
+  "output": {
+   "ok": {
+    "params": {
+     "id": 12
+    }
+   }
+  }
+ },
+ {
+  "input": {
+   "route": "GET /perfumes/:id",
+   "params": {
+    "id": "NaN"
+   }
+  },
+  "output": {
+   "error": "Invalid id",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "GET /perfumes/:id",
+   "params": {
+    "id": "Infinity"
+   }
+  },
+  "output": {
+   "error": "Invalid id",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "GET /perfumes/:id",
+   "params": {
+    "id": "1,2"
+   }
+  },
+  "output": {
+   "ok": {
+    "params": {
+     "id": 1
+    }
+   }
+  }
+ },
+ {
+  "input": {
+   "route": "GET /perfumes/:id",
+   "params": {
+    "id": "४२"
+   }
+  },
+  "output": {
+   "error": "Invalid id",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "GET /perfumes/:id/prices",
+   "query": "",
+   "params": {
+    "id": "12"
+   }
+  },
+  "output": {
+   "ok": {
+    "query": {},
+    "params": {
+     "id": 12
+    }
+   }
+  }
+ },
+ {
+  "input": {
+   "route": "GET /perfumes/:id/prices",
+   "query": "ml=100",
+   "params": {
+    "id": "12"
+   }
+  },
+  "output": {
+   "ok": {
+    "query": {
+     "ml": 100
+    },
+    "params": {
+     "id": 12
+    }
+   }
+  }
+ },
+ {
+  "input": {
+   "route": "GET /perfumes/:id/prices",
+   "query": "ml=7.5",
+   "params": {
+    "id": "12"
+   }
+  },
+  "output": {
+   "ok": {
+    "query": {
+     "ml": 7.5
+    },
+    "params": {
+     "id": 12
+    }
+   }
+  }
+ },
+ {
+  "input": {
+   "route": "GET /perfumes/:id/prices",
+   "query": "ml=0.5",
+   "params": {
+    "id": "12"
+   }
+  },
+  "output": {
+   "ok": {
+    "query": {
+     "ml": 0.5
+    },
+    "params": {
+     "id": 12
+    }
+   }
+  }
+ },
+ {
+  "input": {
+   "route": "GET /perfumes/:id/prices",
+   "query": "ml=0.49",
+   "params": {
+    "id": "12"
+   }
+  },
+  "output": {
+   "error": "ml must be between 0.5 and 2000",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "GET /perfumes/:id/prices",
+   "query": "ml=2000",
+   "params": {
+    "id": "12"
+   }
+  },
+  "output": {
+   "ok": {
+    "query": {
+     "ml": 2000
+    },
+    "params": {
+     "id": 12
+    }
+   }
+  }
+ },
+ {
+  "input": {
+   "route": "GET /perfumes/:id/prices",
+   "query": "ml=2000.1",
+   "params": {
+    "id": "12"
+   }
+  },
+  "output": {
+   "error": "ml must be between 0.5 and 2000",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "GET /perfumes/:id/prices",
+   "query": "ml=0",
+   "params": {
+    "id": "12"
+   }
+  },
+  "output": {
+   "error": "ml must be between 0.5 and 2000",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "GET /perfumes/:id/prices",
+   "query": "ml=-3",
+   "params": {
+    "id": "12"
+   }
+  },
+  "output": {
+   "error": "ml must be between 0.5 and 2000",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "GET /perfumes/:id/prices",
+   "query": "ml=abc",
+   "params": {
+    "id": "12"
+   }
+  },
+  "output": {
+   "error": "ml must be between 0.5 and 2000",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "GET /perfumes/:id/prices",
+   "query": "ml=",
+   "params": {
+    "id": "12"
+   }
+  },
+  "output": {
+   "ok": {
+    "query": {},
+    "params": {
+     "id": 12
+    }
+   }
+  }
+ },
+ {
+  "input": {
+   "route": "GET /perfumes/:id/prices",
+   "query": "ml=5000",
+   "params": {
+    "id": "12"
+   }
+  },
+  "output": {
+   "error": "ml must be between 0.5 and 2000",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "GET /perfumes/:id/prices",
+   "query": "ml=1e2",
+   "params": {
+    "id": "12"
+   }
+  },
+  "output": {
+   "ok": {
+    "query": {
+     "ml": 100
+    },
+    "params": {
+     "id": 12
+    }
+   }
+  }
+ },
+ {
+  "input": {
+   "route": "GET /perfumes/:id/prices",
+   "query": "ml=0x64",
+   "params": {
+    "id": "12"
+   }
+  },
+  "output": {
+   "ok": {
+    "query": {
+     "ml": 100
+    },
+    "params": {
+     "id": 12
+    }
+   }
+  }
+ },
+ {
+  "input": {
+   "route": "GET /perfumes/:id/prices",
+   "query": "ml=%20100%20",
+   "params": {
+    "id": "12"
+   }
+  },
+  "output": {
+   "ok": {
+    "query": {
+     "ml": 100
+    },
+    "params": {
+     "id": 12
+    }
+   }
+  }
+ },
+ {
+  "input": {
+   "route": "GET /perfumes/:id/prices",
+   "query": "ml=100ml",
+   "params": {
+    "id": "12"
+   }
+  },
+  "output": {
+   "error": "ml must be between 0.5 and 2000",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "GET /perfumes/:id/prices",
+   "query": "ml=1,5",
+   "params": {
+    "id": "12"
+   }
+  },
+  "output": {
+   "error": "ml must be between 0.5 and 2000",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "GET /perfumes/:id/prices",
+   "query": "ml=.5",
+   "params": {
+    "id": "12"
+   }
+  },
+  "output": {
+   "ok": {
+    "query": {
+     "ml": 0.5
+    },
+    "params": {
+     "id": 12
+    }
+   }
+  }
+ },
+ {
+  "input": {
+   "route": "GET /perfumes/:id/prices",
+   "query": "ml=5.",
+   "params": {
+    "id": "12"
+   }
+  },
+  "output": {
+   "ok": {
+    "query": {
+     "ml": 5
+    },
+    "params": {
+     "id": 12
+    }
+   }
+  }
+ },
+ {
+  "input": {
+   "route": "GET /perfumes/:id/prices",
+   "query": "ml=Infinity",
+   "params": {
+    "id": "12"
+   }
+  },
+  "output": {
+   "error": "ml must be between 0.5 and 2000",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "GET /perfumes/:id/prices",
+   "query": "ml=NaN",
+   "params": {
+    "id": "12"
+   }
+  },
+  "output": {
+   "error": "ml must be between 0.5 and 2000",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "GET /perfumes/:id/prices",
+   "query": "ml=+50",
+   "params": {
+    "id": "12"
+   }
+  },
+  "output": {
+   "ok": {
+    "query": {
+     "ml": 50
+    },
+    "params": {
+     "id": 12
+    }
+   }
+  }
+ },
+ {
+  "input": {
+   "route": "GET /perfumes/:id/prices",
+   "query": "ml=0b11",
+   "params": {
+    "id": "12"
+   }
+  },
+  "output": {
+   "ok": {
+    "query": {
+     "ml": 3
+    },
+    "params": {
+     "id": 12
+    }
+   }
+  }
+ },
+ {
+  "input": {
+   "route": "GET /perfumes/:id/prices",
+   "query": "ml=0o17",
+   "params": {
+    "id": "12"
+   }
+  },
+  "output": {
+   "ok": {
+    "query": {
+     "ml": 15
+    },
+    "params": {
+     "id": 12
+    }
+   }
+  }
+ },
+ {
+  "input": {
+   "route": "GET /perfumes/:id/prices",
+   "query": "ml=1_000",
+   "params": {
+    "id": "12"
+   }
+  },
+  "output": {
+   "error": "ml must be between 0.5 and 2000",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "GET /perfumes/:id/prices",
+   "query": "ml=١٠٠",
+   "params": {
+    "id": "12"
+   }
+  },
+  "output": {
+   "error": "ml must be between 0.5 and 2000",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "GET /perfumes/:id/prices",
+   "query": "ml=100&ml=50",
+   "params": {
+    "id": "12"
+   }
+  },
+  "output": {
+   "error": "ml: Invalid input: expected string, received array",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "GET /perfumes/:id/prices",
+   "query": "ml[]=100",
+   "params": {
+    "id": "12"
+   }
+  },
+  "output": {
+   "error": "ml: Invalid input: expected string, received array",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "GET /perfumes/:id/prices",
+   "query": "currency=EUR",
+   "params": {
+    "id": "12"
+   }
+  },
+  "output": {
+   "ok": {
+    "query": {
+     "currency": "EUR"
+    },
+    "params": {
+     "id": 12
+    }
+   }
+  }
+ },
+ {
+  "input": {
+   "route": "GET /perfumes/:id/prices",
+   "query": "currency=eur",
+   "params": {
+    "id": "12"
+   }
+  },
+  "output": {
+   "ok": {
+    "query": {
+     "currency": "EUR"
+    },
+    "params": {
+     "id": 12
+    }
+   }
+  }
+ },
+ {
+  "input": {
+   "route": "GET /perfumes/:id/prices",
+   "query": "currency=%20eur%20",
+   "params": {
+    "id": "12"
+   }
+  },
+  "output": {
+   "ok": {
+    "query": {
+     "currency": "EUR"
+    },
+    "params": {
+     "id": 12
+    }
+   }
+  }
+ },
+ {
+  "input": {
+   "route": "GET /perfumes/:id/prices",
+   "query": "currency=EURO",
+   "params": {
+    "id": "12"
+   }
+  },
+  "output": {
+   "error": "currency: a three-letter currency code, e.g. EUR",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "GET /perfumes/:id/prices",
+   "query": "currency=E1",
+   "params": {
+    "id": "12"
+   }
+  },
+  "output": {
+   "error": "currency: a three-letter currency code, e.g. EUR",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "GET /perfumes/:id/prices",
+   "query": "currency=",
+   "params": {
+    "id": "12"
+   }
+  },
+  "output": {
+   "error": "currency: a three-letter currency code, e.g. EUR",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "GET /perfumes/:id/prices",
+   "query": "currency=XXX",
+   "params": {
+    "id": "12"
+   }
+  },
+  "output": {
+   "ok": {
+    "query": {
+     "currency": "XXX"
+    },
+    "params": {
+     "id": 12
+    }
+   }
+  }
+ },
+ {
+  "input": {
+   "route": "GET /perfumes/:id/prices",
+   "query": "currency=eu",
+   "params": {
+    "id": "12"
+   }
+  },
+  "output": {
+   "error": "currency: a three-letter currency code, e.g. EUR",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "GET /perfumes/:id/prices",
+   "query": "currency=ÉUR",
+   "params": {
+    "id": "12"
+   }
+  },
+  "output": {
+   "error": "currency: a three-letter currency code, e.g. EUR",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "GET /perfumes/:id/prices",
+   "query": "currency=a&currency=b",
+   "params": {
+    "id": "12"
+   }
+  },
+  "output": {
+   "error": "currency: Invalid input: expected string, received array",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "GET /perfumes/:id/prices",
+   "query": "currency[x]=EUR",
+   "params": {
+    "id": "12"
+   }
+  },
+  "output": {
+   "error": "currency: Invalid input: expected string, received object",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "GET /perfumes/:id/prices",
+   "query": "market=us",
+   "params": {
+    "id": "12"
+   }
+  },
+  "output": {
+   "ok": {
+    "query": {
+     "market": "us"
+    },
+    "params": {
+     "id": 12
+    }
+   }
+  }
+ },
+ {
+  "input": {
+   "route": "GET /perfumes/:id/prices",
+   "query": "market=US",
+   "params": {
+    "id": "12"
+   }
+  },
+  "output": {
+   "ok": {
+    "query": {
+     "market": "us"
+    },
+    "params": {
+     "id": 12
+    }
+   }
+  }
+ },
+ {
+  "input": {
+   "route": "GET /perfumes/:id/prices",
+   "query": "market=%20Eu%20",
+   "params": {
+    "id": "12"
+   }
+  },
+  "output": {
+   "ok": {
+    "query": {
+     "market": "eu"
+    },
+    "params": {
+     "id": 12
+    }
+   }
+  }
+ },
+ {
+  "input": {
+   "route": "GET /perfumes/:id/prices",
+   "query": "market=asia",
+   "params": {
+    "id": "12"
+   }
+  },
+  "output": {
+   "error": "market: market must be one of eu, us",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "GET /perfumes/:id/prices",
+   "query": "market=",
+   "params": {
+    "id": "12"
+   }
+  },
+  "output": {
+   "error": "market: market must be one of eu, us",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "GET /perfumes/:id/prices",
+   "query": "market=e",
+   "params": {
+    "id": "12"
+   }
+  },
+  "output": {
+   "error": "market: market must be one of eu, us",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "GET /perfumes/:id/prices",
+   "query": "market=us&market=eu",
+   "params": {
+    "id": "12"
+   }
+  },
+  "output": {
+   "error": "market: Invalid input: expected string, received array",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "GET /perfumes/:id/prices",
+   "query": "market[]=us",
+   "params": {
+    "id": "12"
+   }
+  },
+  "output": {
+   "error": "market: Invalid input: expected string, received array",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "GET /perfumes/:id/prices",
+   "query": "ml=50&currency=eur&market=EU",
+   "params": {
+    "id": "12"
+   }
+  },
+  "output": {
+   "ok": {
+    "query": {
+     "ml": 50,
+     "currency": "EUR",
+     "market": "eu"
+    },
+    "params": {
+     "id": 12
+    }
+   }
+  }
+ },
+ {
+  "input": {
+   "route": "GET /perfumes/:id/prices",
+   "query": "ml=abc&currency=EURO&market=asia",
+   "params": {
+    "id": "12"
+   }
+  },
+  "output": {
+   "error": "ml must be between 0.5 and 2000",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "GET /perfumes/:id/prices",
+   "query": "currency=EURO&market=asia",
+   "params": {
+    "id": "12"
+   }
+  },
+  "output": {
+   "error": "currency: a three-letter currency code, e.g. EUR, market: market must be one of eu, us",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "GET /perfumes/:id/prices",
+   "query": "market=asia&currency=EURO",
+   "params": {
+    "id": "12"
+   }
+  },
+  "output": {
+   "error": "currency: a three-letter currency code, e.g. EUR, market: market must be one of eu, us",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "GET /perfumes/:id/prices",
+   "query": "ml=100&other=1",
+   "params": {
+    "id": "12"
+   }
+  },
+  "output": {
+   "ok": {
+    "query": {
+     "ml": 100
+    },
+    "params": {
+     "id": 12
+    }
+   }
+  }
+ },
+ {
+  "input": {
+   "route": "GET /perfumes/:id/prices",
+   "query": "currency=EURO&ml=abc",
+   "params": {
+    "id": "12"
+   }
+  },
+  "output": {
+   "error": "ml must be between 0.5 and 2000",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "GET /perfumes/:id/prices",
+   "query": "",
+   "params": {
+    "id": "1"
+   }
+  },
+  "output": {
+   "ok": {
+    "query": {},
+    "params": {
+     "id": 1
+    }
+   }
+  }
+ },
+ {
+  "input": {
+   "route": "GET /perfumes/:id/prices",
+   "query": "",
+   "params": {
+    "id": "12"
+   }
+  },
+  "output": {
+   "ok": {
+    "query": {},
+    "params": {
+     "id": 12
+    }
+   }
+  }
+ },
+ {
+  "input": {
+   "route": "GET /perfumes/:id/prices",
+   "query": "",
+   "params": {
+    "id": "0"
+   }
+  },
+  "output": {
+   "error": "Invalid id",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "GET /perfumes/:id/prices",
+   "query": "",
+   "params": {
+    "id": "-1"
+   }
+  },
+  "output": {
+   "error": "Invalid id",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "GET /perfumes/:id/prices",
+   "query": "",
+   "params": {
+    "id": "abc"
+   }
+  },
+  "output": {
+   "error": "Invalid id",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "GET /perfumes/:id/prices",
+   "query": "",
+   "params": {
+    "id": "12abc"
+   }
+  },
+  "output": {
+   "ok": {
+    "query": {},
+    "params": {
+     "id": 12
+    }
+   }
+  }
+ },
+ {
+  "input": {
+   "route": "GET /perfumes/:id/prices",
+   "query": "",
+   "params": {
+    "id": "1.9"
+   }
+  },
+  "output": {
+   "ok": {
+    "query": {},
+    "params": {
+     "id": 1
+    }
+   }
+  }
+ },
+ {
+  "input": {
+   "route": "GET /perfumes/:id/prices",
+   "query": "",
+   "params": {
+    "id": " 7"
+   }
+  },
+  "output": {
+   "ok": {
+    "query": {},
+    "params": {
+     "id": 7
+    }
+   }
+  }
+ },
+ {
+  "input": {
+   "route": "GET /perfumes/:id/prices",
+   "query": "",
+   "params": {
+    "id": "+7"
+   }
+  },
+  "output": {
+   "ok": {
+    "query": {},
+    "params": {
+     "id": 7
+    }
+   }
+  }
+ },
+ {
+  "input": {
+   "route": "GET /perfumes/:id/prices",
+   "query": "",
+   "params": {
+    "id": "007"
+   }
+  },
+  "output": {
+   "ok": {
+    "query": {},
+    "params": {
+     "id": 7
+    }
+   }
+  }
+ },
+ {
+  "input": {
+   "route": "GET /perfumes/:id/prices",
+   "query": "",
+   "params": {
+    "id": "0x1A"
+   }
+  },
+  "output": {
+   "error": "Invalid id",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "GET /perfumes/:id/prices",
+   "query": "",
+   "params": {
+    "id": "1e3"
+   }
+  },
+  "output": {
+   "ok": {
+    "query": {},
+    "params": {
+     "id": 1
+    }
+   }
+  }
+ },
+ {
+  "input": {
+   "route": "GET /perfumes/:id/prices",
+   "query": "",
+   "params": {
+    "id": ""
+   }
+  },
+  "output": {
+   "error": "Invalid id",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "GET /perfumes/:id/prices",
+   "query": "",
+   "params": {
+    "id": "9007199254740991"
+   }
+  },
+  "output": {
+   "ok": {
+    "query": {},
+    "params": {
+     "id": 9007199254740991
+    }
+   }
+  }
+ },
+ {
+  "input": {
+   "route": "GET /perfumes/:id/prices",
+   "query": "",
+   "params": {
+    "id": "٣"
+   }
+  },
+  "output": {
+   "error": "Invalid id",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "GET /perfumes/:id/prices",
+   "query": "",
+   "params": {
+    "id": "12 "
+   }
+  },
+  "output": {
+   "ok": {
+    "query": {},
+    "params": {
+     "id": 12
+    }
+   }
+  }
+ },
+ {
+  "input": {
+   "route": "GET /perfumes/:id/prices",
+   "query": "",
+   "params": {
+    "id": "NaN"
+   }
+  },
+  "output": {
+   "error": "Invalid id",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "GET /perfumes/:id/prices",
+   "query": "",
+   "params": {
+    "id": "Infinity"
+   }
+  },
+  "output": {
+   "error": "Invalid id",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "GET /perfumes/:id/prices",
+   "query": "",
+   "params": {
+    "id": "1,2"
+   }
+  },
+  "output": {
+   "ok": {
+    "query": {},
+    "params": {
+     "id": 1
+    }
+   }
+  }
+ },
+ {
+  "input": {
+   "route": "GET /perfumes/:id/prices",
+   "query": "",
+   "params": {
+    "id": "४२"
+   }
+  },
+  "output": {
+   "error": "Invalid id",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "GET /perfumes/:id/prices",
+   "query": "ml=abc",
+   "params": {
+    "id": "0"
+   }
+  },
+  "output": {
+   "error": "ml must be between 0.5 and 2000",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "GET /perfumes/:id/prices",
+   "query": "currency=EURO",
+   "params": {
+    "id": "abc"
+   }
+  },
+  "output": {
+   "error": "currency: a three-letter currency code, e.g. EUR",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "GET /perfumes/:id/prices",
+   "query": "market=asia&ml=0",
+   "params": {
+    "id": "0"
+   }
+  },
+  "output": {
+   "error": "ml must be between 0.5 and 2000",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "POST /prices",
+   "body": {
+    "items": [
+     {
+      "id": 12,
+      "ml": 100
+     },
+     {
+      "id": 5
+     }
+    ],
+    "currency": "EUR"
+   }
+  },
+  "output": {
+   "ok": {
+    "body": {
+     "items": [
+      {
+       "id": 12,
+       "ml": 100
+      },
+      {
+       "id": 5
+      }
+     ],
+     "currency": "EUR"
+    }
+   }
+  }
+ },
+ {
+  "input": {
+   "route": "POST /prices",
+   "body": {
+    "items": [
+     {
+      "id": 1
+     }
+    ]
+   }
+  },
+  "output": {
+   "ok": {
+    "body": {
+     "items": [
+      {
+       "id": 1
+      }
+     ]
+    }
+   }
+  }
+ },
+ {
+  "input": {
+   "route": "POST /prices",
+   "body": {
+    "items": [
+     {
+      "id": 1
+     }
+    ],
+    "market": "US"
+   }
+  },
+  "output": {
+   "ok": {
+    "body": {
+     "items": [
+      {
+       "id": 1
+      }
+     ],
+     "market": "us"
+    }
+   }
+  }
+ },
+ {
+  "input": {
+   "route": "POST /prices",
+   "body": {
+    "items": [
+     {
+      "id": 1
+     }
+    ],
+    "market": " Eu "
+   }
+  },
+  "output": {
+   "ok": {
+    "body": {
+     "items": [
+      {
+       "id": 1
+      }
+     ],
+     "market": "eu"
+    }
+   }
+  }
+ },
+ {
+  "input": {
+   "route": "POST /prices",
+   "body": {
+    "items": [
+     {
+      "id": 1
+     }
+    ],
+    "currency": " eur ",
+    "market": "us"
+   }
+  },
+  "output": {
+   "ok": {
+    "body": {
+     "items": [
+      {
+       "id": 1
+      }
+     ],
+     "currency": "EUR",
+     "market": "us"
+    }
+   }
+  }
+ },
+ {
+  "input": {
+   "route": "POST /prices",
+   "body": {}
+  },
+  "output": {
+   "error": "items: Invalid input: expected array, received undefined",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "POST /prices",
+   "body": {
+    "items": []
+   }
+  },
+  "output": {
+   "error": "items: Too small: expected array to have >=1 items",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "POST /prices",
+   "body": {
+    "items": [
+     {
+      "id": 1
+     },
+     {
+      "id": 2
+     },
+     {
+      "id": 3
+     },
+     {
+      "id": 4
+     },
+     {
+      "id": 5
+     },
+     {
+      "id": 6
+     },
+     {
+      "id": 7
+     },
+     {
+      "id": 8
+     },
+     {
+      "id": 9
+     },
+     {
+      "id": 10
+     },
+     {
+      "id": 11
+     },
+     {
+      "id": 12
+     },
+     {
+      "id": 13
+     },
+     {
+      "id": 14
+     },
+     {
+      "id": 15
+     },
+     {
+      "id": 16
+     },
+     {
+      "id": 17
+     },
+     {
+      "id": 18
+     },
+     {
+      "id": 19
+     },
+     {
+      "id": 20
+     },
+     {
+      "id": 21
+     },
+     {
+      "id": 22
+     },
+     {
+      "id": 23
+     },
+     {
+      "id": 24
+     },
+     {
+      "id": 25
+     },
+     {
+      "id": 26
+     },
+     {
+      "id": 27
+     },
+     {
+      "id": 28
+     },
+     {
+      "id": 29
+     },
+     {
+      "id": 30
+     },
+     {
+      "id": 31
+     },
+     {
+      "id": 32
+     },
+     {
+      "id": 33
+     },
+     {
+      "id": 34
+     },
+     {
+      "id": 35
+     },
+     {
+      "id": 36
+     },
+     {
+      "id": 37
+     },
+     {
+      "id": 38
+     },
+     {
+      "id": 39
+     },
+     {
+      "id": 40
+     },
+     {
+      "id": 41
+     },
+     {
+      "id": 42
+     },
+     {
+      "id": 43
+     },
+     {
+      "id": 44
+     },
+     {
+      "id": 45
+     },
+     {
+      "id": 46
+     },
+     {
+      "id": 47
+     },
+     {
+      "id": 48
+     },
+     {
+      "id": 49
+     },
+     {
+      "id": 50
+     }
+    ]
+   }
+  },
+  "output": {
+   "ok": {
+    "body": {
+     "items": [
+      {
+       "id": 1
+      },
+      {
+       "id": 2
+      },
+      {
+       "id": 3
+      },
+      {
+       "id": 4
+      },
+      {
+       "id": 5
+      },
+      {
+       "id": 6
+      },
+      {
+       "id": 7
+      },
+      {
+       "id": 8
+      },
+      {
+       "id": 9
+      },
+      {
+       "id": 10
+      },
+      {
+       "id": 11
+      },
+      {
+       "id": 12
+      },
+      {
+       "id": 13
+      },
+      {
+       "id": 14
+      },
+      {
+       "id": 15
+      },
+      {
+       "id": 16
+      },
+      {
+       "id": 17
+      },
+      {
+       "id": 18
+      },
+      {
+       "id": 19
+      },
+      {
+       "id": 20
+      },
+      {
+       "id": 21
+      },
+      {
+       "id": 22
+      },
+      {
+       "id": 23
+      },
+      {
+       "id": 24
+      },
+      {
+       "id": 25
+      },
+      {
+       "id": 26
+      },
+      {
+       "id": 27
+      },
+      {
+       "id": 28
+      },
+      {
+       "id": 29
+      },
+      {
+       "id": 30
+      },
+      {
+       "id": 31
+      },
+      {
+       "id": 32
+      },
+      {
+       "id": 33
+      },
+      {
+       "id": 34
+      },
+      {
+       "id": 35
+      },
+      {
+       "id": 36
+      },
+      {
+       "id": 37
+      },
+      {
+       "id": 38
+      },
+      {
+       "id": 39
+      },
+      {
+       "id": 40
+      },
+      {
+       "id": 41
+      },
+      {
+       "id": 42
+      },
+      {
+       "id": 43
+      },
+      {
+       "id": 44
+      },
+      {
+       "id": 45
+      },
+      {
+       "id": 46
+      },
+      {
+       "id": 47
+      },
+      {
+       "id": 48
+      },
+      {
+       "id": 49
+      },
+      {
+       "id": 50
+      }
+     ]
+    }
+   }
+  }
+ },
+ {
+  "input": {
+   "route": "POST /prices",
+   "body": {
+    "items": [
+     {
+      "id": 1
+     },
+     {
+      "id": 2
+     },
+     {
+      "id": 3
+     },
+     {
+      "id": 4
+     },
+     {
+      "id": 5
+     },
+     {
+      "id": 6
+     },
+     {
+      "id": 7
+     },
+     {
+      "id": 8
+     },
+     {
+      "id": 9
+     },
+     {
+      "id": 10
+     },
+     {
+      "id": 11
+     },
+     {
+      "id": 12
+     },
+     {
+      "id": 13
+     },
+     {
+      "id": 14
+     },
+     {
+      "id": 15
+     },
+     {
+      "id": 16
+     },
+     {
+      "id": 17
+     },
+     {
+      "id": 18
+     },
+     {
+      "id": 19
+     },
+     {
+      "id": 20
+     },
+     {
+      "id": 21
+     },
+     {
+      "id": 22
+     },
+     {
+      "id": 23
+     },
+     {
+      "id": 24
+     },
+     {
+      "id": 25
+     },
+     {
+      "id": 26
+     },
+     {
+      "id": 27
+     },
+     {
+      "id": 28
+     },
+     {
+      "id": 29
+     },
+     {
+      "id": 30
+     },
+     {
+      "id": 31
+     },
+     {
+      "id": 32
+     },
+     {
+      "id": 33
+     },
+     {
+      "id": 34
+     },
+     {
+      "id": 35
+     },
+     {
+      "id": 36
+     },
+     {
+      "id": 37
+     },
+     {
+      "id": 38
+     },
+     {
+      "id": 39
+     },
+     {
+      "id": 40
+     },
+     {
+      "id": 41
+     },
+     {
+      "id": 42
+     },
+     {
+      "id": 43
+     },
+     {
+      "id": 44
+     },
+     {
+      "id": 45
+     },
+     {
+      "id": 46
+     },
+     {
+      "id": 47
+     },
+     {
+      "id": 48
+     },
+     {
+      "id": 49
+     },
+     {
+      "id": 50
+     },
+     {
+      "id": 51
+     }
+    ]
+   }
+  },
+  "output": {
+   "error": "items: Too big: expected array to have <=50 items",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "POST /prices",
+   "body": {
+    "items": [
+     {
+      "id": "x"
+     }
+    ]
+   }
+  },
+  "output": {
+   "error": "items.0.id: Invalid input: expected number, received string",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "POST /prices",
+   "body": {
+    "items": [
+     {
+      "id": 1,
+      "ml": 0
+     }
+    ]
+   }
+  },
+  "output": {
+   "error": "items.0.ml: Too small: expected number to be >=0.5",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "POST /prices",
+   "body": {
+    "items": [
+     {
+      "id": 1
+     }
+    ],
+    "currency": "euros"
+   }
+  },
+  "output": {
+   "error": "currency: a three-letter currency code, e.g. EUR",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "POST /prices",
+   "body": {
+    "items": [
+     {
+      "id": 1
+     }
+    ],
+    "market": "moon"
+   }
+  },
+  "output": {
+   "error": "market: market must be one of eu, us",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "POST /prices",
+   "body": {
+    "items": [
+     {
+      "id": 0
+     }
+    ]
+   }
+  },
+  "output": {
+   "error": "items.0.id: Too small: expected number to be >0",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "POST /prices",
+   "body": {
+    "items": [
+     {
+      "id": -1
+     }
+    ]
+   }
+  },
+  "output": {
+   "error": "items.0.id: Too small: expected number to be >0",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "POST /prices",
+   "body": {
+    "items": [
+     {
+      "id": 1.5
+     }
+    ]
+   }
+  },
+  "output": {
+   "error": "items.0.id: Invalid input: expected int, received number",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "POST /prices",
+   "body": {
+    "items": [
+     {
+      "id": 1,
+      "ml": 0.5
+     }
+    ]
+   }
+  },
+  "output": {
+   "ok": {
+    "body": {
+     "items": [
+      {
+       "id": 1,
+       "ml": 0.5
+      }
+     ]
+    }
+   }
+  }
+ },
+ {
+  "input": {
+   "route": "POST /prices",
+   "body": {
+    "items": [
+     {
+      "id": 1,
+      "ml": 0.49
+     }
+    ]
+   }
+  },
+  "output": {
+   "error": "items.0.ml: Too small: expected number to be >=0.5",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "POST /prices",
+   "body": {
+    "items": [
+     {
+      "id": 1,
+      "ml": 2000
+     }
+    ]
+   }
+  },
+  "output": {
+   "ok": {
+    "body": {
+     "items": [
+      {
+       "id": 1,
+       "ml": 2000
+      }
+     ]
+    }
+   }
+  }
+ },
+ {
+  "input": {
+   "route": "POST /prices",
+   "body": {
+    "items": [
+     {
+      "id": 1,
+      "ml": 2000.5
+     }
+    ]
+   }
+  },
+  "output": {
+   "error": "items.0.ml: Too big: expected number to be <=2000",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "POST /prices",
+   "body": {
+    "items": [
+     {
+      "id": 1,
+      "ml": "100"
+     }
+    ]
+   }
+  },
+  "output": {
+   "error": "items.0.ml: Invalid input: expected number, received string",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "POST /prices",
+   "body": {
+    "items": [
+     {
+      "id": 1,
+      "ml": null
+     }
+    ]
+   }
+  },
+  "output": {
+   "error": "items.0.ml: Invalid input: expected number, received null",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "POST /prices",
+   "body": {
+    "items": [
+     {}
+    ]
+   }
+  },
+  "output": {
+   "error": "items.0.id: Invalid input: expected number, received undefined",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "POST /prices",
+   "body": {
+    "items": [
+     1
+    ]
+   }
+  },
+  "output": {
+   "error": "items.0: Invalid input: expected object, received number",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "POST /prices",
+   "body": {
+    "items": [
+     null
+    ]
+   }
+  },
+  "output": {
+   "error": "items.0: Invalid input: expected object, received null",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "POST /prices",
+   "body": {
+    "items": [
+     []
+    ]
+   }
+  },
+  "output": {
+   "error": "items.0: Invalid input: expected object, received array",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "POST /prices",
+   "body": {
+    "items": "x"
+   }
+  },
+  "output": {
+   "error": "items: Invalid input: expected array, received string",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "POST /prices",
+   "body": {
+    "items": {
+     "id": 1
+    }
+   }
+  },
+  "output": {
+   "error": "items: Invalid input: expected array, received object",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "POST /prices",
+   "body": {
+    "items": null
+   }
+  },
+  "output": {
+   "error": "items: Invalid input: expected array, received null",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "POST /prices",
+   "body": {
+    "items": [
+     {
+      "id": 1
+     },
+     {
+      "id": "x"
+     },
+     {
+      "id": 0,
+      "ml": 0
+     },
+     {}
+    ]
+   }
+  },
+  "output": {
+   "error": "items.1.id: Invalid input: expected number, received string, items.2.id: Too small: expected number to be >0, items.2.ml: Too small: expected number to be >=0.5, items.3.id: Invalid input: expected number, received undefined",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "POST /prices",
+   "body": {
+    "items": [
+     {
+      "id": 1,
+      "extra": true
+     }
+    ],
+    "extra": 1
+   }
+  },
+  "output": {
+   "ok": {
+    "body": {
+     "items": [
+      {
+       "id": 1
+      }
+     ]
+    }
+   }
+  }
+ },
+ {
+  "input": {
+   "route": "POST /prices",
+   "body": {
+    "items": [
+     {
+      "id": 1
+     }
+    ],
+    "currency": 5
+   }
+  },
+  "output": {
+   "error": "currency: Invalid input: expected string, received number",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "POST /prices",
+   "body": {
+    "items": [
+     {
+      "id": 1
+     }
+    ],
+    "currency": ""
+   }
+  },
+  "output": {
+   "error": "currency: a three-letter currency code, e.g. EUR",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "POST /prices",
+   "body": {
+    "items": [
+     {
+      "id": 1
+     }
+    ],
+    "currency": null
+   }
+  },
+  "output": {
+   "error": "currency: Invalid input: expected string, received null",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "POST /prices",
+   "body": {
+    "items": [
+     {
+      "id": 1
+     }
+    ],
+    "market": 5
+   }
+  },
+  "output": {
+   "error": "market: Invalid input: expected string, received number",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "POST /prices",
+   "body": {
+    "items": [
+     {
+      "id": 1
+     }
+    ],
+    "market": ""
+   }
+  },
+  "output": {
+   "error": "market: market must be one of eu, us",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "POST /prices",
+   "body": {
+    "items": [],
+    "currency": "euros",
+    "market": "moon"
+   }
+  },
+  "output": {
+   "error": "items: Too small: expected array to have >=1 items, currency: a three-letter currency code, e.g. EUR, market: market must be one of eu, us",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "POST /prices",
+   "body": {
+    "items": [
+     {
+      "id": 0
+     }
+    ],
+    "currency": "E1",
+    "market": "x"
+   }
+  },
+  "output": {
+   "error": "items.0.id: Too small: expected number to be >0, currency: a three-letter currency code, e.g. EUR, market: market must be one of eu, us",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "POST /prices",
+   "body": []
+  },
+  "output": {
+   "error": ": Invalid input: expected object, received array",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "POST /prices",
+   "body": {
+    "items": [
+     {
+      "id": 9007199254740991
+     }
+    ]
+   }
+  },
+  "output": {
+   "ok": {
+    "body": {
+     "items": [
+      {
+       "id": 9007199254740991
+      }
+     ]
+    }
+   }
+  }
+ },
+ {
+  "input": {
+   "route": "POST /prices",
+   "body": {
+    "items": [
+     {
+      "id": 9007199254740992
+     }
+    ]
+   }
+  },
+  "output": {
+   "error": "items.0.id: Too big: expected int to be <=9007199254740991",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "POST /prices",
+   "body": {
+    "items": [
+     {
+      "id": 100000000000000000000
+     }
+    ]
+   }
+  },
+  "output": {
+   "error": "items.0.id: Too big: expected int to be <=9007199254740991",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "POST /prices",
+   "body": {
+    "items": [
+     {
+      "id": -100000000000000000000
+     }
+    ]
+   }
+  },
+  "output": {
+   "error": "items.0.id: Too small: expected int to be >=-9007199254740991, items.0.id: Too small: expected number to be >0",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "POST /prices",
+   "body": {
+    "items": [
+     {
+      "id": 1,
+      "ml": -5
+     }
+    ]
+   }
+  },
+  "output": {
+   "error": "items.0.ml: Too small: expected number to be >=0.5",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "POST /prices",
+   "body": {
+    "items": [
+     {
+      "id": 0,
+      "ml": 5000
+     }
+    ]
+   }
+  },
+  "output": {
+   "error": "items.0.id: Too small: expected number to be >0, items.0.ml: Too big: expected number to be <=2000",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "POST /prices",
+   "body": {
+    "items": [
+     {
+      "id": 0
+     },
+     {
+      "id": 0
+     },
+     {
+      "id": 0
+     },
+     {
+      "id": 0
+     },
+     {
+      "id": 0
+     },
+     {
+      "id": 0
+     },
+     {
+      "id": 0
+     },
+     {
+      "id": 0
+     },
+     {
+      "id": 0
+     },
+     {
+      "id": 0
+     },
+     {
+      "id": 0
+     },
+     {
+      "id": 0
+     },
+     {
+      "id": 0
+     },
+     {
+      "id": 0
+     },
+     {
+      "id": 0
+     },
+     {
+      "id": 0
+     },
+     {
+      "id": 0
+     },
+     {
+      "id": 0
+     },
+     {
+      "id": 0
+     },
+     {
+      "id": 0
+     },
+     {
+      "id": 0
+     },
+     {
+      "id": 0
+     },
+     {
+      "id": 0
+     },
+     {
+      "id": 0
+     },
+     {
+      "id": 0
+     },
+     {
+      "id": 0
+     },
+     {
+      "id": 0
+     },
+     {
+      "id": 0
+     },
+     {
+      "id": 0
+     },
+     {
+      "id": 0
+     },
+     {
+      "id": 0
+     },
+     {
+      "id": 0
+     },
+     {
+      "id": 0
+     },
+     {
+      "id": 0
+     },
+     {
+      "id": 0
+     },
+     {
+      "id": 0
+     },
+     {
+      "id": 0
+     },
+     {
+      "id": 0
+     },
+     {
+      "id": 0
+     },
+     {
+      "id": 0
+     },
+     {
+      "id": 0
+     },
+     {
+      "id": 0
+     },
+     {
+      "id": 0
+     },
+     {
+      "id": 0
+     },
+     {
+      "id": 0
+     },
+     {
+      "id": 0
+     },
+     {
+      "id": 0
+     },
+     {
+      "id": 0
+     },
+     {
+      "id": 0
+     },
+     {
+      "id": 0
+     },
+     {
+      "id": 0
+     }
+    ]
+   }
+  },
+  "output": {
+   "error": "items: Too big: expected array to have <=50 items",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "POST /prices",
+   "body": {
+    "items": [
+     {
+      "id": "x"
+     },
+     {
+      "id": "x"
+     },
+     {
+      "id": "x"
+     },
+     {
+      "id": "x"
+     },
+     {
+      "id": "x"
+     },
+     {
+      "id": "x"
+     },
+     {
+      "id": "x"
+     },
+     {
+      "id": "x"
+     },
+     {
+      "id": "x"
+     },
+     {
+      "id": "x"
+     },
+     {
+      "id": "x"
+     },
+     {
+      "id": "x"
+     },
+     {
+      "id": "x"
+     },
+     {
+      "id": "x"
+     },
+     {
+      "id": "x"
+     },
+     {
+      "id": "x"
+     },
+     {
+      "id": "x"
+     },
+     {
+      "id": "x"
+     },
+     {
+      "id": "x"
+     },
+     {
+      "id": "x"
+     },
+     {
+      "id": "x"
+     },
+     {
+      "id": "x"
+     },
+     {
+      "id": "x"
+     },
+     {
+      "id": "x"
+     },
+     {
+      "id": "x"
+     },
+     {
+      "id": "x"
+     },
+     {
+      "id": "x"
+     },
+     {
+      "id": "x"
+     },
+     {
+      "id": "x"
+     },
+     {
+      "id": "x"
+     },
+     {
+      "id": "x"
+     },
+     {
+      "id": "x"
+     },
+     {
+      "id": "x"
+     },
+     {
+      "id": "x"
+     },
+     {
+      "id": "x"
+     },
+     {
+      "id": "x"
+     },
+     {
+      "id": "x"
+     },
+     {
+      "id": "x"
+     },
+     {
+      "id": "x"
+     },
+     {
+      "id": "x"
+     },
+     {
+      "id": "x"
+     },
+     {
+      "id": "x"
+     },
+     {
+      "id": "x"
+     },
+     {
+      "id": "x"
+     },
+     {
+      "id": "x"
+     },
+     {
+      "id": "x"
+     },
+     {
+      "id": "x"
+     },
+     {
+      "id": "x"
+     },
+     {
+      "id": "x"
+     },
+     {
+      "id": "x"
+     },
+     {
+      "id": "x"
+     }
+    ]
+   }
+  },
+  "output": {
+   "error": "items: Too big: expected array to have <=50 items",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "POST /prices",
+   "body": {
+    "items": [
+     {
+      "id": 7,
+      "ml": 30
+     },
+     {
+      "id": 7,
+      "ml": 50
+     }
+    ]
+   }
+  },
+  "output": {
+   "ok": {
+    "body": {
+     "items": [
+      {
+       "id": 7,
+       "ml": 30
+      },
+      {
+       "id": 7,
+       "ml": 50
+      }
+     ]
+    }
+   }
+  }
+ },
+ {
+  "input": {
+   "route": "GET /brands/:name",
+   "query": "",
+   "params": {
+    "name": "Tom Ford"
+   }
+  },
+  "output": {
+   "ok": {
+    "query": {
+     "page": 1
+    },
+    "params": {
+     "name": "Tom Ford"
+    }
+   }
+  }
+ },
+ {
+  "input": {
+   "route": "GET /brands/:name",
+   "query": "",
+   "params": {
+    "name": " Creed "
+   }
+  },
+  "output": {
+   "ok": {
+    "query": {
+     "page": 1
+    },
+    "params": {
+     "name": "Creed"
+    }
+   }
+  }
+ },
+ {
+  "input": {
+   "route": "GET /brands/:name",
+   "query": "",
+   "params": {
+    "name": ""
+   }
+  },
+  "output": {
+   "error": "name: Too small: expected string to have >=1 characters",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "GET /brands/:name",
+   "query": "",
+   "params": {
+    "name": "   "
+   }
+  },
+  "output": {
+   "error": "name: Too small: expected string to have >=1 characters",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "GET /brands/:name",
+   "query": "",
+   "params": {
+    "name": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+   }
+  },
+  "output": {
+   "ok": {
+    "query": {
+     "page": 1
+    },
+    "params": {
+     "name": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+    }
+   }
+  }
+ },
+ {
+  "input": {
+   "route": "GET /brands/:name",
+   "query": "",
+   "params": {
+    "name": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+   }
+  },
+  "output": {
+   "error": "name: Too big: expected string to have <=100 characters",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "GET /brands/:name",
+   "query": "",
+   "params": {
+    "name": " xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx "
+   }
+  },
+  "output": {
+   "ok": {
+    "query": {
+     "page": 1
+    },
+    "params": {
+     "name": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+    }
+   }
+  }
+ },
+ {
+  "input": {
+   "route": "GET /brands/:name",
+   "query": "",
+   "params": {
+    "name": "Maison Tahité"
+   }
+  },
+  "output": {
+   "ok": {
+    "query": {
+     "page": 1
+    },
+    "params": {
+     "name": "Maison Tahité"
+    }
+   }
+  }
+ },
+ {
+  "input": {
+   "route": "GET /brands/:name",
+   "query": "",
+   "params": {
+    "name": "😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀"
+   }
+  },
+  "output": {
+   "ok": {
+    "query": {
+     "page": 1
+    },
+    "params": {
+     "name": "😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀"
+    }
+   }
+  }
+ },
+ {
+  "input": {
+   "route": "GET /brands/:name",
+   "query": "",
+   "params": {
+    "name": "😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀"
+   }
+  },
+  "output": {
+   "error": "name: Too big: expected string to have <=100 characters",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "GET /brands/:name",
+   "query": "page=1",
+   "params": {
+    "name": "Creed"
+   }
+  },
+  "output": {
+   "ok": {
+    "query": {
+     "page": 1
+    },
+    "params": {
+     "name": "Creed"
+    }
+   }
+  }
+ },
+ {
+  "input": {
+   "route": "GET /brands/:name",
+   "query": "page=2",
+   "params": {
+    "name": "Creed"
+   }
+  },
+  "output": {
+   "ok": {
+    "query": {
+     "page": 2
+    },
+    "params": {
+     "name": "Creed"
+    }
+   }
+  }
+ },
+ {
+  "input": {
+   "route": "GET /brands/:name",
+   "query": "page=500",
+   "params": {
+    "name": "Creed"
+   }
+  },
+  "output": {
+   "ok": {
+    "query": {
+     "page": 500
+    },
+    "params": {
+     "name": "Creed"
+    }
+   }
+  }
+ },
+ {
+  "input": {
+   "route": "GET /brands/:name",
+   "query": "page=501",
+   "params": {
+    "name": "Creed"
+   }
+  },
+  "output": {
+   "error": "page must be between 1 and 500",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "GET /brands/:name",
+   "query": "page=0",
+   "params": {
+    "name": "Creed"
+   }
+  },
+  "output": {
+   "error": "page must be between 1 and 500",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "GET /brands/:name",
+   "query": "page=",
+   "params": {
+    "name": "Creed"
+   }
+  },
+  "output": {
+   "ok": {
+    "query": {
+     "page": 1
+    },
+    "params": {
+     "name": "Creed"
+    }
+   }
+  }
+ },
+ {
+  "input": {
+   "route": "GET /brands/:name",
+   "query": "page=x",
+   "params": {
+    "name": "Creed"
+   }
+  },
+  "output": {
+   "error": "page must be between 1 and 500",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "GET /brands/:name",
+   "query": "page=2.7",
+   "params": {
+    "name": "Creed"
+   }
+  },
+  "output": {
+   "ok": {
+    "query": {
+     "page": 2
+    },
+    "params": {
+     "name": "Creed"
+    }
+   }
+  }
+ },
+ {
+  "input": {
+   "route": "GET /brands/:name",
+   "query": "page=1&page=2",
+   "params": {
+    "name": "Creed"
+   }
+  },
+  "output": {
+   "error": "page: Invalid input: expected string, received array",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "GET /brands/:name",
+   "query": "page[]=1",
+   "params": {
+    "name": "Creed"
+   }
+  },
+  "output": {
+   "error": "page: Invalid input: expected string, received array",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "GET /brands/:name",
+   "query": "page=0",
+   "params": {
+    "name": ""
+   }
+  },
+  "output": {
+   "error": "page must be between 1 and 500",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "GET /brands/:name",
+   "query": "page=x",
+   "params": {
+    "name": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+   }
+  },
+  "output": {
+   "error": "page must be between 1 and 500",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "GET /rankings",
+   "query": "category=unisex"
+  },
+  "output": {
+   "ok": {
+    "query": {
+     "category": "unisex",
+     "page": 1,
+     "limit": 20,
+     "production": "all",
+     "edition": "all"
+    }
+   }
+  }
+ },
+ {
+  "input": {
+   "route": "GET /rankings",
+   "query": "category=mens"
+  },
+  "output": {
+   "ok": {
+    "query": {
+     "category": "mens",
+     "page": 1,
+     "limit": 20,
+     "production": "all",
+     "edition": "all"
+    }
+   }
+  }
+ },
+ {
+  "input": {
+   "route": "GET /rankings",
+   "query": "category=womens"
+  },
+  "output": {
+   "ok": {
+    "query": {
+     "category": "womens",
+     "page": 1,
+     "limit": 20,
+     "production": "all",
+     "edition": "all"
+    }
+   }
+  }
+ },
+ {
+  "input": {
+   "route": "GET /rankings",
+   "query": "category=Mens"
+  },
+  "output": {
+   "error": "category: Invalid option: expected one of \"mens\"|\"womens\"|\"unisex\"",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "GET /rankings",
+   "query": "category="
+  },
+  "output": {
+   "error": "category: Invalid option: expected one of \"mens\"|\"womens\"|\"unisex\"",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "GET /rankings",
+   "query": ""
+  },
+  "output": {
+   "error": "category: Invalid option: expected one of \"mens\"|\"womens\"|\"unisex\"",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "GET /rankings",
+   "query": "category=kids"
+  },
+  "output": {
+   "error": "category: Invalid option: expected one of \"mens\"|\"womens\"|\"unisex\"",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "GET /rankings",
+   "query": "category=mens&category=womens"
+  },
+  "output": {
+   "error": "category: Invalid option: expected one of \"mens\"|\"womens\"|\"unisex\"",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "GET /rankings",
+   "query": "category[]=mens"
+  },
+  "output": {
+   "error": "category: Invalid option: expected one of \"mens\"|\"womens\"|\"unisex\"",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "GET /rankings",
+   "query": "category=mens&page=2&limit=5"
+  },
+  "output": {
+   "ok": {
+    "query": {
+     "category": "mens",
+     "page": 2,
+     "limit": 5,
+     "production": "all",
+     "edition": "all"
+    }
+   }
+  }
+ },
+ {
+  "input": {
+   "route": "GET /rankings",
+   "query": "category=mens&page=100&limit=100"
+  },
+  "output": {
+   "ok": {
+    "query": {
+     "category": "mens",
+     "page": 100,
+     "limit": 100,
+     "production": "all",
+     "edition": "all"
+    }
+   }
+  }
+ },
+ {
+  "input": {
+   "route": "GET /rankings",
+   "query": "category=mens&page=101"
+  },
+  "output": {
+   "error": "page must be between 1 and 100",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "GET /rankings",
+   "query": "category=mens&limit=101"
+  },
+  "output": {
+   "error": "limit must be between 1 and 100",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "GET /rankings",
+   "query": "category=mens&page=0"
+  },
+  "output": {
+   "error": "page must be between 1 and 100",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "GET /rankings",
+   "query": "category=mens&limit=0"
+  },
+  "output": {
+   "error": "limit must be between 1 and 100",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "GET /rankings",
+   "query": "category=mens&production=in-production"
+  },
+  "output": {
+   "ok": {
+    "query": {
+     "category": "mens",
+     "page": 1,
+     "limit": 20,
+     "production": "in-production",
+     "edition": "all"
+    }
+   }
+  }
+ },
+ {
+  "input": {
+   "route": "GET /rankings",
+   "query": "category=mens&production=discontinued"
+  },
+  "output": {
+   "ok": {
+    "query": {
+     "category": "mens",
+     "page": 1,
+     "limit": 20,
+     "production": "discontinued",
+     "edition": "all"
+    }
+   }
+  }
+ },
+ {
+  "input": {
+   "route": "GET /rankings",
+   "query": "category=mens&production=all"
+  },
+  "output": {
+   "ok": {
+    "query": {
+     "category": "mens",
+     "page": 1,
+     "limit": 20,
+     "production": "all",
+     "edition": "all"
+    }
+   }
+  }
+ },
+ {
+  "input": {
+   "route": "GET /rankings",
+   "query": "category=mens&production="
+  },
+  "output": {
+   "error": "production: Invalid option: expected one of \"in-production\"|\"discontinued\"|\"all\"",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "GET /rankings",
+   "query": "category=mens&production=old"
+  },
+  "output": {
+   "error": "production: Invalid option: expected one of \"in-production\"|\"discontinued\"|\"all\"",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "GET /rankings",
+   "query": "category=mens&edition=regular"
+  },
+  "output": {
+   "ok": {
+    "query": {
+     "category": "mens",
+     "page": 1,
+     "limit": 20,
+     "production": "all",
+     "edition": "regular"
+    }
+   }
+  }
+ },
+ {
+  "input": {
+   "route": "GET /rankings",
+   "query": "category=mens&edition=limited"
+  },
+  "output": {
+   "ok": {
+    "query": {
+     "category": "mens",
+     "page": 1,
+     "limit": 20,
+     "production": "all",
+     "edition": "limited"
+    }
+   }
+  }
+ },
+ {
+  "input": {
+   "route": "GET /rankings",
+   "query": "category=mens&edition=collectors"
+  },
+  "output": {
+   "ok": {
+    "query": {
+     "category": "mens",
+     "page": 1,
+     "limit": 20,
+     "production": "all",
+     "edition": "collectors"
+    }
+   }
+  }
+ },
+ {
+  "input": {
+   "route": "GET /rankings",
+   "query": "category=mens&edition=all"
+  },
+  "output": {
+   "ok": {
+    "query": {
+     "category": "mens",
+     "page": 1,
+     "limit": 20,
+     "production": "all",
+     "edition": "all"
+    }
+   }
+  }
+ },
+ {
+  "input": {
+   "route": "GET /rankings",
+   "query": "category=mens&edition=rare"
+  },
+  "output": {
+   "error": "edition: Invalid option: expected one of \"regular\"|\"limited\"|\"collectors\"|\"all\"",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "GET /rankings",
+   "query": "category=mens&edition="
+  },
+  "output": {
+   "error": "edition: Invalid option: expected one of \"regular\"|\"limited\"|\"collectors\"|\"all\"",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "GET /rankings",
+   "query": "category=kids&production=old&edition=rare"
+  },
+  "output": {
+   "error": "category: Invalid option: expected one of \"mens\"|\"womens\"|\"unisex\", production: Invalid option: expected one of \"in-production\"|\"discontinued\"|\"all\", edition: Invalid option: expected one of \"regular\"|\"limited\"|\"collectors\"|\"all\"",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "GET /rankings",
+   "query": "production=old&edition=rare"
+  },
+  "output": {
+   "error": "category: Invalid option: expected one of \"mens\"|\"womens\"|\"unisex\", production: Invalid option: expected one of \"in-production\"|\"discontinued\"|\"all\", edition: Invalid option: expected one of \"regular\"|\"limited\"|\"collectors\"|\"all\"",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "GET /rankings",
+   "query": "category=kids&page=0"
+  },
+  "output": {
+   "error": "page must be between 1 and 100",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "GET /rankings",
+   "query": "page=0"
+  },
+  "output": {
+   "error": "page must be between 1 and 100",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "GET /rankings",
+   "query": "limit=x&page=y"
+  },
+  "output": {
+   "error": "page must be between 1 and 100",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "GET /rankings",
+   "query": "category=mens&production=all&production=all"
+  },
+  "output": {
+   "error": "production: Invalid option: expected one of \"in-production\"|\"discontinued\"|\"all\"",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "GET /rankings",
+   "query": "category=mens&edition[]=all"
+  },
+  "output": {
+   "error": "edition: Invalid option: expected one of \"regular\"|\"limited\"|\"collectors\"|\"all\"",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "GET /rankings",
+   "query": "category=%20mens"
+  },
+  "output": {
+   "error": "category: Invalid option: expected one of \"mens\"|\"womens\"|\"unisex\"",
+   "status": 400
+  }
+ },
+ {
+  "input": {
+   "route": "GET /rankings",
+   "query": "category=mens%20"
+  },
+  "output": {
+   "error": "category: Invalid option: expected one of \"mens\"|\"womens\"|\"unisex\"",
+   "status": 400
+  }
+ }
+]

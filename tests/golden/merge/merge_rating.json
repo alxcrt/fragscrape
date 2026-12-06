@@ -1,0 +1,10012 @@
+[
+ {
+  "input": {
+   "rating": 7.5,
+   "votes": 1266,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 4.01,
+    "votes": 9925
+   }
+  },
+  "output": {
+   "rating": 8,
+   "bits": "4020000000000000",
+   "votes": 11191
+  }
+ },
+ {
+  "input": {
+   "rating": 8,
+   "votes": 100,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 4,
+    "votes": 100
+   }
+  },
+  "output": {
+   "rating": 8,
+   "bits": "4020000000000000",
+   "votes": 200
+  }
+ },
+ {
+  "input": {
+   "rating": 7.5,
+   "votes": 1266,
+   "second": null
+  },
+  "output": {
+   "rating": 7.5,
+   "bits": "401e000000000000",
+   "votes": 1266
+  }
+ },
+ {
+  "input": {
+   "rating": null,
+   "votes": null,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 4.2,
+    "votes": 50
+   }
+  },
+  "output": {
+   "rating": 8.4,
+   "bits": "4020cccccccccccd",
+   "votes": 50
+  }
+ },
+ {
+  "input": {
+   "rating": null,
+   "votes": null,
+   "second": {
+    "accords": [],
+    "perfumers": []
+   }
+  },
+  "output": {
+   "rating": null,
+   "bits": null,
+   "votes": null
+  }
+ },
+ {
+  "input": {
+   "rating": null,
+   "votes": null,
+   "second": null
+  },
+  "output": {
+   "rating": null,
+   "bits": null,
+   "votes": null
+  }
+ },
+ {
+  "input": {
+   "rating": 0,
+   "votes": 0,
+   "second": null
+  },
+  "output": {
+   "rating": null,
+   "bits": null,
+   "votes": null
+  }
+ },
+ {
+  "input": {
+   "rating": 0,
+   "votes": 100,
+   "second": null
+  },
+  "output": {
+   "rating": null,
+   "bits": null,
+   "votes": null
+  }
+ },
+ {
+  "input": {
+   "rating": 7.5,
+   "votes": 0,
+   "second": null
+  },
+  "output": {
+   "rating": 7.5,
+   "bits": "401e000000000000",
+   "votes": null
+  }
+ },
+ {
+  "input": {
+   "rating": 7.5,
+   "votes": null,
+   "second": null
+  },
+  "output": {
+   "rating": 7.5,
+   "bits": "401e000000000000",
+   "votes": null
+  }
+ },
+ {
+  "input": {
+   "rating": null,
+   "votes": 100,
+   "second": null
+  },
+  "output": {
+   "rating": null,
+   "bits": null,
+   "votes": null
+  }
+ },
+ {
+  "input": {
+   "rating": -1,
+   "votes": 100,
+   "second": null
+  },
+  "output": {
+   "rating": null,
+   "bits": null,
+   "votes": null
+  }
+ },
+ {
+  "input": {
+   "rating": 7.5,
+   "votes": -5,
+   "second": null
+  },
+  "output": {
+   "rating": 7.5,
+   "bits": "401e000000000000",
+   "votes": null
+  }
+ },
+ {
+  "input": {
+   "rating": 7.5,
+   "votes": 10,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 0,
+    "votes": 10
+   }
+  },
+  "output": {
+   "rating": 7.5,
+   "bits": "401e000000000000",
+   "votes": 10
+  }
+ },
+ {
+  "input": {
+   "rating": 7.5,
+   "votes": 10,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 4,
+    "votes": 0
+   }
+  },
+  "output": {
+   "rating": 7.5,
+   "bits": "401e000000000000",
+   "votes": 10
+  }
+ },
+ {
+  "input": {
+   "rating": 7.5,
+   "votes": 10,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 4
+   }
+  },
+  "output": {
+   "rating": 7.5,
+   "bits": "401e000000000000",
+   "votes": 10
+  }
+ },
+ {
+  "input": {
+   "rating": 7.5,
+   "votes": 10,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "votes": 10
+   }
+  },
+  "output": {
+   "rating": 7.5,
+   "bits": "401e000000000000",
+   "votes": 10
+  }
+ },
+ {
+  "input": {
+   "rating": null,
+   "votes": 10,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 4,
+    "votes": 0
+   }
+  },
+  "output": {
+   "rating": null,
+   "bits": null,
+   "votes": 10
+  }
+ },
+ {
+  "input": {
+   "rating": null,
+   "votes": 0,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 4
+   }
+  },
+  "output": {
+   "rating": null,
+   "bits": null,
+   "votes": null
+  }
+ },
+ {
+  "input": {
+   "rating": 7.5,
+   "votes": null,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 4,
+    "votes": 10
+   }
+  },
+  "output": {
+   "rating": 8,
+   "bits": "4020000000000000",
+   "votes": 10
+  }
+ },
+ {
+  "input": {
+   "rating": 7.5,
+   "votes": 0,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 4,
+    "votes": 10
+   }
+  },
+  "output": {
+   "rating": 8,
+   "bits": "4020000000000000",
+   "votes": 10
+  }
+ },
+ {
+  "input": {
+   "rating": null,
+   "votes": 77,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 4,
+    "votes": 10
+   }
+  },
+  "output": {
+   "rating": 8,
+   "bits": "4020000000000000",
+   "votes": 10
+  }
+ },
+ {
+  "input": {
+   "rating": 0,
+   "votes": 77,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 3.33,
+    "votes": 3
+   }
+  },
+  "output": {
+   "rating": 6.7,
+   "bits": "401acccccccccccd",
+   "votes": 3
+  }
+ },
+ {
+  "input": {
+   "rating": 7.5,
+   "votes": 10,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": -2,
+    "votes": 10
+   }
+  },
+  "output": {
+   "rating": 1.8,
+   "bits": "3ffccccccccccccd",
+   "votes": 20
+  }
+ },
+ {
+  "input": {
+   "rating": 7.5,
+   "votes": 10,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 4,
+    "votes": -3
+   }
+  },
+  "output": {
+   "rating": 7.3,
+   "bits": "401d333333333333",
+   "votes": 7
+  }
+ },
+ {
+  "input": {
+   "rating": 7.5,
+   "votes": 3,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 4,
+    "votes": -3
+   }
+  },
+  "output": {
+   "rating": null,
+   "bits": "fff0000000000000",
+   "votes": 0
+  }
+ },
+ {
+  "input": {
+   "rating": null,
+   "votes": null,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 4.25,
+    "votes": 1
+   }
+  },
+  "output": {
+   "rating": 8.5,
+   "bits": "4021000000000000",
+   "votes": 1
+  }
+ },
+ {
+  "input": {
+   "rating": null,
+   "votes": null,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 4.125,
+    "votes": 1
+   }
+  },
+  "output": {
+   "rating": 8.3,
+   "bits": "402099999999999a",
+   "votes": 1
+  }
+ },
+ {
+  "input": {
+   "rating": null,
+   "votes": null,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 0.05,
+    "votes": 1
+   }
+  },
+  "output": {
+   "rating": 0.1,
+   "bits": "3fb999999999999a",
+   "votes": 1
+  }
+ },
+ {
+  "input": {
+   "rating": null,
+   "votes": null,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 4.975,
+    "votes": 1
+   }
+  },
+  "output": {
+   "rating": 10,
+   "bits": "4024000000000000",
+   "votes": 1
+  }
+ },
+ {
+  "input": {
+   "rating": 9.99,
+   "votes": 1,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 4.999,
+    "votes": 1
+   }
+  },
+  "output": {
+   "rating": 10,
+   "bits": "4024000000000000",
+   "votes": 2
+  }
+ },
+ {
+  "input": {
+   "rating": 1e-9,
+   "votes": 1,
+   "second": null
+  },
+  "output": {
+   "rating": 1e-9,
+   "bits": "3e112e0be826d695",
+   "votes": 1
+  }
+ },
+ {
+  "input": {
+   "rating": 10,
+   "votes": 1000000000000,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 5,
+    "votes": 1000000000000
+   }
+  },
+  "output": {
+   "rating": 10,
+   "bits": "4024000000000000",
+   "votes": 2000000000000
+  }
+ },
+ {
+  "input": {
+   "rating": 7.25,
+   "votes": 1,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 3.6,
+    "votes": 1
+   }
+  },
+  "output": {
+   "rating": 7.2,
+   "bits": "401ccccccccccccd",
+   "votes": 2
+  }
+ },
+ {
+  "input": {
+   "rating": 7.15,
+   "votes": 1,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 3.6,
+    "votes": 1
+   }
+  },
+  "output": {
+   "rating": 7.2,
+   "bits": "401ccccccccccccd",
+   "votes": 2
+  }
+ },
+ {
+  "input": {
+   "rating": null,
+   "votes": 6744,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "votes": 42
+   }
+  },
+  "output": {
+   "rating": null,
+   "bits": null,
+   "votes": null
+  }
+ },
+ {
+  "input": {
+   "rating": 2.45,
+   "votes": 0,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 0.23
+   }
+  },
+  "output": {
+   "rating": 2.45,
+   "bits": "400399999999999a",
+   "votes": null
+  }
+ },
+ {
+  "input": {
+   "rating": 4.6,
+   "votes": 5785,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 2.9,
+    "votes": 11487
+   }
+  },
+  "output": {
+   "rating": 5.4,
+   "bits": "401599999999999a",
+   "votes": 17272
+  }
+ },
+ {
+  "input": {
+   "rating": 8.85,
+   "votes": 51425,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 1.46,
+    "votes": 648
+   }
+  },
+  "output": {
+   "rating": 8.8,
+   "bits": "402199999999999a",
+   "votes": 52073
+  }
+ },
+ {
+  "input": {
+   "rating": 9.05,
+   "votes": 7,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 3.44,
+    "votes": 6960
+   }
+  },
+  "output": {
+   "rating": 6.9,
+   "bits": "401b99999999999a",
+   "votes": 6967
+  }
+ },
+ {
+  "input": {
+   "rating": 8.83,
+   "votes": null,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "votes": 69
+   }
+  },
+  "output": {
+   "rating": 8.83,
+   "bits": "4021a8f5c28f5c29",
+   "votes": null
+  }
+ },
+ {
+  "input": {
+   "rating": 1.88,
+   "votes": 0,
+   "second": null
+  },
+  "output": {
+   "rating": 1.88,
+   "bits": "3ffe147ae147ae14",
+   "votes": null
+  }
+ },
+ {
+  "input": {
+   "rating": 7.67,
+   "votes": 8,
+   "second": null
+  },
+  "output": {
+   "rating": 7.67,
+   "bits": "401eae147ae147ae",
+   "votes": 8
+  }
+ },
+ {
+  "input": {
+   "rating": 0,
+   "votes": 63639,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 3.48,
+    "votes": 3611
+   }
+  },
+  "output": {
+   "rating": 7,
+   "bits": "401c000000000000",
+   "votes": 3611
+  }
+ },
+ {
+  "input": {
+   "rating": 4.26,
+   "votes": 1,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 2.85,
+    "votes": 3
+   }
+  },
+  "output": {
+   "rating": 5.3,
+   "bits": "4015333333333333",
+   "votes": 4
+  }
+ },
+ {
+  "input": {
+   "rating": 7.87,
+   "votes": 8,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "votes": 19
+   }
+  },
+  "output": {
+   "rating": 7.87,
+   "bits": "401f7ae147ae147b",
+   "votes": 8
+  }
+ },
+ {
+  "input": {
+   "rating": 5.35,
+   "votes": null,
+   "second": null
+  },
+  "output": {
+   "rating": 5.35,
+   "bits": "4015666666666666",
+   "votes": null
+  }
+ },
+ {
+  "input": {
+   "rating": 0,
+   "votes": 14741,
+   "second": null
+  },
+  "output": {
+   "rating": null,
+   "bits": null,
+   "votes": null
+  }
+ },
+ {
+  "input": {
+   "rating": 6.6,
+   "votes": null,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 1.72
+   }
+  },
+  "output": {
+   "rating": 6.6,
+   "bits": "401a666666666666",
+   "votes": null
+  }
+ },
+ {
+  "input": {
+   "rating": null,
+   "votes": 36154,
+   "second": {
+    "accords": [],
+    "perfumers": []
+   }
+  },
+  "output": {
+   "rating": null,
+   "bits": null,
+   "votes": null
+  }
+ },
+ {
+  "input": {
+   "rating": 2.13,
+   "votes": 0,
+   "second": null
+  },
+  "output": {
+   "rating": 2.13,
+   "bits": "40010a3d70a3d70a",
+   "votes": null
+  }
+ },
+ {
+  "input": {
+   "rating": 2.59,
+   "votes": 3,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 0.96,
+    "votes": 1280
+   }
+  },
+  "output": {
+   "rating": 1.9,
+   "bits": "3ffe666666666666",
+   "votes": 1283
+  }
+ },
+ {
+  "input": {
+   "rating": 5.66,
+   "votes": 94955,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 1.8,
+    "votes": 1163
+   }
+  },
+  "output": {
+   "rating": 5.6,
+   "bits": "4016666666666666",
+   "votes": 96118
+  }
+ },
+ {
+  "input": {
+   "rating": 6.39,
+   "votes": 0,
+   "second": {
+    "accords": [],
+    "perfumers": []
+   }
+  },
+  "output": {
+   "rating": 6.39,
+   "bits": "40198f5c28f5c28f",
+   "votes": null
+  }
+ },
+ {
+  "input": {
+   "rating": 4.48,
+   "votes": 8,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 0.58,
+    "votes": 15508
+   }
+  },
+  "output": {
+   "rating": 1.2,
+   "bits": "3ff3333333333333",
+   "votes": 15516
+  }
+ },
+ {
+  "input": {
+   "rating": 8.57,
+   "votes": 2,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 0.29
+   }
+  },
+  "output": {
+   "rating": 8.57,
+   "bits": "402123d70a3d70a4",
+   "votes": 2
+  }
+ },
+ {
+  "input": {
+   "rating": 2.96,
+   "votes": 7,
+   "second": {
+    "accords": [],
+    "perfumers": []
+   }
+  },
+  "output": {
+   "rating": 2.96,
+   "bits": "4007ae147ae147ae",
+   "votes": 7
+  }
+ },
+ {
+  "input": {
+   "rating": 5.93,
+   "votes": 97553,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 4.81,
+    "votes": 8447
+   }
+  },
+  "output": {
+   "rating": 6.2,
+   "bits": "4018cccccccccccd",
+   "votes": 106000
+  }
+ },
+ {
+  "input": {
+   "rating": null,
+   "votes": 18198,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 2.47,
+    "votes": 17108
+   }
+  },
+  "output": {
+   "rating": 4.9,
+   "bits": "401399999999999a",
+   "votes": 17108
+  }
+ },
+ {
+  "input": {
+   "rating": 7.36,
+   "votes": 0,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 4.29
+   }
+  },
+  "output": {
+   "rating": 7.36,
+   "bits": "401d70a3d70a3d71",
+   "votes": null
+  }
+ },
+ {
+  "input": {
+   "rating": 6.08,
+   "votes": 57656,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 2.6,
+    "votes": 16296
+   }
+  },
+  "output": {
+   "rating": 5.9,
+   "bits": "401799999999999a",
+   "votes": 73952
+  }
+ },
+ {
+  "input": {
+   "rating": 2.92,
+   "votes": 20692,
+   "second": null
+  },
+  "output": {
+   "rating": 2.92,
+   "bits": "40075c28f5c28f5c",
+   "votes": 20692
+  }
+ },
+ {
+  "input": {
+   "rating": 0,
+   "votes": null,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 4.51
+   }
+  },
+  "output": {
+   "rating": null,
+   "bits": null,
+   "votes": null
+  }
+ },
+ {
+  "input": {
+   "rating": 4.83,
+   "votes": 50619,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "votes": 82
+   }
+  },
+  "output": {
+   "rating": 4.83,
+   "bits": "401351eb851eb852",
+   "votes": 50619
+  }
+ },
+ {
+  "input": {
+   "rating": 0,
+   "votes": 78323,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "votes": 39
+   }
+  },
+  "output": {
+   "rating": null,
+   "bits": null,
+   "votes": null
+  }
+ },
+ {
+  "input": {
+   "rating": 0.82,
+   "votes": 7,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 0.69,
+    "votes": 4
+   }
+  },
+  "output": {
+   "rating": 1,
+   "bits": "3ff0000000000000",
+   "votes": 11
+  }
+ },
+ {
+  "input": {
+   "rating": 2.71,
+   "votes": 0,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 4.64,
+    "votes": 8734
+   }
+  },
+  "output": {
+   "rating": 9.3,
+   "bits": "402299999999999a",
+   "votes": 8734
+  }
+ },
+ {
+  "input": {
+   "rating": null,
+   "votes": 0,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 3.77,
+    "votes": 4706
+   }
+  },
+  "output": {
+   "rating": 7.5,
+   "bits": "401e000000000000",
+   "votes": 4706
+  }
+ },
+ {
+  "input": {
+   "rating": 4.93,
+   "votes": 32966,
+   "second": null
+  },
+  "output": {
+   "rating": 4.93,
+   "bits": "4013b851eb851eb8",
+   "votes": 32966
+  }
+ },
+ {
+  "input": {
+   "rating": null,
+   "votes": 24618,
+   "second": {
+    "accords": [],
+    "perfumers": []
+   }
+  },
+  "output": {
+   "rating": null,
+   "bits": null,
+   "votes": null
+  }
+ },
+ {
+  "input": {
+   "rating": 1.72,
+   "votes": null,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 4.21,
+    "votes": 14788
+   }
+  },
+  "output": {
+   "rating": 8.4,
+   "bits": "4020cccccccccccd",
+   "votes": 14788
+  }
+ },
+ {
+  "input": {
+   "rating": 5.09,
+   "votes": 95478,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 4.67,
+    "votes": 8079
+   }
+  },
+  "output": {
+   "rating": 5.4,
+   "bits": "401599999999999a",
+   "votes": 103557
+  }
+ },
+ {
+  "input": {
+   "rating": 9.58,
+   "votes": 0,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 1.17,
+    "votes": 3616
+   }
+  },
+  "output": {
+   "rating": 2.3,
+   "bits": "4002666666666666",
+   "votes": 3616
+  }
+ },
+ {
+  "input": {
+   "rating": 0,
+   "votes": null,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 1.94
+   }
+  },
+  "output": {
+   "rating": null,
+   "bits": null,
+   "votes": null
+  }
+ },
+ {
+  "input": {
+   "rating": 5.7,
+   "votes": null,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 3.02,
+    "votes": 1
+   }
+  },
+  "output": {
+   "rating": 5.9,
+   "bits": "401799999999999a",
+   "votes": 1
+  }
+ },
+ {
+  "input": {
+   "rating": null,
+   "votes": 13843,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "votes": 23
+   }
+  },
+  "output": {
+   "rating": null,
+   "bits": null,
+   "votes": null
+  }
+ },
+ {
+  "input": {
+   "rating": 5.04,
+   "votes": null,
+   "second": null
+  },
+  "output": {
+   "rating": 5.04,
+   "bits": "401428f5c28f5c29",
+   "votes": null
+  }
+ },
+ {
+  "input": {
+   "rating": 8.6,
+   "votes": 6,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 3.81,
+    "votes": 0
+   }
+  },
+  "output": {
+   "rating": 8.6,
+   "bits": "4021333333333333",
+   "votes": 6
+  }
+ },
+ {
+  "input": {
+   "rating": 1.45,
+   "votes": 45340,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 1.37,
+    "votes": 4
+   }
+  },
+  "output": {
+   "rating": 1.5,
+   "bits": "3ff8000000000000",
+   "votes": 45344
+  }
+ },
+ {
+  "input": {
+   "rating": 4.95,
+   "votes": 0,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 2.58
+   }
+  },
+  "output": {
+   "rating": 4.95,
+   "bits": "4013cccccccccccd",
+   "votes": null
+  }
+ },
+ {
+  "input": {
+   "rating": 1.63,
+   "votes": 31203,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "votes": 77
+   }
+  },
+  "output": {
+   "rating": 1.63,
+   "bits": "3ffa147ae147ae14",
+   "votes": 31203
+  }
+ },
+ {
+  "input": {
+   "rating": 2.68,
+   "votes": 52307,
+   "second": null
+  },
+  "output": {
+   "rating": 2.68,
+   "bits": "400570a3d70a3d71",
+   "votes": 52307
+  }
+ },
+ {
+  "input": {
+   "rating": 6.39,
+   "votes": 13785,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 3.14,
+    "votes": 19678
+   }
+  },
+  "output": {
+   "rating": 6.3,
+   "bits": "4019333333333333",
+   "votes": 33463
+  }
+ },
+ {
+  "input": {
+   "rating": 0,
+   "votes": 97293,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 0.09
+   }
+  },
+  "output": {
+   "rating": null,
+   "bits": null,
+   "votes": 97293
+  }
+ },
+ {
+  "input": {
+   "rating": 3.59,
+   "votes": 0,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 1.99,
+    "votes": 5246
+   }
+  },
+  "output": {
+   "rating": 4,
+   "bits": "4010000000000000",
+   "votes": 5246
+  }
+ },
+ {
+  "input": {
+   "rating": 7.86,
+   "votes": 31286,
+   "second": {
+    "accords": [],
+    "perfumers": []
+   }
+  },
+  "output": {
+   "rating": 7.86,
+   "bits": "401f70a3d70a3d71",
+   "votes": 31286
+  }
+ },
+ {
+  "input": {
+   "rating": null,
+   "votes": 56360,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 2.1,
+    "votes": 14230
+   }
+  },
+  "output": {
+   "rating": 4.2,
+   "bits": "4010cccccccccccd",
+   "votes": 14230
+  }
+ },
+ {
+  "input": {
+   "rating": 0,
+   "votes": 4,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 2.83
+   }
+  },
+  "output": {
+   "rating": null,
+   "bits": null,
+   "votes": 4
+  }
+ },
+ {
+  "input": {
+   "rating": null,
+   "votes": 5,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 0.63,
+    "votes": 14378
+   }
+  },
+  "output": {
+   "rating": 1.3,
+   "bits": "3ff4cccccccccccd",
+   "votes": 14378
+  }
+ },
+ {
+  "input": {
+   "rating": null,
+   "votes": 63134,
+   "second": null
+  },
+  "output": {
+   "rating": null,
+   "bits": null,
+   "votes": null
+  }
+ },
+ {
+  "input": {
+   "rating": 7.44,
+   "votes": 87727,
+   "second": {
+    "accords": [],
+    "perfumers": []
+   }
+  },
+  "output": {
+   "rating": 7.44,
+   "bits": "401dc28f5c28f5c3",
+   "votes": 87727
+  }
+ },
+ {
+  "input": {
+   "rating": 1.41,
+   "votes": null,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 3.12,
+    "votes": 14545
+   }
+  },
+  "output": {
+   "rating": 6.2,
+   "bits": "4018cccccccccccd",
+   "votes": 14545
+  }
+ },
+ {
+  "input": {
+   "rating": 0,
+   "votes": null,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 0.46,
+    "votes": 16186
+   }
+  },
+  "output": {
+   "rating": 0.9,
+   "bits": "3feccccccccccccd",
+   "votes": 16186
+  }
+ },
+ {
+  "input": {
+   "rating": null,
+   "votes": 54458,
+   "second": null
+  },
+  "output": {
+   "rating": null,
+   "bits": null,
+   "votes": null
+  }
+ },
+ {
+  "input": {
+   "rating": 0,
+   "votes": 91995,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 4.74,
+    "votes": 1152
+   }
+  },
+  "output": {
+   "rating": 9.5,
+   "bits": "4023000000000000",
+   "votes": 1152
+  }
+ },
+ {
+  "input": {
+   "rating": 8.93,
+   "votes": 7,
+   "second": {
+    "accords": [],
+    "perfumers": []
+   }
+  },
+  "output": {
+   "rating": 8.93,
+   "bits": "4021dc28f5c28f5c",
+   "votes": 7
+  }
+ },
+ {
+  "input": {
+   "rating": null,
+   "votes": 0,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "votes": 93
+   }
+  },
+  "output": {
+   "rating": null,
+   "bits": null,
+   "votes": null
+  }
+ },
+ {
+  "input": {
+   "rating": null,
+   "votes": 47251,
+   "second": {
+    "accords": [],
+    "perfumers": []
+   }
+  },
+  "output": {
+   "rating": null,
+   "bits": null,
+   "votes": null
+  }
+ },
+ {
+  "input": {
+   "rating": null,
+   "votes": 9,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "votes": 91
+   }
+  },
+  "output": {
+   "rating": null,
+   "bits": null,
+   "votes": null
+  }
+ },
+ {
+  "input": {
+   "rating": 1.74,
+   "votes": 14663,
+   "second": {
+    "accords": [],
+    "perfumers": []
+   }
+  },
+  "output": {
+   "rating": 1.74,
+   "bits": "3ffbd70a3d70a3d7",
+   "votes": 14663
+  }
+ },
+ {
+  "input": {
+   "rating": null,
+   "votes": 33628,
+   "second": null
+  },
+  "output": {
+   "rating": null,
+   "bits": null,
+   "votes": null
+  }
+ },
+ {
+  "input": {
+   "rating": 5.47,
+   "votes": 46276,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 4.06,
+    "votes": 8056
+   }
+  },
+  "output": {
+   "rating": 5.9,
+   "bits": "401799999999999a",
+   "votes": 54332
+  }
+ },
+ {
+  "input": {
+   "rating": null,
+   "votes": 0,
+   "second": null
+  },
+  "output": {
+   "rating": null,
+   "bits": null,
+   "votes": null
+  }
+ },
+ {
+  "input": {
+   "rating": null,
+   "votes": 0,
+   "second": null
+  },
+  "output": {
+   "rating": null,
+   "bits": null,
+   "votes": null
+  }
+ },
+ {
+  "input": {
+   "rating": 1.05,
+   "votes": 3,
+   "second": {
+    "accords": [],
+    "perfumers": []
+   }
+  },
+  "output": {
+   "rating": 1.05,
+   "bits": "3ff0cccccccccccd",
+   "votes": 3
+  }
+ },
+ {
+  "input": {
+   "rating": 9.11,
+   "votes": 3,
+   "second": null
+  },
+  "output": {
+   "rating": 9.11,
+   "bits": "40223851eb851eb8",
+   "votes": 3
+  }
+ },
+ {
+  "input": {
+   "rating": 5.97,
+   "votes": 0,
+   "second": {
+    "accords": [],
+    "perfumers": []
+   }
+  },
+  "output": {
+   "rating": 5.97,
+   "bits": "4017e147ae147ae1",
+   "votes": null
+  }
+ },
+ {
+  "input": {
+   "rating": 7.66,
+   "votes": 5259,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 4.88,
+    "votes": 2040
+   }
+  },
+  "output": {
+   "rating": 8.2,
+   "bits": "4020666666666666",
+   "votes": 7299
+  }
+ },
+ {
+  "input": {
+   "rating": 3.18,
+   "votes": 0,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 3.18,
+    "votes": 2
+   }
+  },
+  "output": {
+   "rating": 5.3,
+   "bits": "4015333333333333",
+   "votes": 2
+  }
+ },
+ {
+  "input": {
+   "rating": 1.19,
+   "votes": 4,
+   "second": {
+    "accords": [],
+    "perfumers": []
+   }
+  },
+  "output": {
+   "rating": 1.19,
+   "bits": "3ff30a3d70a3d70a",
+   "votes": 4
+  }
+ },
+ {
+  "input": {
+   "rating": null,
+   "votes": 3,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 0.23
+   }
+  },
+  "output": {
+   "rating": null,
+   "bits": null,
+   "votes": 3
+  }
+ },
+ {
+  "input": {
+   "rating": 3.93,
+   "votes": 7,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 0.68,
+    "votes": 4441
+   }
+  },
+  "output": {
+   "rating": 1.4,
+   "bits": "3ff6666666666666",
+   "votes": 4448
+  }
+ },
+ {
+  "input": {
+   "rating": 0,
+   "votes": 9180,
+   "second": {
+    "accords": [],
+    "perfumers": []
+   }
+  },
+  "output": {
+   "rating": null,
+   "bits": null,
+   "votes": null
+  }
+ },
+ {
+  "input": {
+   "rating": 0,
+   "votes": null,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 3.72
+   }
+  },
+  "output": {
+   "rating": null,
+   "bits": null,
+   "votes": null
+  }
+ },
+ {
+  "input": {
+   "rating": 7.68,
+   "votes": null,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 4.6,
+    "votes": 3163
+   }
+  },
+  "output": {
+   "rating": 9.2,
+   "bits": "4022666666666666",
+   "votes": 3163
+  }
+ },
+ {
+  "input": {
+   "rating": 6.29,
+   "votes": null,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 1.57,
+    "votes": 1801
+   }
+  },
+  "output": {
+   "rating": 3.1,
+   "bits": "4008cccccccccccd",
+   "votes": 1801
+  }
+ },
+ {
+  "input": {
+   "rating": 0,
+   "votes": null,
+   "second": {
+    "accords": [],
+    "perfumers": []
+   }
+  },
+  "output": {
+   "rating": null,
+   "bits": null,
+   "votes": null
+  }
+ },
+ {
+  "input": {
+   "rating": null,
+   "votes": 0,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 2.61
+   }
+  },
+  "output": {
+   "rating": null,
+   "bits": null,
+   "votes": null
+  }
+ },
+ {
+  "input": {
+   "rating": 0.8,
+   "votes": 0,
+   "second": null
+  },
+  "output": {
+   "rating": 0.8,
+   "bits": "3fe999999999999a",
+   "votes": null
+  }
+ },
+ {
+  "input": {
+   "rating": 8.92,
+   "votes": null,
+   "second": null
+  },
+  "output": {
+   "rating": 8.92,
+   "bits": "4021d70a3d70a3d7",
+   "votes": null
+  }
+ },
+ {
+  "input": {
+   "rating": 3.09,
+   "votes": 59535,
+   "second": null
+  },
+  "output": {
+   "rating": 3.09,
+   "bits": "4008b851eb851eb8",
+   "votes": 59535
+  }
+ },
+ {
+  "input": {
+   "rating": null,
+   "votes": null,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 2.24,
+    "votes": 10429
+   }
+  },
+  "output": {
+   "rating": 4.5,
+   "bits": "4012000000000000",
+   "votes": 10429
+  }
+ },
+ {
+  "input": {
+   "rating": 3.53,
+   "votes": 7,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "votes": 93
+   }
+  },
+  "output": {
+   "rating": 3.53,
+   "bits": "400c3d70a3d70a3d",
+   "votes": 7
+  }
+ },
+ {
+  "input": {
+   "rating": 0,
+   "votes": 6,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 3.63,
+    "votes": 2
+   }
+  },
+  "output": {
+   "rating": 7.3,
+   "bits": "401d333333333333",
+   "votes": 2
+  }
+ },
+ {
+  "input": {
+   "rating": 7.41,
+   "votes": null,
+   "second": {
+    "accords": [],
+    "perfumers": []
+   }
+  },
+  "output": {
+   "rating": 7.41,
+   "bits": "401da3d70a3d70a4",
+   "votes": null
+  }
+ },
+ {
+  "input": {
+   "rating": 5.88,
+   "votes": 0,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "votes": 56
+   }
+  },
+  "output": {
+   "rating": 5.88,
+   "bits": "4017851eb851eb85",
+   "votes": null
+  }
+ },
+ {
+  "input": {
+   "rating": 6.37,
+   "votes": 47781,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "votes": 37
+   }
+  },
+  "output": {
+   "rating": 6.37,
+   "bits": "40197ae147ae147b",
+   "votes": 47781
+  }
+ },
+ {
+  "input": {
+   "rating": null,
+   "votes": null,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 0.32
+   }
+  },
+  "output": {
+   "rating": null,
+   "bits": null,
+   "votes": null
+  }
+ },
+ {
+  "input": {
+   "rating": 2.8,
+   "votes": 8,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 1.67
+   }
+  },
+  "output": {
+   "rating": 2.8,
+   "bits": "4006666666666666",
+   "votes": 8
+  }
+ },
+ {
+  "input": {
+   "rating": 0,
+   "votes": 66018,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 2.63,
+    "votes": 6809
+   }
+  },
+  "output": {
+   "rating": 5.3,
+   "bits": "4015333333333333",
+   "votes": 6809
+  }
+ },
+ {
+  "input": {
+   "rating": 4.61,
+   "votes": 72563,
+   "second": null
+  },
+  "output": {
+   "rating": 4.61,
+   "bits": "401270a3d70a3d71",
+   "votes": 72563
+  }
+ },
+ {
+  "input": {
+   "rating": null,
+   "votes": 6,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 1.77,
+    "votes": 17795
+   }
+  },
+  "output": {
+   "rating": 3.5,
+   "bits": "400c000000000000",
+   "votes": 17795
+  }
+ },
+ {
+  "input": {
+   "rating": 3.71,
+   "votes": null,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 2.49,
+    "votes": 11867
+   }
+  },
+  "output": {
+   "rating": 5,
+   "bits": "4014000000000000",
+   "votes": 11867
+  }
+ },
+ {
+  "input": {
+   "rating": 7.16,
+   "votes": 0,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 1.89,
+    "votes": 18844
+   }
+  },
+  "output": {
+   "rating": 3.8,
+   "bits": "400e666666666666",
+   "votes": 18844
+  }
+ },
+ {
+  "input": {
+   "rating": 3.57,
+   "votes": 0,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 0.36,
+    "votes": 9896
+   }
+  },
+  "output": {
+   "rating": 0.7,
+   "bits": "3fe6666666666666",
+   "votes": 9896
+  }
+ },
+ {
+  "input": {
+   "rating": 8.41,
+   "votes": 0,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 1.16
+   }
+  },
+  "output": {
+   "rating": 8.41,
+   "bits": "4020d1eb851eb852",
+   "votes": null
+  }
+ },
+ {
+  "input": {
+   "rating": null,
+   "votes": 0,
+   "second": null
+  },
+  "output": {
+   "rating": null,
+   "bits": null,
+   "votes": null
+  }
+ },
+ {
+  "input": {
+   "rating": 7.72,
+   "votes": 5,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "votes": 10
+   }
+  },
+  "output": {
+   "rating": 7.72,
+   "bits": "401ee147ae147ae1",
+   "votes": 5
+  }
+ },
+ {
+  "input": {
+   "rating": null,
+   "votes": null,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 2.07,
+    "votes": 17141
+   }
+  },
+  "output": {
+   "rating": 4.1,
+   "bits": "4010666666666666",
+   "votes": 17141
+  }
+ },
+ {
+  "input": {
+   "rating": 3.59,
+   "votes": 35835,
+   "second": null
+  },
+  "output": {
+   "rating": 3.59,
+   "bits": "400cb851eb851eb8",
+   "votes": 35835
+  }
+ },
+ {
+  "input": {
+   "rating": null,
+   "votes": 26662,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 4.07
+   }
+  },
+  "output": {
+   "rating": null,
+   "bits": null,
+   "votes": 26662
+  }
+ },
+ {
+  "input": {
+   "rating": 4.19,
+   "votes": 0,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 0.95,
+    "votes": 14806
+   }
+  },
+  "output": {
+   "rating": 1.9,
+   "bits": "3ffe666666666666",
+   "votes": 14806
+  }
+ },
+ {
+  "input": {
+   "rating": null,
+   "votes": 47554,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 0.41,
+    "votes": 9638
+   }
+  },
+  "output": {
+   "rating": 0.8,
+   "bits": "3fe999999999999a",
+   "votes": 9638
+  }
+ },
+ {
+  "input": {
+   "rating": null,
+   "votes": 0,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 4.53,
+    "votes": 3297
+   }
+  },
+  "output": {
+   "rating": 9.1,
+   "bits": "4022333333333333",
+   "votes": 3297
+  }
+ },
+ {
+  "input": {
+   "rating": 0,
+   "votes": 14582,
+   "second": null
+  },
+  "output": {
+   "rating": null,
+   "bits": null,
+   "votes": null
+  }
+ },
+ {
+  "input": {
+   "rating": 0,
+   "votes": 35944,
+   "second": null
+  },
+  "output": {
+   "rating": null,
+   "bits": null,
+   "votes": null
+  }
+ },
+ {
+  "input": {
+   "rating": 5.73,
+   "votes": 82784,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 3.15
+   }
+  },
+  "output": {
+   "rating": 5.73,
+   "bits": "4016eb851eb851ec",
+   "votes": 82784
+  }
+ },
+ {
+  "input": {
+   "rating": null,
+   "votes": 2,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 0.76,
+    "votes": 8668
+   }
+  },
+  "output": {
+   "rating": 1.5,
+   "bits": "3ff8000000000000",
+   "votes": 8668
+  }
+ },
+ {
+  "input": {
+   "rating": 3.85,
+   "votes": null,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 1.15,
+    "votes": 3
+   }
+  },
+  "output": {
+   "rating": 2.7,
+   "bits": "400599999999999a",
+   "votes": 3
+  }
+ },
+ {
+  "input": {
+   "rating": 1.85,
+   "votes": 11068,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 1.42,
+    "votes": 16721
+   }
+  },
+  "output": {
+   "rating": 2.4,
+   "bits": "4003333333333333",
+   "votes": 27789
+  }
+ },
+ {
+  "input": {
+   "rating": 0,
+   "votes": 0,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 4.76,
+    "votes": 1987
+   }
+  },
+  "output": {
+   "rating": 9.5,
+   "bits": "4023000000000000",
+   "votes": 1987
+  }
+ },
+ {
+  "input": {
+   "rating": 9.81,
+   "votes": 79056,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 1.06
+   }
+  },
+  "output": {
+   "rating": 9.81,
+   "bits": "40239eb851eb851f",
+   "votes": 79056
+  }
+ },
+ {
+  "input": {
+   "rating": 1.99,
+   "votes": null,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 4.41
+   }
+  },
+  "output": {
+   "rating": 1.99,
+   "bits": "3fffd70a3d70a3d7",
+   "votes": null
+  }
+ },
+ {
+  "input": {
+   "rating": null,
+   "votes": 14504,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 4.78,
+    "votes": 4
+   }
+  },
+  "output": {
+   "rating": 9.6,
+   "bits": "4023333333333333",
+   "votes": 4
+  }
+ },
+ {
+  "input": {
+   "rating": null,
+   "votes": 2574,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 4.39,
+    "votes": 4
+   }
+  },
+  "output": {
+   "rating": 8.8,
+   "bits": "402199999999999a",
+   "votes": 4
+  }
+ },
+ {
+  "input": {
+   "rating": 0,
+   "votes": 0,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "votes": 72
+   }
+  },
+  "output": {
+   "rating": null,
+   "bits": null,
+   "votes": null
+  }
+ },
+ {
+  "input": {
+   "rating": null,
+   "votes": 3,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 3.53,
+    "votes": 16522
+   }
+  },
+  "output": {
+   "rating": 7.1,
+   "bits": "401c666666666666",
+   "votes": 16522
+  }
+ },
+ {
+  "input": {
+   "rating": 3.45,
+   "votes": 62682,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 0.64
+   }
+  },
+  "output": {
+   "rating": 3.45,
+   "bits": "400b99999999999a",
+   "votes": 62682
+  }
+ },
+ {
+  "input": {
+   "rating": 6.11,
+   "votes": 0,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 0.12,
+    "votes": 1
+   }
+  },
+  "output": {
+   "rating": 3.2,
+   "bits": "400999999999999a",
+   "votes": 1
+  }
+ },
+ {
+  "input": {
+   "rating": 0,
+   "votes": 0,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 1.71,
+    "votes": 0
+   }
+  },
+  "output": {
+   "rating": null,
+   "bits": null,
+   "votes": null
+  }
+ },
+ {
+  "input": {
+   "rating": null,
+   "votes": 0,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 4.43,
+    "votes": 4
+   }
+  },
+  "output": {
+   "rating": 8.9,
+   "bits": "4021cccccccccccd",
+   "votes": 4
+  }
+ },
+ {
+  "input": {
+   "rating": 4.38,
+   "votes": 78298,
+   "second": null
+  },
+  "output": {
+   "rating": 4.38,
+   "bits": "4011851eb851eb85",
+   "votes": 78298
+  }
+ },
+ {
+  "input": {
+   "rating": 7.39,
+   "votes": 0,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 1.55,
+    "votes": 9294
+   }
+  },
+  "output": {
+   "rating": 3.1,
+   "bits": "4008cccccccccccd",
+   "votes": 9294
+  }
+ },
+ {
+  "input": {
+   "rating": 8.29,
+   "votes": 11974,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "votes": 68
+   }
+  },
+  "output": {
+   "rating": 8.29,
+   "bits": "4020947ae147ae14",
+   "votes": 11974
+  }
+ },
+ {
+  "input": {
+   "rating": 0,
+   "votes": 67124,
+   "second": {
+    "accords": [],
+    "perfumers": []
+   }
+  },
+  "output": {
+   "rating": null,
+   "bits": null,
+   "votes": null
+  }
+ },
+ {
+  "input": {
+   "rating": 5.01,
+   "votes": 78933,
+   "second": null
+  },
+  "output": {
+   "rating": 5.01,
+   "bits": "40140a3d70a3d70a",
+   "votes": 78933
+  }
+ },
+ {
+  "input": {
+   "rating": 5.74,
+   "votes": 4409,
+   "second": {
+    "accords": [],
+    "perfumers": []
+   }
+  },
+  "output": {
+   "rating": 5.74,
+   "bits": "4016f5c28f5c28f6",
+   "votes": 4409
+  }
+ },
+ {
+  "input": {
+   "rating": 7.51,
+   "votes": null,
+   "second": {
+    "accords": [],
+    "perfumers": []
+   }
+  },
+  "output": {
+   "rating": 7.51,
+   "bits": "401e0a3d70a3d70a",
+   "votes": null
+  }
+ },
+ {
+  "input": {
+   "rating": null,
+   "votes": 0,
+   "second": {
+    "accords": [],
+    "perfumers": []
+   }
+  },
+  "output": {
+   "rating": null,
+   "bits": null,
+   "votes": null
+  }
+ },
+ {
+  "input": {
+   "rating": 8.76,
+   "votes": 70040,
+   "second": null
+  },
+  "output": {
+   "rating": 8.76,
+   "bits": "4021851eb851eb85",
+   "votes": 70040
+  }
+ },
+ {
+  "input": {
+   "rating": 3.4,
+   "votes": 94899,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 2.49,
+    "votes": 11652
+   }
+  },
+  "output": {
+   "rating": 3.6,
+   "bits": "400ccccccccccccd",
+   "votes": 106551
+  }
+ },
+ {
+  "input": {
+   "rating": 7.24,
+   "votes": 0,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 1.82,
+    "votes": 2
+   }
+  },
+  "output": {
+   "rating": 4.8,
+   "bits": "4013333333333333",
+   "votes": 2
+  }
+ },
+ {
+  "input": {
+   "rating": 8.5,
+   "votes": 87920,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 4.96,
+    "votes": 4
+   }
+  },
+  "output": {
+   "rating": 8.5,
+   "bits": "4021000000000000",
+   "votes": 87924
+  }
+ },
+ {
+  "input": {
+   "rating": null,
+   "votes": 35883,
+   "second": {
+    "accords": [],
+    "perfumers": []
+   }
+  },
+  "output": {
+   "rating": null,
+   "bits": null,
+   "votes": null
+  }
+ },
+ {
+  "input": {
+   "rating": null,
+   "votes": 0,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 3.41,
+    "votes": 17816
+   }
+  },
+  "output": {
+   "rating": 6.8,
+   "bits": "401b333333333333",
+   "votes": 17816
+  }
+ },
+ {
+  "input": {
+   "rating": 0.83,
+   "votes": 0,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "votes": 56
+   }
+  },
+  "output": {
+   "rating": 0.83,
+   "bits": "3fea8f5c28f5c28f",
+   "votes": null
+  }
+ },
+ {
+  "input": {
+   "rating": 4.27,
+   "votes": 81209,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 3.49
+   }
+  },
+  "output": {
+   "rating": 4.27,
+   "bits": "4011147ae147ae14",
+   "votes": 81209
+  }
+ },
+ {
+  "input": {
+   "rating": 5.22,
+   "votes": null,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 2.43,
+    "votes": 2
+   }
+  },
+  "output": {
+   "rating": 5,
+   "bits": "4014000000000000",
+   "votes": 2
+  }
+ },
+ {
+  "input": {
+   "rating": 0.53,
+   "votes": null,
+   "second": null
+  },
+  "output": {
+   "rating": 0.53,
+   "bits": "3fe0f5c28f5c28f6",
+   "votes": null
+  }
+ },
+ {
+  "input": {
+   "rating": 6.38,
+   "votes": 0,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 2.38
+   }
+  },
+  "output": {
+   "rating": 6.38,
+   "bits": "4019851eb851eb85",
+   "votes": null
+  }
+ },
+ {
+  "input": {
+   "rating": 6.6,
+   "votes": 0,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 2.61,
+    "votes": 2
+   }
+  },
+  "output": {
+   "rating": 5.7,
+   "bits": "4016cccccccccccd",
+   "votes": 2
+  }
+ },
+ {
+  "input": {
+   "rating": 0,
+   "votes": null,
+   "second": {
+    "accords": [],
+    "perfumers": []
+   }
+  },
+  "output": {
+   "rating": null,
+   "bits": null,
+   "votes": null
+  }
+ },
+ {
+  "input": {
+   "rating": 9.04,
+   "votes": 0,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 3.51,
+    "votes": 0
+   }
+  },
+  "output": {
+   "rating": 9.04,
+   "bits": "4022147ae147ae14",
+   "votes": null
+  }
+ },
+ {
+  "input": {
+   "rating": 8.79,
+   "votes": null,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 2.79,
+    "votes": 7960
+   }
+  },
+  "output": {
+   "rating": 5.6,
+   "bits": "4016666666666666",
+   "votes": 7960
+  }
+ },
+ {
+  "input": {
+   "rating": 6.92,
+   "votes": null,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 3.57,
+    "votes": 9765
+   }
+  },
+  "output": {
+   "rating": 7.1,
+   "bits": "401c666666666666",
+   "votes": 9765
+  }
+ },
+ {
+  "input": {
+   "rating": 3.39,
+   "votes": null,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 4.54,
+    "votes": 11952
+   }
+  },
+  "output": {
+   "rating": 9.1,
+   "bits": "4022333333333333",
+   "votes": 11952
+  }
+ },
+ {
+  "input": {
+   "rating": 8.8,
+   "votes": 3,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 3.12,
+    "votes": 13231
+   }
+  },
+  "output": {
+   "rating": 6.2,
+   "bits": "4018cccccccccccd",
+   "votes": 13234
+  }
+ },
+ {
+  "input": {
+   "rating": 1.4,
+   "votes": 0,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 0.91,
+    "votes": 19686
+   }
+  },
+  "output": {
+   "rating": 1.8,
+   "bits": "3ffccccccccccccd",
+   "votes": 19686
+  }
+ },
+ {
+  "input": {
+   "rating": 0,
+   "votes": 1,
+   "second": {
+    "accords": [],
+    "perfumers": []
+   }
+  },
+  "output": {
+   "rating": null,
+   "bits": null,
+   "votes": null
+  }
+ },
+ {
+  "input": {
+   "rating": 4.34,
+   "votes": null,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 4.43
+   }
+  },
+  "output": {
+   "rating": 4.34,
+   "bits": "40115c28f5c28f5c",
+   "votes": null
+  }
+ },
+ {
+  "input": {
+   "rating": 4.15,
+   "votes": 51329,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "votes": 34
+   }
+  },
+  "output": {
+   "rating": 4.15,
+   "bits": "401099999999999a",
+   "votes": 51329
+  }
+ },
+ {
+  "input": {
+   "rating": 0,
+   "votes": 7,
+   "second": {
+    "accords": [],
+    "perfumers": []
+   }
+  },
+  "output": {
+   "rating": null,
+   "bits": null,
+   "votes": null
+  }
+ },
+ {
+  "input": {
+   "rating": 4.31,
+   "votes": null,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 2.5,
+    "votes": 0
+   }
+  },
+  "output": {
+   "rating": 4.31,
+   "bits": "40113d70a3d70a3d",
+   "votes": null
+  }
+ },
+ {
+  "input": {
+   "rating": null,
+   "votes": 17411,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 1.59
+   }
+  },
+  "output": {
+   "rating": null,
+   "bits": null,
+   "votes": 17411
+  }
+ },
+ {
+  "input": {
+   "rating": 5.7,
+   "votes": 94265,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "votes": 85
+   }
+  },
+  "output": {
+   "rating": 5.7,
+   "bits": "4016cccccccccccd",
+   "votes": 94265
+  }
+ },
+ {
+  "input": {
+   "rating": 2.11,
+   "votes": 0,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 2
+   }
+  },
+  "output": {
+   "rating": 2.11,
+   "bits": "4000e147ae147ae1",
+   "votes": null
+  }
+ },
+ {
+  "input": {
+   "rating": 1.73,
+   "votes": 16993,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "votes": 6
+   }
+  },
+  "output": {
+   "rating": 1.73,
+   "bits": "3ffbae147ae147ae",
+   "votes": 16993
+  }
+ },
+ {
+  "input": {
+   "rating": 0,
+   "votes": 0,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 1.67,
+    "votes": 9156
+   }
+  },
+  "output": {
+   "rating": 3.3,
+   "bits": "400a666666666666",
+   "votes": 9156
+  }
+ },
+ {
+  "input": {
+   "rating": 2.39,
+   "votes": 23177,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "votes": 66
+   }
+  },
+  "output": {
+   "rating": 2.39,
+   "bits": "40031eb851eb851f",
+   "votes": 23177
+  }
+ },
+ {
+  "input": {
+   "rating": 4.88,
+   "votes": 85788,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 2.65,
+    "votes": 0
+   }
+  },
+  "output": {
+   "rating": 4.88,
+   "bits": "4013851eb851eb85",
+   "votes": 85788
+  }
+ },
+ {
+  "input": {
+   "rating": 0,
+   "votes": null,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 4.29
+   }
+  },
+  "output": {
+   "rating": null,
+   "bits": null,
+   "votes": null
+  }
+ },
+ {
+  "input": {
+   "rating": 2.52,
+   "votes": 1,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 4.3,
+    "votes": 3
+   }
+  },
+  "output": {
+   "rating": 7.1,
+   "bits": "401c666666666666",
+   "votes": 4
+  }
+ },
+ {
+  "input": {
+   "rating": 0.28,
+   "votes": 0,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 2.12,
+    "votes": 18298
+   }
+  },
+  "output": {
+   "rating": 4.2,
+   "bits": "4010cccccccccccd",
+   "votes": 18298
+  }
+ },
+ {
+  "input": {
+   "rating": 4.35,
+   "votes": 0,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 3.01,
+    "votes": 9164
+   }
+  },
+  "output": {
+   "rating": 6,
+   "bits": "4018000000000000",
+   "votes": 9164
+  }
+ },
+ {
+  "input": {
+   "rating": 6.77,
+   "votes": 78565,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 4.98,
+    "votes": 5711
+   }
+  },
+  "output": {
+   "rating": 7,
+   "bits": "401c000000000000",
+   "votes": 84276
+  }
+ },
+ {
+  "input": {
+   "rating": null,
+   "votes": 0,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 3.14,
+    "votes": 13165
+   }
+  },
+  "output": {
+   "rating": 6.3,
+   "bits": "4019333333333333",
+   "votes": 13165
+  }
+ },
+ {
+  "input": {
+   "rating": null,
+   "votes": null,
+   "second": {
+    "accords": [],
+    "perfumers": []
+   }
+  },
+  "output": {
+   "rating": null,
+   "bits": null,
+   "votes": null
+  }
+ },
+ {
+  "input": {
+   "rating": null,
+   "votes": 40002,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "votes": 10
+   }
+  },
+  "output": {
+   "rating": null,
+   "bits": null,
+   "votes": null
+  }
+ },
+ {
+  "input": {
+   "rating": null,
+   "votes": null,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 0.3,
+    "votes": 14450
+   }
+  },
+  "output": {
+   "rating": 0.6,
+   "bits": "3fe3333333333333",
+   "votes": 14450
+  }
+ },
+ {
+  "input": {
+   "rating": 2.18,
+   "votes": 0,
+   "second": null
+  },
+  "output": {
+   "rating": 2.18,
+   "bits": "400170a3d70a3d71",
+   "votes": null
+  }
+ },
+ {
+  "input": {
+   "rating": 4.45,
+   "votes": 0,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 4.78,
+    "votes": 15165
+   }
+  },
+  "output": {
+   "rating": 9.6,
+   "bits": "4023333333333333",
+   "votes": 15165
+  }
+ },
+ {
+  "input": {
+   "rating": null,
+   "votes": 0,
+   "second": {
+    "accords": [],
+    "perfumers": []
+   }
+  },
+  "output": {
+   "rating": null,
+   "bits": null,
+   "votes": null
+  }
+ },
+ {
+  "input": {
+   "rating": 9.59,
+   "votes": 12598,
+   "second": {
+    "accords": [],
+    "perfumers": []
+   }
+  },
+  "output": {
+   "rating": 9.59,
+   "bits": "40232e147ae147ae",
+   "votes": 12598
+  }
+ },
+ {
+  "input": {
+   "rating": null,
+   "votes": 0,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 0.96,
+    "votes": 3
+   }
+  },
+  "output": {
+   "rating": 1.9,
+   "bits": "3ffe666666666666",
+   "votes": 3
+  }
+ },
+ {
+  "input": {
+   "rating": null,
+   "votes": 0,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 1.25,
+    "votes": 2
+   }
+  },
+  "output": {
+   "rating": 2.5,
+   "bits": "4004000000000000",
+   "votes": 2
+  }
+ },
+ {
+  "input": {
+   "rating": 5.23,
+   "votes": 4203,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "votes": 52
+   }
+  },
+  "output": {
+   "rating": 5.23,
+   "bits": "4014eb851eb851ec",
+   "votes": 4203
+  }
+ },
+ {
+  "input": {
+   "rating": 0,
+   "votes": 0,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 3.02,
+    "votes": 2
+   }
+  },
+  "output": {
+   "rating": 6,
+   "bits": "4018000000000000",
+   "votes": 2
+  }
+ },
+ {
+  "input": {
+   "rating": 5.76,
+   "votes": null,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 0.6,
+    "votes": 17240
+   }
+  },
+  "output": {
+   "rating": 1.2,
+   "bits": "3ff3333333333333",
+   "votes": 17240
+  }
+ },
+ {
+  "input": {
+   "rating": 1.22,
+   "votes": 3,
+   "second": {
+    "accords": [],
+    "perfumers": []
+   }
+  },
+  "output": {
+   "rating": 1.22,
+   "bits": "3ff3851eb851eb85",
+   "votes": 3
+  }
+ },
+ {
+  "input": {
+   "rating": 0,
+   "votes": 1,
+   "second": {
+    "accords": [],
+    "perfumers": []
+   }
+  },
+  "output": {
+   "rating": null,
+   "bits": null,
+   "votes": null
+  }
+ },
+ {
+  "input": {
+   "rating": null,
+   "votes": 24821,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 0.28,
+    "votes": 3237
+   }
+  },
+  "output": {
+   "rating": 0.6,
+   "bits": "3fe3333333333333",
+   "votes": 3237
+  }
+ },
+ {
+  "input": {
+   "rating": 0,
+   "votes": 83925,
+   "second": {
+    "accords": [],
+    "perfumers": []
+   }
+  },
+  "output": {
+   "rating": null,
+   "bits": null,
+   "votes": null
+  }
+ },
+ {
+  "input": {
+   "rating": 5.97,
+   "votes": 19095,
+   "second": null
+  },
+  "output": {
+   "rating": 5.97,
+   "bits": "4017e147ae147ae1",
+   "votes": 19095
+  }
+ },
+ {
+  "input": {
+   "rating": null,
+   "votes": 3,
+   "second": null
+  },
+  "output": {
+   "rating": null,
+   "bits": null,
+   "votes": null
+  }
+ },
+ {
+  "input": {
+   "rating": 2.02,
+   "votes": 73874,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "votes": 58
+   }
+  },
+  "output": {
+   "rating": 2.02,
+   "bits": "400028f5c28f5c29",
+   "votes": 73874
+  }
+ },
+ {
+  "input": {
+   "rating": null,
+   "votes": 0,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 0.56,
+    "votes": 4
+   }
+  },
+  "output": {
+   "rating": 1.1,
+   "bits": "3ff199999999999a",
+   "votes": 4
+  }
+ },
+ {
+  "input": {
+   "rating": 8.91,
+   "votes": 8,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "votes": 72
+   }
+  },
+  "output": {
+   "rating": 8.91,
+   "bits": "4021d1eb851eb852",
+   "votes": 8
+  }
+ },
+ {
+  "input": {
+   "rating": 0,
+   "votes": null,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 1.94,
+    "votes": 4650
+   }
+  },
+  "output": {
+   "rating": 3.9,
+   "bits": "400f333333333333",
+   "votes": 4650
+  }
+ },
+ {
+  "input": {
+   "rating": null,
+   "votes": null,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 0.19
+   }
+  },
+  "output": {
+   "rating": null,
+   "bits": null,
+   "votes": null
+  }
+ },
+ {
+  "input": {
+   "rating": 7.87,
+   "votes": 54574,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 3.22,
+    "votes": 3382
+   }
+  },
+  "output": {
+   "rating": 7.8,
+   "bits": "401f333333333333",
+   "votes": 57956
+  }
+ },
+ {
+  "input": {
+   "rating": 7.15,
+   "votes": 8,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 4.72
+   }
+  },
+  "output": {
+   "rating": 7.15,
+   "bits": "401c99999999999a",
+   "votes": 8
+  }
+ },
+ {
+  "input": {
+   "rating": null,
+   "votes": 0,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "votes": 2
+   }
+  },
+  "output": {
+   "rating": null,
+   "bits": null,
+   "votes": null
+  }
+ },
+ {
+  "input": {
+   "rating": 2.82,
+   "votes": 48673,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 0.09,
+    "votes": 15813
+   }
+  },
+  "output": {
+   "rating": 2.2,
+   "bits": "400199999999999a",
+   "votes": 64486
+  }
+ },
+ {
+  "input": {
+   "rating": 4.54,
+   "votes": 2,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 1.98
+   }
+  },
+  "output": {
+   "rating": 4.54,
+   "bits": "401228f5c28f5c29",
+   "votes": 2
+  }
+ },
+ {
+  "input": {
+   "rating": null,
+   "votes": null,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 0.71
+   }
+  },
+  "output": {
+   "rating": null,
+   "bits": null,
+   "votes": null
+  }
+ },
+ {
+  "input": {
+   "rating": 4.23,
+   "votes": 6,
+   "second": null
+  },
+  "output": {
+   "rating": 4.23,
+   "bits": "4010eb851eb851ec",
+   "votes": 6
+  }
+ },
+ {
+  "input": {
+   "rating": null,
+   "votes": 87497,
+   "second": null
+  },
+  "output": {
+   "rating": null,
+   "bits": null,
+   "votes": null
+  }
+ },
+ {
+  "input": {
+   "rating": 6.08,
+   "votes": 0,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "votes": 57
+   }
+  },
+  "output": {
+   "rating": 6.08,
+   "bits": "401851eb851eb852",
+   "votes": null
+  }
+ },
+ {
+  "input": {
+   "rating": null,
+   "votes": 0,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 1.82,
+    "votes": 3371
+   }
+  },
+  "output": {
+   "rating": 3.6,
+   "bits": "400ccccccccccccd",
+   "votes": 3371
+  }
+ },
+ {
+  "input": {
+   "rating": 6.52,
+   "votes": null,
+   "second": {
+    "accords": [],
+    "perfumers": []
+   }
+  },
+  "output": {
+   "rating": 6.52,
+   "bits": "401a147ae147ae14",
+   "votes": null
+  }
+ },
+ {
+  "input": {
+   "rating": 3.2,
+   "votes": null,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 1.85,
+    "votes": 18421
+   }
+  },
+  "output": {
+   "rating": 3.7,
+   "bits": "400d99999999999a",
+   "votes": 18421
+  }
+ },
+ {
+  "input": {
+   "rating": 0,
+   "votes": null,
+   "second": {
+    "accords": [],
+    "perfumers": []
+   }
+  },
+  "output": {
+   "rating": null,
+   "bits": null,
+   "votes": null
+  }
+ },
+ {
+  "input": {
+   "rating": 9.78,
+   "votes": null,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 0.81,
+    "votes": 4
+   }
+  },
+  "output": {
+   "rating": 3.3,
+   "bits": "400a666666666666",
+   "votes": 4
+  }
+ },
+ {
+  "input": {
+   "rating": 2.31,
+   "votes": 3,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "votes": 59
+   }
+  },
+  "output": {
+   "rating": 2.31,
+   "bits": "40027ae147ae147b",
+   "votes": 3
+  }
+ },
+ {
+  "input": {
+   "rating": null,
+   "votes": null,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 2.6,
+    "votes": 5387
+   }
+  },
+  "output": {
+   "rating": 5.2,
+   "bits": "4014cccccccccccd",
+   "votes": 5387
+  }
+ },
+ {
+  "input": {
+   "rating": 9.09,
+   "votes": 0,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 3.07,
+    "votes": 2234
+   }
+  },
+  "output": {
+   "rating": 6.1,
+   "bits": "4018666666666666",
+   "votes": 2234
+  }
+ },
+ {
+  "input": {
+   "rating": 0,
+   "votes": 38282,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 0.27,
+    "votes": 0
+   }
+  },
+  "output": {
+   "rating": null,
+   "bits": null,
+   "votes": 38282
+  }
+ },
+ {
+  "input": {
+   "rating": 5.07,
+   "votes": 8562,
+   "second": null
+  },
+  "output": {
+   "rating": 5.07,
+   "bits": "401447ae147ae148",
+   "votes": 8562
+  }
+ },
+ {
+  "input": {
+   "rating": 0,
+   "votes": null,
+   "second": null
+  },
+  "output": {
+   "rating": null,
+   "bits": null,
+   "votes": null
+  }
+ },
+ {
+  "input": {
+   "rating": null,
+   "votes": 0,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "votes": 44
+   }
+  },
+  "output": {
+   "rating": null,
+   "bits": null,
+   "votes": null
+  }
+ },
+ {
+  "input": {
+   "rating": 3.56,
+   "votes": null,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "votes": 72
+   }
+  },
+  "output": {
+   "rating": 3.56,
+   "bits": "400c7ae147ae147b",
+   "votes": null
+  }
+ },
+ {
+  "input": {
+   "rating": null,
+   "votes": 78651,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 3.82
+   }
+  },
+  "output": {
+   "rating": null,
+   "bits": null,
+   "votes": 78651
+  }
+ },
+ {
+  "input": {
+   "rating": 7.32,
+   "votes": 3,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 1.79
+   }
+  },
+  "output": {
+   "rating": 7.32,
+   "bits": "401d47ae147ae148",
+   "votes": 3
+  }
+ },
+ {
+  "input": {
+   "rating": null,
+   "votes": 72493,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 2.79
+   }
+  },
+  "output": {
+   "rating": null,
+   "bits": null,
+   "votes": 72493
+  }
+ },
+ {
+  "input": {
+   "rating": 7.86,
+   "votes": null,
+   "second": {
+    "accords": [],
+    "perfumers": []
+   }
+  },
+  "output": {
+   "rating": 7.86,
+   "bits": "401f70a3d70a3d71",
+   "votes": null
+  }
+ },
+ {
+  "input": {
+   "rating": 0,
+   "votes": null,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 0.95,
+    "votes": 14674
+   }
+  },
+  "output": {
+   "rating": 1.9,
+   "bits": "3ffe666666666666",
+   "votes": 14674
+  }
+ },
+ {
+  "input": {
+   "rating": 0,
+   "votes": null,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "votes": 5
+   }
+  },
+  "output": {
+   "rating": null,
+   "bits": null,
+   "votes": null
+  }
+ },
+ {
+  "input": {
+   "rating": null,
+   "votes": 0,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 1.91
+   }
+  },
+  "output": {
+   "rating": null,
+   "bits": null,
+   "votes": null
+  }
+ },
+ {
+  "input": {
+   "rating": 3.16,
+   "votes": 0,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 2.3,
+    "votes": 0
+   }
+  },
+  "output": {
+   "rating": 3.16,
+   "bits": "400947ae147ae148",
+   "votes": null
+  }
+ },
+ {
+  "input": {
+   "rating": 0,
+   "votes": 0,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 1.44,
+    "votes": 3
+   }
+  },
+  "output": {
+   "rating": 2.9,
+   "bits": "4007333333333333",
+   "votes": 3
+  }
+ },
+ {
+  "input": {
+   "rating": 0.93,
+   "votes": 0,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 1.82
+   }
+  },
+  "output": {
+   "rating": 0.93,
+   "bits": "3fedc28f5c28f5c3",
+   "votes": null
+  }
+ },
+ {
+  "input": {
+   "rating": 4.32,
+   "votes": 46959,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "votes": 63
+   }
+  },
+  "output": {
+   "rating": 4.32,
+   "bits": "401147ae147ae148",
+   "votes": 46959
+  }
+ },
+ {
+  "input": {
+   "rating": null,
+   "votes": 7688,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 3.65
+   }
+  },
+  "output": {
+   "rating": null,
+   "bits": null,
+   "votes": 7688
+  }
+ },
+ {
+  "input": {
+   "rating": null,
+   "votes": 0,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 1.56,
+    "votes": 9116
+   }
+  },
+  "output": {
+   "rating": 3.1,
+   "bits": "4008cccccccccccd",
+   "votes": 9116
+  }
+ },
+ {
+  "input": {
+   "rating": null,
+   "votes": null,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 3.68,
+    "votes": 1
+   }
+  },
+  "output": {
+   "rating": 7.4,
+   "bits": "401d99999999999a",
+   "votes": 1
+  }
+ },
+ {
+  "input": {
+   "rating": null,
+   "votes": 0,
+   "second": {
+    "accords": [],
+    "perfumers": []
+   }
+  },
+  "output": {
+   "rating": null,
+   "bits": null,
+   "votes": null
+  }
+ },
+ {
+  "input": {
+   "rating": 5.06,
+   "votes": null,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 0.83,
+    "votes": 17446
+   }
+  },
+  "output": {
+   "rating": 1.7,
+   "bits": "3ffb333333333333",
+   "votes": 17446
+  }
+ },
+ {
+  "input": {
+   "rating": 5.2,
+   "votes": 3,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 4.89
+   }
+  },
+  "output": {
+   "rating": 5.2,
+   "bits": "4014cccccccccccd",
+   "votes": 3
+  }
+ },
+ {
+  "input": {
+   "rating": 7.2,
+   "votes": 0,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 2.46,
+    "votes": 16083
+   }
+  },
+  "output": {
+   "rating": 4.9,
+   "bits": "401399999999999a",
+   "votes": 16083
+  }
+ },
+ {
+  "input": {
+   "rating": 0,
+   "votes": null,
+   "second": {
+    "accords": [],
+    "perfumers": []
+   }
+  },
+  "output": {
+   "rating": null,
+   "bits": null,
+   "votes": null
+  }
+ },
+ {
+  "input": {
+   "rating": null,
+   "votes": 7684,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 0.95,
+    "votes": 3619
+   }
+  },
+  "output": {
+   "rating": 1.9,
+   "bits": "3ffe666666666666",
+   "votes": 3619
+  }
+ },
+ {
+  "input": {
+   "rating": 5.81,
+   "votes": 0,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 3.76,
+    "votes": 12636
+   }
+  },
+  "output": {
+   "rating": 7.5,
+   "bits": "401e000000000000",
+   "votes": 12636
+  }
+ },
+ {
+  "input": {
+   "rating": 0,
+   "votes": 0,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "votes": 18
+   }
+  },
+  "output": {
+   "rating": null,
+   "bits": null,
+   "votes": null
+  }
+ },
+ {
+  "input": {
+   "rating": null,
+   "votes": 0,
+   "second": {
+    "accords": [],
+    "perfumers": []
+   }
+  },
+  "output": {
+   "rating": null,
+   "bits": null,
+   "votes": null
+  }
+ },
+ {
+  "input": {
+   "rating": null,
+   "votes": 7,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 2.55,
+    "votes": 4
+   }
+  },
+  "output": {
+   "rating": 5.1,
+   "bits": "4014666666666666",
+   "votes": 4
+  }
+ },
+ {
+  "input": {
+   "rating": 9.85,
+   "votes": null,
+   "second": {
+    "accords": [],
+    "perfumers": []
+   }
+  },
+  "output": {
+   "rating": 9.85,
+   "bits": "4023b33333333333",
+   "votes": null
+  }
+ },
+ {
+  "input": {
+   "rating": 0,
+   "votes": 0,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 1.68
+   }
+  },
+  "output": {
+   "rating": null,
+   "bits": null,
+   "votes": null
+  }
+ },
+ {
+  "input": {
+   "rating": 2.55,
+   "votes": 43546,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 4.8,
+    "votes": 10245
+   }
+  },
+  "output": {
+   "rating": 3.9,
+   "bits": "400f333333333333",
+   "votes": 53791
+  }
+ },
+ {
+  "input": {
+   "rating": null,
+   "votes": 2993,
+   "second": {
+    "accords": [],
+    "perfumers": []
+   }
+  },
+  "output": {
+   "rating": null,
+   "bits": null,
+   "votes": null
+  }
+ },
+ {
+  "input": {
+   "rating": null,
+   "votes": null,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 4.3,
+    "votes": 14822
+   }
+  },
+  "output": {
+   "rating": 8.6,
+   "bits": "4021333333333333",
+   "votes": 14822
+  }
+ },
+ {
+  "input": {
+   "rating": 0.63,
+   "votes": 0,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 3.1,
+    "votes": 5237
+   }
+  },
+  "output": {
+   "rating": 6.2,
+   "bits": "4018cccccccccccd",
+   "votes": 5237
+  }
+ },
+ {
+  "input": {
+   "rating": 8.24,
+   "votes": 27871,
+   "second": null
+  },
+  "output": {
+   "rating": 8.24,
+   "bits": "40207ae147ae147b",
+   "votes": 27871
+  }
+ },
+ {
+  "input": {
+   "rating": 0,
+   "votes": null,
+   "second": {
+    "accords": [],
+    "perfumers": []
+   }
+  },
+  "output": {
+   "rating": null,
+   "bits": null,
+   "votes": null
+  }
+ },
+ {
+  "input": {
+   "rating": 3.84,
+   "votes": 93654,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 4.94
+   }
+  },
+  "output": {
+   "rating": 3.84,
+   "bits": "400eb851eb851eb8",
+   "votes": 93654
+  }
+ },
+ {
+  "input": {
+   "rating": 7.67,
+   "votes": null,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 3.01,
+    "votes": 10446
+   }
+  },
+  "output": {
+   "rating": 6,
+   "bits": "4018000000000000",
+   "votes": 10446
+  }
+ },
+ {
+  "input": {
+   "rating": 0.31,
+   "votes": 0,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 0.69,
+    "votes": 3736
+   }
+  },
+  "output": {
+   "rating": 1.4,
+   "bits": "3ff6666666666666",
+   "votes": 3736
+  }
+ },
+ {
+  "input": {
+   "rating": null,
+   "votes": 8,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 3.33,
+    "votes": 8951
+   }
+  },
+  "output": {
+   "rating": 6.7,
+   "bits": "401acccccccccccd",
+   "votes": 8951
+  }
+ },
+ {
+  "input": {
+   "rating": 8.64,
+   "votes": null,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 3.25
+   }
+  },
+  "output": {
+   "rating": 8.64,
+   "bits": "402147ae147ae148",
+   "votes": null
+  }
+ },
+ {
+  "input": {
+   "rating": null,
+   "votes": 0,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 2.79,
+    "votes": 14777
+   }
+  },
+  "output": {
+   "rating": 5.6,
+   "bits": "4016666666666666",
+   "votes": 14777
+  }
+ },
+ {
+  "input": {
+   "rating": 1.83,
+   "votes": 68496,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 3.8
+   }
+  },
+  "output": {
+   "rating": 1.83,
+   "bits": "3ffd47ae147ae148",
+   "votes": 68496
+  }
+ },
+ {
+  "input": {
+   "rating": 0,
+   "votes": 13458,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "votes": 32
+   }
+  },
+  "output": {
+   "rating": null,
+   "bits": null,
+   "votes": null
+  }
+ },
+ {
+  "input": {
+   "rating": 0,
+   "votes": 8588,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 4.67,
+    "votes": 16133
+   }
+  },
+  "output": {
+   "rating": 9.3,
+   "bits": "402299999999999a",
+   "votes": 16133
+  }
+ },
+ {
+  "input": {
+   "rating": 0,
+   "votes": 26047,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 3.02,
+    "votes": 15138
+   }
+  },
+  "output": {
+   "rating": 6,
+   "bits": "4018000000000000",
+   "votes": 15138
+  }
+ },
+ {
+  "input": {
+   "rating": 8.48,
+   "votes": 6,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 2.61,
+    "votes": 4610
+   }
+  },
+  "output": {
+   "rating": 5.2,
+   "bits": "4014cccccccccccd",
+   "votes": 4616
+  }
+ },
+ {
+  "input": {
+   "rating": 1.33,
+   "votes": 16866,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 4.84
+   }
+  },
+  "output": {
+   "rating": 1.33,
+   "bits": "3ff547ae147ae148",
+   "votes": 16866
+  }
+ },
+ {
+  "input": {
+   "rating": 0,
+   "votes": 98183,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 4.99,
+    "votes": 15276
+   }
+  },
+  "output": {
+   "rating": 10,
+   "bits": "4024000000000000",
+   "votes": 15276
+  }
+ },
+ {
+  "input": {
+   "rating": 4.1,
+   "votes": 0,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 0.01,
+    "votes": 1
+   }
+  },
+  "output": {
+   "rating": 2.1,
+   "bits": "4000cccccccccccd",
+   "votes": 1
+  }
+ },
+ {
+  "input": {
+   "rating": 6.89,
+   "votes": null,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 0.42,
+    "votes": 5275
+   }
+  },
+  "output": {
+   "rating": 0.8,
+   "bits": "3fe999999999999a",
+   "votes": 5275
+  }
+ },
+ {
+  "input": {
+   "rating": 1.4,
+   "votes": 28826,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 3.94
+   }
+  },
+  "output": {
+   "rating": 1.4,
+   "bits": "3ff6666666666666",
+   "votes": 28826
+  }
+ },
+ {
+  "input": {
+   "rating": null,
+   "votes": null,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 2,
+    "votes": 8836
+   }
+  },
+  "output": {
+   "rating": 4,
+   "bits": "4010000000000000",
+   "votes": 8836
+  }
+ },
+ {
+  "input": {
+   "rating": 0.45,
+   "votes": null,
+   "second": null
+  },
+  "output": {
+   "rating": 0.45,
+   "bits": "3fdccccccccccccd",
+   "votes": null
+  }
+ },
+ {
+  "input": {
+   "rating": 5.32,
+   "votes": 0,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 3.94,
+    "votes": 14164
+   }
+  },
+  "output": {
+   "rating": 7.9,
+   "bits": "401f99999999999a",
+   "votes": 14164
+  }
+ },
+ {
+  "input": {
+   "rating": 3.49,
+   "votes": null,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 4.7
+   }
+  },
+  "output": {
+   "rating": 3.49,
+   "bits": "400beb851eb851ec",
+   "votes": null
+  }
+ },
+ {
+  "input": {
+   "rating": 4.26,
+   "votes": null,
+   "second": {
+    "accords": [],
+    "perfumers": []
+   }
+  },
+  "output": {
+   "rating": 4.26,
+   "bits": "40110a3d70a3d70a",
+   "votes": null
+  }
+ },
+ {
+  "input": {
+   "rating": 8.38,
+   "votes": 32026,
+   "second": null
+  },
+  "output": {
+   "rating": 8.38,
+   "bits": "4020c28f5c28f5c3",
+   "votes": 32026
+  }
+ },
+ {
+  "input": {
+   "rating": 4.26,
+   "votes": 35206,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "votes": 24
+   }
+  },
+  "output": {
+   "rating": 4.26,
+   "bits": "40110a3d70a3d70a",
+   "votes": 35206
+  }
+ },
+ {
+  "input": {
+   "rating": null,
+   "votes": 27260,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 4.83,
+    "votes": 8823
+   }
+  },
+  "output": {
+   "rating": 9.7,
+   "bits": "4023666666666666",
+   "votes": 8823
+  }
+ },
+ {
+  "input": {
+   "rating": 9.92,
+   "votes": null,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 0.03
+   }
+  },
+  "output": {
+   "rating": 9.92,
+   "bits": "4023d70a3d70a3d7",
+   "votes": null
+  }
+ },
+ {
+  "input": {
+   "rating": 4.06,
+   "votes": 63683,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 0.77,
+    "votes": 4
+   }
+  },
+  "output": {
+   "rating": 4.1,
+   "bits": "4010666666666666",
+   "votes": 63687
+  }
+ },
+ {
+  "input": {
+   "rating": 7.52,
+   "votes": 0,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "votes": 42
+   }
+  },
+  "output": {
+   "rating": 7.52,
+   "bits": "401e147ae147ae14",
+   "votes": null
+  }
+ },
+ {
+  "input": {
+   "rating": null,
+   "votes": 18535,
+   "second": null
+  },
+  "output": {
+   "rating": null,
+   "bits": null,
+   "votes": null
+  }
+ },
+ {
+  "input": {
+   "rating": 7.69,
+   "votes": 0,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 3.84,
+    "votes": 4
+   }
+  },
+  "output": {
+   "rating": 7.7,
+   "bits": "401ecccccccccccd",
+   "votes": 4
+  }
+ },
+ {
+  "input": {
+   "rating": 0,
+   "votes": null,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 3.32
+   }
+  },
+  "output": {
+   "rating": null,
+   "bits": null,
+   "votes": null
+  }
+ },
+ {
+  "input": {
+   "rating": 4.58,
+   "votes": 15310,
+   "second": {
+    "accords": [],
+    "perfumers": []
+   }
+  },
+  "output": {
+   "rating": 4.58,
+   "bits": "401251eb851eb852",
+   "votes": 15310
+  }
+ },
+ {
+  "input": {
+   "rating": 3.7,
+   "votes": 0,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 0.73,
+    "votes": 14860
+   }
+  },
+  "output": {
+   "rating": 1.5,
+   "bits": "3ff8000000000000",
+   "votes": 14860
+  }
+ },
+ {
+  "input": {
+   "rating": 0,
+   "votes": 95908,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 2.31,
+    "votes": 1228
+   }
+  },
+  "output": {
+   "rating": 4.6,
+   "bits": "4012666666666666",
+   "votes": 1228
+  }
+ },
+ {
+  "input": {
+   "rating": 7.95,
+   "votes": 0,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "votes": 45
+   }
+  },
+  "output": {
+   "rating": 7.95,
+   "bits": "401fcccccccccccd",
+   "votes": null
+  }
+ },
+ {
+  "input": {
+   "rating": 8.47,
+   "votes": 3,
+   "second": {
+    "accords": [],
+    "perfumers": []
+   }
+  },
+  "output": {
+   "rating": 8.47,
+   "bits": "4020f0a3d70a3d71",
+   "votes": 3
+  }
+ },
+ {
+  "input": {
+   "rating": 0,
+   "votes": 34891,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 2.05,
+    "votes": 3
+   }
+  },
+  "output": {
+   "rating": 4.1,
+   "bits": "4010666666666666",
+   "votes": 3
+  }
+ },
+ {
+  "input": {
+   "rating": 8.78,
+   "votes": 87446,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 1.18,
+    "votes": 1
+   }
+  },
+  "output": {
+   "rating": 8.8,
+   "bits": "402199999999999a",
+   "votes": 87447
+  }
+ },
+ {
+  "input": {
+   "rating": 2.4,
+   "votes": 7,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 1.15,
+    "votes": 8784
+   }
+  },
+  "output": {
+   "rating": 2.3,
+   "bits": "4002666666666666",
+   "votes": 8791
+  }
+ },
+ {
+  "input": {
+   "rating": null,
+   "votes": 87815,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 0.39,
+    "votes": 11099
+   }
+  },
+  "output": {
+   "rating": 0.8,
+   "bits": "3fe999999999999a",
+   "votes": 11099
+  }
+ },
+ {
+  "input": {
+   "rating": 1.12,
+   "votes": 48388,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 3.86,
+    "votes": 18445
+   }
+  },
+  "output": {
+   "rating": 2.9,
+   "bits": "4007333333333333",
+   "votes": 66833
+  }
+ },
+ {
+  "input": {
+   "rating": 4.33,
+   "votes": 0,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 2.41
+   }
+  },
+  "output": {
+   "rating": 4.33,
+   "bits": "401151eb851eb852",
+   "votes": null
+  }
+ },
+ {
+  "input": {
+   "rating": null,
+   "votes": null,
+   "second": {
+    "accords": [],
+    "perfumers": []
+   }
+  },
+  "output": {
+   "rating": null,
+   "bits": null,
+   "votes": null
+  }
+ },
+ {
+  "input": {
+   "rating": 0,
+   "votes": 35611,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 4.45,
+    "votes": 3057
+   }
+  },
+  "output": {
+   "rating": 8.9,
+   "bits": "4021cccccccccccd",
+   "votes": 3057
+  }
+ },
+ {
+  "input": {
+   "rating": 4.07,
+   "votes": 8,
+   "second": {
+    "accords": [],
+    "perfumers": []
+   }
+  },
+  "output": {
+   "rating": 4.07,
+   "bits": "401047ae147ae148",
+   "votes": 8
+  }
+ },
+ {
+  "input": {
+   "rating": 9.11,
+   "votes": 92963,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 1.49,
+    "votes": 19123
+   }
+  },
+  "output": {
+   "rating": 8.1,
+   "bits": "4020333333333333",
+   "votes": 112086
+  }
+ },
+ {
+  "input": {
+   "rating": 9.59,
+   "votes": 0,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 4.57,
+    "votes": 14222
+   }
+  },
+  "output": {
+   "rating": 9.1,
+   "bits": "4022333333333333",
+   "votes": 14222
+  }
+ },
+ {
+  "input": {
+   "rating": 9.95,
+   "votes": null,
+   "second": {
+    "accords": [],
+    "perfumers": []
+   }
+  },
+  "output": {
+   "rating": 9.95,
+   "bits": "4023e66666666666",
+   "votes": null
+  }
+ },
+ {
+  "input": {
+   "rating": 0,
+   "votes": 13908,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "votes": 2
+   }
+  },
+  "output": {
+   "rating": null,
+   "bits": null,
+   "votes": null
+  }
+ },
+ {
+  "input": {
+   "rating": null,
+   "votes": 39273,
+   "second": {
+    "accords": [],
+    "perfumers": []
+   }
+  },
+  "output": {
+   "rating": null,
+   "bits": null,
+   "votes": null
+  }
+ },
+ {
+  "input": {
+   "rating": 8.53,
+   "votes": 36178,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 3.75
+   }
+  },
+  "output": {
+   "rating": 8.53,
+   "bits": "40210f5c28f5c28f",
+   "votes": 36178
+  }
+ },
+ {
+  "input": {
+   "rating": 0,
+   "votes": 52481,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 3.41,
+    "votes": 12249
+   }
+  },
+  "output": {
+   "rating": 6.8,
+   "bits": "401b333333333333",
+   "votes": 12249
+  }
+ },
+ {
+  "input": {
+   "rating": 4.83,
+   "votes": 12944,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 3.49,
+    "votes": 18986
+   }
+  },
+  "output": {
+   "rating": 6.1,
+   "bits": "4018666666666666",
+   "votes": 31930
+  }
+ },
+ {
+  "input": {
+   "rating": 0,
+   "votes": 76736,
+   "second": {
+    "accords": [],
+    "perfumers": []
+   }
+  },
+  "output": {
+   "rating": null,
+   "bits": null,
+   "votes": null
+  }
+ },
+ {
+  "input": {
+   "rating": 1.6,
+   "votes": 53005,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "votes": 69
+   }
+  },
+  "output": {
+   "rating": 1.6,
+   "bits": "3ff999999999999a",
+   "votes": 53005
+  }
+ },
+ {
+  "input": {
+   "rating": null,
+   "votes": 6,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "votes": 60
+   }
+  },
+  "output": {
+   "rating": null,
+   "bits": null,
+   "votes": null
+  }
+ },
+ {
+  "input": {
+   "rating": null,
+   "votes": 94893,
+   "second": {
+    "accords": [],
+    "perfumers": []
+   }
+  },
+  "output": {
+   "rating": null,
+   "bits": null,
+   "votes": null
+  }
+ },
+ {
+  "input": {
+   "rating": 1.92,
+   "votes": 1,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 4.15,
+    "votes": 4
+   }
+  },
+  "output": {
+   "rating": 7,
+   "bits": "401c000000000000",
+   "votes": 5
+  }
+ },
+ {
+  "input": {
+   "rating": 6.26,
+   "votes": 59352,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "votes": 92
+   }
+  },
+  "output": {
+   "rating": 6.26,
+   "bits": "40190a3d70a3d70a",
+   "votes": 59352
+  }
+ },
+ {
+  "input": {
+   "rating": 8.66,
+   "votes": 87767,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 0.75,
+    "votes": 3645
+   }
+  },
+  "output": {
+   "rating": 8.4,
+   "bits": "4020cccccccccccd",
+   "votes": 91412
+  }
+ },
+ {
+  "input": {
+   "rating": 1.44,
+   "votes": 0,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 1.88,
+    "votes": 8117
+   }
+  },
+  "output": {
+   "rating": 3.8,
+   "bits": "400e666666666666",
+   "votes": 8117
+  }
+ },
+ {
+  "input": {
+   "rating": 9.38,
+   "votes": null,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 0.63
+   }
+  },
+  "output": {
+   "rating": 9.38,
+   "bits": "4022c28f5c28f5c3",
+   "votes": null
+  }
+ },
+ {
+  "input": {
+   "rating": 9.9,
+   "votes": 0,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 2.97,
+    "votes": 7661
+   }
+  },
+  "output": {
+   "rating": 5.9,
+   "bits": "401799999999999a",
+   "votes": 7661
+  }
+ },
+ {
+  "input": {
+   "rating": 0.68,
+   "votes": null,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 0.2,
+    "votes": 15655
+   }
+  },
+  "output": {
+   "rating": 0.4,
+   "bits": "3fd999999999999a",
+   "votes": 15655
+  }
+ },
+ {
+  "input": {
+   "rating": null,
+   "votes": 61155,
+   "second": null
+  },
+  "output": {
+   "rating": null,
+   "bits": null,
+   "votes": null
+  }
+ },
+ {
+  "input": {
+   "rating": 6.01,
+   "votes": 55614,
+   "second": {
+    "accords": [],
+    "perfumers": []
+   }
+  },
+  "output": {
+   "rating": 6.01,
+   "bits": "40180a3d70a3d70a",
+   "votes": 55614
+  }
+ },
+ {
+  "input": {
+   "rating": 0,
+   "votes": 2433,
+   "second": {
+    "accords": [],
+    "perfumers": []
+   }
+  },
+  "output": {
+   "rating": null,
+   "bits": null,
+   "votes": null
+  }
+ },
+ {
+  "input": {
+   "rating": 5.33,
+   "votes": null,
+   "second": {
+    "accords": [],
+    "perfumers": []
+   }
+  },
+  "output": {
+   "rating": 5.33,
+   "bits": "401551eb851eb852",
+   "votes": null
+  }
+ },
+ {
+  "input": {
+   "rating": null,
+   "votes": 50446,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "votes": 0
+   }
+  },
+  "output": {
+   "rating": null,
+   "bits": null,
+   "votes": null
+  }
+ },
+ {
+  "input": {
+   "rating": 6.8,
+   "votes": 0,
+   "second": null
+  },
+  "output": {
+   "rating": 6.8,
+   "bits": "401b333333333333",
+   "votes": null
+  }
+ },
+ {
+  "input": {
+   "rating": 6.9,
+   "votes": 5,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 0.7
+   }
+  },
+  "output": {
+   "rating": 6.9,
+   "bits": "401b99999999999a",
+   "votes": 5
+  }
+ },
+ {
+  "input": {
+   "rating": 8.15,
+   "votes": 8,
+   "second": {
+    "accords": [],
+    "perfumers": []
+   }
+  },
+  "output": {
+   "rating": 8.15,
+   "bits": "40204ccccccccccd",
+   "votes": 8
+  }
+ },
+ {
+  "input": {
+   "rating": 3.02,
+   "votes": 3,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 0.19,
+    "votes": 8877
+   }
+  },
+  "output": {
+   "rating": 0.4,
+   "bits": "3fd999999999999a",
+   "votes": 8880
+  }
+ },
+ {
+  "input": {
+   "rating": 5.09,
+   "votes": 0,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 4.56,
+    "votes": 3641
+   }
+  },
+  "output": {
+   "rating": 9.1,
+   "bits": "4022333333333333",
+   "votes": 3641
+  }
+ },
+ {
+  "input": {
+   "rating": 2.19,
+   "votes": 98630,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "votes": 71
+   }
+  },
+  "output": {
+   "rating": 2.19,
+   "bits": "4001851eb851eb85",
+   "votes": 98630
+  }
+ },
+ {
+  "input": {
+   "rating": 7.9,
+   "votes": null,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 0.23,
+    "votes": 8556
+   }
+  },
+  "output": {
+   "rating": 0.5,
+   "bits": "3fe0000000000000",
+   "votes": 8556
+  }
+ },
+ {
+  "input": {
+   "rating": 5.49,
+   "votes": 0,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 2.47,
+    "votes": 4
+   }
+  },
+  "output": {
+   "rating": 5.1,
+   "bits": "4014666666666666",
+   "votes": 4
+  }
+ },
+ {
+  "input": {
+   "rating": 8.81,
+   "votes": 4,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 3.32,
+    "votes": 750
+   }
+  },
+  "output": {
+   "rating": 6.7,
+   "bits": "401acccccccccccd",
+   "votes": 754
+  }
+ },
+ {
+  "input": {
+   "rating": null,
+   "votes": 47316,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 1.75,
+    "votes": 5133
+   }
+  },
+  "output": {
+   "rating": 3.5,
+   "bits": "400c000000000000",
+   "votes": 5133
+  }
+ },
+ {
+  "input": {
+   "rating": 2.19,
+   "votes": 25487,
+   "second": {
+    "accords": [],
+    "perfumers": []
+   }
+  },
+  "output": {
+   "rating": 2.19,
+   "bits": "4001851eb851eb85",
+   "votes": 25487
+  }
+ },
+ {
+  "input": {
+   "rating": 9.26,
+   "votes": 13906,
+   "second": {
+    "accords": [],
+    "perfumers": []
+   }
+  },
+  "output": {
+   "rating": 9.26,
+   "bits": "4022851eb851eb85",
+   "votes": 13906
+  }
+ },
+ {
+  "input": {
+   "rating": 2.55,
+   "votes": 27912,
+   "second": {
+    "accords": [],
+    "perfumers": []
+   }
+  },
+  "output": {
+   "rating": 2.55,
+   "bits": "4004666666666666",
+   "votes": 27912
+  }
+ },
+ {
+  "input": {
+   "rating": 4.76,
+   "votes": 0,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "votes": 68
+   }
+  },
+  "output": {
+   "rating": 4.76,
+   "bits": "40130a3d70a3d70a",
+   "votes": null
+  }
+ },
+ {
+  "input": {
+   "rating": null,
+   "votes": 55993,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 3.05
+   }
+  },
+  "output": {
+   "rating": null,
+   "bits": null,
+   "votes": 55993
+  }
+ },
+ {
+  "input": {
+   "rating": 9.6,
+   "votes": 3,
+   "second": {
+    "accords": [],
+    "perfumers": []
+   }
+  },
+  "output": {
+   "rating": 9.6,
+   "bits": "4023333333333333",
+   "votes": 3
+  }
+ },
+ {
+  "input": {
+   "rating": 6.97,
+   "votes": 28106,
+   "second": null
+  },
+  "output": {
+   "rating": 6.97,
+   "bits": "401be147ae147ae1",
+   "votes": 28106
+  }
+ },
+ {
+  "input": {
+   "rating": 1.49,
+   "votes": 0,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 1.66,
+    "votes": 4
+   }
+  },
+  "output": {
+   "rating": 3,
+   "bits": "4008000000000000",
+   "votes": 4
+  }
+ },
+ {
+  "input": {
+   "rating": 9.55,
+   "votes": null,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 4.8,
+    "votes": 13291
+   }
+  },
+  "output": {
+   "rating": 9.6,
+   "bits": "4023333333333333",
+   "votes": 13291
+  }
+ },
+ {
+  "input": {
+   "rating": 4.65,
+   "votes": 3,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 4.95,
+    "votes": 1
+   }
+  },
+  "output": {
+   "rating": 6,
+   "bits": "4018000000000000",
+   "votes": 4
+  }
+ },
+ {
+  "input": {
+   "rating": 2.13,
+   "votes": null,
+   "second": {
+    "accords": [],
+    "perfumers": []
+   }
+  },
+  "output": {
+   "rating": 2.13,
+   "bits": "40010a3d70a3d70a",
+   "votes": null
+  }
+ },
+ {
+  "input": {
+   "rating": null,
+   "votes": 6,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 2.68,
+    "votes": 16065
+   }
+  },
+  "output": {
+   "rating": 5.4,
+   "bits": "401599999999999a",
+   "votes": 16065
+  }
+ },
+ {
+  "input": {
+   "rating": 0,
+   "votes": 78124,
+   "second": {
+    "accords": [],
+    "perfumers": []
+   }
+  },
+  "output": {
+   "rating": null,
+   "bits": null,
+   "votes": null
+  }
+ },
+ {
+  "input": {
+   "rating": 5.55,
+   "votes": null,
+   "second": {
+    "accords": [],
+    "perfumers": []
+   }
+  },
+  "output": {
+   "rating": 5.55,
+   "bits": "4016333333333333",
+   "votes": null
+  }
+ },
+ {
+  "input": {
+   "rating": 0.5,
+   "votes": 0,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 3.92,
+    "votes": 0
+   }
+  },
+  "output": {
+   "rating": 0.5,
+   "bits": "3fe0000000000000",
+   "votes": null
+  }
+ },
+ {
+  "input": {
+   "rating": null,
+   "votes": 77559,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 4.44,
+    "votes": 2
+   }
+  },
+  "output": {
+   "rating": 8.9,
+   "bits": "4021cccccccccccd",
+   "votes": 2
+  }
+ },
+ {
+  "input": {
+   "rating": 7.32,
+   "votes": null,
+   "second": {
+    "accords": [],
+    "perfumers": []
+   }
+  },
+  "output": {
+   "rating": 7.32,
+   "bits": "401d47ae147ae148",
+   "votes": null
+  }
+ },
+ {
+  "input": {
+   "rating": 0,
+   "votes": 0,
+   "second": {
+    "accords": [],
+    "perfumers": []
+   }
+  },
+  "output": {
+   "rating": null,
+   "bits": null,
+   "votes": null
+  }
+ },
+ {
+  "input": {
+   "rating": 8.44,
+   "votes": 46330,
+   "second": null
+  },
+  "output": {
+   "rating": 8.44,
+   "bits": "4020e147ae147ae1",
+   "votes": 46330
+  }
+ },
+ {
+  "input": {
+   "rating": 5.23,
+   "votes": 0,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 4.8,
+    "votes": 12335
+   }
+  },
+  "output": {
+   "rating": 9.6,
+   "bits": "4023333333333333",
+   "votes": 12335
+  }
+ },
+ {
+  "input": {
+   "rating": 3.94,
+   "votes": 0,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 0.51,
+    "votes": 3
+   }
+  },
+  "output": {
+   "rating": 1.8,
+   "bits": "3ffccccccccccccd",
+   "votes": 3
+  }
+ },
+ {
+  "input": {
+   "rating": 0.79,
+   "votes": 8,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 2.46
+   }
+  },
+  "output": {
+   "rating": 0.79,
+   "bits": "3fe947ae147ae148",
+   "votes": 8
+  }
+ },
+ {
+  "input": {
+   "rating": 0,
+   "votes": 95120,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 1.15,
+    "votes": 15040
+   }
+  },
+  "output": {
+   "rating": 2.3,
+   "bits": "4002666666666666",
+   "votes": 15040
+  }
+ },
+ {
+  "input": {
+   "rating": 0,
+   "votes": 8,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 3.45,
+    "votes": 10659
+   }
+  },
+  "output": {
+   "rating": 6.9,
+   "bits": "401b99999999999a",
+   "votes": 10659
+  }
+ },
+ {
+  "input": {
+   "rating": 8.56,
+   "votes": 9330,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "votes": 15
+   }
+  },
+  "output": {
+   "rating": 8.56,
+   "bits": "40211eb851eb851f",
+   "votes": 9330
+  }
+ },
+ {
+  "input": {
+   "rating": null,
+   "votes": null,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 0.59,
+    "votes": 15412
+   }
+  },
+  "output": {
+   "rating": 1.2,
+   "bits": "3ff3333333333333",
+   "votes": 15412
+  }
+ },
+ {
+  "input": {
+   "rating": 4.32,
+   "votes": 15640,
+   "second": null
+  },
+  "output": {
+   "rating": 4.32,
+   "bits": "401147ae147ae148",
+   "votes": 15640
+  }
+ },
+ {
+  "input": {
+   "rating": 0,
+   "votes": 0,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "votes": 67
+   }
+  },
+  "output": {
+   "rating": null,
+   "bits": null,
+   "votes": null
+  }
+ },
+ {
+  "input": {
+   "rating": 4.9,
+   "votes": 0,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 1.15
+   }
+  },
+  "output": {
+   "rating": 4.9,
+   "bits": "401399999999999a",
+   "votes": null
+  }
+ },
+ {
+  "input": {
+   "rating": 8.02,
+   "votes": 0,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 3.89
+   }
+  },
+  "output": {
+   "rating": 8.02,
+   "bits": "40200a3d70a3d70a",
+   "votes": null
+  }
+ },
+ {
+  "input": {
+   "rating": 8.67,
+   "votes": 0,
+   "second": {
+    "accords": [],
+    "perfumers": []
+   }
+  },
+  "output": {
+   "rating": 8.67,
+   "bits": "4021570a3d70a3d7",
+   "votes": null
+  }
+ },
+ {
+  "input": {
+   "rating": 6.26,
+   "votes": 0,
+   "second": null
+  },
+  "output": {
+   "rating": 6.26,
+   "bits": "40190a3d70a3d70a",
+   "votes": null
+  }
+ },
+ {
+  "input": {
+   "rating": 0,
+   "votes": 17446,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 3.82
+   }
+  },
+  "output": {
+   "rating": null,
+   "bits": null,
+   "votes": 17446
+  }
+ },
+ {
+  "input": {
+   "rating": 0,
+   "votes": null,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 0.61,
+    "votes": 11613
+   }
+  },
+  "output": {
+   "rating": 1.2,
+   "bits": "3ff3333333333333",
+   "votes": 11613
+  }
+ },
+ {
+  "input": {
+   "rating": 0,
+   "votes": 6,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "votes": 58
+   }
+  },
+  "output": {
+   "rating": null,
+   "bits": null,
+   "votes": null
+  }
+ },
+ {
+  "input": {
+   "rating": 9.47,
+   "votes": null,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "votes": 51
+   }
+  },
+  "output": {
+   "rating": 9.47,
+   "bits": "4022f0a3d70a3d71",
+   "votes": null
+  }
+ },
+ {
+  "input": {
+   "rating": 0,
+   "votes": null,
+   "second": {
+    "accords": [],
+    "perfumers": []
+   }
+  },
+  "output": {
+   "rating": null,
+   "bits": null,
+   "votes": null
+  }
+ },
+ {
+  "input": {
+   "rating": 2.11,
+   "votes": 635,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 0.3
+   }
+  },
+  "output": {
+   "rating": 2.11,
+   "bits": "4000e147ae147ae1",
+   "votes": 635
+  }
+ },
+ {
+  "input": {
+   "rating": 3.12,
+   "votes": 30511,
+   "second": {
+    "accords": [],
+    "perfumers": []
+   }
+  },
+  "output": {
+   "rating": 3.12,
+   "bits": "4008f5c28f5c28f6",
+   "votes": 30511
+  }
+ },
+ {
+  "input": {
+   "rating": 5.75,
+   "votes": 0,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 3.64,
+    "votes": 2
+   }
+  },
+  "output": {
+   "rating": 6.8,
+   "bits": "401b333333333333",
+   "votes": 2
+  }
+ },
+ {
+  "input": {
+   "rating": 9.97,
+   "votes": 4,
+   "second": {
+    "accords": [],
+    "perfumers": []
+   }
+  },
+  "output": {
+   "rating": 9.97,
+   "bits": "4023f0a3d70a3d71",
+   "votes": 4
+  }
+ },
+ {
+  "input": {
+   "rating": 1.92,
+   "votes": 53719,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 3.08,
+    "votes": 13724
+   }
+  },
+  "output": {
+   "rating": 2.8,
+   "bits": "4006666666666666",
+   "votes": 67443
+  }
+ },
+ {
+  "input": {
+   "rating": 9.52,
+   "votes": 1,
+   "second": null
+  },
+  "output": {
+   "rating": 9.52,
+   "bits": "40230a3d70a3d70a",
+   "votes": 1
+  }
+ },
+ {
+  "input": {
+   "rating": null,
+   "votes": 23664,
+   "second": null
+  },
+  "output": {
+   "rating": null,
+   "bits": null,
+   "votes": null
+  }
+ },
+ {
+  "input": {
+   "rating": 6.36,
+   "votes": 5,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 1.2,
+    "votes": 5337
+   }
+  },
+  "output": {
+   "rating": 2.4,
+   "bits": "4003333333333333",
+   "votes": 5342
+  }
+ },
+ {
+  "input": {
+   "rating": 4.46,
+   "votes": 0,
+   "second": null
+  },
+  "output": {
+   "rating": 4.46,
+   "bits": "4011d70a3d70a3d7",
+   "votes": null
+  }
+ },
+ {
+  "input": {
+   "rating": 1.33,
+   "votes": 4,
+   "second": {
+    "accords": [],
+    "perfumers": []
+   }
+  },
+  "output": {
+   "rating": 1.33,
+   "bits": "3ff547ae147ae148",
+   "votes": 4
+  }
+ },
+ {
+  "input": {
+   "rating": 0.8,
+   "votes": 1,
+   "second": {
+    "accords": [],
+    "perfumers": []
+   }
+  },
+  "output": {
+   "rating": 0.8,
+   "bits": "3fe999999999999a",
+   "votes": 1
+  }
+ },
+ {
+  "input": {
+   "rating": 9.53,
+   "votes": null,
+   "second": null
+  },
+  "output": {
+   "rating": 9.53,
+   "bits": "40230f5c28f5c28f",
+   "votes": null
+  }
+ },
+ {
+  "input": {
+   "rating": 8.56,
+   "votes": 56251,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "votes": 58
+   }
+  },
+  "output": {
+   "rating": 8.56,
+   "bits": "40211eb851eb851f",
+   "votes": 56251
+  }
+ },
+ {
+  "input": {
+   "rating": null,
+   "votes": 0,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 4.81,
+    "votes": 3
+   }
+  },
+  "output": {
+   "rating": 9.6,
+   "bits": "4023333333333333",
+   "votes": 3
+  }
+ },
+ {
+  "input": {
+   "rating": 7.77,
+   "votes": 4,
+   "second": {
+    "accords": [],
+    "perfumers": []
+   }
+  },
+  "output": {
+   "rating": 7.77,
+   "bits": "401f147ae147ae14",
+   "votes": 4
+  }
+ },
+ {
+  "input": {
+   "rating": 7,
+   "votes": 9,
+   "second": null
+  },
+  "output": {
+   "rating": 7,
+   "bits": "401c000000000000",
+   "votes": 9
+  }
+ },
+ {
+  "input": {
+   "rating": 1.94,
+   "votes": 26669,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 0.53,
+    "votes": 2
+   }
+  },
+  "output": {
+   "rating": 1.9,
+   "bits": "3ffe666666666666",
+   "votes": 26671
+  }
+ },
+ {
+  "input": {
+   "rating": 3.38,
+   "votes": 4,
+   "second": {
+    "accords": [],
+    "perfumers": []
+   }
+  },
+  "output": {
+   "rating": 3.38,
+   "bits": "400b0a3d70a3d70a",
+   "votes": 4
+  }
+ },
+ {
+  "input": {
+   "rating": 5.55,
+   "votes": 31078,
+   "second": {
+    "accords": [],
+    "perfumers": []
+   }
+  },
+  "output": {
+   "rating": 5.55,
+   "bits": "4016333333333333",
+   "votes": 31078
+  }
+ },
+ {
+  "input": {
+   "rating": 9.79,
+   "votes": 45151,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 0.58
+   }
+  },
+  "output": {
+   "rating": 9.79,
+   "bits": "4023947ae147ae14",
+   "votes": 45151
+  }
+ },
+ {
+  "input": {
+   "rating": 8.09,
+   "votes": 0,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 0.49,
+    "votes": 4
+   }
+  },
+  "output": {
+   "rating": 2.4,
+   "bits": "4003333333333333",
+   "votes": 4
+  }
+ },
+ {
+  "input": {
+   "rating": 1.05,
+   "votes": 63753,
+   "second": null
+  },
+  "output": {
+   "rating": 1.05,
+   "bits": "3ff0cccccccccccd",
+   "votes": 63753
+  }
+ },
+ {
+  "input": {
+   "rating": 2.3,
+   "votes": 13266,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 4.35,
+    "votes": 6916
+   }
+  },
+  "output": {
+   "rating": 4.5,
+   "bits": "4012000000000000",
+   "votes": 20182
+  }
+ },
+ {
+  "input": {
+   "rating": 6.4,
+   "votes": 5666,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 3.6,
+    "votes": 10793
+   }
+  },
+  "output": {
+   "rating": 6.9,
+   "bits": "401b99999999999a",
+   "votes": 16459
+  }
+ },
+ {
+  "input": {
+   "rating": null,
+   "votes": 43294,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "votes": 85
+   }
+  },
+  "output": {
+   "rating": null,
+   "bits": null,
+   "votes": null
+  }
+ },
+ {
+  "input": {
+   "rating": 0,
+   "votes": 1,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 4.1
+   }
+  },
+  "output": {
+   "rating": null,
+   "bits": null,
+   "votes": 1
+  }
+ },
+ {
+  "input": {
+   "rating": 6.24,
+   "votes": 43339,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 3.51
+   }
+  },
+  "output": {
+   "rating": 6.24,
+   "bits": "4018f5c28f5c28f6",
+   "votes": 43339
+  }
+ },
+ {
+  "input": {
+   "rating": 1.21,
+   "votes": 55299,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 2.75,
+    "votes": 4
+   }
+  },
+  "output": {
+   "rating": 1.2,
+   "bits": "3ff3333333333333",
+   "votes": 55303
+  }
+ },
+ {
+  "input": {
+   "rating": 1.19,
+   "votes": 27398,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 4.79,
+    "votes": 9028
+   }
+  },
+  "output": {
+   "rating": 3.3,
+   "bits": "400a666666666666",
+   "votes": 36426
+  }
+ },
+ {
+  "input": {
+   "rating": 8.12,
+   "votes": 3,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 3.1,
+    "votes": 2245
+   }
+  },
+  "output": {
+   "rating": 6.2,
+   "bits": "4018cccccccccccd",
+   "votes": 2248
+  }
+ },
+ {
+  "input": {
+   "rating": 0.63,
+   "votes": 35606,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "votes": 58
+   }
+  },
+  "output": {
+   "rating": 0.63,
+   "bits": "3fe428f5c28f5c29",
+   "votes": 35606
+  }
+ },
+ {
+  "input": {
+   "rating": 0,
+   "votes": 6,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 4.82,
+    "votes": 1
+   }
+  },
+  "output": {
+   "rating": 9.6,
+   "bits": "4023333333333333",
+   "votes": 1
+  }
+ },
+ {
+  "input": {
+   "rating": 5.94,
+   "votes": 0,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "votes": 57
+   }
+  },
+  "output": {
+   "rating": 5.94,
+   "bits": "4017c28f5c28f5c3",
+   "votes": null
+  }
+ },
+ {
+  "input": {
+   "rating": 7.01,
+   "votes": 0,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 4.18,
+    "votes": 4
+   }
+  },
+  "output": {
+   "rating": 8.1,
+   "bits": "4020333333333333",
+   "votes": 4
+  }
+ },
+ {
+  "input": {
+   "rating": 0.72,
+   "votes": null,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "votes": 28
+   }
+  },
+  "output": {
+   "rating": 0.72,
+   "bits": "3fe70a3d70a3d70a",
+   "votes": null
+  }
+ },
+ {
+  "input": {
+   "rating": null,
+   "votes": null,
+   "second": null
+  },
+  "output": {
+   "rating": null,
+   "bits": null,
+   "votes": null
+  }
+ },
+ {
+  "input": {
+   "rating": 9.52,
+   "votes": 0,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "votes": 53
+   }
+  },
+  "output": {
+   "rating": 9.52,
+   "bits": "40230a3d70a3d70a",
+   "votes": null
+  }
+ },
+ {
+  "input": {
+   "rating": 0.31,
+   "votes": null,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 2.67,
+    "votes": 7827
+   }
+  },
+  "output": {
+   "rating": 5.3,
+   "bits": "4015333333333333",
+   "votes": 7827
+  }
+ },
+ {
+  "input": {
+   "rating": null,
+   "votes": 8,
+   "second": null
+  },
+  "output": {
+   "rating": null,
+   "bits": null,
+   "votes": null
+  }
+ },
+ {
+  "input": {
+   "rating": 8.45,
+   "votes": null,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "votes": 38
+   }
+  },
+  "output": {
+   "rating": 8.45,
+   "bits": "4020e66666666666",
+   "votes": null
+  }
+ },
+ {
+  "input": {
+   "rating": 1.68,
+   "votes": 0,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 2.73,
+    "votes": 12357
+   }
+  },
+  "output": {
+   "rating": 5.5,
+   "bits": "4016000000000000",
+   "votes": 12357
+  }
+ },
+ {
+  "input": {
+   "rating": 0,
+   "votes": null,
+   "second": {
+    "accords": [],
+    "perfumers": []
+   }
+  },
+  "output": {
+   "rating": null,
+   "bits": null,
+   "votes": null
+  }
+ },
+ {
+  "input": {
+   "rating": 6.7,
+   "votes": 6744,
+   "second": {
+    "accords": [],
+    "perfumers": []
+   }
+  },
+  "output": {
+   "rating": 6.7,
+   "bits": "401acccccccccccd",
+   "votes": 6744
+  }
+ },
+ {
+  "input": {
+   "rating": 4.21,
+   "votes": 7,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "votes": 94
+   }
+  },
+  "output": {
+   "rating": 4.21,
+   "bits": "4010d70a3d70a3d7",
+   "votes": 7
+  }
+ },
+ {
+  "input": {
+   "rating": 0,
+   "votes": 0,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 1.24,
+    "votes": 19385
+   }
+  },
+  "output": {
+   "rating": 2.5,
+   "bits": "4004000000000000",
+   "votes": 19385
+  }
+ },
+ {
+  "input": {
+   "rating": 0,
+   "votes": 65445,
+   "second": null
+  },
+  "output": {
+   "rating": null,
+   "bits": null,
+   "votes": null
+  }
+ },
+ {
+  "input": {
+   "rating": 2.27,
+   "votes": 86964,
+   "second": null
+  },
+  "output": {
+   "rating": 2.27,
+   "bits": "400228f5c28f5c29",
+   "votes": 86964
+  }
+ },
+ {
+  "input": {
+   "rating": 9.55,
+   "votes": 9,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 0.2,
+    "votes": 1
+   }
+  },
+  "output": {
+   "rating": 8.6,
+   "bits": "4021333333333333",
+   "votes": 10
+  }
+ },
+ {
+  "input": {
+   "rating": 4.68,
+   "votes": 35415,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 3.45,
+    "votes": 3445
+   }
+  },
+  "output": {
+   "rating": 4.9,
+   "bits": "401399999999999a",
+   "votes": 38860
+  }
+ },
+ {
+  "input": {
+   "rating": 3.68,
+   "votes": null,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 2.78,
+    "votes": 17413
+   }
+  },
+  "output": {
+   "rating": 5.6,
+   "bits": "4016666666666666",
+   "votes": 17413
+  }
+ },
+ {
+  "input": {
+   "rating": 9.21,
+   "votes": 0,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 3.1,
+    "votes": 13872
+   }
+  },
+  "output": {
+   "rating": 6.2,
+   "bits": "4018cccccccccccd",
+   "votes": 13872
+  }
+ },
+ {
+  "input": {
+   "rating": 0.18,
+   "votes": null,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 2.45,
+    "votes": 0
+   }
+  },
+  "output": {
+   "rating": 0.18,
+   "bits": "3fc70a3d70a3d70a",
+   "votes": null
+  }
+ },
+ {
+  "input": {
+   "rating": 8.9,
+   "votes": 39091,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 1.43,
+    "votes": 4
+   }
+  },
+  "output": {
+   "rating": 8.9,
+   "bits": "4021cccccccccccd",
+   "votes": 39095
+  }
+ },
+ {
+  "input": {
+   "rating": 2.37,
+   "votes": 91876,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "votes": 3
+   }
+  },
+  "output": {
+   "rating": 2.37,
+   "bits": "4002f5c28f5c28f6",
+   "votes": 91876
+  }
+ },
+ {
+  "input": {
+   "rating": 0,
+   "votes": 6,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 3.76,
+    "votes": 7034
+   }
+  },
+  "output": {
+   "rating": 7.5,
+   "bits": "401e000000000000",
+   "votes": 7034
+  }
+ },
+ {
+  "input": {
+   "rating": 3.13,
+   "votes": 2,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "votes": 85
+   }
+  },
+  "output": {
+   "rating": 3.13,
+   "bits": "40090a3d70a3d70a",
+   "votes": 2
+  }
+ },
+ {
+  "input": {
+   "rating": 8.68,
+   "votes": 2,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "votes": 32
+   }
+  },
+  "output": {
+   "rating": 8.68,
+   "bits": "40215c28f5c28f5c",
+   "votes": 2
+  }
+ },
+ {
+  "input": {
+   "rating": 3.95,
+   "votes": 86746,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 4.46,
+    "votes": 97
+   }
+  },
+  "output": {
+   "rating": 4,
+   "bits": "4010000000000000",
+   "votes": 86843
+  }
+ },
+ {
+  "input": {
+   "rating": 8.25,
+   "votes": 38646,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 3.43,
+    "votes": 4
+   }
+  },
+  "output": {
+   "rating": 8.2,
+   "bits": "4020666666666666",
+   "votes": 38650
+  }
+ },
+ {
+  "input": {
+   "rating": 2.48,
+   "votes": null,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 4.84,
+    "votes": 575
+   }
+  },
+  "output": {
+   "rating": 9.7,
+   "bits": "4023666666666666",
+   "votes": 575
+  }
+ },
+ {
+  "input": {
+   "rating": null,
+   "votes": 3927,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "votes": 66
+   }
+  },
+  "output": {
+   "rating": null,
+   "bits": null,
+   "votes": null
+  }
+ },
+ {
+  "input": {
+   "rating": 7.44,
+   "votes": null,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 4.32,
+    "votes": 16150
+   }
+  },
+  "output": {
+   "rating": 8.6,
+   "bits": "4021333333333333",
+   "votes": 16150
+  }
+ },
+ {
+  "input": {
+   "rating": null,
+   "votes": 0,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "votes": 59
+   }
+  },
+  "output": {
+   "rating": null,
+   "bits": null,
+   "votes": null
+  }
+ },
+ {
+  "input": {
+   "rating": 5.48,
+   "votes": 64908,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 3.44
+   }
+  },
+  "output": {
+   "rating": 5.48,
+   "bits": "4015eb851eb851ec",
+   "votes": 64908
+  }
+ },
+ {
+  "input": {
+   "rating": 6.09,
+   "votes": 0,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 1
+   }
+  },
+  "output": {
+   "rating": 6.09,
+   "bits": "40185c28f5c28f5c",
+   "votes": null
+  }
+ },
+ {
+  "input": {
+   "rating": 6.76,
+   "votes": null,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 2.76
+   }
+  },
+  "output": {
+   "rating": 6.76,
+   "bits": "401b0a3d70a3d70a",
+   "votes": null
+  }
+ },
+ {
+  "input": {
+   "rating": 0,
+   "votes": 96374,
+   "second": null
+  },
+  "output": {
+   "rating": null,
+   "bits": null,
+   "votes": null
+  }
+ },
+ {
+  "input": {
+   "rating": 0,
+   "votes": null,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 4.62,
+    "votes": 4
+   }
+  },
+  "output": {
+   "rating": 9.2,
+   "bits": "4022666666666666",
+   "votes": 4
+  }
+ },
+ {
+  "input": {
+   "rating": 0,
+   "votes": 38540,
+   "second": null
+  },
+  "output": {
+   "rating": null,
+   "bits": null,
+   "votes": null
+  }
+ },
+ {
+  "input": {
+   "rating": 2.16,
+   "votes": null,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 1.1,
+    "votes": 15010
+   }
+  },
+  "output": {
+   "rating": 2.2,
+   "bits": "400199999999999a",
+   "votes": 15010
+  }
+ },
+ {
+  "input": {
+   "rating": 1.91,
+   "votes": 59637,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 2.53,
+    "votes": 13176
+   }
+  },
+  "output": {
+   "rating": 2.5,
+   "bits": "4004000000000000",
+   "votes": 72813
+  }
+ },
+ {
+  "input": {
+   "rating": 4.11,
+   "votes": 29125,
+   "second": null
+  },
+  "output": {
+   "rating": 4.11,
+   "bits": "401070a3d70a3d71",
+   "votes": 29125
+  }
+ },
+ {
+  "input": {
+   "rating": null,
+   "votes": 64633,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 3.61,
+    "votes": 3
+   }
+  },
+  "output": {
+   "rating": 7.2,
+   "bits": "401ccccccccccccd",
+   "votes": 3
+  }
+ },
+ {
+  "input": {
+   "rating": 2.29,
+   "votes": 2,
+   "second": {
+    "accords": [],
+    "perfumers": []
+   }
+  },
+  "output": {
+   "rating": 2.29,
+   "bits": "400251eb851eb852",
+   "votes": 2
+  }
+ },
+ {
+  "input": {
+   "rating": 6.24,
+   "votes": 4,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 3.01
+   }
+  },
+  "output": {
+   "rating": 6.24,
+   "bits": "4018f5c28f5c28f6",
+   "votes": 4
+  }
+ },
+ {
+  "input": {
+   "rating": null,
+   "votes": 25626,
+   "second": null
+  },
+  "output": {
+   "rating": null,
+   "bits": null,
+   "votes": null
+  }
+ },
+ {
+  "input": {
+   "rating": 5.2,
+   "votes": 0,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 3.95,
+    "votes": 4626
+   }
+  },
+  "output": {
+   "rating": 7.9,
+   "bits": "401f99999999999a",
+   "votes": 4626
+  }
+ },
+ {
+  "input": {
+   "rating": 2.56,
+   "votes": 4,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 3.71,
+    "votes": 1168
+   }
+  },
+  "output": {
+   "rating": 7.4,
+   "bits": "401d99999999999a",
+   "votes": 1172
+  }
+ },
+ {
+  "input": {
+   "rating": 1.97,
+   "votes": null,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 2.58,
+    "votes": 765
+   }
+  },
+  "output": {
+   "rating": 5.2,
+   "bits": "4014cccccccccccd",
+   "votes": 765
+  }
+ },
+ {
+  "input": {
+   "rating": 0,
+   "votes": null,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 1.78,
+    "votes": 0
+   }
+  },
+  "output": {
+   "rating": null,
+   "bits": null,
+   "votes": null
+  }
+ },
+ {
+  "input": {
+   "rating": 0,
+   "votes": 3,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 1.37,
+    "votes": 9478
+   }
+  },
+  "output": {
+   "rating": 2.7,
+   "bits": "400599999999999a",
+   "votes": 9478
+  }
+ },
+ {
+  "input": {
+   "rating": 0,
+   "votes": 0,
+   "second": {
+    "accords": [],
+    "perfumers": []
+   }
+  },
+  "output": {
+   "rating": null,
+   "bits": null,
+   "votes": null
+  }
+ },
+ {
+  "input": {
+   "rating": 9.57,
+   "votes": 0,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 3.12
+   }
+  },
+  "output": {
+   "rating": 9.57,
+   "bits": "402323d70a3d70a4",
+   "votes": null
+  }
+ },
+ {
+  "input": {
+   "rating": 6.26,
+   "votes": 0,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 4.44,
+    "votes": 16481
+   }
+  },
+  "output": {
+   "rating": 8.9,
+   "bits": "4021cccccccccccd",
+   "votes": 16481
+  }
+ },
+ {
+  "input": {
+   "rating": 6.38,
+   "votes": null,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 2.47,
+    "votes": 7808
+   }
+  },
+  "output": {
+   "rating": 4.9,
+   "bits": "401399999999999a",
+   "votes": 7808
+  }
+ },
+ {
+  "input": {
+   "rating": null,
+   "votes": 58061,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 1.31,
+    "votes": 4
+   }
+  },
+  "output": {
+   "rating": 2.6,
+   "bits": "4004cccccccccccd",
+   "votes": 4
+  }
+ },
+ {
+  "input": {
+   "rating": 5.09,
+   "votes": 0,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 2.93,
+    "votes": 6257
+   }
+  },
+  "output": {
+   "rating": 5.9,
+   "bits": "401799999999999a",
+   "votes": 6257
+  }
+ },
+ {
+  "input": {
+   "rating": 3.06,
+   "votes": 0,
+   "second": {
+    "accords": [],
+    "perfumers": []
+   }
+  },
+  "output": {
+   "rating": 3.06,
+   "bits": "40087ae147ae147b",
+   "votes": null
+  }
+ },
+ {
+  "input": {
+   "rating": null,
+   "votes": 70256,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 3.41,
+    "votes": 18064
+   }
+  },
+  "output": {
+   "rating": 6.8,
+   "bits": "401b333333333333",
+   "votes": 18064
+  }
+ },
+ {
+  "input": {
+   "rating": null,
+   "votes": 0,
+   "second": {
+    "accords": [],
+    "perfumers": []
+   }
+  },
+  "output": {
+   "rating": null,
+   "bits": null,
+   "votes": null
+  }
+ },
+ {
+  "input": {
+   "rating": 0,
+   "votes": 12239,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 0.6
+   }
+  },
+  "output": {
+   "rating": null,
+   "bits": null,
+   "votes": 12239
+  }
+ },
+ {
+  "input": {
+   "rating": 1.47,
+   "votes": 0,
+   "second": null
+  },
+  "output": {
+   "rating": 1.47,
+   "bits": "3ff7851eb851eb85",
+   "votes": null
+  }
+ },
+ {
+  "input": {
+   "rating": 8.88,
+   "votes": 28940,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 3.65,
+    "votes": 17119
+   }
+  },
+  "output": {
+   "rating": 8.3,
+   "bits": "402099999999999a",
+   "votes": 46059
+  }
+ },
+ {
+  "input": {
+   "rating": 1.72,
+   "votes": 80393,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 1.82,
+    "votes": 19747
+   }
+  },
+  "output": {
+   "rating": 2.1,
+   "bits": "4000cccccccccccd",
+   "votes": 100140
+  }
+ },
+ {
+  "input": {
+   "rating": 8.55,
+   "votes": 45705,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 3.17,
+    "votes": 3
+   }
+  },
+  "output": {
+   "rating": 8.5,
+   "bits": "4021000000000000",
+   "votes": 45708
+  }
+ },
+ {
+  "input": {
+   "rating": 0,
+   "votes": 5,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "votes": 73
+   }
+  },
+  "output": {
+   "rating": null,
+   "bits": null,
+   "votes": null
+  }
+ },
+ {
+  "input": {
+   "rating": 0,
+   "votes": 77916,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 3.41,
+    "votes": 2
+   }
+  },
+  "output": {
+   "rating": 6.8,
+   "bits": "401b333333333333",
+   "votes": 2
+  }
+ },
+ {
+  "input": {
+   "rating": 1.98,
+   "votes": 9,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "votes": 3
+   }
+  },
+  "output": {
+   "rating": 1.98,
+   "bits": "3fffae147ae147ae",
+   "votes": 9
+  }
+ },
+ {
+  "input": {
+   "rating": 2.01,
+   "votes": 7,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "votes": 53
+   }
+  },
+  "output": {
+   "rating": 2.01,
+   "bits": "4000147ae147ae14",
+   "votes": 7
+  }
+ },
+ {
+  "input": {
+   "rating": 0.13,
+   "votes": 4,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 4.63,
+    "votes": 10547
+   }
+  },
+  "output": {
+   "rating": 9.3,
+   "bits": "402299999999999a",
+   "votes": 10551
+  }
+ },
+ {
+  "input": {
+   "rating": 5.85,
+   "votes": 0,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 0.96,
+    "votes": 17621
+   }
+  },
+  "output": {
+   "rating": 1.9,
+   "bits": "3ffe666666666666",
+   "votes": 17621
+  }
+ },
+ {
+  "input": {
+   "rating": 0,
+   "votes": 76537,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 4.72,
+    "votes": 1
+   }
+  },
+  "output": {
+   "rating": 9.4,
+   "bits": "4022cccccccccccd",
+   "votes": 1
+  }
+ },
+ {
+  "input": {
+   "rating": null,
+   "votes": 0,
+   "second": null
+  },
+  "output": {
+   "rating": null,
+   "bits": null,
+   "votes": null
+  }
+ },
+ {
+  "input": {
+   "rating": 0,
+   "votes": 9,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 4.19
+   }
+  },
+  "output": {
+   "rating": null,
+   "bits": null,
+   "votes": 9
+  }
+ },
+ {
+  "input": {
+   "rating": 3.26,
+   "votes": 85810,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "votes": 19
+   }
+  },
+  "output": {
+   "rating": 3.26,
+   "bits": "400a147ae147ae14",
+   "votes": 85810
+  }
+ },
+ {
+  "input": {
+   "rating": 8.87,
+   "votes": 37025,
+   "second": null
+  },
+  "output": {
+   "rating": 8.87,
+   "bits": "4021bd70a3d70a3d",
+   "votes": 37025
+  }
+ },
+ {
+  "input": {
+   "rating": 0,
+   "votes": 0,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 2.67,
+    "votes": 0
+   }
+  },
+  "output": {
+   "rating": null,
+   "bits": null,
+   "votes": null
+  }
+ },
+ {
+  "input": {
+   "rating": 0,
+   "votes": null,
+   "second": {
+    "accords": [],
+    "perfumers": []
+   }
+  },
+  "output": {
+   "rating": null,
+   "bits": null,
+   "votes": null
+  }
+ },
+ {
+  "input": {
+   "rating": 0,
+   "votes": 9441,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 3.57,
+    "votes": 5142
+   }
+  },
+  "output": {
+   "rating": 7.1,
+   "bits": "401c666666666666",
+   "votes": 5142
+  }
+ },
+ {
+  "input": {
+   "rating": 9.3,
+   "votes": 65143,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "votes": 40
+   }
+  },
+  "output": {
+   "rating": 9.3,
+   "bits": "402299999999999a",
+   "votes": 65143
+  }
+ },
+ {
+  "input": {
+   "rating": 0,
+   "votes": 0,
+   "second": {
+    "accords": [],
+    "perfumers": []
+   }
+  },
+  "output": {
+   "rating": null,
+   "bits": null,
+   "votes": null
+  }
+ },
+ {
+  "input": {
+   "rating": null,
+   "votes": 0,
+   "second": null
+  },
+  "output": {
+   "rating": null,
+   "bits": null,
+   "votes": null
+  }
+ },
+ {
+  "input": {
+   "rating": null,
+   "votes": 0,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 0.26,
+    "votes": 3308
+   }
+  },
+  "output": {
+   "rating": 0.5,
+   "bits": "3fe0000000000000",
+   "votes": 3308
+  }
+ },
+ {
+  "input": {
+   "rating": 0,
+   "votes": 15682,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 1.45,
+    "votes": 19487
+   }
+  },
+  "output": {
+   "rating": 2.9,
+   "bits": "4007333333333333",
+   "votes": 19487
+  }
+ },
+ {
+  "input": {
+   "rating": 2.3,
+   "votes": null,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 2.5,
+    "votes": 1
+   }
+  },
+  "output": {
+   "rating": 3.7,
+   "bits": "400d99999999999a",
+   "votes": 1
+  }
+ },
+ {
+  "input": {
+   "rating": 7.78,
+   "votes": null,
+   "second": {
+    "accords": [],
+    "perfumers": []
+   }
+  },
+  "output": {
+   "rating": 7.78,
+   "bits": "401f1eb851eb851f",
+   "votes": null
+  }
+ },
+ {
+  "input": {
+   "rating": 6.48,
+   "votes": 0,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 0.93,
+    "votes": 1
+   }
+  },
+  "output": {
+   "rating": 4.2,
+   "bits": "4010cccccccccccd",
+   "votes": 1
+  }
+ },
+ {
+  "input": {
+   "rating": 7.3,
+   "votes": 95473,
+   "second": {
+    "accords": [],
+    "perfumers": []
+   }
+  },
+  "output": {
+   "rating": 7.3,
+   "bits": "401d333333333333",
+   "votes": 95473
+  }
+ },
+ {
+  "input": {
+   "rating": 1.99,
+   "votes": 2,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 1.55,
+    "votes": 876
+   }
+  },
+  "output": {
+   "rating": 3.1,
+   "bits": "4008cccccccccccd",
+   "votes": 878
+  }
+ },
+ {
+  "input": {
+   "rating": null,
+   "votes": 4,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 0.9,
+    "votes": 19972
+   }
+  },
+  "output": {
+   "rating": 1.8,
+   "bits": "3ffccccccccccccd",
+   "votes": 19972
+  }
+ },
+ {
+  "input": {
+   "rating": 0,
+   "votes": null,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 3.5
+   }
+  },
+  "output": {
+   "rating": null,
+   "bits": null,
+   "votes": null
+  }
+ },
+ {
+  "input": {
+   "rating": null,
+   "votes": 29283,
+   "second": null
+  },
+  "output": {
+   "rating": null,
+   "bits": null,
+   "votes": null
+  }
+ },
+ {
+  "input": {
+   "rating": null,
+   "votes": 0,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 2.15,
+    "votes": 9819
+   }
+  },
+  "output": {
+   "rating": 4.3,
+   "bits": "4011333333333333",
+   "votes": 9819
+  }
+ },
+ {
+  "input": {
+   "rating": null,
+   "votes": 22573,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "votes": 21
+   }
+  },
+  "output": {
+   "rating": null,
+   "bits": null,
+   "votes": null
+  }
+ },
+ {
+  "input": {
+   "rating": 4.06,
+   "votes": 9,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "votes": 18
+   }
+  },
+  "output": {
+   "rating": 4.06,
+   "bits": "40103d70a3d70a3d",
+   "votes": 9
+  }
+ },
+ {
+  "input": {
+   "rating": 2.5,
+   "votes": 6,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 2.96,
+    "votes": 12236
+   }
+  },
+  "output": {
+   "rating": 5.9,
+   "bits": "401799999999999a",
+   "votes": 12242
+  }
+ },
+ {
+  "input": {
+   "rating": 6.02,
+   "votes": 91995,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 3.48
+   }
+  },
+  "output": {
+   "rating": 6.02,
+   "bits": "4018147ae147ae14",
+   "votes": 91995
+  }
+ },
+ {
+  "input": {
+   "rating": null,
+   "votes": 0,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 4.71,
+    "votes": 11825
+   }
+  },
+  "output": {
+   "rating": 9.4,
+   "bits": "4022cccccccccccd",
+   "votes": 11825
+  }
+ },
+ {
+  "input": {
+   "rating": null,
+   "votes": 0,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 1.07
+   }
+  },
+  "output": {
+   "rating": null,
+   "bits": null,
+   "votes": null
+  }
+ },
+ {
+  "input": {
+   "rating": 0,
+   "votes": null,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 3.2,
+    "votes": 3
+   }
+  },
+  "output": {
+   "rating": 6.4,
+   "bits": "401999999999999a",
+   "votes": 3
+  }
+ },
+ {
+  "input": {
+   "rating": null,
+   "votes": 28956,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 1.87,
+    "votes": 3
+   }
+  },
+  "output": {
+   "rating": 3.7,
+   "bits": "400d99999999999a",
+   "votes": 3
+  }
+ },
+ {
+  "input": {
+   "rating": 5.2,
+   "votes": 0,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 0.86,
+    "votes": 19721
+   }
+  },
+  "output": {
+   "rating": 1.7,
+   "bits": "3ffb333333333333",
+   "votes": 19721
+  }
+ },
+ {
+  "input": {
+   "rating": null,
+   "votes": 3,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 2.89
+   }
+  },
+  "output": {
+   "rating": null,
+   "bits": null,
+   "votes": 3
+  }
+ },
+ {
+  "input": {
+   "rating": 4.25,
+   "votes": null,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 0.79,
+    "votes": 1223
+   }
+  },
+  "output": {
+   "rating": 1.6,
+   "bits": "3ff999999999999a",
+   "votes": 1223
+  }
+ },
+ {
+  "input": {
+   "rating": 0.88,
+   "votes": 19957,
+   "second": null
+  },
+  "output": {
+   "rating": 0.88,
+   "bits": "3fec28f5c28f5c29",
+   "votes": 19957
+  }
+ },
+ {
+  "input": {
+   "rating": 0,
+   "votes": 17891,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "votes": 51
+   }
+  },
+  "output": {
+   "rating": null,
+   "bits": null,
+   "votes": null
+  }
+ },
+ {
+  "input": {
+   "rating": 6.32,
+   "votes": 77085,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "votes": 41
+   }
+  },
+  "output": {
+   "rating": 6.32,
+   "bits": "401947ae147ae148",
+   "votes": 77085
+  }
+ },
+ {
+  "input": {
+   "rating": 3.25,
+   "votes": null,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 4.84
+   }
+  },
+  "output": {
+   "rating": 3.25,
+   "bits": "400a000000000000",
+   "votes": null
+  }
+ },
+ {
+  "input": {
+   "rating": null,
+   "votes": 79799,
+   "second": null
+  },
+  "output": {
+   "rating": null,
+   "bits": null,
+   "votes": null
+  }
+ },
+ {
+  "input": {
+   "rating": 0,
+   "votes": 83284,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "votes": 90
+   }
+  },
+  "output": {
+   "rating": null,
+   "bits": null,
+   "votes": null
+  }
+ },
+ {
+  "input": {
+   "rating": 1.44,
+   "votes": null,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 3.85,
+    "votes": 4
+   }
+  },
+  "output": {
+   "rating": 6.4,
+   "bits": "401999999999999a",
+   "votes": 4
+  }
+ },
+ {
+  "input": {
+   "rating": 0.07,
+   "votes": 6,
+   "second": {
+    "accords": [],
+    "perfumers": []
+   }
+  },
+  "output": {
+   "rating": 0.07,
+   "bits": "3fb1eb851eb851ec",
+   "votes": 6
+  }
+ },
+ {
+  "input": {
+   "rating": 8.49,
+   "votes": null,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 1.77,
+    "votes": 7386
+   }
+  },
+  "output": {
+   "rating": 3.5,
+   "bits": "400c000000000000",
+   "votes": 7386
+  }
+ },
+ {
+  "input": {
+   "rating": null,
+   "votes": 6945,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 4.37,
+    "votes": 6504
+   }
+  },
+  "output": {
+   "rating": 8.7,
+   "bits": "4021666666666666",
+   "votes": 6504
+  }
+ },
+ {
+  "input": {
+   "rating": 0,
+   "votes": 39554,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 2.42,
+    "votes": 14387
+   }
+  },
+  "output": {
+   "rating": 4.8,
+   "bits": "4013333333333333",
+   "votes": 14387
+  }
+ },
+ {
+  "input": {
+   "rating": 7.58,
+   "votes": null,
+   "second": {
+    "accords": [],
+    "perfumers": []
+   }
+  },
+  "output": {
+   "rating": 7.58,
+   "bits": "401e51eb851eb852",
+   "votes": null
+  }
+ },
+ {
+  "input": {
+   "rating": 4.45,
+   "votes": 9,
+   "second": {
+    "accords": [],
+    "perfumers": []
+   }
+  },
+  "output": {
+   "rating": 4.45,
+   "bits": "4011cccccccccccd",
+   "votes": 9
+  }
+ },
+ {
+  "input": {
+   "rating": null,
+   "votes": null,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "votes": 48
+   }
+  },
+  "output": {
+   "rating": null,
+   "bits": null,
+   "votes": null
+  }
+ },
+ {
+  "input": {
+   "rating": null,
+   "votes": 0,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 2.95,
+    "votes": 10876
+   }
+  },
+  "output": {
+   "rating": 5.9,
+   "bits": "401799999999999a",
+   "votes": 10876
+  }
+ },
+ {
+  "input": {
+   "rating": null,
+   "votes": 92443,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "votes": 63
+   }
+  },
+  "output": {
+   "rating": null,
+   "bits": null,
+   "votes": null
+  }
+ },
+ {
+  "input": {
+   "rating": 0,
+   "votes": null,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 4.38,
+    "votes": 9844
+   }
+  },
+  "output": {
+   "rating": 8.8,
+   "bits": "402199999999999a",
+   "votes": 9844
+  }
+ },
+ {
+  "input": {
+   "rating": 7.11,
+   "votes": 81022,
+   "second": {
+    "accords": [],
+    "perfumers": []
+   }
+  },
+  "output": {
+   "rating": 7.11,
+   "bits": "401c70a3d70a3d71",
+   "votes": 81022
+  }
+ },
+ {
+  "input": {
+   "rating": null,
+   "votes": 31390,
+   "second": null
+  },
+  "output": {
+   "rating": null,
+   "bits": null,
+   "votes": null
+  }
+ },
+ {
+  "input": {
+   "rating": null,
+   "votes": 82592,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 3.11,
+    "votes": 4245
+   }
+  },
+  "output": {
+   "rating": 6.2,
+   "bits": "4018cccccccccccd",
+   "votes": 4245
+  }
+ },
+ {
+  "input": {
+   "rating": 0,
+   "votes": null,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 3.25,
+    "votes": 6532
+   }
+  },
+  "output": {
+   "rating": 6.5,
+   "bits": "401a000000000000",
+   "votes": 6532
+  }
+ },
+ {
+  "input": {
+   "rating": 0.79,
+   "votes": 0,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 3.27
+   }
+  },
+  "output": {
+   "rating": 0.79,
+   "bits": "3fe947ae147ae148",
+   "votes": null
+  }
+ },
+ {
+  "input": {
+   "rating": 6.91,
+   "votes": 58946,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 2.29,
+    "votes": 14597
+   }
+  },
+  "output": {
+   "rating": 6.4,
+   "bits": "401999999999999a",
+   "votes": 73543
+  }
+ },
+ {
+  "input": {
+   "rating": null,
+   "votes": 0,
+   "second": null
+  },
+  "output": {
+   "rating": null,
+   "bits": null,
+   "votes": null
+  }
+ },
+ {
+  "input": {
+   "rating": null,
+   "votes": 5,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 0.04
+   }
+  },
+  "output": {
+   "rating": null,
+   "bits": null,
+   "votes": 5
+  }
+ },
+ {
+  "input": {
+   "rating": null,
+   "votes": 73915,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 3.97,
+    "votes": 17507
+   }
+  },
+  "output": {
+   "rating": 7.9,
+   "bits": "401f99999999999a",
+   "votes": 17507
+  }
+ },
+ {
+  "input": {
+   "rating": 2.43,
+   "votes": 30943,
+   "second": {
+    "accords": [],
+    "perfumers": []
+   }
+  },
+  "output": {
+   "rating": 2.43,
+   "bits": "400370a3d70a3d71",
+   "votes": 30943
+  }
+ },
+ {
+  "input": {
+   "rating": 2.23,
+   "votes": 1645,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 1.65,
+    "votes": 19851
+   }
+  },
+  "output": {
+   "rating": 3.2,
+   "bits": "400999999999999a",
+   "votes": 21496
+  }
+ },
+ {
+  "input": {
+   "rating": 0.01,
+   "votes": 82667,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 0.61,
+    "votes": 0
+   }
+  },
+  "output": {
+   "rating": 0.01,
+   "bits": "3f847ae147ae147b",
+   "votes": 82667
+  }
+ },
+ {
+  "input": {
+   "rating": 1.04,
+   "votes": null,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "votes": 89
+   }
+  },
+  "output": {
+   "rating": 1.04,
+   "bits": "3ff0a3d70a3d70a4",
+   "votes": null
+  }
+ },
+ {
+  "input": {
+   "rating": 0.46,
+   "votes": 377,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 0.97,
+    "votes": 17064
+   }
+  },
+  "output": {
+   "rating": 1.9,
+   "bits": "3ffe666666666666",
+   "votes": 17441
+  }
+ },
+ {
+  "input": {
+   "rating": 5.52,
+   "votes": 59738,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "votes": 93
+   }
+  },
+  "output": {
+   "rating": 5.52,
+   "bits": "4016147ae147ae14",
+   "votes": 59738
+  }
+ },
+ {
+  "input": {
+   "rating": 2.74,
+   "votes": 60696,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 4.05,
+    "votes": 1
+   }
+  },
+  "output": {
+   "rating": 2.7,
+   "bits": "400599999999999a",
+   "votes": 60697
+  }
+ },
+ {
+  "input": {
+   "rating": 8.37,
+   "votes": null,
+   "second": null
+  },
+  "output": {
+   "rating": 8.37,
+   "bits": "4020bd70a3d70a3d",
+   "votes": null
+  }
+ },
+ {
+  "input": {
+   "rating": 2.59,
+   "votes": null,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 3.47,
+    "votes": 979
+   }
+  },
+  "output": {
+   "rating": 6.9,
+   "bits": "401b99999999999a",
+   "votes": 979
+  }
+ },
+ {
+  "input": {
+   "rating": 0,
+   "votes": 42786,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 1.99,
+    "votes": 3532
+   }
+  },
+  "output": {
+   "rating": 4,
+   "bits": "4010000000000000",
+   "votes": 3532
+  }
+ },
+ {
+  "input": {
+   "rating": 8.88,
+   "votes": 0,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 1.38,
+    "votes": 6885
+   }
+  },
+  "output": {
+   "rating": 2.8,
+   "bits": "4006666666666666",
+   "votes": 6885
+  }
+ },
+ {
+  "input": {
+   "rating": 6.15,
+   "votes": null,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 0.73
+   }
+  },
+  "output": {
+   "rating": 6.15,
+   "bits": "401899999999999a",
+   "votes": null
+  }
+ },
+ {
+  "input": {
+   "rating": 0,
+   "votes": 64475,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 1.42,
+    "votes": 17193
+   }
+  },
+  "output": {
+   "rating": 2.8,
+   "bits": "4006666666666666",
+   "votes": 17193
+  }
+ },
+ {
+  "input": {
+   "rating": 0,
+   "votes": 7,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 0.55,
+    "votes": 0
+   }
+  },
+  "output": {
+   "rating": null,
+   "bits": null,
+   "votes": 7
+  }
+ },
+ {
+  "input": {
+   "rating": 9.07,
+   "votes": 85023,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "votes": 89
+   }
+  },
+  "output": {
+   "rating": 9.07,
+   "bits": "402223d70a3d70a4",
+   "votes": 85023
+  }
+ },
+ {
+  "input": {
+   "rating": 3.29,
+   "votes": 70658,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 0.52,
+    "votes": 4
+   }
+  },
+  "output": {
+   "rating": 3.3,
+   "bits": "400a666666666666",
+   "votes": 70662
+  }
+ },
+ {
+  "input": {
+   "rating": 0,
+   "votes": null,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 0.29
+   }
+  },
+  "output": {
+   "rating": null,
+   "bits": null,
+   "votes": null
+  }
+ },
+ {
+  "input": {
+   "rating": 4.54,
+   "votes": 2364,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 2.66,
+    "votes": 1
+   }
+  },
+  "output": {
+   "rating": 4.5,
+   "bits": "4012000000000000",
+   "votes": 2365
+  }
+ },
+ {
+  "input": {
+   "rating": null,
+   "votes": 0,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 0.58,
+    "votes": 2324
+   }
+  },
+  "output": {
+   "rating": 1.2,
+   "bits": "3ff3333333333333",
+   "votes": 2324
+  }
+ },
+ {
+  "input": {
+   "rating": 9.38,
+   "votes": 12771,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 1.62,
+    "votes": 5964
+   }
+  },
+  "output": {
+   "rating": 7.4,
+   "bits": "401d99999999999a",
+   "votes": 18735
+  }
+ },
+ {
+  "input": {
+   "rating": 5.15,
+   "votes": 40597,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 0.77,
+    "votes": 10261
+   }
+  },
+  "output": {
+   "rating": 4.4,
+   "bits": "401199999999999a",
+   "votes": 50858
+  }
+ },
+ {
+  "input": {
+   "rating": 0,
+   "votes": 52574,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "votes": 93
+   }
+  },
+  "output": {
+   "rating": null,
+   "bits": null,
+   "votes": null
+  }
+ },
+ {
+  "input": {
+   "rating": 3.3,
+   "votes": 0,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 1.94,
+    "votes": 0
+   }
+  },
+  "output": {
+   "rating": 3.3,
+   "bits": "400a666666666666",
+   "votes": null
+  }
+ },
+ {
+  "input": {
+   "rating": 0,
+   "votes": 5,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 4.46
+   }
+  },
+  "output": {
+   "rating": null,
+   "bits": null,
+   "votes": 5
+  }
+ },
+ {
+  "input": {
+   "rating": 0,
+   "votes": null,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 2.76,
+    "votes": 3
+   }
+  },
+  "output": {
+   "rating": 5.5,
+   "bits": "4016000000000000",
+   "votes": 3
+  }
+ },
+ {
+  "input": {
+   "rating": 0,
+   "votes": 96393,
+   "second": null
+  },
+  "output": {
+   "rating": null,
+   "bits": null,
+   "votes": null
+  }
+ },
+ {
+  "input": {
+   "rating": 0,
+   "votes": 0,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 2.78,
+    "votes": 16568
+   }
+  },
+  "output": {
+   "rating": 5.6,
+   "bits": "4016666666666666",
+   "votes": 16568
+  }
+ },
+ {
+  "input": {
+   "rating": null,
+   "votes": 6,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 1.78
+   }
+  },
+  "output": {
+   "rating": null,
+   "bits": null,
+   "votes": 6
+  }
+ },
+ {
+  "input": {
+   "rating": 8.15,
+   "votes": 0,
+   "second": null
+  },
+  "output": {
+   "rating": 8.15,
+   "bits": "40204ccccccccccd",
+   "votes": null
+  }
+ },
+ {
+  "input": {
+   "rating": 7.67,
+   "votes": 81990,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 1.62,
+    "votes": 4
+   }
+  },
+  "output": {
+   "rating": 7.7,
+   "bits": "401ecccccccccccd",
+   "votes": 81994
+  }
+ },
+ {
+  "input": {
+   "rating": null,
+   "votes": 1,
+   "second": null
+  },
+  "output": {
+   "rating": null,
+   "bits": null,
+   "votes": null
+  }
+ },
+ {
+  "input": {
+   "rating": 5.82,
+   "votes": null,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 3.64,
+    "votes": 4324
+   }
+  },
+  "output": {
+   "rating": 7.3,
+   "bits": "401d333333333333",
+   "votes": 4324
+  }
+ },
+ {
+  "input": {
+   "rating": 6.5,
+   "votes": null,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 1.54,
+    "votes": 4609
+   }
+  },
+  "output": {
+   "rating": 3.1,
+   "bits": "4008cccccccccccd",
+   "votes": 4609
+  }
+ },
+ {
+  "input": {
+   "rating": 6.49,
+   "votes": 0,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 4.87
+   }
+  },
+  "output": {
+   "rating": 6.49,
+   "bits": "4019f5c28f5c28f6",
+   "votes": null
+  }
+ },
+ {
+  "input": {
+   "rating": 0,
+   "votes": 22817,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 3.12,
+    "votes": 1811
+   }
+  },
+  "output": {
+   "rating": 6.2,
+   "bits": "4018cccccccccccd",
+   "votes": 1811
+  }
+ },
+ {
+  "input": {
+   "rating": 7.1,
+   "votes": null,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 2.25
+   }
+  },
+  "output": {
+   "rating": 7.1,
+   "bits": "401c666666666666",
+   "votes": null
+  }
+ },
+ {
+  "input": {
+   "rating": 7.26,
+   "votes": null,
+   "second": null
+  },
+  "output": {
+   "rating": 7.26,
+   "bits": "401d0a3d70a3d70a",
+   "votes": null
+  }
+ },
+ {
+  "input": {
+   "rating": 0,
+   "votes": null,
+   "second": {
+    "accords": [],
+    "perfumers": []
+   }
+  },
+  "output": {
+   "rating": null,
+   "bits": null,
+   "votes": null
+  }
+ },
+ {
+  "input": {
+   "rating": null,
+   "votes": 0,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 1.42
+   }
+  },
+  "output": {
+   "rating": null,
+   "bits": null,
+   "votes": null
+  }
+ },
+ {
+  "input": {
+   "rating": 9.02,
+   "votes": 20370,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 4.57,
+    "votes": 4
+   }
+  },
+  "output": {
+   "rating": 9,
+   "bits": "4022000000000000",
+   "votes": 20374
+  }
+ },
+ {
+  "input": {
+   "rating": 7.83,
+   "votes": null,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 0.96,
+    "votes": 4
+   }
+  },
+  "output": {
+   "rating": 3.1,
+   "bits": "4008cccccccccccd",
+   "votes": 4
+  }
+ },
+ {
+  "input": {
+   "rating": 4,
+   "votes": 4,
+   "second": null
+  },
+  "output": {
+   "rating": 4,
+   "bits": "4010000000000000",
+   "votes": 4
+  }
+ },
+ {
+  "input": {
+   "rating": 2.71,
+   "votes": null,
+   "second": null
+  },
+  "output": {
+   "rating": 2.71,
+   "bits": "4005ae147ae147ae",
+   "votes": null
+  }
+ },
+ {
+  "input": {
+   "rating": null,
+   "votes": 25067,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 0.53,
+    "votes": 15236
+   }
+  },
+  "output": {
+   "rating": 1.1,
+   "bits": "3ff199999999999a",
+   "votes": 15236
+  }
+ },
+ {
+  "input": {
+   "rating": 8.37,
+   "votes": null,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 0.1,
+    "votes": 1716
+   }
+  },
+  "output": {
+   "rating": 0.2,
+   "bits": "3fc999999999999a",
+   "votes": 1716
+  }
+ },
+ {
+  "input": {
+   "rating": 0,
+   "votes": 23652,
+   "second": {
+    "accords": [],
+    "perfumers": []
+   }
+  },
+  "output": {
+   "rating": null,
+   "bits": null,
+   "votes": null
+  }
+ },
+ {
+  "input": {
+   "rating": 7.33,
+   "votes": 79600,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 2.91,
+    "votes": 9158
+   }
+  },
+  "output": {
+   "rating": 7.2,
+   "bits": "401ccccccccccccd",
+   "votes": 88758
+  }
+ },
+ {
+  "input": {
+   "rating": null,
+   "votes": 57164,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 1.03,
+    "votes": 4948
+   }
+  },
+  "output": {
+   "rating": 2.1,
+   "bits": "4000cccccccccccd",
+   "votes": 4948
+  }
+ },
+ {
+  "input": {
+   "rating": 8.46,
+   "votes": 2260,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "votes": 18
+   }
+  },
+  "output": {
+   "rating": 8.46,
+   "bits": "4020eb851eb851ec",
+   "votes": 2260
+  }
+ },
+ {
+  "input": {
+   "rating": 0,
+   "votes": 0,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 0.23,
+    "votes": 6571
+   }
+  },
+  "output": {
+   "rating": 0.5,
+   "bits": "3fe0000000000000",
+   "votes": 6571
+  }
+ },
+ {
+  "input": {
+   "rating": 0,
+   "votes": 7,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 4.52,
+    "votes": 16214
+   }
+  },
+  "output": {
+   "rating": 9,
+   "bits": "4022000000000000",
+   "votes": 16214
+  }
+ },
+ {
+  "input": {
+   "rating": 3.87,
+   "votes": 9,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 3.5,
+    "votes": 2614
+   }
+  },
+  "output": {
+   "rating": 7,
+   "bits": "401c000000000000",
+   "votes": 2623
+  }
+ },
+ {
+  "input": {
+   "rating": 3.17,
+   "votes": 35763,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 4.05
+   }
+  },
+  "output": {
+   "rating": 3.17,
+   "bits": "40095c28f5c28f5c",
+   "votes": 35763
+  }
+ },
+ {
+  "input": {
+   "rating": 8.57,
+   "votes": 40638,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "votes": 81
+   }
+  },
+  "output": {
+   "rating": 8.57,
+   "bits": "402123d70a3d70a4",
+   "votes": 40638
+  }
+ },
+ {
+  "input": {
+   "rating": 5.01,
+   "votes": null,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 0.29,
+    "votes": 3
+   }
+  },
+  "output": {
+   "rating": 1.7,
+   "bits": "3ffb333333333333",
+   "votes": 3
+  }
+ },
+ {
+  "input": {
+   "rating": 0,
+   "votes": 10440,
+   "second": {
+    "accords": [],
+    "perfumers": []
+   }
+  },
+  "output": {
+   "rating": null,
+   "bits": null,
+   "votes": null
+  }
+ },
+ {
+  "input": {
+   "rating": null,
+   "votes": 63498,
+   "second": {
+    "accords": [],
+    "perfumers": []
+   }
+  },
+  "output": {
+   "rating": null,
+   "bits": null,
+   "votes": null
+  }
+ },
+ {
+  "input": {
+   "rating": null,
+   "votes": null,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 3.91,
+    "votes": 19
+   }
+  },
+  "output": {
+   "rating": 7.8,
+   "bits": "401f333333333333",
+   "votes": 19
+  }
+ },
+ {
+  "input": {
+   "rating": 2.86,
+   "votes": 96988,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 3.18,
+    "votes": 12475
+   }
+  },
+  "output": {
+   "rating": 3.3,
+   "bits": "400a666666666666",
+   "votes": 109463
+  }
+ },
+ {
+  "input": {
+   "rating": null,
+   "votes": 92067,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "votes": 64
+   }
+  },
+  "output": {
+   "rating": null,
+   "bits": null,
+   "votes": null
+  }
+ },
+ {
+  "input": {
+   "rating": 5.8,
+   "votes": 16448,
+   "second": null
+  },
+  "output": {
+   "rating": 5.8,
+   "bits": "4017333333333333",
+   "votes": 16448
+  }
+ },
+ {
+  "input": {
+   "rating": 9.94,
+   "votes": 0,
+   "second": null
+  },
+  "output": {
+   "rating": 9.94,
+   "bits": "4023e147ae147ae1",
+   "votes": null
+  }
+ },
+ {
+  "input": {
+   "rating": 0,
+   "votes": null,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "votes": 34
+   }
+  },
+  "output": {
+   "rating": null,
+   "bits": null,
+   "votes": null
+  }
+ },
+ {
+  "input": {
+   "rating": 1.08,
+   "votes": 7,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 4.73,
+    "votes": 6241
+   }
+  },
+  "output": {
+   "rating": 9.5,
+   "bits": "4023000000000000",
+   "votes": 6248
+  }
+ },
+ {
+  "input": {
+   "rating": 0,
+   "votes": 5,
+   "second": {
+    "accords": [],
+    "perfumers": []
+   }
+  },
+  "output": {
+   "rating": null,
+   "bits": null,
+   "votes": null
+  }
+ },
+ {
+  "input": {
+   "rating": 4.47,
+   "votes": 5,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "votes": 84
+   }
+  },
+  "output": {
+   "rating": 4.47,
+   "bits": "4011e147ae147ae1",
+   "votes": 5
+  }
+ },
+ {
+  "input": {
+   "rating": 8.57,
+   "votes": 9,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 4.65,
+    "votes": 7401
+   }
+  },
+  "output": {
+   "rating": 9.3,
+   "bits": "402299999999999a",
+   "votes": 7410
+  }
+ },
+ {
+  "input": {
+   "rating": 9.58,
+   "votes": 0,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 4.11,
+    "votes": 14962
+   }
+  },
+  "output": {
+   "rating": 8.2,
+   "bits": "4020666666666666",
+   "votes": 14962
+  }
+ },
+ {
+  "input": {
+   "rating": 5.25,
+   "votes": 1568,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "votes": 95
+   }
+  },
+  "output": {
+   "rating": 5.25,
+   "bits": "4015000000000000",
+   "votes": 1568
+  }
+ },
+ {
+  "input": {
+   "rating": 0.68,
+   "votes": 0,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "votes": 42
+   }
+  },
+  "output": {
+   "rating": 0.68,
+   "bits": "3fe5c28f5c28f5c3",
+   "votes": null
+  }
+ },
+ {
+  "input": {
+   "rating": 0,
+   "votes": 0,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 2.66,
+    "votes": 8681
+   }
+  },
+  "output": {
+   "rating": 5.3,
+   "bits": "4015333333333333",
+   "votes": 8681
+  }
+ },
+ {
+  "input": {
+   "rating": 7.35,
+   "votes": 0,
+   "second": {
+    "accords": [],
+    "perfumers": []
+   }
+  },
+  "output": {
+   "rating": 7.35,
+   "bits": "401d666666666666",
+   "votes": null
+  }
+ },
+ {
+  "input": {
+   "rating": null,
+   "votes": 8,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 1.57,
+    "votes": 13388
+   }
+  },
+  "output": {
+   "rating": 3.1,
+   "bits": "4008cccccccccccd",
+   "votes": 13388
+  }
+ },
+ {
+  "input": {
+   "rating": 4.11,
+   "votes": 50408,
+   "second": null
+  },
+  "output": {
+   "rating": 4.11,
+   "bits": "401070a3d70a3d71",
+   "votes": 50408
+  }
+ },
+ {
+  "input": {
+   "rating": 0,
+   "votes": 32708,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 3.75,
+    "votes": 1473
+   }
+  },
+  "output": {
+   "rating": 7.5,
+   "bits": "401e000000000000",
+   "votes": 1473
+  }
+ },
+ {
+  "input": {
+   "rating": 0,
+   "votes": null,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "rating": 4.26,
+    "votes": 10061
+   }
+  },
+  "output": {
+   "rating": 8.5,
+   "bits": "4021000000000000",
+   "votes": 10061
+  }
+ },
+ {
+  "input": {
+   "rating": 4.22,
+   "votes": 0,
+   "second": {
+    "accords": [],
+    "perfumers": [],
+    "votes": 17
+   }
+  },
+  "output": {
+   "rating": 4.22,
+   "bits": "4010e147ae147ae1",
+   "votes": null
+  }
+ }
+]

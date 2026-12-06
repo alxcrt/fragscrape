@@ -1,0 +1,1216 @@
+[
+ {
+  "input": {
+   "file": "pinned/files/jest-cutout-254.png",
+   "origin": "second-cutout",
+   "source": "second"
+  },
+  "output": {
+   "pinned": {
+    "id": 1,
+    "width": 200,
+    "height": 300,
+    "bounds": {
+     "x": 0.25,
+     "y": 0.1,
+     "w": 0.5,
+     "h": 0.8
+    },
+    "aspect": 0.417,
+    "bytes": {
+     "small": 460,
+     "large": 418,
+     "xl": 418
+    }
+   },
+   "meta": {
+    "bounds": {
+     "x": 0.25,
+     "y": 0.1,
+     "w": 0.5,
+     "h": 0.8
+    },
+    "model": "pinned",
+    "source": "second",
+    "aspect": 0.417,
+    "pinned": "second-cutout"
+   },
+   "queued": false,
+   "stored": {
+    "small": {
+     "type": "image/webp",
+     "width": 160,
+     "height": 240,
+     "bytes": 460,
+     "sha256": "0f9ac19ed2da753784b47124105c4b5e845293866b19fbe65bd85dbbf593bbeb",
+     "file": "stored/1-small.webp"
+    },
+    "large": {
+     "type": "image/webp",
+     "width": 200,
+     "height": 300,
+     "bytes": 418,
+     "sha256": "c103de935f82cfcb75fbe0aea33fb449824d58d431475738f5a003d1f5090ab8"
+    },
+    "xl": {
+     "type": "image/webp",
+     "width": 200,
+     "height": 300,
+     "bytes": 418,
+     "sha256": "c103de935f82cfcb75fbe0aea33fb449824d58d431475738f5a003d1f5090ab8"
+    }
+   }
+  }
+ },
+ {
+  "input": {
+   "file": "pinned/files/jest-cutout-255.webp",
+   "origin": "file"
+  },
+  "output": {
+   "pinned": {
+    "id": 2,
+    "width": 200,
+    "height": 300,
+    "bounds": {
+     "x": 0.25,
+     "y": 0.1,
+     "w": 0.5,
+     "h": 0.8
+    },
+    "aspect": 0.417,
+    "bytes": {
+     "small": 460,
+     "large": 418,
+     "xl": 418
+    }
+   },
+   "meta": {
+    "bounds": {
+     "x": 0.25,
+     "y": 0.1,
+     "w": 0.5,
+     "h": 0.8
+    },
+    "model": "pinned",
+    "source": null,
+    "aspect": 0.417,
+    "pinned": "file"
+   },
+   "queued": false,
+   "stored": {
+    "small": {
+     "type": "image/webp",
+     "width": 160,
+     "height": 240,
+     "bytes": 460,
+     "sha256": "0f9ac19ed2da753784b47124105c4b5e845293866b19fbe65bd85dbbf593bbeb",
+     "file": "stored/2-small.webp"
+    },
+    "large": {
+     "type": "image/webp",
+     "width": 200,
+     "height": 300,
+     "bytes": 418,
+     "sha256": "c103de935f82cfcb75fbe0aea33fb449824d58d431475738f5a003d1f5090ab8"
+    },
+    "xl": {
+     "type": "image/webp",
+     "width": 200,
+     "height": 300,
+     "bytes": 418,
+     "sha256": "c103de935f82cfcb75fbe0aea33fb449824d58d431475738f5a003d1f5090ab8"
+    }
+   }
+  }
+ },
+ {
+  "input": {
+   "file": "pinned/files/jest-photo.jpg",
+   "origin": "file"
+  },
+  "output": {
+   "error": "The picture has no transparency: it is a photo, not a cut-out",
+   "meta": null,
+   "queued": true,
+   "stored": {
+    "small": null,
+    "large": null,
+    "xl": null
+   }
+  }
+ },
+ {
+  "input": {
+   "file": "pinned/files/jest-opaque.png",
+   "origin": "file"
+  },
+  "output": {
+   "error": "Hardly any of the picture is transparent: its background was not removed",
+   "meta": null,
+   "queued": true,
+   "stored": {
+    "small": null,
+    "large": null,
+    "xl": null
+   }
+  }
+ },
+ {
+  "input": {
+   "file": "pinned/files/jest-empty.png",
+   "origin": "file"
+  },
+  "output": {
+   "error": "Hardly any of the picture is solid: there is no product in it",
+   "meta": null,
+   "queued": true,
+   "stored": {
+    "small": null,
+    "large": null,
+    "xl": null
+   }
+  }
+ },
+ {
+  "input": {
+   "file": "pinned/files/jest-cutout-254.png",
+   "origin": " "
+  },
+  "output": {
+   "error": "A pinned cut-out needs an origin",
+   "meta": null,
+   "queued": true,
+   "stored": {
+    "small": null,
+    "large": null,
+    "xl": null
+   }
+  }
+ },
+ {
+  "input": {
+   "file": "pinned/files/jest-cutout-254.png",
+   "origin": "  by hand \n",
+   "source": "first"
+  },
+  "output": {
+   "pinned": {
+    "id": 7,
+    "width": 200,
+    "height": 300,
+    "bounds": {
+     "x": 0.25,
+     "y": 0.1,
+     "w": 0.5,
+     "h": 0.8
+    },
+    "aspect": 0.417,
+    "bytes": {
+     "small": 460,
+     "large": 418,
+     "xl": 418
+    }
+   },
+   "meta": {
+    "bounds": {
+     "x": 0.25,
+     "y": 0.1,
+     "w": 0.5,
+     "h": 0.8
+    },
+    "model": "pinned",
+    "source": "first",
+    "aspect": 0.417,
+    "pinned": "by hand"
+   },
+   "queued": false,
+   "stored": {
+    "small": {
+     "type": "image/webp",
+     "width": 160,
+     "height": 240,
+     "bytes": 460,
+     "sha256": "0f9ac19ed2da753784b47124105c4b5e845293866b19fbe65bd85dbbf593bbeb",
+     "file": "stored/7-small.webp"
+    },
+    "large": {
+     "type": "image/webp",
+     "width": 200,
+     "height": 300,
+     "bytes": 418,
+     "sha256": "c103de935f82cfcb75fbe0aea33fb449824d58d431475738f5a003d1f5090ab8"
+    },
+    "xl": {
+     "type": "image/webp",
+     "width": 200,
+     "height": 300,
+     "bytes": 418,
+     "sha256": "c103de935f82cfcb75fbe0aea33fb449824d58d431475738f5a003d1f5090ab8"
+    }
+   }
+  }
+ },
+ {
+  "input": {
+   "file": "pinned/files/jest-cutout-254.png",
+   "origin": "file",
+   "perfume": 987654
+  },
+  "output": {
+   "error": "No perfume 987654",
+   "meta": null,
+   "queued": true,
+   "stored": {
+    "small": null,
+    "large": null,
+    "xl": null
+   }
+  }
+ },
+ {
+  "input": {
+   "file": "pinned/files/cutout-amber-1500x2000.webp",
+   "origin": "file"
+  },
+  "output": {
+   "pinned": {
+    "id": 9,
+    "width": 1080,
+    "height": 1440,
+    "bounds": {
+     "x": 0.2676,
+     "y": 0.0799,
+     "w": 0.4648,
+     "h": 0.8222
+    },
+    "aspect": 0.424,
+    "bytes": {
+     "small": 2968,
+     "large": 9284,
+     "xl": 16552
+    }
+   },
+   "meta": {
+    "bounds": {
+     "x": 0.2676,
+     "y": 0.0799,
+     "w": 0.4648,
+     "h": 0.8222
+    },
+    "model": "pinned",
+    "source": null,
+    "aspect": 0.424,
+    "pinned": "file"
+   },
+   "queued": false,
+   "stored": {
+    "small": {
+     "type": "image/webp",
+     "width": 180,
+     "height": 240,
+     "bytes": 2968,
+     "sha256": "170dc4076e3a2e5a5d27177111d37afff65d595112371a48b613fe0f920d123d",
+     "file": "stored/9-small.webp"
+    },
+    "large": {
+     "type": "image/webp",
+     "width": 540,
+     "height": 720,
+     "bytes": 9284,
+     "sha256": "f25e617cb5586ed21e6d94843aec4fe9d801aa8e2485b49da50abbd28350dc17",
+     "file": "stored/9-large.webp"
+    },
+    "xl": {
+     "type": "image/webp",
+     "width": 1080,
+     "height": 1440,
+     "bytes": 16552,
+     "sha256": "bd723f56f052540b905b0f2d6a4123b3dcecf77d2c294cc19cc3b761edb28f7e",
+     "file": "stored/9-xl.webp"
+    }
+   }
+  }
+ },
+ {
+  "input": {
+   "file": "pinned/files/cutout-tall-1600.png",
+   "origin": "file",
+   "source": "second"
+  },
+  "output": {
+   "pinned": {
+    "id": 10,
+    "width": 1440,
+    "height": 1440,
+    "bounds": {
+     "x": 0.3979,
+     "y": 0.0396,
+     "w": 0.2042,
+     "h": 0.9125
+    },
+    "aspect": 0.224,
+    "bytes": {
+     "small": 2646,
+     "large": 8332,
+     "xl": 17802
+    }
+   },
+   "meta": {
+    "bounds": {
+     "x": 0.3979,
+     "y": 0.0396,
+     "w": 0.2042,
+     "h": 0.9125
+    },
+    "model": "pinned",
+    "source": "second",
+    "aspect": 0.224,
+    "pinned": "file"
+   },
+   "queued": false,
+   "stored": {
+    "small": {
+     "type": "image/webp",
+     "width": 240,
+     "height": 240,
+     "bytes": 2646,
+     "sha256": "991f34dae71ab2c61f6e1dcd138001ff2184d0db5ab615eba4886c5ec9fd41f7",
+     "file": "stored/10-small.webp"
+    },
+    "large": {
+     "type": "image/webp",
+     "width": 720,
+     "height": 720,
+     "bytes": 8332,
+     "sha256": "1f923c476aec51fe5818f935bcf5a831a77fc425c4b6c95edc7389df123350ea",
+     "file": "stored/10-large.webp"
+    },
+    "xl": {
+     "type": "image/webp",
+     "width": 1440,
+     "height": 1440,
+     "bytes": 17802,
+     "sha256": "29d33c874c1c5028989a3b2dd84a608e2d1c1216e455575013e2ae3d984f8287",
+     "file": "stored/10-xl.webp"
+    }
+   }
+  }
+ },
+ {
+  "input": {
+   "file": "pinned/files/clear-3-solid-3.png",
+   "origin": "file"
+  },
+  "output": {
+   "pinned": {
+    "id": 11,
+    "width": 100,
+    "height": 100,
+    "bounds": {
+     "x": 0,
+     "y": 0.03,
+     "w": 1,
+     "h": 0.97
+    },
+    "aspect": 1.031,
+    "bytes": {
+     "small": 154,
+     "large": 154,
+     "xl": 154
+    }
+   },
+   "meta": {
+    "bounds": {
+     "x": 0,
+     "y": 0.03,
+     "w": 1,
+     "h": 0.97
+    },
+    "model": "pinned",
+    "source": null,
+    "aspect": 1.031,
+    "pinned": "file"
+   },
+   "queued": false,
+   "stored": {
+    "small": {
+     "type": "image/webp",
+     "width": 100,
+     "height": 100,
+     "bytes": 154,
+     "sha256": "4b1b2b16577d0402b5d2b60ebe184ac1377be217a03ee39c68ce38d73b77c44b"
+    },
+    "large": {
+     "type": "image/webp",
+     "width": 100,
+     "height": 100,
+     "bytes": 154,
+     "sha256": "4b1b2b16577d0402b5d2b60ebe184ac1377be217a03ee39c68ce38d73b77c44b"
+    },
+    "xl": {
+     "type": "image/webp",
+     "width": 100,
+     "height": 100,
+     "bytes": 154,
+     "sha256": "4b1b2b16577d0402b5d2b60ebe184ac1377be217a03ee39c68ce38d73b77c44b"
+    }
+   }
+  }
+ },
+ {
+  "input": {
+   "file": "pinned/files/clear-2-solid-50.png",
+   "origin": "file"
+  },
+  "output": {
+   "error": "Hardly any of the picture is transparent: its background was not removed",
+   "meta": null,
+   "queued": true,
+   "stored": {
+    "small": null,
+    "large": null,
+    "xl": null
+   }
+  }
+ },
+ {
+  "input": {
+   "file": "pinned/files/clear-50-solid-2.png",
+   "origin": "file"
+  },
+  "output": {
+   "error": "Hardly any of the picture is solid: there is no product in it",
+   "meta": null,
+   "queued": true,
+   "stored": {
+    "small": null,
+    "large": null,
+    "xl": null
+   }
+  }
+ },
+ {
+  "input": {
+   "file": "pinned/files/clear-50-alpha-250.png",
+   "origin": "file"
+  },
+  "output": {
+   "pinned": {
+    "id": 14,
+    "width": 100,
+    "height": 100,
+    "bounds": {
+     "x": 0,
+     "y": 0.5,
+     "w": 1,
+     "h": 0.5
+    },
+    "aspect": 2,
+    "bytes": {
+     "small": 156,
+     "large": 156,
+     "xl": 156
+    }
+   },
+   "meta": {
+    "bounds": {
+     "x": 0,
+     "y": 0.5,
+     "w": 1,
+     "h": 0.5
+    },
+    "model": "pinned",
+    "source": null,
+    "aspect": 2,
+    "pinned": "file"
+   },
+   "queued": false,
+   "stored": {
+    "small": {
+     "type": "image/webp",
+     "width": 100,
+     "height": 100,
+     "bytes": 156,
+     "sha256": "cccdf4c8b842ad5571ec5cb4186870b6008a6fbc3102d5752293052c5c1c0fd7"
+    },
+    "large": {
+     "type": "image/webp",
+     "width": 100,
+     "height": 100,
+     "bytes": 156,
+     "sha256": "cccdf4c8b842ad5571ec5cb4186870b6008a6fbc3102d5752293052c5c1c0fd7"
+    },
+    "xl": {
+     "type": "image/webp",
+     "width": 100,
+     "height": 100,
+     "bytes": 156,
+     "sha256": "cccdf4c8b842ad5571ec5cb4186870b6008a6fbc3102d5752293052c5c1c0fd7"
+    }
+   }
+  }
+ },
+ {
+  "input": {
+   "file": "pinned/files/clear-50-alpha-249.png",
+   "origin": "file"
+  },
+  "output": {
+   "error": "Hardly any of the picture is solid: there is no product in it",
+   "meta": null,
+   "queued": true,
+   "stored": {
+    "small": null,
+    "large": null,
+    "xl": null
+   }
+  }
+ },
+ {
+  "input": {
+   "file": "pinned/files/clear-50-alpha-31.png",
+   "origin": "file"
+  },
+  "output": {
+   "error": "Hardly any of the picture is solid: there is no product in it",
+   "meta": null,
+   "queued": true,
+   "stored": {
+    "small": null,
+    "large": null,
+    "xl": null
+   }
+  }
+ },
+ {
+  "input": {
+   "file": "image_process/photos/cutout-rose-600.png",
+   "origin": "file"
+  },
+  "output": {
+   "pinned": {
+    "id": 17,
+    "width": 600,
+    "height": 600,
+    "bounds": {
+     "x": 0.3267,
+     "y": 0.1,
+     "w": 0.3467,
+     "h": 0.8333
+    },
+    "aspect": 0.416,
+    "bytes": {
+     "small": 4518,
+     "large": 8044,
+     "xl": 8044
+    }
+   },
+   "meta": {
+    "bounds": {
+     "x": 0.3267,
+     "y": 0.1,
+     "w": 0.3467,
+     "h": 0.8333
+    },
+    "model": "pinned",
+    "source": null,
+    "aspect": 0.416,
+    "pinned": "file"
+   },
+   "queued": false,
+   "stored": {
+    "small": {
+     "type": "image/webp",
+     "width": 240,
+     "height": 240,
+     "bytes": 4518,
+     "sha256": "0a399da260b2cbcac88c72d41fc8625e3de17a53958da58df91cdb52154bb1c6",
+     "file": "stored/17-small.webp"
+    },
+    "large": {
+     "type": "image/webp",
+     "width": 600,
+     "height": 600,
+     "bytes": 8044,
+     "sha256": "0f653c474aa27c8d20f25817bf23b800d7c71ffca95d0f864d4b638ffb7746c8"
+    },
+    "xl": {
+     "type": "image/webp",
+     "width": 600,
+     "height": 600,
+     "bytes": 8044,
+     "sha256": "0f653c474aa27c8d20f25817bf23b800d7c71ffca95d0f864d4b638ffb7746c8"
+    }
+   }
+  }
+ },
+ {
+  "input": {
+   "file": "image_process/photos/studio-tall-700x1400.webp",
+   "origin": "file"
+  },
+  "output": {
+   "error": "The picture has no transparency: it is a photo, not a cut-out",
+   "meta": null,
+   "queued": true,
+   "stored": {
+    "small": null,
+    "large": null,
+    "xl": null
+   }
+  }
+ },
+ {
+  "input": {
+   "file": "image_process/photos/studio-amber-1200.jpg",
+   "origin": "file"
+  },
+  "output": {
+   "error": "The picture has no transparency: it is a photo, not a cut-out",
+   "meta": null,
+   "queued": true,
+   "stored": {
+    "small": null,
+    "large": null,
+    "xl": null
+   }
+  }
+ },
+ {
+  "input": {
+   "file": "pixels/files/rgba.png",
+   "origin": "file"
+  },
+  "output": {
+   "pinned": {
+    "id": 20,
+    "width": 128,
+    "height": 128,
+    "bounds": {
+     "x": 0.3281,
+     "y": 0.0938,
+     "w": 0.3438,
+     "h": 0.8438
+    },
+    "aspect": 0.407,
+    "bytes": {
+     "small": 1446,
+     "large": 1446,
+     "xl": 1446
+    }
+   },
+   "meta": {
+    "bounds": {
+     "x": 0.3281,
+     "y": 0.0938,
+     "w": 0.3438,
+     "h": 0.8438
+    },
+    "model": "pinned",
+    "source": null,
+    "aspect": 0.407,
+    "pinned": "file"
+   },
+   "queued": false,
+   "stored": {
+    "small": {
+     "type": "image/webp",
+     "width": 128,
+     "height": 128,
+     "bytes": 1446,
+     "sha256": "b53a32ba0b1b383aaf8e1d48638ab62d29caf3b01585613d21b0293d346f6918"
+    },
+    "large": {
+     "type": "image/webp",
+     "width": 128,
+     "height": 128,
+     "bytes": 1446,
+     "sha256": "b53a32ba0b1b383aaf8e1d48638ab62d29caf3b01585613d21b0293d346f6918"
+    },
+    "xl": {
+     "type": "image/webp",
+     "width": 128,
+     "height": 128,
+     "bytes": 1446,
+     "sha256": "b53a32ba0b1b383aaf8e1d48638ab62d29caf3b01585613d21b0293d346f6918"
+    }
+   }
+  }
+ },
+ {
+  "input": {
+   "file": "pixels/files/rgba16.png",
+   "origin": "file"
+  },
+  "output": {
+   "pinned": {
+    "id": 21,
+    "width": 128,
+    "height": 128,
+    "bounds": {
+     "x": 0.3281,
+     "y": 0.0938,
+     "w": 0.3438,
+     "h": 0.8438
+    },
+    "aspect": 0.407,
+    "bytes": {
+     "small": 1446,
+     "large": 1446,
+     "xl": 1446
+    }
+   },
+   "meta": {
+    "bounds": {
+     "x": 0.3281,
+     "y": 0.0938,
+     "w": 0.3438,
+     "h": 0.8438
+    },
+    "model": "pinned",
+    "source": null,
+    "aspect": 0.407,
+    "pinned": "file"
+   },
+   "queued": false,
+   "stored": {
+    "small": {
+     "type": "image/webp",
+     "width": 128,
+     "height": 128,
+     "bytes": 1446,
+     "sha256": "b53a32ba0b1b383aaf8e1d48638ab62d29caf3b01585613d21b0293d346f6918"
+    },
+    "large": {
+     "type": "image/webp",
+     "width": 128,
+     "height": 128,
+     "bytes": 1446,
+     "sha256": "b53a32ba0b1b383aaf8e1d48638ab62d29caf3b01585613d21b0293d346f6918"
+    },
+    "xl": {
+     "type": "image/webp",
+     "width": 128,
+     "height": 128,
+     "bytes": 1446,
+     "sha256": "b53a32ba0b1b383aaf8e1d48638ab62d29caf3b01585613d21b0293d346f6918"
+    }
+   }
+  }
+ },
+ {
+  "input": {
+   "file": "pixels/files/grey-alpha.png",
+   "origin": "file"
+  },
+  "output": {
+   "pinned": {
+    "id": 22,
+    "width": 128,
+    "height": 128,
+    "bounds": {
+     "x": 0.3281,
+     "y": 0.0938,
+     "w": 0.3438,
+     "h": 0.8438
+    },
+    "aspect": 0.407,
+    "bytes": {
+     "small": 1284,
+     "large": 1284,
+     "xl": 1284
+    }
+   },
+   "meta": {
+    "bounds": {
+     "x": 0.3281,
+     "y": 0.0938,
+     "w": 0.3438,
+     "h": 0.8438
+    },
+    "model": "pinned",
+    "source": null,
+    "aspect": 0.407,
+    "pinned": "file"
+   },
+   "queued": false,
+   "stored": {
+    "small": {
+     "type": "image/webp",
+     "width": 128,
+     "height": 128,
+     "bytes": 1284,
+     "sha256": "2bc2f2f6cd430edf1b8ff501bf6219ce274d430d035d7d7f29e1b50277c789a3"
+    },
+    "large": {
+     "type": "image/webp",
+     "width": 128,
+     "height": 128,
+     "bytes": 1284,
+     "sha256": "2bc2f2f6cd430edf1b8ff501bf6219ce274d430d035d7d7f29e1b50277c789a3"
+    },
+    "xl": {
+     "type": "image/webp",
+     "width": 128,
+     "height": 128,
+     "bytes": 1284,
+     "sha256": "2bc2f2f6cd430edf1b8ff501bf6219ce274d430d035d7d7f29e1b50277c789a3"
+    }
+   }
+  }
+ },
+ {
+  "input": {
+   "file": "pixels/files/palette-alpha.png",
+   "origin": "file"
+  },
+  "output": {
+   "pinned": {
+    "id": 23,
+    "width": 128,
+    "height": 128,
+    "bounds": {
+     "x": 0.3281,
+     "y": 0.0938,
+     "w": 0.3438,
+     "h": 0.8438
+    },
+    "aspect": 0.407,
+    "bytes": {
+     "small": 1424,
+     "large": 1424,
+     "xl": 1424
+    }
+   },
+   "meta": {
+    "bounds": {
+     "x": 0.3281,
+     "y": 0.0938,
+     "w": 0.3438,
+     "h": 0.8438
+    },
+    "model": "pinned",
+    "source": null,
+    "aspect": 0.407,
+    "pinned": "file"
+   },
+   "queued": false,
+   "stored": {
+    "small": {
+     "type": "image/webp",
+     "width": 128,
+     "height": 128,
+     "bytes": 1424,
+     "sha256": "297416cb83899f9a4dd602fec51db0229833b3d2951f921f68c60d800da281c5"
+    },
+    "large": {
+     "type": "image/webp",
+     "width": 128,
+     "height": 128,
+     "bytes": 1424,
+     "sha256": "297416cb83899f9a4dd602fec51db0229833b3d2951f921f68c60d800da281c5"
+    },
+    "xl": {
+     "type": "image/webp",
+     "width": 128,
+     "height": 128,
+     "bytes": 1424,
+     "sha256": "297416cb83899f9a4dd602fec51db0229833b3d2951f921f68c60d800da281c5"
+    }
+   }
+  }
+ },
+ {
+  "input": {
+   "file": "pixels/files/lossy-alpha.webp",
+   "origin": "file"
+  },
+  "output": {
+   "pinned": {
+    "id": 24,
+    "width": 128,
+    "height": 128,
+    "bounds": {
+     "x": 0.3281,
+     "y": 0.0938,
+     "w": 0.3438,
+     "h": 0.8438
+    },
+    "aspect": 0.407,
+    "bytes": {
+     "small": 1380,
+     "large": 1380,
+     "xl": 1380
+    }
+   },
+   "meta": {
+    "bounds": {
+     "x": 0.3281,
+     "y": 0.0938,
+     "w": 0.3438,
+     "h": 0.8438
+    },
+    "model": "pinned",
+    "source": null,
+    "aspect": 0.407,
+    "pinned": "file"
+   },
+   "queued": false,
+   "stored": {
+    "small": {
+     "type": "image/webp",
+     "width": 128,
+     "height": 128,
+     "bytes": 1380,
+     "sha256": "f24e1ed6766195b425bd0296148ede261da0d783301ba101b68371fd71447748"
+    },
+    "large": {
+     "type": "image/webp",
+     "width": 128,
+     "height": 128,
+     "bytes": 1380,
+     "sha256": "f24e1ed6766195b425bd0296148ede261da0d783301ba101b68371fd71447748"
+    },
+    "xl": {
+     "type": "image/webp",
+     "width": 128,
+     "height": 128,
+     "bytes": 1380,
+     "sha256": "f24e1ed6766195b425bd0296148ede261da0d783301ba101b68371fd71447748"
+    }
+   }
+  }
+ },
+ {
+  "input": {
+   "file": "pixels/files/lossless-alpha.webp",
+   "origin": "file"
+  },
+  "output": {
+   "pinned": {
+    "id": 25,
+    "width": 128,
+    "height": 128,
+    "bounds": {
+     "x": 0.3281,
+     "y": 0.0938,
+     "w": 0.3438,
+     "h": 0.8438
+    },
+    "aspect": 0.407,
+    "bytes": {
+     "small": 1424,
+     "large": 1424,
+     "xl": 1424
+    }
+   },
+   "meta": {
+    "bounds": {
+     "x": 0.3281,
+     "y": 0.0938,
+     "w": 0.3438,
+     "h": 0.8438
+    },
+    "model": "pinned",
+    "source": null,
+    "aspect": 0.407,
+    "pinned": "file"
+   },
+   "queued": false,
+   "stored": {
+    "small": {
+     "type": "image/webp",
+     "width": 128,
+     "height": 128,
+     "bytes": 1424,
+     "sha256": "af33f261d5d6a35b804800fe0da4c645337f51614bfb9b8c862c596722b00a0d"
+    },
+    "large": {
+     "type": "image/webp",
+     "width": 128,
+     "height": 128,
+     "bytes": 1424,
+     "sha256": "af33f261d5d6a35b804800fe0da4c645337f51614bfb9b8c862c596722b00a0d"
+    },
+    "xl": {
+     "type": "image/webp",
+     "width": 128,
+     "height": 128,
+     "bytes": 1424,
+     "sha256": "af33f261d5d6a35b804800fe0da4c645337f51614bfb9b8c862c596722b00a0d"
+    }
+   }
+  }
+ },
+ {
+  "input": {
+   "file": "pixels/files/alpha.avif",
+   "origin": "file"
+  },
+  "output": {
+   "pinned": {
+    "id": 26,
+    "width": 128,
+    "height": 128,
+    "bounds": {
+     "x": 0.3281,
+     "y": 0.0938,
+     "w": 0.3438,
+     "h": 0.8438
+    },
+    "aspect": 0.407,
+    "bytes": {
+     "small": 2236,
+     "large": 2236,
+     "xl": 2236
+    }
+   },
+   "meta": {
+    "bounds": {
+     "x": 0.3281,
+     "y": 0.0938,
+     "w": 0.3438,
+     "h": 0.8438
+    },
+    "model": "pinned",
+    "source": null,
+    "aspect": 0.407,
+    "pinned": "file"
+   },
+   "queued": false,
+   "stored": {
+    "small": {
+     "type": "image/webp",
+     "width": 128,
+     "height": 128,
+     "bytes": 2236,
+     "sha256": "d7f21cd6606012cc9fa95633cfe7d1120e0d21c8e7e21bba13c25595a8ea8972"
+    },
+    "large": {
+     "type": "image/webp",
+     "width": 128,
+     "height": 128,
+     "bytes": 2236,
+     "sha256": "d7f21cd6606012cc9fa95633cfe7d1120e0d21c8e7e21bba13c25595a8ea8972"
+    },
+    "xl": {
+     "type": "image/webp",
+     "width": 128,
+     "height": 128,
+     "bytes": 2236,
+     "sha256": "d7f21cd6606012cc9fa95633cfe7d1120e0d21c8e7e21bba13c25595a8ea8972"
+    }
+   }
+  }
+ },
+ {
+  "input": {
+   "file": "pixels/files/alpha.gif",
+   "origin": "file"
+  },
+  "output": {
+   "pinned": {
+    "id": 27,
+    "width": 128,
+    "height": 128,
+    "bounds": {
+     "x": 0.3281,
+     "y": 0.1016,
+     "w": 0.3438,
+     "h": 0.8281
+    },
+    "aspect": 0.415,
+    "bytes": {
+     "small": 882,
+     "large": 882,
+     "xl": 882
+    }
+   },
+   "meta": {
+    "bounds": {
+     "x": 0.3281,
+     "y": 0.1016,
+     "w": 0.3438,
+     "h": 0.8281
+    },
+    "model": "pinned",
+    "source": null,
+    "aspect": 0.415,
+    "pinned": "file"
+   },
+   "queued": false,
+   "stored": {
+    "small": {
+     "type": "image/webp",
+     "width": 128,
+     "height": 128,
+     "bytes": 882,
+     "sha256": "564e831a4ebc5cc16acef610ba24ec6d9ace8a07238bf4090a9805c9385826e5"
+    },
+    "large": {
+     "type": "image/webp",
+     "width": 128,
+     "height": 128,
+     "bytes": 882,
+     "sha256": "564e831a4ebc5cc16acef610ba24ec6d9ace8a07238bf4090a9805c9385826e5"
+    },
+    "xl": {
+     "type": "image/webp",
+     "width": 128,
+     "height": 128,
+     "bytes": 882,
+     "sha256": "564e831a4ebc5cc16acef610ba24ec6d9ace8a07238bf4090a9805c9385826e5"
+    }
+   }
+  }
+ },
+ {
+  "input": {
+   "file": "pixels/files/opaque.avif",
+   "origin": "file"
+  },
+  "output": {
+   "error": "The picture has no transparency: it is a photo, not a cut-out",
+   "meta": null,
+   "queued": true,
+   "stored": {
+    "small": null,
+    "large": null,
+    "xl": null
+   }
+  }
+ },
+ {
+  "input": {
+   "file": "pixels/files/lossy.webp",
+   "origin": "file"
+  },
+  "output": {
+   "error": "The picture has no transparency: it is a photo, not a cut-out",
+   "meta": null,
+   "queued": true,
+   "stored": {
+    "small": null,
+    "large": null,
+    "xl": null
+   }
+  }
+ },
+ {
+  "input": {
+   "file": "pixels/files/mask-64.png",
+   "origin": "file"
+  },
+  "output": {
+   "error": "The picture has no transparency: it is a photo, not a cut-out",
+   "meta": null,
+   "queued": true,
+   "stored": {
+    "small": null,
+    "large": null,
+    "xl": null
+   }
+  }
+ }
+]

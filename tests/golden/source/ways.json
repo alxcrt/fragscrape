@@ -1,0 +1,145 @@
+[
+ {
+  "input": "us",
+  "output": {
+   "name": "first",
+   "home": true,
+   "url": "https://www.parfumo.com/x",
+   "budget": [
+    {
+     "age": 0,
+     "urgency": "waiting",
+     "full": 12
+    },
+    {
+     "age": 0,
+     "urgency": "background",
+     "full": 6
+    },
+    {
+     "age": 61,
+     "urgency": "waiting",
+     "full": 45
+    },
+    {
+     "age": 61,
+     "urgency": "background",
+     "full": 20
+    },
+    {
+     "age": 601,
+     "urgency": "waiting",
+     "full": 140
+    },
+    {
+     "age": 601,
+     "urgency": "background",
+     "full": 70
+    },
+    {
+     "age": 3601,
+     "urgency": "waiting",
+     "full": null
+    },
+    {
+     "age": 3601,
+     "urgency": "background",
+     "full": null
+    },
+    {
+     "age": 86401,
+     "urgency": "waiting",
+     "full": null
+    },
+    {
+     "age": 86401,
+     "urgency": "background",
+     "full": null
+    }
+   ],
+   "pauses": [
+    1800,
+    3600,
+    7200,
+    14400,
+    21600,
+    21600,
+    21600,
+    21600
+   ],
+   "gapMs": 1500
+  }
+ },
+ {
+  "input": "eu",
+  "output": {
+   "name": "first-eu",
+   "home": false,
+   "url": "https://www.parfumo.com/x",
+   "proxy": "http://100.64.0.9:13128",
+   "budget": [
+    {
+     "age": 0,
+     "urgency": "waiting",
+     "full": 4
+    },
+    {
+     "age": 0,
+     "urgency": "background",
+     "full": 3
+    },
+    {
+     "age": 61,
+     "urgency": "waiting",
+     "full": 20
+    },
+    {
+     "age": 61,
+     "urgency": "background",
+     "full": 15
+    },
+    {
+     "age": 601,
+     "urgency": "waiting",
+     "full": 60
+    },
+    {
+     "age": 601,
+     "urgency": "background",
+     "full": 45
+    },
+    {
+     "age": 3601,
+     "urgency": "waiting",
+     "full": 300
+    },
+    {
+     "age": 3601,
+     "urgency": "background",
+     "full": 250
+    },
+    {
+     "age": 86401,
+     "urgency": "waiting",
+     "full": null
+    },
+    {
+     "age": 86401,
+     "urgency": "background",
+     "full": null
+    }
+   ],
+   "pauses": [
+    3600,
+    7200,
+    14400,
+    28800,
+    43200,
+    43200,
+    43200,
+    43200
+   ],
+   "gapMs": 2500
+  }
+ }
+]

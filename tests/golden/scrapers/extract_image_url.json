@@ -1,0 +1,70 @@
+[
+ {
+  "input": null,
+  "output": null
+ },
+ {
+  "input": "",
+  "output": null
+ },
+ {
+  "input": "http://media.parfumo.com/a.jpg",
+  "output": "http://media.parfumo.com/a.jpg"
+ },
+ {
+  "input": "https://media.parfumo.com/a.jpg",
+  "output": "https://media.parfumo.com/a.jpg"
+ },
+ {
+  "input": "//media.parfumo.com/a.jpg",
+  "output": "https://media.parfumo.com/a.jpg"
+ },
+ {
+  "input": "/images/a.jpg",
+  "output": "https://www.parfumo.com/images/a.jpg"
+ },
+ {
+  "input": "images/a.jpg",
+  "output": "images/a.jpg"
+ },
+ {
+  "input": "httpx",
+  "output": "httpx"
+ },
+ {
+  "input": "HTTP://x",
+  "output": "HTTP://x"
+ },
+ {
+  "input": " /a.jpg",
+  "output": " /a.jpg"
+ },
+ {
+  "input": "/",
+  "output": "https://www.parfumo.com/"
+ },
+ {
+  "input": "//",
+  "output": "https://"
+ },
+ {
+  "input": "///a",
+  "output": "https:///a"
+ },
+ {
+  "input": "data:image/png;base64,AAAA",
+  "output": "data:image/png;base64,AAAA"
+ },
+ {
+  "input": "?a=1",
+  "output": "?a=1"
+ },
+ {
+  "input": "#a",
+  "output": "#a"
+ },
+ {
+  "input": "h",
+  "output": "h"
+ }
+]

@@ -1,0 +1,6 @@
+Disallow: /checkout/{n}/
+Disallow: /*?sort={n}
+Disallow: /suche/{n}*
+Allow: /p/*/bewertungen-{n}$
+Disallow: /*/filter-{n}/
+Disallow: /konto/{n}

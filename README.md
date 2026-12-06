@@ -5,22 +5,23 @@ details, prices per bottle size, rankings, counts, and bottle images with the ba
 removed. It keeps its own catalog in SQLite, which grows with every lookup, and reads two
 public fragrance sites only for what it does not hold yet.
 
-Built with TypeScript, Express, SQLite (`better-sqlite3`), `sharp` and ONNX Runtime.
+Built with Rust, SQLite and ONNX Runtime.
 
 ## Running it
 
-Node.js 22 or newer, and a current `curl` on the path (pages are fetched with it).
+Install the Rust toolchain from `rust-toolchain.toml`, a C/C++ toolchain, CMake, NASM,
+Perl, pkg-config and a current `curl`. Cargo builds the image codecs and links the CPU
+ONNX Runtime.
 
 ```bash
-npm ci
 cp .env.example .env    # set API_KEYS
-npm run dev             # or: npm run build && npm start
-npm test
+cargo run --release --locked
+cargo test --locked
 ```
 
 ## Docker / server deployment
 
-The repository includes a `Dockerfile` (Node 22 on Debian 13) and a `compose.yaml` for running
+The repository includes a `Dockerfile` (Rust on Debian 13) and a `compose.yaml` for running
 the API as a hardened, read-only container with a persistent `/app/data` volume.
 
 ```bash
@@ -35,7 +36,7 @@ Settings (environment variables):
 | `REQUIRE_API_KEY` | Refuse to start when `API_KEYS` is empty | `false` (`true` in Docker) |
 | `PORT` | Port the server listens on | `3000` |
 | `DATABASE_PATH` | SQLite database file | `./data/fragscrape.db` |
-| `TRUST_PROXY` | Express `trust proxy` setting so rate limiting sees the real client IP behind a reverse proxy (`false`, `true`, a hop count, or a subnet list) | off (`1` in Docker) |
+| `TRUST_PROXY` | Trusted proxy hops or networks so rate limiting sees the real client IP behind a reverse proxy (`false`, `true`, a hop count, or a subnet list) | off (`1` in Docker) |
 | `PUBLIC_URL` | Base URL used for image links in responses | request host |
 | `RATE_LIMIT_WINDOW_MS` / `RATE_LIMIT_MAX_REQUESTS` | Requests allowed per client in a time window | `900000` / `100` |
 | `LOG_LEVEL` / `LOG_CONSOLE_LEVEL` | Log level of the log files / of the console in production | `info` / `warn` (`info` in Docker) |
@@ -65,6 +66,7 @@ A fast, source-neutral API backed by a local SQLite catalog that grows with ever
 | `GET /api/stats` | How many perfumes and brands there are, per year, with shares of notes, wearers and countries |
 | `GET /api/perfumes/{id}/prices` | What online shops ask for a perfume, per bottle size, with one estimate for the size named |
 | `POST /api/prices` | The same for up to 50 perfumes at once (a shelf) |
+| `GET /api/changes?since=&limit=` | Cursor-based feed of catalog records, details and pictures updated since the last read |
 | `GET /images/{id}.webp?size=small\|large\|xl` | Optimised WebP images (public, cached) |
 
 Answers come from the local catalog first; only missing data is fetched live, then stored. Details
@@ -79,14 +81,14 @@ serves the plain product photo; afterwards the API returns the final URL. `/heal
 Image URLs carry a version (`?v=`) that changes with the pipeline.
 
 A few bottles come out wrong whatever the model does (clear or white glass on a white background). For
-those, a cut-out that someone has looked at can be pinned from inside the container; the pipeline then
+those, a cut-out that someone has looked at can be pinned with `/app/fragscrape` inside the container; the pipeline then
 leaves it alone until it is unpinned:
 
 ```bash
-node dist/cli/pin.js file <id> [origin] < cutout.png   # any picture with transparency
-node dist/cli/pin.js second <id>...                     # the second data source's own cut-out
-node dist/cli/pin.js list
-node dist/cli/pin.js unpin <id>...                      # back to the pipeline's cut-out
+fragscrape pin file <id> [origin] < cutout.png   # any picture with transparency
+fragscrape pin second <id>...                     # the second data source's own cut-out
+fragscrape pin list
+fragscrape pin unpin <id>...                      # back to the pipeline's cut-out
 ```
 
 The pipeline cuts out one of the two sources' photos. The second one is used only when it shows the same
@@ -95,8 +97,8 @@ photos show different things (a travel spray, a box, another edition) and the ru
 choose by hand after looking at both; the pipeline then renders that photo and keeps the choice:
 
 ```bash
-node dist/cli/pin.js photo <id> first|second            # this source's photo, from now on
-node dist/cli/pin.js photo <id> auto                    # back to the rule
+fragscrape pin photo <id> first|second            # this source's photo, from now on
+fragscrape pin photo <id> auto                    # back to the rule
 ```
 
 `GET /health` stays unauthenticated for container health checks. Interactive API docs (Swagger UI) are at `/docs`, and the OpenAPI spec at `/openapi.json`; both are public, but requests made from the docs page still need a key (**Authorize**).
@@ -364,10 +366,10 @@ results to the browser. Never ship the API key in client-side code. Images under
   above a real page); stored images are never limited.
 
 ### 9. Compatibility and changelog
-Changes only **add** fields or endpoints; existing ones keep working, so apps don't
-need updating for each release. A breaking change would bump the major version
-(`info.version` here, `apiVersion` in `/health`) and be announced.
+The deployed API version is shown in OpenAPI's `info.version` and in `/health`
+`apiVersion` field. API 3.0 preserves the successful response fields used by 2.12 clients.
 
+- **3.0.0**: The Rust service opens the existing SQLite database in place. Perfume records include `label` and `picture`. Batch answers include `missing` when requested IDs are absent, price answers include `pricingRevision`, and busy responses carry `Retry-After`. The new `/api/changes` route provides a cursor for targeted cache refreshes. Invalid JSON now returns 400 and unsupported methods on known routes return 405.
 - **2.12.0**: `GET /api/perfumes?ids=…&include=notes` adds each perfume's notes to the batch answer, the same notes its own answer gives, from what is stored; a perfume whose details are still to be read has `notesPending: true`, and the answer `incomplete` with `retryAfter`. Without `include` the answer is unchanged. Opening a perfume while its details are being read in the background no longer answers 503 when the background's share of requests runs out.
 - **2.11.7**: perfumes of the five largest houses (The Dua Brand, Avon, Zara, Victoria's Secret, Bath & Body Works) are now matched with the second source, which confirms and fills their notes, accords and votes and offers a second photo: each house's listing had been too large to read. A perfume first found by search has its photo chosen (and its cut-out made again, if the other photo wins) as soon as its page is found, not a day later. Answers keep their shape.
 - **2.11.6**: a perfume opened while its page is already being read (opened on two screens at once, or warmed by a scan or search and then opened) waits for that one reading instead of asking the source a second time. Answers are unchanged.

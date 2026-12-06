@@ -1,0 +1,307 @@
+[
+ {
+  "input": "bottle-800-outline.jpg",
+  "output": {
+   "width": 800,
+   "height": 800,
+   "stats": {
+    "product": 650,
+    "solid": 0.8912037037037037,
+    "aspect": 0.5192307692307693,
+    "plain": 1
+   },
+   "placeholder": false,
+   "difference": 38.494791666666664
+  }
+ },
+ {
+  "input": "bottle-800-washed.jpg",
+  "output": {
+   "width": 800,
+   "height": 800,
+   "stats": {
+    "product": 484,
+    "solid": 0.4645161290322581,
+    "aspect": 0.5290322580645161,
+    "plain": 1
+   },
+   "placeholder": false,
+   "difference": 40.364583333333336
+  }
+ },
+ {
+  "input": "bottle-500-outline.jpg",
+  "output": {
+   "width": 500,
+   "height": 500,
+   "stats": {
+    "product": 406,
+    "solid": 0.8912037037037037,
+    "aspect": 0.5192307692307693,
+    "plain": 1
+   },
+   "placeholder": false,
+   "difference": 38.322916666666664
+  }
+ },
+ {
+  "input": "bottle-1600-outline.jpg",
+  "output": {
+   "width": 1600,
+   "height": 1600,
+   "stats": {
+    "product": 1300,
+    "solid": 0.8912037037037037,
+    "aspect": 0.5192307692307693,
+    "plain": 1
+   },
+   "placeholder": false,
+   "difference": 38.5234375
+  }
+ },
+ {
+  "input": "bottle-2400-outline.jpg",
+  "output": {
+   "width": 2400,
+   "height": 2400,
+   "stats": {
+    "product": 1950,
+    "solid": 0.8912927350427351,
+    "aspect": 0.5192307692307693,
+    "plain": 1
+   },
+   "placeholder": false,
+   "difference": 38.502604166666664
+  }
+ },
+ {
+  "input": "boxed-800.jpg",
+  "output": {
+   "width": 800,
+   "height": 800,
+   "stats": {
+    "product": 666,
+    "solid": 0.9381640721522115,
+    "aspect": 0.7136150234741784,
+    "plain": 1
+   },
+   "placeholder": false,
+   "difference": 32.869791666666664
+  }
+ },
+ {
+  "input": "boxed-2400.jpg",
+  "output": {
+   "width": 2400,
+   "height": 2400,
+   "stats": {
+    "product": 1997,
+    "solid": 0.9381640721522115,
+    "aspect": 0.7136150234741784,
+    "plain": 1
+   },
+   "placeholder": false,
+   "difference": 32.916666666666664
+  }
+ },
+ {
+  "input": "scene-800.jpg",
+  "output": {
+   "width": 800,
+   "height": 800,
+   "stats": {
+    "product": 800,
+    "solid": 0.5697457901554405,
+    "aspect": 1.3264248704663213,
+    "plain": 0.5725490196078431
+   },
+   "placeholder": false,
+   "difference": 49.8125
+  }
+ },
+ {
+  "input": "coming-soon.png",
+  "output": {
+   "width": 1024,
+   "height": 1536,
+   "stats": {
+    "product": 1164,
+    "solid": 0.7897278722020991,
+    "aspect": 0.5721649484536082,
+    "plain": 1
+   },
+   "placeholder": true,
+   "difference": 1.5989583333333333
+  }
+ },
+ {
+  "input": "coming-soon-300.jpg",
+  "output": {
+   "width": 300,
+   "height": 450,
+   "stats": {
+    "product": 341,
+    "solid": 0.7908888269713013,
+    "aspect": 0.5721649484536082,
+    "plain": 1
+   },
+   "placeholder": true,
+   "difference": 2.9479166666666665
+  }
+ },
+ {
+  "input": "plain-bottle.jpg",
+  "output": {
+   "width": 600,
+   "height": 900,
+   "stats": {
+    "product": 682,
+    "solid": 0.8789548524706718,
+    "aspect": 0.4484536082474227,
+    "plain": 1
+   },
+   "placeholder": false,
+   "difference": 24.763020833333332
+  }
+ },
+ {
+  "input": "grey-400x600.png",
+  "output": {
+   "width": 400,
+   "height": 600,
+   "stats": null,
+   "placeholder": false,
+   "difference": 18.966145833333332
+  }
+ },
+ {
+  "input": "studio-amber-1200.jpg",
+  "output": {
+   "width": 1200,
+   "height": 1200,
+   "stats": {
+    "product": 1031,
+    "solid": 0.7678695350451076,
+    "aspect": 0.5954545454545455,
+    "plain": 1
+   },
+   "placeholder": false,
+   "difference": 25.859375
+  }
+ },
+ {
+  "input": "studio-clear-1000.jpg",
+  "output": {
+   "width": 1000,
+   "height": 1000,
+   "stats": {
+    "product": 898,
+    "solid": 0.772703213610586,
+    "aspect": 0.5,
+    "plain": 1
+   },
+   "placeholder": false,
+   "difference": 32.986979166666664
+  }
+ },
+ {
+  "input": "studio-rose-900x1200.jpg",
+  "output": {
+   "width": 900,
+   "height": 1200,
+   "stats": {
+    "product": 1036,
+    "solid": 0.6877224736048265,
+    "aspect": 0.3393665158371041,
+    "plain": 1
+   },
+   "placeholder": false,
+   "difference": 19.260416666666668
+  }
+ },
+ {
+  "input": "studio-tall-700x1400.webp",
+  "output": {
+   "width": 700,
+   "height": 1400,
+   "stats": {
+    "product": 1318,
+    "solid": 0.7612811203319502,
+    "aspect": 0.13278008298755187,
+    "plain": 1
+   },
+   "placeholder": false,
+   "difference": 31.682291666666668
+  }
+ },
+ {
+  "input": "studio-amber-160.jpg",
+  "output": {
+   "width": 160,
+   "height": 160,
+   "stats": {
+    "product": 134,
+    "solid": 0.8126678010966156,
+    "aspect": 0.5720930232558139,
+    "plain": 1
+   },
+   "placeholder": false,
+   "difference": 25.859375
+  }
+ },
+ {
+  "input": "studio-grey.jpg",
+  "output": {
+   "width": 640,
+   "height": 640,
+   "stats": {
+    "product": 575,
+    "solid": 0.7726654064272211,
+    "aspect": 0.5,
+    "plain": 1
+   },
+   "placeholder": false,
+   "difference": 33.127604166666664
+  }
+ },
+ {
+  "input": "cutout-rose-600.png",
+  "output": {
+   "width": 600,
+   "height": 600,
+   "stats": {
+    "product": 502,
+    "solid": 0.7693819031435853,
+    "aspect": 0.411214953271028,
+    "plain": 1
+   },
+   "placeholder": false,
+   "difference": 29.979166666666668
+  }
+ },
+ {
+  "input": "coming-soon-cropped.webp",
+  "output": {
+   "width": 400,
+   "height": 600,
+   "stats": {
+    "product": 473,
+    "solid": 0.7929401635815756,
+    "aspect": 0.5693069306930693,
+    "plain": 1
+   },
+   "placeholder": true,
+   "difference": 3.9192708333333335
+  }
+ },
+ {
+  "input": "white-200.png",
+  "output": {
+   "width": 200,
+   "height": 200,
+   "stats": null,
+   "placeholder": false,
+   "difference": 34.924479166666664
+  }
+ }
+]

@@ -1,0 +1,178 @@
+[
+ {
+  "input": null,
+  "output": null
+ },
+ {
+  "input": "",
+  "output": null
+ },
+ {
+  "input": "https://media.parfumo.com/perfumes/66/66dd48_aventus-creed_1200.jpg?width=240&aspect_ratio=1:1",
+  "output": "perfumes/66/66dd48_aventus-creed_1200.jpg"
+ },
+ {
+  "input": "https://media.parfumo.com/perfumes/66/66dd48_aventus-creed_1200.jpg",
+  "output": "perfumes/66/66dd48_aventus-creed_1200.jpg"
+ },
+ {
+  "input": "https://media.parfumo.com/perfumes/50/50639a-baccarat_1200.jpg?w=1",
+  "output": "perfumes/50/50639a-baccarat_1200.jpg"
+ },
+ {
+  "input": "https://media.parfumo.com/perfumes/f7/f7f71f-club-de-nuit-intense-man-eau-de-toilette-armaf_1200.jpg?width=120",
+  "output": "perfumes/f7/f7f71f-club-de-nuit-intense-man-eau-de-toilette-armaf_1200.jpg"
+ },
+ {
+  "input": "https://media.parfumo.com/perfumes/AB/ABCDEF_upper_1200.jpg",
+  "output": "perfumes/AB/ABCDEF_upper_1200.jpg"
+ },
+ {
+  "input": "https://media.parfumo.com/PERFUMES/aB/Ab12eF-mixed_1200.jpg",
+  "output": "PERFUMES/aB/Ab12eF-mixed_1200.jpg"
+ },
+ {
+  "input": "https://media.parfumo.com/Perfumes/0a/0A1B2C_x.jpg",
+  "output": "Perfumes/0a/0A1B2C_x.jpg"
+ },
+ {
+  "input": "https://media.parfumo.com/perfumes/66/66dd4_five.jpg",
+  "output": "perfumes/66/66dd4_five.jpg"
+ },
+ {
+  "input": "https://media.parfumo.com/perfumes/66/66dd481_seven.jpg",
+  "output": "perfumes/66/66dd481_seven.jpg"
+ },
+ {
+  "input": "https://media.parfumo.com/perfumes/66/66dd48.jpg",
+  "output": "perfumes/66/66dd48.jpg"
+ },
+ {
+  "input": "https://media.parfumo.com/perfumes/66/66dd48",
+  "output": "perfumes/66/66dd48"
+ },
+ {
+  "input": "https://media.parfumo.com/perfumes/6/66dd48_one.jpg",
+  "output": "perfumes/6/66dd48_one.jpg"
+ },
+ {
+  "input": "https://media.parfumo.com/perfumes/666/66dd48_three.jpg",
+  "output": "perfumes/666/66dd48_three.jpg"
+ },
+ {
+  "input": "https://media.parfumo.com/perfumes/gg/66dd48_no-hex.jpg",
+  "output": "perfumes/gg/66dd48_no-hex.jpg"
+ },
+ {
+  "input": "https://media.parfumo.com/perfumes/66/66ddzz_no-hex.jpg",
+  "output": "perfumes/66/66ddzz_no-hex.jpg"
+ },
+ {
+  "input": "https://media.parfumo.com/perfumes/12/abcdef_other-folder.jpg",
+  "output": "perfumes/12/abcdef_other-folder.jpg"
+ },
+ {
+  "input": "https://media.parfumo.com/perfumes/66/66dd4g_x.jpg/perfumes/77/77aa11-second.jpg",
+  "output": "perfumes/66/66dd4g_x.jpg/perfumes/77/77aa11-second.jpg"
+ },
+ {
+  "input": "https://media.parfumo.com/perfumes/66/66dd48_first.jpg?next=/perfumes/77/77aa11_second.jpg",
+  "output": "perfumes/66/66dd48_first.jpg"
+ },
+ {
+  "input": "https://media.parfumo.com/perfumeſ/66/66dd48_long-s.jpg",
+  "output": "perfumeſ/66/66dd48_long-s.jpg"
+ },
+ {
+  "input": "https://media.parfumo.com/perfumes/６６/66dd48_fullwidth.jpg",
+  "output": "perfumes/６６/66dd48_fullwidth.jpg"
+ },
+ {
+  "input": "https://media.parfumo.com/perfumes/66/\n66dd48_line.jpg",
+  "output": "perfumes/66/\n66dd48_line.jpg"
+ },
+ {
+  "input": "https://media.parfumo.com/perfumes/66/66dd48 _space.jpg",
+  "output": "perfumes/66/66dd48 _space.jpg"
+ },
+ {
+  "input": "https://media.parfumo.com/perfumes/66/66dd48__two.jpg",
+  "output": "perfumes/66/66dd48__two.jpg"
+ },
+ {
+  "input": "https://media.parfumo.com/perfumes/66/66dd48-_both.jpg",
+  "output": "perfumes/66/66dd48-_both.jpg"
+ },
+ {
+  "input": "https://media.parfumo.com/",
+  "output": ""
+ },
+ {
+  "input": "https://media.parfumo.com/?width=240",
+  "output": ""
+ },
+ {
+  "input": "https://media.parfumo.com/a?b?c",
+  "output": "a"
+ },
+ {
+  "input": "https://media.parfumo.com/perfumes/66/66dd48_x.jpg#frag?not-a-query",
+  "output": "perfumes/66/66dd48_x.jpg#frag"
+ },
+ {
+  "input": "https://media.parfumo.com/perfumes/66/66dd48_é ü 香水 🧴.jpg?x=é",
+  "output": "perfumes/66/66dd48_é ü 香水 🧴.jpg"
+ },
+ {
+  "input": "HTTPS://MEDIA.PARFUMO.COM/perfumes/66/66dd48_x.jpg",
+  "output": null
+ },
+ {
+  "input": "http://media.parfumo.com/perfumes/66/66dd48_x.jpg",
+  "output": null
+ },
+ {
+  "input": "https://media.parfumo.com",
+  "output": null
+ },
+ {
+  "input": "https://media.parfumo.com.evil.example/perfumes/66/66dd48_x.jpg",
+  "output": null
+ },
+ {
+  "input": " https://media.parfumo.com/perfumes/66/66dd48_x.jpg",
+  "output": null
+ },
+ {
+  "input": "https://evil.example/perfumes/50/50639a-x.jpg",
+  "output": null
+ },
+ {
+  "input": "//media.parfumo.com/perfumes/50/50639a-x.jpg",
+  "output": null
+ },
+ {
+  "input": "/perfumes/50/50639a-x.jpg",
+  "output": null
+ },
+ {
+  "input": "perfumes/50/50639a-x.jpg",
+  "output": null
+ },
+ {
+  "input": "https://media.parfumo.com/user_images/12/abcdef_me.jpg",
+  "output": "user_images/12/abcdef_me.jpg"
+ },
+ {
+  "input": "data:image/gif;base64,R0lGODlhAQABAAAAACw=",
+  "output": null
+ },
+ {
+  "input": "https://fimgs.net/mdimg/perfume/o.10131.jpg",
+  "output": null
+ },
+ {
+  "input": "🧴",
+  "output": null
+ }
+]

@@ -1,0 +1,2630 @@
+[
+ {
+  "input": "Creed",
+  "output": "creed"
+ },
+ {
+  "input": "Dior",
+  "output": "dior"
+ },
+ {
+  "input": "Chanel",
+  "output": "chanel"
+ },
+ {
+  "input": "Tom Ford",
+  "output": "tomford"
+ },
+ {
+  "input": "Yves Saint Laurent",
+  "output": "yvessaintlaurent"
+ },
+ {
+  "input": "Maison Francis Kurkdjian",
+  "output": "maisonfranciskurkdjian"
+ },
+ {
+  "input": "Parfums de Marly",
+  "output": "parfumsdemarly"
+ },
+ {
+  "input": "Giorgio Armani",
+  "output": "giorgioarmani"
+ },
+ {
+  "input": "Emporio Armani",
+  "output": "emporioarmani"
+ },
+ {
+  "input": "Armani",
+  "output": "armani"
+ },
+ {
+  "input": "Jean Paul Gaultier",
+  "output": "jeanpaulgaultier"
+ },
+ {
+  "input": "Paco Rabanne",
+  "output": "pacorabanne"
+ },
+ {
+  "input": "Rabanne",
+  "output": "rabanne"
+ },
+ {
+  "input": "By Kilian",
+  "output": "bykilian"
+ },
+ {
+  "input": "Kilian",
+  "output": "kilian"
+ },
+ {
+  "input": "Le Labo",
+  "output": "lelabo"
+ },
+ {
+  "input": "Byredo",
+  "output": "byredo"
+ },
+ {
+  "input": "Diptyque",
+  "output": "diptyque"
+ },
+ {
+  "input": "Guerlain",
+  "output": "guerlain"
+ },
+ {
+  "input": "Hermès",
+  "output": "hermes"
+ },
+ {
+  "input": "Lancôme",
+  "output": "lancome"
+ },
+ {
+  "input": "Givenchy",
+  "output": "givenchy"
+ },
+ {
+  "input": "Versace",
+  "output": "versace"
+ },
+ {
+  "input": "Prada",
+  "output": "prada"
+ },
+ {
+  "input": "Gucci",
+  "output": "gucci"
+ },
+ {
+  "input": "Burberry",
+  "output": "burberry"
+ },
+ {
+  "input": "Bvlgari",
+  "output": "bvlgari"
+ },
+ {
+  "input": "Cartier",
+  "output": "cartier"
+ },
+ {
+  "input": "Montblanc",
+  "output": "montblanc"
+ },
+ {
+  "input": "Mugler",
+  "output": "mugler"
+ },
+ {
+  "input": "Thierry Mugler",
+  "output": "thierrymugler"
+ },
+ {
+  "input": "Viktor&Rolf",
+  "output": "viktorrolf"
+ },
+ {
+  "input": "Dolce & Gabbana",
+  "output": "dolcegabbana"
+ },
+ {
+  "input": "D.S. & Durga",
+  "output": "dsdurga"
+ },
+ {
+  "input": "Amouage",
+  "output": "amouage"
+ },
+ {
+  "input": "Xerjoff",
+  "output": "xerjoff"
+ },
+ {
+  "input": "Nishane",
+  "output": "nishane"
+ },
+ {
+  "input": "Initio Parfums Privés",
+  "output": "initioparfumsprives"
+ },
+ {
+  "input": "Mancera",
+  "output": "mancera"
+ },
+ {
+  "input": "Montale",
+  "output": "montale"
+ },
+ {
+  "input": "Lattafa",
+  "output": "lattafa"
+ },
+ {
+  "input": "Armaf",
+  "output": "armaf"
+ },
+ {
+  "input": "Afnan Perfumes",
+  "output": "afnanperfumes"
+ },
+ {
+  "input": "Al Haramain",
+  "output": "alharamain"
+ },
+ {
+  "input": "Rasasi",
+  "output": "rasasi"
+ },
+ {
+  "input": "Ajmal",
+  "output": "ajmal"
+ },
+ {
+  "input": "Swiss Arabian",
+  "output": "swissarabian"
+ },
+ {
+  "input": "Maison Alhambra",
+  "output": "maisonalhambra"
+ },
+ {
+  "input": "Paris Corner",
+  "output": "pariscorner"
+ },
+ {
+  "input": "French Avenue",
+  "output": "frenchavenue"
+ },
+ {
+  "input": "Fragrance World",
+  "output": "fragranceworld"
+ },
+ {
+  "input": "Ahmed Al Maghribi",
+  "output": "ahmedalmaghribi"
+ },
+ {
+  "input": "Al Ambra",
+  "output": "alambra"
+ },
+ {
+  "input": "Al-Jazeera",
+  "output": "aljazeera"
+ },
+ {
+  "input": "Zara",
+  "output": "zara"
+ },
+ {
+  "input": "Lush",
+  "output": "lush"
+ },
+ {
+  "input": "Essential Parfums",
+  "output": "essentialparfums"
+ },
+ {
+  "input": "Bon Parfumeur",
+  "output": "bonparfumeur"
+ },
+ {
+  "input": "Serge Lutens",
+  "output": "sergelutens"
+ },
+ {
+  "input": "Frédéric Malle",
+  "output": "fredericmalle"
+ },
+ {
+  "input": "Etat Libre d'Orange",
+  "output": "etatlibredorange"
+ },
+ {
+  "input": "L'Artisan Parfumeur",
+  "output": "lartisanparfumeur"
+ },
+ {
+  "input": "Penhaligon's",
+  "output": "penhaligons"
+ },
+ {
+  "input": "Jo Malone London",
+  "output": "jomalonelondon"
+ },
+ {
+  "input": "Acqua di Parma",
+  "output": "acquadiparma"
+ },
+ {
+  "input": "Maison Margiela",
+  "output": "maisonmargiela"
+ },
+ {
+  "input": "Juliette Has a Gun",
+  "output": "juliettehasagun"
+ },
+ {
+  "input": "Escentric Molecules",
+  "output": "escentricmolecules"
+ },
+ {
+  "input": "Comme des Garçons",
+  "output": "commedesgarcons"
+ },
+ {
+  "input": "Issey Miyake",
+  "output": "isseymiyake"
+ },
+ {
+  "input": "Kenzo",
+  "output": "kenzo"
+ },
+ {
+  "input": "Calvin Klein",
+  "output": "calvinklein"
+ },
+ {
+  "input": "Hugo Boss",
+  "output": "hugoboss"
+ },
+ {
+  "input": "Ralph Lauren",
+  "output": "ralphlauren"
+ },
+ {
+  "input": "Carolina Herrera",
+  "output": "carolinaherrera"
+ },
+ {
+  "input": "Narciso Rodriguez",
+  "output": "narcisorodriguez"
+ },
+ {
+  "input": "Chloé",
+  "output": "chloe"
+ },
+ {
+  "input": "Estée Lauder",
+  "output": "esteelauder"
+ },
+ {
+  "input": "Clinique",
+  "output": "clinique"
+ },
+ {
+  "input": "Davidoff",
+  "output": "davidoff"
+ },
+ {
+  "input": "Azzaro",
+  "output": "azzaro"
+ },
+ {
+  "input": "Loewe",
+  "output": "loewe"
+ },
+ {
+  "input": "Bottega Veneta",
+  "output": "bottegaveneta"
+ },
+ {
+  "input": "Valentino",
+  "output": "valentino"
+ },
+ {
+  "input": "Moschino",
+  "output": "moschino"
+ },
+ {
+  "input": "Trussardi",
+  "output": "trussardi"
+ },
+ {
+  "input": "Salvatore Ferragamo",
+  "output": "salvatoreferragamo"
+ },
+ {
+  "input": "Roja Parfums",
+  "output": "rojaparfums"
+ },
+ {
+  "input": "Clive Christian",
+  "output": "clivechristian"
+ },
+ {
+  "input": "Memo Paris",
+  "output": "memoparis"
+ },
+ {
+  "input": "Tiziana Terenzi",
+  "output": "tizianaterenzi"
+ },
+ {
+  "input": "Orto Parisi",
+  "output": "ortoparisi"
+ },
+ {
+  "input": "Nasomatto",
+  "output": "nasomatto"
+ },
+ {
+  "input": "Zoologist",
+  "output": "zoologist"
+ },
+ {
+  "input": "Imaginary Authors",
+  "output": "imaginaryauthors"
+ },
+ {
+  "input": "Solstice Scents",
+  "output": "solsticescents"
+ },
+ {
+  "input": "Alkemia",
+  "output": "alkemia"
+ },
+ {
+  "input": "Reef",
+  "output": "reef"
+ },
+ {
+  "input": "Rayhaan",
+  "output": "rayhaan"
+ },
+ {
+  "input": "Sense Dubai",
+  "output": "sensedubai"
+ },
+ {
+  "input": "Hamidi Oud & Perfumes",
+  "output": "hamidioudperfumes"
+ },
+ {
+  "input": "Divine",
+  "output": "divine"
+ },
+ {
+  "input": "Lorenzo Villoresi",
+  "output": "lorenzovilloresi"
+ },
+ {
+  "input": "Maison Tahité – Officine Creative Profumi",
+  "output": "maisontahiteofficinecreativeprofumi"
+ },
+ {
+  "input": "Carrement Belle",
+  "output": "carrementbelle"
+ },
+ {
+  "input": "Risingwave",
+  "output": "risingwave"
+ },
+ {
+  "input": "Leighton Denny",
+  "output": "leightondenny"
+ },
+ {
+  "input": "Les Parfums de Rosine",
+  "output": "lesparfumsderosine"
+ },
+ {
+  "input": "Fleur de Grasse",
+  "output": "fleurdegrasse"
+ },
+ {
+  "input": "Luxury Concept Perfumes",
+  "output": "luxuryconceptperfumes"
+ },
+ {
+  "input": "4711",
+  "output": "4711"
+ },
+ {
+  "input": "27 87",
+  "output": "2787"
+ },
+ {
+  "input": "Nº 1 Parfums",
+  "output": "no1parfums"
+ },
+ {
+  "input": "Atelier Cologne",
+  "output": "ateliercologne"
+ },
+ {
+  "input": "Maison Crivelli",
+  "output": "maisoncrivelli"
+ },
+ {
+  "input": "Parfum d'Empire",
+  "output": "parfumdempire"
+ },
+ {
+  "input": "Histoires de Parfums",
+  "output": "histoiresdeparfums"
+ },
+ {
+  "input": "The Different Company",
+  "output": "thedifferentcompany"
+ },
+ {
+  "input": "Ex Nihilo",
+  "output": "exnihilo"
+ },
+ {
+  "input": "Goldfield & Banks",
+  "output": "goldfieldbanks"
+ },
+ {
+  "input": "Vilhelm Parfumerie",
+  "output": "vilhelmparfumerie"
+ },
+ {
+  "input": "Stéphane Humbert Lucas 777",
+  "output": "stephanehumbertlucas777"
+ },
+ {
+  "input": "BDK Parfums",
+  "output": "bdkparfums"
+ },
+ {
+  "input": "Kajal",
+  "output": "kajal"
+ },
+ {
+  "input": "Gissah",
+  "output": "gissah"
+ },
+ {
+  "input": "Ibraheem Al Qurashi",
+  "output": "ibraheemalqurashi"
+ },
+ {
+  "input": "Arabian Oud",
+  "output": "arabianoud"
+ },
+ {
+  "input": "Abdul Samad Al Qurashi",
+  "output": "abdulsamadalqurashi"
+ },
+ {
+  "input": "Khadlaj",
+  "output": "khadlaj"
+ },
+ {
+  "input": "Zimaya",
+  "output": "zimaya"
+ },
+ {
+  "input": "Ard Al Zaafaran",
+  "output": "ardalzaafaran"
+ },
+ {
+  "input": "Roses are Roses",
+  "output": "rosesareroses"
+ },
+ {
+  "input": "Al-Muhib",
+  "output": "almuhib"
+ },
+ {
+  "input": "rayhaan",
+  "output": "rayhaan"
+ },
+ {
+  "input": "Coral",
+  "output": "coral"
+ },
+ {
+  "input": "Atoll",
+  "output": "atoll"
+ },
+ {
+  "input": "Atelier A",
+  "output": "ateliera"
+ },
+ {
+  "input": "Atelier B",
+  "output": "atelierb"
+ },
+ {
+  "input": "Atelier C",
+  "output": "atelierc"
+ },
+ {
+  "input": "Atelier D",
+  "output": "atelierd"
+ },
+ {
+  "input": "Maison Tahité",
+  "output": "maisontahite"
+ },
+ {
+  "input": "",
+  "output": ""
+ },
+ {
+  "input": " ",
+  "output": ""
+ },
+ {
+  "input": "   ",
+  "output": ""
+ },
+ {
+  "input": "\t",
+  "output": ""
+ },
+ {
+  "input": "\n",
+  "output": ""
+ },
+ {
+  "input": " \t\n\r ",
+  "output": ""
+ },
+ {
+  "input": " ",
+  "output": ""
+ },
+ {
+  "input": "  ",
+  "output": ""
+ },
+ {
+  "input": "﻿",
+  "output": ""
+ },
+ {
+  "input": " ",
+  "output": ""
+ },
+ {
+  "input": "᠎",
+  "output": ""
+ },
+ {
+  "input": "​",
+  "output": ""
+ },
+ {
+  "input": " ",
+  "output": ""
+ },
+ {
+  "input": " ",
+  "output": ""
+ },
+ {
+  "input": "　",
+  "output": ""
+ },
+ {
+  "input": "a",
+  "output": "a"
+ },
+ {
+  "input": "A",
+  "output": "a"
+ },
+ {
+  "input": "é",
+  "output": "e"
+ },
+ {
+  "input": "É",
+  "output": "e"
+ },
+ {
+  "input": "ß",
+  "output": ""
+ },
+ {
+  "input": "ẞ",
+  "output": ""
+ },
+ {
+  "input": "ı",
+  "output": ""
+ },
+ {
+  "input": "İ",
+  "output": "i"
+ },
+ {
+  "input": "İstanbul",
+  "output": "istanbul"
+ },
+ {
+  "input": "ǅ",
+  "output": "dz"
+ },
+ {
+  "input": "ﬁ",
+  "output": "fi"
+ },
+ {
+  "input": "ﬃ",
+  "output": "ffi"
+ },
+ {
+  "input": "Ǆ",
+  "output": "dz"
+ },
+ {
+  "input": "ſ",
+  "output": "s"
+ },
+ {
+  "input": "K",
+  "output": "k"
+ },
+ {
+  "input": "Å",
+  "output": "a"
+ },
+ {
+  "input": "Ω",
+  "output": ""
+ },
+ {
+  "input": "µ",
+  "output": ""
+ },
+ {
+  "input": "ª",
+  "output": "a"
+ },
+ {
+  "input": "º",
+  "output": "o"
+ },
+ {
+  "input": "°",
+  "output": ""
+ },
+ {
+  "input": "№",
+  "output": "no"
+ },
+ {
+  "input": "№5",
+  "output": "no5"
+ },
+ {
+  "input": "℡",
+  "output": "tel"
+ },
+ {
+  "input": "™",
+  "output": "tm"
+ },
+ {
+  "input": "®",
+  "output": ""
+ },
+ {
+  "input": "©",
+  "output": ""
+ },
+ {
+  "input": "N°5",
+  "output": "no5"
+ },
+ {
+  "input": "N° 5",
+  "output": "no5"
+ },
+ {
+  "input": "N °5",
+  "output": "no5"
+ },
+ {
+  "input": "N ° 5",
+  "output": "no5"
+ },
+ {
+  "input": "n°5",
+  "output": "no5"
+ },
+ {
+  "input": "Nº5",
+  "output": "no5"
+ },
+ {
+  "input": "Nº 5",
+  "output": "no5"
+ },
+ {
+  "input": "nº5",
+  "output": "no5"
+ },
+ {
+  "input": "N°",
+  "output": "no"
+ },
+ {
+  "input": "N°°5",
+  "output": "no5"
+ },
+ {
+  "input": "N° º 5",
+  "output": "noo5"
+ },
+ {
+  "input": "xN°5",
+  "output": "xn5"
+ },
+ {
+  "input": "x N°5",
+  "output": "xno5"
+ },
+ {
+  "input": "5N°5",
+  "output": "5n5"
+ },
+ {
+  "input": "_N°5",
+  "output": "n5"
+ },
+ {
+  "input": "éN°5",
+  "output": "eno5"
+ },
+ {
+  "input": "N ° 5",
+  "output": "no5"
+ },
+ {
+  "input": "N\t°\n5",
+  "output": "no5"
+ },
+ {
+  "input": "No.5",
+  "output": "no5"
+ },
+ {
+  "input": "No. 5",
+  "output": "no5"
+ },
+ {
+  "input": "NO.5",
+  "output": "no5"
+ },
+ {
+  "input": "no.5",
+  "output": "no5"
+ },
+ {
+  "input": "No.",
+  "output": "no"
+ },
+ {
+  "input": "No.x",
+  "output": "nox"
+ },
+ {
+  "input": "No.  5",
+  "output": "no5"
+ },
+ {
+  "input": "no.\t5",
+  "output": "no5"
+ },
+ {
+  "input": "xno.5",
+  "output": "xno5"
+ },
+ {
+  "input": "x no.5",
+  "output": "xno5"
+ },
+ {
+  "input": "No.5ml",
+  "output": "no"
+ },
+ {
+  "input": "No..5",
+  "output": "no5"
+ },
+ {
+  "input": "No5",
+  "output": "no5"
+ },
+ {
+  "input": "No 5",
+  "output": "no5"
+ },
+ {
+  "input": "No,5",
+  "output": "no5"
+ },
+ {
+  "input": "N°5 L'Eau",
+  "output": "no5leau"
+ },
+ {
+  "input": "Nº 19 Poudré",
+  "output": "no19poudre"
+ },
+ {
+  "input": "No.22",
+  "output": "no22"
+ },
+ {
+  "input": "Numéro 5",
+  "output": "numero5"
+ },
+ {
+  "input": "n ° 5 n º 6 no.7",
+  "output": "no5no6no7"
+ },
+ {
+  "input": "Chanel N°5 Eau de Parfum 100 ml",
+  "output": "chanelno5eaudeparfum"
+ },
+ {
+  "input": "n°",
+  "output": "no"
+ },
+ {
+  "input": "no.",
+  "output": "no"
+ },
+ {
+  "input": "no.5no.6",
+  "output": "no5no6"
+ },
+ {
+  "input": "N°N°5",
+  "output": "nono5"
+ },
+ {
+  "input": "Ｎ°５",
+  "output": "n5"
+ },
+ {
+  "input": "N˚5",
+  "output": "n5"
+ },
+ {
+  "input": "N⁰5",
+  "output": "n05"
+ },
+ {
+  "input": "n̊5",
+  "output": "n5"
+ },
+ {
+  "input": "No.٥",
+  "output": "no"
+ },
+ {
+  "input": "No.５",
+  "output": "no5"
+ },
+ {
+  "input": "L'Homme",
+  "output": "lhomme"
+ },
+ {
+  "input": "L’Homme",
+  "output": "lhomme"
+ },
+ {
+  "input": "L`Homme",
+  "output": "lhomme"
+ },
+ {
+  "input": "L´Homme",
+  "output": "lhomme"
+ },
+ {
+  "input": "L''Homme",
+  "output": "lhomme"
+ },
+ {
+  "input": "l ' homme",
+  "output": "lhomme"
+ },
+ {
+  "input": "'",
+  "output": ""
+ },
+ {
+  "input": "’",
+  "output": ""
+ },
+ {
+  "input": "`",
+  "output": ""
+ },
+ {
+  "input": "´",
+  "output": ""
+ },
+ {
+  "input": "''",
+  "output": ""
+ },
+ {
+  "input": "J'adore",
+  "output": "jadore"
+ },
+ {
+  "input": "d'Hermès",
+  "output": "dhermes"
+ },
+ {
+  "input": "Dolce&Gabbana",
+  "output": "dolcegabbana"
+ },
+ {
+  "input": "D&G",
+  "output": "dg"
+ },
+ {
+  "input": "&",
+  "output": ""
+ },
+ {
+  "input": "&&",
+  "output": ""
+ },
+ {
+  "input": " & ",
+  "output": ""
+ },
+ {
+  "input": "a&b",
+  "output": "ab"
+ },
+ {
+  "input": "A & B & C",
+  "output": "abc"
+ },
+ {
+  "input": "＆",
+  "output": ""
+ },
+ {
+  "input": "Hair & Body Mist",
+  "output": "hairbodymist"
+ },
+ {
+  "input": "and",
+  "output": ""
+ },
+ {
+  "input": "AND",
+  "output": ""
+ },
+ {
+  "input": "100ml",
+  "output": ""
+ },
+ {
+  "input": "100 ml",
+  "output": ""
+ },
+ {
+  "input": "100ML",
+  "output": ""
+ },
+ {
+  "input": "100 mL",
+  "output": ""
+ },
+ {
+  "input": "100mls",
+  "output": ""
+ },
+ {
+  "input": "100 MLS",
+  "output": ""
+ },
+ {
+  "input": "3.4 fl oz",
+  "output": ""
+ },
+ {
+  "input": "3.4fl oz",
+  "output": ""
+ },
+ {
+  "input": "3.4 fl. oz",
+  "output": ""
+ },
+ {
+  "input": "3,4 FL.OZ.",
+  "output": ""
+ },
+ {
+  "input": "3.4 fl.oz",
+  "output": ""
+ },
+ {
+  "input": "3.4 floz",
+  "output": ""
+ },
+ {
+  "input": "3.4 fl  oz",
+  "output": ""
+ },
+ {
+  "input": "1.7oz",
+  "output": ""
+ },
+ {
+  "input": "1.7 oz",
+  "output": ""
+ },
+ {
+  "input": "50cl",
+  "output": ""
+ },
+ {
+  "input": "50 cl",
+  "output": ""
+ },
+ {
+  "input": "5g",
+  "output": ""
+ },
+ {
+  "input": "5 g",
+  "output": ""
+ },
+ {
+  "input": "5 G",
+  "output": ""
+ },
+ {
+  "input": "100 m l",
+  "output": "100ml"
+ },
+ {
+  "input": "100ml.",
+  "output": ""
+ },
+ {
+  "input": "100ml)",
+  "output": ""
+ },
+ {
+  "input": "(100ml)",
+  "output": ""
+ },
+ {
+  "input": "100mlx",
+  "output": "100mlx"
+ },
+ {
+  "input": "x100ml",
+  "output": "x100ml"
+ },
+ {
+  "input": "_100ml",
+  "output": "100ml"
+ },
+ {
+  "input": "100ml_",
+  "output": "100ml"
+ },
+ {
+  "input": "1.2.3ml",
+  "output": "1"
+ },
+ {
+  "input": "1,5ml",
+  "output": ""
+ },
+ {
+  "input": "1.ml",
+  "output": "1ml"
+ },
+ {
+  "input": ".5ml",
+  "output": ""
+ },
+ {
+  "input": "0ml",
+  "output": ""
+ },
+ {
+  "input": "00100ml",
+  "output": ""
+ },
+ {
+  "input": "100 000 ml",
+  "output": "100"
+ },
+ {
+  "input": "5'g",
+  "output": ""
+ },
+ {
+  "input": "100 ml",
+  "output": ""
+ },
+ {
+  "input": "100 ml",
+  "output": ""
+ },
+ {
+  "input": "100\tml",
+  "output": ""
+ },
+ {
+  "input": "100\nml",
+  "output": ""
+ },
+ {
+  "input": "2x50ml",
+  "output": "2x50ml"
+ },
+ {
+  "input": "2 x 50 ml",
+  "output": "2x"
+ },
+ {
+  "input": "50ml+50ml",
+  "output": ""
+ },
+ {
+  "input": "100ml/3.4oz",
+  "output": ""
+ },
+ {
+  "input": "100 ml / 3.4 fl. oz.",
+  "output": ""
+ },
+ {
+  "input": "100ML EDP",
+  "output": "edp"
+ },
+ {
+  "input": "EDP100ML",
+  "output": "edp100ml"
+ },
+ {
+  "input": "100мл",
+  "output": "100"
+ },
+ {
+  "input": "100 مل",
+  "output": "100"
+ },
+ {
+  "input": "100ml100ml",
+  "output": "100ml100ml"
+ },
+ {
+  "input": "12 g",
+  "output": ""
+ },
+ {
+  "input": "12g gold",
+  "output": "gold"
+ },
+ {
+  "input": "g",
+  "output": "g"
+ },
+ {
+  "input": "ml",
+  "output": "ml"
+ },
+ {
+  "input": "oz",
+  "output": "oz"
+ },
+ {
+  "input": "fl oz",
+  "output": "floz"
+ },
+ {
+  "input": "fl. oz",
+  "output": "floz"
+ },
+ {
+  "input": "cl",
+  "output": "cl"
+ },
+ {
+  "input": "9pm",
+  "output": "9pm"
+ },
+ {
+  "input": "9 pm",
+  "output": "9pm"
+ },
+ {
+  "input": "24 Faubourg",
+  "output": "24faubourg"
+ },
+ {
+  "input": "212 VIP",
+  "output": "212vip"
+ },
+ {
+  "input": "1 Million",
+  "output": "1million"
+ },
+ {
+  "input": "1.000.000",
+  "output": "1000000"
+ },
+ {
+  "input": "1,000,000",
+  "output": "1000000"
+ },
+ {
+  "input": "540",
+  "output": "540"
+ },
+ {
+  "input": "01",
+  "output": "01"
+ },
+ {
+  "input": "007",
+  "output": "007"
+ },
+ {
+  "input": "1881",
+  "output": "1881"
+ },
+ {
+  "input": "1957",
+  "output": "1957"
+ },
+ {
+  "input": "31 Rue Cambon",
+  "output": "31ruecambon"
+ },
+ {
+  "input": "Baccarat Rouge 540 70ml",
+  "output": "baccaratrouge540"
+ },
+ {
+  "input": "5 oz gold",
+  "output": "gold"
+ },
+ {
+  "input": "10 cl 5 g 3 oz 2 ml 1 fl oz",
+  "output": ""
+ },
+ {
+  "input": "½",
+  "output": "12"
+ },
+ {
+  "input": "²",
+  "output": "2"
+ },
+ {
+  "input": "³",
+  "output": "3"
+ },
+ {
+  "input": "¼",
+  "output": "14"
+ },
+ {
+  "input": "①",
+  "output": "1"
+ },
+ {
+  "input": "⑩",
+  "output": "10"
+ },
+ {
+  "input": "Ⅳ",
+  "output": "iv"
+ },
+ {
+  "input": "ⅷ",
+  "output": "viii"
+ },
+ {
+  "input": "²⁰²⁴",
+  "output": "2024"
+ },
+ {
+  "input": "Gaultier² (2005)",
+  "output": "gaultier22005"
+ },
+ {
+  "input": "x²",
+  "output": "x2"
+ },
+ {
+  "input": "1²ml",
+  "output": ""
+ },
+ {
+  "input": "٣",
+  "output": ""
+ },
+ {
+  "input": "１２３",
+  "output": "123"
+ },
+ {
+  "input": "१२३",
+  "output": ""
+ },
+ {
+  "input": "๑๒๓",
+  "output": ""
+ },
+ {
+  "input": "5ml５ml",
+  "output": "5ml5ml"
+ },
+ {
+  "input": "EDP",
+  "output": "edp"
+ },
+ {
+  "input": "edp",
+  "output": "edp"
+ },
+ {
+  "input": "E.D.P.",
+  "output": "edp"
+ },
+ {
+  "input": "E D P",
+  "output": "edp"
+ },
+ {
+  "input": "EdP",
+  "output": "edp"
+ },
+ {
+  "input": "EDT",
+  "output": "edt"
+ },
+ {
+  "input": "edt",
+  "output": "edt"
+ },
+ {
+  "input": "EDC",
+  "output": "edc"
+ },
+ {
+  "input": "edc",
+  "output": "edc"
+ },
+ {
+  "input": "Eau de Parfum",
+  "output": "eaudeparfum"
+ },
+ {
+  "input": "EAU DE PARFUM",
+  "output": "eaudeparfum"
+ },
+ {
+  "input": "eau de parfum",
+  "output": "eaudeparfum"
+ },
+ {
+  "input": "Eau De Toilette",
+  "output": "eaudetoilette"
+ },
+ {
+  "input": "Eau de Cologne",
+  "output": "eaudecologne"
+ },
+ {
+  "input": "Extrait de Parfum",
+  "output": "extraitdeparfum"
+ },
+ {
+  "input": "Extrait",
+  "output": "extrait"
+ },
+ {
+  "input": "Parfum",
+  "output": "parfum"
+ },
+ {
+  "input": "Parfum Intense",
+  "output": "parfumintense"
+ },
+ {
+  "input": "Eau Fraîche",
+  "output": "eaufraiche"
+ },
+ {
+  "input": "Eau Fraiche",
+  "output": "eaufraiche"
+ },
+ {
+  "input": "Elixir",
+  "output": "elixir"
+ },
+ {
+  "input": "Élixir",
+  "output": "elixir"
+ },
+ {
+  "input": "Absolu",
+  "output": "absolu"
+ },
+ {
+  "input": "Concentrée",
+  "output": "concentree"
+ },
+ {
+  "input": "Concentré",
+  "output": "concentre"
+ },
+ {
+  "input": "Intense",
+  "output": "intense"
+ },
+ {
+  "input": "Hair Mist",
+  "output": "hairmist"
+ },
+ {
+  "input": "Brume Cheveux",
+  "output": "brumecheveux"
+ },
+ {
+  "input": "Body Lotion",
+  "output": "bodylotion"
+ },
+ {
+  "input": "Perfume Oil",
+  "output": "perfumeoil"
+ },
+ {
+  "input": "Deodorant",
+  "output": "deodorant"
+ },
+ {
+  "input": "After Shave",
+  "output": "aftershave"
+ },
+ {
+  "input": "Aftershave",
+  "output": "aftershave"
+ },
+ {
+  "input": "Limited Edition",
+  "output": "limitededition"
+ },
+ {
+  "input": "Collector's Edition",
+  "output": "collectorsedition"
+ },
+ {
+  "input": "Tester",
+  "output": "tester"
+ },
+ {
+  "input": "Refill",
+  "output": "refill"
+ },
+ {
+  "input": "Recharge",
+  "output": "recharge"
+ },
+ {
+  "input": "Nachfüllung",
+  "output": "nachfullung"
+ },
+ {
+  "input": "Nachfuellung",
+  "output": "nachfuellung"
+ },
+ {
+  "input": "Gift Set",
+  "output": "giftset"
+ },
+ {
+  "input": "Coffret",
+  "output": "coffret"
+ },
+ {
+  "input": "Geschenkset",
+  "output": "geschenkset"
+ },
+ {
+  "input": "Reiseset",
+  "output": "reiseset"
+ },
+ {
+  "input": "Shower Gel",
+  "output": "showergel"
+ },
+ {
+  "input": "Deo Stick",
+  "output": "deostick"
+ },
+ {
+  "input": "Soap",
+  "output": "soap"
+ },
+ {
+  "input": "Cream",
+  "output": "cream"
+ },
+ {
+  "input": "Balm",
+  "output": "balm"
+ },
+ {
+  "input": "(2011)",
+  "output": "2011"
+ },
+ {
+  "input": "2011",
+  "output": "2011"
+ },
+ {
+  "input": "Valentina (2011)",
+  "output": "valentina2011"
+ },
+ {
+  "input": "Valentina 2011",
+  "output": "valentina2011"
+ },
+ {
+  "input": "Valentina (1899)",
+  "output": "valentina1899"
+ },
+ {
+  "input": "Valentina (2100)",
+  "output": "valentina2100"
+ },
+ {
+  "input": "Valentina (201)",
+  "output": "valentina201"
+ },
+ {
+  "input": "Valentina (20111)",
+  "output": "valentina20111"
+ },
+ {
+  "input": "1999",
+  "output": "1999"
+ },
+ {
+  "input": "2024 Edition",
+  "output": "2024edition"
+ },
+ {
+  "input": "Edition 2024",
+  "output": "edition2024"
+ },
+ {
+  "input": "Armani Code (2021) Eau de Parfum",
+  "output": "armanicode2021eaudeparfum"
+ },
+ {
+  "input": "Sauvage 2015",
+  "output": "sauvage2015"
+ },
+ {
+  "input": "Sauvage (2015",
+  "output": "sauvage2015"
+ },
+ {
+  "input": "2015 Sauvage",
+  "output": "2015sauvage"
+ },
+ {
+  "input": "2000 2001",
+  "output": "20002001"
+ },
+ {
+  "input": "one",
+  "output": "one"
+ },
+ {
+  "input": "One",
+  "output": "one"
+ },
+ {
+  "input": "ONE",
+  "output": "one"
+ },
+ {
+  "input": "two",
+  "output": "two"
+ },
+ {
+  "input": "three",
+  "output": "three"
+ },
+ {
+  "input": "four",
+  "output": "four"
+ },
+ {
+  "input": "five",
+  "output": "five"
+ },
+ {
+  "input": "six",
+  "output": "six"
+ },
+ {
+  "input": "seven",
+  "output": "seven"
+ },
+ {
+  "input": "eight",
+  "output": "eight"
+ },
+ {
+  "input": "nine",
+  "output": "nine"
+ },
+ {
+  "input": "ten",
+  "output": "ten"
+ },
+ {
+  "input": "eleven",
+  "output": "eleven"
+ },
+ {
+  "input": "One Two Three",
+  "output": "onetwothree"
+ },
+ {
+  "input": "ones",
+  "output": "ones"
+ },
+ {
+  "input": "tone",
+  "output": "tone"
+ },
+ {
+  "input": "constructo",
+  "output": "constructo"
+ },
+ {
+  "input": "constructors",
+  "output": "constructors"
+ },
+ {
+  "input": "prototype",
+  "output": "prototype"
+ },
+ {
+  "input": "tostring",
+  "output": "tostring"
+ },
+ {
+  "input": "valueof",
+  "output": "valueof"
+ },
+ {
+  "input": "hasownproperty",
+  "output": "hasownproperty"
+ },
+ {
+  "input": "__proto__",
+  "output": "proto"
+ },
+ {
+  "input": "toString",
+  "output": "tostring"
+ },
+ {
+  "input": "length",
+  "output": "length"
+ },
+ {
+  "input": "null",
+  "output": "null"
+ },
+ {
+  "input": "undefined",
+  "output": "undefined"
+ },
+ {
+  "input": "ΟΔΥΣΣΕΥΣ",
+  "output": ""
+ },
+ {
+  "input": "Οδυσσέας",
+  "output": ""
+ },
+ {
+  "input": "ΑΣ",
+  "output": ""
+ },
+ {
+  "input": "ς",
+  "output": ""
+ },
+ {
+  "input": "Σ",
+  "output": ""
+ },
+ {
+  "input": "Москва",
+  "output": ""
+ },
+ {
+  "input": "Красная Москва",
+  "output": ""
+ },
+ {
+  "input": "КРАСНАЯ МОСКВА",
+  "output": ""
+ },
+ {
+  "input": "ё",
+  "output": ""
+ },
+ {
+  "input": "Й",
+  "output": ""
+ },
+ {
+  "input": "عود",
+  "output": ""
+ },
+ {
+  "input": "عود ملكي",
+  "output": ""
+ },
+ {
+  "input": "العربية للعود",
+  "output": ""
+ },
+ {
+  "input": "אהבה",
+  "output": ""
+ },
+ {
+  "input": "香水",
+  "output": ""
+ },
+ {
+  "input": "香奈儿五号",
+  "output": ""
+ },
+ {
+  "input": "シャネル",
+  "output": ""
+ },
+ {
+  "input": "ｼｬﾈﾙ",
+  "output": ""
+ },
+ {
+  "input": "ガブリエル",
+  "output": ""
+ },
+ {
+  "input": "샤넬",
+  "output": ""
+ },
+ {
+  "input": "샤넬 No.5",
+  "output": "no5"
+ },
+ {
+  "input": "น้ำหอม",
+  "output": ""
+ },
+ {
+  "input": "इत्र",
+  "output": ""
+ },
+ {
+  "input": "Chanel 香奈儿 N°5",
+  "output": "chanelno5"
+ },
+ {
+  "input": "Dior ディオール Sauvage",
+  "output": "diorsauvage"
+ },
+ {
+  "input": "😀",
+  "output": ""
+ },
+ {
+  "input": "😀😀",
+  "output": ""
+ },
+ {
+  "input": "a😀b",
+  "output": "ab"
+ },
+ {
+  "input": "Aventus 😀",
+  "output": "aventus"
+ },
+ {
+  "input": "👨‍👩‍👧‍👦",
+  "output": ""
+ },
+ {
+  "input": "🇫🇷",
+  "output": ""
+ },
+ {
+  "input": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
+  "output": ""
+ },
+ {
+  "input": "é",
+  "output": "e"
+ },
+ {
+  "input": "É",
+  "output": "e"
+ },
+ {
+  "input": "à́̂",
+  "output": "a"
+ },
+ {
+  "input": "́",
+  "output": ""
+ },
+ {
+  "input": "́a",
+  "output": "a"
+ },
+ {
+  "input": "ȫ",
+  "output": "o"
+ },
+ {
+  "input": "ñ",
+  "output": "n"
+ },
+ {
+  "input": "Ñ",
+  "output": "n"
+ },
+ {
+  "input": "ö",
+  "output": "o"
+ },
+ {
+  "input": "Ö",
+  "output": "o"
+ },
+ {
+  "input": "ø",
+  "output": ""
+ },
+ {
+  "input": "Ø",
+  "output": ""
+ },
+ {
+  "input": "æ",
+  "output": ""
+ },
+ {
+  "input": "Æ",
+  "output": ""
+ },
+ {
+  "input": "œ",
+  "output": ""
+ },
+ {
+  "input": "Œ",
+  "output": ""
+ },
+ {
+  "input": "đ",
+  "output": ""
+ },
+ {
+  "input": "Đ",
+  "output": ""
+ },
+ {
+  "input": "ł",
+  "output": ""
+ },
+ {
+  "input": "Ł",
+  "output": ""
+ },
+ {
+  "input": "þ",
+  "output": ""
+ },
+ {
+  "input": "ð",
+  "output": ""
+ },
+ {
+  "input": "ñ",
+  "output": "n"
+ },
+ {
+  "input": "Ñ",
+  "output": "n"
+ },
+ {
+  "input": "ç",
+  "output": "c"
+ },
+ {
+  "input": "Ç",
+  "output": "c"
+ },
+ {
+  "input": "ą",
+  "output": "a"
+ },
+ {
+  "input": "ę",
+  "output": "e"
+ },
+ {
+  "input": "ő",
+  "output": "o"
+ },
+ {
+  "input": "ű",
+  "output": "u"
+ },
+ {
+  "input": "ș",
+  "output": "s"
+ },
+ {
+  "input": "ț",
+  "output": "t"
+ },
+ {
+  "input": "HERMÈS",
+  "output": "hermes"
+ },
+ {
+  "input": "Orphéon",
+  "output": "orpheon"
+ },
+ {
+  "input": "Égoïste",
+  "output": "egoiste"
+ },
+ {
+  "input": "Trésor",
+  "output": "tresor"
+ },
+ {
+  "input": "Ô",
+  "output": "o"
+ },
+ {
+  "input": "Ô de Lancôme",
+  "output": "odelancome"
+ },
+ {
+  "input": "Sì",
+  "output": "si"
+ },
+ {
+  "input": "Khän",
+  "output": "khan"
+ },
+ {
+  "input": "Koublaï Khän",
+  "output": "koublaikhan"
+ },
+ {
+  "input": "Straße",
+  "output": "strae"
+ },
+ {
+  "input": "STRASSE",
+  "output": "strasse"
+ },
+ {
+  "input": "Müller",
+  "output": "muller"
+ },
+ {
+  "input": "MÜLLER",
+  "output": "muller"
+ },
+ {
+  "input": "Zoë",
+  "output": "zoe"
+ },
+ {
+  "input": "Señor",
+  "output": "senor"
+ },
+ {
+  "input": "Ångström",
+  "output": "angstrom"
+ },
+ {
+  "input": "Ａｖｅｎｔｕｓ",
+  "output": "aventus"
+ },
+ {
+  "input": "ＡＢＣ ＆ ﬁ",
+  "output": "abcfi"
+ },
+ {
+  "input": "𝐀𝐯𝐞𝐧𝐭𝐮𝐬",
+  "output": "aventus"
+ },
+ {
+  "input": "𝒞𝓇𝑒𝑒𝒹",
+  "output": "creed"
+ },
+ {
+  "input": "ⓐⓑⓒ",
+  "output": "abc"
+ },
+ {
+  "input": "㏄",
+  "output": "cc"
+ },
+ {
+  "input": "㎖",
+  "output": "ml"
+ },
+ {
+  "input": "100㎖",
+  "output": ""
+ },
+ {
+  "input": "㍑",
+  "output": ""
+ },
+ {
+  "input": "℮",
+  "output": ""
+ },
+ {
+  "input": "ℓ",
+  "output": "l"
+ },
+ {
+  "input": "100ℓ",
+  "output": "100l"
+ },
+ {
+  "input": "ǈ",
+  "output": "lj"
+ },
+ {
+  "input": "ŉ",
+  "output": "n"
+ },
+ {
+  "input": "ẚ",
+  "output": "a"
+ },
+ {
+  "input": ".",
+  "output": ""
+ },
+ {
+  "input": ",",
+  "output": ""
+ },
+ {
+  "input": "-",
+  "output": ""
+ },
+ {
+  "input": "_",
+  "output": ""
+ },
+ {
+  "input": "--",
+  "output": ""
+ },
+ {
+  "input": "__",
+  "output": ""
+ },
+ {
+  "input": "...",
+  "output": ""
+ },
+ {
+  "input": "!",
+  "output": ""
+ },
+ {
+  "input": "?",
+  "output": ""
+ },
+ {
+  "input": "/",
+  "output": ""
+ },
+ {
+  "input": "\\",
+  "output": ""
+ },
+ {
+  "input": "|",
+  "output": ""
+ },
+ {
+  "input": "(",
+  "output": ""
+ },
+ {
+  "input": ")",
+  "output": ""
+ },
+ {
+  "input": "()",
+  "output": ""
+ },
+ {
+  "input": "[]",
+  "output": ""
+ },
+ {
+  "input": "{}",
+  "output": ""
+ },
+ {
+  "input": "<>",
+  "output": ""
+ },
+ {
+  "input": "\"",
+  "output": ""
+ },
+ {
+  "input": "“”",
+  "output": ""
+ },
+ {
+  "input": "«»",
+  "output": ""
+ },
+ {
+  "input": "#",
+  "output": ""
+ },
+ {
+  "input": "%",
+  "output": ""
+ },
+ {
+  "input": "*",
+  "output": ""
+ },
+ {
+  "input": "+",
+  "output": ""
+ },
+ {
+  "input": "=",
+  "output": ""
+ },
+ {
+  "input": "~",
+  "output": ""
+ },
+ {
+  "input": "^",
+  "output": ""
+ },
+ {
+  "input": "$",
+  "output": ""
+ },
+ {
+  "input": "€",
+  "output": ""
+ },
+ {
+  "input": "£",
+  "output": ""
+ },
+ {
+  "input": "@",
+  "output": ""
+ },
+ {
+  "input": ":",
+  "output": ""
+ },
+ {
+  "input": ";",
+  "output": ""
+ },
+ {
+  "input": "a.b",
+  "output": "ab"
+ },
+ {
+  "input": "a,b",
+  "output": "ab"
+ },
+ {
+  "input": "a-b",
+  "output": "ab"
+ },
+ {
+  "input": "a_b",
+  "output": "ab"
+ },
+ {
+  "input": "a/b",
+  "output": "ab"
+ },
+ {
+  "input": "a\\b",
+  "output": "ab"
+ },
+ {
+  "input": "a|b",
+  "output": "ab"
+ },
+ {
+  "input": "a+b",
+  "output": "ab"
+ },
+ {
+  "input": "a=b",
+  "output": "ab"
+ },
+ {
+  "input": "a.b.c",
+  "output": "abc"
+ },
+ {
+  "input": "A.B.C.",
+  "output": "abc"
+ },
+ {
+  "input": "DS&Durga",
+  "output": "dsdurga"
+ },
+ {
+  "input": "a  b",
+  "output": "ab"
+ },
+ {
+  "input": " a b ",
+  "output": "ab"
+ },
+ {
+  "input": "a\tb",
+  "output": "ab"
+ },
+ {
+  "input": "a\nb",
+  "output": "ab"
+ },
+ {
+  "input": "a b",
+  "output": "ab"
+ },
+ {
+  "input": "a b",
+  "output": "ab"
+ },
+ {
+  "input": "a​b",
+  "output": "ab"
+ },
+ {
+  "input": "a﻿b",
+  "output": "ab"
+ },
+ {
+  "input": "a­b",
+  "output": "ab"
+ },
+ {
+  "input": "a⁠b",
+  "output": "ab"
+ },
+ {
+  "input": "-a-",
+  "output": "a"
+ },
+ {
+  "input": "_a_",
+  "output": "a"
+ },
+ {
+  "input": "(a)",
+  "output": "a"
+ },
+ {
+  "input": "Maison Tahité — Officine",
+  "output": "maisontahiteofficine"
+ },
+ {
+  "input": "Maison Tahité - Officine",
+  "output": "maisontahiteofficine"
+ },
+ {
+  "input": "Jean-Paul Gaultier",
+  "output": "jeanpaulgaultier"
+ },
+ {
+  "input": "Al‑Jazeera",
+  "output": "aljazeera"
+ },
+ {
+  "input": "Al–Jazeera",
+  "output": "aljazeera"
+ },
+ {
+  "input": "Al_Jazeera",
+  "output": "aljazeera"
+ },
+ {
+  "input": "I_Ristretto",
+  "output": "iristretto"
+ },
+ {
+  "input": "CK One",
+  "output": "ckone"
+ },
+ {
+  "input": "CK ONE",
+  "output": "ckone"
+ },
+ {
+  "input": "ck one",
+  "output": "ckone"
+ },
+ {
+  "input": "cK oNe",
+  "output": "ckone"
+ },
+ {
+  "input": "Kelvin K",
+  "output": "kelvink"
+ },
+ {
+  "input": "the",
+  "output": "the"
+ },
+ {
+  "input": "The",
+  "output": "the"
+ },
+ {
+  "input": "de la",
+  "output": "dela"
+ },
+ {
+  "input": "of the",
+  "output": "ofthe"
+ },
+ {
+  "input": "pour homme",
+  "output": "pourhomme"
+ },
+ {
+  "input": "Pour Femme",
+  "output": "pourfemme"
+ },
+ {
+  "input": "for men",
+  "output": "formen"
+ },
+ {
+  "input": "For Her",
+  "output": "forher"
+ },
+ {
+  "input": "by",
+  "output": "by"
+ },
+ {
+  "input": "an",
+  "output": "an"
+ },
+ {
+  "input": "et",
+  "output": "et"
+ },
+ {
+  "input": "en",
+  "output": "en"
+ },
+ {
+  "input": "du",
+  "output": "du"
+ },
+ {
+  "input": "des",
+  "output": "des"
+ },
+ {
+  "input": "les",
+  "output": "les"
+ },
+ {
+  "input": "l",
+  "output": "l"
+ },
+ {
+  "input": "d",
+  "output": "d"
+ },
+ {
+  "input": "Not a Perfume",
+  "output": "notaperfume"
+ },
+ {
+  "input": "The One",
+  "output": "theone"
+ },
+ {
+  "input": "The Only One",
+  "output": "theonlyone"
+ },
+ {
+  "input": "Him",
+  "output": "him"
+ },
+ {
+  "input": "Her",
+  "output": "her"
+ },
+ {
+  "input": "Man",
+  "output": "man"
+ },
+ {
+  "input": "Woman",
+  "output": "woman"
+ },
+ {
+  "input": "Men",
+  "output": "men"
+ },
+ {
+  "input": "Women",
+  "output": "women"
+ },
+ {
+  "input": "New York",
+  "output": "newyork"
+ },
+ {
+  "input": "London",
+  "output": "london"
+ },
+ {
+  "input": "Paris",
+  "output": "paris"
+ },
+ {
+  "input": "Parfums",
+  "output": "parfums"
+ },
+ {
+  "input": "x",
+  "output": "x"
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "output": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "output": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "output": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "output": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+ },
+ {
+  "input": "ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ",
+  "output": "abababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababab"
+ },
+ {
+  "input": "éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé",
+  "output": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+ },
+ {
+  "input": "😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀",
+  "output": ""
+ },
+ {
+  "input": "Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus Aventus ",
+  "output": "aventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventusaventus"
+ },
+ {
+  "input": "100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml 100ml ",
+  "output": ""
+ },
+ {
+  "input": "N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 N°5 ",
+  "output": "no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5no5"
+ },
+ {
+  "input": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+  "output": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+ },
+ {
+  "input": "1111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111",
+  "output": "1111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111"
+ },
+ {
+  "input": "999999999999999999999999999999ml",
+  "output": ""
+ },
+ {
+  "input": "999999999999999999999999999999.999999999999999999999999999999 fl oz",
+  "output": ""
+ },
+ {
+  "input": "&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&",
+  "output": ""
+ },
+ {
+  "input": "''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''",
+  "output": ""
+ },
+ {
+  "input": "Lab",
+  "output": "lab"
+ },
+ {
+  "input": "And And",
+  "output": ""
+ },
+ {
+  "input": "A and B",
+  "output": "ab"
+ },
+ {
+  "input": "A & B",
+  "output": "ab"
+ },
+ {
+  "input": "Andy",
+  "output": "andy"
+ }
+]

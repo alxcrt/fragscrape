@@ -1,0 +1,458 @@
+[
+ {
+  "input": {
+   "sold": {
+    "house": "Maison Alhambra",
+    "name": "Gray Ash",
+    "version": null
+   },
+   "market": "eu",
+   "model": "google/gemini-3.7-flash"
+  },
+  "output": {
+   "url": "https://ai-gateway.vercel.sh/v4/ai/language-model",
+   "method": "POST",
+   "headers": {
+    "ai-gateway-auth-method": "api-key",
+    "ai-gateway-protocol-version": "0.0.1",
+    "ai-language-model-id": "google/gemini-3.7-flash",
+    "ai-language-model-specification-version": "4",
+    "ai-language-model-streaming": "false",
+    "authorization": "Bearer <key>",
+    "content-type": "application/json",
+    "user-agent": "ai/7.0.183 ai-sdk-provider-utils/5.0.85 node.js/22"
+   },
+   "body": {
+    "tools": [
+     {
+      "type": "provider",
+      "name": "search",
+      "id": "gateway.perplexity_search",
+      "args": {
+       "maxResults": 10,
+       "country": "DE",
+       "maxTokensPerPage": 600
+      }
+     }
+    ],
+    "toolChoice": {
+     "type": "auto"
+    },
+    "responseFormat": {
+     "type": "json",
+     "schema": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "type": "object",
+      "properties": {
+       "pages": {
+        "type": "array",
+        "items": {
+         "type": "string",
+         "description": "An exact search-result address of a shop or house product page"
+        }
+       }
+      },
+      "required": [
+       "pages"
+      ],
+      "additionalProperties": false
+     }
+    },
+    "prompt": [
+     {
+      "role": "user",
+      "content": [
+       {
+        "type": "text",
+        "text": "Find product pages where online shops in the European Union sell a new bottle of the perfume \"Maison Alhambra Gray Ash\".\nMake at most two searches. Then nominate the exact addresses of search results that are shops' or the house's own product pages, the most likely first. At most twelve pages.\nExclude listings of many products, marketplaces, price comparisons, reviews, forums, articles, gift sets, testers, refills, samples, decants and other editions. Leave pages empty when no result is such a product page."
+       }
+      ]
+     }
+    ],
+    "headers": {
+     "user-agent": "ai/7.0.183"
+    }
+   }
+  }
+ },
+ {
+  "input": {
+   "sold": {
+    "house": "Giorgio Armani",
+    "name": "Armani Code Profumo",
+    "version": null
+   },
+   "market": "eu",
+   "model": "google/gemini-3.7-flash"
+  },
+  "output": {
+   "url": "https://ai-gateway.vercel.sh/v4/ai/language-model",
+   "method": "POST",
+   "headers": {
+    "ai-gateway-auth-method": "api-key",
+    "ai-gateway-protocol-version": "0.0.1",
+    "ai-language-model-id": "google/gemini-3.7-flash",
+    "ai-language-model-specification-version": "4",
+    "ai-language-model-streaming": "false",
+    "authorization": "Bearer <key>",
+    "content-type": "application/json",
+    "user-agent": "ai/7.0.183 ai-sdk-provider-utils/5.0.85 node.js/22"
+   },
+   "body": {
+    "tools": [
+     {
+      "type": "provider",
+      "name": "search",
+      "id": "gateway.perplexity_search",
+      "args": {
+       "maxResults": 10,
+       "country": "DE",
+       "maxTokensPerPage": 600
+      }
+     }
+    ],
+    "toolChoice": {
+     "type": "auto"
+    },
+    "responseFormat": {
+     "type": "json",
+     "schema": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "type": "object",
+      "properties": {
+       "pages": {
+        "type": "array",
+        "items": {
+         "type": "string",
+         "description": "An exact search-result address of a shop or house product page"
+        }
+       }
+      },
+      "required": [
+       "pages"
+      ],
+      "additionalProperties": false
+     }
+    },
+    "prompt": [
+     {
+      "role": "user",
+      "content": [
+       {
+        "type": "text",
+        "text": "Find product pages where online shops in the European Union sell a new bottle of the perfume \"Giorgio Armani Armani Code Profumo\".\nMake at most two searches. Then nominate the exact addresses of search results that are shops' or the house's own product pages, the most likely first. At most twelve pages.\nExclude listings of many products, marketplaces, price comparisons, reviews, forums, articles, gift sets, testers, refills, samples, decants and other editions. Leave pages empty when no result is such a product page."
+       }
+      ]
+     }
+    ],
+    "headers": {
+     "user-agent": "ai/7.0.183"
+    }
+   }
+  }
+ },
+ {
+  "input": {
+   "sold": {
+    "house": "Quote \"House\"",
+    "name": "N°5 – L'Eau",
+    "version": "Eau de Toilette"
+   },
+   "market": "eu",
+   "model": "google/gemini-3.7-flash"
+  },
+  "output": {
+   "url": "https://ai-gateway.vercel.sh/v4/ai/language-model",
+   "method": "POST",
+   "headers": {
+    "ai-gateway-auth-method": "api-key",
+    "ai-gateway-protocol-version": "0.0.1",
+    "ai-language-model-id": "google/gemini-3.7-flash",
+    "ai-language-model-specification-version": "4",
+    "ai-language-model-streaming": "false",
+    "authorization": "Bearer <key>",
+    "content-type": "application/json",
+    "user-agent": "ai/7.0.183 ai-sdk-provider-utils/5.0.85 node.js/22"
+   },
+   "body": {
+    "tools": [
+     {
+      "type": "provider",
+      "name": "search",
+      "id": "gateway.perplexity_search",
+      "args": {
+       "maxResults": 10,
+       "country": "DE",
+       "maxTokensPerPage": 600
+      }
+     }
+    ],
+    "toolChoice": {
+     "type": "auto"
+    },
+    "responseFormat": {
+     "type": "json",
+     "schema": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "type": "object",
+      "properties": {
+       "pages": {
+        "type": "array",
+        "items": {
+         "type": "string",
+         "description": "An exact search-result address of a shop or house product page"
+        }
+       }
+      },
+      "required": [
+       "pages"
+      ],
+      "additionalProperties": false
+     }
+    },
+    "prompt": [
+     {
+      "role": "user",
+      "content": [
+       {
+        "type": "text",
+        "text": "Find product pages where online shops in the European Union sell a new bottle of the perfume \"Quote \"House\" N°5 – L'Eau Eau de Toilette\".\nMake at most two searches. Then nominate the exact addresses of search results that are shops' or the house's own product pages, the most likely first. At most twelve pages.\nExclude listings of many products, marketplaces, price comparisons, reviews, forums, articles, gift sets, testers, refills, samples, decants and other editions. Leave pages empty when no result is such a product page."
+       }
+      ]
+     }
+    ],
+    "headers": {
+     "user-agent": "ai/7.0.183"
+    }
+   }
+  }
+ },
+ {
+  "input": {
+   "sold": {
+    "house": "Maison Alhambra",
+    "name": "Gray Ash",
+    "version": null
+   },
+   "market": "us",
+   "model": "google/gemini-3.7-flash"
+  },
+  "output": {
+   "url": "https://ai-gateway.vercel.sh/v4/ai/language-model",
+   "method": "POST",
+   "headers": {
+    "ai-gateway-auth-method": "api-key",
+    "ai-gateway-protocol-version": "0.0.1",
+    "ai-language-model-id": "google/gemini-3.7-flash",
+    "ai-language-model-specification-version": "4",
+    "ai-language-model-streaming": "false",
+    "authorization": "Bearer <key>",
+    "content-type": "application/json",
+    "user-agent": "ai/7.0.183 ai-sdk-provider-utils/5.0.85 node.js/22"
+   },
+   "body": {
+    "tools": [
+     {
+      "type": "provider",
+      "name": "search",
+      "id": "gateway.perplexity_search",
+      "args": {
+       "maxResults": 10,
+       "country": "US",
+       "maxTokensPerPage": 600
+      }
+     }
+    ],
+    "toolChoice": {
+     "type": "auto"
+    },
+    "responseFormat": {
+     "type": "json",
+     "schema": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "type": "object",
+      "properties": {
+       "pages": {
+        "type": "array",
+        "items": {
+         "type": "string",
+         "description": "An exact search-result address of a shop or house product page"
+        }
+       }
+      },
+      "required": [
+       "pages"
+      ],
+      "additionalProperties": false
+     }
+    },
+    "prompt": [
+     {
+      "role": "user",
+      "content": [
+       {
+        "type": "text",
+        "text": "Find product pages where online shops in the United States sell a new bottle of the perfume \"Maison Alhambra Gray Ash\".\nMake at most two searches. Then nominate the exact addresses of search results that are shops' or the house's own product pages, the most likely first. At most twelve pages.\nExclude listings of many products, marketplaces, price comparisons, reviews, forums, articles, gift sets, testers, refills, samples, decants and other editions. Leave pages empty when no result is such a product page."
+       }
+      ]
+     }
+    ],
+    "headers": {
+     "user-agent": "ai/7.0.183"
+    }
+   }
+  }
+ },
+ {
+  "input": {
+   "sold": {
+    "house": "Giorgio Armani",
+    "name": "Armani Code Profumo",
+    "version": null
+   },
+   "market": "us",
+   "model": "google/gemini-3.7-flash"
+  },
+  "output": {
+   "url": "https://ai-gateway.vercel.sh/v4/ai/language-model",
+   "method": "POST",
+   "headers": {
+    "ai-gateway-auth-method": "api-key",
+    "ai-gateway-protocol-version": "0.0.1",
+    "ai-language-model-id": "google/gemini-3.7-flash",
+    "ai-language-model-specification-version": "4",
+    "ai-language-model-streaming": "false",
+    "authorization": "Bearer <key>",
+    "content-type": "application/json",
+    "user-agent": "ai/7.0.183 ai-sdk-provider-utils/5.0.85 node.js/22"
+   },
+   "body": {
+    "tools": [
+     {
+      "type": "provider",
+      "name": "search",
+      "id": "gateway.perplexity_search",
+      "args": {
+       "maxResults": 10,
+       "country": "US",
+       "maxTokensPerPage": 600
+      }
+     }
+    ],
+    "toolChoice": {
+     "type": "auto"
+    },
+    "responseFormat": {
+     "type": "json",
+     "schema": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "type": "object",
+      "properties": {
+       "pages": {
+        "type": "array",
+        "items": {
+         "type": "string",
+         "description": "An exact search-result address of a shop or house product page"
+        }
+       }
+      },
+      "required": [
+       "pages"
+      ],
+      "additionalProperties": false
+     }
+    },
+    "prompt": [
+     {
+      "role": "user",
+      "content": [
+       {
+        "type": "text",
+        "text": "Find product pages where online shops in the United States sell a new bottle of the perfume \"Giorgio Armani Armani Code Profumo\".\nMake at most two searches. Then nominate the exact addresses of search results that are shops' or the house's own product pages, the most likely first. At most twelve pages.\nExclude listings of many products, marketplaces, price comparisons, reviews, forums, articles, gift sets, testers, refills, samples, decants and other editions. Leave pages empty when no result is such a product page."
+       }
+      ]
+     }
+    ],
+    "headers": {
+     "user-agent": "ai/7.0.183"
+    }
+   }
+  }
+ },
+ {
+  "input": {
+   "sold": {
+    "house": "Quote \"House\"",
+    "name": "N°5 – L'Eau",
+    "version": "Eau de Toilette"
+   },
+   "market": "us",
+   "model": "google/gemini-3.7-flash"
+  },
+  "output": {
+   "url": "https://ai-gateway.vercel.sh/v4/ai/language-model",
+   "method": "POST",
+   "headers": {
+    "ai-gateway-auth-method": "api-key",
+    "ai-gateway-protocol-version": "0.0.1",
+    "ai-language-model-id": "google/gemini-3.7-flash",
+    "ai-language-model-specification-version": "4",
+    "ai-language-model-streaming": "false",
+    "authorization": "Bearer <key>",
+    "content-type": "application/json",
+    "user-agent": "ai/7.0.183 ai-sdk-provider-utils/5.0.85 node.js/22"
+   },
+   "body": {
+    "tools": [
+     {
+      "type": "provider",
+      "name": "search",
+      "id": "gateway.perplexity_search",
+      "args": {
+       "maxResults": 10,
+       "country": "US",
+       "maxTokensPerPage": 600
+      }
+     }
+    ],
+    "toolChoice": {
+     "type": "auto"
+    },
+    "responseFormat": {
+     "type": "json",
+     "schema": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "type": "object",
+      "properties": {
+       "pages": {
+        "type": "array",
+        "items": {
+         "type": "string",
+         "description": "An exact search-result address of a shop or house product page"
+        }
+       }
+      },
+      "required": [
+       "pages"
+      ],
+      "additionalProperties": false
+     }
+    },
+    "prompt": [
+     {
+      "role": "user",
+      "content": [
+       {
+        "type": "text",
+        "text": "Find product pages where online shops in the United States sell a new bottle of the perfume \"Quote \"House\" N°5 – L'Eau Eau de Toilette\".\nMake at most two searches. Then nominate the exact addresses of search results that are shops' or the house's own product pages, the most likely first. At most twelve pages.\nExclude listings of many products, marketplaces, price comparisons, reviews, forums, articles, gift sets, testers, refills, samples, decants and other editions. Leave pages empty when no result is such a product page."
+       }
+      ]
+     }
+    ],
+    "headers": {
+     "user-agent": "ai/7.0.183"
+    }
+   }
+  }
+ }
+]

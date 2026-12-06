@@ -1,0 +1,130 @@
+[
+ {
+  "input": null,
+  "output": null
+ },
+ {
+  "input": "",
+  "output": null
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/Creed/aventus?x=1",
+  "output": "Creed/aventus"
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/Creed/aventus",
+  "output": "Creed/aventus"
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/Creed/aventus#reviews",
+  "output": "Creed/aventus"
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/Creed/aventus/photos",
+  "output": "Creed/aventus"
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/Creed/",
+  "output": null
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/Creed",
+  "output": null
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/",
+  "output": null
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes//aventus",
+  "output": null
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/Creed//aventus",
+  "output": null
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/Creed/?/Perfumes/Other/one",
+  "output": "Other/one"
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/Creed?x=/Perfumes/Other/two",
+  "output": "Other/two"
+ },
+ {
+  "input": "https://www.parfumo.com/perfumes/Creed/aventus",
+  "output": null
+ },
+ {
+  "input": "https://www.parfumo.com/PERFUMES/Creed/aventus",
+  "output": null
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumers/Olivier_Creed",
+  "output": null
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/Tom_Ford/Oud_Wood_Eau_de_Parfum",
+  "output": "Tom_Ford/Oud_Wood_Eau_de_Parfum"
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/maison-tahite/sel-vanille",
+  "output": "maison-tahite/sel-vanille"
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/L%27Artisan_Parfumeur/Th%C3%A9_pour_un_%C3%89t%C3%A9",
+  "output": "L%27Artisan_Parfumeur/Th%C3%A9_pour_un_%C3%89t%C3%A9"
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/Hermès/Terre d’Hermès",
+  "output": "Hermès/Terre d’Hermès"
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/日本/香水 🧴",
+  "output": "日本/香水 🧴"
+ },
+ {
+  "input": "https://www.parfumo.com/Perfumes/A\nB/c\td",
+  "output": "A\nB/c\td"
+ },
+ {
+  "input": "/Perfumes/Creed/aventus",
+  "output": "Creed/aventus"
+ },
+ {
+  "input": "Perfumes/Creed/aventus",
+  "output": null
+ },
+ {
+  "input": "//www.parfumo.com/Perfumes/Creed/aventus",
+  "output": "Creed/aventus"
+ },
+ {
+  "input": "/x/Perfumes/Creed/aventus",
+  "output": "Creed/aventus"
+ },
+ {
+  "input": "/Perfumes/Perfumes/Creed/aventus",
+  "output": "Perfumes/Creed"
+ },
+ {
+  "input": "/Perfumes/100%/Love",
+  "output": "100%/Love"
+ },
+ {
+  "input": "/Perfumes/./..",
+  "output": "./.."
+ },
+ {
+  "input": " /Perfumes/ / ",
+  "output": " / "
+ },
+ {
+  "input": "javascript:void(0)",
+  "output": null
+ },
+ {
+  "input": "#",
+  "output": null
+ }
+]

@@ -1,0 +1,1369 @@
+[
+ {
+  "input": {
+   "start": 1796163952220,
+   "replies": [
+    "{\"status\":200,\"body\":\"<html></html>\"}"
+   ],
+   "steps": [
+    "{\"advance\":25200000,\"expect\":{\"requests\":[30000,7200000,10800000,14400000,18000000,21600000,25200000],\"day\":null,\"row\":[null,null,null,1796189152,\"null integer\"]}}",
+    "{\"advance\":3600000,\"expect\":{\"requests\":[30000,7200000,10800000,14400000,18000000,21600000,25200000,28800000],\"day\":null,\"row\":[null,null,null,1796192752,\"null integer\"]}}",
+    "{\"advance\":3600001,\"expect\":{\"requests\":[30000,7200000,10800000,14400000,18000000,21600000,25200000,28800000,32400000],\"day\":null,\"row\":[null,null,null,1796196352,\"null integer\"]}}",
+    "{\"advance\":3600001,\"expect\":{\"requests\":[30000,7200000,10800000,14400000,18000000,21600000,25200000,28800000,32400000,36000000],\"day\":null,\"row\":[null,null,null,1796199952,\"null integer\"]}}",
+    "{\"advance\":3600000,\"expect\":{\"requests\":[30000,7200000,10800000,14400000,18000000,21600000,25200000,28800000,32400000,36000000,39600000],\"day\":null,\"row\":[null,null,null,1796203552,\"null integer\"]}}",
+    "{\"advance\":86400000,\"expect\":{\"requests\":[30000,7200000,10800000,14400000,18000000,21600000,25200000,28800000,32400000,36000000,39600000,43200000,90000000,93600000,97200000,100800000,104400000,108000000,111600000,115200000,118800000,122400000,126000000],\"day\":null,\"row\":[null,null,null,1796289952,\"null integer\"]}}",
+    "{\"advance\":25200000,\"expect\":{\"requests\":[30000,7200000,10800000,14400000,18000000,21600000,25200000,28800000,32400000,36000000,39600000,43200000,90000000,93600000,97200000,100800000,104400000,108000000,111600000,115200000,118800000,122400000,126000000,129600000],\"day\":null,\"row\":[null,null,null,1796293552,\"null integer\"]}}",
+    "{\"advance\":25200000,\"expect\":{\"requests\":[30000,7200000,10800000,14400000,18000000,21600000,25200000,28800000,32400000,36000000,39600000,43200000,90000000,93600000,97200000,100800000,104400000,108000000,111600000,115200000,118800000,122400000,126000000,129600000,176400000],\"day\":null,\"row\":[null,null,null,1796340352,\"null integer\"]}}",
+    "{\"advance\":30000,\"expect\":{\"requests\":[30000,7200000,10800000,14400000,18000000,21600000,25200000,28800000,32400000,36000000,39600000,43200000,90000000,93600000,97200000,100800000,104400000,108000000,111600000,115200000,118800000,122400000,126000000,129600000,176400000],\"day\":null,\"row\":[null,null,null,1796340352,\"null integer\"]}}",
+    "{\"advance\":25200000,\"expect\":{\"requests\":[30000,7200000,10800000,14400000,18000000,21600000,25200000,28800000,32400000,36000000,39600000,43200000,90000000,93600000,97200000,100800000,104400000,108000000,111600000,115200000,118800000,122400000,126000000,129600000,176400000,180000000,183600000,187200000,190800000,194400000,198000000,201600000],\"day\":null,\"row\":[null,null,null,1796365552,\"null integer\"]}}"
+   ]
+  },
+  "output": [
+   "Exchange rates could not be read: unreadable answer (HTTP 200)",
+   "Exchange rates could not be read: unreadable answer (HTTP 200)",
+   "Exchange rates could not be read: unreadable answer (HTTP 200)",
+   "Exchange rates could not be read: unreadable answer (HTTP 200)",
+   "Exchange rates could not be read: unreadable answer (HTTP 200)",
+   "Exchange rates could not be read: unreadable answer (HTTP 200)",
+   "Exchange rates could not be read: unreadable answer (HTTP 200)",
+   "Exchange rates could not be read: unreadable answer (HTTP 200)",
+   "Exchange rates could not be read: unreadable answer (HTTP 200)",
+   "Exchange rates could not be read: unreadable answer (HTTP 200)",
+   "Exchange rates could not be read: unreadable answer (HTTP 200)",
+   "Exchange rates could not be read: unreadable answer (HTTP 200)",
+   "Exchange rates could not be read: unreadable answer (HTTP 200)",
+   "Exchange rates could not be read: unreadable answer (HTTP 200)",
+   "Exchange rates could not be read: unreadable answer (HTTP 200)",
+   "Exchange rates could not be read: unreadable answer (HTTP 200)",
+   "Exchange rates could not be read: unreadable answer (HTTP 200)",
+   "Exchange rates could not be read: unreadable answer (HTTP 200)",
+   "Exchange rates could not be read: unreadable answer (HTTP 200)",
+   "Exchange rates could not be read: unreadable answer (HTTP 200)",
+   "Exchange rates could not be read: unreadable answer (HTTP 200)",
+   "Exchange rates could not be read: unreadable answer (HTTP 200)",
+   "Exchange rates could not be read: unreadable answer (HTTP 200)",
+   "Exchange rates could not be read: unreadable answer (HTTP 200)",
+   "Exchange rates could not be read: unreadable answer (HTTP 200)",
+   "Exchange rates could not be read: unreadable answer (HTTP 200)",
+   "Exchange rates could not be read: unreadable answer (HTTP 200)",
+   "Exchange rates could not be read: unreadable answer (HTTP 200)",
+   "Exchange rates could not be read: unreadable answer (HTTP 200)",
+   "Exchange rates could not be read: unreadable answer (HTTP 200)",
+   "Exchange rates could not be read: unreadable answer (HTTP 200)",
+   "Exchange rates could not be read: unreadable answer (HTTP 200)"
+  ]
+ },
+ {
+  "input": {
+   "start": 1796163952399,
+   "replies": [
+    "{\"status\":200,\"body\":\"<html><title>Just a moment...</title></html>\"}",
+    "{\"status\":200,\"good\":true}",
+    "{\"status\":200,\"good\":true}",
+    "{\"status\":301,\"body\":\"\",\"redirect\":\"https://www.ecb.europa.eu/elsewhere\"}",
+    "{\"status\":200,\"good\":true}",
+    "{\"status\":200,\"short\":true}",
+    "{\"status\":200,\"good\":true}",
+    "{\"status\":200,\"good\":true}",
+    "{\"status\":200,\"short\":true}"
+   ],
+   "steps": [
+    "{\"advance\":86400000,\"expect\":{\"requests\":[30000,25200000,46800000,68400000,72000000],\"day\":\"2026-12-02\",\"row\":[\"2026-12-02\",\"usual\",1796235952,1796232352,\"integer integer\"]}}",
+    "{\"advance\":1,\"expect\":{\"requests\":[30000,25200000,46800000,68400000,72000000],\"day\":\"2026-12-02\",\"row\":[\"2026-12-02\",\"usual\",1796235952,1796232352,\"integer integer\"]}}",
+    "{\"advance\":3569999,\"expect\":{\"requests\":[30000,25200000,46800000,68400000,72000000],\"day\":\"2026-12-02\",\"row\":[\"2026-12-02\",\"usual\",1796235952,1796232352,\"integer integer\"]}}",
+    "{\"advance\":3600001,\"expect\":{\"requests\":[30000,25200000,46800000,68400000,72000000],\"day\":\"2026-12-02\",\"row\":[\"2026-12-02\",\"usual\",1796235952,1796232352,\"integer integer\"]}}",
+    "{\"advance\":3600001,\"expect\":{\"requests\":[30000,25200000,46800000,68400000,72000000,93600000],\"day\":\"2026-12-02\",\"row\":[\"2026-12-02\",\"usual\",1796235952,1796257552,\"integer integer\"]}}",
+    "{\"advance\":21600000,\"expect\":{\"requests\":[30000,25200000,46800000,68400000,72000000,93600000,97200000],\"day\":\"2026-12-03\",\"row\":[\"2026-12-03\",\"usual\",1796261152,1796257552,\"integer integer\"]}}",
+    "{\"advance\":21600000,\"expect\":{\"requests\":[30000,25200000,46800000,68400000,72000000,93600000,97200000,118800000],\"day\":\"2026-12-03\",\"row\":[\"2026-12-03\",\"usual\",1796282752,1796257552,\"integer integer\"]}}",
+    "{\"advance\":86400000,\"expect\":{\"requests\":[30000,25200000,46800000,68400000,72000000,93600000,97200000,118800000,140400000,144000000,147600000,151200000,154800000,158400000,162000000,165600000,169200000,180000000,183600000,205200000],\"day\":\"2026-12-03\",\"row\":[\"2026-12-03\",\"usual\",1796282752,1796369152,\"integer integer\"]}}",
+    "{\"advance\":29999,\"expect\":{\"requests\":[30000,25200000,46800000,68400000,72000000,93600000,97200000,118800000,140400000,144000000,147600000,151200000,154800000,158400000,162000000,165600000,169200000,180000000,183600000,205200000,226800000],\"day\":\"2026-12-03\",\"row\":[\"2026-12-03\",\"usual\",1796282752,1796390752,\"integer integer\"]}}"
+   ]
+  },
+  "output": [
+   "Source \"rates\" refused a request (200); no requests for 360 min",
+   "Exchange rates could not be read: unreadable answer (HTTP 301)",
+   "Exchange rates could not be read: unreadable answer (HTTP 200)",
+   "Exchange rates could not be read: unreadable answer (HTTP 200)",
+   "Exchange rates could not be read: unreadable answer (HTTP 200)",
+   "Exchange rates could not be read: unreadable answer (HTTP 200)",
+   "Exchange rates could not be read: unreadable answer (HTTP 200)",
+   "Exchange rates could not be read: unreadable answer (HTTP 200)",
+   "Exchange rates could not be read: unreadable answer (HTTP 200)",
+   "Exchange rates could not be read: unreadable answer (HTTP 200)",
+   "Exchange rates could not be read: unreadable answer (HTTP 200)",
+   "Exchange rates could not be read: unreadable answer (HTTP 200)",
+   "Exchange rates could not be read: unreadable answer (HTTP 200)",
+   "Exchange rates could not be read: unreadable answer (HTTP 200)",
+   "Exchange rates could not be read: unreadable answer (HTTP 200)",
+   "Exchange rates could not be read: unreadable answer (HTTP 200)"
+  ]
+ },
+ {
+  "input": {
+   "start": 1796205600283,
+   "replies": [
+    "{\"status\":200,\"body\":\"<html></html>\"}",
+    "{\"status\":404,\"body\":\"\"}",
+    "{\"status\":200,\"good\":true}",
+    "{\"status\":200,\"good\":true}"
+   ],
+   "steps": [
+    "{\"advance\":25200000,\"expect\":{\"requests\":[30000,7200000,10800000],\"day\":\"2026-12-02\",\"row\":[\"2026-12-02\",\"usual\",1796216400,1796212800,\"integer integer\"]}}",
+    "{\"advance\":3600001,\"expect\":{\"requests\":[30000,7200000,10800000],\"day\":\"2026-12-02\",\"row\":[\"2026-12-02\",\"usual\",1796216400,1796212800,\"integer integer\"]}}",
+    "{\"advance\":3600000,\"expect\":{\"requests\":[30000,7200000,10800000,32400000],\"day\":\"2026-12-02\",\"row\":[\"2026-12-02\",\"usual\",1796238000,1796212800,\"integer integer\"]}}",
+    "{\"advance\":10800000,\"expect\":{\"requests\":[30000,7200000,10800000,32400000],\"day\":\"2026-12-02\",\"row\":[\"2026-12-02\",\"usual\",1796238000,1796212800,\"integer integer\"]}}",
+    "{\"advance\":30000,\"expect\":{\"requests\":[30000,7200000,10800000,32400000],\"day\":\"2026-12-02\",\"row\":[\"2026-12-02\",\"usual\",1796238000,1796212800,\"integer integer\"]}}",
+    "{\"advance\":3600001,\"expect\":{\"requests\":[30000,7200000,10800000,32400000],\"day\":\"2026-12-02\",\"row\":[\"2026-12-02\",\"usual\",1796238000,1796212800,\"integer integer\"]}}",
+    "{\"advance\":86400000,\"expect\":{\"requests\":[30000,7200000,10800000,32400000,54000000,75600000,97200000,118800000],\"day\":\"2026-12-03\",\"row\":[\"2026-12-03\",\"usual\",1796324400,1796212800,\"integer integer\"]}}",
+    "{\"advance\":3569999,\"expect\":{\"requests\":[30000,7200000,10800000,32400000,54000000,75600000,97200000,118800000],\"day\":\"2026-12-03\",\"row\":[\"2026-12-03\",\"usual\",1796324400,1796212800,\"integer integer\"]}}",
+    "{\"advance\":30000,\"expect\":{\"requests\":[30000,7200000,10800000,32400000,54000000,75600000,97200000,118800000],\"day\":\"2026-12-03\",\"row\":[\"2026-12-03\",\"usual\",1796324400,1796212800,\"integer integer\"]}}",
+    "{\"advance\":3569999,\"expect\":{\"requests\":[30000,7200000,10800000,32400000,54000000,75600000,97200000,118800000,140400000],\"day\":\"2026-12-04\",\"row\":[\"2026-12-04\",\"usual\",1796346000,1796212800,\"integer integer\"]}}",
+    "{\"advance\":3569999,\"expect\":{\"requests\":[30000,7200000,10800000,32400000,54000000,75600000,97200000,118800000,140400000],\"day\":\"2026-12-04\",\"row\":[\"2026-12-04\",\"usual\",1796346000,1796212800,\"integer integer\"]}}",
+    "{\"advance\":21600000,\"expect\":{\"requests\":[30000,7200000,10800000,32400000,54000000,75600000,97200000,118800000,140400000,162000000],\"day\":\"2026-12-04\",\"row\":[\"2026-12-04\",\"usual\",1796367600,1796212800,\"integer integer\"]}}"
+   ]
+  },
+  "output": [
+   "Exchange rates could not be read: unreadable answer (HTTP 200)",
+   "Exchange rates could not be read: unreadable answer (HTTP 404)"
+  ]
+ },
+ {
+  "input": {
+   "start": 1796205600019,
+   "replies": [
+    "{\"status\":200,\"body\":\"<html></html>\"}",
+    "{\"status\":200,\"good\":true}"
+   ],
+   "steps": [
+    "{\"advance\":30000,\"expect\":{\"requests\":[30000],\"day\":null,\"row\":[null,null,null,1796205630,\"null integer\"]}}",
+    "{\"advance\":1,\"expect\":{\"requests\":[30000],\"day\":null,\"row\":[null,null,null,1796205630,\"null integer\"]}}",
+    "{\"advance\":1,\"expect\":{\"requests\":[30000],\"day\":null,\"row\":[null,null,null,1796205630,\"null integer\"]}}",
+    "{\"advance\":86400000,\"expect\":{\"requests\":[30000,7200000,28800000,50400000,72000000],\"day\":\"2026-12-03\",\"row\":[\"2026-12-03\",\"usual\",1796277600,1796205630,\"integer integer\"]}}",
+    "{\"advance\":10800000,\"expect\":{\"requests\":[30000,7200000,28800000,50400000,72000000,93600000],\"day\":\"2026-12-03\",\"row\":[\"2026-12-03\",\"usual\",1796299200,1796205630,\"integer integer\"]}}",
+    "{\"advance\":3600000,\"expect\":{\"requests\":[30000,7200000,28800000,50400000,72000000,93600000],\"day\":\"2026-12-03\",\"row\":[\"2026-12-03\",\"usual\",1796299200,1796205630,\"integer integer\"]}}",
+    "{\"advance\":25200000,\"expect\":{\"requests\":[30000,7200000,28800000,50400000,72000000,93600000,115200000],\"day\":\"2026-12-03\",\"row\":[\"2026-12-03\",\"usual\",1796320800,1796205630,\"integer integer\"]}}",
+    "{\"advance\":3600001,\"expect\":{\"requests\":[30000,7200000,28800000,50400000,72000000,93600000,115200000],\"day\":\"2026-12-03\",\"row\":[\"2026-12-03\",\"usual\",1796320800,1796205630,\"integer integer\"]}}",
+    "{\"advance\":3600000,\"expect\":{\"requests\":[30000,7200000,28800000,50400000,72000000,93600000,115200000],\"day\":\"2026-12-03\",\"row\":[\"2026-12-03\",\"usual\",1796320800,1796205630,\"integer integer\"]}}",
+    "{\"advance\":60000,\"expect\":{\"requests\":[30000,7200000,28800000,50400000,72000000,93600000,115200000],\"day\":\"2026-12-03\",\"row\":[\"2026-12-03\",\"usual\",1796320800,1796205630,\"integer integer\"]}}",
+    "{\"advance\":1,\"expect\":{\"requests\":[30000,7200000,28800000,50400000,72000000,93600000,115200000],\"day\":\"2026-12-03\",\"row\":[\"2026-12-03\",\"usual\",1796320800,1796205630,\"integer integer\"]}}",
+    "{\"advance\":10800000,\"expect\":{\"requests\":[30000,7200000,28800000,50400000,72000000,93600000,115200000,136800000],\"day\":\"2026-12-04\",\"row\":[\"2026-12-04\",\"usual\",1796342400,1796205630,\"integer integer\"]}}"
+   ]
+  },
+  "output": [
+   "Exchange rates could not be read: unreadable answer (HTTP 200)"
+  ]
+ },
+ {
+  "input": {
+   "start": 1803855600138,
+   "replies": [
+    "{\"way\":\"the proxy is down\"}",
+    "{\"status\":200,\"good\":true}",
+    "{\"status\":200,\"body\":\"<html><title>Just a moment...</title></html>\"}"
+   ],
+   "steps": [
+    "{\"advance\":1,\"expect\":{\"requests\":[],\"day\":null,\"row\":null}}",
+    "{\"advance\":3600000,\"expect\":{\"requests\":[30000,3600000],\"day\":\"2027-03-01\",\"row\":[\"2027-03-01\",\"usual\",1803859200,0,\"integer integer\"]}}",
+    "{\"advance\":1,\"expect\":{\"requests\":[30000,3600000],\"day\":\"2027-03-01\",\"row\":[\"2027-03-01\",\"usual\",1803859200,0,\"integer integer\"]}}",
+    "{\"advance\":21600000,\"expect\":{\"requests\":[30000,3600000,25200000],\"day\":\"2027-03-01\",\"row\":[\"2027-03-01\",\"usual\",1803859200,0,\"integer integer\"]}}",
+    "{\"advance\":30000,\"expect\":{\"requests\":[30000,3600000,25200000],\"day\":\"2027-03-01\",\"row\":[\"2027-03-01\",\"usual\",1803859200,0,\"integer integer\"]}}",
+    "{\"advance\":3600001,\"expect\":{\"requests\":[30000,3600000,25200000],\"day\":\"2027-03-01\",\"row\":[\"2027-03-01\",\"usual\",1803859200,0,\"integer integer\"]}}",
+    "{\"advance\":3600000,\"expect\":{\"requests\":[30000,3600000,25200000],\"day\":\"2027-03-01\",\"row\":[\"2027-03-01\",\"usual\",1803859200,0,\"integer integer\"]}}",
+    "{\"advance\":1,\"expect\":{\"requests\":[30000,3600000,25200000],\"day\":\"2027-03-01\",\"row\":[\"2027-03-01\",\"usual\",1803859200,0,\"integer integer\"]}}",
+    "{\"advance\":3569999,\"expect\":{\"requests\":[30000,3600000,25200000],\"day\":\"2027-03-01\",\"row\":[\"2027-03-01\",\"usual\",1803859200,0,\"integer integer\"]}}",
+    "{\"advance\":3569999,\"expect\":{\"requests\":[30000,3600000,25200000],\"day\":\"2027-03-01\",\"row\":[\"2027-03-01\",\"usual\",1803859200,0,\"integer integer\"]}}",
+    "{\"advance\":3600000,\"expect\":{\"requests\":[30000,3600000,25200000],\"day\":\"2027-03-01\",\"row\":[\"2027-03-01\",\"usual\",1803859200,0,\"integer integer\"]}}",
+    "{\"advance\":3600001,\"expect\":{\"requests\":[30000,3600000,25200000],\"day\":\"2027-03-01\",\"row\":[\"2027-03-01\",\"usual\",1803859200,0,\"integer integer\"]}}",
+    "{\"advance\":21600000,\"expect\":{\"requests\":[30000,3600000,25200000,46800000],\"day\":\"2027-03-01\",\"row\":[\"2027-03-01\",\"usual\",1803859200,0,\"integer integer\"]}}"
+   ]
+  },
+  "output": [
+   "The way to source \"rates\" failed (the proxy is down); no requests on it for 2 min",
+   "Source \"rates\" refused a request (200); no requests for 360 min",
+   "Source \"rates\" refused a request (200); no requests for 720 min"
+  ]
+ },
+ {
+  "input": {
+   "start": 1835395199968,
+   "replies": [
+    "{\"status\":429,\"body\":\"slow down\"}"
+   ],
+   "steps": [
+    "{\"advance\":30000,\"expect\":{\"requests\":[30000],\"day\":null,\"row\":null}}",
+    "{\"advance\":3600000,\"expect\":{\"requests\":[30000],\"day\":null,\"row\":null}}",
+    "{\"advance\":3600001,\"expect\":{\"requests\":[30000],\"day\":null,\"row\":null}}",
+    "{\"advance\":60000,\"expect\":{\"requests\":[30000],\"day\":null,\"row\":null}}",
+    "{\"advance\":86400000,\"expect\":{\"requests\":[30000,25200000,68400000],\"day\":null,\"row\":null}}",
+    "{\"advance\":29999,\"expect\":{\"requests\":[30000,25200000,68400000],\"day\":null,\"row\":null}}",
+    "{\"advance\":86400000,\"expect\":{\"requests\":[30000,25200000,68400000,154800000],\"day\":null,\"row\":null}}",
+    "{\"advance\":25200000,\"expect\":{\"requests\":[30000,25200000,68400000,154800000],\"day\":null,\"row\":null}}"
+   ]
+  },
+  "output": [
+   "Source \"rates\" refused a request (429); no requests for 360 min",
+   "Source \"rates\" refused a request (429); no requests for 720 min",
+   "Source \"rates\" refused a request (429); no requests for 1440 min",
+   "Source \"rates\" refused a request (429); no requests for 1440 min"
+  ]
+ },
+ {
+  "input": {
+   "start": 1796163952714,
+   "replies": [
+    "{\"status\":200,\"good\":true}",
+    "{\"status\":200,\"good\":true}",
+    "{\"status\":200,\"good\":true}",
+    "{\"status\":200,\"good\":true}",
+    "{\"status\":200,\"good\":true}",
+    "{\"status\":500,\"body\":\"error\"}"
+   ],
+   "steps": [
+    "{\"advance\":10800000,\"expect\":{\"requests\":[30000],\"day\":\"2026-12-01\",\"row\":[\"2026-12-01\",\"usual\",1796163982,0,\"integer integer\"]}}",
+    "{\"advance\":3600001,\"expect\":{\"requests\":[30000],\"day\":\"2026-12-01\",\"row\":[\"2026-12-01\",\"usual\",1796163982,0,\"integer integer\"]}}",
+    "{\"advance\":29999,\"expect\":{\"requests\":[30000],\"day\":\"2026-12-01\",\"row\":[\"2026-12-01\",\"usual\",1796163982,0,\"integer integer\"]}}",
+    "{\"advance\":10800000,\"expect\":{\"requests\":[30000,25200000],\"day\":\"2026-12-02\",\"row\":[\"2026-12-02\",\"usual\",1796189152,0,\"integer integer\"]}}",
+    "{\"advance\":86400000,\"expect\":{\"requests\":[30000,25200000,46800000,68400000,90000000,111600000],\"day\":\"2026-12-02\",\"row\":[\"2026-12-02\",\"usual\",1796253952,1796275552,\"integer integer\"]}}",
+    "{\"advance\":3600000,\"expect\":{\"requests\":[30000,25200000,46800000,68400000,90000000,111600000,115200000],\"day\":\"2026-12-02\",\"row\":[\"2026-12-02\",\"usual\",1796253952,1796279152,\"integer integer\"]}}",
+    "{\"advance\":25200000,\"expect\":{\"requests\":[30000,25200000,46800000,68400000,90000000,111600000,115200000,118800000,122400000,126000000,129600000,133200000,136800000,140400000],\"day\":\"2026-12-02\",\"row\":[\"2026-12-02\",\"usual\",1796253952,1796304352,\"integer integer\"]}}",
+    "{\"advance\":3600001,\"expect\":{\"requests\":[30000,25200000,46800000,68400000,90000000,111600000,115200000,118800000,122400000,126000000,129600000,133200000,136800000,140400000,144000000],\"day\":\"2026-12-02\",\"row\":[\"2026-12-02\",\"usual\",1796253952,1796307952,\"integer integer\"]}}",
+    "{\"advance\":21600000,\"expect\":{\"requests\":[30000,25200000,46800000,68400000,90000000,111600000,115200000,118800000,122400000,126000000,129600000,133200000,136800000,140400000,144000000,154800000],\"day\":\"2026-12-02\",\"row\":[\"2026-12-02\",\"usual\",1796253952,1796318752,\"integer integer\"]}}",
+    "{\"advance\":30000,\"expect\":{\"requests\":[30000,25200000,46800000,68400000,90000000,111600000,115200000,118800000,122400000,126000000,129600000,133200000,136800000,140400000,144000000,154800000],\"day\":\"2026-12-02\",\"row\":[\"2026-12-02\",\"usual\",1796253952,1796318752,\"integer integer\"]}}",
+    "{\"advance\":29999,\"expect\":{\"requests\":[30000,25200000,46800000,68400000,90000000,111600000,115200000,118800000,122400000,126000000,129600000,133200000,136800000,140400000,144000000,154800000],\"day\":\"2026-12-02\",\"row\":[\"2026-12-02\",\"usual\",1796253952,1796318752,\"integer integer\"]}}",
+    "{\"advance\":3600001,\"expect\":{\"requests\":[30000,25200000,46800000,68400000,90000000,111600000,115200000,118800000,122400000,126000000,129600000,133200000,136800000,140400000,144000000,154800000],\"day\":\"2026-12-02\",\"row\":[\"2026-12-02\",\"usual\",1796253952,1796318752,\"integer integer\"]}}",
+    "{\"advance\":21600000,\"expect\":{\"requests\":[30000,25200000,46800000,68400000,90000000,111600000,115200000,118800000,122400000,126000000,129600000,133200000,136800000,140400000,144000000,154800000,176400000],\"day\":\"2026-12-02\",\"row\":[\"2026-12-02\",\"usual\",1796253952,1796340352,\"integer integer\"]}}",
+    "{\"advance\":1,\"expect\":{\"requests\":[30000,25200000,46800000,68400000,90000000,111600000,115200000,118800000,122400000,126000000,129600000,133200000,136800000,140400000,144000000,154800000,176400000],\"day\":\"2026-12-02\",\"row\":[\"2026-12-02\",\"usual\",1796253952,1796340352,\"integer integer\"]}}"
+   ]
+  },
+  "output": [
+   "Exchange rates could not be read: unreadable answer (HTTP 500)",
+   "Exchange rates could not be read: unreadable answer (HTTP 500)",
+   "Exchange rates could not be read: unreadable answer (HTTP 500)",
+   "Exchange rates could not be read: unreadable answer (HTTP 500)",
+   "Exchange rates could not be read: unreadable answer (HTTP 500)",
+   "Exchange rates could not be read: unreadable answer (HTTP 500)",
+   "Exchange rates could not be read: unreadable answer (HTTP 500)",
+   "Exchange rates could not be read: unreadable answer (HTTP 500)",
+   "Exchange rates could not be read: unreadable answer (HTTP 500)",
+   "Exchange rates could not be read: unreadable answer (HTTP 500)",
+   "Exchange rates could not be read: unreadable answer (HTTP 500)",
+   "Exchange rates could not be read: unreadable answer (HTTP 500)"
+  ]
+ },
+ {
+  "input": {
+   "start": 1796163952007,
+   "replies": [
+    "{\"status\":200,\"good\":true}",
+    "{\"status\":200,\"good\":true}",
+    "{\"status\":200,\"good\":true}",
+    "{\"status\":200,\"good\":true}"
+   ],
+   "steps": [
+    "{\"advance\":29999,\"expect\":{\"requests\":[],\"day\":null,\"row\":null}}",
+    "{\"advance\":1,\"expect\":{\"requests\":[30000],\"day\":\"2026-12-01\",\"row\":[\"2026-12-01\",\"usual\",1796163982,0,\"integer integer\"]}}",
+    "{\"advance\":10800000,\"expect\":{\"requests\":[30000],\"day\":\"2026-12-01\",\"row\":[\"2026-12-01\",\"usual\",1796163982,0,\"integer integer\"]}}",
+    "{\"advance\":29999,\"expect\":{\"requests\":[30000],\"day\":\"2026-12-01\",\"row\":[\"2026-12-01\",\"usual\",1796163982,0,\"integer integer\"]}}",
+    "{\"advance\":21600000,\"expect\":{\"requests\":[30000,25200000],\"day\":\"2026-12-02\",\"row\":[\"2026-12-02\",\"usual\",1796189152,0,\"integer integer\"]}}",
+    "{\"advance\":25200000,\"expect\":{\"requests\":[30000,25200000,46800000],\"day\":\"2026-12-02\",\"row\":[\"2026-12-02\",\"usual\",1796210752,0,\"integer integer\"]}}",
+    "{\"advance\":3569999,\"expect\":{\"requests\":[30000,25200000,46800000],\"day\":\"2026-12-02\",\"row\":[\"2026-12-02\",\"usual\",1796210752,0,\"integer integer\"]}}",
+    "{\"advance\":3600001,\"expect\":{\"requests\":[30000,25200000,46800000],\"day\":\"2026-12-02\",\"row\":[\"2026-12-02\",\"usual\",1796210752,0,\"integer integer\"]}}",
+    "{\"advance\":1,\"expect\":{\"requests\":[30000,25200000,46800000],\"day\":\"2026-12-02\",\"row\":[\"2026-12-02\",\"usual\",1796210752,0,\"integer integer\"]}}",
+    "{\"advance\":60000,\"expect\":{\"requests\":[30000,25200000,46800000],\"day\":\"2026-12-02\",\"row\":[\"2026-12-02\",\"usual\",1796210752,0,\"integer integer\"]}}",
+    "{\"advance\":3569999,\"expect\":{\"requests\":[30000,25200000,46800000,68400000],\"day\":\"2026-12-02\",\"row\":[\"2026-12-02\",\"usual\",1796232352,0,\"integer integer\"]}}",
+    "{\"advance\":1,\"expect\":{\"requests\":[30000,25200000,46800000,68400000],\"day\":\"2026-12-02\",\"row\":[\"2026-12-02\",\"usual\",1796232352,0,\"integer integer\"]}}",
+    "{\"advance\":21600000,\"expect\":{\"requests\":[30000,25200000,46800000,68400000,90000000],\"day\":\"2026-12-02\",\"row\":[\"2026-12-02\",\"usual\",1796253952,0,\"integer integer\"]}}",
+    "{\"advance\":60000,\"expect\":{\"requests\":[30000,25200000,46800000,68400000,90000000],\"day\":\"2026-12-02\",\"row\":[\"2026-12-02\",\"usual\",1796253952,0,\"integer integer\"]}}"
+   ]
+  },
+  "output": []
+ },
+ {
+  "input": {
+   "start": 1796163952544,
+   "replies": [
+    "{\"status\":429,\"body\":\"slow down\"}",
+    "{\"status\":200,\"good\":true}",
+    "{\"status\":301,\"body\":\"\",\"redirect\":\"https://www.ecb.europa.eu/elsewhere\"}",
+    "{\"status\":200,\"good\":true}",
+    "{\"status\":429,\"body\":\"slow down\"}",
+    "{\"status\":429,\"body\":\"slow down\"}",
+    "{\"status\":200,\"body\":\"<html></html>\"}"
+   ],
+   "steps": [
+    "{\"advance\":3600000,\"expect\":{\"requests\":[30000],\"day\":null,\"row\":null}}",
+    "{\"advance\":3600001,\"expect\":{\"requests\":[30000],\"day\":null,\"row\":null}}",
+    "{\"advance\":3600000,\"expect\":{\"requests\":[30000],\"day\":null,\"row\":null}}",
+    "{\"advance\":29999,\"expect\":{\"requests\":[30000],\"day\":null,\"row\":null}}",
+    "{\"advance\":60000,\"expect\":{\"requests\":[30000],\"day\":null,\"row\":null}}",
+    "{\"advance\":1,\"expect\":{\"requests\":[30000],\"day\":null,\"row\":null}}",
+    "{\"advance\":3600001,\"expect\":{\"requests\":[30000],\"day\":null,\"row\":null}}",
+    "{\"advance\":29999,\"expect\":{\"requests\":[30000],\"day\":null,\"row\":null}}",
+    "{\"advance\":29999,\"expect\":{\"requests\":[30000],\"day\":null,\"row\":null}}",
+    "{\"advance\":10800000,\"expect\":{\"requests\":[30000,25200000],\"day\":\"2026-12-02\",\"row\":[\"2026-12-02\",\"usual\",1796189152,0,\"integer integer\"]}}",
+    "{\"advance\":3600001,\"expect\":{\"requests\":[30000,25200000],\"day\":\"2026-12-02\",\"row\":[\"2026-12-02\",\"usual\",1796189152,0,\"integer integer\"]}}",
+    "{\"advance\":3600001,\"expect\":{\"requests\":[30000,25200000],\"day\":\"2026-12-02\",\"row\":[\"2026-12-02\",\"usual\",1796189152,0,\"integer integer\"]}}",
+    "{\"advance\":3600000,\"expect\":{\"requests\":[30000,25200000],\"day\":\"2026-12-02\",\"row\":[\"2026-12-02\",\"usual\",1796189152,0,\"integer integer\"]}}"
+   ]
+  },
+  "output": [
+   "Source \"rates\" refused a request (429); no requests for 360 min"
+  ]
+ },
+ {
+  "input": {
+   "start": 1803855600982,
+   "replies": [
+    "{\"status\":301,\"body\":\"\",\"redirect\":\"https://www.ecb.europa.eu/elsewhere\"}",
+    "{\"status\":200,\"good\":true}",
+    "{\"status\":200,\"short\":true}",
+    "{\"status\":200,\"body\":\"<html><title>Just a moment...</title></html>\"}",
+    "{\"status\":200,\"good\":true}",
+    "{\"status\":200,\"body\":\"<html><title>Just a moment...</title></html>\"}"
+   ],
+   "steps": [
+    "{\"advance\":3600001,\"expect\":{\"requests\":[30000],\"day\":null,\"row\":[null,null,null,1803855630,\"null integer\"]}}",
+    "{\"advance\":10800000,\"expect\":{\"requests\":[30000,7200000],\"day\":\"2027-03-01\",\"row\":[\"2027-03-01\",\"usual\",1803862800,1803855630,\"integer integer\"]}}",
+    "{\"advance\":10800000,\"expect\":{\"requests\":[30000,7200000],\"day\":\"2027-03-01\",\"row\":[\"2027-03-01\",\"usual\",1803862800,1803855630,\"integer integer\"]}}",
+    "{\"advance\":3600001,\"expect\":{\"requests\":[30000,7200000,28800000],\"day\":\"2027-03-01\",\"row\":[\"2027-03-01\",\"usual\",1803862800,1803884400,\"integer integer\"]}}",
+    "{\"advance\":29999,\"expect\":{\"requests\":[30000,7200000,28800000],\"day\":\"2027-03-01\",\"row\":[\"2027-03-01\",\"usual\",1803862800,1803884400,\"integer integer\"]}}",
+    "{\"advance\":60000,\"expect\":{\"requests\":[30000,7200000,28800000],\"day\":\"2027-03-01\",\"row\":[\"2027-03-01\",\"usual\",1803862800,1803884400,\"integer integer\"]}}",
+    "{\"advance\":30000,\"expect\":{\"requests\":[30000,7200000,28800000],\"day\":\"2027-03-01\",\"row\":[\"2027-03-01\",\"usual\",1803862800,1803884400,\"integer integer\"]}}",
+    "{\"advance\":30000,\"expect\":{\"requests\":[30000,7200000,28800000],\"day\":\"2027-03-01\",\"row\":[\"2027-03-01\",\"usual\",1803862800,1803884400,\"integer integer\"]}}",
+    "{\"advance\":60000,\"expect\":{\"requests\":[30000,7200000,28800000],\"day\":\"2027-03-01\",\"row\":[\"2027-03-01\",\"usual\",1803862800,1803884400,\"integer integer\"]}}"
+   ]
+  },
+  "output": [
+   "Exchange rates could not be read: unreadable answer (HTTP 301)",
+   "Exchange rates could not be read: unreadable answer (HTTP 200)"
+  ]
+ },
+ {
+  "input": {
+   "start": 1796163952234,
+   "replies": [
+    "{\"way\":\"the proxy is down\"}"
+   ],
+   "steps": [
+    "{\"advance\":3600001,\"expect\":{\"requests\":[30000,3600000],\"day\":null,\"row\":null}}",
+    "{\"advance\":21600000,\"expect\":{\"requests\":[30000,3600000,7200000,10800000,14400000,18000000,21600000,25200000],\"day\":null,\"row\":null}}",
+    "{\"advance\":25200000,\"expect\":{\"requests\":[30000,3600000,7200000,10800000,14400000,18000000,21600000,25200000,28800000,32400000,36000000,39600000],\"day\":null,\"row\":null}}",
+    "{\"advance\":3600000,\"expect\":{\"requests\":[30000,3600000,7200000,10800000,14400000,18000000,21600000,25200000,28800000,32400000,36000000,39600000],\"day\":null,\"row\":null}}",
+    "{\"advance\":21600000,\"expect\":{\"requests\":[30000,3600000,7200000,10800000,14400000,18000000,21600000,25200000,28800000,32400000,36000000,39600000],\"day\":null,\"row\":null}}",
+    "{\"advance\":86400000,\"expect\":{\"requests\":[30000,3600000,7200000,10800000,14400000,18000000,21600000,25200000,28800000,32400000,36000000,39600000,90000000,93600000,97200000,100800000,104400000,108000000,111600000,115200000,118800000,122400000,126000000,129600000],\"day\":null,\"row\":null}}",
+    "{\"advance\":29999,\"expect\":{\"requests\":[30000,3600000,7200000,10800000,14400000,18000000,21600000,25200000,28800000,32400000,36000000,39600000,90000000,93600000,97200000,100800000,104400000,108000000,111600000,115200000,118800000,122400000,126000000,129600000],\"day\":null,\"row\":null}}",
+    "{\"advance\":86400000,\"expect\":{\"requests\":[30000,3600000,7200000,10800000,14400000,18000000,21600000,25200000,28800000,32400000,36000000,39600000,90000000,93600000,97200000,100800000,104400000,108000000,111600000,115200000,118800000,122400000,126000000,129600000,176400000,180000000,183600000,187200000,190800000,194400000,198000000,201600000,205200000,208800000,212400000,216000000],\"day\":null,\"row\":null}}",
+    "{\"advance\":25200000,\"expect\":{\"requests\":[30000,3600000,7200000,10800000,14400000,18000000,21600000,25200000,28800000,32400000,36000000,39600000,90000000,93600000,97200000,100800000,104400000,108000000,111600000,115200000,118800000,122400000,126000000,129600000,176400000,180000000,183600000,187200000,190800000,194400000,198000000,201600000,205200000,208800000,212400000,216000000,262800000,266400000,270000000,273600000],\"day\":null,\"row\":null}}"
+   ]
+  },
+  "output": [
+   "The way to source \"rates\" failed (the proxy is down); no requests on it for 2 min",
+   "The way to source \"rates\" failed (the proxy is down); no requests on it for 4 min",
+   "The way to source \"rates\" failed (the proxy is down); no requests on it for 8 min",
+   "The way to source \"rates\" failed (the proxy is down); no requests on it for 16 min",
+   "The way to source \"rates\" failed (the proxy is down); no requests on it for 30 min",
+   "The way to source \"rates\" failed (the proxy is down); no requests on it for 30 min",
+   "The way to source \"rates\" failed (the proxy is down); no requests on it for 30 min",
+   "The way to source \"rates\" failed (the proxy is down); no requests on it for 30 min",
+   "The way to source \"rates\" failed (the proxy is down); no requests on it for 30 min",
+   "The way to source \"rates\" failed (the proxy is down); no requests on it for 30 min",
+   "The way to source \"rates\" failed (the proxy is down); no requests on it for 30 min",
+   "The way to source \"rates\" failed (the proxy is down); no requests on it for 30 min",
+   "The way to source \"rates\" failed (the proxy is down); no requests on it for 30 min",
+   "The way to source \"rates\" failed (the proxy is down); no requests on it for 30 min",
+   "The way to source \"rates\" failed (the proxy is down); no requests on it for 30 min",
+   "The way to source \"rates\" failed (the proxy is down); no requests on it for 30 min",
+   "The way to source \"rates\" failed (the proxy is down); no requests on it for 30 min",
+   "The way to source \"rates\" failed (the proxy is down); no requests on it for 30 min",
+   "The way to source \"rates\" failed (the proxy is down); no requests on it for 30 min",
+   "The way to source \"rates\" failed (the proxy is down); no requests on it for 30 min",
+   "The way to source \"rates\" failed (the proxy is down); no requests on it for 30 min",
+   "The way to source \"rates\" failed (the proxy is down); no requests on it for 30 min",
+   "The way to source \"rates\" failed (the proxy is down); no requests on it for 30 min",
+   "The way to source \"rates\" failed (the proxy is down); no requests on it for 30 min",
+   "The way to source \"rates\" failed (the proxy is down); no requests on it for 30 min",
+   "The way to source \"rates\" failed (the proxy is down); no requests on it for 30 min",
+   "The way to source \"rates\" failed (the proxy is down); no requests on it for 30 min",
+   "The way to source \"rates\" failed (the proxy is down); no requests on it for 30 min",
+   "The way to source \"rates\" failed (the proxy is down); no requests on it for 30 min",
+   "The way to source \"rates\" failed (the proxy is down); no requests on it for 30 min",
+   "The way to source \"rates\" failed (the proxy is down); no requests on it for 30 min",
+   "The way to source \"rates\" failed (the proxy is down); no requests on it for 30 min",
+   "The way to source \"rates\" failed (the proxy is down); no requests on it for 30 min",
+   "The way to source \"rates\" failed (the proxy is down); no requests on it for 30 min",
+   "The way to source \"rates\" failed (the proxy is down); no requests on it for 30 min",
+   "The way to source \"rates\" failed (the proxy is down); no requests on it for 30 min",
+   "The way to source \"rates\" failed (the proxy is down); no requests on it for 30 min",
+   "The way to source \"rates\" failed (the proxy is down); no requests on it for 30 min",
+   "The way to source \"rates\" failed (the proxy is down); no requests on it for 30 min",
+   "The way to source \"rates\" failed (the proxy is down); no requests on it for 30 min"
+  ]
+ },
+ {
+  "input": {
+   "start": 1803855600043,
+   "replies": [
+    "{\"status\":404,\"body\":\"\"}",
+    "{\"status\":200,\"good\":true}",
+    "{\"status\":301,\"body\":\"\",\"redirect\":\"https://www.ecb.europa.eu/elsewhere\"}",
+    "{\"status\":200,\"good\":true}",
+    "{\"status\":200,\"good\":true}",
+    "{\"status\":500,\"body\":\"error\"}",
+    "{\"status\":200,\"good\":true}",
+    "{\"status\":200,\"good\":true}",
+    "{\"status\":200,\"good\":true}"
+   ],
+   "steps": [
+    "{\"advance\":21600000,\"expect\":{\"requests\":[30000,7200000],\"day\":\"2027-03-01\",\"row\":[\"2027-03-01\",\"usual\",1803862800,1803855630,\"integer integer\"]}}",
+    "{\"advance\":86400000,\"expect\":{\"requests\":[30000,7200000,28800000,32400000,54000000,75600000,79200000,100800000],\"day\":\"2027-03-02\",\"row\":[\"2027-03-02\",\"usual\",1803956400,1803931200,\"integer integer\"]}}",
+    "{\"advance\":3600001,\"expect\":{\"requests\":[30000,7200000,28800000,32400000,54000000,75600000,79200000,100800000],\"day\":\"2027-03-02\",\"row\":[\"2027-03-02\",\"usual\",1803956400,1803931200,\"integer integer\"]}}",
+    "{\"advance\":3569999,\"expect\":{\"requests\":[30000,7200000,28800000,32400000,54000000,75600000,79200000,100800000],\"day\":\"2027-03-02\",\"row\":[\"2027-03-02\",\"usual\",1803956400,1803931200,\"integer integer\"]}}",
+    "{\"advance\":86400000,\"expect\":{\"requests\":[30000,7200000,28800000,32400000,54000000,75600000,79200000,100800000,122400000,144000000,165600000,187200000],\"day\":\"2027-03-03\",\"row\":[\"2027-03-03\",\"usual\",1804042800,1803931200,\"integer integer\"]}}",
+    "{\"advance\":3569999,\"expect\":{\"requests\":[30000,7200000,28800000,32400000,54000000,75600000,79200000,100800000,122400000,144000000,165600000,187200000],\"day\":\"2027-03-03\",\"row\":[\"2027-03-03\",\"usual\",1804042800,1803931200,\"integer integer\"]}}",
+    "{\"advance\":1,\"expect\":{\"requests\":[30000,7200000,28800000,32400000,54000000,75600000,79200000,100800000,122400000,144000000,165600000,187200000],\"day\":\"2027-03-03\",\"row\":[\"2027-03-03\",\"usual\",1804042800,1803931200,\"integer integer\"]}}",
+    "{\"advance\":29999,\"expect\":{\"requests\":[30000,7200000,28800000,32400000,54000000,75600000,79200000,100800000,122400000,144000000,165600000,187200000],\"day\":\"2027-03-03\",\"row\":[\"2027-03-03\",\"usual\",1804042800,1803931200,\"integer integer\"]}}",
+    "{\"advance\":1,\"expect\":{\"requests\":[30000,7200000,28800000,32400000,54000000,75600000,79200000,100800000,122400000,144000000,165600000,187200000],\"day\":\"2027-03-03\",\"row\":[\"2027-03-03\",\"usual\",1804042800,1803931200,\"integer integer\"]}}",
+    "{\"advance\":3600001,\"expect\":{\"requests\":[30000,7200000,28800000,32400000,54000000,75600000,79200000,100800000,122400000,144000000,165600000,187200000],\"day\":\"2027-03-03\",\"row\":[\"2027-03-03\",\"usual\",1804042800,1803931200,\"integer integer\"]}}",
+    "{\"advance\":30000,\"expect\":{\"requests\":[30000,7200000,28800000,32400000,54000000,75600000,79200000,100800000,122400000,144000000,165600000,187200000,208800000],\"day\":\"2027-03-03\",\"row\":[\"2027-03-03\",\"usual\",1804064400,1803931200,\"integer integer\"]}}",
+    "{\"advance\":3569999,\"expect\":{\"requests\":[30000,7200000,28800000,32400000,54000000,75600000,79200000,100800000,122400000,144000000,165600000,187200000,208800000],\"day\":\"2027-03-03\",\"row\":[\"2027-03-03\",\"usual\",1804064400,1803931200,\"integer integer\"]}}",
+    "{\"advance\":30000,\"expect\":{\"requests\":[30000,7200000,28800000,32400000,54000000,75600000,79200000,100800000,122400000,144000000,165600000,187200000,208800000],\"day\":\"2027-03-03\",\"row\":[\"2027-03-03\",\"usual\",1804064400,1803931200,\"integer integer\"]}}"
+   ]
+  },
+  "output": [
+   "Exchange rates could not be read: unreadable answer (HTTP 404)",
+   "Exchange rates could not be read: unreadable answer (HTTP 301)",
+   "Exchange rates could not be read: unreadable answer (HTTP 500)"
+  ]
+ },
+ {
+  "input": {
+   "start": 1798761598567,
+   "replies": [
+    "{\"status\":200,\"body\":\"<html></html>\"}",
+    "{\"status\":200,\"body\":\"<html></html>\"}",
+    "{\"status\":200,\"good\":true}",
+    "{\"status\":403,\"body\":\"\"}"
+   ],
+   "steps": [
+    "{\"advance\":29999,\"expect\":{\"requests\":[],\"day\":null,\"row\":null}}",
+    "{\"advance\":86400000,\"expect\":{\"requests\":[30000,7200000,10800000,32400000,54000000],\"day\":\"2027-01-01\",\"row\":[\"2027-01-01\",\"usual\",1798772398,1798768798,\"integer integer\"]}}",
+    "{\"advance\":3600001,\"expect\":{\"requests\":[30000,7200000,10800000,32400000,54000000],\"day\":\"2027-01-01\",\"row\":[\"2027-01-01\",\"usual\",1798772398,1798768798,\"integer integer\"]}}",
+    "{\"advance\":3600001,\"expect\":{\"requests\":[30000,7200000,10800000,32400000,54000000],\"day\":\"2027-01-01\",\"row\":[\"2027-01-01\",\"usual\",1798772398,1798768798,\"integer integer\"]}}",
+    "{\"advance\":25200000,\"expect\":{\"requests\":[30000,7200000,10800000,32400000,54000000,97200000],\"day\":\"2027-01-01\",\"row\":[\"2027-01-01\",\"usual\",1798772398,1798768798,\"integer integer\"]}}",
+    "{\"advance\":25200000,\"expect\":{\"requests\":[30000,7200000,10800000,32400000,54000000,97200000],\"day\":\"2027-01-01\",\"row\":[\"2027-01-01\",\"usual\",1798772398,1798768798,\"integer integer\"]}}",
+    "{\"advance\":29999,\"expect\":{\"requests\":[30000,7200000,10800000,32400000,54000000,97200000],\"day\":\"2027-01-01\",\"row\":[\"2027-01-01\",\"usual\",1798772398,1798768798,\"integer integer\"]}}",
+    "{\"advance\":86400000,\"expect\":{\"requests\":[30000,7200000,10800000,32400000,54000000,97200000,183600000],\"day\":\"2027-01-01\",\"row\":[\"2027-01-01\",\"usual\",1798772398,1798768798,\"integer integer\"]}}",
+    "{\"advance\":86400000,\"expect\":{\"requests\":[30000,7200000,10800000,32400000,54000000,97200000,183600000,270000000],\"day\":\"2027-01-01\",\"row\":[\"2027-01-01\",\"usual\",1798772398,1798768798,\"integer integer\"]}}",
+    "{\"advance\":1,\"expect\":{\"requests\":[30000,7200000,10800000,32400000,54000000,97200000,183600000,270000000],\"day\":\"2027-01-01\",\"row\":[\"2027-01-01\",\"usual\",1798772398,1798768798,\"integer integer\"]}}"
+   ]
+  },
+  "output": [
+   "Exchange rates could not be read: unreadable answer (HTTP 200)",
+   "Exchange rates could not be read: unreadable answer (HTTP 200)",
+   "Source \"rates\" refused a request (403); no requests for 360 min",
+   "Source \"rates\" refused a request (403); no requests for 720 min",
+   "Source \"rates\" refused a request (403); no requests for 1440 min",
+   "Source \"rates\" refused a request (403); no requests for 1440 min",
+   "Source \"rates\" refused a request (403); no requests for 1440 min"
+  ]
+ },
+ {
+  "input": {
+   "start": 1796205600443,
+   "replies": [
+    "{\"status\":200,\"good\":true}",
+    "{\"status\":200,\"good\":true}",
+    "{\"status\":200,\"good\":true}",
+    "{\"status\":500,\"body\":\"error\"}"
+   ],
+   "steps": [
+    "{\"advance\":3569999,\"expect\":{\"requests\":[30000],\"day\":\"2026-12-02\",\"row\":[\"2026-12-02\",\"usual\",1796205630,0,\"integer integer\"]}}",
+    "{\"advance\":25200000,\"expect\":{\"requests\":[30000,25200000],\"day\":\"2026-12-02\",\"row\":[\"2026-12-02\",\"usual\",1796230800,0,\"integer integer\"]}}",
+    "{\"advance\":30000,\"expect\":{\"requests\":[30000,25200000],\"day\":\"2026-12-02\",\"row\":[\"2026-12-02\",\"usual\",1796230800,0,\"integer integer\"]}}",
+    "{\"advance\":25200000,\"expect\":{\"requests\":[30000,25200000,46800000],\"day\":\"2026-12-02\",\"row\":[\"2026-12-02\",\"usual\",1796252400,0,\"integer integer\"]}}",
+    "{\"advance\":25200000,\"expect\":{\"requests\":[30000,25200000,46800000,68400000,72000000,75600000],\"day\":\"2026-12-02\",\"row\":[\"2026-12-02\",\"usual\",1796252400,1796281200,\"integer integer\"]}}",
+    "{\"advance\":1,\"expect\":{\"requests\":[30000,25200000,46800000,68400000,72000000,75600000,79200000],\"day\":\"2026-12-02\",\"row\":[\"2026-12-02\",\"usual\",1796252400,1796284800,\"integer integer\"]}}",
+    "{\"advance\":25200000,\"expect\":{\"requests\":[30000,25200000,46800000,68400000,72000000,75600000,79200000,82800000,86400000,90000000,93600000,97200000,100800000],\"day\":\"2026-12-02\",\"row\":[\"2026-12-02\",\"usual\",1796252400,1796306400,\"integer integer\"]}}",
+    "{\"advance\":25200000,\"expect\":{\"requests\":[30000,25200000,46800000,68400000,72000000,75600000,79200000,82800000,86400000,90000000,93600000,97200000,100800000,111600000],\"day\":\"2026-12-02\",\"row\":[\"2026-12-02\",\"usual\",1796252400,1796317200,\"integer integer\"]}}",
+    "{\"advance\":60000,\"expect\":{\"requests\":[30000,25200000,46800000,68400000,72000000,75600000,79200000,82800000,86400000,90000000,93600000,97200000,100800000,111600000],\"day\":\"2026-12-02\",\"row\":[\"2026-12-02\",\"usual\",1796252400,1796317200,\"integer integer\"]}}",
+    "{\"advance\":25200000,\"expect\":{\"requests\":[30000,25200000,46800000,68400000,72000000,75600000,79200000,82800000,86400000,90000000,93600000,97200000,100800000,111600000,133200000,154800000],\"day\":\"2026-12-02\",\"row\":[\"2026-12-02\",\"usual\",1796252400,1796360400,\"integer integer\"]}}"
+   ]
+  },
+  "output": [
+   "Exchange rates could not be read: unreadable answer (HTTP 500)",
+   "Exchange rates could not be read: unreadable answer (HTTP 500)",
+   "Exchange rates could not be read: unreadable answer (HTTP 500)",
+   "Exchange rates could not be read: unreadable answer (HTTP 500)",
+   "Exchange rates could not be read: unreadable answer (HTTP 500)",
+   "Exchange rates could not be read: unreadable answer (HTTP 500)",
+   "Exchange rates could not be read: unreadable answer (HTTP 500)",
+   "Exchange rates could not be read: unreadable answer (HTTP 500)",
+   "Exchange rates could not be read: unreadable answer (HTTP 500)",
+   "Exchange rates could not be read: unreadable answer (HTTP 500)",
+   "Exchange rates could not be read: unreadable answer (HTTP 500)",
+   "Exchange rates could not be read: unreadable answer (HTTP 500)",
+   "Exchange rates could not be read: unreadable answer (HTTP 500)"
+  ]
+ },
+ {
+  "input": {
+   "start": 1796205600936,
+   "replies": [
+    "{\"way\":\"the proxy is down\"}",
+    "{\"status\":200,\"good\":true}",
+    "{\"status\":200,\"body\":\"<html><title>Just a moment...</title></html>\"}",
+    "{\"status\":200,\"good\":true}",
+    "{\"status\":200,\"good\":true}",
+    "{\"status\":200,\"good\":true}"
+   ],
+   "steps": [
+    "{\"advance\":86400000,\"expect\":{\"requests\":[30000,3600000,25200000,46800000,68400000],\"day\":\"2026-12-03\",\"row\":[\"2026-12-03\",\"usual\",1796274000,0,\"integer integer\"]}}",
+    "{\"advance\":10800000,\"expect\":{\"requests\":[30000,3600000,25200000,46800000,68400000,90000000],\"day\":\"2026-12-03\",\"row\":[\"2026-12-03\",\"usual\",1796295600,0,\"integer integer\"]}}",
+    "{\"advance\":25200000,\"expect\":{\"requests\":[30000,3600000,25200000,46800000,68400000,90000000,111600000],\"day\":\"2026-12-03\",\"row\":[\"2026-12-03\",\"usual\",1796317200,0,\"integer integer\"]}}",
+    "{\"advance\":10800000,\"expect\":{\"requests\":[30000,3600000,25200000,46800000,68400000,90000000,111600000,133200000],\"day\":\"2026-12-03\",\"row\":[\"2026-12-03\",\"usual\",1796338800,0,\"integer integer\"]}}",
+    "{\"advance\":3600000,\"expect\":{\"requests\":[30000,3600000,25200000,46800000,68400000,90000000,111600000,133200000],\"day\":\"2026-12-03\",\"row\":[\"2026-12-03\",\"usual\",1796338800,0,\"integer integer\"]}}",
+    "{\"advance\":3569999,\"expect\":{\"requests\":[30000,3600000,25200000,46800000,68400000,90000000,111600000,133200000],\"day\":\"2026-12-03\",\"row\":[\"2026-12-03\",\"usual\",1796338800,0,\"integer integer\"]}}",
+    "{\"advance\":30000,\"expect\":{\"requests\":[30000,3600000,25200000,46800000,68400000,90000000,111600000,133200000],\"day\":\"2026-12-03\",\"row\":[\"2026-12-03\",\"usual\",1796338800,0,\"integer integer\"]}}",
+    "{\"advance\":25200000,\"expect\":{\"requests\":[30000,3600000,25200000,46800000,68400000,90000000,111600000,133200000,154800000],\"day\":\"2026-12-04\",\"row\":[\"2026-12-04\",\"usual\",1796360400,0,\"integer integer\"]}}",
+    "{\"advance\":30000,\"expect\":{\"requests\":[30000,3600000,25200000,46800000,68400000,90000000,111600000,133200000,154800000],\"day\":\"2026-12-04\",\"row\":[\"2026-12-04\",\"usual\",1796360400,0,\"integer integer\"]}}",
+    "{\"advance\":3600000,\"expect\":{\"requests\":[30000,3600000,25200000,46800000,68400000,90000000,111600000,133200000,154800000],\"day\":\"2026-12-04\",\"row\":[\"2026-12-04\",\"usual\",1796360400,0,\"integer integer\"]}}",
+    "{\"advance\":10800000,\"expect\":{\"requests\":[30000,3600000,25200000,46800000,68400000,90000000,111600000,133200000,154800000,176400000],\"day\":\"2026-12-04\",\"row\":[\"2026-12-04\",\"usual\",1796382000,0,\"integer integer\"]}}",
+    "{\"advance\":10800000,\"expect\":{\"requests\":[30000,3600000,25200000,46800000,68400000,90000000,111600000,133200000,154800000,176400000],\"day\":\"2026-12-04\",\"row\":[\"2026-12-04\",\"usual\",1796382000,0,\"integer integer\"]}}",
+    "{\"advance\":3600000,\"expect\":{\"requests\":[30000,3600000,25200000,46800000,68400000,90000000,111600000,133200000,154800000,176400000],\"day\":\"2026-12-04\",\"row\":[\"2026-12-04\",\"usual\",1796382000,0,\"integer integer\"]}}"
+   ]
+  },
+  "output": [
+   "The way to source \"rates\" failed (the proxy is down); no requests on it for 2 min",
+   "Source \"rates\" refused a request (200); no requests for 360 min"
+  ]
+ },
+ {
+  "input": {
+   "start": 1796163952004,
+   "replies": [
+    "{\"status\":301,\"body\":\"\",\"redirect\":\"https://www.ecb.europa.eu/elsewhere\"}"
+   ],
+   "steps": [
+    "{\"advance\":21600000,\"expect\":{\"requests\":[30000,7200000,10800000,14400000,18000000,21600000],\"day\":null,\"row\":[null,null,null,1796185552,\"null integer\"]}}",
+    "{\"advance\":86400000,\"expect\":{\"requests\":[30000,7200000,10800000,14400000,18000000,21600000,25200000,28800000,32400000,36000000,39600000,43200000,90000000,93600000,97200000,100800000,104400000,108000000],\"day\":null,\"row\":[null,null,null,1796271952,\"null integer\"]}}",
+    "{\"advance\":3569999,\"expect\":{\"requests\":[30000,7200000,10800000,14400000,18000000,21600000,25200000,28800000,32400000,36000000,39600000,43200000,90000000,93600000,97200000,100800000,104400000,108000000],\"day\":null,\"row\":[null,null,null,1796271952,\"null integer\"]}}",
+    "{\"advance\":3569999,\"expect\":{\"requests\":[30000,7200000,10800000,14400000,18000000,21600000,25200000,28800000,32400000,36000000,39600000,43200000,90000000,93600000,97200000,100800000,104400000,108000000,111600000],\"day\":null,\"row\":[null,null,null,1796275552,\"null integer\"]}}",
+    "{\"advance\":25200000,\"expect\":{\"requests\":[30000,7200000,10800000,14400000,18000000,21600000,25200000,28800000,32400000,36000000,39600000,43200000,90000000,93600000,97200000,100800000,104400000,108000000,111600000,115200000,118800000,122400000,126000000,129600000],\"day\":null,\"row\":[null,null,null,1796293552,\"null integer\"]}}"
+   ]
+  },
+  "output": [
+   "Exchange rates could not be read: unreadable answer (HTTP 301)",
+   "Exchange rates could not be read: unreadable answer (HTTP 301)",
+   "Exchange rates could not be read: unreadable answer (HTTP 301)",
+   "Exchange rates could not be read: unreadable answer (HTTP 301)",
+   "Exchange rates could not be read: unreadable answer (HTTP 301)",
+   "Exchange rates could not be read: unreadable answer (HTTP 301)",
+   "Exchange rates could not be read: unreadable answer (HTTP 301)",
+   "Exchange rates could not be read: unreadable answer (HTTP 301)",
+   "Exchange rates could not be read: unreadable answer (HTTP 301)",
+   "Exchange rates could not be read: unreadable answer (HTTP 301)",
+   "Exchange rates could not be read: unreadable answer (HTTP 301)",
+   "Exchange rates could not be read: unreadable answer (HTTP 301)",
+   "Exchange rates could not be read: unreadable answer (HTTP 301)",
+   "Exchange rates could not be read: unreadable answer (HTTP 301)",
+   "Exchange rates could not be read: unreadable answer (HTTP 301)",
+   "Exchange rates could not be read: unreadable answer (HTTP 301)",
+   "Exchange rates could not be read: unreadable answer (HTTP 301)",
+   "Exchange rates could not be read: unreadable answer (HTTP 301)",
+   "Exchange rates could not be read: unreadable answer (HTTP 301)",
+   "Exchange rates could not be read: unreadable answer (HTTP 301)",
+   "Exchange rates could not be read: unreadable answer (HTTP 301)",
+   "Exchange rates could not be read: unreadable answer (HTTP 301)",
+   "Exchange rates could not be read: unreadable answer (HTTP 301)",
+   "Exchange rates could not be read: unreadable answer (HTTP 301)"
+  ]
+ },
+ {
+  "input": {
+   "start": 1835395199434,
+   "replies": [
+    "{\"status\":200,\"good\":true}",
+    "{\"status\":200,\"good\":true}",
+    "{\"status\":429,\"body\":\"slow down\"}",
+    "{\"status\":200,\"good\":true}",
+    "{\"status\":200,\"good\":true}",
+    "{\"status\":200,\"short\":true}"
+   ],
+   "steps": [
+    "{\"advance\":86400000,\"expect\":{\"requests\":[30000,25200000,46800000,68400000],\"day\":\"2028-02-29\",\"row\":[\"2028-02-29\",\"usual\",1835463599,0,\"integer integer\"]}}",
+    "{\"advance\":3600001,\"expect\":{\"requests\":[30000,25200000,46800000,68400000,90000000],\"day\":\"2028-03-01\",\"row\":[\"2028-03-01\",\"usual\",1835485199,0,\"integer integer\"]}}",
+    "{\"advance\":86400000,\"expect\":{\"requests\":[30000,25200000,46800000,68400000,90000000,111600000,115200000,118800000,122400000,126000000,129600000,133200000,136800000,140400000,144000000,154800000,176400000],\"day\":\"2028-03-01\",\"row\":[\"2028-03-01\",\"usual\",1835485199,1835571599,\"integer integer\"]}}",
+    "{\"advance\":25200000,\"expect\":{\"requests\":[30000,25200000,46800000,68400000,90000000,111600000,115200000,118800000,122400000,126000000,129600000,133200000,136800000,140400000,144000000,154800000,176400000,198000000,201600000],\"day\":\"2028-03-01\",\"row\":[\"2028-03-01\",\"usual\",1835485199,1835596799,\"integer integer\"]}}",
+    "{\"advance\":30000,\"expect\":{\"requests\":[30000,25200000,46800000,68400000,90000000,111600000,115200000,118800000,122400000,126000000,129600000,133200000,136800000,140400000,144000000,154800000,176400000,198000000,201600000],\"day\":\"2028-03-01\",\"row\":[\"2028-03-01\",\"usual\",1835485199,1835596799,\"integer integer\"]}}",
+    "{\"advance\":25200000,\"expect\":{\"requests\":[30000,25200000,46800000,68400000,90000000,111600000,115200000,118800000,122400000,126000000,129600000,133200000,136800000,140400000,144000000,154800000,176400000,198000000,201600000,205200000,208800000,212400000,216000000,219600000,223200000,226800000],\"day\":\"2028-03-01\",\"row\":[\"2028-03-01\",\"usual\",1835485199,1835621999,\"integer integer\"]}}",
+    "{\"advance\":3569999,\"expect\":{\"requests\":[30000,25200000,46800000,68400000,90000000,111600000,115200000,118800000,122400000,126000000,129600000,133200000,136800000,140400000,144000000,154800000,176400000,198000000,201600000,205200000,208800000,212400000,216000000,219600000,223200000,226800000,230400000],\"day\":\"2028-03-01\",\"row\":[\"2028-03-01\",\"usual\",1835485199,1835625599,\"integer integer\"]}}",
+    "{\"advance\":10800000,\"expect\":{\"requests\":[30000,25200000,46800000,68400000,90000000,111600000,115200000,118800000,122400000,126000000,129600000,133200000,136800000,140400000,144000000,154800000,176400000,198000000,201600000,205200000,208800000,212400000,216000000,219600000,223200000,226800000,230400000,241200000],\"day\":\"2028-03-01\",\"row\":[\"2028-03-01\",\"usual\",1835485199,1835636399,\"integer integer\"]}}",
+    "{\"advance\":30000,\"expect\":{\"requests\":[30000,25200000,46800000,68400000,90000000,111600000,115200000,118800000,122400000,126000000,129600000,133200000,136800000,140400000,144000000,154800000,176400000,198000000,201600000,205200000,208800000,212400000,216000000,219600000,223200000,226800000,230400000,241200000],\"day\":\"2028-03-01\",\"row\":[\"2028-03-01\",\"usual\",1835485199,1835636399,\"integer integer\"]}}"
+   ]
+  },
+  "output": [
+   "Source \"rates\" refused a request (429); no requests for 360 min",
+   "Exchange rates could not be read: unreadable answer (HTTP 200)",
+   "Exchange rates could not be read: unreadable answer (HTTP 200)",
+   "Exchange rates could not be read: unreadable answer (HTTP 200)",
+   "Exchange rates could not be read: unreadable answer (HTTP 200)",
+   "Exchange rates could not be read: unreadable answer (HTTP 200)",
+   "Exchange rates could not be read: unreadable answer (HTTP 200)",
+   "Exchange rates could not be read: unreadable answer (HTTP 200)",
+   "Exchange rates could not be read: unreadable answer (HTTP 200)",
+   "Exchange rates could not be read: unreadable answer (HTTP 200)",
+   "Exchange rates could not be read: unreadable answer (HTTP 200)",
+   "Exchange rates could not be read: unreadable answer (HTTP 200)",
+   "Exchange rates could not be read: unreadable answer (HTTP 200)",
+   "Exchange rates could not be read: unreadable answer (HTTP 200)",
+   "Exchange rates could not be read: unreadable answer (HTTP 200)",
+   "Exchange rates could not be read: unreadable answer (HTTP 200)",
+   "Exchange rates could not be read: unreadable answer (HTTP 200)",
+   "Exchange rates could not be read: unreadable answer (HTTP 200)",
+   "Exchange rates could not be read: unreadable answer (HTTP 200)",
+   "Exchange rates could not be read: unreadable answer (HTTP 200)",
+   "Exchange rates could not be read: unreadable answer (HTTP 200)",
+   "Exchange rates could not be read: unreadable answer (HTTP 200)",
+   "Exchange rates could not be read: unreadable answer (HTTP 200)",
+   "Exchange rates could not be read: unreadable answer (HTTP 200)"
+  ]
+ },
+ {
+  "input": {
+   "start": 1835395199592,
+   "replies": [
+    "{\"status\":200,\"good\":true}",
+    "{\"status\":500,\"body\":\"error\"}",
+    "{\"status\":403,\"body\":\"\"}",
+    "{\"status\":301,\"body\":\"\",\"redirect\":\"https://www.ecb.europa.eu/elsewhere\"}",
+    "{\"status\":301,\"body\":\"\",\"redirect\":\"https://www.ecb.europa.eu/elsewhere\"}",
+    "{\"status\":200,\"good\":true}"
+   ],
+   "steps": [
+    "{\"advance\":3600000,\"expect\":{\"requests\":[30000],\"day\":\"2028-02-29\",\"row\":[\"2028-02-29\",\"usual\",1835395229,0,\"integer integer\"]}}",
+    "{\"advance\":60000,\"expect\":{\"requests\":[30000],\"day\":\"2028-02-29\",\"row\":[\"2028-02-29\",\"usual\",1835395229,0,\"integer integer\"]}}",
+    "{\"advance\":1,\"expect\":{\"requests\":[30000],\"day\":\"2028-02-29\",\"row\":[\"2028-02-29\",\"usual\",1835395229,0,\"integer integer\"]}}",
+    "{\"advance\":1,\"expect\":{\"requests\":[30000],\"day\":\"2028-02-29\",\"row\":[\"2028-02-29\",\"usual\",1835395229,0,\"integer integer\"]}}",
+    "{\"advance\":1,\"expect\":{\"requests\":[30000],\"day\":\"2028-02-29\",\"row\":[\"2028-02-29\",\"usual\",1835395229,0,\"integer integer\"]}}",
+    "{\"advance\":25200000,\"expect\":{\"requests\":[30000,25200000,28800000],\"day\":\"2028-02-29\",\"row\":[\"2028-02-29\",\"usual\",1835395229,1835420399,\"integer integer\"]}}",
+    "{\"advance\":10800000,\"expect\":{\"requests\":[30000,25200000,28800000],\"day\":\"2028-02-29\",\"row\":[\"2028-02-29\",\"usual\",1835395229,1835420399,\"integer integer\"]}}",
+    "{\"advance\":10800000,\"expect\":{\"requests\":[30000,25200000,28800000,50400000],\"day\":\"2028-02-29\",\"row\":[\"2028-02-29\",\"usual\",1835395229,1835445599,\"integer integer\"]}}",
+    "{\"advance\":3569999,\"expect\":{\"requests\":[30000,25200000,28800000,50400000,54000000],\"day\":\"2028-02-29\",\"row\":[\"2028-02-29\",\"usual\",1835395229,1835449199,\"integer integer\"]}}",
+    "{\"advance\":60000,\"expect\":{\"requests\":[30000,25200000,28800000,50400000,54000000],\"day\":\"2028-02-29\",\"row\":[\"2028-02-29\",\"usual\",1835395229,1835449199,\"integer integer\"]}}",
+    "{\"advance\":3600001,\"expect\":{\"requests\":[30000,25200000,28800000,50400000,54000000,57600000],\"day\":\"2028-02-29\",\"row\":[\"2028-02-29\",\"usual\",1835452799,1835449199,\"integer integer\"]}}",
+    "{\"advance\":86400000,\"expect\":{\"requests\":[30000,25200000,28800000,50400000,54000000,57600000,79200000,100800000,122400000,144000000],\"day\":\"2028-03-01\",\"row\":[\"2028-03-01\",\"usual\",1835539199,1835449199,\"integer integer\"]}}",
+    "{\"advance\":21600000,\"expect\":{\"requests\":[30000,25200000,28800000,50400000,54000000,57600000,79200000,100800000,122400000,144000000,165600000],\"day\":\"2028-03-01\",\"row\":[\"2028-03-01\",\"usual\",1835560799,1835449199,\"integer integer\"]}}",
+    "{\"advance\":21600000,\"expect\":{\"requests\":[30000,25200000,28800000,50400000,54000000,57600000,79200000,100800000,122400000,144000000,165600000,187200000],\"day\":\"2028-03-02\",\"row\":[\"2028-03-02\",\"usual\",1835582399,1835449199,\"integer integer\"]}}"
+   ]
+  },
+  "output": [
+   "Exchange rates could not be read: unreadable answer (HTTP 500)",
+   "Source \"rates\" refused a request (403); no requests for 360 min",
+   "Exchange rates could not be read: unreadable answer (HTTP 301)",
+   "Exchange rates could not be read: unreadable answer (HTTP 301)"
+  ]
+ },
+ {
+  "input": {
+   "start": 1798761598342,
+   "replies": [
+    "{\"status\":200,\"good\":true}",
+    "{\"status\":403,\"body\":\"\"}",
+    "{\"status\":200,\"good\":true}",
+    "{\"status\":200,\"good\":true}"
+   ],
+   "steps": [
+    "{\"advance\":3600000,\"expect\":{\"requests\":[30000],\"day\":\"2027-01-01\",\"row\":[\"2027-01-01\",\"usual\",1798761628,0,\"integer integer\"]}}",
+    "{\"advance\":10800000,\"expect\":{\"requests\":[30000],\"day\":\"2027-01-01\",\"row\":[\"2027-01-01\",\"usual\",1798761628,0,\"integer integer\"]}}",
+    "{\"advance\":3600000,\"expect\":{\"requests\":[30000],\"day\":\"2027-01-01\",\"row\":[\"2027-01-01\",\"usual\",1798761628,0,\"integer integer\"]}}",
+    "{\"advance\":60000,\"expect\":{\"requests\":[30000],\"day\":\"2027-01-01\",\"row\":[\"2027-01-01\",\"usual\",1798761628,0,\"integer integer\"]}}",
+    "{\"advance\":60000,\"expect\":{\"requests\":[30000],\"day\":\"2027-01-01\",\"row\":[\"2027-01-01\",\"usual\",1798761628,0,\"integer integer\"]}}",
+    "{\"advance\":25200000,\"expect\":{\"requests\":[30000,25200000],\"day\":\"2027-01-01\",\"row\":[\"2027-01-01\",\"usual\",1798761628,0,\"integer integer\"]}}",
+    "{\"advance\":25200000,\"expect\":{\"requests\":[30000,25200000,46800000,68400000],\"day\":\"2027-01-01\",\"row\":[\"2027-01-01\",\"usual\",1798829998,0,\"integer integer\"]}}",
+    "{\"advance\":30000,\"expect\":{\"requests\":[30000,25200000,46800000,68400000],\"day\":\"2027-01-01\",\"row\":[\"2027-01-01\",\"usual\",1798829998,0,\"integer integer\"]}}",
+    "{\"advance\":21600000,\"expect\":{\"requests\":[30000,25200000,46800000,68400000,90000000],\"day\":\"2027-01-02\",\"row\":[\"2027-01-02\",\"usual\",1798851598,0,\"integer integer\"]}}"
+   ]
+  },
+  "output": [
+   "Source \"rates\" refused a request (403); no requests for 360 min"
+  ]
+ },
+ {
+  "input": {
+   "start": 1835395199127,
+   "replies": [
+    "{\"status\":200,\"good\":true}",
+    "{\"status\":429,\"body\":\"slow down\"}",
+    "{\"status\":500,\"body\":\"error\"}",
+    "{\"status\":200,\"body\":\"<html><title>Just a moment...</title></html>\"}"
+   ],
+   "steps": [
+    "{\"advance\":10800000,\"expect\":{\"requests\":[30000],\"day\":\"2028-02-29\",\"row\":[\"2028-02-29\",\"usual\",1835395229,0,\"integer integer\"]}}",
+    "{\"advance\":86400000,\"expect\":{\"requests\":[30000,25200000,46800000,50400000,93600000],\"day\":\"2028-02-29\",\"row\":[\"2028-02-29\",\"usual\",1835395229,1835441999,\"integer integer\"]}}",
+    "{\"advance\":1,\"expect\":{\"requests\":[30000,25200000,46800000,50400000,93600000],\"day\":\"2028-02-29\",\"row\":[\"2028-02-29\",\"usual\",1835395229,1835441999,\"integer integer\"]}}",
+    "{\"advance\":29999,\"expect\":{\"requests\":[30000,25200000,46800000,50400000,93600000],\"day\":\"2028-02-29\",\"row\":[\"2028-02-29\",\"usual\",1835395229,1835441999,\"integer integer\"]}}",
+    "{\"advance\":30000,\"expect\":{\"requests\":[30000,25200000,46800000,50400000,93600000],\"day\":\"2028-02-29\",\"row\":[\"2028-02-29\",\"usual\",1835395229,1835441999,\"integer integer\"]}}",
+    "{\"advance\":25200000,\"expect\":{\"requests\":[30000,25200000,46800000,50400000,93600000],\"day\":\"2028-02-29\",\"row\":[\"2028-02-29\",\"usual\",1835395229,1835441999,\"integer integer\"]}}"
+   ]
+  },
+  "output": [
+   "Source \"rates\" refused a request (429); no requests for 360 min",
+   "Exchange rates could not be read: unreadable answer (HTTP 500)",
+   "Source \"rates\" refused a request (200); no requests for 720 min",
+   "Source \"rates\" refused a request (200); no requests for 1440 min"
+  ]
+ },
+ {
+  "input": {
+   "start": 1796205600352,
+   "replies": [
+    "{\"status\":200,\"body\":\"<html></html>\"}"
+   ],
+   "steps": [
+    "{\"advance\":29999,\"expect\":{\"requests\":[],\"day\":null,\"row\":null}}",
+    "{\"advance\":25200000,\"expect\":{\"requests\":[30000,7200000,10800000,14400000,18000000,21600000,25200000],\"day\":null,\"row\":[null,null,null,1796230800,\"null integer\"]}}",
+    "{\"advance\":25200000,\"expect\":{\"requests\":[30000,7200000,10800000,14400000,18000000,21600000,25200000,28800000,32400000,36000000,39600000,43200000],\"day\":null,\"row\":[null,null,null,1796248800,\"null integer\"]}}",
+    "{\"advance\":1,\"expect\":{\"requests\":[30000,7200000,10800000,14400000,18000000,21600000,25200000,28800000,32400000,36000000,39600000,43200000],\"day\":null,\"row\":[null,null,null,1796248800,\"null integer\"]}}",
+    "{\"advance\":29999,\"expect\":{\"requests\":[30000,7200000,10800000,14400000,18000000,21600000,25200000,28800000,32400000,36000000,39600000,43200000],\"day\":null,\"row\":[null,null,null,1796248800,\"null integer\"]}}",
+    "{\"advance\":60000,\"expect\":{\"requests\":[30000,7200000,10800000,14400000,18000000,21600000,25200000,28800000,32400000,36000000,39600000,43200000],\"day\":null,\"row\":[null,null,null,1796248800,\"null integer\"]}}"
+   ]
+  },
+  "output": [
+   "Exchange rates could not be read: unreadable answer (HTTP 200)",
+   "Exchange rates could not be read: unreadable answer (HTTP 200)",
+   "Exchange rates could not be read: unreadable answer (HTTP 200)",
+   "Exchange rates could not be read: unreadable answer (HTTP 200)",
+   "Exchange rates could not be read: unreadable answer (HTTP 200)",
+   "Exchange rates could not be read: unreadable answer (HTTP 200)",
+   "Exchange rates could not be read: unreadable answer (HTTP 200)",
+   "Exchange rates could not be read: unreadable answer (HTTP 200)",
+   "Exchange rates could not be read: unreadable answer (HTTP 200)",
+   "Exchange rates could not be read: unreadable answer (HTTP 200)",
+   "Exchange rates could not be read: unreadable answer (HTTP 200)",
+   "Exchange rates could not be read: unreadable answer (HTTP 200)"
+  ]
+ },
+ {
+  "input": {
+   "start": 1796205600771,
+   "replies": [
+    "{\"status\":404,\"body\":\"\"}",
+    "{\"status\":200,\"good\":true}",
+    "{\"status\":200,\"good\":true}"
+   ],
+   "steps": [
+    "{\"advance\":60000,\"expect\":{\"requests\":[30000],\"day\":null,\"row\":[null,null,null,1796205630,\"null integer\"]}}",
+    "{\"advance\":3569999,\"expect\":{\"requests\":[30000],\"day\":null,\"row\":[null,null,null,1796205630,\"null integer\"]}}",
+    "{\"advance\":3569999,\"expect\":{\"requests\":[30000],\"day\":null,\"row\":[null,null,null,1796205630,\"null integer\"]}}",
+    "{\"advance\":60000,\"expect\":{\"requests\":[30000,7200000],\"day\":\"2026-12-02\",\"row\":[\"2026-12-02\",\"usual\",1796212800,1796205630,\"integer integer\"]}}",
+    "{\"advance\":3569999,\"expect\":{\"requests\":[30000,7200000],\"day\":\"2026-12-02\",\"row\":[\"2026-12-02\",\"usual\",1796212800,1796205630,\"integer integer\"]}}",
+    "{\"advance\":1,\"expect\":{\"requests\":[30000,7200000],\"day\":\"2026-12-02\",\"row\":[\"2026-12-02\",\"usual\",1796212800,1796205630,\"integer integer\"]}}",
+    "{\"advance\":60000,\"expect\":{\"requests\":[30000,7200000],\"day\":\"2026-12-02\",\"row\":[\"2026-12-02\",\"usual\",1796212800,1796205630,\"integer integer\"]}}",
+    "{\"advance\":86400000,\"expect\":{\"requests\":[30000,7200000,28800000,50400000,72000000,93600000],\"day\":\"2026-12-03\",\"row\":[\"2026-12-03\",\"usual\",1796299200,1796205630,\"integer integer\"]}}",
+    "{\"advance\":60000,\"expect\":{\"requests\":[30000,7200000,28800000,50400000,72000000,93600000],\"day\":\"2026-12-03\",\"row\":[\"2026-12-03\",\"usual\",1796299200,1796205630,\"integer integer\"]}}",
+    "{\"advance\":10800000,\"expect\":{\"requests\":[30000,7200000,28800000,50400000,72000000,93600000],\"day\":\"2026-12-03\",\"row\":[\"2026-12-03\",\"usual\",1796299200,1796205630,\"integer integer\"]}}",
+    "{\"advance\":3600000,\"expect\":{\"requests\":[30000,7200000,28800000,50400000,72000000,93600000],\"day\":\"2026-12-03\",\"row\":[\"2026-12-03\",\"usual\",1796299200,1796205630,\"integer integer\"]}}",
+    "{\"advance\":86400000,\"expect\":{\"requests\":[30000,7200000,28800000,50400000,72000000,93600000,115200000,136800000,158400000,180000000],\"day\":\"2026-12-04\",\"row\":[\"2026-12-04\",\"usual\",1796385600,1796205630,\"integer integer\"]}}"
+   ]
+  },
+  "output": [
+   "Exchange rates could not be read: unreadable answer (HTTP 404)"
+  ]
+ },
+ {
+  "input": {
+   "start": 1798761598585,
+   "replies": [
+    "{\"status\":200,\"short\":true}",
+    "{\"status\":200,\"good\":true}",
+    "{\"status\":200,\"good\":true}",
+    "{\"status\":404,\"body\":\"\"}",
+    "{\"status\":200,\"good\":true}",
+    "{\"status\":200,\"short\":true}",
+    "{\"status\":200,\"good\":true}",
+    "{\"status\":500,\"body\":\"error\"}",
+    "{\"status\":200,\"good\":true}"
+   ],
+   "steps": [
+    "{\"advance\":21600000,\"expect\":{\"requests\":[30000,7200000],\"day\":\"2027-01-01\",\"row\":[\"2027-01-01\",\"usual\",1798768798,1798761628,\"integer integer\"]}}",
+    "{\"advance\":10800000,\"expect\":{\"requests\":[30000,7200000,28800000],\"day\":\"2027-01-01\",\"row\":[\"2027-01-01\",\"usual\",1798790398,1798761628,\"integer integer\"]}}",
+    "{\"advance\":25200000,\"expect\":{\"requests\":[30000,7200000,28800000,50400000,54000000],\"day\":\"2027-01-01\",\"row\":[\"2027-01-01\",\"usual\",1798815598,1798811998,\"integer integer\"]}}",
+    "{\"advance\":29999,\"expect\":{\"requests\":[30000,7200000,28800000,50400000,54000000],\"day\":\"2027-01-01\",\"row\":[\"2027-01-01\",\"usual\",1798815598,1798811998,\"integer integer\"]}}",
+    "{\"advance\":60000,\"expect\":{\"requests\":[30000,7200000,28800000,50400000,54000000],\"day\":\"2027-01-01\",\"row\":[\"2027-01-01\",\"usual\",1798815598,1798811998,\"integer integer\"]}}",
+    "{\"advance\":29999,\"expect\":{\"requests\":[30000,7200000,28800000,50400000,54000000],\"day\":\"2027-01-01\",\"row\":[\"2027-01-01\",\"usual\",1798815598,1798811998,\"integer integer\"]}}",
+    "{\"advance\":3600000,\"expect\":{\"requests\":[30000,7200000,28800000,50400000,54000000],\"day\":\"2027-01-01\",\"row\":[\"2027-01-01\",\"usual\",1798815598,1798811998,\"integer integer\"]}}",
+    "{\"advance\":1,\"expect\":{\"requests\":[30000,7200000,28800000,50400000,54000000],\"day\":\"2027-01-01\",\"row\":[\"2027-01-01\",\"usual\",1798815598,1798811998,\"integer integer\"]}}",
+    "{\"advance\":21600000,\"expect\":{\"requests\":[30000,7200000,28800000,50400000,54000000,75600000,79200000],\"day\":\"2027-01-01\",\"row\":[\"2027-01-01\",\"usual\",1798840798,1798837198,\"integer integer\"]}}",
+    "{\"advance\":3600000,\"expect\":{\"requests\":[30000,7200000,28800000,50400000,54000000,75600000,79200000],\"day\":\"2027-01-01\",\"row\":[\"2027-01-01\",\"usual\",1798840798,1798837198,\"integer integer\"]}}",
+    "{\"advance\":3569999,\"expect\":{\"requests\":[30000,7200000,28800000,50400000,54000000,75600000,79200000],\"day\":\"2027-01-01\",\"row\":[\"2027-01-01\",\"usual\",1798840798,1798837198,\"integer integer\"]}}",
+    "{\"advance\":29999,\"expect\":{\"requests\":[30000,7200000,28800000,50400000,54000000,75600000,79200000],\"day\":\"2027-01-01\",\"row\":[\"2027-01-01\",\"usual\",1798840798,1798837198,\"integer integer\"]}}"
+   ]
+  },
+  "output": [
+   "Exchange rates could not be read: unreadable answer (HTTP 200)",
+   "Exchange rates could not be read: unreadable answer (HTTP 404)",
+   "Exchange rates could not be read: unreadable answer (HTTP 200)"
+  ]
+ },
+ {
+  "input": {
+   "start": 1798761598379,
+   "replies": [
+    "{\"way\":\"the proxy is down\"}",
+    "{\"way\":\"the proxy is down\"}",
+    "{\"status\":200,\"good\":true}",
+    "{\"status\":200,\"good\":true}",
+    "{\"status\":200,\"good\":true}",
+    "{\"status\":200,\"good\":true}",
+    "{\"status\":200,\"body\":\"<html><title>Just a moment...</title></html>\"}"
+   ],
+   "steps": [
+    "{\"advance\":3600000,\"expect\":{\"requests\":[30000,3600000],\"day\":null,\"row\":null}}",
+    "{\"advance\":30000,\"expect\":{\"requests\":[30000,3600000],\"day\":null,\"row\":null}}",
+    "{\"advance\":10800000,\"expect\":{\"requests\":[30000,3600000,7200000],\"day\":\"2027-01-01\",\"row\":[\"2027-01-01\",\"usual\",1798768798,0,\"integer integer\"]}}",
+    "{\"advance\":25200000,\"expect\":{\"requests\":[30000,3600000,7200000,28800000],\"day\":\"2027-01-01\",\"row\":[\"2027-01-01\",\"usual\",1798790398,0,\"integer integer\"]}}",
+    "{\"advance\":3600001,\"expect\":{\"requests\":[30000,3600000,7200000,28800000],\"day\":\"2027-01-01\",\"row\":[\"2027-01-01\",\"usual\",1798790398,0,\"integer integer\"]}}",
+    "{\"advance\":1,\"expect\":{\"requests\":[30000,3600000,7200000,28800000],\"day\":\"2027-01-01\",\"row\":[\"2027-01-01\",\"usual\",1798790398,0,\"integer integer\"]}}",
+    "{\"advance\":3569999,\"expect\":{\"requests\":[30000,3600000,7200000,28800000],\"day\":\"2027-01-01\",\"row\":[\"2027-01-01\",\"usual\",1798790398,0,\"integer integer\"]}}",
+    "{\"advance\":10800000,\"expect\":{\"requests\":[30000,3600000,7200000,28800000,50400000],\"day\":\"2027-01-01\",\"row\":[\"2027-01-01\",\"usual\",1798811998,0,\"integer integer\"]}}",
+    "{\"advance\":3600000,\"expect\":{\"requests\":[30000,3600000,7200000,28800000,50400000],\"day\":\"2027-01-01\",\"row\":[\"2027-01-01\",\"usual\",1798811998,0,\"integer integer\"]}}",
+    "{\"advance\":86400000,\"expect\":{\"requests\":[30000,3600000,7200000,28800000,50400000,72000000,93600000,115200000],\"day\":\"2027-01-01\",\"row\":[\"2027-01-01\",\"usual\",1798833598,0,\"integer integer\"]}}",
+    "{\"advance\":29999,\"expect\":{\"requests\":[30000,3600000,7200000,28800000,50400000,72000000,93600000,115200000],\"day\":\"2027-01-01\",\"row\":[\"2027-01-01\",\"usual\",1798833598,0,\"integer integer\"]}}",
+    "{\"advance\":3600001,\"expect\":{\"requests\":[30000,3600000,7200000,28800000,50400000,72000000,93600000,115200000],\"day\":\"2027-01-01\",\"row\":[\"2027-01-01\",\"usual\",1798833598,0,\"integer integer\"]}}"
+   ]
+  },
+  "output": [
+   "The way to source \"rates\" failed (the proxy is down); no requests on it for 2 min",
+   "The way to source \"rates\" failed (the proxy is down); no requests on it for 4 min",
+   "Source \"rates\" refused a request (200); no requests for 360 min",
+   "Source \"rates\" refused a request (200); no requests for 720 min"
+  ]
+ },
+ {
+  "input": {
+   "start": 1798761598413,
+   "replies": [
+    "{\"status\":200,\"good\":true}",
+    "{\"status\":200,\"good\":true}",
+    "{\"status\":200,\"body\":\"<html><title>Just a moment...</title></html>\"}",
+    "{\"status\":200,\"good\":true}",
+    "{\"status\":200,\"good\":true}",
+    "{\"status\":200,\"body\":\"<html><title>Just a moment...</title></html>\"}",
+    "{\"status\":200,\"good\":true}",
+    "{\"status\":500,\"body\":\"error\"}",
+    "{\"status\":200,\"good\":true}"
+   ],
+   "steps": [
+    "{\"advance\":60000,\"expect\":{\"requests\":[30000],\"day\":\"2027-01-01\",\"row\":[\"2027-01-01\",\"usual\",1798761628,0,\"integer integer\"]}}",
+    "{\"advance\":3600000,\"expect\":{\"requests\":[30000],\"day\":\"2027-01-01\",\"row\":[\"2027-01-01\",\"usual\",1798761628,0,\"integer integer\"]}}",
+    "{\"advance\":30000,\"expect\":{\"requests\":[30000],\"day\":\"2027-01-01\",\"row\":[\"2027-01-01\",\"usual\",1798761628,0,\"integer integer\"]}}",
+    "{\"advance\":86400000,\"expect\":{\"requests\":[30000,25200000,46800000,68400000,90000000],\"day\":\"2027-01-02\",\"row\":[\"2027-01-02\",\"usual\",1798851598,0,\"integer integer\"]}}",
+    "{\"advance\":29999,\"expect\":{\"requests\":[30000,25200000,46800000,68400000,90000000],\"day\":\"2027-01-02\",\"row\":[\"2027-01-02\",\"usual\",1798851598,0,\"integer integer\"]}}",
+    "{\"advance\":10800000,\"expect\":{\"requests\":[30000,25200000,46800000,68400000,90000000],\"day\":\"2027-01-02\",\"row\":[\"2027-01-02\",\"usual\",1798851598,0,\"integer integer\"]}}",
+    "{\"advance\":29999,\"expect\":{\"requests\":[30000,25200000,46800000,68400000,90000000],\"day\":\"2027-01-02\",\"row\":[\"2027-01-02\",\"usual\",1798851598,0,\"integer integer\"]}}",
+    "{\"advance\":60000,\"expect\":{\"requests\":[30000,25200000,46800000,68400000,90000000],\"day\":\"2027-01-02\",\"row\":[\"2027-01-02\",\"usual\",1798851598,0,\"integer integer\"]}}",
+    "{\"advance\":29999,\"expect\":{\"requests\":[30000,25200000,46800000,68400000,90000000],\"day\":\"2027-01-02\",\"row\":[\"2027-01-02\",\"usual\",1798851598,0,\"integer integer\"]}}",
+    "{\"advance\":10800000,\"expect\":{\"requests\":[30000,25200000,46800000,68400000,90000000,111600000],\"day\":\"2027-01-02\",\"row\":[\"2027-01-02\",\"usual\",1798851598,0,\"integer integer\"]}}",
+    "{\"advance\":30000,\"expect\":{\"requests\":[30000,25200000,46800000,68400000,90000000,111600000],\"day\":\"2027-01-02\",\"row\":[\"2027-01-02\",\"usual\",1798851598,0,\"integer integer\"]}}"
+   ]
+  },
+  "output": [
+   "Source \"rates\" refused a request (200); no requests for 360 min",
+   "Source \"rates\" refused a request (200); no requests for 360 min"
+  ]
+ },
+ {
+  "input": {
+   "start": 1835395199979,
+   "replies": [
+    "{\"fails\":\"timed out after 20 s\"}"
+   ],
+   "steps": [
+    "{\"advance\":29999,\"expect\":{\"requests\":[],\"day\":null,\"row\":null}}",
+    "{\"advance\":3569999,\"expect\":{\"requests\":[30000],\"day\":null,\"row\":[null,null,null,1835395229,\"null integer\"]}}",
+    "{\"advance\":29999,\"expect\":{\"requests\":[30000],\"day\":null,\"row\":[null,null,null,1835395229,\"null integer\"]}}",
+    "{\"advance\":29999,\"expect\":{\"requests\":[30000],\"day\":null,\"row\":[null,null,null,1835395229,\"null integer\"]}}",
+    "{\"advance\":10800000,\"expect\":{\"requests\":[30000,7200000,10800000,14400000],\"day\":null,\"row\":[null,null,null,1835409599,\"null integer\"]}}",
+    "{\"advance\":86400000,\"expect\":{\"requests\":[30000,7200000,10800000,14400000,18000000,21600000,25200000,28800000,32400000,36000000,39600000,43200000,90000000,93600000,97200000,100800000],\"day\":null,\"row\":[null,null,null,1835495999,\"null integer\"]}}"
+   ]
+  },
+  "output": [
+   "Exchange rates could not be read: timed out after 20 s",
+   "Exchange rates could not be read: timed out after 20 s",
+   "Exchange rates could not be read: timed out after 20 s",
+   "Exchange rates could not be read: timed out after 20 s",
+   "Exchange rates could not be read: timed out after 20 s",
+   "Exchange rates could not be read: timed out after 20 s",
+   "Exchange rates could not be read: timed out after 20 s",
+   "Exchange rates could not be read: timed out after 20 s",
+   "Exchange rates could not be read: timed out after 20 s",
+   "Exchange rates could not be read: timed out after 20 s",
+   "Exchange rates could not be read: timed out after 20 s",
+   "Exchange rates could not be read: timed out after 20 s",
+   "Exchange rates could not be read: timed out after 20 s",
+   "Exchange rates could not be read: timed out after 20 s",
+   "Exchange rates could not be read: timed out after 20 s",
+   "Exchange rates could not be read: timed out after 20 s"
+  ]
+ },
+ {
+  "input": {
+   "start": 1835395199045,
+   "replies": [
+    "{\"status\":200,\"good\":true}",
+    "{\"status\":200,\"good\":true}"
+   ],
+   "steps": [
+    "{\"advance\":1,\"expect\":{\"requests\":[],\"day\":null,\"row\":null}}",
+    "{\"advance\":3600000,\"expect\":{\"requests\":[30000],\"day\":\"2028-02-29\",\"row\":[\"2028-02-29\",\"usual\",1835395229,0,\"integer integer\"]}}",
+    "{\"advance\":3569999,\"expect\":{\"requests\":[30000],\"day\":\"2028-02-29\",\"row\":[\"2028-02-29\",\"usual\",1835395229,0,\"integer integer\"]}}",
+    "{\"advance\":3569999,\"expect\":{\"requests\":[30000],\"day\":\"2028-02-29\",\"row\":[\"2028-02-29\",\"usual\",1835395229,0,\"integer integer\"]}}",
+    "{\"advance\":60000,\"expect\":{\"requests\":[30000],\"day\":\"2028-02-29\",\"row\":[\"2028-02-29\",\"usual\",1835395229,0,\"integer integer\"]}}",
+    "{\"advance\":1,\"expect\":{\"requests\":[30000],\"day\":\"2028-02-29\",\"row\":[\"2028-02-29\",\"usual\",1835395229,0,\"integer integer\"]}}",
+    "{\"advance\":30000,\"expect\":{\"requests\":[30000],\"day\":\"2028-02-29\",\"row\":[\"2028-02-29\",\"usual\",1835395229,0,\"integer integer\"]}}",
+    "{\"advance\":21600000,\"expect\":{\"requests\":[30000,25200000],\"day\":\"2028-02-29\",\"row\":[\"2028-02-29\",\"usual\",1835420399,0,\"integer integer\"]}}",
+    "{\"advance\":86400000,\"expect\":{\"requests\":[30000,25200000,46800000,68400000,90000000,111600000],\"day\":\"2028-03-01\",\"row\":[\"2028-03-01\",\"usual\",1835506799,0,\"integer integer\"]}}"
+   ]
+  },
+  "output": []
+ },
+ {
+  "input": {
+   "start": 1835395199326,
+   "replies": [
+    "{\"status\":200,\"good\":true}"
+   ],
+   "steps": [
+    "{\"advance\":60000,\"expect\":{\"requests\":[30000],\"day\":\"2028-02-29\",\"row\":[\"2028-02-29\",\"usual\",1835395229,0,\"integer integer\"]}}",
+    "{\"advance\":1,\"expect\":{\"requests\":[30000],\"day\":\"2028-02-29\",\"row\":[\"2028-02-29\",\"usual\",1835395229,0,\"integer integer\"]}}",
+    "{\"advance\":60000,\"expect\":{\"requests\":[30000],\"day\":\"2028-02-29\",\"row\":[\"2028-02-29\",\"usual\",1835395229,0,\"integer integer\"]}}",
+    "{\"advance\":25200000,\"expect\":{\"requests\":[30000,25200000],\"day\":\"2028-02-29\",\"row\":[\"2028-02-29\",\"usual\",1835420399,0,\"integer integer\"]}}",
+    "{\"advance\":30000,\"expect\":{\"requests\":[30000,25200000],\"day\":\"2028-02-29\",\"row\":[\"2028-02-29\",\"usual\",1835420399,0,\"integer integer\"]}}",
+    "{\"advance\":3569999,\"expect\":{\"requests\":[30000,25200000],\"day\":\"2028-02-29\",\"row\":[\"2028-02-29\",\"usual\",1835420399,0,\"integer integer\"]}}",
+    "{\"advance\":1,\"expect\":{\"requests\":[30000,25200000],\"day\":\"2028-02-29\",\"row\":[\"2028-02-29\",\"usual\",1835420399,0,\"integer integer\"]}}"
+   ]
+  },
+  "output": []
+ },
+ {
+  "input": {
+   "start": 1796163952258,
+   "replies": [
+    "{\"status\":500,\"body\":\"error\"}",
+    "{\"status\":200,\"short\":true}"
+   ],
+   "steps": [
+    "{\"advance\":30000,\"expect\":{\"requests\":[30000],\"day\":null,\"row\":[null,null,null,1796163982,\"null integer\"]}}",
+    "{\"advance\":29999,\"expect\":{\"requests\":[30000],\"day\":null,\"row\":[null,null,null,1796163982,\"null integer\"]}}",
+    "{\"advance\":60000,\"expect\":{\"requests\":[30000],\"day\":null,\"row\":[null,null,null,1796163982,\"null integer\"]}}",
+    "{\"advance\":3600001,\"expect\":{\"requests\":[30000],\"day\":null,\"row\":[null,null,null,1796163982,\"null integer\"]}}",
+    "{\"advance\":3569999,\"expect\":{\"requests\":[30000,7200000],\"day\":null,\"row\":[null,null,null,1796171152,\"null integer\"]}}",
+    "{\"advance\":1,\"expect\":{\"requests\":[30000,7200000],\"day\":null,\"row\":[null,null,null,1796171152,\"null integer\"]}}",
+    "{\"advance\":29999,\"expect\":{\"requests\":[30000,7200000],\"day\":null,\"row\":[null,null,null,1796171152,\"null integer\"]}}"
+   ]
+  },
+  "output": [
+   "Exchange rates could not be read: unreadable answer (HTTP 500)",
+   "Exchange rates could not be read: unreadable answer (HTTP 200)"
+  ]
+ },
+ {
+  "input": {
+   "start": 1835395199014,
+   "replies": [
+    "{\"status\":200,\"good\":true}",
+    "{\"status\":200,\"good\":true}",
+    "{\"status\":200,\"good\":true}",
+    "{\"status\":200,\"good\":true}",
+    "{\"status\":301,\"body\":\"\",\"redirect\":\"https://www.ecb.europa.eu/elsewhere\"}"
+   ],
+   "steps": [
+    "{\"advance\":3569999,\"expect\":{\"requests\":[30000],\"day\":\"2028-02-29\",\"row\":[\"2028-02-29\",\"usual\",1835395229,0,\"integer integer\"]}}",
+    "{\"advance\":29999,\"expect\":{\"requests\":[30000],\"day\":\"2028-02-29\",\"row\":[\"2028-02-29\",\"usual\",1835395229,0,\"integer integer\"]}}",
+    "{\"advance\":60000,\"expect\":{\"requests\":[30000],\"day\":\"2028-02-29\",\"row\":[\"2028-02-29\",\"usual\",1835395229,0,\"integer integer\"]}}",
+    "{\"advance\":86400000,\"expect\":{\"requests\":[30000,25200000,46800000,68400000,90000000],\"day\":\"2028-02-29\",\"row\":[\"2028-02-29\",\"usual\",1835463599,1835485199,\"integer integer\"]}}",
+    "{\"advance\":3600001,\"expect\":{\"requests\":[30000,25200000,46800000,68400000,90000000,93600000],\"day\":\"2028-02-29\",\"row\":[\"2028-02-29\",\"usual\",1835463599,1835488799,\"integer integer\"]}}",
+    "{\"advance\":1,\"expect\":{\"requests\":[30000,25200000,46800000,68400000,90000000,93600000],\"day\":\"2028-02-29\",\"row\":[\"2028-02-29\",\"usual\",1835463599,1835488799,\"integer integer\"]}}",
+    "{\"advance\":3569999,\"expect\":{\"requests\":[30000,25200000,46800000,68400000,90000000,93600000,97200000],\"day\":\"2028-02-29\",\"row\":[\"2028-02-29\",\"usual\",1835463599,1835492399,\"integer integer\"]}}"
+   ]
+  },
+  "output": [
+   "Exchange rates could not be read: unreadable answer (HTTP 301)",
+   "Exchange rates could not be read: unreadable answer (HTTP 301)",
+   "Exchange rates could not be read: unreadable answer (HTTP 301)"
+  ]
+ },
+ {
+  "input": {
+   "start": 1803855600767,
+   "replies": [
+    "{\"status\":429,\"body\":\"slow down\"}"
+   ],
+   "steps": [
+    "{\"advance\":3569999,\"expect\":{\"requests\":[30000],\"day\":null,\"row\":null}}",
+    "{\"advance\":3600000,\"expect\":{\"requests\":[30000],\"day\":null,\"row\":null}}",
+    "{\"advance\":21600000,\"expect\":{\"requests\":[30000,25200000],\"day\":null,\"row\":null}}",
+    "{\"advance\":25200000,\"expect\":{\"requests\":[30000,25200000],\"day\":null,\"row\":null}}",
+    "{\"advance\":3600001,\"expect\":{\"requests\":[30000,25200000],\"day\":null,\"row\":null}}",
+    "{\"advance\":3569999,\"expect\":{\"requests\":[30000,25200000],\"day\":null,\"row\":null}}",
+    "{\"advance\":86400000,\"expect\":{\"requests\":[30000,25200000,68400000],\"day\":null,\"row\":null}}",
+    "{\"advance\":86400000,\"expect\":{\"requests\":[30000,25200000,68400000,154800000],\"day\":null,\"row\":null}}"
+   ]
+  },
+  "output": [
+   "Source \"rates\" refused a request (429); no requests for 360 min",
+   "Source \"rates\" refused a request (429); no requests for 720 min",
+   "Source \"rates\" refused a request (429); no requests for 1440 min",
+   "Source \"rates\" refused a request (429); no requests for 1440 min"
+  ]
+ },
+ {
+  "input": {
+   "start": 1835395199389,
+   "replies": [
+    "{\"status\":200,\"good\":true}",
+    "{\"status\":200,\"good\":true}",
+    "{\"status\":200,\"good\":true}",
+    "{\"status\":200,\"body\":\"<html><title>Just a moment...</title></html>\"}"
+   ],
+   "steps": [
+    "{\"advance\":3600001,\"expect\":{\"requests\":[30000],\"day\":\"2028-02-29\",\"row\":[\"2028-02-29\",\"usual\",1835395229,0,\"integer integer\"]}}",
+    "{\"advance\":86400000,\"expect\":{\"requests\":[30000,25200000,46800000,68400000,90000000],\"day\":\"2028-02-29\",\"row\":[\"2028-02-29\",\"usual\",1835441999,0,\"integer integer\"]}}",
+    "{\"advance\":3569999,\"expect\":{\"requests\":[30000,25200000,46800000,68400000,90000000],\"day\":\"2028-02-29\",\"row\":[\"2028-02-29\",\"usual\",1835441999,0,\"integer integer\"]}}",
+    "{\"advance\":3600001,\"expect\":{\"requests\":[30000,25200000,46800000,68400000,90000000],\"day\":\"2028-02-29\",\"row\":[\"2028-02-29\",\"usual\",1835441999,0,\"integer integer\"]}}",
+    "{\"advance\":3569999,\"expect\":{\"requests\":[30000,25200000,46800000,68400000,90000000],\"day\":\"2028-02-29\",\"row\":[\"2028-02-29\",\"usual\",1835441999,0,\"integer integer\"]}}",
+    "{\"advance\":21600000,\"expect\":{\"requests\":[30000,25200000,46800000,68400000,90000000],\"day\":\"2028-02-29\",\"row\":[\"2028-02-29\",\"usual\",1835441999,0,\"integer integer\"]}}"
+   ]
+  },
+  "output": [
+   "Source \"rates\" refused a request (200); no requests for 360 min",
+   "Source \"rates\" refused a request (200); no requests for 720 min"
+  ]
+ },
+ {
+  "input": {
+   "start": 1796205600856,
+   "replies": [
+    "{\"status\":301,\"body\":\"\",\"redirect\":\"https://www.ecb.europa.eu/elsewhere\"}",
+    "{\"status\":200,\"good\":true}",
+    "{\"status\":200,\"good\":true}",
+    "{\"status\":200,\"good\":true}",
+    "{\"status\":200,\"body\":\"<html><title>Just a moment...</title></html>\"}",
+    "{\"status\":200,\"good\":true}",
+    "{\"status\":200,\"good\":true}",
+    "{\"status\":200,\"good\":true}",
+    "{\"status\":200,\"short\":true}"
+   ],
+   "steps": [
+    "{\"advance\":21600000,\"expect\":{\"requests\":[30000,7200000],\"day\":\"2026-12-02\",\"row\":[\"2026-12-02\",\"usual\",1796212800,1796205630,\"integer integer\"]}}",
+    "{\"advance\":29999,\"expect\":{\"requests\":[30000,7200000],\"day\":\"2026-12-02\",\"row\":[\"2026-12-02\",\"usual\",1796212800,1796205630,\"integer integer\"]}}",
+    "{\"advance\":10800000,\"expect\":{\"requests\":[30000,7200000,28800000],\"day\":\"2026-12-02\",\"row\":[\"2026-12-02\",\"usual\",1796234400,1796205630,\"integer integer\"]}}",
+    "{\"advance\":29999,\"expect\":{\"requests\":[30000,7200000,28800000],\"day\":\"2026-12-02\",\"row\":[\"2026-12-02\",\"usual\",1796234400,1796205630,\"integer integer\"]}}",
+    "{\"advance\":30000,\"expect\":{\"requests\":[30000,7200000,28800000],\"day\":\"2026-12-02\",\"row\":[\"2026-12-02\",\"usual\",1796234400,1796205630,\"integer integer\"]}}",
+    "{\"advance\":30000,\"expect\":{\"requests\":[30000,7200000,28800000],\"day\":\"2026-12-02\",\"row\":[\"2026-12-02\",\"usual\",1796234400,1796205630,\"integer integer\"]}}"
+   ]
+  },
+  "output": [
+   "Exchange rates could not be read: unreadable answer (HTTP 301)"
+  ]
+ },
+ {
+  "input": {
+   "start": 1796205600650,
+   "replies": [
+    "{\"status\":301,\"body\":\"\",\"redirect\":\"https://www.ecb.europa.eu/elsewhere\"}",
+    "{\"status\":429,\"body\":\"slow down\"}",
+    "{\"status\":200,\"good\":true}",
+    "{\"status\":301,\"body\":\"\",\"redirect\":\"https://www.ecb.europa.eu/elsewhere\"}"
+   ],
+   "steps": [
+    "{\"advance\":30000,\"expect\":{\"requests\":[30000],\"day\":null,\"row\":[null,null,null,1796205630,\"null integer\"]}}",
+    "{\"advance\":30000,\"expect\":{\"requests\":[30000],\"day\":null,\"row\":[null,null,null,1796205630,\"null integer\"]}}",
+    "{\"advance\":3569999,\"expect\":{\"requests\":[30000],\"day\":null,\"row\":[null,null,null,1796205630,\"null integer\"]}}",
+    "{\"advance\":86400000,\"expect\":{\"requests\":[30000,7200000,28800000,50400000,54000000,57600000,61200000,64800000,68400000,72000000,75600000,79200000,90000000],\"day\":\"2026-12-02\",\"row\":[\"2026-12-02\",\"usual\",1796234400,1796295600,\"integer integer\"]}}",
+    "{\"advance\":3569999,\"expect\":{\"requests\":[30000,7200000,28800000,50400000,54000000,57600000,61200000,64800000,68400000,72000000,75600000,79200000,90000000],\"day\":\"2026-12-02\",\"row\":[\"2026-12-02\",\"usual\",1796234400,1796295600,\"integer integer\"]}}",
+    "{\"advance\":3600001,\"expect\":{\"requests\":[30000,7200000,28800000,50400000,54000000,57600000,61200000,64800000,68400000,72000000,75600000,79200000,90000000,93600000],\"day\":\"2026-12-02\",\"row\":[\"2026-12-02\",\"usual\",1796234400,1796299200,\"integer integer\"]}}",
+    "{\"advance\":30000,\"expect\":{\"requests\":[30000,7200000,28800000,50400000,54000000,57600000,61200000,64800000,68400000,72000000,75600000,79200000,90000000,93600000],\"day\":\"2026-12-02\",\"row\":[\"2026-12-02\",\"usual\",1796234400,1796299200,\"integer integer\"]}}",
+    "{\"advance\":60000,\"expect\":{\"requests\":[30000,7200000,28800000,50400000,54000000,57600000,61200000,64800000,68400000,72000000,75600000,79200000,90000000,93600000],\"day\":\"2026-12-02\",\"row\":[\"2026-12-02\",\"usual\",1796234400,1796299200,\"integer integer\"]}}",
+    "{\"advance\":3600001,\"expect\":{\"requests\":[30000,7200000,28800000,50400000,54000000,57600000,61200000,64800000,68400000,72000000,75600000,79200000,90000000,93600000],\"day\":\"2026-12-02\",\"row\":[\"2026-12-02\",\"usual\",1796234400,1796299200,\"integer integer\"]}}",
+    "{\"advance\":1,\"expect\":{\"requests\":[30000,7200000,28800000,50400000,54000000,57600000,61200000,64800000,68400000,72000000,75600000,79200000,90000000,93600000],\"day\":\"2026-12-02\",\"row\":[\"2026-12-02\",\"usual\",1796234400,1796299200,\"integer integer\"]}}",
+    "{\"advance\":3600001,\"expect\":{\"requests\":[30000,7200000,28800000,50400000,54000000,57600000,61200000,64800000,68400000,72000000,75600000,79200000,90000000,93600000],\"day\":\"2026-12-02\",\"row\":[\"2026-12-02\",\"usual\",1796234400,1796299200,\"integer integer\"]}}",
+    "{\"advance\":21600000,\"expect\":{\"requests\":[30000,7200000,28800000,50400000,54000000,57600000,61200000,64800000,68400000,72000000,75600000,79200000,90000000,93600000,115200000],\"day\":\"2026-12-02\",\"row\":[\"2026-12-02\",\"usual\",1796234400,1796320800,\"integer integer\"]}}",
+    "{\"advance\":3600001,\"expect\":{\"requests\":[30000,7200000,28800000,50400000,54000000,57600000,61200000,64800000,68400000,72000000,75600000,79200000,90000000,93600000,115200000],\"day\":\"2026-12-02\",\"row\":[\"2026-12-02\",\"usual\",1796234400,1796320800,\"integer integer\"]}}"
+   ]
+  },
+  "output": [
+   "Exchange rates could not be read: unreadable answer (HTTP 301)",
+   "Source \"rates\" refused a request (429); no requests for 360 min",
+   "Exchange rates could not be read: unreadable answer (HTTP 301)",
+   "Exchange rates could not be read: unreadable answer (HTTP 301)",
+   "Exchange rates could not be read: unreadable answer (HTTP 301)",
+   "Exchange rates could not be read: unreadable answer (HTTP 301)",
+   "Exchange rates could not be read: unreadable answer (HTTP 301)",
+   "Exchange rates could not be read: unreadable answer (HTTP 301)",
+   "Exchange rates could not be read: unreadable answer (HTTP 301)",
+   "Exchange rates could not be read: unreadable answer (HTTP 301)",
+   "Exchange rates could not be read: unreadable answer (HTTP 301)",
+   "Exchange rates could not be read: unreadable answer (HTTP 301)",
+   "Exchange rates could not be read: unreadable answer (HTTP 301)",
+   "Exchange rates could not be read: unreadable answer (HTTP 301)"
+  ]
+ },
+ {
+  "input": {
+   "start": 1796163952249,
+   "replies": [
+    "{\"status\":200,\"good\":true}",
+    "{\"status\":200,\"good\":true}",
+    "{\"status\":500,\"body\":\"error\"}",
+    "{\"status\":404,\"body\":\"\"}",
+    "{\"status\":200,\"body\":\"<html></html>\"}"
+   ],
+   "steps": [
+    "{\"advance\":25200000,\"expect\":{\"requests\":[30000,25200000],\"day\":\"2026-12-02\",\"row\":[\"2026-12-02\",\"usual\",1796189152,0,\"integer integer\"]}}",
+    "{\"advance\":30000,\"expect\":{\"requests\":[30000,25200000],\"day\":\"2026-12-02\",\"row\":[\"2026-12-02\",\"usual\",1796189152,0,\"integer integer\"]}}",
+    "{\"advance\":3569999,\"expect\":{\"requests\":[30000,25200000],\"day\":\"2026-12-02\",\"row\":[\"2026-12-02\",\"usual\",1796189152,0,\"integer integer\"]}}",
+    "{\"advance\":21600000,\"expect\":{\"requests\":[30000,25200000,46800000],\"day\":\"2026-12-02\",\"row\":[\"2026-12-02\",\"usual\",1796189152,1796210752,\"integer integer\"]}}",
+    "{\"advance\":3569999,\"expect\":{\"requests\":[30000,25200000,46800000,50400000],\"day\":\"2026-12-02\",\"row\":[\"2026-12-02\",\"usual\",1796189152,1796214352,\"integer integer\"]}}",
+    "{\"advance\":25200000,\"expect\":{\"requests\":[30000,25200000,46800000,50400000,54000000,57600000,61200000,64800000,68400000,72000000,75600000],\"day\":\"2026-12-02\",\"row\":[\"2026-12-02\",\"usual\",1796189152,1796239552,\"integer integer\"]}}",
+    "{\"advance\":3569999,\"expect\":{\"requests\":[30000,25200000,46800000,50400000,54000000,57600000,61200000,64800000,68400000,72000000,75600000,79200000],\"day\":\"2026-12-02\",\"row\":[\"2026-12-02\",\"usual\",1796189152,1796243152,\"integer integer\"]}}",
+    "{\"advance\":86400000,\"expect\":{\"requests\":[30000,25200000,46800000,50400000,54000000,57600000,61200000,64800000,68400000,72000000,75600000,79200000,90000000,111600000,133200000,136800000,140400000,144000000,147600000,151200000,154800000,158400000,162000000,165600000],\"day\":\"2026-12-02\",\"row\":[\"2026-12-02\",\"usual\",1796189152,1796329552,\"integer integer\"]}}",
+    "{\"advance\":25200000,\"expect\":{\"requests\":[30000,25200000,46800000,50400000,54000000,57600000,61200000,64800000,68400000,72000000,75600000,79200000,90000000,111600000,133200000,136800000,140400000,144000000,147600000,151200000,154800000,158400000,162000000,165600000,176400000],\"day\":\"2026-12-02\",\"row\":[\"2026-12-02\",\"usual\",1796189152,1796340352,\"integer integer\"]}}",
+    "{\"advance\":86400000,\"expect\":{\"requests\":[30000,25200000,46800000,50400000,54000000,57600000,61200000,64800000,68400000,72000000,75600000,79200000,90000000,111600000,133200000,136800000,140400000,144000000,147600000,151200000,154800000,158400000,162000000,165600000,176400000,198000000,219600000,223200000,226800000,230400000,234000000,237600000,241200000,244800000,248400000,252000000,262800000],\"day\":\"2026-12-02\",\"row\":[\"2026-12-02\",\"usual\",1796189152,1796426752,\"integer integer\"]}}",
+    "{\"advance\":30000,\"expect\":{\"requests\":[30000,25200000,46800000,50400000,54000000,57600000,61200000,64800000,68400000,72000000,75600000,79200000,90000000,111600000,133200000,136800000,140400000,144000000,147600000,151200000,154800000,158400000,162000000,165600000,176400000,198000000,219600000,223200000,226800000,230400000,234000000,237600000,241200000,244800000,248400000,252000000,262800000],\"day\":\"2026-12-02\",\"row\":[\"2026-12-02\",\"usual\",1796189152,1796426752,\"integer integer\"]}}"
+   ]
+  },
+  "output": [
+   "Exchange rates could not be read: unreadable answer (HTTP 500)",
+   "Exchange rates could not be read: unreadable answer (HTTP 404)",
+   "Exchange rates could not be read: unreadable answer (HTTP 200)",
+   "Exchange rates could not be read: unreadable answer (HTTP 200)",
+   "Exchange rates could not be read: unreadable answer (HTTP 200)",
+   "Exchange rates could not be read: unreadable answer (HTTP 200)",
+   "Exchange rates could not be read: unreadable answer (HTTP 200)",
+   "Exchange rates could not be read: unreadable answer (HTTP 200)",
+   "Exchange rates could not be read: unreadable answer (HTTP 200)",
+   "Exchange rates could not be read: unreadable answer (HTTP 200)",
+   "Exchange rates could not be read: unreadable answer (HTTP 200)",
+   "Exchange rates could not be read: unreadable answer (HTTP 200)",
+   "Exchange rates could not be read: unreadable answer (HTTP 200)",
+   "Exchange rates could not be read: unreadable answer (HTTP 200)",
+   "Exchange rates could not be read: unreadable answer (HTTP 200)",
+   "Exchange rates could not be read: unreadable answer (HTTP 200)",
+   "Exchange rates could not be read: unreadable answer (HTTP 200)",
+   "Exchange rates could not be read: unreadable answer (HTTP 200)",
+   "Exchange rates could not be read: unreadable answer (HTTP 200)",
+   "Exchange rates could not be read: unreadable answer (HTTP 200)",
+   "Exchange rates could not be read: unreadable answer (HTTP 200)",
+   "Exchange rates could not be read: unreadable answer (HTTP 200)",
+   "Exchange rates could not be read: unreadable answer (HTTP 200)",
+   "Exchange rates could not be read: unreadable answer (HTTP 200)",
+   "Exchange rates could not be read: unreadable answer (HTTP 200)",
+   "Exchange rates could not be read: unreadable answer (HTTP 200)",
+   "Exchange rates could not be read: unreadable answer (HTTP 200)",
+   "Exchange rates could not be read: unreadable answer (HTTP 200)",
+   "Exchange rates could not be read: unreadable answer (HTTP 200)",
+   "Exchange rates could not be read: unreadable answer (HTTP 200)",
+   "Exchange rates could not be read: unreadable answer (HTTP 200)",
+   "Exchange rates could not be read: unreadable answer (HTTP 200)",
+   "Exchange rates could not be read: unreadable answer (HTTP 200)",
+   "Exchange rates could not be read: unreadable answer (HTTP 200)",
+   "Exchange rates could not be read: unreadable answer (HTTP 200)"
+  ]
+ },
+ {
+  "input": {
+   "start": 1796163952385,
+   "replies": [
+    "{\"status\":500,\"body\":\"error\"}"
+   ],
+   "steps": [
+    "{\"advance\":3600000,\"expect\":{\"requests\":[30000],\"day\":null,\"row\":[null,null,null,1796163982,\"null integer\"]}}",
+    "{\"advance\":21600000,\"expect\":{\"requests\":[30000,7200000,10800000,14400000,18000000,21600000,25200000],\"day\":null,\"row\":[null,null,null,1796189152,\"null integer\"]}}",
+    "{\"advance\":10800000,\"expect\":{\"requests\":[30000,7200000,10800000,14400000,18000000,21600000,25200000,28800000,32400000,36000000],\"day\":null,\"row\":[null,null,null,1796199952,\"null integer\"]}}",
+    "{\"advance\":29999,\"expect\":{\"requests\":[30000,7200000,10800000,14400000,18000000,21600000,25200000,28800000,32400000,36000000],\"day\":null,\"row\":[null,null,null,1796199952,\"null integer\"]}}",
+    "{\"advance\":30000,\"expect\":{\"requests\":[30000,7200000,10800000,14400000,18000000,21600000,25200000,28800000,32400000,36000000],\"day\":null,\"row\":[null,null,null,1796199952,\"null integer\"]}}",
+    "{\"advance\":3600000,\"expect\":{\"requests\":[30000,7200000,10800000,14400000,18000000,21600000,25200000,28800000,32400000,36000000,39600000],\"day\":null,\"row\":[null,null,null,1796203552,\"null integer\"]}}",
+    "{\"advance\":86400000,\"expect\":{\"requests\":[30000,7200000,10800000,14400000,18000000,21600000,25200000,28800000,32400000,36000000,39600000,43200000,90000000,93600000,97200000,100800000,104400000,108000000,111600000,115200000,118800000,122400000,126000000],\"day\":null,\"row\":[null,null,null,1796289952,\"null integer\"]}}",
+    "{\"advance\":25200000,\"expect\":{\"requests\":[30000,7200000,10800000,14400000,18000000,21600000,25200000,28800000,32400000,36000000,39600000,43200000,90000000,93600000,97200000,100800000,104400000,108000000,111600000,115200000,118800000,122400000,126000000,129600000],\"day\":null,\"row\":[null,null,null,1796293552,\"null integer\"]}}",
+    "{\"advance\":3569999,\"expect\":{\"requests\":[30000,7200000,10800000,14400000,18000000,21600000,25200000,28800000,32400000,36000000,39600000,43200000,90000000,93600000,97200000,100800000,104400000,108000000,111600000,115200000,118800000,122400000,126000000,129600000],\"day\":null,\"row\":[null,null,null,1796293552,\"null integer\"]}}",
+    "{\"advance\":3600001,\"expect\":{\"requests\":[30000,7200000,10800000,14400000,18000000,21600000,25200000,28800000,32400000,36000000,39600000,43200000,90000000,93600000,97200000,100800000,104400000,108000000,111600000,115200000,118800000,122400000,126000000,129600000],\"day\":null,\"row\":[null,null,null,1796293552,\"null integer\"]}}",
+    "{\"advance\":3569999,\"expect\":{\"requests\":[30000,7200000,10800000,14400000,18000000,21600000,25200000,28800000,32400000,36000000,39600000,43200000,90000000,93600000,97200000,100800000,104400000,108000000,111600000,115200000,118800000,122400000,126000000,129600000],\"day\":null,\"row\":[null,null,null,1796293552,\"null integer\"]}}"
+   ]
+  },
+  "output": [
+   "Exchange rates could not be read: unreadable answer (HTTP 500)",
+   "Exchange rates could not be read: unreadable answer (HTTP 500)",
+   "Exchange rates could not be read: unreadable answer (HTTP 500)",
+   "Exchange rates could not be read: unreadable answer (HTTP 500)",
+   "Exchange rates could not be read: unreadable answer (HTTP 500)",
+   "Exchange rates could not be read: unreadable answer (HTTP 500)",
+   "Exchange rates could not be read: unreadable answer (HTTP 500)",
+   "Exchange rates could not be read: unreadable answer (HTTP 500)",
+   "Exchange rates could not be read: unreadable answer (HTTP 500)",
+   "Exchange rates could not be read: unreadable answer (HTTP 500)",
+   "Exchange rates could not be read: unreadable answer (HTTP 500)",
+   "Exchange rates could not be read: unreadable answer (HTTP 500)",
+   "Exchange rates could not be read: unreadable answer (HTTP 500)",
+   "Exchange rates could not be read: unreadable answer (HTTP 500)",
+   "Exchange rates could not be read: unreadable answer (HTTP 500)",
+   "Exchange rates could not be read: unreadable answer (HTTP 500)",
+   "Exchange rates could not be read: unreadable answer (HTTP 500)",
+   "Exchange rates could not be read: unreadable answer (HTTP 500)",
+   "Exchange rates could not be read: unreadable answer (HTTP 500)",
+   "Exchange rates could not be read: unreadable answer (HTTP 500)",
+   "Exchange rates could not be read: unreadable answer (HTTP 500)",
+   "Exchange rates could not be read: unreadable answer (HTTP 500)",
+   "Exchange rates could not be read: unreadable answer (HTTP 500)",
+   "Exchange rates could not be read: unreadable answer (HTTP 500)"
+  ]
+ },
+ {
+  "input": {
+   "start": 1796205600046,
+   "replies": [
+    "{\"status\":403,\"body\":\"\"}",
+    "{\"status\":200,\"good\":true}",
+    "{\"status\":301,\"body\":\"\",\"redirect\":\"https://www.ecb.europa.eu/elsewhere\"}",
+    "{\"status\":200,\"good\":true}",
+    "{\"status\":200,\"good\":true}",
+    "{\"status\":200,\"good\":true}",
+    "{\"status\":200,\"good\":true}"
+   ],
+   "steps": [
+    "{\"advance\":60000,\"expect\":{\"requests\":[30000],\"day\":null,\"row\":null}}",
+    "{\"advance\":21600000,\"expect\":{\"requests\":[30000],\"day\":null,\"row\":null}}",
+    "{\"advance\":86400000,\"expect\":{\"requests\":[30000,25200000,46800000,50400000,72000000,93600000],\"day\":\"2026-12-03\",\"row\":[\"2026-12-03\",\"usual\",1796299200,1796252400,\"integer integer\"]}}",
+    "{\"advance\":3569999,\"expect\":{\"requests\":[30000,25200000,46800000,50400000,72000000,93600000],\"day\":\"2026-12-03\",\"row\":[\"2026-12-03\",\"usual\",1796299200,1796252400,\"integer integer\"]}}",
+    "{\"advance\":3600001,\"expect\":{\"requests\":[30000,25200000,46800000,50400000,72000000,93600000,115200000],\"day\":\"2026-12-03\",\"row\":[\"2026-12-03\",\"usual\",1796320800,1796252400,\"integer integer\"]}}",
+    "{\"advance\":86400000,\"expect\":{\"requests\":[30000,25200000,46800000,50400000,72000000,93600000,115200000,136800000,158400000,180000000,201600000],\"day\":\"2026-12-04\",\"row\":[\"2026-12-04\",\"usual\",1796407200,1796252400,\"integer integer\"]}}",
+    "{\"advance\":10800000,\"expect\":{\"requests\":[30000,25200000,46800000,50400000,72000000,93600000,115200000,136800000,158400000,180000000,201600000],\"day\":\"2026-12-04\",\"row\":[\"2026-12-04\",\"usual\",1796407200,1796252400,\"integer integer\"]}}",
+    "{\"advance\":30000,\"expect\":{\"requests\":[30000,25200000,46800000,50400000,72000000,93600000,115200000,136800000,158400000,180000000,201600000],\"day\":\"2026-12-04\",\"row\":[\"2026-12-04\",\"usual\",1796407200,1796252400,\"integer integer\"]}}",
+    "{\"advance\":29999,\"expect\":{\"requests\":[30000,25200000,46800000,50400000,72000000,93600000,115200000,136800000,158400000,180000000,201600000],\"day\":\"2026-12-04\",\"row\":[\"2026-12-04\",\"usual\",1796407200,1796252400,\"integer integer\"]}}",
+    "{\"advance\":10800000,\"expect\":{\"requests\":[30000,25200000,46800000,50400000,72000000,93600000,115200000,136800000,158400000,180000000,201600000,223200000],\"day\":\"2026-12-05\",\"row\":[\"2026-12-05\",\"usual\",1796428800,1796252400,\"integer integer\"]}}",
+    "{\"advance\":30000,\"expect\":{\"requests\":[30000,25200000,46800000,50400000,72000000,93600000,115200000,136800000,158400000,180000000,201600000,223200000],\"day\":\"2026-12-05\",\"row\":[\"2026-12-05\",\"usual\",1796428800,1796252400,\"integer integer\"]}}"
+   ]
+  },
+  "output": [
+   "Source \"rates\" refused a request (403); no requests for 360 min",
+   "Exchange rates could not be read: unreadable answer (HTTP 301)"
+  ]
+ },
+ {
+  "input": {
+   "start": 1796205600140,
+   "replies": [
+    "{\"fails\":\"timed out after 20 s\"}"
+   ],
+   "steps": [
+    "{\"advance\":29999,\"expect\":{\"requests\":[],\"day\":null,\"row\":null}}",
+    "{\"advance\":3600001,\"expect\":{\"requests\":[30000],\"day\":null,\"row\":[null,null,null,1796205630,\"null integer\"]}}",
+    "{\"advance\":30000,\"expect\":{\"requests\":[30000],\"day\":null,\"row\":[null,null,null,1796205630,\"null integer\"]}}",
+    "{\"advance\":1,\"expect\":{\"requests\":[30000],\"day\":null,\"row\":[null,null,null,1796205630,\"null integer\"]}}",
+    "{\"advance\":3569999,\"expect\":{\"requests\":[30000,7200000],\"day\":null,\"row\":[null,null,null,1796212800,\"null integer\"]}}",
+    "{\"advance\":29999,\"expect\":{\"requests\":[30000,7200000],\"day\":null,\"row\":[null,null,null,1796212800,\"null integer\"]}}",
+    "{\"advance\":3600000,\"expect\":{\"requests\":[30000,7200000,10800000],\"day\":null,\"row\":[null,null,null,1796216400,\"null integer\"]}}",
+    "{\"advance\":60000,\"expect\":{\"requests\":[30000,7200000,10800000],\"day\":null,\"row\":[null,null,null,1796216400,\"null integer\"]}}"
+   ]
+  },
+  "output": [
+   "Exchange rates could not be read: timed out after 20 s",
+   "Exchange rates could not be read: timed out after 20 s",
+   "Exchange rates could not be read: timed out after 20 s"
+  ]
+ },
+ {
+  "input": {
+   "start": 1796205600005,
+   "replies": [
+    "{\"status\":200,\"good\":true}",
+    "{\"status\":200,\"short\":true}",
+    "{\"status\":200,\"good\":true}",
+    "{\"status\":301,\"body\":\"\",\"redirect\":\"https://www.ecb.europa.eu/elsewhere\"}"
+   ],
+   "steps": [
+    "{\"advance\":25200000,\"expect\":{\"requests\":[30000,25200000],\"day\":\"2026-12-02\",\"row\":[\"2026-12-02\",\"usual\",1796205630,1796230800,\"integer integer\"]}}",
+    "{\"advance\":3600000,\"expect\":{\"requests\":[30000,25200000,28800000],\"day\":\"2026-12-02\",\"row\":[\"2026-12-02\",\"usual\",1796234400,1796230800,\"integer integer\"]}}",
+    "{\"advance\":10800000,\"expect\":{\"requests\":[30000,25200000,28800000],\"day\":\"2026-12-02\",\"row\":[\"2026-12-02\",\"usual\",1796234400,1796230800,\"integer integer\"]}}",
+    "{\"advance\":3600000,\"expect\":{\"requests\":[30000,25200000,28800000],\"day\":\"2026-12-02\",\"row\":[\"2026-12-02\",\"usual\",1796234400,1796230800,\"integer integer\"]}}",
+    "{\"advance\":86400000,\"expect\":{\"requests\":[30000,25200000,28800000,50400000,54000000,57600000,61200000,64800000,68400000,72000000,75600000,79200000,90000000,111600000,115200000],\"day\":\"2026-12-02\",\"row\":[\"2026-12-02\",\"usual\",1796234400,1796320800,\"integer integer\"]}}",
+    "{\"advance\":3600001,\"expect\":{\"requests\":[30000,25200000,28800000,50400000,54000000,57600000,61200000,64800000,68400000,72000000,75600000,79200000,90000000,111600000,115200000],\"day\":\"2026-12-02\",\"row\":[\"2026-12-02\",\"usual\",1796234400,1796320800,\"integer integer\"]}}",
+    "{\"advance\":1,\"expect\":{\"requests\":[30000,25200000,28800000,50400000,54000000,57600000,61200000,64800000,68400000,72000000,75600000,79200000,90000000,111600000,115200000],\"day\":\"2026-12-02\",\"row\":[\"2026-12-02\",\"usual\",1796234400,1796320800,\"integer integer\"]}}",
+    "{\"advance\":86400000,\"expect\":{\"requests\":[30000,25200000,28800000,50400000,54000000,57600000,61200000,64800000,68400000,72000000,75600000,79200000,90000000,111600000,115200000,136800000,140400000,144000000,147600000,151200000,154800000,158400000,162000000,165600000,176400000,198000000,201600000],\"day\":\"2026-12-02\",\"row\":[\"2026-12-02\",\"usual\",1796234400,1796407200,\"integer integer\"]}}",
+    "{\"advance\":86400000,\"expect\":{\"requests\":[30000,25200000,28800000,50400000,54000000,57600000,61200000,64800000,68400000,72000000,75600000,79200000,90000000,111600000,115200000,136800000,140400000,144000000,147600000,151200000,154800000,158400000,162000000,165600000,176400000,198000000,201600000,223200000,226800000,230400000,234000000,237600000,241200000,244800000,248400000,252000000,262800000,284400000,288000000],\"day\":\"2026-12-02\",\"row\":[\"2026-12-02\",\"usual\",1796234400,1796493600,\"integer integer\"]}}",
+    "{\"advance\":60000,\"expect\":{\"requests\":[30000,25200000,28800000,50400000,54000000,57600000,61200000,64800000,68400000,72000000,75600000,79200000,90000000,111600000,115200000,136800000,140400000,144000000,147600000,151200000,154800000,158400000,162000000,165600000,176400000,198000000,201600000,223200000,226800000,230400000,234000000,237600000,241200000,244800000,248400000,252000000,262800000,284400000,288000000],\"day\":\"2026-12-02\",\"row\":[\"2026-12-02\",\"usual\",1796234400,1796493600,\"integer integer\"]}}"
+   ]
+  },
+  "output": [
+   "Exchange rates could not be read: unreadable answer (HTTP 200)",
+   "Exchange rates could not be read: unreadable answer (HTTP 301)",
+   "Exchange rates could not be read: unreadable answer (HTTP 301)",
+   "Exchange rates could not be read: unreadable answer (HTTP 301)",
+   "Exchange rates could not be read: unreadable answer (HTTP 301)",
+   "Exchange rates could not be read: unreadable answer (HTTP 301)",
+   "Exchange rates could not be read: unreadable answer (HTTP 301)",
+   "Exchange rates could not be read: unreadable answer (HTTP 301)",
+   "Exchange rates could not be read: unreadable answer (HTTP 301)",
+   "Exchange rates could not be read: unreadable answer (HTTP 301)",
+   "Exchange rates could not be read: unreadable answer (HTTP 301)",
+   "Exchange rates could not be read: unreadable answer (HTTP 301)",
+   "Exchange rates could not be read: unreadable answer (HTTP 301)",
+   "Exchange rates could not be read: unreadable answer (HTTP 301)",
+   "Exchange rates could not be read: unreadable answer (HTTP 301)",
+   "Exchange rates could not be read: unreadable answer (HTTP 301)",
+   "Exchange rates could not be read: unreadable answer (HTTP 301)",
+   "Exchange rates could not be read: unreadable answer (HTTP 301)",
+   "Exchange rates could not be read: unreadable answer (HTTP 301)",
+   "Exchange rates could not be read: unreadable answer (HTTP 301)",
+   "Exchange rates could not be read: unreadable answer (HTTP 301)",
+   "Exchange rates could not be read: unreadable answer (HTTP 301)",
+   "Exchange rates could not be read: unreadable answer (HTTP 301)",
+   "Exchange rates could not be read: unreadable answer (HTTP 301)",
+   "Exchange rates could not be read: unreadable answer (HTTP 301)",
+   "Exchange rates could not be read: unreadable answer (HTTP 301)",
+   "Exchange rates could not be read: unreadable answer (HTTP 301)",
+   "Exchange rates could not be read: unreadable answer (HTTP 301)",
+   "Exchange rates could not be read: unreadable answer (HTTP 301)",
+   "Exchange rates could not be read: unreadable answer (HTTP 301)",
+   "Exchange rates could not be read: unreadable answer (HTTP 301)",
+   "Exchange rates could not be read: unreadable answer (HTTP 301)",
+   "Exchange rates could not be read: unreadable answer (HTTP 301)",
+   "Exchange rates could not be read: unreadable answer (HTTP 301)",
+   "Exchange rates could not be read: unreadable answer (HTTP 301)",
+   "Exchange rates could not be read: unreadable answer (HTTP 301)",
+   "Exchange rates could not be read: unreadable answer (HTTP 301)"
+  ]
+ },
+ {
+  "input": {
+   "start": 1796163952580,
+   "replies": [
+    "{\"status\":200,\"short\":true}",
+    "{\"status\":200,\"good\":true}",
+    "{\"status\":200,\"good\":true}",
+    "{\"status\":200,\"short\":true}",
+    "{\"way\":\"the proxy is down\"}",
+    "{\"status\":200,\"good\":true}",
+    "{\"status\":429,\"body\":\"slow down\"}"
+   ],
+   "steps": [
+    "{\"advance\":25200000,\"expect\":{\"requests\":[30000,7200000],\"day\":\"2026-12-02\",\"row\":[\"2026-12-02\",\"usual\",1796171152,1796163982,\"integer integer\"]}}",
+    "{\"advance\":25200000,\"expect\":{\"requests\":[30000,7200000,28800000,50400000],\"day\":\"2026-12-02\",\"row\":[\"2026-12-02\",\"usual\",1796192752,1796214352,\"integer integer\"]}}",
+    "{\"advance\":21600000,\"expect\":{\"requests\":[30000,7200000,28800000,50400000,54000000,57600000],\"day\":\"2026-12-02\",\"row\":[\"2026-12-02\",\"usual\",1796221552,1796214352,\"integer integer\"]}}",
+    "{\"advance\":3600001,\"expect\":{\"requests\":[30000,7200000,28800000,50400000,54000000,57600000],\"day\":\"2026-12-02\",\"row\":[\"2026-12-02\",\"usual\",1796221552,1796214352,\"integer integer\"]}}",
+    "{\"advance\":3600001,\"expect\":{\"requests\":[30000,7200000,28800000,50400000,54000000,57600000,79200000],\"day\":\"2026-12-02\",\"row\":[\"2026-12-02\",\"usual\",1796221552,1796214352,\"integer integer\"]}}",
+    "{\"advance\":3600001,\"expect\":{\"requests\":[30000,7200000,28800000,50400000,54000000,57600000,79200000],\"day\":\"2026-12-02\",\"row\":[\"2026-12-02\",\"usual\",1796221552,1796214352,\"integer integer\"]}}",
+    "{\"advance\":3569999,\"expect\":{\"requests\":[30000,7200000,28800000,50400000,54000000,57600000,79200000],\"day\":\"2026-12-02\",\"row\":[\"2026-12-02\",\"usual\",1796221552,1796214352,\"integer integer\"]}}",
+    "{\"advance\":3600001,\"expect\":{\"requests\":[30000,7200000,28800000,50400000,54000000,57600000,79200000],\"day\":\"2026-12-02\",\"row\":[\"2026-12-02\",\"usual\",1796221552,1796214352,\"integer integer\"]}}",
+    "{\"advance\":29999,\"expect\":{\"requests\":[30000,7200000,28800000,50400000,54000000,57600000,79200000],\"day\":\"2026-12-02\",\"row\":[\"2026-12-02\",\"usual\",1796221552,1796214352,\"integer integer\"]}}",
+    "{\"advance\":3600000,\"expect\":{\"requests\":[30000,7200000,28800000,50400000,54000000,57600000,79200000],\"day\":\"2026-12-02\",\"row\":[\"2026-12-02\",\"usual\",1796221552,1796214352,\"integer integer\"]}}"
+   ]
+  },
+  "output": [
+   "Exchange rates could not be read: unreadable answer (HTTP 200)",
+   "Exchange rates could not be read: unreadable answer (HTTP 200)",
+   "The way to source \"rates\" failed (the proxy is down); no requests on it for 2 min",
+   "Source \"rates\" refused a request (429); no requests for 360 min"
+  ]
+ }
+]

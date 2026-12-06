@@ -1,0 +1,774 @@
+[
+ {
+  "input": "",
+  "output": null
+ },
+ {
+  "input": "<h1 class=\"p_name_h1\">Sauvage</h1>",
+  "output": null
+ },
+ {
+  "input": "<meta itemprop=\"gtin13\" content=\"3348901333030\">",
+  "output": "3348901333030"
+ },
+ {
+  "input": "<meta itemprop=\"gtin13\" content=\"3348901520195\">",
+  "output": "3348901520195"
+ },
+ {
+  "input": "<meta itemprop=\"gtin13\" content=\"3348901333031\">",
+  "output": null
+ },
+ {
+  "input": "<meta itemprop=\"gtin13\" content=\"334890133303\">",
+  "output": null
+ },
+ {
+  "input": "<meta itemprop=\"gtin13\" content=\"33489013330300\">",
+  "output": null
+ },
+ {
+  "input": "<meta itemprop=\"gtin13\" content=\"0000000000000\">",
+  "output": "0000000000000"
+ },
+ {
+  "input": "<meta itemprop=\"gtin13\" content=\"9999999999994\">",
+  "output": "9999999999994"
+ },
+ {
+  "input": "<meta itemprop=\"gtin13\" content=\"334890133303X\">",
+  "output": null
+ },
+ {
+  "input": "<meta itemprop=\"gtin13\" content=\" 3348901333030\">",
+  "output": null
+ },
+ {
+  "input": "<meta itemprop=\"gtin13\" content=\"3348901333030 \">",
+  "output": null
+ },
+ {
+  "input": "<meta itemprop=\"gtin13\" content=\"３348901333030\">",
+  "output": null
+ },
+ {
+  "input": "<meta itemprop=\"gtin13\" content=\"\">",
+  "output": null
+ },
+ {
+  "input": "<meta itemprop=\"gtin13\"content=\"3348901333030\">",
+  "output": null
+ },
+ {
+  "input": "<meta itemprop=\"gtin13\"  content=\"3348901333030\">",
+  "output": "3348901333030"
+ },
+ {
+  "input": "<meta itemprop=\"gtin13\"\n\t content=\"3348901333030\">",
+  "output": "3348901333030"
+ },
+ {
+  "input": "<meta itemprop=\"gtin13\" content=\"3348901333030\">",
+  "output": "3348901333030"
+ },
+ {
+  "input": "<meta itemprop=\"gtin13\"﻿content=\"3348901333030\">",
+  "output": "3348901333030"
+ },
+ {
+  "input": "<meta itemprop=\"gtin13\"content=\"3348901333030\">",
+  "output": null
+ },
+ {
+  "input": "<meta itemprop=\"gtin13\"​content=\"3348901333030\">",
+  "output": null
+ },
+ {
+  "input": "<meta itemprop='gtin13' content='3348901333030'>",
+  "output": null
+ },
+ {
+  "input": "<meta content=\"3348901333030\" itemprop=\"gtin13\">",
+  "output": null
+ },
+ {
+  "input": "<meta ITEMPROP=\"gtin13\" content=\"3348901333030\">",
+  "output": null
+ },
+ {
+  "input": "<meta itemprop=\"GTIN13\" content=\"3348901333030\">",
+  "output": null
+ },
+ {
+  "input": "<meta itemprop=\"gtin13\" data-x=\"1\" content=\"3348901333030\">",
+  "output": null
+ },
+ {
+  "input": "<meta itemprop=\"gtin12\" content=\"334890133303\">",
+  "output": null
+ },
+ {
+  "input": "<meta itemprop=\"gtin13\" content=\"3348901333031\"><meta itemprop=\"gtin13\" content=\"3348901333030\">",
+  "output": null
+ },
+ {
+  "input": "<meta itemprop=\"gtin13\" content=\"3348901333030\"><meta itemprop=\"gtin13\" content=\"3348901333031\">",
+  "output": "3348901333030"
+ },
+ {
+  "input": "<meta itemprop=\"gtin13\" content=\"334890133303\"><meta itemprop=\"gtin13\" content=\"3348901520195\">",
+  "output": "3348901520195"
+ },
+ {
+  "input": "<!-- itemprop=\"gtin13\" content=\"3348901520195\" --><meta itemprop=\"gtin13\" content=\"3348901333030\">",
+  "output": "3348901520195"
+ },
+ {
+  "input": "<script>var x = 'itemprop=\"gtin13\" content=\"3348901520195\"';</script>",
+  "output": "3348901520195"
+ },
+ {
+  "input": "<div itemscope itemtype=\"https://schema.org/Product\"><meta itemprop=\"url\" content=\"https://www.parfumo.com/Perfumes/Dior/Sauvage_Eau_de_Toilette\">\n      <meta itemprop=\"gtin13\" content=\"3348901333030\"></div>",
+  "output": "3348901333030"
+ },
+ {
+  "input": "<html><body><h1>x</h1><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><meta itemprop=\"gtin13\" content=\"8224609737095\"></body></html>",
+  "output": "8224609737095"
+ },
+ {
+  "input": "<meta itemprop=\"gtin13\" content=\"1678832009806\">",
+  "output": "1678832009806"
+ },
+ {
+  "input": "<meta itemprop=\"gtin13\" content=\"3084369129139\">",
+  "output": null
+ },
+ {
+  "input": "<meta itemprop=\"gtin13\" content=\"1444023636187\">",
+  "output": null
+ },
+ {
+  "input": "<meta itemprop=\"gtin13\" content=\"6228321263926\">",
+  "output": "6228321263926"
+ },
+ {
+  "input": "<meta itemprop=\"gtin13\" content=\"4575095025296\">",
+  "output": null
+ },
+ {
+  "input": "<html><body><h1>x</h1><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><meta itemprop=\"gtin13\" content=\"9070820596993\"></body></html>",
+  "output": null
+ },
+ {
+  "input": "<meta itemprop=\"gtin13\" content=\"4219438524415\">",
+  "output": "4219438524415"
+ },
+ {
+  "input": "<meta itemprop=\"gtin13\" content=\"9615071769339\">",
+  "output": "9615071769339"
+ },
+ {
+  "input": "<html><body><h1>x</h1><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><meta itemprop=\"gtin13\" content=\"4602500817131\"></body></html>",
+  "output": "4602500817131"
+ },
+ {
+  "input": "<meta itemprop=\"gtin13\" content=\"2632630630166\">",
+  "output": "2632630630166"
+ },
+ {
+  "input": "<meta itemprop=\"gtin13\" content=\"7508180127362\">",
+  "output": "7508180127362"
+ },
+ {
+  "input": "<meta itemprop=\"gtin13\" content=\"8100721681907\">",
+  "output": "8100721681907"
+ },
+ {
+  "input": "<meta itemprop=\"gtin13\" content=\"3240238056135\">",
+  "output": "3240238056135"
+ },
+ {
+  "input": "<meta itemprop=\"gtin13\" content=\"1401567355463\">",
+  "output": "1401567355463"
+ },
+ {
+  "input": "<html><body><h1>x</h1><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><meta itemprop=\"gtin13\" content=\"0744700989646\"></body></html>",
+  "output": "0744700989646"
+ },
+ {
+  "input": "<html><body><h1>x</h1><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><meta itemprop=\"gtin13\" content=\"1957816725858\"></body></html>",
+  "output": "1957816725858"
+ },
+ {
+  "input": "<meta itemprop=\"gtin13\" content=\"8419626342555\">",
+  "output": "8419626342555"
+ },
+ {
+  "input": "<meta itemprop=\"gtin13\" content=\"5361340428665\">",
+  "output": null
+ },
+ {
+  "input": "<meta itemprop=\"gtin13\" content=\"6982612087156\">",
+  "output": null
+ },
+ {
+  "input": "<meta itemprop=\"gtin13\" content=\"4159805212392\">",
+  "output": null
+ },
+ {
+  "input": "<html><body><h1>x</h1><p>filler</p><p>filler</p><meta itemprop=\"gtin13\" content=\"2337917328612\"></body></html>",
+  "output": "2337917328612"
+ },
+ {
+  "input": "<meta itemprop=\"gtin13\" content=\"4867786216737\">",
+  "output": "4867786216737"
+ },
+ {
+  "input": "<meta itemprop=\"gtin13\" content=\"8157849460945\">",
+  "output": "8157849460945"
+ },
+ {
+  "input": "<meta itemprop=\"gtin13\" content=\"8771412636072\">",
+  "output": "8771412636072"
+ },
+ {
+  "input": "<html><body><h1>x</h1><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><meta itemprop=\"gtin13\" content=\"4943943062581\"></body></html>",
+  "output": "4943943062581"
+ },
+ {
+  "input": "<meta itemprop=\"gtin13\" content=\"9076533828559\">",
+  "output": "9076533828559"
+ },
+ {
+  "input": "<meta itemprop=\"gtin13\" content=\"2583039958170\">",
+  "output": "2583039958170"
+ },
+ {
+  "input": "<meta itemprop=\"gtin13\" content=\"8529329085823\">",
+  "output": "8529329085823"
+ },
+ {
+  "input": "<meta itemprop=\"gtin13\" content=\"5076712568928\">",
+  "output": "5076712568928"
+ },
+ {
+  "input": "<meta itemprop=\"gtin13\" content=\"0237694057342\">",
+  "output": "0237694057342"
+ },
+ {
+  "input": "<meta itemprop=\"gtin13\" content=\"8323463331309\">",
+  "output": "8323463331309"
+ },
+ {
+  "input": "<meta itemprop=\"gtin13\" content=\"1227817362285\">",
+  "output": "1227817362285"
+ },
+ {
+  "input": "<meta itemprop=\"gtin13\" content=\"9791906217166\">",
+  "output": "9791906217166"
+ },
+ {
+  "input": "<meta itemprop=\"gtin13\" content=\"1451654971281\">",
+  "output": "1451654971281"
+ },
+ {
+  "input": "<html><body><h1>x</h1><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><meta itemprop=\"gtin13\" content=\"0770691938491\"></body></html>",
+  "output": null
+ },
+ {
+  "input": "<html><body><h1>x</h1><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><meta itemprop=\"gtin13\" content=\"1721087078445\"></body></html>",
+  "output": "1721087078445"
+ },
+ {
+  "input": "<meta itemprop=\"gtin13\" content=\"8627186507530\">",
+  "output": "8627186507530"
+ },
+ {
+  "input": "<meta itemprop=\"gtin13\" content=\"1829584978609\">",
+  "output": "1829584978609"
+ },
+ {
+  "input": "<meta itemprop=\"gtin13\" content=\"3858806738911\">",
+  "output": null
+ },
+ {
+  "input": "<meta itemprop=\"gtin13\" content=\"5401488359720\">",
+  "output": "5401488359720"
+ },
+ {
+  "input": "<meta itemprop=\"gtin13\" content=\"8752406329772\">",
+  "output": null
+ },
+ {
+  "input": "<meta itemprop=\"gtin13\" content=\"2158895093404\">",
+  "output": "2158895093404"
+ },
+ {
+  "input": "<meta itemprop=\"gtin13\" content=\"1893266795891\">",
+  "output": "1893266795891"
+ },
+ {
+  "input": "<meta itemprop=\"gtin13\" content=\"6151229514220\">",
+  "output": "6151229514220"
+ },
+ {
+  "input": "<meta itemprop=\"gtin13\" content=\"7129279241952\">",
+  "output": "7129279241952"
+ },
+ {
+  "input": "<meta itemprop=\"gtin13\" content=\"4877373536650\">",
+  "output": "4877373536650"
+ },
+ {
+  "input": "<meta itemprop=\"gtin13\" content=\"1870211301468\">",
+  "output": "1870211301468"
+ },
+ {
+  "input": "<meta itemprop=\"gtin13\" content=\"1168369817321\">",
+  "output": "1168369817321"
+ },
+ {
+  "input": "<meta itemprop=\"gtin13\" content=\"8815747731078\">",
+  "output": "8815747731078"
+ },
+ {
+  "input": "<meta itemprop=\"gtin13\" content=\"3156445490519\">",
+  "output": null
+ },
+ {
+  "input": "<meta itemprop=\"gtin13\" content=\"2335719263322\">",
+  "output": "2335719263322"
+ },
+ {
+  "input": "<meta itemprop=\"gtin13\" content=\"6273117872180\">",
+  "output": null
+ },
+ {
+  "input": "<meta itemprop=\"gtin13\" content=\"6218669535991\">",
+  "output": "6218669535991"
+ },
+ {
+  "input": "<html><body><h1>x</h1><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><meta itemprop=\"gtin13\" content=\"8649103699968\"></body></html>",
+  "output": "8649103699968"
+ },
+ {
+  "input": "<meta itemprop=\"gtin13\" content=\"9120184564028\">",
+  "output": "9120184564028"
+ },
+ {
+  "input": "<meta itemprop=\"gtin13\" content=\"0492590740013\">",
+  "output": "0492590740013"
+ },
+ {
+  "input": "<meta itemprop=\"gtin13\" content=\"0224596863980\">",
+  "output": "0224596863980"
+ },
+ {
+  "input": "<meta itemprop=\"gtin13\" content=\"0847163918991\">",
+  "output": "0847163918991"
+ },
+ {
+  "input": "<meta itemprop=\"gtin13\" content=\"1328029674224\">",
+  "output": "1328029674224"
+ },
+ {
+  "input": "<meta itemprop=\"gtin13\" content=\"4027734053031\">",
+  "output": null
+ },
+ {
+  "input": "<meta itemprop=\"gtin13\" content=\"6532664820068\">",
+  "output": "6532664820068"
+ },
+ {
+  "input": "<html><body><h1>x</h1><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><meta itemprop=\"gtin13\" content=\"3853433185497\"></body></html>",
+  "output": null
+ },
+ {
+  "input": "<html><body><h1>x</h1><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><meta itemprop=\"gtin13\" content=\"2884539827486\"></body></html>",
+  "output": "2884539827486"
+ },
+ {
+  "input": "<meta itemprop=\"gtin13\" content=\"4919564216184\">",
+  "output": "4919564216184"
+ },
+ {
+  "input": "<meta itemprop=\"gtin13\" content=\"4667866470963\">",
+  "output": "4667866470963"
+ },
+ {
+  "input": "<meta itemprop=\"gtin13\" content=\"4977484496499\">",
+  "output": "4977484496499"
+ },
+ {
+  "input": "<meta itemprop=\"gtin13\" content=\"2428533162984\">",
+  "output": null
+ },
+ {
+  "input": "<meta itemprop=\"gtin13\" content=\"0567017896823\">",
+  "output": "0567017896823"
+ },
+ {
+  "input": "<meta itemprop=\"gtin13\" content=\"8652150067154\">",
+  "output": "8652150067154"
+ },
+ {
+  "input": "<meta itemprop=\"gtin13\" content=\"6916024034249\">",
+  "output": "6916024034249"
+ },
+ {
+  "input": "<html><body><h1>x</h1><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><meta itemprop=\"gtin13\" content=\"3452920838182\"></body></html>",
+  "output": null
+ },
+ {
+  "input": "<html><body><h1>x</h1><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><meta itemprop=\"gtin13\" content=\"1680192921718\"></body></html>",
+  "output": null
+ },
+ {
+  "input": "<meta itemprop=\"gtin13\" content=\"8438756571845\">",
+  "output": null
+ },
+ {
+  "input": "<meta itemprop=\"gtin13\" content=\"3150750985755\">",
+  "output": "3150750985755"
+ },
+ {
+  "input": "<meta itemprop=\"gtin13\" content=\"1042728173085\">",
+  "output": "1042728173085"
+ },
+ {
+  "input": "<html><body><h1>x</h1><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><meta itemprop=\"gtin13\" content=\"3158620074970\"></body></html>",
+  "output": null
+ },
+ {
+  "input": "<meta itemprop=\"gtin13\" content=\"3087343520362\">",
+  "output": "3087343520362"
+ },
+ {
+  "input": "<meta itemprop=\"gtin13\" content=\"3018510494483\">",
+  "output": "3018510494483"
+ },
+ {
+  "input": "<meta itemprop=\"gtin13\" content=\"6978416853746\">",
+  "output": "6978416853746"
+ },
+ {
+  "input": "<meta itemprop=\"gtin13\" content=\"6066932183234\">",
+  "output": null
+ },
+ {
+  "input": "<meta itemprop=\"gtin13\" content=\"5107747281056\">",
+  "output": null
+ },
+ {
+  "input": "<html><body><h1>x</h1><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><meta itemprop=\"gtin13\" content=\"3030479959476\"></body></html>",
+  "output": "3030479959476"
+ },
+ {
+  "input": "<meta itemprop=\"gtin13\" content=\"0190214233391\">",
+  "output": "0190214233391"
+ },
+ {
+  "input": "<html><body><h1>x</h1><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><meta itemprop=\"gtin13\" content=\"1015090942399\"></body></html>",
+  "output": "1015090942399"
+ },
+ {
+  "input": "<meta itemprop=\"gtin13\" content=\"0439664168567\">",
+  "output": null
+ },
+ {
+  "input": "<meta itemprop=\"gtin13\" content=\"0302827914844\">",
+  "output": "0302827914844"
+ },
+ {
+  "input": "<meta itemprop=\"gtin13\" content=\"6497160994593\">",
+  "output": "6497160994593"
+ },
+ {
+  "input": "<meta itemprop=\"gtin13\" content=\"5091044228856\">",
+  "output": null
+ },
+ {
+  "input": "<meta itemprop=\"gtin13\" content=\"7222988141102\">",
+  "output": null
+ },
+ {
+  "input": "<html><body><h1>x</h1><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><meta itemprop=\"gtin13\" content=\"4340218732765\"></body></html>",
+  "output": "4340218732765"
+ },
+ {
+  "input": "<meta itemprop=\"gtin13\" content=\"9371152534837\">",
+  "output": "9371152534837"
+ },
+ {
+  "input": "<meta itemprop=\"gtin13\" content=\"5427822521714\">",
+  "output": "5427822521714"
+ },
+ {
+  "input": "<html><body><h1>x</h1><p>filler</p><meta itemprop=\"gtin13\" content=\"4221427517353\"></body></html>",
+  "output": "4221427517353"
+ },
+ {
+  "input": "<meta itemprop=\"gtin13\" content=\"6011343143833\">",
+  "output": null
+ },
+ {
+  "input": "<html><body><h1>x</h1><p>filler</p><meta itemprop=\"gtin13\" content=\"1971661796470\"></body></html>",
+  "output": null
+ },
+ {
+  "input": "<meta itemprop=\"gtin13\" content=\"4799872514287\">",
+  "output": null
+ },
+ {
+  "input": "<html><body><h1>x</h1><meta itemprop=\"gtin13\" content=\"1968353073524\"></body></html>",
+  "output": "1968353073524"
+ },
+ {
+  "input": "<meta itemprop=\"gtin13\" content=\"1671534397191\">",
+  "output": null
+ },
+ {
+  "input": "<meta itemprop=\"gtin13\" content=\"7124521038021\">",
+  "output": "7124521038021"
+ },
+ {
+  "input": "<meta itemprop=\"gtin13\" content=\"1180375778694\">",
+  "output": "1180375778694"
+ },
+ {
+  "input": "<html><body><h1>x</h1><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><meta itemprop=\"gtin13\" content=\"9249695666714\"></body></html>",
+  "output": "9249695666714"
+ },
+ {
+  "input": "<html><body><h1>x</h1><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><meta itemprop=\"gtin13\" content=\"9825039893604\"></body></html>",
+  "output": "9825039893604"
+ },
+ {
+  "input": "<meta itemprop=\"gtin13\" content=\"9176645787611\">",
+  "output": "9176645787611"
+ },
+ {
+  "input": "<meta itemprop=\"gtin13\" content=\"0680930207115\">",
+  "output": "0680930207115"
+ },
+ {
+  "input": "<meta itemprop=\"gtin13\" content=\"3070141831544\">",
+  "output": null
+ },
+ {
+  "input": "<meta itemprop=\"gtin13\" content=\"3648288788623\">",
+  "output": null
+ },
+ {
+  "input": "<meta itemprop=\"gtin13\" content=\"8337171329079\">",
+  "output": null
+ },
+ {
+  "input": "<meta itemprop=\"gtin13\" content=\"5417824279663\">",
+  "output": null
+ },
+ {
+  "input": "<meta itemprop=\"gtin13\" content=\"4473163450937\">",
+  "output": null
+ },
+ {
+  "input": "<meta itemprop=\"gtin13\" content=\"7305574174335\">",
+  "output": "7305574174335"
+ },
+ {
+  "input": "<meta itemprop=\"gtin13\" content=\"6900397269452\">",
+  "output": "6900397269452"
+ },
+ {
+  "input": "<meta itemprop=\"gtin13\" content=\"2288917229592\">",
+  "output": null
+ },
+ {
+  "input": "<html><body><h1>x</h1><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><meta itemprop=\"gtin13\" content=\"6198350033275\"></body></html>",
+  "output": "6198350033275"
+ },
+ {
+  "input": "<meta itemprop=\"gtin13\" content=\"6059672364426\">",
+  "output": "6059672364426"
+ },
+ {
+  "input": "<html><body><h1>x</h1><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><meta itemprop=\"gtin13\" content=\"9356253042733\"></body></html>",
+  "output": "9356253042733"
+ },
+ {
+  "input": "<meta itemprop=\"gtin13\" content=\"6529809253737\">",
+  "output": "6529809253737"
+ },
+ {
+  "input": "<meta itemprop=\"gtin13\" content=\"2792745287521\">",
+  "output": null
+ },
+ {
+  "input": "<meta itemprop=\"gtin13\" content=\"5703609165853\">",
+  "output": "5703609165853"
+ },
+ {
+  "input": "<html><body><h1>x</h1><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><meta itemprop=\"gtin13\" content=\"4738987434643\"></body></html>",
+  "output": "4738987434643"
+ },
+ {
+  "input": "<html><body><h1>x</h1><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><meta itemprop=\"gtin13\" content=\"2672571024082\"></body></html>",
+  "output": "2672571024082"
+ },
+ {
+  "input": "<meta itemprop=\"gtin13\" content=\"3812728985456\">",
+  "output": "3812728985456"
+ },
+ {
+  "input": "<meta itemprop=\"gtin13\" content=\"8352513006409\">",
+  "output": "8352513006409"
+ },
+ {
+  "input": "<meta itemprop=\"gtin13\" content=\"9068354093018\">",
+  "output": "9068354093018"
+ },
+ {
+  "input": "<meta itemprop=\"gtin13\" content=\"8560358652709\">",
+  "output": "8560358652709"
+ },
+ {
+  "input": "<html><body><h1>x</h1><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><meta itemprop=\"gtin13\" content=\"8521304852130\"></body></html>",
+  "output": "8521304852130"
+ },
+ {
+  "input": "<meta itemprop=\"gtin13\" content=\"5084827537012\">",
+  "output": "5084827537012"
+ },
+ {
+  "input": "<meta itemprop=\"gtin13\" content=\"1611507268368\">",
+  "output": "1611507268368"
+ },
+ {
+  "input": "<html><body><h1>x</h1><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><meta itemprop=\"gtin13\" content=\"2809267239370\"></body></html>",
+  "output": "2809267239370"
+ },
+ {
+  "input": "<meta itemprop=\"gtin13\" content=\"1258747120394\">",
+  "output": null
+ },
+ {
+  "input": "<meta itemprop=\"gtin13\" content=\"8534902260152\">",
+  "output": null
+ },
+ {
+  "input": "<html><body><h1>x</h1><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><meta itemprop=\"gtin13\" content=\"0007343488067\"></body></html>",
+  "output": null
+ },
+ {
+  "input": "<html><body><h1>x</h1><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><meta itemprop=\"gtin13\" content=\"8417973005526\"></body></html>",
+  "output": null
+ },
+ {
+  "input": "<html><body><h1>x</h1><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><meta itemprop=\"gtin13\" content=\"4788469172325\"></body></html>",
+  "output": null
+ },
+ {
+  "input": "<html><body><h1>x</h1><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><meta itemprop=\"gtin13\" content=\"1894116997809\"></body></html>",
+  "output": "1894116997809"
+ },
+ {
+  "input": "<meta itemprop=\"gtin13\" content=\"7434898928071\">",
+  "output": null
+ },
+ {
+  "input": "<html><body><h1>x</h1><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><meta itemprop=\"gtin13\" content=\"0089972295493\"></body></html>",
+  "output": null
+ },
+ {
+  "input": "<meta itemprop=\"gtin13\" content=\"0972900234743\">",
+  "output": null
+ },
+ {
+  "input": "<meta itemprop=\"gtin13\" content=\"3080216732544\">",
+  "output": null
+ },
+ {
+  "input": "<html><body><h1>x</h1><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><meta itemprop=\"gtin13\" content=\"3459793872085\"></body></html>",
+  "output": "3459793872085"
+ },
+ {
+  "input": "<html><body><h1>x</h1><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><meta itemprop=\"gtin13\" content=\"2079387046978\"></body></html>",
+  "output": "2079387046978"
+ },
+ {
+  "input": "<meta itemprop=\"gtin13\" content=\"2858337340927\">",
+  "output": null
+ },
+ {
+  "input": "<meta itemprop=\"gtin13\" content=\"9937446519166\">",
+  "output": "9937446519166"
+ },
+ {
+  "input": "<meta itemprop=\"gtin13\" content=\"2044401466339\">",
+  "output": "2044401466339"
+ },
+ {
+  "input": "<meta itemprop=\"gtin13\" content=\"1794551418528\">",
+  "output": "1794551418528"
+ },
+ {
+  "input": "<html><body><h1>x</h1><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><meta itemprop=\"gtin13\" content=\"4474497120676\"></body></html>",
+  "output": null
+ },
+ {
+  "input": "<meta itemprop=\"gtin13\" content=\"1794024951323\">",
+  "output": "1794024951323"
+ },
+ {
+  "input": "<meta itemprop=\"gtin13\" content=\"2470193517520\">",
+  "output": "2470193517520"
+ },
+ {
+  "input": "<meta itemprop=\"gtin13\" content=\"0582885608135\">",
+  "output": null
+ },
+ {
+  "input": "<meta itemprop=\"gtin13\" content=\"7211977078456\">",
+  "output": "7211977078456"
+ },
+ {
+  "input": "<meta itemprop=\"gtin13\" content=\"0894149822765\">",
+  "output": null
+ },
+ {
+  "input": "<meta itemprop=\"gtin13\" content=\"1880108761541\">",
+  "output": "1880108761541"
+ },
+ {
+  "input": "<meta itemprop=\"gtin13\" content=\"5824286455621\">",
+  "output": "5824286455621"
+ },
+ {
+  "input": "<meta itemprop=\"gtin13\" content=\"1811863122384\">",
+  "output": "1811863122384"
+ },
+ {
+  "input": "<meta itemprop=\"gtin13\" content=\"3373132046908\">",
+  "output": null
+ },
+ {
+  "input": "<html><body><h1>x</h1><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><meta itemprop=\"gtin13\" content=\"4712125613879\"></body></html>",
+  "output": "4712125613879"
+ },
+ {
+  "input": "<meta itemprop=\"gtin13\" content=\"4453387436355\">",
+  "output": "4453387436355"
+ },
+ {
+  "input": "<meta itemprop=\"gtin13\" content=\"5504282279543\">",
+  "output": "5504282279543"
+ },
+ {
+  "input": "<meta itemprop=\"gtin13\" content=\"6727042023722\">",
+  "output": "6727042023722"
+ },
+ {
+  "input": "<html><body><h1>x</h1><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><meta itemprop=\"gtin13\" content=\"5254828514486\"></body></html>",
+  "output": null
+ }
+]

@@ -16,38 +16,26 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  # The CPU model does not need the runtime's GPU libraries.
-  ONNXRUNTIME_NODE_INSTALL: skip
+  CARGO_TERM_COLOR: always
+  # The checks fail on a warning, as the lint did before
+  RUSTFLAGS: -D warnings
 
 jobs:
   checks:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
-        with:
-          node-version: 22
-          cache: npm
-      - run: npm ci --no-audit --no-fund
-      - run: npm run lint
-      - run: npm run build
-      - run: npm test
-      - run: npm run unused
-
-  mutation:
-    if: github.event_name == 'workflow_dispatch' || github.event_name == 'schedule'
-    runs-on: ubuntu-latest
-    timeout-minutes: 90
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
-        with:
-          node-version: 22
-          cache: npm
-      - run: npm ci --no-audit --no-fund
-      - run: npm run test:mutation
+      # The image libraries' hand-written assembly is built with nasm (see the Dockerfile)
+      - run: sudo apt-get update && sudo apt-get install -y --no-install-recommends nasm
+      # rust-toolchain.toml names the compiler; rustup fetches it at the first cargo call
+      - run: rustup show active-toolchain || rustup toolchain install
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+      - run: cargo fmt --check
+      - run: cargo clippy --locked --all-targets -- -D warnings
+      - run: cargo test --locked
+      # What hostile input may cost is measured in time and memory, which is wrong beside
+      # other tests: those run apart, one at a time (see src/hostile_input_test.rs)
+      - run: cargo test --locked --lib hostile_input_test -- --ignored --test-threads=1

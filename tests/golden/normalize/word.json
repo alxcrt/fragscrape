@@ -1,0 +1,6248 @@
+[
+ {
+  "input": "de",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 0
+  }
+ },
+ {
+  "input": "du",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 0
+  }
+ },
+ {
+  "input": "des",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 0
+  }
+ },
+ {
+  "input": "la",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 0
+  }
+ },
+ {
+  "input": "le",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 0
+  }
+ },
+ {
+  "input": "les",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 0
+  }
+ },
+ {
+  "input": "l",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 0
+  }
+ },
+ {
+  "input": "d",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 0
+  }
+ },
+ {
+  "input": "the",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 0
+  }
+ },
+ {
+  "input": "by",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 0
+  }
+ },
+ {
+  "input": "and",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 0
+  }
+ },
+ {
+  "input": "of",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 0
+  }
+ },
+ {
+  "input": "a",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 0
+  }
+ },
+ {
+  "input": "an",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 0
+  }
+ },
+ {
+  "input": "pour",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 0
+  }
+ },
+ {
+  "input": "for",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 0
+  }
+ },
+ {
+  "input": "et",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 0
+  }
+ },
+ {
+  "input": "en",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 0
+  }
+ },
+ {
+  "input": "spray",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 0
+  }
+ },
+ {
+  "input": "vaporisateur",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 0
+  }
+ },
+ {
+  "input": "vaporizer",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 0
+  }
+ },
+ {
+  "input": "vapo",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 0
+  }
+ },
+ {
+  "input": "natural",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 0
+  }
+ },
+ {
+  "input": "naturel",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 0
+  }
+ },
+ {
+  "input": "ml",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 0
+  }
+ },
+ {
+  "input": "oz",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 0
+  }
+ },
+ {
+  "input": "fl",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 0
+  }
+ },
+ {
+  "input": "tester",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": "other",
+   "tokenWeight": 0
+  }
+ },
+ {
+  "input": "paris",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 0.3
+  }
+ },
+ {
+  "input": "london",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 0.3
+  }
+ },
+ {
+  "input": "new",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 0.3
+  }
+ },
+ {
+  "input": "york",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 0.3
+  }
+ },
+ {
+  "input": "perfume",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 0.3
+  }
+ },
+ {
+  "input": "perfumes",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 0.3
+  }
+ },
+ {
+  "input": "fragrance",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 0.3
+  }
+ },
+ {
+  "input": "fragrances",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 0.3
+  }
+ },
+ {
+  "input": "parfums",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 0.3
+  }
+ },
+ {
+  "input": "homme",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 0.3
+  }
+ },
+ {
+  "input": "femme",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 0.3
+  }
+ },
+ {
+  "input": "men",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 0.3
+  }
+ },
+ {
+  "input": "women",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 0.3
+  }
+ },
+ {
+  "input": "man",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 0.3
+  }
+ },
+ {
+  "input": "woman",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 0.3
+  }
+ },
+ {
+  "input": "him",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 0.3
+  }
+ },
+ {
+  "input": "her",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 0.3
+  }
+ },
+ {
+  "input": "1",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "2",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "3",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "4",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "5",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "6",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "7",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "8",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "9",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "10",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "s",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "name",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "carries",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "beside",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "eau",
+  "output": {
+   "isVariantWord": true,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 0.3
+  }
+ },
+ {
+  "input": "parfum",
+  "output": {
+   "isVariantWord": true,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 0.3
+  }
+ },
+ {
+  "input": "toilette",
+  "output": {
+   "isVariantWord": true,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 0.3
+  }
+ },
+ {
+  "input": "cologne",
+  "output": {
+   "isVariantWord": true,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 0.3
+  }
+ },
+ {
+  "input": "extrait",
+  "output": {
+   "isVariantWord": true,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 0.3
+  }
+ },
+ {
+  "input": "edp",
+  "output": {
+   "isVariantWord": true,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 0.3
+  }
+ },
+ {
+  "input": "edt",
+  "output": {
+   "isVariantWord": true,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 0.3
+  }
+ },
+ {
+  "input": "edc",
+  "output": {
+   "isVariantWord": true,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 0.3
+  }
+ },
+ {
+  "input": "elixir",
+  "output": {
+   "isVariantWord": true,
+   "isFlankerWord": true,
+   "otherProduct": "perhaps",
+   "tokenWeight": 0.3
+  }
+ },
+ {
+  "input": "absolu",
+  "output": {
+   "isVariantWord": true,
+   "isFlankerWord": true,
+   "otherProduct": "perhaps",
+   "tokenWeight": 0.3
+  }
+ },
+ {
+  "input": "concentree",
+  "output": {
+   "isVariantWord": true,
+   "isFlankerWord": true,
+   "otherProduct": "perhaps",
+   "tokenWeight": 0.3
+  }
+ },
+ {
+  "input": "concentre",
+  "output": {
+   "isVariantWord": true,
+   "isFlankerWord": true,
+   "otherProduct": "perhaps",
+   "tokenWeight": 0.3
+  }
+ },
+ {
+  "input": "intense",
+  "output": {
+   "isVariantWord": true,
+   "isFlankerWord": true,
+   "otherProduct": "perhaps",
+   "tokenWeight": 0.3
+  }
+ },
+ {
+  "input": "hair",
+  "output": {
+   "isVariantWord": true,
+   "isFlankerWord": true,
+   "otherProduct": "perhaps",
+   "tokenWeight": 0.3
+  }
+ },
+ {
+  "input": "mist",
+  "output": {
+   "isVariantWord": true,
+   "isFlankerWord": true,
+   "otherProduct": "perhaps",
+   "tokenWeight": 0.3
+  }
+ },
+ {
+  "input": "brume",
+  "output": {
+   "isVariantWord": true,
+   "isFlankerWord": true,
+   "otherProduct": "perhaps",
+   "tokenWeight": 0.3
+  }
+ },
+ {
+  "input": "cheveux",
+  "output": {
+   "isVariantWord": true,
+   "isFlankerWord": true,
+   "otherProduct": "perhaps",
+   "tokenWeight": 0.3
+  }
+ },
+ {
+  "input": "body",
+  "output": {
+   "isVariantWord": true,
+   "isFlankerWord": true,
+   "otherProduct": "perhaps",
+   "tokenWeight": 0.3
+  }
+ },
+ {
+  "input": "lotion",
+  "output": {
+   "isVariantWord": true,
+   "isFlankerWord": true,
+   "otherProduct": "other",
+   "tokenWeight": 0.3
+  }
+ },
+ {
+  "input": "oil",
+  "output": {
+   "isVariantWord": true,
+   "isFlankerWord": true,
+   "otherProduct": "perhaps",
+   "tokenWeight": 0.3
+  }
+ },
+ {
+  "input": "deodorant",
+  "output": {
+   "isVariantWord": true,
+   "isFlankerWord": true,
+   "otherProduct": "other",
+   "tokenWeight": 0.3
+  }
+ },
+ {
+  "input": "aftershave",
+  "output": {
+   "isVariantWord": true,
+   "isFlankerWord": true,
+   "otherProduct": "other",
+   "tokenWeight": 0.3
+  }
+ },
+ {
+  "input": "after",
+  "output": {
+   "isVariantWord": true,
+   "isFlankerWord": true,
+   "otherProduct": "perhaps",
+   "tokenWeight": 0.3
+  }
+ },
+ {
+  "input": "shave",
+  "output": {
+   "isVariantWord": true,
+   "isFlankerWord": true,
+   "otherProduct": "perhaps",
+   "tokenWeight": 0.3
+  }
+ },
+ {
+  "input": "limited",
+  "output": {
+   "isVariantWord": true,
+   "isFlankerWord": true,
+   "otherProduct": null,
+   "tokenWeight": 0.3
+  }
+ },
+ {
+  "input": "edition",
+  "output": {
+   "isVariantWord": true,
+   "isFlankerWord": true,
+   "otherProduct": null,
+   "tokenWeight": 0.3
+  }
+ },
+ {
+  "input": "collector",
+  "output": {
+   "isVariantWord": true,
+   "isFlankerWord": true,
+   "otherProduct": null,
+   "tokenWeight": 0.3
+  }
+ },
+ {
+  "input": "deo",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": "other",
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "shower",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": "other",
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "gel",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": "other",
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "balm",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": "other",
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "soap",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": "other",
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "cream",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": "other",
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "refill",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": "other",
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "recharge",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": "other",
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "recharges",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": "other",
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "nachfullung",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": "other",
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "nachfuellung",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": "other",
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "set",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": "other",
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "sets",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": "other",
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "gift",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": "other",
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "coffret",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": "other",
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "reiseset",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": "other",
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "geschenkset",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": "other",
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "no",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "other",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "perhaps",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "light",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "strong",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "ss",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "yes",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "partly",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "male",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "lhomme",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "chanel",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "sauvage",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "ck",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "not",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "creed",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "aventus",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "million",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "mon",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "bacc",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "av",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "avnetus",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "maison",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "francis",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "kurkdjian",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "baccarat",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "rouge",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "540",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "baccaratrouge",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "paco",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "amber",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "cedar",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "rose",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "musk",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "jasmine",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "citrus",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "vanilla",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "leather",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "tobacco",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "oud",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "asdkjh",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "qwerty",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "loren",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "al",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "ambra",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "roses",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "badee",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "honor",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "glory",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "anbar",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "jazeera",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "mortal",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "skin",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "black",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "forest",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "ysl",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "y",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "rayhaan",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "reef",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "zzyzx",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "valentino",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "jean",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "paul",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "gaultier",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "escentric",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "molecules",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "dubai",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "divine",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "cherry",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "33",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "bleu",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "dior",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "tom",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "ford",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "noir",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "exrteme",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "lorenzo",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "villoresi",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "zafira",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "armani",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "code",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "profumo",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "giorgio",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "cr",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "suavage",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "2021",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "concentra",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "something",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "else",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "reflection",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "45",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "philosykos",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "relance",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "dylan",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "turquoise",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "twin",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "note",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "vanextasy",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "vanexstasy",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "azzure",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "aoud",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "fiori",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "dambra",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "fiore",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "lui",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "liu",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "idiva",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "idivo",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "hersh",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "only",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "vanextazy",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "tahite",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "officine",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "creative",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "profumi",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "durga",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "ds",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "labo",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "lab",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "diptyque",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "scented",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "solid",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "debaser",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "pocket",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "fiction",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "kouros",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "ambrette",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "seed",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "absolute",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "mallow",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "helvetolide",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "sambac",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "bergamot",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "pear",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "moss",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "citruses",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "vetiver",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "musky",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "woody",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "fruity",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "powdery",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "synthetic",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "fresh",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "spicy",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "sweet",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "nathalie",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "lorson",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "jane",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "doe",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "i",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "ristretto",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "sel",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "vanille",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "inconnue",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "emporio",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "prive",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "club",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "nuit",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "chergui",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "serge",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "lutens",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "orchid",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "tonka",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "25",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "own",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "photo",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "yet",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "ippi",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "patchouli",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "fix",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "me",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "e",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "istanbul",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "dz",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "fi",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "ffi",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "k",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "o",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "no5",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "tel",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "tm",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "xn",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "x",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "5n",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "n",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "eno",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "xno",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "leau",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "19",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "poudre",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "22",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "numero",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "5no",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "n05",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "n5",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "jadore",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "dhermes",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "penhaligons",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "dolce",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "gabbana",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "g",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "b",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "c",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "viktor",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "rolf",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "100",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "m",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "100mlx",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "x100ml",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "100ml",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "2x50ml",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "edp100ml",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "100ml100ml",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "gold",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "cl",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "9pm",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "pm",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "24",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "faubourg",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "212",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "vip",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "000",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "4711",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "27",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "87",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "01",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "007",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "1881",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "1957",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "31",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "rue",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "cambon",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "iv",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "viii",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "2024",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "gaultier2",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "2005",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "x2",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "123",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "5ml5ml",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "p",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "fraiche",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "collectors",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "stick",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "2011",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "valentina",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "1899",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "2100",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "201",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "20111",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "1999",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "2015",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "2000",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "2001",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "eleven",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "ones",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "tone",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "constructo",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "constructors",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "prototype",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "tostring",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "valueof",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "hasownproperty",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "proto",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "length",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "null",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "undefined",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "u",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "t",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "hermes",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "lancome",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "chloe",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "estee",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "lauder",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "frederic",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "malle",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "comme",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "garcons",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "orpheon",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "egoiste",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "tresor",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "si",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "khan",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "koublai",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "stra",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "strasse",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "muller",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "zoe",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "senor",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "angstrom",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "abc",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "cc",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "100l",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "lj",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "kelvin",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "ab",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "1111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "areed",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "avntus",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "creedaventus",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "nasomatto",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "ave",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "ventus",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "aevntus",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "jazz",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "450",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "rrouge",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "maisonfrancis",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "mfk",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "kilian",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "tweed",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "bacca",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "bxccarat",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "rougge",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "gucci",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "kurkdjia",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "bac",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "alkemia",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "baccante",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "bcacante",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "baccatne",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "alkemiabaccante",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "molecule",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "baccan",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "yves",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "saint",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "laurent",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "yyves",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "ion",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "yvessaint",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "carrement",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "belle",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "guerlain",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "guerlin",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "guerlaiin",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "guerlainmon",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "risingwave",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "gu",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "rabanne",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "millon",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "rabanne1",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "r",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "solstice",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "scents",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "naxos",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "rabann",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "mil",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "ammbra",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "loen",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "alambra",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "aa",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "world",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "now",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "lor",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "lo",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "ahmed",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "maghribi",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "roes",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "ahmedal",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "aam",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "armaf",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "emeer",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "are",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "re",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "uod",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "rosesare",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "rar",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "juliette",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "has",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "gun",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "olympea",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "ros",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "lattafa",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "oonor",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "hoor",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "lattafahonor",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "byredo",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "ambre",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "hon",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "ud",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "ofr",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "lattafaoud",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "clive",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "christian",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "mountain",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "f",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "muhib",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "anbaar",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "onbar",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "muhibanbar",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "am",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "margiela",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "sur",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "muh",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "anba",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "malachite",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "malachiae",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "malachote",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "jazeeramalachite",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "aj",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "montblanc",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "ma",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "montale",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "moneale",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "sikn",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "montaleskin",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "azzaro",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "est",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "sk",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "blcak",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "foest",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "marly",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "blac",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "yx",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "ajmal",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "intensely",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "pa",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "riyhaan",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "olixir",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "rayhaanrayhaan",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "hamidi",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "ra",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "ray",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "aquatica",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "reyhaan",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "aquatia",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "rayhaanaquatica",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "amouage",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "garden",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "aqu",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "sidra",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "aal",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "idra",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "jazeerasidra",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "1932",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "jaz",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "valnetino",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "vallentina",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "valentinovalentina",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "v",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "aqua",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "vale",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "va",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "pual",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "galtier2",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "jeanpaul",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "jpg",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "mancera",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "honour",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "gaultie",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "gaul",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "esientric",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "mmolecule",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "escentricmolecules",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "em",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "galop",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "molec",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "duai",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "muusk",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "white",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "mus",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "sense",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "dubi",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "muak",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "sensedubai",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "sd",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "sens",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "dde",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "aivine",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "divinedivine",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "qaed",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "divin",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "hamiid",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "ccherry",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "hamidioud",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "hop",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "rasasi",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "hacivat",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "divi",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "parfmu",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "reeef",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "reefreef",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "oe",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "chanelbleu",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "salvatore",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "ferragamo",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "citron",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "chane",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "ble",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "toiette",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "saevage",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "diorsauvage",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "rush",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "dio",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "sauva",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "au",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "eua",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "dioreau",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "goldfield",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "banks",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "ea",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "dir",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "intese",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "diordior",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "terre",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "inten",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "di",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "sauvaage",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "prfum",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "sauv",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "savuage",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "ssauvage",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "daarej",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "sauvag",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "sau",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "extreme",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "exxtreme",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "xoir",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "tomford",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "tf",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "forrd",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "nior",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "caleche",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "fo",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "teint",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "neige",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "vlloresi",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "neiige",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "lorenzovilloresi",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "lv",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "sunshine",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "tein",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "yerbamate",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "yerbaoate",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "yerbamatte",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "memo",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "fucking",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "yerb",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "ref",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "41",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "ree",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "21",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "rexf",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "12",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "kenzo",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "colonia",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "29",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "ieef",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "119",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "essential",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "hugo",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "boss",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "merveilles",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "11",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "french",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "avenue",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "afnan",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "rare",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "perfums",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "rxre",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "afnanperfumes",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "ap",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "twilly",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "coral",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "blue",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "lagoon",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "water",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "boue",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "bblue",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "coralblue",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "xxv",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "atoll",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "night",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "mit",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": " ",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "Parfum",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "PARFUM",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "hair mist",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "eau de parfum",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": " parfum",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "parfum ",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "élixir",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "Élixir",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ },
+ {
+  "input": "0",
+  "output": {
+   "isVariantWord": false,
+   "isFlankerWord": false,
+   "otherProduct": null,
+   "tokenWeight": 1
+  }
+ }
+]

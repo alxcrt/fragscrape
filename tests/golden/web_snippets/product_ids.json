@@ -1,0 +1,5247 @@
+[
+ {
+  "input": "https://parfumsetmoi.fr/105230/%5E03348901419628/9999999999994",
+  "output": [
+   "105230",
+   "5e03348901419628"
+  ]
+ },
+ {
+  "input": "https://parfumsetmoi.fr/00012345678905/%5Eédition2024/products?id=édition2024",
+  "output": [
+   "a9dition2024"
+  ]
+ },
+ {
+  "input": "https://shop-a.com/%5E20241/3348901419629.html/",
+  "output": [
+   "5e20241",
+   "3348901419629"
+  ]
+ },
+ {
+  "input": "https://parfum-zentrum.de/dior-sauvage-edp.3348901419629/sku-123456.html?id=nvprod7220018v",
+  "output": [
+   "3348901419629",
+   "123456"
+  ]
+ },
+ {
+  "input": "https://parfum-zentrum.de/7900/a%2fsauvage/x^nvprod7220018v/20241.html",
+  "output": [
+   "2fsauvage",
+   "nvprod7220018v",
+   "20241"
+  ]
+ },
+ {
+  "input": "https://third.com/1234567890128.html/dior-sauvage-edp_nvprod7220018v?x=12345abc",
+  "output": [
+   "nvprod7220018v"
+  ]
+ },
+ {
+  "input": "https://WWW.Shop12345.COM//",
+  "output": []
+ },
+ {
+  "input": "https://parfum-zentrum.de/000000000000.html/%5E1234cl/",
+  "output": [
+   "5e1234cl"
+  ]
+ },
+ {
+  "input": "https://WWW.Shop12345.COM/467809/sauvage.12345oz/x^édition2024/%5E00012345678905",
+  "output": [
+   "467809",
+   "a9dition2024",
+   "5e00012345678905"
+  ]
+ },
+ {
+  "input": "https://WWW.Shop12345.COM/dior-sauvage-edp-p1/123456789012/%5E1234",
+  "output": [
+   "5e1234"
+  ]
+ },
+ {
+  "input": "https://shop-b.co.uk/x^0000000000000/10000ml.html?x=12345abc",
+  "output": []
+ },
+ {
+  "input": "https://shop-b.co.uk/0566674976791/x^100ml?x=12345abc",
+  "output": [
+   "0566674976791"
+  ]
+ },
+ {
+  "input": "https://parfum-zentrum.de/0000000000000/123456789012?id=1234567890128",
+  "output": []
+ },
+ {
+  "input": "https://shop-b.co.uk/#1234cl",
+  "output": []
+ },
+ {
+  "input": "https://shop-b.co.uk/09156834744",
+  "output": [
+   "09156834744"
+  ]
+ },
+ {
+  "input": "https://abc12.example/",
+  "output": []
+ },
+ {
+  "input": "https://shop-a.com/?x=12345abc",
+  "output": []
+ },
+ {
+  "input": "https://parfum-zentrum.de/x^12345/a%2f1234/%5Ez903408/a%2f1234?x=12345abc",
+  "output": [
+   "12345",
+   "2f1234",
+   "5ez903408",
+   "2f1234"
+  ]
+ },
+ {
+  "input": "https://abc12.example/p1.html/sauvage+3348901419628/a%2f03348901419628/",
+  "output": [
+   "2f03348901419628"
+  ]
+ },
+ {
+  "input": "https://parfum-zentrum.de//",
+  "output": []
+ },
+ {
+  "input": "https://parfum-zentrum.de/dior-sauvage-edp+123456789012/a%2fnvprod7220018v",
+  "output": [
+   "2fnvprod7220018v"
+  ]
+ },
+ {
+  "input": "https://third.com/123456789012/20241/dior-sauvage-edp~1234/",
+  "output": [
+   "20241"
+  ]
+ },
+ {
+  "input": "https://abc12.example/a%2f3348901419628/édition2024.html?id=3348901419628",
+  "output": [
+   "2f3348901419628",
+   "a9dition2024"
+  ]
+ },
+ {
+  "input": "https://parfumsetmoi.fr/00505183324584/%5E105230/x^123456789012",
+  "output": [
+   "00505183324584",
+   "5e105230"
+  ]
+ },
+ {
+  "input": "https://third.com/x^p1",
+  "output": []
+ },
+ {
+  "input": "https://abc12.example/%5E12345oz/eau-de-parfum/édition2024/",
+  "output": [
+   "5e12345oz",
+   "a9dition2024"
+  ]
+ },
+ {
+  "input": "https://abc12.example/",
+  "output": []
+ },
+ {
+  "input": "https://parfumsetmoi.fr/036000291452?x=12345abc",
+  "output": []
+ },
+ {
+  "input": "https://third.com/p/a%2fédition2024",
+  "output": [
+   "a9dition2024"
+  ]
+ },
+ {
+  "input": "https://third.com/8446179231970/x^96385074?id=20241",
+  "output": [
+   "8446179231970"
+  ]
+ },
+ {
+  "input": "https://WWW.Shop12345.COM/#sauvage100",
+  "output": []
+ },
+ {
+  "input": "https://shop-a.com/sauvage/sauvage_sauvage100/x^nvprod7220018v/p1",
+  "output": [
+   "sauvage100",
+   "nvprod7220018v"
+  ]
+ },
+ {
+  "input": "https://parfumsetmoi.fr/1234cl/x^3348901419628/de/12345?x=12345abc",
+  "output": [
+   "12345"
+  ]
+ },
+ {
+  "input": "https://shop-b.co.uk/dior-sauvage-edp_a1b2c/dior-sauvage-edp_9999999999994/x^20241/0000000000000?x=12345abc",
+  "output": [
+   "a1b2c",
+   "20241"
+  ]
+ },
+ {
+  "input": "https://WWW.Shop12345.COM/?x=12345abc",
+  "output": []
+ },
+ {
+  "input": "https://parfum-zentrum.de/dior/3348901419629",
+  "output": [
+   "3348901419629"
+  ]
+ },
+ {
+  "input": "https://third.com/#p1",
+  "output": []
+ },
+ {
+  "input": "https://third.com/x^3348901419628/sku-123456/x^3348901419629",
+  "output": [
+   "123456",
+   "3348901419629"
+  ]
+ },
+ {
+  "input": "https://shop-b.co.uk/12345670/a%2fsauvage100/dior-sauvage-edp-ÉDITION2024/12345670.html?id=100ml",
+  "output": [
+   "2fsauvage100",
+   "89dition2024"
+  ]
+ },
+ {
+  "input": "https://third.com/%5E12345/00012345678905/de/a%2f96385074?x=12345abc",
+  "output": [
+   "5e12345",
+   "2f96385074"
+  ]
+ },
+ {
+  "input": "https://abc12.example/a%2f%C3%A92024x/%5E0000000000000/x^0000000000000/sauvage~12345#nvprod7220018v",
+  "output": [
+   "a92024x",
+   "5e0000000000000",
+   "12345"
+  ]
+ },
+ {
+  "input": "https://WWW.Shop12345.COM/x^3348901419628/4660386/%C3%A92024x/1234cl?id=édition2024",
+  "output": [
+   "4660386",
+   "a92024x"
+  ]
+ },
+ {
+  "input": "https://parfum-zentrum.de/x^036000291452/",
+  "output": []
+ },
+ {
+  "input": "https://parfum-zentrum.de/%5Ea1b2c",
+  "output": [
+   "5ea1b2c"
+  ]
+ },
+ {
+  "input": "https://shop-a.com/eau-de-parfum",
+  "output": []
+ },
+ {
+  "input": "https://abc12.example/?x=12345abc",
+  "output": []
+ },
+ {
+  "input": "https://abc12.example/%5ELP0461/SKU_98765",
+  "output": [
+   "5elp0461",
+   "98765"
+  ]
+ },
+ {
+  "input": "https://parfumsetmoi.fr/x^12345oz",
+  "output": []
+ },
+ {
+  "input": "https://third.com/eau-de-parfum?x=12345abc",
+  "output": []
+ },
+ {
+  "input": "https://parfumsetmoi.fr/x^SKU_98765/96385074.html/x^1234#édition2024",
+  "output": [
+   "98765"
+  ]
+ },
+ {
+  "input": "https://shop-a.com/3348901419628.html/a%2fnvprod7220018v",
+  "output": [
+   "2fnvprod7220018v"
+  ]
+ },
+ {
+  "input": "https://third.com/%5E10000ml/x^nvprod7220018v#a1b2c",
+  "output": [
+   "5e10000ml",
+   "nvprod7220018v"
+  ]
+ },
+ {
+  "input": "https://parfumsetmoi.fr/",
+  "output": []
+ },
+ {
+  "input": "https://third.com/%5E0100ml/",
+  "output": [
+   "5e0100ml"
+  ]
+ },
+ {
+  "input": "https://shop-b.co.uk/8100413882?x=12345abc",
+  "output": [
+   "8100413882"
+  ]
+ },
+ {
+  "input": "https://WWW.Shop12345.COM/%5Ea1b2c/%5E1234cl/édition2024.html?id=20241",
+  "output": [
+   "5ea1b2c",
+   "5e1234cl",
+   "a9dition2024"
+  ]
+ },
+ {
+  "input": "https://shop-b.co.uk/586626595/x^036000291452/",
+  "output": [
+   "586626595"
+  ]
+ },
+ {
+  "input": "https://shop-b.co.uk/836634971?x=12345abc",
+  "output": [
+   "836634971"
+  ]
+ },
+ {
+  "input": "https://third.com/a%2fp1",
+  "output": []
+ },
+ {
+  "input": "https://parfumsetmoi.fr/x^123456789012/9999999999994.html#%C3%A92024x",
+  "output": []
+ },
+ {
+  "input": "https://shop-a.com/p/abcde.html/12345.html/00012345678905",
+  "output": [
+   "12345"
+  ]
+ },
+ {
+  "input": "https://third.com/",
+  "output": []
+ },
+ {
+  "input": "https://parfum-zentrum.de/%5Ea1b2c/LP0461.html/x^p1/16219596?id=9999999999994",
+  "output": [
+   "5ea1b2c",
+   "lp0461",
+   "16219596"
+  ]
+ },
+ {
+  "input": "https://WWW.Shop12345.COM/",
+  "output": []
+ },
+ {
+  "input": "https://shop-b.co.uk/p20110782.html/sauvage-SKU_98765#2024",
+  "output": [
+   "p20110782",
+   "98765"
+  ]
+ },
+ {
+  "input": "https://third.com/de/",
+  "output": []
+ },
+ {
+  "input": "https://parfum-zentrum.de/x^03348901419628",
+  "output": []
+ },
+ {
+  "input": "https://shop-a.com/sauvage100?x=12345abc",
+  "output": [
+   "sauvage100"
+  ]
+ },
+ {
+  "input": "https://parfumsetmoi.fr/78970332679800",
+  "output": [
+   "78970332679800"
+  ]
+ },
+ {
+  "input": "https://abc12.example/a%2f0100ml/x^12345678/10244485/a%2f20241",
+  "output": [
+   "2f0100ml",
+   "12345678",
+   "10244485",
+   "2f20241"
+  ]
+ },
+ {
+  "input": "https://third.com/?x=12345abc",
+  "output": []
+ },
+ {
+  "input": "https://WWW.Shop12345.COM/dior-sauvage-edp.sauvage100/z903408.html/2024.html/105230/",
+  "output": [
+   "sauvage100",
+   "z903408",
+   "105230"
+  ]
+ },
+ {
+  "input": "https://abc12.example/00012345678905.html/036000291452/%5Ep20110782/sauvage#1234567890128",
+  "output": [
+   "5ep20110782"
+  ]
+ },
+ {
+  "input": "https://abc12.example/dior/a%2f000000000000/édition2024/95397884327608?id=1234",
+  "output": [
+   "2f000000000000",
+   "a9dition2024",
+   "95397884327608"
+  ]
+ },
+ {
+  "input": "https://shop-b.co.uk/5267221994703/036000291452.html",
+  "output": [
+   "5267221994703"
+  ]
+ },
+ {
+  "input": "https://shop-b.co.uk/86961/03348901419628.html/sauvage-20241/a%2f12345",
+  "output": [
+   "86961",
+   "20241",
+   "2f12345"
+  ]
+ },
+ {
+  "input": "https://shop-b.co.uk/LP0461/%5E2024/nvprod7220018v",
+  "output": [
+   "lp0461",
+   "5e2024",
+   "nvprod7220018v"
+  ]
+ },
+ {
+  "input": "https://parfum-zentrum.de/2024/%5Esauvage100?id=édition2024",
+  "output": [
+   "5esauvage100"
+  ]
+ },
+ {
+  "input": "https://parfumsetmoi.fr/?x=12345abc",
+  "output": []
+ },
+ {
+  "input": "https://abc12.example/100ml/3348901419629/sauvage+20241?id=1234",
+  "output": [
+   "3348901419629",
+   "20241"
+  ]
+ },
+ {
+  "input": "https://shop-a.com/",
+  "output": []
+ },
+ {
+  "input": "https://third.com/dior-sauvage-edp-100ml/dior-sauvage-edp_96385074/a%2f96385074?x=12345abc",
+  "output": [
+   "2f96385074"
+  ]
+ },
+ {
+  "input": "https://parfum-zentrum.de/x^9999999999994#sauvage",
+  "output": []
+ },
+ {
+  "input": "https://shop-a.com/dior-sauvage-edp.3348901419629/2024.html",
+  "output": [
+   "3348901419629"
+  ]
+ },
+ {
+  "input": "https://parfumsetmoi.fr/a1b2c",
+  "output": [
+   "a1b2c"
+  ]
+ },
+ {
+  "input": "https://shop-b.co.uk/products/sku-123456.html/ÉDITION2024/",
+  "output": [
+   "123456",
+   "89dition2024"
+  ]
+ },
+ {
+  "input": "https://shop-a.com/2024/1234567890128.html/a%2fnvprod7220018v/ÉDITION2024.html#p1",
+  "output": [
+   "2fnvprod7220018v",
+   "89dition2024"
+  ]
+ },
+ {
+  "input": "https://third.com/nvprod7220018v/9999999999994.html/0100ml/LP0461.html#03348901419628",
+  "output": [
+   "nvprod7220018v",
+   "lp0461"
+  ]
+ },
+ {
+  "input": "https://abc12.example/dior-sauvage-edp~9999999999994",
+  "output": []
+ },
+ {
+  "input": "https://WWW.Shop12345.COM/?x=12345abc",
+  "output": []
+ },
+ {
+  "input": "https://shop-a.com/a%2f12345678/x^000000000000/%5Envprod7220018v/9387636",
+  "output": [
+   "2f12345678",
+   "5envprod7220018v",
+   "9387636"
+  ]
+ },
+ {
+  "input": "https://shop-b.co.uk/000000000000/22262/dior",
+  "output": [
+   "22262"
+  ]
+ },
+ {
+  "input": "https://third.com/de/%5E100ml/x^1234cl/%5Eabcde/",
+  "output": [
+   "5e100ml",
+   "5eabcde"
+  ]
+ },
+ {
+  "input": "https://shop-a.com/sku-123456.html/2024/a%2f036000291452",
+  "output": [
+   "123456",
+   "2f036000291452"
+  ]
+ },
+ {
+  "input": "https://WWW.Shop12345.COM/a%2fÉDITION2024/0000000000000",
+  "output": [
+   "89dition2024"
+  ]
+ },
+ {
+  "input": "https://parfum-zentrum.de/%5E20241/1234cl/",
+  "output": [
+   "5e20241"
+  ]
+ },
+ {
+  "input": "https://WWW.Shop12345.COM/a1b2c.html/x^1234?x=12345abc",
+  "output": [
+   "a1b2c"
+  ]
+ },
+ {
+  "input": "https://parfumsetmoi.fr/a%2f3348901419628/de?id=96385074",
+  "output": [
+   "2f3348901419628"
+  ]
+ },
+ {
+  "input": "https://shop-b.co.uk/a%2fsauvage/%5EÉDITION2024",
+  "output": [
+   "2fsauvage",
+   "89dition2024"
+  ]
+ },
+ {
+  "input": "https://WWW.Shop12345.COM/?x=12345abc",
+  "output": []
+ },
+ {
+  "input": "https://shop-a.com/abcde/dior-sauvage-edp~12345670",
+  "output": []
+ },
+ {
+  "input": "https://WWW.Shop12345.COM/",
+  "output": []
+ },
+ {
+  "input": "https://shop-b.co.uk//",
+  "output": []
+ },
+ {
+  "input": "https://WWW.Shop12345.COM/sku-123456/1234cl/20241/608678554872?id=105230",
+  "output": [
+   "123456",
+   "20241"
+  ]
+ },
+ {
+  "input": "https://abc12.example/%5E1234567890128/2024/%5E3348901419629/",
+  "output": [
+   "5e1234567890128",
+   "5e3348901419629"
+  ]
+ },
+ {
+  "input": "https://parfumsetmoi.fr/",
+  "output": []
+ },
+ {
+  "input": "https://parfumsetmoi.fr/a1b2c.html/p20110782?id=1234",
+  "output": [
+   "a1b2c",
+   "p20110782"
+  ]
+ },
+ {
+  "input": "https://third.com/",
+  "output": []
+ },
+ {
+  "input": "https://parfumsetmoi.fr/p/8141421563/eau-de-parfum",
+  "output": [
+   "8141421563"
+  ]
+ },
+ {
+  "input": "https://shop-b.co.uk/12345678/dior-sauvage-edp+12345678/%5E12345oz",
+  "output": [
+   "12345678",
+   "12345678",
+   "5e12345oz"
+  ]
+ },
+ {
+  "input": "https://WWW.Shop12345.COM/sauvage100.html/x^sku-123456/x^1234567890128/60616061141741#0100ml",
+  "output": [
+   "sauvage100",
+   "123456",
+   "60616061141741"
+  ]
+ },
+ {
+  "input": "https://parfumsetmoi.fr/x^000000000000/dior-sauvage-edp~sku-123456/105230/105230?id=03348901419628",
+  "output": [
+   "123456",
+   "105230",
+   "105230"
+  ]
+ },
+ {
+  "input": "https://shop-a.com/a%2f2024/%5ESKU_98765?x=12345abc",
+  "output": [
+   "2f2024",
+   "5esku",
+   "98765"
+  ]
+ },
+ {
+  "input": "https://shop-a.com/x^3348901419628/12345/a%2f3348901419629/12345oz?x=12345abc",
+  "output": [
+   "12345",
+   "2f3348901419629"
+  ]
+ },
+ {
+  "input": "https://parfumsetmoi.fr/%C3%A92024x/",
+  "output": [
+   "a92024x"
+  ]
+ },
+ {
+  "input": "https://abc12.example/abcde/dior",
+  "output": []
+ },
+ {
+  "input": "https://parfumsetmoi.fr/dior-sauvage-edp_1234?x=12345abc",
+  "output": []
+ },
+ {
+  "input": "https://shop-a.com/sauvage_sauvage/p20110782/25562/00619635",
+  "output": [
+   "p20110782",
+   "25562",
+   "00619635"
+  ]
+ },
+ {
+  "input": "https://third.com/#nvprod7220018v",
+  "output": []
+ },
+ {
+  "input": "https://parfumsetmoi.fr/x^000000000000/sauvage.12345/03348901419628.html?id=00012345678905",
+  "output": [
+   "12345"
+  ]
+ },
+ {
+  "input": "https://parfum-zentrum.de/",
+  "output": []
+ },
+ {
+  "input": "https://parfumsetmoi.fr/ÉDITION2024/99460649/3348901419629?x=12345abc",
+  "output": [
+   "89dition2024",
+   "99460649",
+   "3348901419629"
+  ]
+ },
+ {
+  "input": "https://parfum-zentrum.de/2329",
+  "output": []
+ },
+ {
+  "input": "https://parfum-zentrum.de/7315847061661/%5E1234567890128/nvprod7220018v.html",
+  "output": [
+   "7315847061661",
+   "5e1234567890128",
+   "nvprod7220018v"
+  ]
+ },
+ {
+  "input": "https://WWW.Shop12345.COM/dior-sauvage-edp_96385074/%5E96385074",
+  "output": [
+   "5e96385074"
+  ]
+ },
+ {
+  "input": "https://WWW.Shop12345.COM/#96385074",
+  "output": []
+ },
+ {
+  "input": "https://shop-b.co.uk//",
+  "output": []
+ },
+ {
+  "input": "https://shop-a.com/96385074?x=12345abc",
+  "output": []
+ },
+ {
+  "input": "https://WWW.Shop12345.COM/036000291452/eau-de-parfum/",
+  "output": []
+ },
+ {
+  "input": "https://WWW.Shop12345.COM/03348901419628.html/sauvage/1234cl",
+  "output": []
+ },
+ {
+  "input": "https://parfumsetmoi.fr/x^3348901419628?id=3348901419628",
+  "output": []
+ },
+ {
+  "input": "https://parfumsetmoi.fr/",
+  "output": []
+ },
+ {
+  "input": "https://shop-a.com/x^0100ml/a%2f1234567890128/",
+  "output": [
+   "2f1234567890128"
+  ]
+ },
+ {
+  "input": "https://shop-b.co.uk/?id=ÉDITION2024",
+  "output": []
+ },
+ {
+  "input": "https://shop-b.co.uk/?x=12345abc",
+  "output": []
+ },
+ {
+  "input": "https://shop-a.com/sauvage+12345",
+  "output": [
+   "12345"
+  ]
+ },
+ {
+  "input": "https://shop-b.co.uk/81554937029199/03348901419628/dior/a1b2c.html?x=12345abc",
+  "output": [
+   "81554937029199",
+   "a1b2c"
+  ]
+ },
+ {
+  "input": "https://third.com/",
+  "output": []
+ },
+ {
+  "input": "https://third.com/a%2fsku-123456",
+  "output": [
+   "2fsku",
+   "123456"
+  ]
+ },
+ {
+  "input": "https://third.com/de",
+  "output": []
+ },
+ {
+  "input": "https://third.com/%C3%A92024x/%C3%A92024x/94192",
+  "output": [
+   "a92024x",
+   "a92024x",
+   "94192"
+  ]
+ },
+ {
+  "input": "https://parfumsetmoi.fr/20241/x^100ml/0000000000000.html/p",
+  "output": [
+   "20241"
+  ]
+ },
+ {
+  "input": "https://abc12.example/?id=p1",
+  "output": []
+ },
+ {
+  "input": "https://shop-b.co.uk/sauvage/sauvage",
+  "output": []
+ },
+ {
+  "input": "https://abc12.example/#ÉDITION2024",
+  "output": []
+ },
+ {
+  "input": "https://parfumsetmoi.fr/%5E2024/68641055473",
+  "output": [
+   "5e2024",
+   "68641055473"
+  ]
+ },
+ {
+  "input": "https://shop-a.com/12345oz.html/%5E12345678/036000291452?x=12345abc",
+  "output": [
+   "5e12345678"
+  ]
+ },
+ {
+  "input": "https://shop-b.co.uk/1234cl.html",
+  "output": []
+ },
+ {
+  "input": "https://parfum-zentrum.de/124956/dior/x^2024/%5E1234cl?x=12345abc",
+  "output": [
+   "124956",
+   "5e1234cl"
+  ]
+ },
+ {
+  "input": "https://abc12.example/?x=12345abc",
+  "output": []
+ },
+ {
+  "input": "https://third.com/%5Eédition2024/10000ml.html",
+  "output": [
+   "a9dition2024"
+  ]
+ },
+ {
+  "input": "https://shop-b.co.uk/p/x^2024/%5E03348901419628",
+  "output": [
+   "5e03348901419628"
+  ]
+ },
+ {
+  "input": "https://shop-b.co.uk/",
+  "output": []
+ },
+ {
+  "input": "https://shop-a.com/sku-123456/3348901419629.html/a%2f10000ml/",
+  "output": [
+   "123456",
+   "3348901419629",
+   "2f10000ml"
+  ]
+ },
+ {
+  "input": "https://shop-a.com/dior-sauvage-edp+0000000000000",
+  "output": []
+ },
+ {
+  "input": "https://WWW.Shop12345.COM/%5E036000291452/x^LP0461/x^12345670/x^1234567890128/",
+  "output": [
+   "5e036000291452",
+   "lp0461"
+  ]
+ },
+ {
+  "input": "https://third.com/a%2f%C3%A92024x/2027/%5E0100ml?id=3348901419629",
+  "output": [
+   "a92024x",
+   "5e0100ml"
+  ]
+ },
+ {
+  "input": "https://parfumsetmoi.fr/x^ÉDITION2024/",
+  "output": [
+   "89dition2024"
+  ]
+ },
+ {
+  "input": "https://shop-a.com//",
+  "output": []
+ },
+ {
+  "input": "https://shop-b.co.uk/?x=12345abc",
+  "output": []
+ },
+ {
+  "input": "https://abc12.example/1234/sauvage100/a%2f96385074",
+  "output": [
+   "sauvage100",
+   "2f96385074"
+  ]
+ },
+ {
+  "input": "https://abc12.example/a%2fLP0461/x^p1/%C3%A92024x/",
+  "output": [
+   "2flp0461",
+   "a92024x"
+  ]
+ },
+ {
+  "input": "https://shop-a.com/%5E20241/x^0000000000000/a%2fÉDITION2024/p20110782.html/",
+  "output": [
+   "5e20241",
+   "89dition2024",
+   "p20110782"
+  ]
+ },
+ {
+  "input": "https://third.com/3348901419629/%5Esauvage/123456789012",
+  "output": [
+   "3348901419629",
+   "5esauvage"
+  ]
+ },
+ {
+  "input": "https://shop-b.co.uk/?id=1234cl",
+  "output": []
+ },
+ {
+  "input": "https://parfumsetmoi.fr/57257/20241.html/12345678",
+  "output": [
+   "57257",
+   "20241",
+   "12345678"
+  ]
+ },
+ {
+  "input": "https://abc12.example/",
+  "output": []
+ },
+ {
+  "input": "https://shop-b.co.uk/x^p20110782/00473884154/1266620?x=12345abc",
+  "output": [
+   "p20110782",
+   "00473884154",
+   "1266620"
+  ]
+ },
+ {
+  "input": "https://parfum-zentrum.de/?x=12345abc",
+  "output": []
+ },
+ {
+  "input": "https://abc12.example/%5E123456789012",
+  "output": [
+   "5e123456789012"
+  ]
+ },
+ {
+  "input": "https://shop-b.co.uk//",
+  "output": []
+ },
+ {
+  "input": "https://shop-b.co.uk/?x=12345abc",
+  "output": []
+ },
+ {
+  "input": "https://third.com/z903408/1234567890128/a%2f10000ml/%5E036000291452",
+  "output": [
+   "z903408",
+   "2f10000ml",
+   "5e036000291452"
+  ]
+ },
+ {
+  "input": "https://abc12.example/000000000000.html/p1/sauvage?id=03348901419628",
+  "output": []
+ },
+ {
+  "input": "https://WWW.Shop12345.COM/06280386920/%5Eabcde/p20110782",
+  "output": [
+   "06280386920",
+   "5eabcde",
+   "p20110782"
+  ]
+ },
+ {
+  "input": "https://WWW.Shop12345.COM//",
+  "output": []
+ },
+ {
+  "input": "https://shop-a.com/%5EÉDITION2024/de/z903408#03348901419628",
+  "output": [
+   "89dition2024",
+   "z903408"
+  ]
+ },
+ {
+  "input": "https://shop-a.com/eau-de-parfum/%5EÉDITION2024/12345678?x=12345abc",
+  "output": [
+   "89dition2024",
+   "12345678"
+  ]
+ },
+ {
+  "input": "https://parfumsetmoi.fr/3312/a%2f10000ml/%5E10000ml/",
+  "output": [
+   "2f10000ml",
+   "5e10000ml"
+  ]
+ },
+ {
+  "input": "https://shop-a.com/a%2f105230/nvprod7220018v/sauvage-sauvage100?id=12345oz",
+  "output": [
+   "2f105230",
+   "nvprod7220018v",
+   "sauvage100"
+  ]
+ },
+ {
+  "input": "https://shop-a.com/?id=LP0461",
+  "output": []
+ },
+ {
+  "input": "https://shop-a.com/6576/z903408/%5E105230",
+  "output": [
+   "z903408",
+   "5e105230"
+  ]
+ },
+ {
+  "input": "https://shop-a.com/38737/ÉDITION2024/00012345678905/dior-sauvage-edp.10000ml?x=12345abc",
+  "output": [
+   "38737",
+   "89dition2024"
+  ]
+ },
+ {
+  "input": "https://abc12.example/dior-sauvage-edp-%C3%A92024x/dior-sauvage-edp.000000000000/036000291452/p1",
+  "output": [
+   "a92024x"
+  ]
+ },
+ {
+  "input": "https://WWW.Shop12345.COM/SKU_98765/",
+  "output": [
+   "98765"
+  ]
+ },
+ {
+  "input": "https://third.com/%5E20241/3348901419628",
+  "output": [
+   "5e20241"
+  ]
+ },
+ {
+  "input": "https://shop-a.com/?x=12345abc",
+  "output": []
+ },
+ {
+  "input": "https://abc12.example/105230.html/%5ELP0461/sku-123456.html/",
+  "output": [
+   "105230",
+   "5elp0461",
+   "123456"
+  ]
+ },
+ {
+  "input": "https://shop-b.co.uk/x^%C3%A92024x",
+  "output": [
+   "a92024x"
+  ]
+ },
+ {
+  "input": "https://parfumsetmoi.fr/31070056585/dior/2024/a%2fÉDITION2024?x=12345abc",
+  "output": [
+   "31070056585",
+   "89dition2024"
+  ]
+ },
+ {
+  "input": "https://abc12.example/dior-sauvage-edp-2024/dior-sauvage-edp~9999999999994?id=p20110782",
+  "output": []
+ },
+ {
+  "input": "https://shop-a.com/sauvage.0000000000000/nvprod7220018v/x^3348901419629?x=12345abc",
+  "output": [
+   "nvprod7220018v",
+   "3348901419629"
+  ]
+ },
+ {
+  "input": "https://third.com//",
+  "output": []
+ },
+ {
+  "input": "https://third.com/%5E12345/a%2fsku-123456/sauvage_9999999999994/a%2f12345",
+  "output": [
+   "5e12345",
+   "2fsku",
+   "123456",
+   "2f12345"
+  ]
+ },
+ {
+  "input": "https://shop-b.co.uk/%5E12345oz/sauvage/nvprod7220018v.html/",
+  "output": [
+   "5e12345oz",
+   "nvprod7220018v"
+  ]
+ },
+ {
+  "input": "https://parfum-zentrum.de/dior-sauvage-edp-1234/sauvage?id=p20110782",
+  "output": []
+ },
+ {
+  "input": "https://shop-a.com/dior/x^abcde/x^1234567890128/",
+  "output": []
+ },
+ {
+  "input": "https://WWW.Shop12345.COM/12345670.html/2383832/a%2fp1?id=nvprod7220018v",
+  "output": [
+   "2383832"
+  ]
+ },
+ {
+  "input": "https://WWW.Shop12345.COM/édition2024/x^0000000000000/a%2f123456789012?id=0000000000000",
+  "output": [
+   "a9dition2024",
+   "2f123456789012"
+  ]
+ },
+ {
+  "input": "https://third.com/",
+  "output": []
+ },
+ {
+  "input": "https://shop-a.com/#1234",
+  "output": []
+ },
+ {
+  "input": "https://shop-b.co.uk/SKU_98765.html/SKU_98765/a%2fsku-123456/",
+  "output": [
+   "98765",
+   "98765",
+   "2fsku",
+   "123456"
+  ]
+ },
+ {
+  "input": "https://parfumsetmoi.fr/x^sauvage100/a%2fa1b2c/a%2fÉDITION2024#sku-123456",
+  "output": [
+   "sauvage100",
+   "2fa1b2c",
+   "89dition2024"
+  ]
+ },
+ {
+  "input": "https://shop-b.co.uk//",
+  "output": []
+ },
+ {
+  "input": "https://shop-a.com/03348901419628/dior-sauvage-edp+123456789012/3348901419629/p20110782#10000ml",
+  "output": [
+   "3348901419629",
+   "p20110782"
+  ]
+ },
+ {
+  "input": "https://abc12.example/1234/",
+  "output": []
+ },
+ {
+  "input": "https://WWW.Shop12345.COM/a%2f%C3%A92024x/03348901419628/sauvage",
+  "output": [
+   "a92024x"
+  ]
+ },
+ {
+  "input": "https://shop-b.co.uk/57777",
+  "output": [
+   "57777"
+  ]
+ },
+ {
+  "input": "https://shop-a.com/ÉDITION2024.html/9953/%5E105230",
+  "output": [
+   "89dition2024",
+   "5e105230"
+  ]
+ },
+ {
+  "input": "https://WWW.Shop12345.COM/%5EÉDITION2024/x^ÉDITION2024/%5E000000000000",
+  "output": [
+   "89dition2024",
+   "89dition2024",
+   "5e000000000000"
+  ]
+ },
+ {
+  "input": "https://shop-a.com/%5Envprod7220018v/5331329/6028504281/0100ml#sauvage",
+  "output": [
+   "5envprod7220018v",
+   "5331329",
+   "6028504281"
+  ]
+ },
+ {
+  "input": "https://third.com/a%2fsku-123456/abcde/69587658?x=12345abc",
+  "output": [
+   "2fsku",
+   "123456"
+  ]
+ },
+ {
+  "input": "https://third.com/%5E100ml/3348901419629/123456789012.html/3348901419628.html",
+  "output": [
+   "5e100ml",
+   "3348901419629"
+  ]
+ },
+ {
+  "input": "https://parfum-zentrum.de/",
+  "output": []
+ },
+ {
+  "input": "https://third.com/?id=3348901419629",
+  "output": []
+ },
+ {
+  "input": "https://parfum-zentrum.de/products?id=3348901419628",
+  "output": []
+ },
+ {
+  "input": "https://shop-a.com/eau-de-parfum?x=12345abc",
+  "output": []
+ },
+ {
+  "input": "https://shop-a.com/%5E2024/dior-sauvage-edp+ÉDITION2024/%5E12345670",
+  "output": [
+   "5e2024",
+   "89dition2024",
+   "5e12345670"
+  ]
+ },
+ {
+  "input": "https://third.com/a%2f%C3%A92024x/sauvage/64742996/00012345678905/",
+  "output": [
+   "a92024x",
+   "64742996"
+  ]
+ },
+ {
+  "input": "https://WWW.Shop12345.COM/dior-sauvage-edp.12345/x^1234cl/sauvage~abcde",
+  "output": [
+   "12345"
+  ]
+ },
+ {
+  "input": "https://third.com/349026474864",
+  "output": [
+   "349026474864"
+  ]
+ },
+ {
+  "input": "https://WWW.Shop12345.COM/?x=12345abc",
+  "output": []
+ },
+ {
+  "input": "https://shop-a.com/a1b2c/sauvage-000000000000#12345670",
+  "output": [
+   "a1b2c"
+  ]
+ },
+ {
+  "input": "https://abc12.example/dior-sauvage-edp.9999999999994/3348901419629/348824116647/x^12345670#03348901419628",
+  "output": [
+   "3348901419629",
+   "348824116647"
+  ]
+ },
+ {
+  "input": "https://abc12.example/eau-de-parfum",
+  "output": []
+ },
+ {
+  "input": "https://shop-a.com/de/a%2f1234cl#96385074",
+  "output": [
+   "2f1234cl"
+  ]
+ },
+ {
+  "input": "https://parfum-zentrum.de/LP0461/35156236447618/SKU_98765.html#LP0461",
+  "output": [
+   "lp0461",
+   "35156236447618",
+   "98765"
+  ]
+ },
+ {
+  "input": "https://shop-b.co.uk/sauvage/%5E000000000000/x^105230#123456789012",
+  "output": [
+   "5e000000000000",
+   "105230"
+  ]
+ },
+ {
+  "input": "https://shop-a.com/p20110782/%C3%A92024x",
+  "output": [
+   "p20110782",
+   "a92024x"
+  ]
+ },
+ {
+  "input": "https://parfumsetmoi.fr/2024.html/12345/products",
+  "output": [
+   "12345"
+  ]
+ },
+ {
+  "input": "https://parfumsetmoi.fr/#3348901419629",
+  "output": []
+ },
+ {
+  "input": "https://third.com/sauvage",
+  "output": []
+ },
+ {
+  "input": "https://third.com/de/1234567890128/9999999999994.html/LP0461",
+  "output": [
+   "lp0461"
+  ]
+ },
+ {
+  "input": "https://third.com/651500",
+  "output": [
+   "651500"
+  ]
+ },
+ {
+  "input": "https://parfumsetmoi.fr/p1.html/2024.html/z903408.html#édition2024",
+  "output": [
+   "z903408"
+  ]
+ },
+ {
+  "input": "https://parfumsetmoi.fr/%5Eabcde/10000ml.html/%5E2024/sku-123456",
+  "output": [
+   "5eabcde",
+   "5e2024",
+   "123456"
+  ]
+ },
+ {
+  "input": "https://shop-b.co.uk/#p20110782",
+  "output": []
+ },
+ {
+  "input": "https://shop-a.com/341458936236/a%2fédition2024#2024",
+  "output": [
+   "341458936236",
+   "a9dition2024"
+  ]
+ },
+ {
+  "input": "https://WWW.Shop12345.COM/",
+  "output": []
+ },
+ {
+  "input": "https://WWW.Shop12345.COM/eau-de-parfum/760123309291/a%2f12345oz/x^3348901419629?x=12345abc",
+  "output": [
+   "760123309291",
+   "2f12345oz",
+   "3348901419629"
+  ]
+ },
+ {
+  "input": "https://shop-a.com/LP0461#1234567890128",
+  "output": [
+   "lp0461"
+  ]
+ },
+ {
+  "input": "https://parfumsetmoi.fr/x^0000000000000/x^0000000000000/dior-sauvage-edp-12345oz?x=12345abc",
+  "output": []
+ },
+ {
+  "input": "https://shop-b.co.uk/x^1234567890128/%5E0000000000000#2024",
+  "output": [
+   "5e0000000000000"
+  ]
+ },
+ {
+  "input": "https://shop-b.co.uk/a%2fz903408/95129",
+  "output": [
+   "2fz903408",
+   "95129"
+  ]
+ },
+ {
+  "input": "https://parfumsetmoi.fr/1234567890128.html/x^12345/dior-sauvage-edp+3348901419629#03348901419628",
+  "output": [
+   "12345",
+   "3348901419629"
+  ]
+ },
+ {
+  "input": "https://abc12.example/dior-sauvage-edp_12345oz?id=%C3%A92024x",
+  "output": []
+ },
+ {
+  "input": "https://third.com/x^100ml/a%2f12345670?x=12345abc",
+  "output": [
+   "2f12345670"
+  ]
+ },
+ {
+  "input": "https://shop-a.com/?id=nvprod7220018v",
+  "output": []
+ },
+ {
+  "input": "https://WWW.Shop12345.COM/sauvage.%C3%A92024x/%5E1234cl/a%2fa1b2c/00375824730",
+  "output": [
+   "a92024x",
+   "5e1234cl",
+   "2fa1b2c",
+   "00375824730"
+  ]
+ },
+ {
+  "input": "https://WWW.Shop12345.COM/a%2f12345670/dior-sauvage-edp+ÉDITION2024/a%2f10000ml/8347/",
+  "output": [
+   "2f12345670",
+   "89dition2024",
+   "2f10000ml"
+  ]
+ },
+ {
+  "input": "https://third.com/x^105230/x^100ml",
+  "output": [
+   "105230"
+  ]
+ },
+ {
+  "input": "https://third.com/9999999999994",
+  "output": []
+ },
+ {
+  "input": "https://shop-b.co.uk/%5E3348901419628/9999999999994/a%2fp1/1234cl?x=12345abc",
+  "output": [
+   "5e3348901419628"
+  ]
+ },
+ {
+  "input": "https://shop-a.com/00012345678905.html#12345670",
+  "output": []
+ },
+ {
+  "input": "https://parfumsetmoi.fr/2718285110/100ml#12345",
+  "output": [
+   "2718285110"
+  ]
+ },
+ {
+  "input": "https://parfum-zentrum.de/?id=10000ml",
+  "output": []
+ },
+ {
+  "input": "https://shop-b.co.uk/z903408.html#20241",
+  "output": [
+   "z903408"
+  ]
+ },
+ {
+  "input": "https://abc12.example/10000ml/sauvage+1234cl/32781015/8467370531698/",
+  "output": [
+   "32781015",
+   "8467370531698"
+  ]
+ },
+ {
+  "input": "https://parfum-zentrum.de/édition2024.html/a%2fédition2024?x=12345abc",
+  "output": [
+   "a9dition2024",
+   "a9dition2024"
+  ]
+ },
+ {
+  "input": "https://parfumsetmoi.fr/x^0000000000000/a%2f2024",
+  "output": [
+   "2f2024"
+  ]
+ },
+ {
+  "input": "https://WWW.Shop12345.COM/dior-sauvage-edp+édition2024?x=12345abc",
+  "output": [
+   "a9dition2024"
+  ]
+ },
+ {
+  "input": "https://third.com/?x=12345abc",
+  "output": []
+ },
+ {
+  "input": "https://third.com/%5E12345670/a%2f1234/eau-de-parfum/1234567890128?x=12345abc",
+  "output": [
+   "5e12345670",
+   "2f1234"
+  ]
+ },
+ {
+  "input": "https://parfum-zentrum.de/12345oz/12345.html",
+  "output": [
+   "12345"
+  ]
+ },
+ {
+  "input": "https://shop-b.co.uk/sauvage/x^LP0461/%5E12345oz?id=12345670",
+  "output": [
+   "lp0461",
+   "5e12345oz"
+  ]
+ },
+ {
+  "input": "https://shop-a.com/x^0100ml/%5Esauvage/12345.html?x=12345abc",
+  "output": [
+   "5esauvage",
+   "12345"
+  ]
+ },
+ {
+  "input": "https://parfum-zentrum.de/%5Esauvage100/sauvage/sauvage.abcde/3348901419628.html#12345678",
+  "output": [
+   "5esauvage100"
+  ]
+ },
+ {
+  "input": "https://abc12.example/dior-sauvage-edp.000000000000/",
+  "output": []
+ },
+ {
+  "input": "https://parfumsetmoi.fr/sauvage+96385074/de?id=100ml",
+  "output": []
+ },
+ {
+  "input": "https://shop-b.co.uk/",
+  "output": []
+ },
+ {
+  "input": "https://WWW.Shop12345.COM/a%2f96385074/123456789012/%5E1234cl/3348901419628.html?id=sku-123456",
+  "output": [
+   "2f96385074",
+   "5e1234cl"
+  ]
+ },
+ {
+  "input": "https://abc12.example/x^12345/20241/products/10000ml.html#1234",
+  "output": [
+   "12345",
+   "20241"
+  ]
+ },
+ {
+  "input": "https://parfumsetmoi.fr/eau-de-parfum/%5E%C3%A92024x/%5Ep1",
+  "output": [
+   "a92024x"
+  ]
+ },
+ {
+  "input": "https://parfum-zentrum.de/",
+  "output": []
+ },
+ {
+  "input": "https://parfum-zentrum.de/%5Ep20110782/232625636/sauvage/p?id=96385074",
+  "output": [
+   "5ep20110782",
+   "232625636"
+  ]
+ },
+ {
+  "input": "https://shop-b.co.uk/a%2fp1",
+  "output": []
+ },
+ {
+  "input": "https://parfumsetmoi.fr/sauvage100/products?x=12345abc",
+  "output": [
+   "sauvage100"
+  ]
+ },
+ {
+  "input": "https://third.com/sauvage-LP0461/sauvage/sauvage/x^SKU_98765/",
+  "output": [
+   "lp0461",
+   "98765"
+  ]
+ },
+ {
+  "input": "https://WWW.Shop12345.COM/p/a%2fabcde/3348901419628/293849676425",
+  "output": [
+   "2fabcde",
+   "293849676425"
+  ]
+ },
+ {
+  "input": "https://parfum-zentrum.de/a%2f10000ml/%C3%A92024x",
+  "output": [
+   "2f10000ml",
+   "a92024x"
+  ]
+ },
+ {
+  "input": "https://parfumsetmoi.fr/9999999999994.html#3348901419628",
+  "output": []
+ },
+ {
+  "input": "https://WWW.Shop12345.COM/036000291452",
+  "output": []
+ },
+ {
+  "input": "https://shop-b.co.uk/5957955/a%2f1234cl/a%2fa1b2c#9999999999994",
+  "output": [
+   "5957955",
+   "2f1234cl",
+   "2fa1b2c"
+  ]
+ },
+ {
+  "input": "https://shop-a.com//",
+  "output": []
+ },
+ {
+  "input": "https://parfum-zentrum.de/x^p1/x^96385074/x^0100ml/%5Ep20110782",
+  "output": [
+   "5ep20110782"
+  ]
+ },
+ {
+  "input": "https://shop-b.co.uk/products/x^12345678/p20110782.html/SKU_98765#96385074",
+  "output": [
+   "12345678",
+   "p20110782",
+   "98765"
+  ]
+ },
+ {
+  "input": "https://parfumsetmoi.fr/",
+  "output": []
+ },
+ {
+  "input": "https://shop-b.co.uk/sauvage/x^édition2024#0000000000000",
+  "output": [
+   "a9dition2024"
+  ]
+ },
+ {
+  "input": "https://parfumsetmoi.fr/sauvage_1234567890128#1234",
+  "output": []
+ },
+ {
+  "input": "https://abc12.example/%5E12345oz/a1b2c.html/%5Esku-123456/",
+  "output": [
+   "5e12345oz",
+   "a1b2c",
+   "5esku",
+   "123456"
+  ]
+ },
+ {
+  "input": "https://abc12.example/sauvage+p1/50329667261/2441024/",
+  "output": [
+   "50329667261",
+   "2441024"
+  ]
+ },
+ {
+  "input": "https://WWW.Shop12345.COM/abcde.html",
+  "output": []
+ },
+ {
+  "input": "https://third.com/3544?x=12345abc",
+  "output": []
+ },
+ {
+  "input": "https://shop-a.com/a%2f3348901419628/a%2f9999999999994/nvprod7220018v.html",
+  "output": [
+   "2f3348901419628",
+   "2f9999999999994",
+   "nvprod7220018v"
+  ]
+ },
+ {
+  "input": "https://shop-a.com/x^123456789012/a%2f1234567890128/eau-de-parfum/dior/",
+  "output": [
+   "2f1234567890128"
+  ]
+ },
+ {
+  "input": "https://shop-b.co.uk/dior-sauvage-edp+3348901419628/12345670?x=12345abc",
+  "output": []
+ },
+ {
+  "input": "https://third.com/x^0000000000000/%5Eabcde/a%2f0100ml?id=3348901419628",
+  "output": [
+   "5eabcde",
+   "2f0100ml"
+  ]
+ },
+ {
+  "input": "https://abc12.example/x^3348901419629/sauvage/sauvage+000000000000/",
+  "output": [
+   "3348901419629"
+  ]
+ },
+ {
+  "input": "https://shop-a.com/p20110782/a%2f03348901419628/",
+  "output": [
+   "p20110782",
+   "2f03348901419628"
+  ]
+ },
+ {
+  "input": "https://abc12.example/12345670.html/100ml/p1#z903408",
+  "output": []
+ },
+ {
+  "input": "https://parfumsetmoi.fr/?x=12345abc",
+  "output": []
+ },
+ {
+  "input": "https://abc12.example/products#00012345678905",
+  "output": []
+ },
+ {
+  "input": "https://shop-a.com/1234cl.html/1234cl.html#a1b2c",
+  "output": []
+ },
+ {
+  "input": "https://shop-b.co.uk/0100ml/sauvage/sauvage?id=3348901419628",
+  "output": []
+ },
+ {
+  "input": "https://abc12.example/%5ESKU_98765/dior-sauvage-edp.%C3%A92024x?x=12345abc",
+  "output": [
+   "5esku",
+   "98765",
+   "a92024x"
+  ]
+ },
+ {
+  "input": "https://shop-a.com//",
+  "output": []
+ },
+ {
+  "input": "https://WWW.Shop12345.COM/?x=12345abc",
+  "output": []
+ },
+ {
+  "input": "https://shop-a.com/a%2f12345oz/abcde",
+  "output": [
+   "2f12345oz"
+  ]
+ },
+ {
+  "input": "https://shop-b.co.uk/x^0100ml/x^9999999999994/%5E105230/SKU_98765.html?x=12345abc",
+  "output": [
+   "5e105230",
+   "98765"
+  ]
+ },
+ {
+  "input": "https://shop-b.co.uk/p/a1b2c/000000000000.html",
+  "output": [
+   "a1b2c"
+  ]
+ },
+ {
+  "input": "https://parfum-zentrum.de/2024/nvprod7220018v?id=édition2024",
+  "output": [
+   "nvprod7220018v"
+  ]
+ },
+ {
+  "input": "https://parfum-zentrum.de/x^sauvage100/x^a1b2c/sauvage.2024",
+  "output": [
+   "sauvage100",
+   "a1b2c"
+  ]
+ },
+ {
+  "input": "https://shop-b.co.uk/a%2f12345/%5Ea1b2c",
+  "output": [
+   "2f12345",
+   "5ea1b2c"
+  ]
+ },
+ {
+  "input": "https://parfumsetmoi.fr/dior/x^édition2024/%C3%A92024x/",
+  "output": [
+   "a9dition2024",
+   "a92024x"
+  ]
+ },
+ {
+  "input": "https://abc12.example/00492/p/eau-de-parfum",
+  "output": [
+   "00492"
+  ]
+ },
+ {
+  "input": "https://abc12.example/sauvage-2024/834265002125/03348901419628/%5E3348901419628",
+  "output": [
+   "834265002125",
+   "5e3348901419628"
+  ]
+ },
+ {
+  "input": "https://WWW.Shop12345.COM/?x=12345abc",
+  "output": []
+ },
+ {
+  "input": "https://third.com/sauvage+sauvage100/a1b2c",
+  "output": [
+   "sauvage100",
+   "a1b2c"
+  ]
+ },
+ {
+  "input": "https://abc12.example/a%2f100ml/a%2f12345670/0100ml.html/x^12345#%C3%A92024x",
+  "output": [
+   "2f100ml",
+   "2f12345670",
+   "12345"
+  ]
+ },
+ {
+  "input": "https://shop-a.com/a%2f12345",
+  "output": [
+   "2f12345"
+  ]
+ },
+ {
+  "input": "https://shop-b.co.uk/p20110782?id=%C3%A92024x",
+  "output": [
+   "p20110782"
+  ]
+ },
+ {
+  "input": "https://shop-b.co.uk//",
+  "output": []
+ },
+ {
+  "input": "https://parfum-zentrum.de/de/z903408/sauvage",
+  "output": [
+   "z903408"
+  ]
+ },
+ {
+  "input": "https://abc12.example/1234cl#LP0461",
+  "output": []
+ },
+ {
+  "input": "https://abc12.example/?x=12345abc",
+  "output": []
+ },
+ {
+  "input": "https://shop-a.com/a%2f036000291452/eau-de-parfum/de/",
+  "output": [
+   "2f036000291452"
+  ]
+ },
+ {
+  "input": "https://third.com/p/x^sku-123456/dior-sauvage-edp+3348901419629?id=sauvage100",
+  "output": [
+   "123456",
+   "3348901419629"
+  ]
+ },
+ {
+  "input": "https://abc12.example/",
+  "output": []
+ },
+ {
+  "input": "https://WWW.Shop12345.COM//",
+  "output": []
+ },
+ {
+  "input": "https://parfum-zentrum.de/sauvage.3348901419629/sauvage_96385074/x^123456789012/687744771",
+  "output": [
+   "3348901419629",
+   "687744771"
+  ]
+ },
+ {
+  "input": "https://shop-b.co.uk/%5Esauvage/x^100ml/sauvage+12345678/3348901419629?id=LP0461",
+  "output": [
+   "5esauvage",
+   "12345678",
+   "3348901419629"
+  ]
+ },
+ {
+  "input": "https://parfum-zentrum.de/47084/a%2f0100ml/x^100ml/%5Ep20110782?x=12345abc",
+  "output": [
+   "47084",
+   "2f0100ml",
+   "5ep20110782"
+  ]
+ },
+ {
+  "input": "https://abc12.example/ÉDITION2024",
+  "output": [
+   "89dition2024"
+  ]
+ },
+ {
+  "input": "https://parfum-zentrum.de/sauvage+sku-123456/sku-123456",
+  "output": [
+   "123456",
+   "123456"
+  ]
+ },
+ {
+  "input": "https://parfum-zentrum.de/?x=12345abc",
+  "output": []
+ },
+ {
+  "input": "https://WWW.Shop12345.COM/dior",
+  "output": []
+ },
+ {
+  "input": "https://shop-a.com/#sku-123456",
+  "output": []
+ },
+ {
+  "input": "https://third.com/a%2fsauvage100/3020382763/sauvage_10000ml/p?id=LP0461",
+  "output": [
+   "2fsauvage100",
+   "3020382763"
+  ]
+ },
+ {
+  "input": "https://WWW.Shop12345.COM/123456789012.html",
+  "output": []
+ },
+ {
+  "input": "https://parfumsetmoi.fr/x^2024/1234cl/",
+  "output": []
+ },
+ {
+  "input": "https://shop-a.com/products?x=12345abc",
+  "output": []
+ },
+ {
+  "input": "https://third.com/a%2fÉDITION2024/dior/%C3%A92024x/3298107734819?x=12345abc",
+  "output": [
+   "89dition2024",
+   "a92024x",
+   "3298107734819"
+  ]
+ },
+ {
+  "input": "https://abc12.example/1234cl/105230",
+  "output": [
+   "105230"
+  ]
+ },
+ {
+  "input": "https://shop-a.com/29290976792/",
+  "output": [
+   "29290976792"
+  ]
+ },
+ {
+  "input": "https://parfumsetmoi.fr/20241/x^000000000000",
+  "output": [
+   "20241"
+  ]
+ },
+ {
+  "input": "https://shop-a.com/p/a%2f20241/000000000000.html/20241?x=12345abc",
+  "output": [
+   "2f20241",
+   "20241"
+  ]
+ },
+ {
+  "input": "https://third.com/",
+  "output": []
+ },
+ {
+  "input": "https://WWW.Shop12345.COM/dior-sauvage-edp_sauvage100/",
+  "output": [
+   "sauvage100"
+  ]
+ },
+ {
+  "input": "https://third.com/a1b2c.html",
+  "output": [
+   "a1b2c"
+  ]
+ },
+ {
+  "input": "https://shop-b.co.uk/502548/a%2fa1b2c#abcde",
+  "output": [
+   "502548",
+   "2fa1b2c"
+  ]
+ },
+ {
+  "input": "https://shop-b.co.uk/sauvage?id=nvprod7220018v",
+  "output": []
+ },
+ {
+  "input": "https://shop-a.com/",
+  "output": []
+ },
+ {
+  "input": "https://parfumsetmoi.fr/sauvage100/%5E036000291452?id=3348901419628",
+  "output": [
+   "sauvage100",
+   "5e036000291452"
+  ]
+ },
+ {
+  "input": "https://third.com/a%2f00012345678905/dior-sauvage-edp+z903408/98419856570738",
+  "output": [
+   "2f00012345678905",
+   "z903408"
+  ]
+ },
+ {
+  "input": "https://WWW.Shop12345.COM/#123456789012",
+  "output": []
+ },
+ {
+  "input": "https://shop-a.com/%5E2024?x=12345abc",
+  "output": [
+   "5e2024"
+  ]
+ },
+ {
+  "input": "https://WWW.Shop12345.COM/%5E1234567890128#12345670",
+  "output": [
+   "5e1234567890128"
+  ]
+ },
+ {
+  "input": "https://shop-b.co.uk/sauvage-abcde/sku-123456.html/000000000000/",
+  "output": [
+   "123456"
+  ]
+ },
+ {
+  "input": "https://abc12.example/",
+  "output": []
+ },
+ {
+  "input": "https://parfum-zentrum.de/a1b2c.html",
+  "output": [
+   "a1b2c"
+  ]
+ },
+ {
+  "input": "https://shop-b.co.uk/",
+  "output": []
+ },
+ {
+  "input": "https://shop-a.com/",
+  "output": []
+ },
+ {
+  "input": "https://third.com/dior-sauvage-edp_1234cl/eau-de-parfum?x=12345abc",
+  "output": []
+ },
+ {
+  "input": "https://parfum-zentrum.de/a%2f0100ml/1028059/sauvage100",
+  "output": [
+   "2f0100ml",
+   "1028059",
+   "sauvage100"
+  ]
+ },
+ {
+  "input": "https://shop-a.com/45982027485/123456789012.html?id=000000000000",
+  "output": [
+   "45982027485"
+  ]
+ },
+ {
+  "input": "https://shop-b.co.uk/x^SKU_98765/",
+  "output": [
+   "98765"
+  ]
+ },
+ {
+  "input": "https://abc12.example/59862184/SKU_98765.html#9999999999994",
+  "output": [
+   "59862184",
+   "98765"
+  ]
+ },
+ {
+  "input": "https://parfum-zentrum.de//",
+  "output": []
+ },
+ {
+  "input": "https://shop-b.co.uk/",
+  "output": []
+ },
+ {
+  "input": "https://WWW.Shop12345.COM/x^LP0461/sauvage100.html",
+  "output": [
+   "lp0461",
+   "sauvage100"
+  ]
+ },
+ {
+  "input": "https://parfum-zentrum.de/?x=12345abc",
+  "output": []
+ },
+ {
+  "input": "https://parfumsetmoi.fr/LP0461/x^z903408/",
+  "output": [
+   "lp0461",
+   "z903408"
+  ]
+ },
+ {
+  "input": "https://shop-b.co.uk/p/%5Ep1/sauvage100/%5ESKU_98765",
+  "output": [
+   "sauvage100",
+   "5esku",
+   "98765"
+  ]
+ },
+ {
+  "input": "https://shop-b.co.uk/%5E20241/édition2024.html/sauvage100/123456789012/",
+  "output": [
+   "5e20241",
+   "a9dition2024",
+   "sauvage100"
+  ]
+ },
+ {
+  "input": "https://third.com/sauvage_abcde/7629016202#sauvage",
+  "output": [
+   "7629016202"
+  ]
+ },
+ {
+  "input": "https://WWW.Shop12345.COM/p1.html/%5E1234567890128/%5Esku-123456/12345678/",
+  "output": [
+   "5e1234567890128",
+   "5esku",
+   "123456",
+   "12345678"
+  ]
+ },
+ {
+  "input": "https://third.com/%C3%A92024x/0000000000000/dior-sauvage-edp~1234cl/eau-de-parfum?x=12345abc",
+  "output": [
+   "a92024x"
+  ]
+ },
+ {
+  "input": "https://abc12.example/sauvage/dior/%5E10000ml/",
+  "output": [
+   "5e10000ml"
+  ]
+ },
+ {
+  "input": "https://abc12.example/sauvage/",
+  "output": []
+ },
+ {
+  "input": "https://WWW.Shop12345.COM/nvprod7220018v/00012345678905/x^123456789012/12345oz/",
+  "output": [
+   "nvprod7220018v"
+  ]
+ },
+ {
+  "input": "https://WWW.Shop12345.COM/a%2f123456789012",
+  "output": [
+   "2f123456789012"
+  ]
+ },
+ {
+  "input": "https://abc12.example/sauvage+03348901419628/1245109598/7829288?x=12345abc",
+  "output": [
+   "1245109598",
+   "7829288"
+  ]
+ },
+ {
+  "input": "https://parfumsetmoi.fr/0100ml/ÉDITION2024/dior-sauvage-edp+SKU_98765/%5Esku-123456?id=3348901419629",
+  "output": [
+   "89dition2024",
+   "98765",
+   "5esku",
+   "123456"
+  ]
+ },
+ {
+  "input": "https://parfumsetmoi.fr/x^LP0461/a%2f12345/sku-123456.html?id=0000000000000",
+  "output": [
+   "lp0461",
+   "2f12345",
+   "123456"
+  ]
+ },
+ {
+  "input": "https://shop-a.com/dior-sauvage-edp_a1b2c/x^3348901419628/",
+  "output": [
+   "a1b2c"
+  ]
+ },
+ {
+  "input": "https://third.com/100ml/sku-123456.html?x=12345abc",
+  "output": [
+   "123456"
+  ]
+ },
+ {
+  "input": "https://abc12.example/p/69895428123/x^1234cl#abcde",
+  "output": [
+   "69895428123"
+  ]
+ },
+ {
+  "input": "https://shop-a.com/dior-sauvage-edp~nvprod7220018v/03348901419628?x=12345abc",
+  "output": [
+   "nvprod7220018v"
+  ]
+ },
+ {
+  "input": "https://parfumsetmoi.fr/%5E0100ml/036000291452/p",
+  "output": [
+   "5e0100ml"
+  ]
+ },
+ {
+  "input": "https://parfum-zentrum.de/sauvage/x^036000291452?id=10000ml",
+  "output": []
+ },
+ {
+  "input": "https://WWW.Shop12345.COM/x^%C3%A92024x?x=12345abc",
+  "output": [
+   "a92024x"
+  ]
+ },
+ {
+  "input": "https://parfum-zentrum.de/?id=2024",
+  "output": []
+ },
+ {
+  "input": "https://shop-a.com/sauvage.12345#00012345678905",
+  "output": [
+   "12345"
+  ]
+ },
+ {
+  "input": "https://third.com/x^abcde/105230.html#ÉDITION2024",
+  "output": [
+   "105230"
+  ]
+ },
+ {
+  "input": "https://shop-b.co.uk/#sauvage100",
+  "output": []
+ },
+ {
+  "input": "https://abc12.example/eau-de-parfum/sauvage100.html/23321011455/000000000000.html",
+  "output": [
+   "sauvage100",
+   "23321011455"
+  ]
+ },
+ {
+  "input": "https://parfumsetmoi.fr/%5E036000291452/16221740213/%5E12345670/12345.html",
+  "output": [
+   "5e036000291452",
+   "16221740213",
+   "5e12345670",
+   "12345"
+  ]
+ },
+ {
+  "input": "https://third.com/a%2fLP0461/a%2f00012345678905/x^000000000000/%5E12345670#03348901419628",
+  "output": [
+   "2flp0461",
+   "2f00012345678905",
+   "5e12345670"
+  ]
+ },
+ {
+  "input": "https://parfum-zentrum.de/SKU_98765.html/x^105230/20241.html?x=12345abc",
+  "output": [
+   "98765",
+   "105230",
+   "20241"
+  ]
+ },
+ {
+  "input": "https://shop-a.com/z903408/x^000000000000?x=12345abc",
+  "output": [
+   "z903408"
+  ]
+ },
+ {
+  "input": "https://shop-b.co.uk/ÉDITION2024/%5E3348901419628/sku-123456.html/x^SKU_98765?x=12345abc",
+  "output": [
+   "89dition2024",
+   "5e3348901419628",
+   "123456",
+   "98765"
+  ]
+ },
+ {
+  "input": "https://abc12.example//",
+  "output": []
+ },
+ {
+  "input": "https://shop-a.com/a%2f3348901419629/x^p1",
+  "output": [
+   "2f3348901419629"
+  ]
+ },
+ {
+  "input": "https://shop-b.co.uk/9999999999994/LP0461/12345oz.html?x=12345abc",
+  "output": [
+   "lp0461"
+  ]
+ },
+ {
+  "input": "https://shop-a.com/000000000000/dior-sauvage-edp+036000291452/a%2fsku-123456",
+  "output": [
+   "2fsku",
+   "123456"
+  ]
+ },
+ {
+  "input": "https://parfum-zentrum.de/dior-sauvage-edp~0000000000000?id=9999999999994",
+  "output": []
+ },
+ {
+  "input": "https://shop-a.com/%5E1234/a1b2c/",
+  "output": [
+   "5e1234",
+   "a1b2c"
+  ]
+ },
+ {
+  "input": "https://shop-b.co.uk/47758/%5E12345/100ml/x^édition2024?x=12345abc",
+  "output": [
+   "47758",
+   "5e12345",
+   "a9dition2024"
+  ]
+ },
+ {
+  "input": "https://shop-a.com/12345.html#96385074",
+  "output": [
+   "12345"
+  ]
+ },
+ {
+  "input": "https://WWW.Shop12345.COM/édition2024/12345/79317031/x^96385074",
+  "output": [
+   "a9dition2024",
+   "12345",
+   "79317031"
+  ]
+ },
+ {
+  "input": "https://parfum-zentrum.de//",
+  "output": []
+ },
+ {
+  "input": "https://WWW.Shop12345.COM/x^3348901419629/dior-sauvage-edp_12345670/%5E1234/036000291452/",
+  "output": [
+   "3348901419629",
+   "5e1234"
+  ]
+ },
+ {
+  "input": "https://parfumsetmoi.fr/a%2fp1/0000000000000/products#2024",
+  "output": []
+ },
+ {
+  "input": "https://parfum-zentrum.de/dior-sauvage-edp.LP0461/products/x^p20110782",
+  "output": [
+   "lp0461",
+   "p20110782"
+  ]
+ },
+ {
+  "input": "https://shop-a.com/%5E1234567890128/a%2fsauvage100",
+  "output": [
+   "5e1234567890128",
+   "2fsauvage100"
+  ]
+ },
+ {
+  "input": "https://WWW.Shop12345.COM/%5Ep1/p/dior-sauvage-edp_sku-123456/x^1234cl",
+  "output": [
+   "123456"
+  ]
+ },
+ {
+  "input": "https://WWW.Shop12345.COM/x^1234567890128",
+  "output": []
+ },
+ {
+  "input": "https://WWW.Shop12345.COM/%5Esku-123456?id=000000000000",
+  "output": [
+   "5esku",
+   "123456"
+  ]
+ },
+ {
+  "input": "https://abc12.example/sauvage-sku-123456?id=nvprod7220018v",
+  "output": [
+   "123456"
+  ]
+ },
+ {
+  "input": "https://shop-a.com/?id=SKU_98765",
+  "output": []
+ },
+ {
+  "input": "https://parfumsetmoi.fr/#2024",
+  "output": []
+ },
+ {
+  "input": "https://WWW.Shop12345.COM/#LP0461",
+  "output": []
+ },
+ {
+  "input": "https://shop-b.co.uk/dior-sauvage-edp_p20110782?x=12345abc",
+  "output": [
+   "p20110782"
+  ]
+ },
+ {
+  "input": "https://parfumsetmoi.fr/a%2fsauvage/x^sku-123456/96385074?x=12345abc",
+  "output": [
+   "2fsauvage",
+   "123456"
+  ]
+ },
+ {
+  "input": "https://WWW.Shop12345.COM/12345oz/03348901419628/sku-123456/dior-sauvage-edp_p1",
+  "output": [
+   "123456"
+  ]
+ },
+ {
+  "input": "https://shop-b.co.uk/123456789012/123456789012.html/sauvage.LP0461/a%2f10000ml",
+  "output": [
+   "lp0461",
+   "2f10000ml"
+  ]
+ },
+ {
+  "input": "https://parfum-zentrum.de/de/sauvage/664463",
+  "output": [
+   "664463"
+  ]
+ },
+ {
+  "input": "https://abc12.example/3348901419628.html/7099881425/%5ESKU_98765",
+  "output": [
+   "7099881425",
+   "5esku",
+   "98765"
+  ]
+ },
+ {
+  "input": "https://abc12.example/a%2fÉDITION2024/dior/",
+  "output": [
+   "89dition2024"
+  ]
+ },
+ {
+  "input": "https://abc12.example/",
+  "output": []
+ },
+ {
+  "input": "https://third.com/a%2fnvprod7220018v/%5EÉDITION2024/x^03348901419628/",
+  "output": [
+   "2fnvprod7220018v",
+   "89dition2024"
+  ]
+ },
+ {
+  "input": "https://shop-b.co.uk/8896026267/259448664/sku-123456#12345678",
+  "output": [
+   "8896026267",
+   "259448664",
+   "123456"
+  ]
+ },
+ {
+  "input": "https://abc12.example//",
+  "output": []
+ },
+ {
+  "input": "https://WWW.Shop12345.COM/de/x^12345/de?id=105230",
+  "output": [
+   "12345"
+  ]
+ },
+ {
+  "input": "https://parfum-zentrum.de/a%2fz903408/dior-sauvage-edp_a1b2c/abcde/x^sauvage?x=12345abc",
+  "output": [
+   "2fz903408",
+   "a1b2c"
+  ]
+ },
+ {
+  "input": "https://WWW.Shop12345.COM/a%2f0100ml",
+  "output": [
+   "2f0100ml"
+  ]
+ },
+ {
+  "input": "https://parfumsetmoi.fr/",
+  "output": []
+ },
+ {
+  "input": "https://parfumsetmoi.fr/de",
+  "output": []
+ },
+ {
+  "input": "https://third.com/nvprod7220018v/de/96385074.html?x=12345abc",
+  "output": [
+   "nvprod7220018v"
+  ]
+ },
+ {
+  "input": "https://shop-b.co.uk/x^2024/9999999999994.html/100ml.html/%5E3348901419629",
+  "output": [
+   "5e3348901419629"
+  ]
+ },
+ {
+  "input": "https://WWW.Shop12345.COM/45969090973/ÉDITION2024#9999999999994",
+  "output": [
+   "45969090973",
+   "89dition2024"
+  ]
+ },
+ {
+  "input": "https://shop-b.co.uk/p20110782/382191684/%5ESKU_98765/sauvage100#3348901419628",
+  "output": [
+   "p20110782",
+   "382191684",
+   "5esku",
+   "98765",
+   "sauvage100"
+  ]
+ },
+ {
+  "input": "https://parfumsetmoi.fr/sku-123456/a%2fabcde",
+  "output": [
+   "123456",
+   "2fabcde"
+  ]
+ },
+ {
+  "input": "https://shop-a.com/a%2f3348901419628/",
+  "output": [
+   "2f3348901419628"
+  ]
+ },
+ {
+  "input": "https://shop-b.co.uk/a%2f12345670#sku-123456",
+  "output": [
+   "2f12345670"
+  ]
+ },
+ {
+  "input": "https://shop-a.com/a%2f1234567890128/p20110782/dior",
+  "output": [
+   "2f1234567890128",
+   "p20110782"
+  ]
+ },
+ {
+  "input": "https://shop-a.com/ÉDITION2024/a%2f123456789012/9416882166?x=12345abc",
+  "output": [
+   "89dition2024",
+   "2f123456789012",
+   "9416882166"
+  ]
+ },
+ {
+  "input": "https://shop-a.com/%5E036000291452/x^03348901419628?id=z903408",
+  "output": [
+   "5e036000291452"
+  ]
+ },
+ {
+  "input": "https://third.com/?x=12345abc",
+  "output": []
+ },
+ {
+  "input": "https://abc12.example/sku-123456/x^123456789012/%5E12345670/sauvage.a1b2c?x=12345abc",
+  "output": [
+   "123456",
+   "5e12345670",
+   "a1b2c"
+  ]
+ },
+ {
+  "input": "https://abc12.example/p/z903408.html/x^20241/",
+  "output": [
+   "z903408",
+   "20241"
+  ]
+ },
+ {
+  "input": "https://parfumsetmoi.fr/dior-sauvage-edp-036000291452/%5E105230/",
+  "output": [
+   "5e105230"
+  ]
+ },
+ {
+  "input": "https://abc12.example/?id=03348901419628",
+  "output": []
+ },
+ {
+  "input": "https://shop-b.co.uk/?x=12345abc",
+  "output": []
+ },
+ {
+  "input": "https://parfum-zentrum.de/x^SKU_98765?id=96385074",
+  "output": [
+   "98765"
+  ]
+ },
+ {
+  "input": "https://shop-a.com/9507563899964/10000ml/abcde",
+  "output": [
+   "9507563899964"
+  ]
+ },
+ {
+  "input": "https://shop-b.co.uk/a%2f1234?x=12345abc",
+  "output": [
+   "2f1234"
+  ]
+ },
+ {
+  "input": "https://abc12.example/#105230",
+  "output": []
+ },
+ {
+  "input": "https://WWW.Shop12345.COM/12345670.html/p",
+  "output": []
+ },
+ {
+  "input": "https://WWW.Shop12345.COM/de/",
+  "output": []
+ },
+ {
+  "input": "https://WWW.Shop12345.COM/dior-sauvage-edp_p20110782/de#édition2024",
+  "output": [
+   "p20110782"
+  ]
+ },
+ {
+  "input": "https://shop-b.co.uk/4934984/2024/a%2f1234/dior-sauvage-edp-123456789012#1234cl",
+  "output": [
+   "4934984",
+   "2f1234"
+  ]
+ },
+ {
+  "input": "https://shop-a.com/?id=LP0461",
+  "output": []
+ },
+ {
+  "input": "https://parfumsetmoi.fr/sauvage",
+  "output": []
+ },
+ {
+  "input": "https://shop-a.com/%5E0000000000000",
+  "output": [
+   "5e0000000000000"
+  ]
+ },
+ {
+  "input": "https://parfumsetmoi.fr/%5E00012345678905/a%2fnvprod7220018v/",
+  "output": [
+   "5e00012345678905",
+   "2fnvprod7220018v"
+  ]
+ },
+ {
+  "input": "https://WWW.Shop12345.COM/#1234567890128",
+  "output": []
+ },
+ {
+  "input": "https://parfum-zentrum.de/sauvage+1234567890128/%5E20241#z903408",
+  "output": [
+   "5e20241"
+  ]
+ },
+ {
+  "input": "https://third.com/",
+  "output": []
+ },
+ {
+  "input": "https://parfum-zentrum.de/%5EÉDITION2024?id=3348901419628",
+  "output": [
+   "89dition2024"
+  ]
+ },
+ {
+  "input": "https://abc12.example/x^sku-123456/54928757?id=z903408",
+  "output": [
+   "123456",
+   "54928757"
+  ]
+ },
+ {
+  "input": "https://parfum-zentrum.de/%5E3348901419629/",
+  "output": [
+   "5e3348901419629"
+  ]
+ },
+ {
+  "input": "https://shop-a.com/?id=12345",
+  "output": []
+ },
+ {
+  "input": "https://WWW.Shop12345.COM/SKU_98765.html/x^1234/sauvage/96385074?x=12345abc",
+  "output": [
+   "98765"
+  ]
+ },
+ {
+  "input": "https://WWW.Shop12345.COM/?id=édition2024",
+  "output": []
+ },
+ {
+  "input": "https://parfum-zentrum.de/de/dior-sauvage-edp_12345/LP0461#123456789012",
+  "output": [
+   "12345",
+   "lp0461"
+  ]
+ },
+ {
+  "input": "https://abc12.example/2024/12345678.html",
+  "output": [
+   "12345678"
+  ]
+ },
+ {
+  "input": "https://shop-a.com/",
+  "output": []
+ },
+ {
+  "input": "https://abc12.example/0000000000000.html?x=12345abc",
+  "output": []
+ },
+ {
+  "input": "https://parfum-zentrum.de/",
+  "output": []
+ },
+ {
+  "input": "https://parfum-zentrum.de/123456789012.html",
+  "output": []
+ },
+ {
+  "input": "https://parfumsetmoi.fr/SKU_98765/a%2f0000000000000/105230.html/SKU_98765/",
+  "output": [
+   "98765",
+   "2f0000000000000",
+   "105230",
+   "98765"
+  ]
+ },
+ {
+  "input": "https://parfumsetmoi.fr/products/a%2f03348901419628?x=12345abc",
+  "output": [
+   "2f03348901419628"
+  ]
+ },
+ {
+  "input": "https://abc12.example/12345670.html/a%2f1234cl/",
+  "output": [
+   "2f1234cl"
+  ]
+ },
+ {
+  "input": "https://shop-b.co.uk/%5E1234567890128/LP0461/de/",
+  "output": [
+   "5e1234567890128",
+   "lp0461"
+  ]
+ },
+ {
+  "input": "https://parfumsetmoi.fr/0000000000000.html/5953548/sauvage/48575#9999999999994",
+  "output": [
+   "5953548",
+   "48575"
+  ]
+ },
+ {
+  "input": "https://parfum-zentrum.de/?x=12345abc",
+  "output": []
+ },
+ {
+  "input": "https://abc12.example/?id=0000000000000",
+  "output": []
+ },
+ {
+  "input": "https://parfum-zentrum.de/%5E%C3%A92024x/419711153313/3348901419629#12345670",
+  "output": [
+   "a92024x",
+   "419711153313",
+   "3348901419629"
+  ]
+ },
+ {
+  "input": "https://WWW.Shop12345.COM/x^12345670/%5ESKU_98765/dior-sauvage-edp~abcde",
+  "output": [
+   "5esku",
+   "98765"
+  ]
+ },
+ {
+  "input": "https://parfumsetmoi.fr/123456789012/2024/67446617/",
+  "output": [
+   "67446617"
+  ]
+ },
+ {
+  "input": "https://abc12.example/?x=12345abc",
+  "output": []
+ },
+ {
+  "input": "https://parfumsetmoi.fr/",
+  "output": []
+ },
+ {
+  "input": "https://WWW.Shop12345.COM/12345678/de",
+  "output": [
+   "12345678"
+  ]
+ },
+ {
+  "input": "https://third.com/sauvage+1234567890128/%5E%C3%A92024x/a%2fLP0461/édition2024?x=12345abc",
+  "output": [
+   "a92024x",
+   "2flp0461",
+   "a9dition2024"
+  ]
+ },
+ {
+  "input": "https://shop-a.com/%5Eabcde/a%2fLP0461/products/0000000000000.html#abcde",
+  "output": [
+   "5eabcde",
+   "2flp0461"
+  ]
+ },
+ {
+  "input": "https://parfumsetmoi.fr/sauvage~123456789012/%C3%A92024x/x^édition2024",
+  "output": [
+   "a92024x",
+   "a9dition2024"
+  ]
+ },
+ {
+  "input": "https://third.com/123456789012/x^1234cl/036000291452/p",
+  "output": []
+ },
+ {
+  "input": "https://WWW.Shop12345.COM/a%2f000000000000/dior-sauvage-edp.105230/1538977948/35377220870444#12345",
+  "output": [
+   "2f000000000000",
+   "105230",
+   "1538977948"
+  ]
+ },
+ {
+  "input": "https://WWW.Shop12345.COM/?id=LP0461",
+  "output": []
+ },
+ {
+  "input": "https://WWW.Shop12345.COM/105230/dior#123456789012",
+  "output": [
+   "105230"
+  ]
+ },
+ {
+  "input": "https://shop-b.co.uk/x^3348901419629/20241.html",
+  "output": [
+   "3348901419629",
+   "20241"
+  ]
+ },
+ {
+  "input": "https://parfum-zentrum.de//",
+  "output": []
+ },
+ {
+  "input": "https://parfum-zentrum.de/9999999999994?id=3348901419628",
+  "output": []
+ },
+ {
+  "input": "https://abc12.example/a%2f100ml/sku-123456.html",
+  "output": [
+   "2f100ml",
+   "123456"
+  ]
+ },
+ {
+  "input": "https://shop-b.co.uk/?x=12345abc",
+  "output": []
+ },
+ {
+  "input": "https://parfum-zentrum.de/%5E3348901419628/sku-123456.html/x^96385074?x=12345abc",
+  "output": [
+   "5e3348901419628",
+   "123456"
+  ]
+ },
+ {
+  "input": "https://shop-b.co.uk/x^0000000000000/LP0461.html",
+  "output": [
+   "lp0461"
+  ]
+ },
+ {
+  "input": "https://third.com//",
+  "output": []
+ },
+ {
+  "input": "https://WWW.Shop12345.COM/",
+  "output": []
+ },
+ {
+  "input": "https://shop-b.co.uk/%5ESKU_98765",
+  "output": [
+   "5esku",
+   "98765"
+  ]
+ },
+ {
+  "input": "https://WWW.Shop12345.COM/96385074/x^12345670/a%2fLP0461/p20110782?id=nvprod7220018v",
+  "output": [
+   "2flp0461",
+   "p20110782"
+  ]
+ },
+ {
+  "input": "https://shop-a.com/7525005/3348901419628/036000291452/x^1234567890128/",
+  "output": [
+   "7525005"
+  ]
+ },
+ {
+  "input": "https://shop-a.com/00012345678905/10000ml/193653834515/2024.html#sauvage",
+  "output": [
+   "193653834515"
+  ]
+ },
+ {
+  "input": "https://third.com/100ml/19852#9999999999994",
+  "output": [
+   "19852"
+  ]
+ },
+ {
+  "input": "https://shop-b.co.uk/eau-de-parfum/5105619906?x=12345abc",
+  "output": [
+   "5105619906"
+  ]
+ },
+ {
+  "input": "https://parfumsetmoi.fr/sauvage?id=édition2024",
+  "output": []
+ },
+ {
+  "input": "https://parfum-zentrum.de/5585382/100ml/x^sauvage100/%5Envprod7220018v#0000000000000",
+  "output": [
+   "5585382",
+   "sauvage100",
+   "5envprod7220018v"
+  ]
+ },
+ {
+  "input": "https://WWW.Shop12345.COM/%5Ez903408/x^12345670/",
+  "output": [
+   "5ez903408"
+  ]
+ },
+ {
+  "input": "https://parfum-zentrum.de/a%2f12345678",
+  "output": [
+   "2f12345678"
+  ]
+ },
+ {
+  "input": "https://parfum-zentrum.de/%5E20241/1234567890128/p20110782/105230.html",
+  "output": [
+   "5e20241",
+   "p20110782",
+   "105230"
+  ]
+ },
+ {
+  "input": "https://third.com/20241/ÉDITION2024/x^12345670/",
+  "output": [
+   "20241",
+   "89dition2024"
+  ]
+ },
+ {
+  "input": "https://WWW.Shop12345.COM/",
+  "output": []
+ },
+ {
+  "input": "https://parfumsetmoi.fr/x^00012345678905",
+  "output": []
+ },
+ {
+  "input": "https://third.com/%5E20241/a%2fp20110782#10000ml",
+  "output": [
+   "5e20241",
+   "2fp20110782"
+  ]
+ },
+ {
+  "input": "https://shop-b.co.uk/%5E036000291452/100ml/",
+  "output": [
+   "5e036000291452"
+  ]
+ },
+ {
+  "input": "https://shop-b.co.uk/12345670.html/%5E20241/17541157000/a%2f20241/",
+  "output": [
+   "5e20241",
+   "17541157000",
+   "2f20241"
+  ]
+ },
+ {
+  "input": "https://abc12.example/?id=12345678",
+  "output": []
+ },
+ {
+  "input": "https://parfumsetmoi.fr/0000000000000/%5E12345",
+  "output": [
+   "5e12345"
+  ]
+ },
+ {
+  "input": "https://parfum-zentrum.de/?x=12345abc",
+  "output": []
+ },
+ {
+  "input": "https://shop-b.co.uk/p20110782/products/sauvage+00012345678905/%5E1234567890128/",
+  "output": [
+   "p20110782",
+   "5e1234567890128"
+  ]
+ },
+ {
+  "input": "https://third.com/dior/sauvage+2024/%5Eabcde/sauvage-96385074?x=12345abc",
+  "output": [
+   "5eabcde"
+  ]
+ },
+ {
+  "input": "https://third.com/sauvage.a1b2c/%5E00012345678905/p/a%2f2024/",
+  "output": [
+   "a1b2c",
+   "5e00012345678905",
+   "2f2024"
+  ]
+ },
+ {
+  "input": "https://WWW.Shop12345.COM/édition2024.html/sku-123456",
+  "output": [
+   "a9dition2024",
+   "123456"
+  ]
+ },
+ {
+  "input": "https://shop-a.com//",
+  "output": []
+ },
+ {
+  "input": "https://abc12.example/?x=12345abc",
+  "output": []
+ },
+ {
+  "input": "https://parfumsetmoi.fr/0100ml.html/a%2f9999999999994/818774695003#SKU_98765",
+  "output": [
+   "2f9999999999994",
+   "818774695003"
+  ]
+ },
+ {
+  "input": "https://parfumsetmoi.fr/",
+  "output": []
+ },
+ {
+  "input": "https://parfumsetmoi.fr/dior-sauvage-edp+3348901419628/a%2f10000ml?x=12345abc",
+  "output": [
+   "2f10000ml"
+  ]
+ },
+ {
+  "input": "https://third.com/a%2fnvprod7220018v/a1b2c/abcde?x=12345abc",
+  "output": [
+   "2fnvprod7220018v",
+   "a1b2c"
+  ]
+ },
+ {
+  "input": "https://abc12.example/dior-sauvage-edp.1234/",
+  "output": []
+ },
+ {
+  "input": "https://abc12.example/x^p1/74388075/000000000000",
+  "output": [
+   "74388075"
+  ]
+ },
+ {
+  "input": "https://shop-b.co.uk/a%2fsauvage/96385074.html",
+  "output": [
+   "2fsauvage"
+  ]
+ },
+ {
+  "input": "https://abc12.example/%5E2024/a%2f12345oz",
+  "output": [
+   "5e2024",
+   "2f12345oz"
+  ]
+ },
+ {
+  "input": "https://WWW.Shop12345.COM/a%2f12345?id=abcde",
+  "output": [
+   "2f12345"
+  ]
+ },
+ {
+  "input": "https://abc12.example/%5ESKU_98765/abcde.html/a%2f000000000000/33088#10000ml",
+  "output": [
+   "5esku",
+   "98765",
+   "2f000000000000",
+   "33088"
+  ]
+ },
+ {
+  "input": "https://WWW.Shop12345.COM/dior-sauvage-edp.p1/%5E12345670#12345",
+  "output": [
+   "5e12345670"
+  ]
+ },
+ {
+  "input": "https://parfumsetmoi.fr/a%2f96385074/%5E0000000000000/%5E123456789012/",
+  "output": [
+   "2f96385074",
+   "5e0000000000000",
+   "5e123456789012"
+  ]
+ },
+ {
+  "input": "https://WWW.Shop12345.COM/#p20110782",
+  "output": []
+ },
+ {
+  "input": "https://abc12.example/SKU_98765/x^sauvage/0000000000000.html#100ml",
+  "output": [
+   "98765"
+  ]
+ },
+ {
+  "input": "https://abc12.example/a1b2c/%5Ep20110782/0100ml",
+  "output": [
+   "a1b2c",
+   "5ep20110782"
+  ]
+ },
+ {
+  "input": "https://parfumsetmoi.fr/eau-de-parfum/dior-sauvage-edp_03348901419628",
+  "output": []
+ },
+ {
+  "input": "https://parfumsetmoi.fr/?x=12345abc",
+  "output": []
+ },
+ {
+  "input": "https://abc12.example/0000000000000.html/3348901419629?x=12345abc",
+  "output": [
+   "3348901419629"
+  ]
+ },
+ {
+  "input": "https://third.com/p20110782.html#1234567890128",
+  "output": [
+   "p20110782"
+  ]
+ },
+ {
+  "input": "https://third.com/105230.html",
+  "output": [
+   "105230"
+  ]
+ },
+ {
+  "input": "https://WWW.Shop12345.COM/a%2f10000ml#%C3%A92024x",
+  "output": [
+   "2f10000ml"
+  ]
+ },
+ {
+  "input": "https://parfumsetmoi.fr/abcde.html/6753219595272/ÉDITION2024/%5E00012345678905#00012345678905",
+  "output": [
+   "6753219595272",
+   "89dition2024",
+   "5e00012345678905"
+  ]
+ },
+ {
+  "input": "https://parfumsetmoi.fr/sauvage.sauvage#20241",
+  "output": []
+ },
+ {
+  "input": "https://abc12.example/dior-sauvage-edp-sauvage/a%2f100ml/products/036000291452.html",
+  "output": [
+   "2f100ml"
+  ]
+ },
+ {
+  "input": "https://parfumsetmoi.fr/p/10000ml.html/sauvage.SKU_98765/20241.html#SKU_98765",
+  "output": [
+   "98765",
+   "20241"
+  ]
+ },
+ {
+  "input": "https://third.com/a%2f03348901419628",
+  "output": [
+   "2f03348901419628"
+  ]
+ },
+ {
+  "input": "https://third.com/sku-123456/",
+  "output": [
+   "123456"
+  ]
+ },
+ {
+  "input": "https://abc12.example//",
+  "output": []
+ },
+ {
+  "input": "https://abc12.example/eau-de-parfum/%5E00012345678905/%5E3348901419629/",
+  "output": [
+   "5e00012345678905",
+   "5e3348901419629"
+  ]
+ },
+ {
+  "input": "https://abc12.example/#03348901419628",
+  "output": []
+ },
+ {
+  "input": "https://abc12.example/sauvage100/p/dior-sauvage-edp+100ml?x=12345abc",
+  "output": [
+   "sauvage100"
+  ]
+ },
+ {
+  "input": "https://shop-b.co.uk/x^1234cl/24791/sauvage-036000291452/x^9999999999994/",
+  "output": [
+   "24791"
+  ]
+ },
+ {
+  "input": "https://shop-b.co.uk/ÉDITION2024.html/a%2fLP0461?x=12345abc",
+  "output": [
+   "89dition2024",
+   "2flp0461"
+  ]
+ },
+ {
+  "input": "https://third.com/#12345",
+  "output": []
+ },
+ {
+  "input": "https://shop-b.co.uk/products",
+  "output": []
+ },
+ {
+  "input": "https://parfumsetmoi.fr/%5E105230/édition2024/de/12345oz.html",
+  "output": [
+   "5e105230",
+   "a9dition2024"
+  ]
+ },
+ {
+  "input": "https://parfum-zentrum.de/",
+  "output": []
+ },
+ {
+  "input": "https://abc12.example/%5EÉDITION2024",
+  "output": [
+   "89dition2024"
+  ]
+ },
+ {
+  "input": "https://parfum-zentrum.de/x^105230/sauvage/%5E3348901419628/",
+  "output": [
+   "105230",
+   "5e3348901419628"
+  ]
+ },
+ {
+  "input": "https://third.com/%5E10000ml/%5Esauvage100#sauvage",
+  "output": [
+   "5e10000ml",
+   "5esauvage100"
+  ]
+ },
+ {
+  "input": "https://shop-a.com/12345oz.html/sauvage/88474605109455#10000ml",
+  "output": [
+   "88474605109455"
+  ]
+ },
+ {
+  "input": "https://third.com/x^LP0461/édition2024.html#sku-123456",
+  "output": [
+   "lp0461",
+   "a9dition2024"
+  ]
+ },
+ {
+  "input": "https://parfum-zentrum.de/x^%C3%A92024x/000000000000/ÉDITION2024/0100ml#0000000000000",
+  "output": [
+   "a92024x",
+   "89dition2024"
+  ]
+ },
+ {
+  "input": "https://shop-a.com/100ml?x=12345abc",
+  "output": []
+ },
+ {
+  "input": "https://third.com/%5Ea1b2c",
+  "output": [
+   "5ea1b2c"
+  ]
+ },
+ {
+  "input": "https://parfumsetmoi.fr/10000ml.html",
+  "output": []
+ },
+ {
+  "input": "https://WWW.Shop12345.COM/a%2f100ml?x=12345abc",
+  "output": [
+   "2f100ml"
+  ]
+ },
+ {
+  "input": "https://shop-a.com/953540490075/a%2f3348901419629/",
+  "output": [
+   "953540490075",
+   "2f3348901419629"
+  ]
+ },
+ {
+  "input": "https://shop-a.com/9999999999994/a1b2c/x^100ml",
+  "output": [
+   "a1b2c"
+  ]
+ },
+ {
+  "input": "https://parfumsetmoi.fr/0000000000000/%5E100ml",
+  "output": [
+   "5e100ml"
+  ]
+ },
+ {
+  "input": "https://abc12.example/SKU_98765.html/SKU_98765.html?x=12345abc",
+  "output": [
+   "98765",
+   "98765"
+  ]
+ },
+ {
+  "input": "https://parfum-zentrum.de/82617076/dior-sauvage-edp-9999999999994/03348901419628/de?x=12345abc",
+  "output": [
+   "82617076"
+  ]
+ },
+ {
+  "input": "https://abc12.example/a%2fsku-123456/x^SKU_98765",
+  "output": [
+   "2fsku",
+   "123456",
+   "98765"
+  ]
+ },
+ {
+  "input": "https://abc12.example/abcde/3526/%5E0100ml",
+  "output": [
+   "5e0100ml"
+  ]
+ },
+ {
+  "input": "https://WWW.Shop12345.COM//",
+  "output": []
+ },
+ {
+  "input": "https://abc12.example/?x=12345abc",
+  "output": []
+ },
+ {
+  "input": "https://WWW.Shop12345.COM/03348901419628.html?x=12345abc",
+  "output": []
+ },
+ {
+  "input": "https://WWW.Shop12345.COM/84030777/SKU_98765/a%2f20241/",
+  "output": [
+   "84030777",
+   "98765",
+   "2f20241"
+  ]
+ },
+ {
+  "input": "https://parfumsetmoi.fr/a%2f03348901419628/dior/0100ml.html#00012345678905",
+  "output": [
+   "2f03348901419628"
+  ]
+ },
+ {
+  "input": "https://shop-a.com/de/",
+  "output": []
+ },
+ {
+  "input": "https://abc12.example/0378743#0000000000000",
+  "output": [
+   "0378743"
+  ]
+ },
+ {
+  "input": "https://shop-a.com/9344/x^LP0461/1234cl.html/2024.html?id=sauvage100",
+  "output": [
+   "lp0461"
+  ]
+ },
+ {
+  "input": "https://shop-b.co.uk/?id=p1",
+  "output": []
+ },
+ {
+  "input": "https://parfum-zentrum.de/sauvage#p20110782",
+  "output": []
+ },
+ {
+  "input": "https://shop-b.co.uk/dior?x=12345abc",
+  "output": []
+ },
+ {
+  "input": "https://third.com/",
+  "output": []
+ },
+ {
+  "input": "https://WWW.Shop12345.COM/15233/sauvage100.html#96385074",
+  "output": [
+   "15233",
+   "sauvage100"
+  ]
+ },
+ {
+  "input": "https://shop-a.com/a%2f03348901419628?id=édition2024",
+  "output": [
+   "2f03348901419628"
+  ]
+ },
+ {
+  "input": "https://parfumsetmoi.fr/",
+  "output": []
+ },
+ {
+  "input": "https://parfumsetmoi.fr/dior?x=12345abc",
+  "output": []
+ },
+ {
+  "input": "https://abc12.example/a%2f123456789012#3348901419628",
+  "output": [
+   "2f123456789012"
+  ]
+ },
+ {
+  "input": "https://parfum-zentrum.de/3348901419628.html/",
+  "output": []
+ },
+ {
+  "input": "https://abc12.example/%5Esku-123456?id=03348901419628",
+  "output": [
+   "5esku",
+   "123456"
+  ]
+ },
+ {
+  "input": "https://WWW.Shop12345.COM/12345/x^000000000000/%5E96385074/dior-sauvage-edp+z903408#03348901419628",
+  "output": [
+   "12345",
+   "5e96385074",
+   "z903408"
+  ]
+ },
+ {
+  "input": "https://parfumsetmoi.fr/sauvage/nvprod7220018v/9999999999994/sauvage/",
+  "output": [
+   "nvprod7220018v"
+  ]
+ },
+ {
+  "input": "https://shop-b.co.uk/70940626/dior-sauvage-edp_3348901419629?x=12345abc",
+  "output": [
+   "3348901419629"
+  ]
+ },
+ {
+  "input": "https://third.com/x^sauvage",
+  "output": []
+ },
+ {
+  "input": "https://shop-a.com/a%2f1234cl/a%2f2024/sauvage?id=1234",
+  "output": [
+   "2f1234cl",
+   "2f2024"
+  ]
+ },
+ {
+  "input": "https://WWW.Shop12345.COM/x^12345/",
+  "output": [
+   "12345"
+  ]
+ },
+ {
+  "input": "https://parfumsetmoi.fr/x^p1/dior/abcde.html/x^sauvage100/",
+  "output": [
+   "sauvage100"
+  ]
+ },
+ {
+  "input": "https://parfumsetmoi.fr/12345670/x^édition2024/x^1234?x=12345abc",
+  "output": [
+   "a9dition2024"
+  ]
+ },
+ {
+  "input": "https://parfum-zentrum.de/0000000000000/p/x^036000291452/x^100ml/",
+  "output": []
+ },
+ {
+  "input": "https://third.com/",
+  "output": []
+ },
+ {
+  "input": "https://parfum-zentrum.de/sauvage/977574494558/dior-sauvage-edp.3348901419628#00012345678905",
+  "output": [
+   "977574494558"
+  ]
+ },
+ {
+  "input": "https://parfum-zentrum.de/dior-sauvage-edp_0000000000000?x=12345abc",
+  "output": []
+ },
+ {
+  "input": "https://shop-a.com/?id=96385074",
+  "output": []
+ },
+ {
+  "input": "https://abc12.example/sauvage/SKU_98765#96385074",
+  "output": [
+   "98765"
+  ]
+ },
+ {
+  "input": "https://shop-b.co.uk/x^1234567890128/dior/nvprod7220018v.html/x^0000000000000",
+  "output": [
+   "nvprod7220018v"
+  ]
+ },
+ {
+  "input": "https://third.com/a%2f9999999999994/12345670/a%2fÉDITION2024/x^10000ml?id=10000ml",
+  "output": [
+   "2f9999999999994",
+   "89dition2024"
+  ]
+ },
+ {
+  "input": "https://shop-a.com/x^0100ml#96385074",
+  "output": []
+ },
+ {
+  "input": "https://shop-b.co.uk/3348901419628.html/0100ml/247912#96385074",
+  "output": [
+   "247912"
+  ]
+ },
+ {
+  "input": "https://WWW.Shop12345.COM/%5Esauvage/x^ÉDITION2024#123456789012",
+  "output": [
+   "5esauvage",
+   "89dition2024"
+  ]
+ },
+ {
+  "input": "https://shop-a.com/100ml.html/1234567890128.html",
+  "output": []
+ },
+ {
+  "input": "https://abc12.example/#p1",
+  "output": []
+ },
+ {
+  "input": "https://shop-a.com/sauvage/4257799744907",
+  "output": [
+   "4257799744907"
+  ]
+ },
+ {
+  "input": "https://shop-b.co.uk/abcde.html/x^20241/123456789012",
+  "output": [
+   "20241"
+  ]
+ },
+ {
+  "input": "https://parfumsetmoi.fr//",
+  "output": []
+ },
+ {
+  "input": "https://abc12.example/?x=12345abc",
+  "output": []
+ },
+ {
+  "input": "https://third.com/461288?id=édition2024",
+  "output": [
+   "461288"
+  ]
+ },
+ {
+  "input": "https://shop-a.com/%5E100ml/96385074.html/sauvage100.html#10000ml",
+  "output": [
+   "5e100ml",
+   "sauvage100"
+  ]
+ },
+ {
+  "input": "https://shop-a.com/x^sku-123456/",
+  "output": [
+   "123456"
+  ]
+ },
+ {
+  "input": "https://third.com/dior/%5E12345678/",
+  "output": [
+   "5e12345678"
+  ]
+ },
+ {
+  "input": "https://WWW.Shop12345.COM/a%2f036000291452/",
+  "output": [
+   "2f036000291452"
+  ]
+ },
+ {
+  "input": "https://parfum-zentrum.de/#1234",
+  "output": []
+ },
+ {
+  "input": "https://parfumsetmoi.fr/261468/a%2f1234cl/x^p1/",
+  "output": [
+   "261468",
+   "2f1234cl"
+  ]
+ },
+ {
+  "input": "https://parfum-zentrum.de/46812047/00012345678905/%5E000000000000?x=12345abc",
+  "output": [
+   "46812047",
+   "5e000000000000"
+  ]
+ },
+ {
+  "input": "https://WWW.Shop12345.COM/x^sauvage100/235278351416?id=abcde",
+  "output": [
+   "sauvage100",
+   "235278351416"
+  ]
+ },
+ {
+  "input": "https://parfum-zentrum.de/",
+  "output": []
+ },
+ {
+  "input": "https://shop-b.co.uk/p1/12345/sauvage.0100ml?x=12345abc",
+  "output": [
+   "12345"
+  ]
+ },
+ {
+  "input": "https://shop-b.co.uk/a%2fp1",
+  "output": []
+ },
+ {
+  "input": "https://third.com/sauvage.nvprod7220018v/x^sku-123456/3348901419628.html#10000ml",
+  "output": [
+   "nvprod7220018v",
+   "123456"
+  ]
+ },
+ {
+  "input": "https://shop-b.co.uk/sauvage_1234cl",
+  "output": []
+ },
+ {
+  "input": "https://third.com/de/58475/dior-sauvage-edp.105230?x=12345abc",
+  "output": [
+   "58475",
+   "105230"
+  ]
+ },
+ {
+  "input": "https://parfum-zentrum.de/",
+  "output": []
+ },
+ {
+  "input": "https://third.com/",
+  "output": []
+ },
+ {
+  "input": "https://parfumsetmoi.fr/p20110782/105230/3348901419629#0000000000000",
+  "output": [
+   "p20110782",
+   "105230",
+   "3348901419629"
+  ]
+ },
+ {
+  "input": "https://abc12.example/%5Eabcde",
+  "output": [
+   "5eabcde"
+  ]
+ },
+ {
+  "input": "https://parfum-zentrum.de//",
+  "output": []
+ },
+ {
+  "input": "https://shop-b.co.uk/5195/0100ml/dior-sauvage-edp~a1b2c?id=000000000000",
+  "output": [
+   "a1b2c"
+  ]
+ },
+ {
+  "input": "https://parfum-zentrum.de/p20110782.html",
+  "output": [
+   "p20110782"
+  ]
+ },
+ {
+  "input": "https://shop-a.com/dior-sauvage-edp+sku-123456/products/dior-sauvage-edp~abcde/p20110782?id=nvprod7220018v",
+  "output": [
+   "123456",
+   "p20110782"
+  ]
+ },
+ {
+  "input": "https://abc12.example/x^%C3%A92024x/a%2f96385074/SKU_98765.html/2024/",
+  "output": [
+   "a92024x",
+   "2f96385074",
+   "98765"
+  ]
+ },
+ {
+  "input": "https://shop-a.com/52296279092693/a%2f3348901419629/x^édition2024",
+  "output": [
+   "52296279092693",
+   "2f3348901419629",
+   "a9dition2024"
+  ]
+ },
+ {
+  "input": "https://abc12.example/dior-sauvage-edp.20241?id=2024",
+  "output": [
+   "20241"
+  ]
+ },
+ {
+  "input": "https://parfum-zentrum.de/p/a%2f100ml",
+  "output": [
+   "2f100ml"
+  ]
+ },
+ {
+  "input": "https://parfumsetmoi.fr/de/10000ml.html",
+  "output": []
+ },
+ {
+  "input": "https://shop-b.co.uk/sauvage/000000000000.html/10000ml/%5E1234567890128?x=12345abc",
+  "output": [
+   "5e1234567890128"
+  ]
+ },
+ {
+  "input": "https://parfumsetmoi.fr/1234cl/2024/123456789012/a%2fsauvage?x=12345abc",
+  "output": [
+   "2fsauvage"
+  ]
+ },
+ {
+  "input": "https://shop-a.com/a%2f12345/z903408/dior-sauvage-edp_édition2024?x=12345abc",
+  "output": [
+   "2f12345",
+   "z903408",
+   "a9dition2024"
+  ]
+ },
+ {
+  "input": "https://third.com/sauvage/dior-sauvage-edp_sku-123456/12345670#2024",
+  "output": [
+   "123456"
+  ]
+ },
+ {
+  "input": "https://WWW.Shop12345.COM/x^p1/sauvage-sku-123456/a1b2c.html",
+  "output": [
+   "123456",
+   "a1b2c"
+  ]
+ },
+ {
+  "input": "https://WWW.Shop12345.COM/#20241",
+  "output": []
+ },
+ {
+  "input": "https://parfumsetmoi.fr/0100ml/%C3%A92024x/x^10000ml/sauvage+2024?id=12345678",
+  "output": [
+   "a92024x"
+  ]
+ },
+ {
+  "input": "https://parfum-zentrum.de/p1/sauvage.sauvage100/sauvage_0100ml/10000ml",
+  "output": [
+   "sauvage100"
+  ]
+ },
+ {
+  "input": "https://abc12.example/sauvage~1234/6746697",
+  "output": [
+   "6746697"
+  ]
+ },
+ {
+  "input": "https://shop-a.com/sauvage/3348901419629/%5E1234cl/x^1234?id=1234",
+  "output": [
+   "3348901419629",
+   "5e1234cl"
+  ]
+ },
+ {
+  "input": "https://parfum-zentrum.de/dior-sauvage-edp+ÉDITION2024/dior-sauvage-edp~00012345678905?x=12345abc",
+  "output": [
+   "89dition2024"
+  ]
+ },
+ {
+  "input": "https://parfum-zentrum.de/?x=12345abc",
+  "output": []
+ },
+ {
+  "input": "https://shop-a.com/?x=12345abc",
+  "output": []
+ },
+ {
+  "input": "https://third.com/dior-sauvage-edp+1234567890128/dior-sauvage-edp~3348901419629/édition2024",
+  "output": [
+   "3348901419629",
+   "a9dition2024"
+  ]
+ },
+ {
+  "input": "https://WWW.Shop12345.COM//",
+  "output": []
+ },
+ {
+  "input": "https://shop-a.com/dior-sauvage-edp-96385074",
+  "output": []
+ },
+ {
+  "input": "https://third.com/p20110782/20241#03348901419628",
+  "output": [
+   "p20110782",
+   "20241"
+  ]
+ },
+ {
+  "input": "https://shop-a.com/a%2fsauvage/SKU_98765/%5E12345678?x=12345abc",
+  "output": [
+   "2fsauvage",
+   "98765",
+   "5e12345678"
+  ]
+ },
+ {
+  "input": "https://shop-b.co.uk/#0000000000000",
+  "output": []
+ },
+ {
+  "input": "https://shop-b.co.uk/p/%5ELP0461#03348901419628",
+  "output": [
+   "5elp0461"
+  ]
+ },
+ {
+  "input": "https://shop-a.com/",
+  "output": []
+ },
+ {
+  "input": "https://third.com/ÉDITION2024/76742728332780/2024.html/",
+  "output": [
+   "89dition2024",
+   "76742728332780"
+  ]
+ },
+ {
+  "input": "https://abc12.example/a%2fLP0461/0100ml/12345678",
+  "output": [
+   "2flp0461",
+   "12345678"
+  ]
+ },
+ {
+  "input": "https://shop-a.com/105230/x^1234cl/",
+  "output": [
+   "105230"
+  ]
+ },
+ {
+  "input": "https://third.com/1234cl/100ml/dior-sauvage-edp~1234567890128?id=03348901419628",
+  "output": []
+ },
+ {
+  "input": "https://parfumsetmoi.fr/dior-sauvage-edp~ÉDITION2024/sauvage100?x=12345abc",
+  "output": [
+   "89dition2024",
+   "sauvage100"
+  ]
+ },
+ {
+  "input": "https://third.com/édition2024/sauvage",
+  "output": [
+   "a9dition2024"
+  ]
+ },
+ {
+  "input": "https://shop-b.co.uk/sauvage100.html/SKU_98765/x^3348901419629/x^sku-123456",
+  "output": [
+   "sauvage100",
+   "98765",
+   "3348901419629",
+   "123456"
+  ]
+ },
+ {
+  "input": "https://parfumsetmoi.fr/eau-de-parfum/1234567890128/158090710?x=12345abc",
+  "output": [
+   "158090710"
+  ]
+ },
+ {
+  "input": "https://shop-b.co.uk/x^abcde/00012345678905.html/x^123456789012#1234567890128",
+  "output": []
+ },
+ {
+  "input": "https://shop-b.co.uk//",
+  "output": []
+ },
+ {
+  "input": "https://parfum-zentrum.de/a%2f12345678/products/",
+  "output": [
+   "2f12345678"
+  ]
+ },
+ {
+  "input": "https://WWW.Shop12345.COM/",
+  "output": []
+ },
+ {
+  "input": "https://abc12.example/0000000000000/x^LP0461#p1",
+  "output": [
+   "lp0461"
+  ]
+ },
+ {
+  "input": "https://third.com/490250289404/%5E9999999999994#z903408",
+  "output": [
+   "490250289404",
+   "5e9999999999994"
+  ]
+ },
+ {
+  "input": "https://abc12.example/p/a%2f12345678/sauvage~1234567890128/x^105230?x=12345abc",
+  "output": [
+   "2f12345678",
+   "105230"
+  ]
+ },
+ {
+  "input": "https://third.com/p1.html/100ml.html/2325818/714109",
+  "output": [
+   "2325818",
+   "714109"
+  ]
+ },
+ {
+  "input": "https://shop-b.co.uk/a%2f100ml/105230#105230",
+  "output": [
+   "2f100ml",
+   "105230"
+  ]
+ },
+ {
+  "input": "https://abc12.example/1144054554/x^12345670/sauvage/édition2024?id=sku-123456",
+  "output": [
+   "1144054554",
+   "a9dition2024"
+  ]
+ },
+ {
+  "input": "https://parfumsetmoi.fr/9768619/03348901419628.html/%5Envprod7220018v/10000ml/",
+  "output": [
+   "9768619",
+   "5envprod7220018v"
+  ]
+ },
+ {
+  "input": "https://abc12.example/dior/x^sauvage/",
+  "output": []
+ },
+ {
+  "input": "https://shop-b.co.uk/0000000000000?x=12345abc",
+  "output": []
+ },
+ {
+  "input": "https://abc12.example/p20110782.html/sauvage_2024/100ml.html/",
+  "output": [
+   "p20110782"
+  ]
+ },
+ {
+  "input": "https://third.com/SKU_98765/a%2f96385074/sauvage_036000291452",
+  "output": [
+   "98765",
+   "2f96385074"
+  ]
+ },
+ {
+  "input": "https://third.com/x^03348901419628/",
+  "output": []
+ },
+ {
+  "input": "https://abc12.example/3348901419629.html?id=9999999999994",
+  "output": [
+   "3348901419629"
+  ]
+ },
+ {
+  "input": "https://WWW.Shop12345.COM/sauvage+1234567890128",
+  "output": []
+ },
+ {
+  "input": "https://abc12.example/p20110782/2024",
+  "output": [
+   "p20110782"
+  ]
+ },
+ {
+  "input": "https://third.com/#12345670",
+  "output": []
+ },
+ {
+  "input": "https://WWW.Shop12345.COM/886529506011/0100ml/dior-sauvage-edp+03348901419628/",
+  "output": [
+   "886529506011"
+  ]
+ },
+ {
+  "input": "https://abc12.example/dior-sauvage-edp+z903408/sauvage/",
+  "output": [
+   "z903408"
+  ]
+ },
+ {
+  "input": "https://parfum-zentrum.de/10084/70480153347/dior-sauvage-edp_96385074?id=1234567890128",
+  "output": [
+   "10084",
+   "70480153347"
+  ]
+ },
+ {
+  "input": "https://WWW.Shop12345.COM/934304837/dior-sauvage-edp+03348901419628",
+  "output": [
+   "934304837"
+  ]
+ },
+ {
+  "input": "https://parfumsetmoi.fr/sauvage/x^p1/733467/sauvage.123456789012?id=édition2024",
+  "output": [
+   "733467"
+  ]
+ },
+ {
+  "input": "https://parfumsetmoi.fr/products/%5E036000291452/%5Esauvage100/",
+  "output": [
+   "5e036000291452",
+   "5esauvage100"
+  ]
+ },
+ {
+  "input": "https://WWW.Shop12345.COM/12345oz.html",
+  "output": []
+ },
+ {
+  "input": "https://parfumsetmoi.fr/#3348901419628",
+  "output": []
+ },
+ {
+  "input": "https://parfumsetmoi.fr/",
+  "output": []
+ },
+ {
+  "input": "https://shop-b.co.uk/sauvage/a1b2c.html#123456789012",
+  "output": [
+   "a1b2c"
+  ]
+ },
+ {
+  "input": "https://third.com/dior?x=12345abc",
+  "output": []
+ },
+ {
+  "input": "https://shop-a.com/LP0461?id=ÉDITION2024",
+  "output": [
+   "lp0461"
+  ]
+ },
+ {
+  "input": "https://abc12.example/a%2f1234567890128",
+  "output": [
+   "2f1234567890128"
+  ]
+ },
+ {
+  "input": "https://shop-b.co.uk/sauvage.html/a1b2c",
+  "output": [
+   "a1b2c"
+  ]
+ },
+ {
+  "input": "https://third.com/sauvage-sauvage/x^036000291452",
+  "output": []
+ },
+ {
+  "input": "https://third.com/036000291452/a%2f12345670/dior-sauvage-edp_ÉDITION2024#p20110782",
+  "output": [
+   "2f12345670",
+   "89dition2024"
+  ]
+ },
+ {
+  "input": "https://shop-b.co.uk/?x=12345abc",
+  "output": []
+ },
+ {
+  "input": "https://abc12.example/abcde/a%2f12345?x=12345abc",
+  "output": [
+   "2f12345"
+  ]
+ },
+ {
+  "input": "https://shop-a.com/3348901419628/products#abcde",
+  "output": []
+ },
+ {
+  "input": "https://abc12.example/p/20241.html/eau-de-parfum#sauvage",
+  "output": [
+   "20241"
+  ]
+ },
+ {
+  "input": "https://abc12.example/a%2fédition2024/x^1234cl/123456789012/5618685665#z903408",
+  "output": [
+   "a9dition2024",
+   "5618685665"
+  ]
+ },
+ {
+  "input": "https://third.com/036000291452",
+  "output": []
+ },
+ {
+  "input": "https://shop-b.co.uk/?id=édition2024",
+  "output": []
+ },
+ {
+  "input": "https://shop-a.com/x^000000000000/x^123456789012/SKU_98765.html",
+  "output": [
+   "98765"
+  ]
+ },
+ {
+  "input": "https://parfumsetmoi.fr/3348901419628.html/",
+  "output": []
+ },
+ {
+  "input": "https://third.com/%C3%A92024x/a%2f3348901419629/édition2024/x^2024/",
+  "output": [
+   "a92024x",
+   "2f3348901419629",
+   "a9dition2024"
+  ]
+ },
+ {
+  "input": "https://WWW.Shop12345.COM/7595794573598/p1/12345670.html/sauvage+abcde",
+  "output": [
+   "7595794573598"
+  ]
+ },
+ {
+  "input": "https://shop-a.com/sauvage/%5Esauvage/sauvage?id=3348901419629",
+  "output": [
+   "5esauvage"
+  ]
+ },
+ {
+  "input": "https://abc12.example/96385074/x^1234567890128/a%2f9999999999994/sauvage_12345oz",
+  "output": [
+   "2f9999999999994"
+  ]
+ },
+ {
+  "input": "https://third.com/a%2f1234/12345678.html/%5E0000000000000/a%2fsku-123456/",
+  "output": [
+   "2f1234",
+   "12345678",
+   "5e0000000000000",
+   "2fsku",
+   "123456"
+  ]
+ },
+ {
+  "input": "https://parfumsetmoi.fr/100ml/dior-sauvage-edp_p20110782#1234cl",
+  "output": [
+   "p20110782"
+  ]
+ },
+ {
+  "input": "https://third.com/?id=LP0461",
+  "output": []
+ },
+ {
+  "input": "https://WWW.Shop12345.COM/sauvage-abcde/00012345678905/sauvage.abcde/%5Ea1b2c#12345oz",
+  "output": [
+   "5ea1b2c"
+  ]
+ },
+ {
+  "input": "https://parfumsetmoi.fr/105230/238482451?id=10000ml",
+  "output": [
+   "105230",
+   "238482451"
+  ]
+ },
+ {
+  "input": "https://parfumsetmoi.fr/a%2f3348901419628?id=LP0461",
+  "output": [
+   "2f3348901419628"
+  ]
+ },
+ {
+  "input": "https://parfum-zentrum.de/p/469119577838/eau-de-parfum?id=sauvage100",
+  "output": [
+   "469119577838"
+  ]
+ },
+ {
+  "input": "https://WWW.Shop12345.COM/x^00012345678905/eau-de-parfum/139833615/",
+  "output": [
+   "139833615"
+  ]
+ },
+ {
+  "input": "https://WWW.Shop12345.COM/x^03348901419628",
+  "output": []
+ },
+ {
+  "input": "https://abc12.example/",
+  "output": []
+ },
+ {
+  "input": "https://shop-a.com/a%2f2024/12345678.html/x^p1/1234cl/",
+  "output": [
+   "2f2024",
+   "12345678"
+  ]
+ },
+ {
+  "input": "https://WWW.Shop12345.COM/?id=100ml",
+  "output": []
+ },
+ {
+  "input": "https://shop-b.co.uk/dior-sauvage-edp-abcde/",
+  "output": []
+ },
+ {
+  "input": "https://parfum-zentrum.de/89839920/x^105230?x=12345abc",
+  "output": [
+   "89839920",
+   "105230"
+  ]
+ },
+ {
+  "input": "https://WWW.Shop12345.COM/p",
+  "output": []
+ },
+ {
+  "input": "https://parfumsetmoi.fr/x^9999999999994/20241.html/1234/%5E0000000000000",
+  "output": [
+   "20241",
+   "5e0000000000000"
+  ]
+ },
+ {
+  "input": "https://abc12.example/%5ESKU_98765/a%2f%C3%A92024x/a%2f2024/dior",
+  "output": [
+   "5esku",
+   "98765",
+   "a92024x",
+   "2f2024"
+  ]
+ },
+ {
+  "input": "https://abc12.example/03348901419628.html?x=12345abc",
+  "output": []
+ },
+ {
+  "input": "https://WWW.Shop12345.COM/sku-123456.html/12345670/sauvage+2024",
+  "output": [
+   "123456"
+  ]
+ },
+ {
+  "input": "https://parfum-zentrum.de/9999999999994.html/3671209060077/%5E100ml",
+  "output": [
+   "3671209060077",
+   "5e100ml"
+  ]
+ },
+ {
+  "input": "https://third.com/abcde.html/26333?id=03348901419628",
+  "output": [
+   "26333"
+  ]
+ },
+ {
+  "input": "https://parfumsetmoi.fr/%5E3348901419629?id=12345",
+  "output": [
+   "5e3348901419629"
+  ]
+ },
+ {
+  "input": "https://third.com/édition2024/944541/dior/2173148",
+  "output": [
+   "a9dition2024",
+   "944541",
+   "2173148"
+  ]
+ },
+ {
+  "input": "https://third.com/?id=12345670",
+  "output": []
+ },
+ {
+  "input": "https://third.com/#0100ml",
+  "output": []
+ },
+ {
+  "input": "https://abc12.example/eau-de-parfum/105230.html/",
+  "output": [
+   "105230"
+  ]
+ },
+ {
+  "input": "https://third.com/sauvage_00012345678905/x^12345670",
+  "output": []
+ },
+ {
+  "input": "https://parfum-zentrum.de/000000000000/dior-sauvage-edp+9999999999994?id=z903408",
+  "output": []
+ },
+ {
+  "input": "https://parfum-zentrum.de/sauvage~123456789012?id=00012345678905",
+  "output": []
+ },
+ {
+  "input": "https://parfumsetmoi.fr/sauvage-03348901419628/6986772500309/2024",
+  "output": [
+   "6986772500309"
+  ]
+ },
+ {
+  "input": "https://third.com/dior/",
+  "output": []
+ },
+ {
+  "input": "https://shop-b.co.uk/#03348901419628",
+  "output": []
+ },
+ {
+  "input": "https://abc12.example/a%2f12345oz?x=12345abc",
+  "output": [
+   "2f12345oz"
+  ]
+ },
+ {
+  "input": "https://shop-b.co.uk/997187175646/",
+  "output": [
+   "997187175646"
+  ]
+ },
+ {
+  "input": "https://shop-b.co.uk/634850382691/%5E00012345678905/03348901419628",
+  "output": [
+   "634850382691",
+   "5e00012345678905"
+  ]
+ },
+ {
+  "input": "https://abc12.example/31110644/abcde/868974412/LP0461.html",
+  "output": [
+   "31110644",
+   "868974412",
+   "lp0461"
+  ]
+ },
+ {
+  "input": "https://WWW.Shop12345.COM/a%2fnvprod7220018v/sauvage_12345/ÉDITION2024.html",
+  "output": [
+   "2fnvprod7220018v",
+   "12345",
+   "89dition2024"
+  ]
+ },
+ {
+  "input": "https://shop-b.co.uk/sauvage-édition2024?x=12345abc",
+  "output": [
+   "a9dition2024"
+  ]
+ },
+ {
+  "input": "https://parfum-zentrum.de/0004/products/dior-sauvage-edp_036000291452/sauvage+a1b2c?id=a1b2c",
+  "output": [
+   "a1b2c"
+  ]
+ },
+ {
+  "input": "https://parfum-zentrum.de/%5E12345oz/x^p20110782/a%2f00012345678905/%5E9999999999994",
+  "output": [
+   "5e12345oz",
+   "p20110782",
+   "2f00012345678905",
+   "5e9999999999994"
+  ]
+ },
+ {
+  "input": "https://parfum-zentrum.de/dior-sauvage-edp-1234cl/x^abcde/",
+  "output": []
+ },
+ {
+  "input": "https://shop-b.co.uk/?id=1234",
+  "output": []
+ },
+ {
+  "input": "https://parfum-zentrum.de/%5E00012345678905/sauvage.html/1030054",
+  "output": [
+   "5e00012345678905",
+   "1030054"
+  ]
+ },
+ {
+  "input": "https://abc12.example/?id=100ml",
+  "output": []
+ },
+ {
+  "input": "https://third.com/",
+  "output": []
+ },
+ {
+  "input": "https://parfum-zentrum.de/nvprod7220018v.html/x^sauvage",
+  "output": [
+   "nvprod7220018v"
+  ]
+ },
+ {
+  "input": "https://WWW.Shop12345.COM/2024#p20110782",
+  "output": []
+ },
+ {
+  "input": "https://WWW.Shop12345.COM/#100ml",
+  "output": []
+ },
+ {
+  "input": "https://third.com/x^sku-123456?id=3348901419629",
+  "output": [
+   "123456"
+  ]
+ },
+ {
+  "input": "https://parfumsetmoi.fr/a%2fabcde",
+  "output": [
+   "2fabcde"
+  ]
+ },
+ {
+  "input": "https://third.com/x^12345670",
+  "output": []
+ },
+ {
+  "input": "https://WWW.Shop12345.COM/x^1234567890128/a%2fSKU_98765#123456789012",
+  "output": [
+   "2fsku",
+   "98765"
+  ]
+ },
+ {
+  "input": "https://abc12.example/a%2fa1b2c/dior/",
+  "output": [
+   "2fa1b2c"
+  ]
+ },
+ {
+  "input": "https://parfumsetmoi.fr/a%2f1234567890128/2024.html/",
+  "output": [
+   "2f1234567890128"
+  ]
+ },
+ {
+  "input": "https://shop-a.com/774897/",
+  "output": [
+   "774897"
+  ]
+ },
+ {
+  "input": "https://WWW.Shop12345.COM/dior-sauvage-edp.%C3%A92024x/products",
+  "output": [
+   "a92024x"
+  ]
+ },
+ {
+  "input": "https://abc12.example/sauvage.0000000000000/%5Esauvage100/x^9999999999994/",
+  "output": [
+   "5esauvage100"
+  ]
+ },
+ {
+  "input": "https://WWW.Shop12345.COM/dior-sauvage-edp+00012345678905/%5E3348901419629?x=12345abc",
+  "output": [
+   "5e3348901419629"
+  ]
+ },
+ {
+  "input": "https://third.com/dior/x^sauvage100/9999999999994",
+  "output": [
+   "sauvage100"
+  ]
+ },
+ {
+  "input": "https://third.com/a%2fÉDITION2024/p1.html/dior-sauvage-edp_12345670/%C3%A92024x.html",
+  "output": [
+   "89dition2024",
+   "a92024x"
+  ]
+ },
+ {
+  "input": "https://parfum-zentrum.de/x^1234567890128/0100ml.html/dior/96385074?id=9999999999994",
+  "output": []
+ },
+ {
+  "input": "https://shop-a.com/10000ml/100ml/3348901419628?id=%C3%A92024x",
+  "output": []
+ },
+ {
+  "input": "https://WWW.Shop12345.COM/dior-sauvage-edp+édition2024",
+  "output": [
+   "a9dition2024"
+  ]
+ },
+ {
+  "input": "https://parfumsetmoi.fr/",
+  "output": []
+ },
+ {
+  "input": "https://parfumsetmoi.fr/0100ml.html/a%2fLP0461/sauvage_édition2024/%5Esauvage",
+  "output": [
+   "2flp0461",
+   "a9dition2024",
+   "5esauvage"
+  ]
+ },
+ {
+  "input": "https://WWW.Shop12345.COM/x^édition2024/a%2fÉDITION2024?x=12345abc",
+  "output": [
+   "a9dition2024",
+   "89dition2024"
+  ]
+ },
+ {
+  "input": "https://parfumsetmoi.fr/dior-sauvage-edp~1234cl",
+  "output": []
+ },
+ {
+  "input": "https://shop-b.co.uk/dior-sauvage-edp+sauvage",
+  "output": []
+ },
+ {
+  "input": "https://shop-b.co.uk/?id=0000000000000",
+  "output": []
+ },
+ {
+  "input": "https://shop-b.co.uk/",
+  "output": []
+ },
+ {
+  "input": "https://third.com/a%2f123456789012/000000000000/100ml/sauvage.html#LP0461",
+  "output": [
+   "2f123456789012"
+  ]
+ },
+ {
+  "input": "https://abc12.example/00012345678905/eau-de-parfum/07165323",
+  "output": [
+   "07165323"
+  ]
+ },
+ {
+  "input": "https://abc12.example/100ml/sauvage.1234cl/03348901419628/a1b2c/",
+  "output": [
+   "a1b2c"
+  ]
+ },
+ {
+  "input": "https://parfum-zentrum.de/432786735307/de",
+  "output": [
+   "432786735307"
+  ]
+ },
+ {
+  "input": "https://parfumsetmoi.fr/dior/9999999999994",
+  "output": []
+ },
+ {
+  "input": "https://abc12.example/",
+  "output": []
+ },
+ {
+  "input": "https://parfumsetmoi.fr/?x=12345abc",
+  "output": []
+ },
+ {
+  "input": "https://parfum-zentrum.de/2024.html/%5E12345678/%5E3348901419628?x=12345abc",
+  "output": [
+   "5e12345678",
+   "5e3348901419628"
+  ]
+ },
+ {
+  "input": "https://WWW.Shop12345.COM/036000291452.html/1234567890128/0100ml?x=12345abc",
+  "output": []
+ },
+ {
+  "input": "https://shop-a.com/?x=12345abc",
+  "output": []
+ },
+ {
+  "input": "https://third.com/%5ELP0461?x=12345abc",
+  "output": [
+   "5elp0461"
+  ]
+ },
+ {
+  "input": "https://shop-b.co.uk/5121#édition2024",
+  "output": []
+ },
+ {
+  "input": "https://parfumsetmoi.fr/%5E03348901419628/6253/a%2fsauvage",
+  "output": [
+   "5e03348901419628",
+   "2fsauvage"
+  ]
+ },
+ {
+  "input": "https://parfumsetmoi.fr/sku-123456/x^2024/a%2fÉDITION2024?id=12345678",
+  "output": [
+   "123456",
+   "89dition2024"
+  ]
+ },
+ {
+  "input": "https://parfumsetmoi.fr/sauvage+12345670?id=sku-123456",
+  "output": []
+ },
+ {
+  "input": "https://shop-a.com/sauvage~9999999999994/sauvage/x^2024/SKU_98765",
+  "output": [
+   "98765"
+  ]
+ },
+ {
+  "input": "https://shop-a.com/p/sauvage/2024.html?x=12345abc",
+  "output": []
+ },
+ {
+  "input": "https://third.com/x^LP0461",
+  "output": [
+   "lp0461"
+  ]
+ },
+ {
+  "input": "https://third.com/",
+  "output": []
+ },
+ {
+  "input": "https://parfumsetmoi.fr/x^édition2024",
+  "output": [
+   "a9dition2024"
+  ]
+ },
+ {
+  "input": "https://parfumsetmoi.fr/a%2f0000000000000/%C3%A92024x.html/x^nvprod7220018v",
+  "output": [
+   "2f0000000000000",
+   "a92024x",
+   "nvprod7220018v"
+  ]
+ },
+ {
+  "input": "https://shop-b.co.uk/a%2f12345/75708909742018?x=12345abc",
+  "output": [
+   "2f12345",
+   "75708909742018"
+  ]
+ },
+ {
+  "input": "https://parfum-zentrum.de/%5Esku-123456?x=12345abc",
+  "output": [
+   "5esku",
+   "123456"
+  ]
+ },
+ {
+  "input": "https://WWW.Shop12345.COM/03348901419628.html/12345oz.html/x^a1b2c/a%2fsku-123456#12345670",
+  "output": [
+   "a1b2c",
+   "2fsku",
+   "123456"
+  ]
+ },
+ {
+  "input": "https://parfum-zentrum.de/sauvage_1234/%5Eabcde",
+  "output": [
+   "5eabcde"
+  ]
+ },
+ {
+  "input": "https://WWW.Shop12345.COM/a%2fsauvage100/a%2f00012345678905",
+  "output": [
+   "2fsauvage100",
+   "2f00012345678905"
+  ]
+ },
+ {
+  "input": "https://parfum-zentrum.de/dior/sauvage?x=12345abc",
+  "output": []
+ },
+ {
+  "input": "https://parfum-zentrum.de//",
+  "output": []
+ },
+ {
+  "input": "https://shop-b.co.uk/%5E12345oz/sauvage_12345678/%5E%C3%A92024x/a%2f03348901419628?x=12345abc",
+  "output": [
+   "5e12345oz",
+   "12345678",
+   "a92024x",
+   "2f03348901419628"
+  ]
+ },
+ {
+  "input": "https://third.com/9999999999994.html/03348901419628",
+  "output": []
+ },
+ {
+  "input": "https://third.com/447674?id=p20110782",
+  "output": [
+   "447674"
+  ]
+ },
+ {
+  "input": "https://third.com/?id=abcde",
+  "output": []
+ },
+ {
+  "input": "https://WWW.Shop12345.COM/?x=12345abc",
+  "output": []
+ },
+ {
+  "input": "https://parfumsetmoi.fr/?id=2024",
+  "output": []
+ },
+ {
+  "input": "https://third.com/1234567890128/x^100ml#sku-123456",
+  "output": []
+ },
+ {
+  "input": "https://abc12.example/sauvage.html/a%2f%C3%A92024x?id=000000000000",
+  "output": [
+   "a92024x"
+  ]
+ },
+ {
+  "input": "https://abc12.example/x^12345670#sku-123456",
+  "output": []
+ },
+ {
+  "input": "https://WWW.Shop12345.COM/%C3%A92024x.html#sauvage",
+  "output": [
+   "a92024x"
+  ]
+ },
+ {
+  "input": "https://abc12.example/%C3%A92024x/x^LP0461/x^sauvage100/",
+  "output": [
+   "a92024x",
+   "lp0461",
+   "sauvage100"
+  ]
+ },
+ {
+  "input": "https://third.com/?id=%C3%A92024x",
+  "output": []
+ },
+ {
+  "input": "https://abc12.example/#12345oz",
+  "output": []
+ },
+ {
+  "input": "https://parfumsetmoi.fr/",
+  "output": []
+ },
+ {
+  "input": "https://parfum-zentrum.de/00012345678905.html/dior/7434429937505/z903408.html?id=2024",
+  "output": [
+   "7434429937505",
+   "z903408"
+  ]
+ },
+ {
+  "input": "https://third.com/x^1234567890128?id=1234",
+  "output": []
+ },
+ {
+  "input": "https://shop-a.com/x^ÉDITION2024/eau-de-parfum?id=%C3%A92024x",
+  "output": [
+   "89dition2024"
+  ]
+ },
+ {
+  "input": "https://shop-a.com/eau-de-parfum/12345678/036000291452",
+  "output": [
+   "12345678"
+  ]
+ },
+ {
+  "input": "https://shop-b.co.uk/x^12345oz/x^123456789012/%5Ea1b2c/",
+  "output": [
+   "5ea1b2c"
+  ]
+ },
+ {
+  "input": "https://abc12.example/x^1234cl",
+  "output": []
+ },
+ {
+  "input": "https://parfumsetmoi.fr/nvprod7220018v/%5ELP0461/p/dior-sauvage-edp~000000000000/",
+  "output": [
+   "nvprod7220018v",
+   "5elp0461"
+  ]
+ },
+ {
+  "input": "https://abc12.example/products/%5E12345670/a%2f20241/",
+  "output": [
+   "5e12345670",
+   "2f20241"
+  ]
+ },
+ {
+  "input": "https://parfumsetmoi.fr/x^12345678/a%2f03348901419628/%5E12345oz/00084550402",
+  "output": [
+   "12345678",
+   "2f03348901419628",
+   "5e12345oz",
+   "00084550402"
+  ]
+ },
+ {
+  "input": "https://shop-a.com/%5E%C3%A92024x/z903408.html#0000000000000",
+  "output": [
+   "a92024x",
+   "z903408"
+  ]
+ },
+ {
+  "input": "https://parfum-zentrum.de/sku-123456/nvprod7220018v.html/eau-de-parfum?x=12345abc",
+  "output": [
+   "123456",
+   "nvprod7220018v"
+  ]
+ },
+ {
+  "input": "https://abc12.example/#000000000000",
+  "output": []
+ },
+ {
+  "input": "https://third.com/dior-sauvage-edp-nvprod7220018v#036000291452",
+  "output": [
+   "nvprod7220018v"
+  ]
+ },
+ {
+  "input": "https://parfum-zentrum.de/",
+  "output": []
+ },
+ {
+  "input": "https://abc12.example/a%2fz903408/x^12345670",
+  "output": [
+   "2fz903408"
+  ]
+ },
+ {
+  "input": "https://WWW.Shop12345.COM/a%2fÉDITION2024/04341012372/",
+  "output": [
+   "89dition2024",
+   "04341012372"
+  ]
+ },
+ {
+  "input": "https://WWW.Shop12345.COM/z903408/sku-123456",
+  "output": [
+   "z903408",
+   "123456"
+  ]
+ },
+ {
+  "input": "https://abc12.example/x^%C3%A92024x/",
+  "output": [
+   "a92024x"
+  ]
+ },
+ {
+  "input": "https://parfumsetmoi.fr/?id=3348901419629",
+  "output": []
+ },
+ {
+  "input": "https://third.com/x^9999999999994/a%2f123456789012/%5E12345670?x=12345abc",
+  "output": [
+   "2f123456789012",
+   "5e12345670"
+  ]
+ },
+ {
+  "input": "https://parfum-zentrum.de/a%2f3348901419628#036000291452",
+  "output": [
+   "2f3348901419628"
+  ]
+ },
+ {
+  "input": "https://shop-b.co.uk/de/sauvage-1234cl/1234",
+  "output": []
+ },
+ {
+  "input": "https://shop-a.com/12345/x^a1b2c/a%2f3348901419628?x=12345abc",
+  "output": [
+   "12345",
+   "a1b2c",
+   "2f3348901419628"
+  ]
+ },
+ {
+  "input": "https://WWW.Shop12345.COM/x^036000291452/dior/%5Ez903408",
+  "output": [
+   "5ez903408"
+  ]
+ },
+ {
+  "input": "https://parfum-zentrum.de/SKU_98765.html/x^123456789012/",
+  "output": [
+   "98765"
+  ]
+ },
+ {
+  "input": "https://shop-b.co.uk/?id=12345670",
+  "output": []
+ },
+ {
+  "input": "https://third.com/z903408.html/z903408/213254409#123456789012",
+  "output": [
+   "z903408",
+   "z903408",
+   "213254409"
+  ]
+ },
+ {
+  "input": "https://WWW.Shop12345.COM/dior/1234567890128/12345oz/",
+  "output": []
+ },
+ {
+  "input": "https://third.com/4789782",
+  "output": [
+   "4789782"
+  ]
+ },
+ {
+  "input": "https://shop-a.com/091996925/sauvage.96385074",
+  "output": [
+   "091996925"
+  ]
+ },
+ {
+  "input": "https://WWW.Shop12345.COM/03348901419628.html/123456789012/1234?x=12345abc",
+  "output": []
+ },
+ {
+  "input": "https://third.com/000000000000.html/a%2fp1/000000000000.html",
+  "output": []
+ },
+ {
+  "input": "https://shop-b.co.uk/000000000000/%5E%C3%A92024x/10000ml",
+  "output": [
+   "a92024x"
+  ]
+ },
+ {
+  "input": "https://abc12.example/sauvage+03348901419628/ÉDITION2024.html/a%2f12345670/100ml.html?x=12345abc",
+  "output": [
+   "89dition2024",
+   "2f12345670"
+  ]
+ },
+ {
+  "input": "https://parfum-zentrum.de/1234567890128.html/12345678/sku-123456.html/x^z903408#1234",
+  "output": [
+   "12345678",
+   "123456",
+   "z903408"
+  ]
+ },
+ {
+  "input": "https://shop-b.co.uk/",
+  "output": []
+ },
+ {
+  "input": "https://shop-b.co.uk/%5Esauvage/a1b2c",
+  "output": [
+   "5esauvage",
+   "a1b2c"
+  ]
+ },
+ {
+  "input": "https://parfum-zentrum.de/dior/036000291452.html/a%2f1234cl/édition2024/",
+  "output": [
+   "2f1234cl",
+   "a9dition2024"
+  ]
+ },
+ {
+  "input": "https://WWW.Shop12345.COM/06888466/sauvage#z903408",
+  "output": []
+ },
+ {
+  "input": "https://WWW.Shop12345.COM/eau-de-parfum",
+  "output": []
+ },
+ {
+  "input": "https://third.com/00012345678905/%5E036000291452",
+  "output": [
+   "5e036000291452"
+  ]
+ },
+ {
+  "input": "https://parfumsetmoi.fr/#12345oz",
+  "output": []
+ },
+ {
+  "input": "https://parfumsetmoi.fr/x^00012345678905/x^2024/45822771370716/a%2f2024/",
+  "output": [
+   "2f2024"
+  ]
+ },
+ {
+  "input": "https://parfum-zentrum.de/eau-de-parfum/03277573/dior?x=12345abc",
+  "output": [
+   "03277573"
+  ]
+ },
+ {
+  "input": "https://third.com/",
+  "output": []
+ },
+ {
+  "input": "https://WWW.Shop12345.COM/123456789012?x=12345abc",
+  "output": []
+ },
+ {
+  "input": "https://shop-b.co.uk/x^0000000000000/a%2fédition2024?id=12345oz",
+  "output": [
+   "a9dition2024"
+  ]
+ },
+ {
+  "input": "https://third.com/de/17004396702714/x^SKU_98765/",
+  "output": [
+   "17004396702714",
+   "98765"
+  ]
+ },
+ {
+  "input": "https://shop-a.com",
+  "output": []
+ },
+ {
+  "input": "https://shop-a.com/",
+  "output": []
+ },
+ {
+  "input": "https://shop-a.com/SAUVAGE_Z903408/",
+  "output": [
+   "z903408"
+  ]
+ },
+ {
+  "input": "https://shop-a.com/sauvage-3348901419628",
+  "output": []
+ },
+ {
+  "input": "https://shop-a.com/sauvage-3348901419629",
+  "output": [
+   "3348901419629"
+  ]
+ },
+ {
+  "input": "https://shop-a.com/a/../b12345/./c",
+  "output": [
+   "b12345"
+  ]
+ },
+ {
+  "input": "https://shop-a.com/%7Eabc12",
+  "output": [
+   "7eabc12"
+  ]
+ },
+ {
+  "input": "https://shop-a.com/~abc12",
+  "output": [
+   "abc12"
+  ]
+ },
+ {
+  "input": "https://shop-a.com/été2024",
+  "output": [
+   "a92024"
+  ]
+ },
+ {
+  "input": "https://shop-a.com/a b12345",
+  "output": [
+   "20b12345"
+  ]
+ },
+ {
+  "input": "https://shop-a.com/x\\y12345",
+  "output": [
+   "y12345"
+  ]
+ },
+ {
+  "input": "mailto:ab12345@shop.example",
+  "output": [
+   "ab12345"
+  ]
+ },
+ {
+  "input": "data:text/plain,ab12345",
+  "output": [
+   "ab12345"
+  ]
+ }
+]
