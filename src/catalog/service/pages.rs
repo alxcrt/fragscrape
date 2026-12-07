@@ -226,13 +226,15 @@ pub(super) fn fetch_detail(entry: &CatalogRow, reading: Rc<Reading>) -> LocalBox
         if html.is_empty() {
             return Err(Error::not_found(format!("Perfume {}", row.id)));
         }
-        let mut perfume = parfumo_scraper::parse_details_html(&html, &url)?;
+        let mut doc = crate::html::Document::parse(&html);
+        let mut perfume = parfumo_scraper::parse_details_doc(&doc, &url)?;
         if !own_page(perfume.image_url.as_deref(), perfume.rating, &path, &row) {
             let foreign = file_name(perfume.image_url.as_deref()).to_owned();
             // Once more: the next request most likely leaves from an address that is not marked
             html = source::fetch_html(&url, Some(PAGE_HEADING), reading, None).await?;
             if !html.is_empty() {
-                perfume = parfumo_scraper::parse_details_html(&html, &url)?;
+                doc = crate::html::Document::parse(&html);
+                perfume = parfumo_scraper::parse_details_doc(&doc, &url)?;
             }
             if html.is_empty() || !own_page(perfume.image_url.as_deref(), perfume.rating, &path, &row) {
                 // Nothing of it is kept: what is stored for this perfume stays as it is
@@ -247,7 +249,7 @@ pub(super) fn fetch_detail(entry: &CatalogRow, reading: Rc<Reading>) -> LocalBox
             logger::info(format!("Perfume {} ({path}): another perfume's page ({foreign}) at first, its own page at the second request", row.id));
         }
         FAKE_PAGES.set(0);
-        store_page(&row, &path, &html, perfume)
+        store_page(&row, &path, &html, &doc, perfume)
     }
     .boxed_local()
 }
@@ -289,25 +291,19 @@ fn notes_without_levels(html: &str) -> bool {
 
 /// Store what a perfume's own page says: its barcode, whether its note levels are
 /// estimated, the perfume, the perfumes it calls similar, and the refreshed catalog entry.
-fn store_page(row: &CatalogRow, path: &str, html: &str, mut perfume: Perfume) -> Result<Perfume> {
-    if let Some(barcode) = source::parse_barcode(html) {
-        catalog::set_barcode(row.id, barcode)?;
-    }
-    catalog::set_notes_estimated(row.id, notes_without_levels(html))?;
-    let extras = source::parse_detail_extras(html);
+fn store_page(row: &CatalogRow, path: &str, html: &str, doc: &crate::html::Document, mut perfume: Perfume) -> Result<Perfume> {
+    let barcode = source::parse_barcode(html);
+    let estimated = notes_without_levels(html);
+    let extras = source::parse_detail_extras_doc(doc);
     if perfume.perfumer.as_deref().is_none_or(str::is_empty) {
         perfume.perfumer = extras.perfumer;
     }
     if perfume.description.as_deref().is_none_or(str::is_empty) {
         perfume.description = extras.description;
     }
-    database::save_perfume(&perfume)?;
-    // The cards of the strip, each put in the catalog: only their entries' ids are needed
-    let similar = source::parse_similar(html);
-    let similar: Vec<Similar> = put_in_catalog(&similar)?.into_iter().zip(&similar).map(|(id, card)| Similar { id, similarity: card.similarity }).collect();
-    catalog::set_similar(row.id, &similar)?;
+    let similar = source::parse_similar_doc(doc);
     let photo = perfume.image_url.as_deref();
-    catalog::upsert_item(&ListingItem {
+    let refreshed = ListingItem {
         path: Some(path.to_owned()),
         // An entry known by its photo alone keeps that photo's key: the page's may be another
         media_key: if row.path.as_deref().is_some_and(|path| !path.is_empty()) { source::media_key_from_src(photo) } else { row.media_key.clone() },
@@ -320,6 +316,18 @@ fn store_page(row: &CatalogRow, path: &str, html: &str, mut perfume: Perfume) ->
         rating: perfume.rating.or(row.rating),
         votes: perfume.total_ratings.or(row.votes),
         similarity: None,
+    };
+    catalog::raw_db().transaction(|| {
+        if let Some(barcode) = barcode {
+            catalog::set_barcode(row.id, barcode)?;
+        }
+        catalog::set_notes_estimated(row.id, estimated)?;
+        database::save_perfume(&perfume)?;
+        // The cards of the strip, each put in the catalog: only their entries' ids are needed
+        let similar: Vec<Similar> = put_in_catalog(&similar)?.into_iter().zip(&similar).map(|(id, card)| Similar { id, similarity: card.similarity }).collect();
+        catalog::set_similar(row.id, &similar)?;
+        catalog::upsert_item(&refreshed)?;
+        Ok(())
     })?;
     Ok(perfume)
 }

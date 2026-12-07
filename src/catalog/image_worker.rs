@@ -31,7 +31,7 @@
 //! few hundredths of a second and runs in the service, on a thread for computing
 //! (image_worker_client.rs, `seal_in_worker`).
 
-use std::io::{self, Read, Write};
+use std::io::{self, BufReader, BufWriter, Read, Write};
 use std::panic::{AssertUnwindSafe, catch_unwind};
 use std::process::ExitCode;
 use std::sync::mpsc::{self, RecvTimeoutError};
@@ -94,6 +94,7 @@ pub(super) fn request_head(rid: u64, width: u32, height: u32, image_length: usiz
     Some(head)
 }
 
+#[cfg(test)]
 fn request_of(mut frame: Vec<u8>) -> Option<Request> {
     let (rid, rest) = frame.split_first_chunk::<8>()?;
     let (width, rest) = rest.split_first_chunk::<4>()?;
@@ -112,21 +113,33 @@ const fn level_byte(level: Level) -> u8 {
     }
 }
 
-/// An answer as its frame: what is written before its body, and the body.
-fn reply_parts(reply: &Reply) -> (Vec<u8>, &[u8]) {
-    let (kind, rid, level, body): (u8, Option<u64>, Option<Level>, &[u8]) = match reply {
-        Reply::Mask { rid, mask } => (1, Some(*rid), None, mask),
-        Reply::NoMask { rid, error } => (2, Some(*rid), None, error.as_bytes()),
-        Reply::Log { level, message } => (3, None, Some(*level), message.as_bytes()),
-        Reply::Bye => (4, None, None, &[]),
+/// An answer as its frame: stack-allocated header bytes + length, and the borrowed body.
+fn reply_parts(reply: &Reply) -> ([u8; 13], usize, &[u8]) {
+    let mut head = [0u8; 13];
+    let (head_len, body): (usize, &[u8]) = match reply {
+        Reply::Mask { rid, mask } => {
+            head[4] = 1;
+            head[5..13].copy_from_slice(&rid.to_le_bytes());
+            (13, mask)
+        }
+        Reply::NoMask { rid, error } => {
+            head[4] = 2;
+            head[5..13].copy_from_slice(&rid.to_le_bytes());
+            (13, error.as_bytes())
+        }
+        Reply::Log { level, message } => {
+            head[4] = 3;
+            head[5] = level_byte(*level);
+            (6, message.as_bytes())
+        }
+        Reply::Bye => {
+            head[4] = 4;
+            (5, &[])
+        }
     };
-    let mut head = vec![0; 4];
-    head.push(kind);
-    head.extend(rid.map(u64::to_le_bytes).into_iter().flatten());
-    head.extend(level.map(level_byte));
-    let length = u32::try_from(head.len() - 4 + body.len()).unwrap_or(u32::MAX);
+    let length = u32::try_from(head_len - 4 + body.len()).unwrap_or(u32::MAX);
     head[..4].copy_from_slice(&length.to_le_bytes());
-    (head, body)
+    (head, head_len, body)
 }
 
 /// An answer read back from the body of its frame; `None` for what is no answer.
@@ -149,16 +162,17 @@ pub(super) fn reply_of(mut frame: Vec<u8>) -> Option<Reply> {
 }
 
 fn write_reply(output: &mut impl Write, reply: &Reply) -> io::Result<()> {
-    let (head, body) = reply_parts(reply);
-    if head.len() - 4 + body.len() > MAX_FRAME {
+    let (head, head_len, body) = reply_parts(reply);
+    if head_len - 4 + body.len() > MAX_FRAME {
         return Err(io::Error::new(io::ErrorKind::InvalidData, "an answer too long for a frame"));
     }
-    output.write_all(&head)?;
+    output.write_all(&head[..head_len])?;
     output.write_all(body)?;
     output.flush()
 }
 
-/// The next frame's body; `None` when the stream ended between two frames.
+/// The next frame's body; `None` when the stream ended between two frames (used by tests).
+#[cfg(test)]
 fn read_frame(input: &mut impl Read) -> io::Result<Option<Vec<u8>>> {
     let mut length = [0; 4];
     let mut read = 0;
@@ -178,6 +192,38 @@ fn read_frame(input: &mut impl Read) -> io::Result<Option<Vec<u8>>> {
     let mut frame = vec![0; length];
     input.read_exact(&mut frame)?;
     Ok(Some(frame))
+}
+
+/// Read the next request directly into its payload buffer without shifting the image bytes.
+fn read_request(input: &mut impl Read) -> io::Result<Option<Request>> {
+    let mut length = [0; 4];
+    let mut read = 0;
+    while read < length.len() {
+        match input.read(&mut length[read..]) {
+            Ok(0) if read == 0 => return Ok(None),
+            Ok(0) => return Err(io::ErrorKind::UnexpectedEof.into()),
+            Ok(n) => read += n,
+            Err(err) if err.kind() == io::ErrorKind::Interrupted => {}
+            Err(err) => return Err(err),
+        }
+    }
+    let length = u32::from_le_bytes(length) as usize;
+    if length > MAX_FRAME {
+        return Err(io::Error::new(io::ErrorKind::InvalidData, format!("a frame of {length} bytes")));
+    }
+    if length < 16 {
+        let mut discard = [0u8; 16];
+        input.read_exact(&mut discard[..length])?;
+        return Err(io::Error::new(io::ErrorKind::InvalidData, "a request too short"));
+    }
+    let mut head = [0u8; 16];
+    input.read_exact(&mut head)?;
+    let rid = u64::from_le_bytes(head[0..8].try_into().unwrap_or([0; 8]));
+    let width = u32::from_le_bytes(head[8..12].try_into().unwrap_or([0; 4]));
+    let height = u32::from_le_bytes(head[12..16].try_into().unwrap_or([0; 4]));
+    let mut image = vec![0u8; length - 16];
+    input.read_exact(&mut image)?;
+    Ok(Some(Request { rid, width, height, image }))
 }
 
 /// What this thread has logged since the last time, as frames: the service writes the lines
@@ -214,12 +260,12 @@ where
     forward_log(&mut output)?;
     // Requests are read on a thread of their own, so that the time without one can be
     // measured, and so that the service never waits to write one while a mask is computed
-    let (read, requests) = mpsc::channel::<io::Result<Request>>();
+    let (read, requests) = mpsc::sync_channel::<io::Result<Request>>(4);
     std::thread::Builder::new().name("image-worker-requests".to_owned()).spawn(move || {
         loop {
-            let request = match read_frame(&mut input) {
+            let request = match read_request(&mut input) {
                 Ok(None) => return,
-                Ok(Some(frame)) => request_of(frame).ok_or_else(|| io::Error::new(io::ErrorKind::InvalidData, "a request too short")),
+                Ok(Some(req)) => Ok(req),
                 Err(err) => Err(err),
             };
             let broken = request.is_err();
@@ -285,7 +331,7 @@ where
     if let Err(err) = rustix::process::setpriority_process(None, LOWEST_PRIORITY) {
         logger::warn(format!("Could not lower image worker priority: {err}"));
     }
-    serve(io::stdin(), io::stdout().lock(), idle, matte)
+    serve(BufReader::with_capacity(64 << 10, io::stdin()), BufWriter::with_capacity(64 << 10, io::stdout().lock()), idle, matte)
 }
 
 /// The image worker: what the executable does when its first argument is [`COMMAND`].

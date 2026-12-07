@@ -2,6 +2,7 @@
 //! robots.txt obeyed for the name the reader gives, one request per host at a time with a
 //! gap between them, and a day's rest for a host that refuses (webPages.ts).
 
+use std::borrow::Cow;
 use std::cell::{Cell, RefCell};
 use std::collections::HashMap;
 use std::future::Future;
@@ -44,6 +45,7 @@ impl PageReading {
 /// The name this reader gives shops, and the one their robots.txt is read for. It says what
 /// it is and no more: no contact address, which would name the service's owner to every shop.
 pub const PAGE_AGENT: &str = "PriceCheck/1.0";
+#[cfg(test)]
 const ROBOTS_TOKEN: &str = "PriceCheck";
 const MAX_PAGE_BYTES: usize = 6 * 1024 * 1024;
 const DAY_MS: i64 = 86_400_000;
@@ -298,6 +300,7 @@ fn request(url: &str, deadline: i64) -> Promise<Result<PageResponse>> {
 /// What a robots.txt says to one reader: the rules of the group that names it, or of the
 /// group for everyone when none does. Decided as the package robots-parser 3.0.1 decides,
 /// which the TypeScript asked (tests/golden/web_pages/robots.json asks the package).
+#[cfg(test)]
 #[derive(Debug, Default, PartialEq)]
 struct RobotRules {
     /// The group of the reader's own name, when the file has one
@@ -307,6 +310,7 @@ struct RobotRules {
 }
 
 /// The rules of one group of a robots.txt.
+#[cfg(test)]
 #[derive(Debug, Default, PartialEq)]
 struct Group {
     /// Each path pattern with whether it allows; in the file's order
@@ -316,14 +320,84 @@ struct Group {
 
 /// A reader's name as robots files are compared by it: lower case, without a version
 /// ("PriceCheck/1.0" is "pricecheck").
+#[cfg(test)]
 fn agent(name: &str) -> String {
     let lower = name.to_lowercase();
     js::trim(lower.split('/').next().unwrap_or("")).to_owned()
 }
 
-/// `%2a` as `%2A`: every escape with its digits in capitals.
-fn escapes_in_capitals(path: &str) -> String {
+/// Zero-allocation check whether `agent(value)` equals lowercase ASCII `own_name` or `"*"`.
+#[inline]
+fn match_agent(value: &str, own_name: &str) -> (bool, bool) {
+    let head = js::trim(value.split('/').next().unwrap_or(""));
+    if head == "*" {
+        return (false, true);
+    }
+    let is_own = if head.is_ascii() { head.len() == own_name.len() && head.eq_ignore_ascii_case(own_name) } else { head.to_lowercase() == own_name };
+    (is_own, false)
+}
+
+/// ASCII lookup table for characters that `encodeURI` (plus `%`) leaves unescaped.
+const URI_SAFE: [bool; 128] = {
+    let mut table = [false; 128];
+    let mut i = 0;
+    while i < 128 {
+        let b = i as u8;
+        table[i] = b.is_ascii_alphanumeric()
+            || matches!(
+                b,
+                b';' | b','
+                    | b'/'
+                    | b'?'
+                    | b':'
+                    | b'@'
+                    | b'&'
+                    | b'='
+                    | b'+'
+                    | b'$'
+                    | b'-'
+                    | b'_'
+                    | b'.'
+                    | b'!'
+                    | b'~'
+                    | b'*'
+                    | b'\''
+                    | b'('
+                    | b')'
+                    | b'#'
+                    | b'%'
+            );
+        i += 1;
+    }
+    table
+};
+
+const HEX_UPPER: &[u8; 16] = b"0123456789ABCDEF";
+
+/// `%2a` as `%2A`: every escape with its digits in capitals, borrowing when already canonical.
+fn escapes_in_capitals(path: &str) -> Cow<'_, str> {
     let bytes = path.as_bytes();
+    let mut needs_change = false;
+    let mut i = 0;
+    while i < bytes.len() {
+        if bytes[i] == b'%'
+            && let Some(&h1) = bytes.get(i + 1)
+            && let Some(&h2) = bytes.get(i + 2)
+            && h1.is_ascii_hexdigit()
+            && h2.is_ascii_hexdigit()
+        {
+            if h1.is_ascii_lowercase() || h2.is_ascii_lowercase() {
+                needs_change = true;
+                break;
+            }
+            i += 3;
+        } else {
+            i += 1;
+        }
+    }
+    if !needs_change {
+        return Cow::Borrowed(path);
+    }
     let mut out = String::with_capacity(path.len());
     let mut at = 0;
     while at < bytes.len() {
@@ -339,34 +413,89 @@ fn escapes_in_capitals(path: &str) -> String {
             at = next;
         }
     }
-    out
+    Cow::Owned(out)
 }
 
 /// A rule's pattern as it is compared: what an address cannot hold written as escapes
 /// (`encodeURI`, with every "%" left as it stands), the escapes in capitals.
-fn pattern(written: &str) -> String {
-    let mut out = String::with_capacity(written.len());
-    let mut utf8 = [0; 4];
-    for c in written.chars() {
-        if c.is_ascii_alphanumeric() || ";,/?:@&=+$-_.!~*'()#%".contains(c) {
-            out.push(c);
-        } else {
-            for byte in c.encode_utf8(&mut utf8).bytes() {
-                out.push_str(&format!("%{byte:02X}"));
+/// Borrows `written` directly when it needs no encoding or uppercasing; otherwise writes into `scratch`.
+fn pattern_into<'a>(written: &'a str, scratch: &'a mut String) -> &'a str {
+    let bytes = written.as_bytes();
+    let mut fast = true;
+    let mut i = 0;
+    while i < bytes.len() {
+        let b = bytes[i];
+        if b >= 128 || !URI_SAFE[usize::from(b)] {
+            fast = false;
+            break;
+        }
+        if b == b'%'
+            && let Some(&h1) = bytes.get(i + 1)
+            && let Some(&h2) = bytes.get(i + 2)
+            && h1.is_ascii_hexdigit()
+            && h2.is_ascii_hexdigit()
+        {
+            if h1.is_ascii_lowercase() || h2.is_ascii_lowercase() {
+                fast = false;
+                break;
             }
+            i += 3;
+            continue;
+        }
+        i += 1;
+    }
+    if fast {
+        return written;
+    }
+    scratch.clear();
+    scratch.reserve(written.len());
+    let mut utf8 = [0u8; 4];
+    let mut at = 0;
+    while at < bytes.len() {
+        let b = bytes[at];
+        if b < 128 {
+            if b == b'%' && bytes.get(at + 1).is_some_and(u8::is_ascii_hexdigit) && bytes.get(at + 2).is_some_and(u8::is_ascii_hexdigit) {
+                scratch.push('%');
+                scratch.push(char::from(bytes[at + 1].to_ascii_uppercase()));
+                scratch.push(char::from(bytes[at + 2].to_ascii_uppercase()));
+                at += 3;
+            } else if URI_SAFE[usize::from(b)] {
+                scratch.push(char::from(b));
+                at += 1;
+            } else {
+                scratch.push('%');
+                scratch.push(char::from(HEX_UPPER[usize::from(b >> 4)]));
+                scratch.push(char::from(HEX_UPPER[usize::from(b & 15)]));
+                at += 1;
+            }
+        } else {
+            let c = written[at..].chars().next().expect("valid UTF-8 char boundary");
+            for &byte in c.encode_utf8(&mut utf8).as_bytes() {
+                scratch.push('%');
+                scratch.push(char::from(HEX_UPPER[usize::from(byte >> 4)]));
+                scratch.push(char::from(HEX_UPPER[usize::from(byte & 15)]));
+            }
+            at += c.len_utf8();
         }
     }
-    escapes_in_capitals(&out)
+    scratch.as_str()
 }
 
 /// Whether a pattern matches a path from its start: "*" is any run of characters, "$" at
 /// the end is the path's end (the algorithm of Google's robots.txt reader, as the package has it).
 fn matches(pattern: &[u8], path: &[u8], lengths: &mut Vec<usize>) -> bool {
+    let Some(first_star) = pattern.iter().position(|&b| b == b'*') else {
+        return if let Some(prefix) = pattern.strip_suffix(b"$") { path == prefix } else { path.starts_with(pattern) };
+    };
+    if !path.starts_with(&pattern[..first_star]) {
+        return false;
+    }
     // The lengths of the path that match the pattern so far, the shortest first
     lengths.clear();
-    lengths.push(0);
-    for (at, &c) in pattern.iter().enumerate() {
-        if c == b'$' && at + 1 == pattern.len() {
+    lengths.push(first_star);
+    for (at, &c) in pattern[first_star..].iter().enumerate() {
+        let pos = first_star + at;
+        if c == b'$' && pos + 1 == pattern.len() {
             return lengths.last() == Some(&path.len());
         }
         if c == b'*' {
@@ -391,12 +520,25 @@ fn matches(pattern: &[u8], path: &[u8], lengths: &mut Vec<usize>) -> bool {
     true
 }
 
+/// Normalized path (with query unless empty) for robots.txt rule matching.
+fn robots_path(url: &str) -> Cow<'_, str> {
+    let from = url.find("://").map_or(0, |scheme| scheme + 3);
+    let path = url[from..].find('/').map_or("/", |start| &url[from + start..]);
+    let path = match path.split_once('?') {
+        Some((path, "")) => path,
+        _ => path,
+    };
+    escapes_in_capitals(path)
+}
+
+#[cfg(test)]
 impl RobotRules {
     /// Read a robots.txt for the reader named `token`: only its own group and the group of
     /// everyone are kept.
     fn parse(text: &str, token: &str) -> Self {
         let own_name = agent(token);
         let mut rules = Self::default();
+        let mut scratch = String::new();
         // Whether the group being read names this reader, and everyone
         let (mut own, mut any) = (false, false);
         let mut after_agents = true;
@@ -414,9 +556,9 @@ impl RobotRules {
                     (own, any) = (false, false);
                 }
                 if !value.is_empty() {
-                    let named = agent(value);
-                    own |= named == own_name;
-                    any |= named == "*";
+                    let (m_own, m_any) = match_agent(value, &own_name);
+                    own |= m_own;
+                    any |= m_any;
                 }
             } else if is("disallow") || is("allow") || is("crawl-delay") {
                 for (named, group) in [(own, &mut rules.own), (any, &mut rules.any)] {
@@ -432,7 +574,7 @@ impl RobotRules {
                             group.crawl_delay = Some(delay);
                         }
                     } else if !value.is_empty() {
-                        group.rules.push((pattern(value), is("allow")));
+                        group.rules.push((pattern_into(value, &mut scratch).to_owned(), is("allow")));
                     }
                 }
             }
@@ -455,21 +597,15 @@ impl RobotRules {
     /// the longest pattern that matches its path decides, an allowing one of two as long.
     fn allowed(&self, url: &str) -> bool {
         let Some(group) = self.group() else { return true };
-        // The path with what is asked (all after the host), without a "?" nothing follows
-        let from = url.find("://").map_or(0, |scheme| scheme + 3);
-        let path = url[from..].find('/').map_or("/", |start| &url[from + start..]);
-        let path = match path.split_once('?') {
-            Some((path, "")) => path,
-            _ => path,
-        };
-        let path = escapes_in_capitals(path);
+        let path = robots_path(url);
+        let path_bytes = path.as_bytes();
         let mut lengths = Vec::new();
         let mut decides: Option<&(String, bool)> = None;
         for rule in &group.rules {
-            if !matches(rule.0.as_bytes(), path.as_bytes(), &mut lengths) {
+            if decides.is_some_and(|found| rule.0.len() < found.0.len() || (rule.0.len() == found.0.len() && (!rule.1 || found.1))) {
                 continue;
             }
-            if decides.is_none_or(|found| rule.0.len() > found.0.len() || (rule.0.len() == found.0.len() && rule.1 && !found.1)) {
+            if matches(rule.0.as_bytes(), path_bytes, &mut lengths) {
                 decides = Some(rule);
             }
         }
@@ -515,13 +651,123 @@ async fn load_robots(key: String, mut at: String, first: Promise<Result<PageResp
     Ok(Rc::new(saved))
 }
 
+/// Best matching rule and crawl delay seen so far while streaming a robots.txt group.
+#[derive(Default)]
+struct StreamGroup {
+    present: bool,
+    crawl_delay: Option<f64>,
+    has_match: bool,
+    best_len: usize,
+    best_allow: bool,
+}
+
+impl StreamGroup {
+    #[inline]
+    const fn can_improve(&self, pat_len: usize, allow: bool) -> bool {
+        !self.has_match || pat_len > self.best_len || (pat_len == self.best_len && allow && !self.best_allow)
+    }
+
+    #[inline]
+    fn record(&mut self, pat_len: usize, allow: bool) {
+        if self.can_improve(pat_len, allow) {
+            self.has_match = true;
+            self.best_len = pat_len;
+            self.best_allow = allow;
+        }
+    }
+}
+
 /// What a robots.txt says to this reader ([`PAGE_AGENT`]) of the page at `url`, an address
 /// as [`read_pages`] writes it: whether the page may be read, and the seconds the file asks
 /// to be left between two requests. The decision made of every page read, from the file's
 /// text alone (benches/web.rs times it).
 pub fn robots_decision(text: &str, url: &str) -> (bool, Option<f64>) {
-    let rules = RobotRules::parse(text, ROBOTS_TOKEN);
-    (rules.allowed(url), rules.crawl_delay())
+    const OWN_NAME: &str = "pricecheck";
+    let path = robots_path(url);
+    let path_bytes = path.as_bytes();
+    let mut own_group = StreamGroup::default();
+    let mut any_group = StreamGroup::default();
+    let (mut own, mut any) = (false, false);
+    let mut after_agents = true;
+    let mut scratch = String::new();
+    let mut lengths = Vec::new();
+    for line in text.split(['\r', '\n']) {
+        let line = line.split('#').next().unwrap_or("");
+        let Some((key, value)) = line.split_once(':') else { continue };
+        let (key, value) = (js::trim(key), js::trim(value));
+        if key.is_empty() {
+            continue;
+        }
+        if key.eq_ignore_ascii_case("user-agent") {
+            if after_agents {
+                (own, any) = (false, false);
+            }
+            if !value.is_empty() {
+                let (m_own, m_any) = match_agent(value, OWN_NAME);
+                own |= m_own;
+                any |= m_any;
+            }
+            after_agents = false;
+            continue;
+        }
+        after_agents = true;
+        if !own && !any {
+            continue;
+        }
+        let allow = if key.eq_ignore_ascii_case("disallow") {
+            Some(false)
+        } else if key.eq_ignore_ascii_case("allow") {
+            Some(true)
+        } else if key.eq_ignore_ascii_case("crawl-delay") {
+            if own {
+                own_group.present = true;
+            }
+            if any {
+                any_group.present = true;
+            }
+            let delay = js::to_number(value);
+            if !delay.is_nan() {
+                if own {
+                    own_group.crawl_delay = Some(delay);
+                }
+                if any {
+                    any_group.crawl_delay = Some(delay);
+                }
+            }
+            continue;
+        } else {
+            continue;
+        };
+        if own {
+            own_group.present = true;
+        }
+        if any {
+            any_group.present = true;
+        }
+        if let Some(allow) = allow
+            && !value.is_empty()
+        {
+            let pat = pattern_into(value, &mut scratch);
+            let want_own = own && own_group.can_improve(pat.len(), allow);
+            let want_any = any && any_group.can_improve(pat.len(), allow);
+            if (want_own || want_any) && matches(pat.as_bytes(), path_bytes, &mut lengths) {
+                if want_own {
+                    own_group.record(pat.len(), allow);
+                }
+                if want_any {
+                    any_group.record(pat.len(), allow);
+                }
+            }
+        }
+    }
+    let chosen = if own_group.present {
+        &own_group
+    } else if any_group.present {
+        &any_group
+    } else {
+        return (true, None);
+    };
+    (!chosen.has_match || chosen.best_allow, chosen.crawl_delay)
 }
 
 /// Whether the host's robots.txt lets the reader read the page at `url`: read at most once

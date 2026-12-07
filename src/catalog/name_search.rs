@@ -484,15 +484,19 @@ impl Kind for Perfume {
 impl Perfume {
     /// The hit this is, when it names a perfume and its house.
     fn hit(self) -> Option<Hit> {
-        let name = self.name.as_deref().map(js::trim).unwrap_or_default();
-        let brand = self.brand.as_deref().map(js::trim).unwrap_or_default();
-        if name.is_empty() || brand.is_empty() || js::len(name) > 120 || js::len(brand) > 80 {
+        let raw_name = self.name?;
+        let raw_brand = self.brand?;
+        let name_trimmed = js::trim(&raw_name);
+        let brand_trimmed = js::trim(&raw_brand);
+        if name_trimmed.is_empty() || brand_trimmed.is_empty() || js::len(name_trimmed) > 120 || js::len(brand_trimmed) > 80 {
             return None;
         }
+        let name = if name_trimmed.len() == raw_name.len() { raw_name } else { name_trimmed.to_owned() };
+        let brand = if brand_trimmed.len() == raw_brand.len() { raw_brand } else { brand_trimmed.to_owned() };
         let whole = |number: Option<f64>| number.filter(|number| number.fract() == 0.0);
         Some(Hit {
-            brand: brand.to_owned(),
-            name: name.to_owned(),
+            brand,
+            name,
             year: whole(self.year).filter(|year| *year > 1700.0 && *year < 2100.0).map(|year| year as i64),
             sid: whole(self.sid).filter(|id| *id > 0.0 && *id < 1e9).map(|id| id as i64),
             slug: self.slug.filter(|slug| is_slug(slug)),
@@ -506,14 +510,14 @@ struct Perfumes(Vec<Hit>);
 
 impl Kind for Perfumes {
     fn of_list<'de, A: SeqAccess<'de>>(mut list: A) -> std::result::Result<Option<Self>, A::Error> {
-        let mut hits = Vec::new();
-        while let Some(Taken(perfume)) = list.next_element::<Taken<Perfume>>()? {
-            if hits.len() < HITS
-                && let Some(hit) = perfume.and_then(Perfume::hit)
-            {
+        let mut hits = Vec::with_capacity(HITS);
+        while hits.len() < HITS {
+            let Some(Taken(perfume)) = list.next_element::<Taken<Perfume>>()? else { break };
+            if let Some(hit) = perfume.and_then(Perfume::hit) {
                 hits.push(hit);
             }
         }
+        while list.next_element::<IgnoredAny>()?.is_some() {}
         Ok(Some(Self(hits)))
     }
 }
@@ -607,7 +611,7 @@ fn switched_off() -> bool {
 /// "and": the index wants every word, and finds "Oud & Roses" for "oud roses" but nothing
 /// useful for "oud and roses". At most 200 characters, cut between words.
 fn query_of(text: &str) -> String {
-    let phrase = search_phrase(&text.replace('&', " "));
+    let phrase = if text.contains('&') { search_phrase(&text.replace('&', " ")) } else { search_phrase(text) };
     let mut query = String::with_capacity(phrase.len());
     let mut words = phrase.split(' ').filter(|word| *word != "and");
     if let Some(first) = words.next() {

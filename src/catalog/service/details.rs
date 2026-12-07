@@ -283,7 +283,7 @@ fn stored_page(row: &CatalogRow) -> Result<Option<StoredPerfume>> {
 /// has the entry, as the catalog holds it at that moment, in its hand.
 pub(super) fn warm(row: Option<&CatalogRow>) -> Result<()> {
     let Some(row) = row else { return Ok(()) };
-    let old = stored_page(row)?.is_none_or(|cached| cached.age_seconds > DETAIL_FRESH_SECONDS);
+    let old = stored_page_age(row)?.is_none_or(|age| age > DETAIL_FRESH_SECONDS);
     if old || similar_of(row.id)?.is_none() {
         refresh_in_background(row);
     }
@@ -293,6 +293,32 @@ pub(super) fn warm(row: Option<&CatalogRow>) -> Result<()> {
         logger::error(format!("The second source's details of perfume {} could not be warmed: {}", row.id, err.message()));
     }
     Ok(())
+}
+
+/// Age in seconds of the stored first-source page, avoiding loading and parsing full JSON columns
+/// unless a test stand-in is installed.
+fn stored_page_age(row: &CatalogRow) -> Result<Option<f64>> {
+    let Some(path) = row.path.as_deref().filter(|path| !path.is_empty()) else { return Ok(None) };
+    let url = source::perfume_url(path);
+    match STORED_PERFUME_STAND_IN.with_borrow(Clone::clone) {
+        Some(answer) => Ok(answer(&url).map(|cached| cached.age_seconds)),
+        None => database::get_perfume_age_by_url(&url),
+    }
+}
+
+/// Whether a test stand-in for `stored_perfume` is currently installed.
+pub(super) fn has_stored_perfume_stand_in() -> bool {
+    STORED_PERFUME_STAND_IN.with_borrow(Option::is_some)
+}
+
+/// Only the stored first-source note pyramid, avoiding loading full perfume rows when no stand-in is set.
+fn stored_page_notes(row: &CatalogRow) -> Result<Option<Option<NotePyramid>>> {
+    let Some(path) = row.path.as_deref().filter(|path| !path.is_empty()) else { return Ok(None) };
+    let url = source::perfume_url(path);
+    match STORED_PERFUME_STAND_IN.with_borrow(Clone::clone) {
+        Some(answer) => Ok(answer(&url).map(|cached| cached.perfume.notes)),
+        None => Ok(database::get_perfume_notes_by_url(&url)?.map(Some)),
+    }
 }
 
 /// A perfume's notes from the two sources' details, as its full answer and a batch answer
@@ -305,6 +331,13 @@ fn notes_from(id: i64, first: Option<NotePyramid>, extra: Option<&SecondDetail>)
     let both = first.as_ref().is_some_and(given) && extra.and_then(|extra| extra.notes.as_ref()).is_some_and(given);
     let first_is_guess = both && catalog::notes_estimated(id)?;
     Ok(merge::merge_notes(first.map(Notes::from).as_ref(), extra, first_is_guess))
+}
+
+/// [`notes_from`] when `notes_estimated` was already loaded by the caller.
+pub(super) fn notes_from_prefetched(first: Option<NotePyramid>, extra: Option<&SecondDetail>, notes_estimated: bool) -> Option<Notes> {
+    let given = |notes: &NotePyramid| !(notes.top.is_empty() && notes.heart.is_empty() && notes.base.is_empty());
+    let both = first.as_ref().is_some_and(given) && extra.and_then(|extra| extra.notes.as_ref()).is_some_and(given);
+    merge::merge_notes(first.map(Notes::from).as_ref(), extra, both && notes_estimated)
 }
 
 /// What [`stored_notes`] knows of a perfume's notes.
@@ -333,8 +366,8 @@ pub(super) enum DetailSource {
 /// `knownDetail` and `storedDetail` of the TypeScript.
 pub(super) fn stored_notes(row: &CatalogRow, stored: Option<&StoredDetail>) -> Result<StoredNotes> {
     let extra = known(stored);
-    if let Some(cached) = stored_page(row)? {
-        return Ok(StoredNotes::Known(notes_from(row.id, cached.perfume.notes, extra)?));
+    if let Some(first_notes) = stored_page_notes(row)? {
+        return Ok(StoredNotes::Known(notes_from(row.id, first_notes, extra)?));
     }
     // The first source has no page for it: the second source's details are the whole
     // answer, once they are read or when it has none
@@ -462,12 +495,20 @@ fn answer(id: i64, row: &CatalogRow, base_url: &str, mut perfume: Perfume, extra
     let notes = notes_from(id, perfume.notes.take(), extra)?;
     let accords =
         merge::merge_accords(perfume.accords.as_deref().unwrap_or_default(), extra.map(|extra| extra.accords.as_slice()).unwrap_or_default(), merge::ACCORDS);
-    let mut similar = Vec::new();
-    for Similar { id, similarity } in similar_of(id)?.unwrap_or_default() {
-        if let Some(entry) = catalog::get_by_id(id)? {
-            similar.push(SimilarItem { item: items::to_item(&entry, base_url)?, similarity });
+    let similar_links = similar_of(id)?.unwrap_or_default();
+    let similar = if similar_links.is_empty() {
+        Vec::new()
+    } else {
+        let sim_ids: Vec<i64> = similar_links.iter().map(|s| s.id).collect();
+        let entries: HashMap<i64, CatalogRow> = catalog::get_by_ids(&sim_ids)?.into_iter().map(|row| (row.id, row)).collect();
+        let mut out = Vec::with_capacity(similar_links.len());
+        for Similar { id, similarity } in similar_links {
+            if let Some(entry) = entries.get(&id) {
+                out.push(SimilarItem { item: items::to_item(entry, base_url)?, similarity });
+            }
         }
-    }
+        out
+    };
     Ok(Detail {
         gender_from_second: if item.gender.is_none() { extra.and_then(|extra| extra.gender) } else { None },
         image_large: larger(ImageSize::Large, false)?,

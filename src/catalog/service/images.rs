@@ -41,13 +41,13 @@ use futures::FutureExt;
 use futures::future::{self, LocalBoxFuture};
 use rusqlite::params;
 
-use super::image_state::{has_photo, outdated, render_epoch};
+use super::image_state::{has_photo, outdated, outdated_meta, render_epoch};
 use super::photos::{PhotoSource, original};
 use super::render::{Priority, enqueue_image, photo_pixels};
-use crate::catalog::catalog::{self, StoredImage};
+use crate::catalog::catalog::{self, ImageBounds, ImageMeta, StoredImage};
 use crate::catalog::cutout::{self, IMAGE_SIZES, ImageSize, Sizes, opaque_bounds};
 use crate::catalog::image_process::with_alpha;
-use crate::catalog::image_variant::{Variant, photo_box, remember, remembered, render_variant, variant_key};
+use crate::catalog::image_variant::{Variant, has_remembered, photo_box, remember, remembered, render_variant, render_variant_image, variant_key};
 use crate::errors::Result;
 use crate::pixels::{self, Image, Kernel};
 use crate::rt;
@@ -102,9 +102,9 @@ fn answered(answer: Option<ImageResult>) -> Answer {
 }
 
 /// A stored cut-out as it is answered, with its render time.
-fn cut_out(id: i64, stored: StoredImage) -> Result<ImageResult> {
-    let version = render_epoch(catalog::get_image_meta(id)?.as_ref().map(|meta| meta.rendered_at.as_str()));
-    Ok(ImageResult { body: Bytes::from(stored.data), content_type: stored.content_type, is_final: true, version })
+fn cut_out_with_meta(stored: StoredImage, meta: Option<&ImageMeta>) -> ImageResult {
+    let version = render_epoch(meta.map(|meta| meta.rendered_at.as_str()));
+    ImageResult { body: Bytes::from(stored.data), content_type: stored.content_type, is_final: true, version }
 }
 
 /// Whether the plain photo is stored at a width. (Asked without reading the picture, which
@@ -140,11 +140,12 @@ pub fn image(id: i64, size: ImageSize) -> LocalBoxFuture<'static, Result<Option<
 /// [`image`] up to its first wait.
 fn begin_image(id: i64, size: ImageSize) -> Result<Answer> {
     if let Some(stored) = catalog::get_image(id, size.width())? {
+        let meta = catalog::get_image_meta(id)?;
         // Keep serving an older model's cut-out, but move its re-render up the queue
-        if outdated(id)? {
+        if outdated_meta(id, meta.as_ref())? {
             enqueue_image(id, Priority::Viewed)?;
         }
-        return Ok(answered(Some(cut_out(id, stored)?)));
+        return Ok(answered(Some(cut_out_with_meta(stored, meta.as_ref()))));
     }
     let Some(row) = catalog::get_by_id(id)? else { return Ok(answered(None)) };
     if !has_photo(&row)? {
@@ -207,6 +208,7 @@ struct VariantSource {
     /// Whether it is the cut-out, not the plain photo
     is_final: bool,
     version: Option<i64>,
+    bounds: Option<ImageBounds>,
 }
 
 /// A source picture: in hand, or still in the store.
@@ -227,7 +229,7 @@ enum Picture {
 /// (VARIANTS_IN_THE_MAKING, looked at and entered with no await between) is a promise
 /// others share.
 pub async fn image_variant(id: i64, variant: &Variant) -> Result<Option<ImageResult>> {
-    let Some(VariantSource { picture, is_final, version }) = variant_source(id).await? else { return Ok(None) };
+    let Some(VariantSource { picture, is_final, version, bounds: recorded_bounds }) = variant_source(id).await? else { return Ok(None) };
     let key = if is_final { cache_key(id, version, variant) } else { format!("{id}:plain:{}", variant_key(variant)) };
     let answer = |body| Ok(Some(ImageResult { body, content_type: variant.format.content_type().to_owned(), is_final, version }));
     if let Some(known) = remembered(&key) {
@@ -237,8 +239,7 @@ pub async fn image_variant(id: i64, variant: &Variant) -> Result<Option<ImageRes
     let making = match VARIANTS_IN_THE_MAKING.with_borrow(|making| making.get(&key).cloned()) {
         Some(making) => making,
         None => {
-            // The box recorded with the cut-out, and the cut-out itself: read together
-            let recorded = if variant.trim && is_final { catalog::get_image_meta(id)?.and_then(|meta| meta.bounds) } else { None };
+            let recorded = if variant.trim && is_final { recorded_bounds } else { None };
             let body = match picture {
                 Picture::InHand(body) => body,
                 Picture::Stored(width) => match catalog::get_image(id, width)? {
@@ -252,16 +253,18 @@ pub async fn image_variant(id: i64, variant: &Variant) -> Result<Option<ImageRes
             let making = rt::Promise::new(async move {
                 let entered = entered;
                 let made = rt::blocking(move || {
+                    if variant.trim && is_final && recorded.is_none() {
+                        // Rendered before boxes were recorded: decode once to measure and render
+                        let picture = pixels::decode_rgba(&body)?;
+                        let bounds = opaque_bounds(&picture.data, picture.width, picture.height);
+                        return render_variant_image(picture, &variant, bounds.as_ref());
+                    }
                     let bounds = if !variant.trim {
                         None
                     } else if !is_final {
                         photo_box(&body)?
-                    } else if recorded.is_some() {
-                        recorded
                     } else {
-                        // Rendered before boxes were recorded: measure it
-                        let picture = pixels::decode_rgba(&body)?;
-                        opaque_bounds(&picture.data, picture.width, picture.height)
+                        recorded
                     };
                     render_variant(&body, &variant, bounds.as_ref())
                 })
@@ -282,17 +285,28 @@ pub async fn image_variant(id: i64, variant: &Variant) -> Result<Option<ImageRes
 
 /// The largest stored cut-out; while there is none, the plain photo (which starts what any image request starts).
 async fn variant_source(id: i64) -> Result<Option<VariantSource>> {
-    for size in [ImageSize::Xl, ImageSize::Large, ImageSize::Small] {
-        if !catalog::has_final_image(id, size.width())? {
-            continue;
-        }
-        if outdated(id)? {
+    let largest: Option<u32> = catalog::raw_db()
+        .get(
+            "SELECT MAX(width) FROM image_cache_v4 WHERE id = ? AND width IN (?, ?, ?)",
+            params![id, IMAGE_SIZES.xl, IMAGE_SIZES.large, IMAGE_SIZES.small],
+            |row| row.get::<_, Option<u32>>(0),
+        )?
+        .flatten();
+    if let Some(width) = largest {
+        let meta = catalog::get_image_meta(id)?;
+        if outdated_meta(id, meta.as_ref())? {
             enqueue_image(id, Priority::Viewed)?;
         }
-        let version = render_epoch(catalog::get_image_meta(id)?.as_ref().map(|meta| meta.rendered_at.as_str()));
-        return Ok(Some(VariantSource { picture: Picture::Stored(size.width()), is_final: true, version }));
+        let version = render_epoch(meta.as_ref().map(|meta| meta.rendered_at.as_str()));
+        let bounds = meta.and_then(|meta| meta.bounds);
+        return Ok(Some(VariantSource { picture: Picture::Stored(width), is_final: true, version, bounds }));
     }
-    Ok(image(id, ImageSize::Xl).await?.map(|ImageResult { body, is_final, version, .. }| VariantSource { picture: Picture::InHand(body), is_final, version }))
+    Ok(image(id, ImageSize::Xl).await?.map(|ImageResult { body, is_final, version, .. }| VariantSource {
+        picture: Picture::InHand(body),
+        is_final,
+        version,
+        bounds: None,
+    }))
 }
 
 /// The key a made image is kept under: the perfume, the render time of the cut-out it was
@@ -310,7 +324,7 @@ pub fn image_variant_ready(id: i64, variant: &Variant) -> Result<bool> {
         return Ok(false);
     }
     let version = render_epoch(catalog::get_image_meta(id)?.as_ref().map(|meta| meta.rendered_at.as_str()));
-    Ok(remembered(&cache_key(id, version, variant)).is_some())
+    Ok(has_remembered(&cache_key(id, version, variant)))
 }
 
 /// The largest size of a cut-out rendered before that size existed, built from the photo

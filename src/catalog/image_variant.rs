@@ -22,16 +22,16 @@
 //! many a minute, see the routes), and what is made is kept within a fixed size.
 
 use std::cell::RefCell;
+use std::collections::HashMap;
 
 use bytes::Bytes;
-use indexmap::IndexMap;
 
 use crate::catalog::catalog::ImageBounds;
 use crate::catalog::image_process::silhouette;
 use crate::errors::{Error, Result};
 use crate::http::Query;
 use crate::js;
-use crate::pixels::{self, Fit, Kernel};
+use crate::pixels::{self, Fit, Image, Kernel};
 
 /// The widths an image is made in; a requested width is rounded up to the next one.
 const WIDTHS: [u32; 10] = [96, 160, 240, 320, 480, 640, 720, 960, 1200, 1440];
@@ -51,12 +51,16 @@ pub enum Format {
 impl Format {
     /// The format an extension of an image URL asks for (`jpeg` is `jpg`), in any case of letters.
     pub fn of_extension(extension: &str) -> Option<Self> {
-        match extension.to_lowercase().as_str() {
-            "webp" => Some(Format::Webp),
-            "avif" => Some(Format::Avif),
-            "png" => Some(Format::Png),
-            "jpg" | "jpeg" => Some(Format::Jpg),
-            _ => None,
+        if extension.eq_ignore_ascii_case("webp") {
+            Some(Format::Webp)
+        } else if extension.eq_ignore_ascii_case("avif") {
+            Some(Format::Avif)
+        } else if extension.eq_ignore_ascii_case("png") {
+            Some(Format::Png)
+        } else if extension.eq_ignore_ascii_case("jpg") || extension.eq_ignore_ascii_case("jpeg") {
+            Some(Format::Jpg)
+        } else {
+            None
         }
     }
 
@@ -193,9 +197,24 @@ fn colour(hex: &str) -> Result<[u8; 3]> {
 /// smaller.
 pub fn render_variant(source: &[u8], v: &Variant, bounds: Option<&ImageBounds>) -> Result<Vec<u8>> {
     let side = v.width.max(1) as usize;
-    let mut image = match bounds.filter(|_| v.trim) {
+    let image = match bounds.filter(|_| v.trim) {
+        Some(_) => pixels::decode(source)?,
+        // Nothing is cut out first: a large JPEG may come out of its decoder smaller
+        None => pixels::decode_for_resize(source, side, side, Fit::Inside)?,
+    };
+    render_variant_image(image, v, bounds)
+}
+
+/// [`render_variant`] on an already-decoded [`Image`], avoiding a second decode when the
+/// caller decoded the cut-out to measure its bounds.
+pub(crate) fn render_variant_image(image: Image, v: &Variant, bounds: Option<&ImageBounds>) -> Result<Vec<u8>> {
+    let side = v.width.max(1) as usize;
+    let bg_rgb = match &v.bg {
+        Some(bg) => Some(colour(bg)?),
+        None => None,
+    };
+    let image = match bounds.filter(|_| v.trim) {
         Some(bounds) => {
-            let image = pixels::decode(source)?;
             let (width, height) = (image.width as f64, image.height as f64);
             let left = js::min(width - 1.0, js::max(0.0, (bounds.x * width).floor()));
             let top = js::min(height - 1.0, js::max(0.0, (bounds.y * height).floor()));
@@ -204,21 +223,30 @@ pub fn render_variant(source: &[u8], v: &Variant, bounds: Option<&ImageBounds>) 
             if [left, top, w, h].iter().any(|v| v.is_nan()) {
                 return Err(Error::new("The bottle's box is not a box"));
             }
-            let (w, h) = (w as usize, h as usize);
-            let image = image.extract(left as usize, top as usize, w, h)?;
+            let (left, top, w, h) = (left as usize, top as usize, w as usize, h as usize);
             if v.pad > 0.0 {
                 let margin = js::round(w.max(h) as f64 * v.pad / 100.0) as usize;
-                image.into_rgba().extend(margin, margin, margin, margin, [0, 0, 0, 0])
+                let extracted = image.extract(left, top, w, h)?;
+                if let Some(bg) = bg_rgb {
+                    // Flattening a transparent margin onto `bg` yields `bg` directly: avoid RGBA alloc + extend + flatten
+                    let flat = extracted.flatten(bg);
+                    flat.extend(margin, margin, margin, margin, [bg[0], bg[1], bg[2], 255])
+                } else {
+                    extracted.into_rgba().extend(margin, margin, margin, margin, [0, 0, 0, 0])
+                }
+            } else {
+                let extracted = image.extract(left, top, w, h)?;
+                if let Some(bg) = bg_rgb { extracted.flatten(bg) } else { extracted }
+            }
+        }
+        None => {
+            if let Some(bg) = bg_rgb {
+                image.flatten(bg)
             } else {
                 image
             }
         }
-        // Nothing is cut out first: a large JPEG may come out of its decoder smaller
-        None => pixels::decode_for_resize(source, side, side, Fit::Inside)?,
     };
-    if let Some(bg) = &v.bg {
-        image = image.flatten(colour(bg)?);
-    }
     let image = image.resize_inside(side, side, true, Kernel::Lanczos3)?;
     match v.format {
         Format::Avif => pixels::encode_avif(&image, 62, 3),
@@ -258,25 +286,96 @@ pub fn photo_box(photo: &[u8]) -> Result<Option<ImageBounds>> {
     }))
 }
 
-/// Made images, most recently used last; the oldest go when the total passes the limit.
+/// Made images, in an O(1) LRU cache; the oldest go when the total passes the limit.
 const MEMORY_BYTES: usize = 96 * 1024 * 1024;
+
+struct Entry {
+    key: String,
+    body: Bytes,
+    prev: Option<usize>,
+    next: Option<usize>,
+}
 
 #[derive(Default)]
 struct Memory {
-    images: IndexMap<String, Bytes>,
+    /// Key to arena slot index
+    images: HashMap<String, usize>,
+    /// Arena slots (`None` when freed and listed in `free`)
+    slots: Vec<Option<Entry>>,
+    free: Vec<usize>,
+    /// Least recently used entry
+    head: Option<usize>,
+    /// Most recently used entry
+    tail: Option<usize>,
     held: usize,
+}
+
+impl Memory {
+    fn unlink(&mut self, idx: usize) {
+        let (prev, next) = {
+            let entry = self.slots[idx].as_ref().expect("live LRU slot");
+            (entry.prev, entry.next)
+        };
+        match prev {
+            Some(p) => self.slots[p].as_mut().expect("prev slot").next = next,
+            None => self.head = next,
+        }
+        match next {
+            Some(n) => self.slots[n].as_mut().expect("next slot").prev = prev,
+            None => self.tail = prev,
+        }
+        let entry = self.slots[idx].as_mut().expect("live LRU slot");
+        entry.prev = None;
+        entry.next = None;
+    }
+
+    fn push_tail(&mut self, idx: usize) {
+        let old_tail = self.tail;
+        if let Some(t) = old_tail {
+            self.slots[t].as_mut().expect("tail slot").next = Some(idx);
+        } else {
+            self.head = Some(idx);
+        }
+        let entry = self.slots[idx].as_mut().expect("live LRU slot");
+        entry.prev = old_tail;
+        entry.next = None;
+        self.tail = Some(idx);
+    }
+
+    fn touch(&mut self, idx: usize) {
+        if self.tail == Some(idx) {
+            return;
+        }
+        self.unlink(idx);
+        self.push_tail(idx);
+    }
+
+    fn evict_head(&mut self) -> bool {
+        let Some(idx) = self.head else { return false };
+        self.unlink(idx);
+        let entry = self.slots[idx].take().expect("head slot");
+        self.images.remove(&entry.key);
+        self.held -= entry.body.len();
+        self.free.push(idx);
+        true
+    }
 }
 
 thread_local! {
     static MEMORY: RefCell<Memory> = RefCell::new(Memory::default());
 }
 
+/// Whether `key` is currently cached in memory (O(1), no LRU mutation and no `Bytes` clone).
+pub(crate) fn has_remembered(key: &str) -> bool {
+    MEMORY.with_borrow(|memory| memory.images.contains_key(key))
+}
+
 /// A made image kept under `key`, if it is still there; it then counts as just used.
 pub fn remembered(key: &str) -> Option<Bytes> {
     MEMORY.with_borrow_mut(|memory| {
-        let (key, body) = memory.images.shift_remove_entry(key)?;
-        memory.images.insert(key, body.clone());
-        Some(body)
+        let &idx = memory.images.get(key)?;
+        memory.touch(idx);
+        memory.slots[idx].as_ref().map(|entry| entry.body.clone())
     })
 }
 
@@ -284,14 +383,33 @@ pub fn remembered(key: &str) -> Option<Bytes> {
 /// the limit is held (an image larger than the limit is not kept at all).
 pub fn remember(key: &str, body: Bytes) {
     MEMORY.with_borrow_mut(|memory| {
-        if let Some(before) = memory.images.shift_remove(key) {
-            memory.held -= before.len();
+        if let Some(&idx) = memory.images.get(key) {
+            let entry = memory.slots[idx].as_mut().expect("live LRU slot");
+            memory.held -= entry.body.len();
+            memory.held += body.len();
+            entry.body = body;
+            memory.touch(idx);
+        } else {
+            memory.held += body.len();
+            let entry = Entry { key: key.to_owned(), body, prev: None, next: None };
+            let idx = match memory.free.pop() {
+                Some(slot) => {
+                    memory.slots[slot] = Some(entry);
+                    slot
+                }
+                None => {
+                    let slot = memory.slots.len();
+                    memory.slots.push(Some(entry));
+                    slot
+                }
+            };
+            memory.images.insert(key.to_owned(), idx);
+            memory.push_tail(idx);
         }
-        memory.held += body.len();
-        memory.images.insert(key.to_owned(), body);
         while memory.held > MEMORY_BYTES {
-            let Some((_, oldest)) = memory.images.shift_remove_index(0) else { break };
-            memory.held -= oldest.len();
+            if !memory.evict_head() {
+                break;
+            }
         }
     });
 }

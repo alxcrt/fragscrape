@@ -20,8 +20,8 @@ use regex::Regex;
 use serde::{Deserialize, Serialize};
 
 use crate::catalog::markets::{Market, market_currency};
-use crate::catalog::normalize::{normalize_text, strength, token_weight, tokenize};
-use crate::catalog::prices::{BOTTLE_ML, MAX_PRICE, Offer, Rates, Sold, convert, own_offers, sizes_in_text};
+use crate::catalog::normalize::{normalize_onto, normalize_text, strength, token_weight, tokenize, tokens_of};
+use crate::catalog::prices::{BOTTLE_ML, MAX_PRICE, Offer, OwnCheck, Rates, Sold, convert, link_path_tokens, sizes_in_text};
 use crate::catalog::web_offers::{market_offers, storefront};
 use crate::html::{Document, Node, selector};
 use crate::{clock, js};
@@ -574,17 +574,25 @@ fn amount_in(text: &str) -> Option<f64> {
     let digits = |from: usize| bytes[from.min(bytes.len())..].iter().take_while(|c| c.is_ascii_digit()).count();
     let separator = |at: usize, which: u8| bytes.get(at) == Some(&which);
     let cents = |from: usize| (1..=2).contains(&digits(from)) && from + digits(from) == bytes.len();
-    let number = |written: String| written.parse::<f64>().ok();
     let whole = digits(0);
     if whole == 0 {
         return None;
     }
     // 89 · 89.9 · 89,90
     if whole == bytes.len() {
-        return number(s.to_owned());
+        return s.parse::<f64>().ok();
     }
-    if (separator(whole, b'.') || separator(whole, b',')) && cents(whole + 1) {
-        return number(s.replacen(',', ".", 1));
+    if separator(whole, b'.') && cents(whole + 1) {
+        return s.parse::<f64>().ok();
+    }
+    if separator(whole, b',') && cents(whole + 1) {
+        if bytes.len() <= 64 {
+            let mut buf = [0u8; 64];
+            buf[..bytes.len()].copy_from_slice(bytes);
+            buf[whole] = b'.';
+            return std::str::from_utf8(&buf[..bytes.len()]).ok()?.parse::<f64>().ok();
+        }
+        return s.replacen(',', ".", 1).parse::<f64>().ok();
     }
     // 1.029,90 · 1,029.90
     if whole > 3 {
@@ -596,7 +604,24 @@ fn amount_in(text: &str) -> Option<f64> {
             at += 4;
         }
         if at > whole && separator(at, decimal) && cents(at + 1) {
-            return number(s.chars().filter(|c| *c != char::from(group)).map(|c| if c == char::from(decimal) { '.' } else { c }).collect());
+            if bytes.len() <= 64 {
+                let mut buf = [0u8; 64];
+                let mut len = 0;
+                for &b in bytes {
+                    if b != group {
+                        buf[len] = if b == decimal { b'.' } else { b };
+                        len += 1;
+                    }
+                }
+                return std::str::from_utf8(&buf[..len]).ok()?.parse::<f64>().ok();
+            }
+            return s
+                .chars()
+                .filter(|c| *c != char::from(group))
+                .map(|c| if c == char::from(decimal) { '.' } else { c })
+                .collect::<String>()
+                .parse::<f64>()
+                .ok();
         }
     }
     None
@@ -636,6 +661,9 @@ struct SizeStated {
 }
 
 fn size_text(value: &str) -> SizeStated {
+    if value.is_empty() {
+        return SizeStated { stated: false, size: None };
+    }
     let found = sizes_in_text(value, true);
     let mut sizes: Vec<f64> = Vec::new();
     for ml in found.metric.into_iter().chain(found.ounces) {
@@ -643,7 +671,7 @@ fn size_text(value: &str) -> SizeStated {
             sizes.push(ml);
         }
     }
-    let pack = PACK.is_match(value);
+    let pack = value.contains(['x', 'X', '×']) && PACK.is_match(value);
     SizeStated { stated: pack || !sizes.is_empty(), size: if !pack && sizes.len() == 1 { sizes.first().copied() } else { None } }
 }
 
@@ -748,9 +776,12 @@ impl<'h> Records<'h, '_> {
     }
 
     /// A quantity as a text the size reader reads
-    fn quantity(&self, value: Id) -> String {
+    fn quantity(&self, value: Id) -> Cow<'h, str> {
         let heap = self.heap;
         if let Js::Text(text) = heap.at(value) {
+            if !text.as_bytes().contains(&b'_') {
+                return Cow::Borrowed(text);
+            }
             // "50_00_ml" is 50.00 ml: `v.replace(/(\d)_(\d)/g, '$1.$2').replace(/_/g, ' ')`
             let bytes = text.as_bytes();
             let mut out = String::with_capacity(text.len());
@@ -767,10 +798,10 @@ impl<'h> Records<'h, '_> {
                     at = end;
                 }
             }
-            return out;
+            return Cow::Owned(out);
         }
         if heap.fields(value).is_none() {
-            return String::new();
+            return Cow::Borrowed("");
         }
         let said = |key: &str| heap.text(heap.field(value, key));
         let code = heap.text(heap.or(heap.field(value, "unitCode"), heap.field(value, "unitText"))).unwrap_or_default().to_lowercase();
@@ -783,17 +814,27 @@ impl<'h> Records<'h, '_> {
             "__proto__" => Some("[object Object]"),
             _ => None,
         };
-        match unit {
+        Cow::Owned(match unit {
             Some(unit) => format!("{} {unit}", said("value").unwrap_or_default()),
             None => [said("name"), said("value"), said("description")].into_iter().flatten().collect::<Vec<_>>().join(" "),
-        }
+        })
     }
 
     fn size_at(&self, level: Level) -> SizeStated {
         let heap = self.heap;
-        let mut fields: Vec<String> = Vec::new();
+        let mut fields = String::new();
+        let mut push_field = |part: &str| {
+            if !part.is_empty() {
+                if !fields.is_empty() {
+                    fields.push(' ');
+                }
+                fields.push_str(part);
+            }
+        };
         for key in ["size", "netContent", "hasMeasurement", "weight"] {
-            fields.extend(heap.array(self.field(level, key)).map(|value| self.quantity(value)));
+            for value in heap.array(self.field(level, key)) {
+                push_field(&self.quantity(value));
+            }
         }
         for property in heap.array(self.field(level, "additionalProperty")) {
             if heap.fields(property).is_none() {
@@ -801,11 +842,19 @@ impl<'h> Records<'h, '_> {
             }
             let name = heap.text(heap.or(heap.field(property, "name"), heap.field(property, "propertyID"))).unwrap_or_default();
             if names_a_size(&name) || size_text(&heap.text(heap.field(property, "value")).unwrap_or_default()).stated {
-                fields.push(self.quantity(property));
+                push_field(&self.quantity(property));
             }
         }
-        let field = size_text(&fields.join(" "));
-        if field.stated { field } else { size_text(&heap.text(self.field(level, "name")).unwrap_or_default()) }
+        if !fields.is_empty() {
+            let field = size_text(&fields);
+            if field.stated {
+                return field;
+            }
+        }
+        match heap.text(self.field(level, "name")) {
+            Some(name) => size_text(&name),
+            None => SizeStated { stated: false, size: None },
+        }
     }
 
     /// Every offer below a product, each with its path. `None` when there is no end to them.
@@ -841,7 +890,8 @@ impl<'h> Records<'h, '_> {
             .iter()
             .map(|&offer| {
                 let item = self.resolve(heap.field(offer, "itemOffered"));
-                let own: Vec<Level> = std::iter::once(offer).chain(item).map(Level::of).collect();
+                let own_arr = [Level::of(offer), Level::of(item.unwrap_or(offer))];
+                let own = &own_arr[..1 + usize::from(item.is_some())];
                 let stated = own.iter().chain(names_the_size.then_some(&n)).map(|level| self.size_at(*level)).find(|size| size.stated);
                 let (price, spec) = self.price_of(offer);
                 let along = || own.iter().chain(&chain).copied();
@@ -875,6 +925,19 @@ impl<'h> Records<'h, '_> {
     }
 }
 
+/// Visit every `[itemprop]` descendant of `node` whose nearest `[itemscope]` ancestor is `node`,
+/// in document order, without descending past nested `[itemscope]` boundaries.
+fn walk_itemprops<'a>(node: Node<'a>, visit: &mut impl FnMut(Node<'a>)) {
+    for child in node.children() {
+        if child.attr("itemprop").is_some() {
+            visit(child);
+        }
+        if child.attr("itemscope").is_none() {
+            walk_itemprops(child, visit);
+        }
+    }
+}
+
 /// A microdata item as the object the TypeScript made of it: its `itemtype`s as `@type`,
 /// and every `itemprop` that is its own (not of an item inside it), an item inside as an
 /// object in turn.
@@ -887,10 +950,7 @@ fn micro<'a>(heap: &mut Heap<'a>, el: Node<'a>, depth: usize) -> Id {
     }
     // What the object is made from, once a property named `__proto__` was set (see below)
     let mut made_from: Option<Vec<Id>> = None;
-    for child in el.find(selector!("[itemprop]")).iter() {
-        if child.parents().find(|above| above.attr("itemscope").is_some()) != Some(el) {
-            continue;
-        }
+    walk_itemprops(el, &mut |child| {
         let value = if child.attr("itemscope").is_some() {
             micro(heap, child, depth + 1)
         } else {
@@ -930,7 +990,7 @@ fn micro<'a>(heap: &mut Heap<'a>, el: Node<'a>, depth: usize) -> Id {
             };
             fields.insert(Cow::Borrowed(key), set);
         }
-    }
+    });
     // An object made from a list is no record to the TypeScript's reader of objects, unless
     // it has a property `constructor` of its own
     if made_from.is_some() && !fields.contains_key("constructor") {
@@ -1166,67 +1226,108 @@ fn digits_only(word: &str) -> bool {
     !word.is_empty() && word.bytes().all(|c| c.is_ascii_digit())
 }
 
+fn compact_normalized(text: &str) -> String {
+    let mut out = normalize_text(text);
+    out.retain(|c| c != ' ');
+    out
+}
+
+/// Whether `format!(" {haystack} ").contains(&format!(" {needle} "))` for normalized strings.
+fn has_whole_phrase(haystack: &str, needle: &str) -> bool {
+    if needle.is_empty() {
+        return haystack.is_empty();
+    }
+    let bytes = haystack.as_bytes();
+    let mut from = 0;
+    while let Some(found) = haystack[from..].find(needle) {
+        let start = from + found;
+        let end = start + needle.len();
+        if (start == 0 || bytes[start - 1] == b' ') && (end == bytes.len() || bytes[end] == b' ') {
+            return true;
+        }
+        from = start + 1;
+    }
+    false
+}
+
+/// Precomputed identity state for one [`Sold`] perfume, reused across every product offer
+/// of a page or every search snippet.
+pub(crate) struct PreparedSold {
+    house_compact: String,
+    house_norm: String,
+    known: HashSet<String>,
+    own_check: OwnCheck,
+}
+
+impl PreparedSold {
+    pub(crate) fn new(sold: &Sold) -> Self {
+        let house_norm = normalize_text(&sold.house);
+        let mut house_compact = house_norm.clone();
+        house_compact.retain(|c| c != ' ');
+        let known: HashSet<String> = tokenize(&format!("{} {} {}", sold.house, sold.name, sold.version.as_deref().unwrap_or(""))).into_iter().collect();
+        let own_check = OwnCheck::new(sold);
+        Self { house_compact, house_norm, known, own_check }
+    }
+
+    pub(crate) fn identity(&self, names: &[String], brands: &[String], link_tokens: Option<&str>, ask: &JudgeAsk<'_>) -> Option<Refusal> {
+        let mut own_brand = false;
+        for brand in brands {
+            let b = compact_normalized(brand);
+            if !b.is_empty() && !self.house_compact.is_empty() && (b.contains(&self.house_compact) || self.house_compact.contains(&b)) {
+                own_brand = true;
+            } else if (ask.knows_house)(brand) {
+                return Some(Refusal::AnotherHouse);
+            }
+        }
+        let mut norm_buf = String::new();
+        let mut joined_buf = String::new();
+        let mut any_meaningful = false;
+        for name in names {
+            norm_buf.clear();
+            normalize_onto(name, &mut norm_buf);
+            if !tokens_of(&norm_buf).any(|word| token_weight(word) >= 1.0 && !digits_only(word)) {
+                continue;
+            }
+            any_meaningful = true;
+            let has_house = has_whole_phrase(&norm_buf, &self.house_norm);
+            if !own_brand && !has_house {
+                return Some(Refusal::HouseNotNamed);
+            }
+            let named = if own_brand && !has_house { (ask.names)(&format!("{} {name}", ask.sold.house)) } else { (ask.names)(name) };
+            if !named {
+                return Some(Refusal::NotNamedFirst);
+            }
+            if !self.own_check.accepts(link_tokens, name) {
+                return Some(Refusal::NotOwnBottle);
+            }
+            joined_buf.clear();
+            let mut all_known = true;
+            for word in tokens_of(&norm_buf) {
+                if !joined_buf.is_empty() {
+                    joined_buf.push(' ');
+                }
+                joined_buf.push_str(word);
+                if all_known && !self.known.contains(word) && token_weight(word) >= 1.0 && !digits_only(word) {
+                    all_known = false;
+                }
+            }
+            if !all_known && strength(&joined_buf, true).is_none() {
+                return Some(Refusal::NotAFragrance);
+            }
+        }
+        if !any_meaningful {
+            return Some(Refusal::NotNamedFirst);
+        }
+        None
+    }
+}
+
 /// Whether what a record is named and branded says it is the perfume asked for: `None`
 /// when it does, or why not.
 pub fn identity(names: &[String], brands: &[String], link: &str, ask: &JudgeAsk<'_>) -> Option<Refusal> {
-    #[derive(PartialEq)]
-    enum Says {
-        Own,
-        Other,
-        Unknown,
-    }
-    let compact = |text: &str| normalize_text(text).replace(' ', "");
-    let house_compact = compact(&ask.sold.house);
-    let brands: Vec<Says> = brands
-        .iter()
-        .map(|brand| {
-            let b = compact(brand);
-            if !b.is_empty() && !house_compact.is_empty() && (b.contains(&house_compact) || house_compact.contains(&b)) {
-                Says::Own
-            } else if (ask.knows_house)(brand) {
-                Says::Other
-            } else {
-                Says::Unknown
-            }
-        })
-        .collect();
-    if brands.contains(&Says::Other) {
-        return Some(Refusal::AnotherHouse);
-    }
-    let own_brand = brands.contains(&Says::Own);
-    let house = normalize_text(&ask.sold.house);
-    let names: Vec<&String> = names.iter().filter(|name| tokenize(name).iter().any(|word| token_weight(word) >= 1.0 && !digits_only(word))).collect();
-    if names.is_empty() {
-        return Some(Refusal::NotNamedFirst);
-    }
-    let known: HashSet<String> = tokenize(&format!("{} {} {}", ask.sold.house, ask.sold.name, ask.sold.version.as_deref().unwrap_or(""))).into_iter().collect();
-    for name in names {
-        let has_house = format!(" {} ", normalize_text(name)).contains(&format!(" {house} "));
-        if !own_brand && !has_house {
-            return Some(Refusal::HouseNotNamed);
-        }
-        let named = if own_brand && !has_house { (ask.names)(&format!("{} {name}", ask.sold.house)) } else { (ask.names)(name) };
-        if !named {
-            return Some(Refusal::NotNamedFirst);
-        }
-        let candidate = Offer {
-            shop: String::new(),
-            ml: 100.0,
-            price: 1.0,
-            currency: String::new(),
-            link: Some(link.to_owned()),
-            title: Some(name.clone()),
-            verified: None,
-        };
-        if own_offers(&[candidate], ask.sold, true).is_empty() {
-            return Some(Refusal::NotOwnBottle);
-        }
-        let words = tokenize(name);
-        if strength(&words.join(" "), true).is_none() && !words.iter().all(|word| known.contains(word) || token_weight(word) < 1.0 || digits_only(word)) {
-            return Some(Refusal::NotAFragrance);
-        }
-    }
-    None
+    let prepared = PreparedSold::new(ask.sold);
+    let link_tokens = link_path_tokens(link);
+    prepared.identity(names, brands, link_tokens.as_deref(), ask)
 }
 
 /// A day as zod's `iso.date()` takes it: "2026-12-01", a day the calendar has.
@@ -1326,8 +1427,10 @@ pub fn judge_products(products: &[ShopProduct], link: &str, ask: &JudgeAsk<'_>) 
     let mut refused: Vec<Refusal> = if products.is_empty() { vec![Refusal::NoProductRecords] } else { Vec::new() };
     let currency = market_currency(ask.market);
     let mut matching: Vec<&ProductPath> = Vec::new();
+    let prepared = PreparedSold::new(ask.sold);
+    let link_tokens = link_path_tokens(link);
     for path in products.iter().flat_map(|product| &product.offers) {
-        match identity(&path.names, &path.brands, link, ask).or_else(|| offer_refusal(path, currency, ask.at, ask.table)) {
+        match prepared.identity(&path.names, &path.brands, link_tokens.as_deref(), ask).or_else(|| offer_refusal(path, currency, ask.at, ask.table)) {
             Some(invalid) => refused.push(invalid),
             None => matching.push(path),
         }
@@ -1352,6 +1455,7 @@ pub fn judge_products(products: &[ShopProduct], link: &str, ask: &JudgeAsk<'_>) 
             prices[at].1.push(value);
         }
     }
+    let shop = if preferred.is_empty() { String::new() } else { storefront(link) };
     let mut offers: Vec<Offer> = Vec::new();
     for path in preferred {
         let Some((price, size)) = priced(path) else { continue };
@@ -1361,7 +1465,7 @@ pub fn judge_products(products: &[ShopProduct], link: &str, ask: &JudgeAsk<'_>) 
         }
         let title = path.names.iter().find(|name| !normalize_text(name).is_empty()).map_or_else(String::new, |name| js::take(name, 200));
         let offer = Offer {
-            shop: storefront(link),
+            shop: shop.clone(),
             ml: size,
             price: price.amount,
             currency: price.currency.clone(),

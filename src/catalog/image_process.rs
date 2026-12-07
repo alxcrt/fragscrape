@@ -6,8 +6,11 @@
 //! Everything here is pure computing: the service calls it through
 //! [`crate::rt::blocking`]. The arithmetic over masks is the TypeScript's, value for value.
 
+use std::sync::LazyLock;
+
 use serde::Serialize;
 
+use crate::catalog::glass_seal::dilate;
 use crate::errors::Result;
 use crate::js;
 use crate::pixels::{self, Fit, Kernel};
@@ -78,37 +81,9 @@ const PURE: u8 = 4;
 /// px: breaks in faint outlines narrower than ~2x this are sealed
 const SEAL: usize = 3;
 
-/// Box dilation of a binary mask with the given radius, in O(n).
-fn dilate(mask: &[u8], width: usize, height: usize, r: usize) -> Vec<u8> {
-    let mut tmp = vec![0u8; mask.len()];
-    for (from, to) in mask.chunks_exact(width).zip(tmp.chunks_exact_mut(width)) {
-        let mut count: u32 = from[..r.min(width)].iter().map(|&v| u32::from(v)).sum();
-        for x in 0..width {
-            if x + r < width {
-                count += u32::from(from[x + r]);
-            }
-            if x > r {
-                count -= u32::from(from[x - r - 1]);
-            }
-            to[x] = u8::from(count > 0);
-        }
-    }
-    let mut out = vec![0u8; mask.len()];
-    let mut counts = vec![0u32; width];
-    for row in tmp.chunks_exact(width).take(r.min(height)) {
-        counts.iter_mut().zip(row).for_each(|(count, &v)| *count += u32::from(v));
-    }
-    for y in 0..height {
-        if y + r < height {
-            counts.iter_mut().zip(&tmp[(y + r) * width..]).for_each(|(count, &v)| *count += u32::from(v));
-        }
-        if y > r {
-            counts.iter_mut().zip(&tmp[(y - r - 1) * width..]).for_each(|(count, &v)| *count -= u32::from(v));
-        }
-        out[y * width..(y + 1) * width].iter_mut().zip(&counts).for_each(|(to, &count)| *to = u8::from(count > 0));
-    }
-    out
-}
+static MATTE_CURVE: LazyLock<[f32; 256]> = LazyLock::new(|| std::array::from_fn(|m| smoothstep(m as f64 / 255.0, 0.25, 0.75) as f32));
+static DARK_CURVE: LazyLock<[f32; 256]> = LazyLock::new(|| std::array::from_fn(|d| smoothstep(d as f64, 70.0, 120.0) as f32));
+static STUDIO_EDGE_CURVE: LazyLock<[f64; 256]> = LazyLock::new(|| std::array::from_fn(|d| smoothstep(d as f64, f64::from(PURE), f64::from(PURE) + 24.0)));
 
 fn pure_white_border_ratio(rgba: &[u8], width: usize, height: usize) -> f64 {
     let (mut white, mut total) = (0usize, 0usize);
@@ -139,13 +114,6 @@ fn neighbours(p: usize, width: usize, n: usize, mut visit: impl FnMut(usize)) {
     }
 }
 
-/// The pixels of the border from which a flood starts, in the TypeScript's order.
-fn seeds(width: usize, height: usize) -> impl Iterator<Item = usize> {
-    let rows = (0..width).flat_map(move |x| [x, (height - 1) * width + x]);
-    let columns = (0..height).flat_map(move |y| [y * width, y * width + width - 1]);
-    rows.chain(columns)
-}
-
 /// Studio photos on pure white: the photo itself outlines the product more precisely
 /// than the model, especially clear glass (slightly grey, never pure white).
 /// - outside = pure white connected to the border
@@ -155,39 +123,85 @@ fn seeds(width: usize, height: usize) -> impl Iterator<Item = usize> {
 /// - anti-aliased outline from the pixel's distance to white
 fn studio_matte(matte: &[u8], width: usize, height: usize, rgba: &[u8]) -> Vec<u8> {
     let n = width * height;
-    let dist: Vec<u8> = (0..n).map(|p| distance(rgba, p)).collect();
+    let dist: Vec<u8> = rgba.as_chunks::<4>().0.iter().take(n).map(|p| 255 - p[0].min(p[1]).min(p[2])).collect();
 
     // Morphological closing: thicken the product's outline before the flood so small breaks
     // in faint glass outlines are sealed, then give the margin back to the white background.
     // The model's view helps where the photo has no outline at all (very clear glass walls)
-    let non_white: Vec<u8> = (0..n).map(|p| u8::from(dist[p] > PURE || matte[p] > 80)).collect();
+    let non_white: Vec<u8> = dist.iter().zip(matte).map(|(&d, &m)| u8::from(d > PURE || m > 80)).collect();
     let barrier = dilate(&non_white, width, height, SEAL);
     drop(non_white);
 
     let mut outside = vec![0u8; n];
-    let mut queue: Vec<u32> = Vec::with_capacity(n);
-    for p in seeds(width, height) {
+    let mut stack: Vec<(usize, usize)> = Vec::new();
+    let seed = |x: usize, y: usize, stack: &mut Vec<(usize, usize)>| {
+        let p = y * width + x;
         if outside[p] == 0 && barrier[p] == 0 {
-            outside[p] = 1;
-            queue.push(p as u32);
+            stack.push((x, y));
+        }
+    };
+    for x in 0..width {
+        seed(x, 0, &mut stack);
+        if height > 1 {
+            seed(x, height - 1, &mut stack);
         }
     }
-    let mut head = 0;
-    while head < queue.len() {
-        let p = queue[head] as usize;
-        head += 1;
-        neighbours(p, width, n, |q| {
-            if outside[q] == 0 && barrier[q] == 0 {
-                outside[q] = 1;
-                queue.push(q as u32);
+    for y in 1..height.saturating_sub(1) {
+        seed(0, y, &mut stack);
+        if width > 1 {
+            seed(width - 1, y, &mut stack);
+        }
+    }
+    // Scanline flood fill for outside, collecting only boundary pixels adjacent to `barrier`
+    let mut frontier: Vec<u32> = Vec::new();
+    while let Some((sx, y)) = stack.pop() {
+        let row = y * width;
+        if outside[row + sx] != 0 || barrier[row + sx] != 0 {
+            continue;
+        }
+        let mut left = sx;
+        while left > 0 && outside[row + left - 1] == 0 && barrier[row + left - 1] == 0 {
+            left -= 1;
+        }
+        let mut right = sx;
+        while right + 1 < width && outside[row + right + 1] == 0 && barrier[row + right + 1] == 0 {
+            right += 1;
+        }
+        outside[row + left..=row + right].fill(1);
+        // Track pixels on this span that border a barrier (left/right/above/below)
+        let left_hit = left > 0 && barrier[row + left - 1] != 0;
+        let right_hit = right + 1 < width && barrier[row + right + 1] != 0;
+        let up_row = y.checked_sub(1).map(|ny| ny * width);
+        let down_row = (y + 1 < height).then_some((y + 1) * width);
+        for x in left..=right {
+            let touches_barrier = (x == left && left_hit)
+                || (x == right && right_hit)
+                || up_row.is_some_and(|r| barrier[r + x] != 0)
+                || down_row.is_some_and(|r| barrier[r + x] != 0);
+            if touches_barrier {
+                frontier.push((row + x) as u32);
             }
-        });
+        }
+        for ny in [y.checked_sub(1), (y + 1 < height).then_some(y + 1)].into_iter().flatten() {
+            let nrow = ny * width;
+            let mut in_span = false;
+            for x in left..=right {
+                if outside[nrow + x] == 0 && barrier[nrow + x] == 0 {
+                    if !in_span {
+                        stack.push((x, ny));
+                        in_span = true;
+                    }
+                } else {
+                    in_span = false;
+                }
+            }
+        }
     }
     drop(barrier);
-    // Grow back over the sealing margin, through background white only
-    let mut frontier: Vec<u32> = (0..n).filter(|&p| outside[p] != 0).map(|p| p as u32).collect();
+    // Grow back over the sealing margin, through background white only (from boundary frontier only)
+    let mut next: Vec<u32> = Vec::new();
     for _ in 0..=SEAL {
-        let mut next = Vec::new();
+        next.clear();
         for &p in &frontier {
             neighbours(p as usize, width, n, |q| {
                 if outside[q] == 0 && dist[q] <= PURE {
@@ -196,131 +210,227 @@ fn studio_matte(matte: &[u8], width: usize, height: usize, rgba: &[u8]) -> Vec<u
                 }
             });
         }
-        frontier = next;
+        std::mem::swap(&mut frontier, &mut next);
+        if frontier.is_empty() {
+            break;
+        }
     }
 
     // Keep only regions connected to the model's product (strong matte), drop specks
     let mut keep = vec![0u8; n];
-    queue.clear();
-    for p in 0..n {
-        if outside[p] == 0 && matte[p] > 128 {
-            keep[p] = 1;
-            queue.push(p as u32);
-        }
-    }
-    let mut head = 0;
-    while head < queue.len() {
-        let p = queue[head] as usize;
-        head += 1;
-        neighbours(p, width, n, |q| {
-            if keep[q] == 0 && outside[q] == 0 {
-                keep[q] = 1;
-                queue.push(q as u32);
+    stack.clear();
+    for y in 0..height {
+        let row = y * width;
+        let o_row = &outside[row..row + width];
+        let m_row = &matte[row..row + width];
+        for x in 0..width {
+            if o_row[x] == 0 && m_row[x] > 128 && keep[row + x] == 0 {
+                stack.push((x, y));
+                while let Some((sx, cy)) = stack.pop() {
+                    let crow = cy * width;
+                    if keep[crow + sx] != 0 || outside[crow + sx] != 0 {
+                        continue;
+                    }
+                    let mut left = sx;
+                    while left > 0 && keep[crow + left - 1] == 0 && outside[crow + left - 1] == 0 {
+                        left -= 1;
+                    }
+                    let mut right = sx;
+                    while right + 1 < width && keep[crow + right + 1] == 0 && outside[crow + right + 1] == 0 {
+                        right += 1;
+                    }
+                    keep[crow + left..=crow + right].fill(1);
+                    for ny in [cy.checked_sub(1), (cy + 1 < height).then_some(cy + 1)].into_iter().flatten() {
+                        let nrow = ny * width;
+                        let mut in_span = false;
+                        for nx in left..=right {
+                            if keep[nrow + nx] == 0 && outside[nrow + nx] == 0 {
+                                if !in_span {
+                                    stack.push((nx, ny));
+                                    in_span = true;
+                                }
+                            } else {
+                                in_span = false;
+                            }
+                        }
+                    }
+                }
             }
-        });
+        }
     }
 
+    let edge_curve = &*STUDIO_EDGE_CURVE;
     let mut out = vec![0u8; n];
-    for p in 0..n {
-        if keep[p] == 0 {
-            continue;
+    for y in 0..height {
+        let row = y * width;
+        let has_up = y > 0;
+        let has_down = y + 1 < height;
+        for x in 0..width {
+            let p = row + x;
+            if keep[p] == 0 {
+                continue;
+            }
+            if dist[p] <= PURE && matte[p] < 20 {
+                continue; // real see-through gap
+            }
+            let edge =
+                (x > 0 && keep[p - 1] == 0) || (x + 1 < width && keep[p + 1] == 0) || (has_up && keep[p - width] == 0) || (has_down && keep[p + width] == 0);
+            out[p] = if edge { js::round(255.0 * edge_curve[usize::from(dist[p])].max(f64::from(matte[p]) / 255.0)) as u8 } else { 255 };
         }
-        if dist[p] <= PURE && matte[p] < 20 {
-            continue; // real see-through gap
-        }
-        let mut edge = false;
-        neighbours(p, width, n, |q| edge |= keep[q] == 0);
-        out[p] = if edge {
-            js::round(255.0 * smoothstep(f64::from(dist[p]), f64::from(PURE), f64::from(PURE) + 24.0).max(f64::from(matte[p]) / 255.0)) as u8
-        } else {
-            255
-        };
     }
     out
 }
 
 fn model_matte(matte: &[u8], width: usize, height: usize, rgba: Option<&[u8]>) -> Vec<u8> {
     let n = width * height;
+    let matte_lut = &*MATTE_CURVE;
+    let dark_lut = &*DARK_CURVE;
     // The TypeScript keeps these in a Float32Array: every value is rounded to 32 bits when
     // it is stored, and compared and combined as a 64-bit number when it is read
-    let mut a: Vec<f32> = (0..n)
-        .map(|p| {
-            let mut v = smoothstep(f64::from(matte[p]) / 255.0, 0.25, 0.75) as f32;
-            // On a white studio background, clearly dark pixels are product even where the model
-            // hesitates (glossy black caps); light shadows stay below this range
-            if let Some(rgba) = rgba {
-                v = f64::from(v).max(smoothstep(f64::from(distance(rgba, p)), 70.0, 120.0)) as f32;
-            }
-            v
-        })
-        .collect();
+    let mut a: Vec<f32> = match rgba {
+        Some(rgba) => matte
+            .iter()
+            .zip(rgba.as_chunks::<4>().0)
+            .map(|(&m, p)| {
+                let v = matte_lut[usize::from(m)];
+                let d = 255 - p[0].min(p[1]).min(p[2]);
+                v.max(dark_lut[usize::from(d)])
+            })
+            .collect(),
+        None => matte.iter().map(|&m| matte_lut[usize::from(m)]).collect(),
+    };
 
     let mut outside = vec![0u8; n];
-    let mut queue: Vec<u32> = Vec::with_capacity(n);
-    for p in seeds(width, height) {
+    let mut stack: Vec<(usize, usize)> = Vec::new();
+    let seed = |x: usize, y: usize, stack: &mut Vec<(usize, usize)>| {
+        let p = y * width + x;
         if f64::from(a[p]) > 0.02 {
-            continue;
+            return;
         }
         if rgba.is_some_and(|rgba| distance(rgba, p) > HARD) {
-            continue;
+            return;
         }
         if outside[p] == 0 && f64::from(a[p]) < 0.5 {
-            outside[p] = 1;
-            queue.push(p as u32);
+            stack.push((x, y));
+        }
+    };
+    for x in 0..width {
+        seed(x, 0, &mut stack);
+        if height > 1 {
+            seed(x, height - 1, &mut stack);
         }
     }
-    let mut head = 0;
-    while head < queue.len() {
-        let p = queue[head] as usize;
-        head += 1;
-        neighbours(p, width, n, |q| {
-            if outside[q] == 0 && f64::from(a[q]) < 0.5 {
-                outside[q] = 1;
-                queue.push(q as u32);
-            }
-        });
+    for y in 1..height.saturating_sub(1) {
+        seed(0, y, &mut stack);
+        if width > 1 {
+            seed(width - 1, y, &mut stack);
+        }
     }
-    for p in 0..n {
-        if outside[p] != 0 {
+    while let Some((sx, y)) = stack.pop() {
+        let row = y * width;
+        if outside[row + sx] != 0 || a[row + sx] >= 0.5 {
             continue;
         }
-        let mut edge = false;
-        neighbours(p, width, n, |q| edge |= outside[q] != 0);
-        // Real see-through gaps (ring caps, a stiletto arch) are white and the model is sure
-        // they are background: leave those transparent
-        let real_gap = matte[p] < 20 && rgba.is_none_or(|rgba| distance(rgba, p) <= HARD);
-        if !edge && !real_gap {
-            a[p] = 1.0;
+        let mut left = sx;
+        while left > 0 && outside[row + left - 1] == 0 && a[row + left - 1] < 0.5 {
+            left -= 1;
+        }
+        let mut right = sx;
+        while right + 1 < width && outside[row + right + 1] == 0 && a[row + right + 1] < 0.5 {
+            right += 1;
+        }
+        outside[row + left..=row + right].fill(1);
+        for ny in [y.checked_sub(1), (y + 1 < height).then_some(y + 1)].into_iter().flatten() {
+            let nrow = ny * width;
+            let mut in_span = false;
+            for x in left..=right {
+                if outside[nrow + x] == 0 && a[nrow + x] < 0.5 {
+                    if !in_span {
+                        stack.push((x, ny));
+                        in_span = true;
+                    }
+                } else {
+                    in_span = false;
+                }
+            }
+        }
+    }
+    for y in 0..height {
+        let row = y * width;
+        let has_up = y > 0;
+        let has_down = y + 1 < height;
+        for x in 0..width {
+            let p = row + x;
+            if outside[p] != 0 {
+                continue;
+            }
+            let edge = (x > 0 && outside[p - 1] != 0)
+                || (x + 1 < width && outside[p + 1] != 0)
+                || (has_up && outside[p - width] != 0)
+                || (has_down && outside[p + width] != 0);
+            // Real see-through gaps (ring caps, a stiletto arch) are white and the model is sure
+            // they are background: leave those transparent
+            let real_gap = matte[p] < 20 && rgba.is_none_or(|rgba| distance(rgba, p) <= HARD);
+            if !edge && !real_gap {
+                a[p] = 1.0;
+            }
         }
     }
 
-    // The smallest of each pixel and its eight neighbours: first along the rows, then
-    // along the columns (the smallest of nine is the smallest of three smallest of three)
-    let mut along_rows = vec![0f32; n];
-    for (from, to) in a.chunks_exact(width).zip(along_rows.chunks_exact_mut(width)) {
-        for x in 0..width {
-            let mut min = from[x];
-            if x > 0 {
-                min = min.min(from[x - 1]);
-            }
-            if x + 1 < width {
-                min = min.min(from[x + 1]);
-            }
-            to[x] = min;
+    // Stream the 3x3 minimum using a 3-row ring buffer (L1-resident instead of an 8 MB buffer)
+    let fill_row_min = |src: &[f32], dst: &mut [f32]| {
+        if width == 1 {
+            dst[0] = src[0].min(1.0);
+            return;
         }
+        dst[0] = src[0].min(src[1]).min(1.0);
+        for x in 1..width - 1 {
+            dst[x] = src[x - 1].min(src[x]).min(src[x + 1]).min(1.0);
+        }
+        dst[width - 1] = src[width - 2].min(src[width - 1]).min(1.0);
+    };
+    let mut ring = [vec![0f32; width], vec![0f32; width], vec![0f32; width]];
+    fill_row_min(&a[..width], &mut ring[0]);
+    if height > 1 {
+        fill_row_min(&a[width..2 * width], &mut ring[1]);
     }
     let mut out = vec![0u8; n];
     for y in 0..height {
-        for x in 0..width {
-            let p = y * width + x;
-            let mut min = along_rows[p].min(1.0);
-            if y > 0 {
-                min = min.min(along_rows[p - width]);
+        if y + 1 < height && y >= 1 {
+            fill_row_min(&a[(y + 1) * width..(y + 2) * width], &mut ring[(y + 1) % 3]);
+        }
+        let cur = &ring[y % 3];
+        let a_row = &a[y * width..(y + 1) * width];
+        let o_row = &mut out[y * width..(y + 1) * width];
+        match (y > 0, y + 1 < height) {
+            (true, true) => {
+                let prev = &ring[(y - 1) % 3];
+                let next = &ring[(y + 1) % 3];
+                for x in 0..width {
+                    let min = cur[x].min(prev[x]).min(next[x]);
+                    o_row[x] = ((255.0 * (0.5 * f64::from(a_row[x]) + 0.5 * f64::from(min))) + 0.5) as u8;
+                }
             }
-            if y + 1 < height {
-                min = min.min(along_rows[p + width]);
+            (true, false) => {
+                let prev = &ring[(y - 1) % 3];
+                for x in 0..width {
+                    let min = cur[x].min(prev[x]);
+                    o_row[x] = ((255.0 * (0.5 * f64::from(a_row[x]) + 0.5 * f64::from(min))) + 0.5) as u8;
+                }
             }
-            out[p] = js::round(255.0 * (0.5 * f64::from(a[p]) + 0.5 * f64::from(min))) as u8;
+            (false, true) => {
+                let next = &ring[(y + 1) % 3];
+                for x in 0..width {
+                    let min = cur[x].min(next[x]);
+                    o_row[x] = ((255.0 * (0.5 * f64::from(a_row[x]) + 0.5 * f64::from(min))) + 0.5) as u8;
+                }
+            }
+            (false, false) => {
+                for x in 0..width {
+                    let min = cur[x];
+                    o_row[x] = ((255.0 * (0.5 * f64::from(a_row[x]) + 0.5 * f64::from(min))) + 0.5) as u8;
+                }
+            }
         }
     }
     out
@@ -392,38 +502,80 @@ pub(super) struct Silhouette {
 /// border. `None` when it reaches everything.
 pub(super) fn silhouette(data: &[u8], w: usize, h: usize, tolerance: u8) -> Option<Silhouette> {
     let n = w * h;
-    let edge: Vec<usize> = border(w, h).collect();
-    let mut bg = [0u8; 3];
-    for (c, median) in bg.iter_mut().enumerate() {
-        let mut values: Vec<u8> = edge.iter().map(|&p| data[p * 3 + c]).collect();
-        values.sort_unstable();
-        *median = values[values.len() >> 1];
+    let mut counts = [[0u32; 256]; 3];
+    let mut edge_len = 0usize;
+    for p in border(w, h) {
+        counts[0][usize::from(data[p * 3])] += 1;
+        counts[1][usize::from(data[p * 3 + 1])] += 1;
+        counts[2][usize::from(data[p * 3 + 2])] += 1;
+        edge_len += 1;
     }
+    let middle = edge_len >> 1;
+    let bg = counts.map(|channel| {
+        let mut seen = 0usize;
+        for (value, &count) in channel.iter().enumerate() {
+            seen += count as usize;
+            if seen > middle {
+                return value as u8;
+            }
+        }
+        255
+    });
     let is_background = |p: usize| data[p * 3].abs_diff(bg[0]).max(data[p * 3 + 1].abs_diff(bg[1])).max(data[p * 3 + 2].abs_diff(bg[2])) <= tolerance;
-    let plain = edge.iter().filter(|&&p| is_background(p)).count();
+    let plain = border(w, h).filter(|&p| is_background(p)).count();
     let mut reached = vec![0u8; n];
-    let mut queue: Vec<u32> = Vec::with_capacity(n);
-    for p in seeds(w, h) {
+    let mut stack: Vec<(usize, usize)> = Vec::new();
+    let seed = |x: usize, y: usize, stack: &mut Vec<(usize, usize)>| {
+        let p = y * w + x;
         if reached[p] == 0 && is_background(p) {
-            reached[p] = 1;
-            queue.push(p as u32);
+            stack.push((x, y));
+        }
+    };
+    for x in 0..w {
+        seed(x, 0, &mut stack);
+        if h > 1 {
+            seed(x, h - 1, &mut stack);
         }
     }
-    let mut head = 0;
-    while head < queue.len() {
-        let p = queue[head] as usize;
-        head += 1;
-        neighbours(p, w, n, |q| {
-            if reached[q] == 0 && is_background(q) {
-                reached[q] = 1;
-                queue.push(q as u32);
+    for y in 1..h.saturating_sub(1) {
+        seed(0, y, &mut stack);
+        if w > 1 {
+            seed(w - 1, y, &mut stack);
+        }
+    }
+    while let Some((sx, y)) = stack.pop() {
+        let row = y * w;
+        if reached[row + sx] != 0 || !is_background(row + sx) {
+            continue;
+        }
+        let mut left = sx;
+        while left > 0 && reached[row + left - 1] == 0 && is_background(row + left - 1) {
+            left -= 1;
+        }
+        let mut right = sx;
+        while right + 1 < w && reached[row + right + 1] == 0 && is_background(row + right + 1) {
+            right += 1;
+        }
+        reached[row + left..=row + right].fill(1);
+        for ny in [y.checked_sub(1), (y + 1 < h).then_some(y + 1)].into_iter().flatten() {
+            let nrow = ny * w;
+            let mut in_span = false;
+            for x in left..=right {
+                if reached[nrow + x] == 0 && is_background(nrow + x) {
+                    if !in_span {
+                        stack.push((x, ny));
+                        in_span = true;
+                    }
+                } else {
+                    in_span = false;
+                }
             }
-        });
+        }
     }
     let (mut min_x, mut min_y, mut max_x, mut max_y, mut area) = (w, h, 0usize, 0usize, 0usize);
-    for y in 0..h {
-        for x in 0..w {
-            if reached[y * w + x] != 0 {
+    for (y, row) in reached.chunks_exact(w).enumerate() {
+        for (x, &v) in row.iter().enumerate() {
+            if v != 0 {
                 continue;
             }
             area += 1;
@@ -433,7 +585,7 @@ pub(super) fn silhouette(data: &[u8], w: usize, h: usize, tolerance: u8) -> Opti
             max_y = max_y.max(y);
         }
     }
-    (area != 0).then_some(Silhouette { min_x, min_y, max_x, max_y, area, plain, edge: edge.len() })
+    (area != 0).then_some(Silhouette { min_x, min_y, max_x, max_y, area, plain, edge: edge_len })
 }
 
 /// [`photo_stats`] of a photo already made small: RGB pixels, and how many pixels of the

@@ -23,33 +23,37 @@ pub const MAX_SIMILAR_FRAGRANCES: usize = 10;
 /// and as `decodeURIComponent` throws for an address with a broken `%` escape.
 pub fn parse_details_html(html: &str, full_url: &str) -> Result<Perfume> {
     let doc = Document::parse(html);
+    parse_details_doc(&doc, full_url)
+}
 
-    detect_error_page(&doc, full_url)?;
+/// Parse a perfume's detail page from an already-parsed [`Document`].
+pub fn parse_details_doc(doc: &Document, full_url: &str) -> Result<Perfume> {
+    detect_error_page(doc, full_url)?;
 
     let parsed = parse_perfume_url(full_url)?;
     let (url_brand, url_name, year) = parsed.map_or_else(|| (String::new(), String::new(), None), |parsed| (parsed.brand, parsed.name, parsed.year));
 
-    let html_name = extract_name(&doc);
-    let html_brand = extract_brand(&doc);
+    let html_name = extract_name(doc);
+    let html_brand = extract_brand(doc);
     let source = |found: bool| if found { "HTML" } else { "URL" };
     logger::debug_with(|| format!("Name source: {}, Brand source: {}", source(html_name.is_some()), source(html_brand.is_some())));
     let name = html_name.map_or(url_name, str::to_owned);
     let brand = html_brand.map_or(url_brand, str::to_owned);
 
     // Extract other information
-    let concentration = extract_text(&doc, selector!(".concentration, .perfume-concentration, .type"));
-    let gender = extract_gender(&doc);
+    let concentration = extract_text(doc, selector!(".concentration, .perfume-concentration, .type"));
+    let gender = extract_gender(doc);
     logger::debug_with(|| format!("Extracted gender for {brand} - {name}: {}", gender.map_or("undefined", Gender::as_str)));
-    let description = extract_text(&doc, selector!(".description, .perfume-description, .main-description, p.desc"));
+    let description = extract_text(doc, selector!(".description, .perfume-description, .main-description, p.desc"));
 
     // Extract notes
-    let notes = extract_notes(&doc);
+    let notes = extract_notes(doc);
 
     // Extract accords
-    let accords = extract_accords(&doc);
+    let accords = extract_accords(doc);
 
     // Extract all rating dimensions
-    let ratings = extract_all_ratings(&doc);
+    let ratings = extract_all_ratings(doc);
 
     // (a rating of 0 counts as missing, as it did in the TypeScript)
     let missing = |rating: Option<f64>| rating.is_none_or(|rating| rating == 0.0);
@@ -68,22 +72,22 @@ pub fn parse_details_html(html: &str, full_url: &str) -> Result<Perfume> {
     }
 
     // Extract image
-    let image_url = extract_main_image(&doc, &config::get().scraper_base_url);
+    let image_url = extract_main_image(doc, &config::get().scraper_base_url);
 
     // Extract similar fragrances
-    let similar_fragrances = extract_similar_fragrances(&doc, MAX_SIMILAR_FRAGRANCES);
+    let similar_fragrances = extract_similar_fragrances(doc, MAX_SIMILAR_FRAGRANCES);
 
     // Extract community stats
-    let community_stats = extract_community_stats(&doc);
+    let community_stats = extract_community_stats(doc);
 
     // Extract ranking
-    let ranking = extract_ranking(&doc);
+    let ranking = extract_ranking(doc);
 
     // Extract perfumer
-    let perfumer = extract_perfumer(&doc);
+    let perfumer = extract_perfumer(doc);
 
     // Extract production status
-    let production_status = extract_production_status(&doc);
+    let production_status = extract_production_status(doc);
 
     Ok(Perfume {
         id: None,

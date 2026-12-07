@@ -265,7 +265,7 @@ fn jpeg<T>(work: impl FnOnce() -> Result<T>) -> Result<T> {
 }
 
 /// The colour profile of a JPEG: it lies in one or more numbered segments.
-fn jpeg_profile<R>(decoder: &Decompress<R>) -> Option<ColorProfile> {
+fn jpeg_profile_bytes<R>(decoder: &Decompress<R>) -> Option<std::borrow::Cow<'_, [u8]>> {
     let mut parts: Vec<(u8, &[u8])> = decoder
         .markers()
         .filter(|marker| marker.marker == ICC)
@@ -275,8 +275,16 @@ fn jpeg_profile<R>(decoder: &Decompress<R>) -> Option<ColorProfile> {
     if parts.is_empty() {
         return None;
     }
+    if parts.len() == 1 {
+        return Some(std::borrow::Cow::Borrowed(parts[0].1));
+    }
     parts.sort_by_key(|&(number, _)| number);
-    ColorProfile::new_from_slice(&parts.iter().flat_map(|&(_, data)| data).copied().collect::<Vec<u8>>()).ok()
+    let total: usize = parts.iter().map(|&(_, data)| data.len()).sum();
+    let mut combined = Vec::with_capacity(total);
+    for (_, data) in parts {
+        combined.extend_from_slice(data);
+    }
+    Some(std::borrow::Cow::Owned(combined))
 }
 
 /// The decoder is libjpeg-turbo in mozjpeg, the one sharp links: a file decodes to the
@@ -291,7 +299,7 @@ fn decode_jpeg(bytes: &[u8], rgba: bool, towards: Option<(usize, usize, Fit)>) -
         let mut decoder = Decompress::with_markers(&[ICC, ADOBE]).from_mem(bytes).map_err(jpeg_failed)?;
         let cmyk = jpeg_is_cmyk(&decoder);
         let (full_width, full_height) = checked(decoder.width(), decoder.height(), if cmyk { 4 } else { 3 })?;
-        let profile = jpeg_profile(&decoder);
+        let profile_bytes = jpeg_profile_bytes(&decoder).map(std::borrow::Cow::into_owned);
         // Adobe's programs store ink the wrong way round (255 is none), and say so by being there
         let inverted = decoder.markers().any(|marker| marker.marker == ADOBE && marker.data.starts_with(b"Adobe"));
         if let Some(towards) = towards {
@@ -317,13 +325,14 @@ fn decode_jpeg(bytes: &[u8], rgba: bool, towards: Option<(usize, usize, Fit)>) -
                 image.data.iter_mut().for_each(|ink| *ink = 255 - *ink);
             }
             // A CMYK picture with its profile is converted by the profile; without one, plainly
+            let profile = profile_bytes.as_deref().and_then(|icc| ColorProfile::new_from_slice(icc).ok());
             return match profile.filter(|profile| profile.color_space == DataColorSpace::Cmyk) {
                 Some(profile) => cmyk_to_srgb(image, &profile).ok_or_else(|| unreadable("JPEG", "its CMYK profile cannot be used")),
-                None => Ok(cmyk_to_rgb(image)),
+                None => Ok(cmyk_to_rgb(&image)),
             };
         }
-        if let Some(profile) = profile {
-            to_srgb(&mut image, &profile);
+        if let Some(icc) = profile_bytes.as_deref() {
+            to_srgb_bytes(&mut image, icc);
         }
         Ok(image)
     })
@@ -336,7 +345,7 @@ fn decode_png(bytes: &[u8]) -> Result<Image> {
     let (width, height) = decoder.dimensions();
     let colour = decoder.color_type();
     let (width, height) = checked(width as usize, height as usize, usize::from(colour.bytes_per_pixel()))?;
-    let profile = decoder.icc_profile().ok().flatten().and_then(|icc| ColorProfile::new_from_slice(&icc).ok());
+    let icc = decoder.icc_profile().ok().flatten();
     let mut raw = vec![0u8; usize::try_from(decoder.total_bytes()).map_err(|_| unreadable("PNG", "too large"))?];
     decoder.read_image(&mut raw).map_err(failed)?;
     let n = width * height;
@@ -358,12 +367,24 @@ fn decode_png(bytes: &[u8]) -> Result<Image> {
     }
     let mut image = match samples {
         // Grey becomes RGB, as sharp hands it out
-        1 => Image { width, height, channels: 3, data: raw.iter().flat_map(|&v| [v, v, v]).collect() },
-        2 => Image { width, height, channels: 4, data: raw.as_chunks::<2>().0.iter().flat_map(|p| [p[0], p[0], p[0], p[1]]).collect() },
+        1 => {
+            let mut data = vec![0u8; n * 3];
+            for (&v, dst) in raw.iter().zip(data.as_chunks_mut::<3>().0) {
+                *dst = [v, v, v];
+            }
+            Image { width, height, channels: 3, data }
+        }
+        2 => {
+            let mut data = vec![0u8; n * 4];
+            for (p, dst) in raw.as_chunks::<2>().0.iter().zip(data.as_chunks_mut::<4>().0) {
+                *dst = [p[0], p[0], p[0], p[1]];
+            }
+            Image { width, height, channels: 4, data }
+        }
         _ => Image { width, height, channels: samples, data: raw },
     };
-    if let Some(profile) = profile.filter(|_| samples >= 3) {
-        to_srgb(&mut image, &profile);
+    if let Some(icc) = icc.as_deref().filter(|_| samples >= 3) {
+        to_srgb_bytes(&mut image, icc);
     }
     Ok(image)
 }
@@ -406,8 +427,8 @@ fn decode_webp(bytes: &[u8], towards: Option<(usize, usize, Fit)>) -> Result<Ima
         }
         Image { width, height, channels, data }
     };
-    if let Some(profile) = webpx::get_icc_profile(bytes).ok().flatten().and_then(|icc| ColorProfile::new_from_slice(&icc).ok()) {
-        to_srgb(&mut image, &profile);
+    if let Ok(Some(icc)) = webpx::get_icc_profile(bytes) {
+        to_srgb_bytes(&mut image, &icc);
     }
     Ok(image)
 }
@@ -528,8 +549,9 @@ fn decode_avif(bytes: &[u8]) -> Result<Image> {
 
 /// The size an AVIF file states (its `ispe` box), without decoding anything.
 fn avif_size(bytes: &[u8]) -> Option<(usize, usize)> {
-    let at = bytes.windows(4).position(|window| window == b"ispe")?;
-    let size = bytes.get(at + 8..at + 16)?;
+    let head = &bytes[..bytes.len().min(1 << 16)];
+    let at = memchr::memmem::find(head, b"ispe")?;
+    let size = head.get(at + 8..at + 16)?;
     let number = |b: &[u8]| u32::from_be_bytes([b[0], b[1], b[2], b[3]]) as usize;
     Some((number(&size[..4]), number(&size[4..])))
 }
@@ -544,27 +566,103 @@ fn options() -> TransformOptions {
     TransformOptions { rendering_intent: RenderingIntent::Perceptual, ..TransformOptions::default() }
 }
 
-/// Convert an RGB or RGBA picture from its embedded profile to sRGB, as sharp does when it
+static SRGB_PROFILE: std::sync::LazyLock<ColorProfile> = std::sync::LazyLock::new(ColorProfile::new_srgb);
+
+static PROBE_GRID: std::sync::LazyLock<[u8; 9 * 9 * 9 * 3]> = std::sync::LazyLock::new(|| {
+    const STEPS: [u8; 9] = [0, 32, 64, 96, 128, 160, 192, 224, 255];
+    let mut grid = [0u8; 9 * 9 * 9 * 3];
+    let mut i = 0;
+    for &r in &STEPS {
+        for &g in &STEPS {
+            for &b in &STEPS {
+                grid[i] = r;
+                grid[i + 1] = g;
+                grid[i + 2] = b;
+                i += 3;
+            }
+        }
+    }
+    grid
+});
+
+type IccTransform = std::sync::Arc<dyn moxcms::TransformExecutor<u8> + Send + Sync>;
+
+enum CachedIcc {
+    Skip,
+    Transform { rgb: IccTransform, rgba: Option<IccTransform> },
+}
+
+/// Bounded cache of parsed ICC profiles keyed by SHA-256 of the raw ICC bytes.
+/// Most catalog photos share a handful of standard sRGB / Display P3 / Adobe RGB profiles.
+static ICC_CACHE: std::sync::LazyLock<std::sync::Mutex<std::collections::HashMap<[u8; 32], CachedIcc>>> =
+    std::sync::LazyLock::new(|| std::sync::Mutex::new(std::collections::HashMap::new()));
+
+const MAX_CACHED_PROFILES: usize = 64;
+
+fn icc_digest(icc: &[u8]) -> [u8; 32] {
+    use sha2::{Digest, Sha256};
+    Sha256::digest(icc).into()
+}
+
+fn cached_srgb_transform(icc: &[u8], channels: usize) -> Option<IccTransform> {
+    let key = icc_digest(icc);
+    if let Ok(cache) = ICC_CACHE.lock()
+        && let Some(entry) = cache.get(&key)
+    {
+        return match entry {
+            CachedIcc::Skip => None,
+            CachedIcc::Transform { rgb, rgba } => {
+                if channels == 4 {
+                    rgba.clone()
+                } else {
+                    Some(std::sync::Arc::clone(rgb))
+                }
+            }
+        };
+    }
+    let built = (|| -> Option<CachedIcc> {
+        let profile = ColorProfile::new_from_slice(icc).ok()?;
+        if profile.color_space != DataColorSpace::Rgb {
+            return Some(CachedIcc::Skip);
+        }
+        let srgb = &*SRGB_PROFILE;
+        let rgb = profile.create_transform_8bit(Layout::Rgb, srgb, Layout::Rgb, options()).ok()?;
+        let mut converted = [0u8; 9 * 9 * 9 * 3];
+        if rgb.transform(&*PROBE_GRID, &mut converted).is_err() {
+            return Some(CachedIcc::Skip);
+        }
+        if PROBE_GRID.iter().zip(&converted).all(|(&a, &b)| a.abs_diff(b) <= 1) {
+            return Some(CachedIcc::Skip);
+        }
+        let rgba = profile.create_transform_8bit(Layout::Rgba, srgb, Layout::Rgba, options()).ok();
+        Some(CachedIcc::Transform { rgb, rgba })
+    })()
+    .unwrap_or(CachedIcc::Skip);
+    let result = match &built {
+        CachedIcc::Skip => None,
+        CachedIcc::Transform { rgb, rgba } => {
+            if channels == 4 {
+                rgba.clone()
+            } else {
+                Some(std::sync::Arc::clone(rgb))
+            }
+        }
+    };
+    if let Ok(mut cache) = ICC_CACHE.lock() {
+        if cache.len() >= MAX_CACHED_PROFILES {
+            cache.clear();
+        }
+        cache.insert(key, built);
+    }
+    result
+}
+
+/// Convert an RGB or RGBA picture from its embedded profile bytes to sRGB, as sharp does when it
 /// opens a file. A profile that cannot be used is ignored, as there. A profile that is
 /// sRGB under another name (most are) changes no pixel by more than one level, and is
-/// skipped: that is found out on a grid of colours, in microseconds.
-fn to_srgb(image: &mut Image, profile: &ColorProfile) {
-    if profile.color_space != DataColorSpace::Rgb {
-        return;
-    }
-    let srgb = ColorProfile::new_srgb();
-    let Ok(probe) = profile.create_transform_8bit(Layout::Rgb, &srgb, Layout::Rgb, options()) else { return };
-    const STEPS: [u8; 9] = [0, 32, 64, 96, 128, 160, 192, 224, 255];
-    let grid: Vec<u8> = STEPS.iter().flat_map(|&r| STEPS.iter().flat_map(move |&g| STEPS.iter().flat_map(move |&b| [r, g, b]))).collect();
-    let mut converted = vec![0u8; grid.len()];
-    if probe.transform(&grid, &mut converted).is_err() {
-        return;
-    }
-    if grid.iter().zip(&converted).all(|(&a, &b)| a.abs_diff(b) <= 1) {
-        return;
-    }
-    let layout = if image.channels == 4 { Layout::Rgba } else { Layout::Rgb };
-    let Ok(transform) = profile.create_transform_8bit(layout, &srgb, layout, options()) else { return };
+/// skipped.
+fn to_srgb_bytes(image: &mut Image, icc: &[u8]) {
+    let Some(transform) = cached_srgb_transform(icc, image.channels) else { return };
     // In rows, through a small buffer: the picture is never held twice
     let row = image.width * image.channels;
     let mut out = vec![0u8; row];
@@ -578,16 +676,19 @@ fn to_srgb(image: &mut Image, profile: &ColorProfile) {
 
 /// A CMYK picture without a profile to RGB: each colour is what its ink and the black
 /// leave of white. The picture comes with 255 for no ink.
-fn cmyk_to_rgb(image: Image) -> Image {
+fn cmyk_to_rgb(image: &Image) -> Image {
     let part = |ink: u8, black: u8| ((u16::from(ink) * u16::from(black) + 127) / 255) as u8;
-    let data = image.data.as_chunks::<4>().0.iter().flat_map(|&[c, m, y, k]| [part(c, k), part(m, k), part(y, k)]).collect();
+    let mut data = vec![0u8; image.width * image.height * 3];
+    for (&[c, m, y, k], dst) in image.data.as_chunks::<4>().0.iter().zip(data.as_chunks_mut::<3>().0) {
+        *dst = [part(c, k), part(m, k), part(y, k)];
+    }
     Image { width: image.width, height: image.height, channels: 3, data }
 }
 
 /// A CMYK picture (255 for no ink, as JPEG keeps it since Photoshop wrote it so) to sRGB
 /// through its own profile.
 fn cmyk_to_srgb(mut image: Image, profile: &ColorProfile) -> Option<Image> {
-    let transform = profile.create_transform_8bit(Layout::Rgba, &ColorProfile::new_srgb(), Layout::Rgb, options()).ok()?;
+    let transform = profile.create_transform_8bit(Layout::Rgba, &SRGB_PROFILE, Layout::Rgb, options()).ok()?;
     image.data.iter_mut().for_each(|ink| *ink = 255 - *ink);
     let mut data = vec![0u8; image.pixels() * 3];
     transform.transform(&image.data, &mut data).ok()?;
@@ -605,20 +706,65 @@ impl Image {
         let swap = orientation >= 5;
         let (width, height) = if swap { (h, w) } else { (w, h) };
         let mut data = vec![0u8; self.data.len()];
-        for y in 0..height {
-            for x in 0..width {
-                // Where in the stored picture the pixel shown at (x, y) is
-                let (sx, sy) = match orientation {
-                    2 => (w - 1 - x, y),
-                    3 => (w - 1 - x, h - 1 - y),
-                    4 => (x, h - 1 - y),
-                    5 => (y, x),
-                    6 => (y, h - 1 - x),
-                    7 => (w - 1 - y, h - 1 - x),
-                    _ => (w - 1 - y, x),
-                };
-                let (from, to) = ((sy * w + sx) * c, (y * width + x) * c);
-                data[to..to + c].copy_from_slice(&self.data[from..from + c]);
+        match orientation {
+            4 => {
+                // Vertical flip: copy whole rows
+                let row = w * c;
+                for y in 0..h {
+                    let src_y = h - 1 - y;
+                    data[y * row..(y + 1) * row].copy_from_slice(&self.data[src_y * row..(src_y + 1) * row]);
+                }
+            }
+            2 => {
+                for y in 0..h {
+                    for x in 0..w {
+                        let (from, to) = ((y * w + (w - 1 - x)) * c, (y * w + x) * c);
+                        data[to..to + c].copy_from_slice(&self.data[from..from + c]);
+                    }
+                }
+            }
+            3 => {
+                for y in 0..h {
+                    let sy = h - 1 - y;
+                    for x in 0..w {
+                        let (from, to) = ((sy * w + (w - 1 - x)) * c, (y * w + x) * c);
+                        data[to..to + c].copy_from_slice(&self.data[from..from + c]);
+                    }
+                }
+            }
+            5 => {
+                for y in 0..height {
+                    for x in 0..width {
+                        let (from, to) = ((x * w + y) * c, (y * width + x) * c);
+                        data[to..to + c].copy_from_slice(&self.data[from..from + c]);
+                    }
+                }
+            }
+            6 => {
+                for y in 0..height {
+                    for x in 0..width {
+                        let (from, to) = (((h - 1 - x) * w + y) * c, (y * width + x) * c);
+                        data[to..to + c].copy_from_slice(&self.data[from..from + c]);
+                    }
+                }
+            }
+            7 => {
+                for y in 0..height {
+                    let sx = w - 1 - y;
+                    for x in 0..width {
+                        let (from, to) = (((h - 1 - x) * w + sx) * c, (y * width + x) * c);
+                        data[to..to + c].copy_from_slice(&self.data[from..from + c]);
+                    }
+                }
+            }
+            _ => {
+                for y in 0..height {
+                    let sx = w - 1 - y;
+                    for x in 0..width {
+                        let (from, to) = ((x * w + sx) * c, (y * width + x) * c);
+                        data[to..to + c].copy_from_slice(&self.data[from..from + c]);
+                    }
+                }
             }
         }
         Image { width, height, channels: c, data }

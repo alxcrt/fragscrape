@@ -13,7 +13,7 @@ use std::sync::LazyLock;
 use regex::Regex;
 use serde::Serialize;
 
-use crate::html::{Document, Node, Selection, Selector, selector};
+use crate::html::{Document, Node, Selector, selector};
 use crate::types::{Gender, NotePyramid, ProductionStatus, SimilarFragrance};
 use crate::{js, logger};
 
@@ -344,7 +344,7 @@ struct Rated {
 /// 1. DOM selectors with context (most reliable)
 /// 2. Separated format with strict context (e.g., "Longevity 6.0 2895 Ratings")
 /// 3. Concatenated format (e.g., "Longevity6.02895 Ratings")
-fn extract_rating_metric(doc: &Document, metric: Metric) -> Option<Rated> {
+fn extract_rating_metric<'a>(doc: &'a Document, metric: Metric, containers: &[Node<'a>], page_text: &mut Option<&'a str>) -> Option<Rated> {
     let label = metric.label;
     let found = |how: &str, rated: Rated| {
         logger::debug_with(|| {
@@ -355,13 +355,13 @@ fn extract_rating_metric(doc: &Document, metric: Metric) -> Option<Rated> {
 
     // Strategy 1: Try DOM-based extraction with context
     // Look for rating sections that contain the label and extract structured data
-    if let Some(rated) = extract_rating_from_dom(doc, metric) {
+    if let Some(rated) = extract_rating_from_dom(containers, metric) {
         return found("DOM", rated);
     }
 
     // Strategy 2: Try regex on body text with STRICT separated format
     // This requires spaces/newlines between components to avoid ambiguity
-    let page_text = body_text(doc);
+    let page_text = *page_text.get_or_insert_with(|| body_text(doc));
     if let Some(rated) = extract_rating_separated(page_text, metric) {
         return found("separated", rated);
     }
@@ -377,29 +377,16 @@ fn extract_rating_metric(doc: &Document, metric: Metric) -> Option<Rated> {
 
 pattern!(RATINGS_COUNT, "([0-9]+)[{S}]*(?i-u:Ratings?)");
 
-/// The page's section of a rating, by its `data-type`.
-fn section<'a>(doc: &'a Document, data_type: &str) -> Selection<'a> {
-    match data_type {
-        "scent" => doc.select(selector!("[data-type=\"scent\"]")),
-        "durability" => doc.select(selector!("[data-type=\"durability\"]")),
-        "sillage" => doc.select(selector!("[data-type=\"sillage\"]")),
-        _ => doc.select(selector!("[data-type=\"bottle\"]")),
-    }
-}
-
 /// Extract rating from DOM structure with context.
-/// Uses precise data-type selectors to target specific rating sections.
-fn extract_rating_from_dom(doc: &Document, metric: Metric) -> Option<Rated> {
-    // Find the specific rating container using data-type attribute
-    let container = section(doc, metric.data_type?);
-    if container.is_empty() {
+/// Uses precise data-type containers collected in a single DOM pass.
+fn extract_rating_from_dom(containers: &[Node<'_>], metric: Metric) -> Option<Rated> {
+    if metric.data_type.is_none() || containers.is_empty() {
         return None;
     }
 
     // Extract value from: <span class="text-lg bold [color]">VALUE</span>
-    let value_span = container.find_first(selector!("span.text-lg.bold"));
-    let value_text = value_span.text();
-    let value_text = js::trim(&value_text);
+    let value_span = containers.iter().find_map(|c| c.find_first(selector!("span.text-lg.bold")).get(0))?;
+    let value_text = js::trim(value_span.text());
 
     if value_text.is_empty() {
         return None;
@@ -411,9 +398,8 @@ fn extract_rating_from_dom(doc: &Document, metric: Metric) -> Option<Rated> {
     }
 
     // Extract count from: <span class="lightgrey text-2xs upper">COUNT Ratings</span>
-    let count_span = container.find_first(selector!("span.lightgrey.text-2xs"));
-    let count_text = count_span.text();
-    let count_match = RATINGS_COUNT.captures(js::trim(&count_text))?;
+    let count_span = containers.iter().find_map(|c| c.find_first(selector!("span.lightgrey.text-2xs")).get(0))?;
+    let count_match = RATINGS_COUNT.captures(js::trim(count_span.text()))?;
 
     let count = count_of(&count_match[1]);
 
@@ -425,7 +411,8 @@ fn extract_rating_from_dom(doc: &Document, metric: Metric) -> Option<Rated> {
 fn extract_rating_separated(page_text: &str, metric: Metric) -> Option<Rated> {
     let found = metric.separated.captures(page_text)?;
     let value = js::parse_float(&found[1]);
-    let count = count_of(&found[2].replace(',', ""));
+    let raw_count = &found[2];
+    let count = if raw_count.contains(',') { count_of(&raw_count.replace(',', "")) } else { count_of(raw_count) };
 
     validate_rating(value, count, metric.label).then_some(Rated { value, count })
 }
@@ -511,9 +498,9 @@ pub fn extract_all_ratings(doc: &Document) -> Ratings {
             let rating_value = js::parse_float(rating_value_text);
 
             if !rating_value.is_nan()
-                && let Some(count_match) = DIGITS.captures(rating_count_text)
+                && let Some(count_match) = DIGITS.find(rating_count_text)
             {
-                let count = count_of(&count_match[1]);
+                let count = count_of(count_match.as_str());
 
                 // The year of this variant is for the log alone: it is looked for when the line is kept
                 logger::debug_with(|| {
@@ -536,10 +523,26 @@ pub fn extract_all_ratings(doc: &Document) -> Ratings {
         logger::debug_with(|| format!("Selected main product rating: {} ({} votes - highest count)", js::number_to_string(value), js::number_to_string(count)));
     }
 
+    // Gather all four data-type rating containers in one DOM walk
+    let mut scent_nodes = Vec::new();
+    let mut durability_nodes = Vec::new();
+    let mut sillage_nodes = Vec::new();
+    let mut bottle_nodes = Vec::new();
+    for node in &doc.select(selector!("[data-type=\"scent\"], [data-type=\"durability\"], [data-type=\"sillage\"], [data-type=\"bottle\"]")) {
+        match node.attr("data-type") {
+            Some("scent") => scent_nodes.push(node),
+            Some("durability") => durability_nodes.push(node),
+            Some("sillage") => sillage_nodes.push(node),
+            Some("bottle") => bottle_nodes.push(node),
+            _ => {}
+        }
+    }
+    let mut page_text: Option<&str> = None;
+
     // Fallback: Try DOM/regex extraction for scent rating if structured data extraction failed
     // (`!ratings.scent`: a rating of 0 counts as none)
     if ratings.scent.is_none_or(|scent| scent == 0.0)
-        && let Some(scent) = extract_rating_metric(doc, SCENT)
+        && let Some(scent) = extract_rating_metric(doc, SCENT, &scent_nodes, &mut page_text)
     {
         ratings.scent = Some(scent.value);
         ratings.total_ratings = kept(scent.count);
@@ -551,25 +554,25 @@ pub fn extract_all_ratings(doc: &Document) -> Ratings {
         });
     };
 
-    if let Some(longevity) = extract_rating_metric(doc, LONGEVITY) {
+    if let Some(longevity) = extract_rating_metric(doc, LONGEVITY, &durability_nodes, &mut page_text) {
         ratings.longevity = Some(longevity.value);
         ratings.longevity_rating_count = kept(longevity.count);
         logged("longevity", longevity);
     }
 
-    if let Some(sillage) = extract_rating_metric(doc, SILLAGE) {
+    if let Some(sillage) = extract_rating_metric(doc, SILLAGE, &sillage_nodes, &mut page_text) {
         ratings.sillage = Some(sillage.value);
         ratings.sillage_rating_count = kept(sillage.count);
         logged("sillage", sillage);
     }
 
-    if let Some(bottle) = extract_rating_metric(doc, BOTTLE) {
+    if let Some(bottle) = extract_rating_metric(doc, BOTTLE, &bottle_nodes, &mut page_text) {
         ratings.bottle = Some(bottle.value);
         ratings.bottle_rating_count = kept(bottle.count);
         logged("bottle", bottle);
     }
 
-    if let Some(price_value) = extract_rating_metric(doc, PRICE_VALUE) {
+    if let Some(price_value) = extract_rating_metric(doc, PRICE_VALUE, &[], &mut page_text) {
         ratings.price_value = Some(price_value.value);
         ratings.price_value_rating_count = kept(price_value.count);
         logged("price-value", price_value);
@@ -649,16 +652,22 @@ pattern!(NO_LONGER_MADE, "(?i-u:production was)[^{N}]*(?i-u:discontinued)");
 
 /// Whether the perfume is still made, as its description (or failing that the page) says.
 pub fn extract_production_status(doc: &Document) -> ProductionStatus {
-    let sources = [doc.select(selector!(".p_details_desc")).text(), doc.select(selector!("[itemprop=\"description\"]")).text(), body_text(doc).into()];
-    for text in &sources {
+    let check = |text: &str| {
         if STILL_MADE.is_match(text) {
-            return ProductionStatus::InProduction;
+            Some(ProductionStatus::InProduction)
+        } else if NO_LONGER_MADE.is_match(text) {
+            Some(ProductionStatus::Discontinued)
+        } else {
+            None
         }
-        if NO_LONGER_MADE.is_match(text) {
-            return ProductionStatus::Discontinued;
-        }
+    };
+    if let Some(status) = check(&doc.select(selector!(".p_details_desc")).text()) {
+        return status;
     }
-    ProductionStatus::Unknown
+    if let Some(status) = check(&doc.select(selector!("[itemprop=\"description\"]")).text()) {
+        return status;
+    }
+    check(body_text(doc)).unwrap_or(ProductionStatus::Unknown)
 }
 
 /// `$(img).attr('src') || $(img).attr('data-src')`
@@ -712,8 +721,8 @@ pub fn extract_similar_fragrances(doc: &Document, limit: usize) -> Vec<SimilarFr
             break;
         }
 
-        let alt = elem.find(selector!("img")).attr("alt").unwrap_or("");
-        let bar = elem.find(selector!(".fill[data-percentage]"));
+        let alt = elem.find_first(selector!("img")).attr("alt").unwrap_or("");
+        let bar = elem.find_first(selector!(".fill[data-percentage]"));
         let percentage = js::parse_float(bar.attr("data-percentage").filter(|share| !share.is_empty()).unwrap_or("0"));
 
         let (name, brand) = match NAME_BY_BRAND.captures(alt) {
@@ -735,7 +744,7 @@ pub fn extract_similar_fragrances(doc: &Document, limit: usize) -> Vec<SimilarFr
             break;
         }
         let name = js::trim(elem.text());
-        if !name.is_empty() && name.to_lowercase() != "my suggestion" {
+        if !name.is_empty() && !name.eq_ignore_ascii_case("my suggestion") {
             similar.push(SimilarFragrance { name: name.to_owned(), brand: None, url: None, similarity: 0.0 });
         }
     }
@@ -747,7 +756,7 @@ pattern!(RATING, r"([0-9]+\.?[0-9]*)");
 
 /// Parse rating from text.
 pub fn parse_rating(text: &str) -> Option<f64> {
-    RATING.captures(text).map(|found| js::parse_float(&found[1]))
+    RATING.find(text).map(|found| js::parse_float(found.as_str()))
 }
 
 #[cfg(test)]

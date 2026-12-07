@@ -15,12 +15,13 @@
 //! nothing is waited for ([`RatesAtHand`]), a whole shelf long.
 
 use std::cell::RefCell;
+use std::collections::{HashMap, HashSet};
 
 use serde::Serialize;
 
 use super::offers::{load_offers, offer_queue, open_markets, resting_for};
 use super::web_search::search_queue;
-use crate::catalog::catalog::{self, CatalogRow};
+use crate::catalog::catalog::{self, CatalogRow, raw_db};
 use crate::catalog::markets::{Market, market_currency, market_order};
 use crate::catalog::prices::{self, AnswerOptions, Held, Prices, Rates, Via};
 use crate::catalog::source::home_market;
@@ -165,20 +166,8 @@ fn read_or_queue(row: &CatalogRow, market: Market) -> rt::Promise<()> {
     })
 }
 
-/// [`prices`] for a perfume whose catalog entry is at hand. `table`: the exchange rates as
-/// far as the caller has read them.
-async fn price_of(
-    row: &CatalogRow,
-    ml: Option<f64>,
-    currency: Option<&str>,
-    market: Option<Market>,
-    wait: bool,
-    table: &mut RatesAtHand,
-) -> Result<PriceAnswer> {
-    let id = row.id;
-    // A currency that is named (`options.currency &&`: an empty one is not)
-    let named = currency.filter(|currency| !currency.is_empty());
-    // A currency is checked against the exchange rates, which are read now if they never were
+/// Validate a requested currency against the exchange rates table, refreshing if needed.
+async fn validate_currency(named: Option<&str>, table: &mut RatesAtHand) -> Result<()> {
     if let Some(currency) = named {
         if table.get()?.is_none() {
             prices::refresh_rates().await?;
@@ -192,21 +181,87 @@ async fn price_of(
             return Err(Error::validation(format!("currency: not one of {}", codes.join(", "))));
         }
     }
+    Ok(())
+}
+
+/// [`prices`] for a perfume whose catalog entry is at hand. `table`: the exchange rates as
+/// far as the caller has read them.
+async fn price_of(
+    row: &CatalogRow,
+    ml: Option<f64>,
+    currency: Option<&str>,
+    market: Option<Market>,
+    wait: bool,
+    table: &mut RatesAtHand,
+) -> Result<PriceAnswer> {
+    let named = currency.filter(|currency| !currency.is_empty());
+    validate_currency(named, table).await?;
     let order = market_order(market, named, &open_markets(), home_market());
+    price_for_id(row.id, Some(row), ml, currency, named, &order, wait, table, &mut None).await
+}
+
+/// Lazy per-market batch cache for [`shelf_of`]: prefetches only the primary market upfront
+/// and loads fallback markets on first miss, taking ownership without cloning when shelf IDs are unique.
+struct Prefetched<'a> {
+    ids: &'a [i64],
+    unique: bool,
+    by_market: Vec<(Market, HashMap<i64, Held>)>,
+}
+
+impl<'a> Prefetched<'a> {
+    fn new(ids: &'a [i64], unique: bool, first: Option<Market>) -> Result<Self> {
+        let mut by_market = Vec::with_capacity(2);
+        if let Some(market) = first {
+            by_market.push((market, prices::held_batch(ids, market, Via::List)?));
+        }
+        Ok(Self { ids, unique, by_market })
+    }
+
+    fn take(&mut self, id: i64, market: Market) -> Result<Option<Held>> {
+        let map = if let Some(idx) = self.by_market.iter().position(|(m, _)| *m == market) {
+            &mut self.by_market[idx].1
+        } else {
+            let loaded = prices::held_batch(self.ids, market, Via::List)?;
+            self.by_market.push((market, loaded));
+            &mut self.by_market.last_mut().expect("just pushed").1
+        };
+        Ok(if self.unique { map.remove(&id) } else { map.get(&id).cloned() })
+    }
+}
+
+/// Core price resolution for one perfume id, reusing pre-validated `order` and optional
+/// prefetched `market_offers` cache (used by [`shelf_of`] to avoid N+1 DB queries).
+#[allow(clippy::too_many_arguments)]
+async fn price_for_id(
+    id: i64,
+    row: Option<&CatalogRow>,
+    ml: Option<f64>,
+    currency: Option<&str>,
+    named: Option<&str>,
+    order: &[Market],
+    wait: bool,
+    table: &mut RatesAtHand,
+    prefetched: &mut Option<Prefetched<'_>>,
+) -> Result<PriceAnswer> {
     let mut to_come = false;
     // When to ask again, as far as anything says
     let mut retry_after: Option<i64> = None;
     let (mut listed, mut last_seen, mut without_price): (Option<Pick>, Option<Pick>, Option<Pick>) = (None, None, None);
-    for &market in &order {
-        let mut stored = prices::held(id, market, Via::List)?;
+    for &market in order {
+        let mut stored = match prefetched.as_mut() {
+            Some(cache) => cache.take(id, market)?,
+            None => prices::held(id, market, Via::List)?,
+        };
         if !to_come && stored.as_ref().is_none_or(|stored| stored.due) {
             if has_offers(stored.as_ref()) || !wait {
                 offer_queue().add(id, market);
             } else {
                 // The source cannot be asked just now: the answer says so (not settled, below), and
                 // the reading is made by itself once it can be
+                let row = row.expect("row is provided when wait is true");
                 read_or_queue(row, market).await;
                 table.waited();
+                *prefetched = None;
                 stored = prices::held(id, market, Via::List)?;
             }
         }
@@ -272,6 +327,7 @@ async fn price_of(
     if needs_rates && table.get()?.is_none() {
         prices::refresh_rates().await?;
         table.waited();
+        *prefetched = None;
     }
     let table = table.get()?;
     if table.is_none() && needs_rates {
@@ -339,13 +395,40 @@ pub async fn shelf(items: &[ShelfItem], currency: Option<&str>, market: Option<M
 /// [`shelf`], whoever asks (`prices_of` asks without the call being kept for a test: the
 /// TypeScript's spy on `shelf` did not see that call either).
 async fn shelf_of(items: &[ShelfItem], currency: Option<&str>, market: Option<Market>) -> Result<Shelf> {
+    if items.is_empty() {
+        return Ok(Shelf { prices: Vec::new(), retry_after: None });
+    }
+    let existing_list: Vec<i64> = if items.len() <= 3 {
+        let db = raw_db();
+        let mut found = Vec::with_capacity(items.len());
+        for item in items {
+            if db.get("SELECT 1 FROM catalog WHERE id = ?", [item.id], |row| row.get::<_, i64>(0))?.is_some() {
+                found.push(item.id);
+            }
+        }
+        found
+    } else {
+        let ids: Vec<i64> = items.iter().map(|item| item.id).collect();
+        raw_db().all("SELECT id FROM catalog WHERE id IN (SELECT value FROM json_each(?))", [&js::json(&ids)], |row| row.get(0))?
+    };
+    if existing_list.is_empty() {
+        return Ok(Shelf { prices: Vec::new(), retry_after: None });
+    }
+    let existing: HashSet<i64> = existing_list.iter().copied().collect();
+    let unique = items.iter().filter(|item| existing.contains(&item.id)).count() == existing.len();
+    let named = currency.filter(|currency| !currency.is_empty());
+    let mut table = RatesAtHand::default();
+    validate_currency(named, &mut table).await?;
+    let order = market_order(market, named, &open_markets(), home_market());
+    let mut prefetched = Some(Prefetched::new(&existing_list, unique, order.first().copied())?);
     let mut out = Vec::with_capacity(items.len());
     // The soonest time any pending answer names; 0 once one names none (it can be there at any moment)
     let mut soonest: Option<i64> = None;
-    let mut table = RatesAtHand::default();
     for item in items {
-        let Some(row) = catalog::get_by_id(item.id)? else { continue };
-        let found = price_of(&row, item.ml, currency, market, false, &mut table).await?;
+        if !existing.contains(&item.id) {
+            continue;
+        }
+        let found = price_for_id(item.id, None, item.ml, currency, named, &order, false, &mut table, &mut prefetched).await?;
         if !found.complete {
             let named = found.retry_after.unwrap_or(0);
             soonest = Some(soonest.map_or(named, |soonest| soonest.min(named)));

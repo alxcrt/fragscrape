@@ -45,7 +45,7 @@ pub enum TrustProxy {
     List(String),
 }
 
-#[derive(Debug, Clone, PartialEq)]
+#[derive(Clone, PartialEq)]
 pub struct Api {
     pub port: u16,
     pub environment: Environment,
@@ -56,6 +56,20 @@ pub struct Api {
     pub require_api_key: bool,
     /// Base address of image links in answers, without a trailing slash; empty: the request's host
     pub public_url: String,
+}
+
+impl std::fmt::Debug for Api {
+    /// API keys are never printed.
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.debug_struct("Api")
+            .field("port", &self.port)
+            .field("environment", &self.environment)
+            .field("trust_proxy", &self.trust_proxy)
+            .field("api_keys", &format_args!("<{} keys>", self.api_keys.len()))
+            .field("require_api_key", &self.require_api_key)
+            .field("public_url", &self.public_url)
+            .finish()
+    }
 }
 
 #[derive(Debug, Clone, PartialEq)]

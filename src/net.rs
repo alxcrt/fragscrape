@@ -145,6 +145,11 @@ impl Response {
     pub fn text(&self) -> String {
         String::from_utf8_lossy(&self.body).into_owned()
     }
+
+    /// Consume the response and return its body as UTF-8 without copying when valid.
+    pub fn into_text(self) -> String {
+        String::from_utf8(self.body).unwrap_or_else(|err| String::from_utf8_lossy(err.as_bytes()).into_owned())
+    }
 }
 
 type StandIn = Rc<dyn Fn(Request) -> LocalBoxFuture<'static, Result<Response>>>;
@@ -230,9 +235,11 @@ async fn over_the_network(request: Request) -> Result<Response> {
     let status = answer.status().as_u16();
     let url = answer.url().to_string();
     let headers = answer.headers().iter().map(|(name, value)| (name.as_str().to_owned(), String::from_utf8_lossy(value.as_bytes()).into_owned())).collect();
-    let mut body = Vec::with_capacity(usize::try_from(answer.content_length().unwrap_or(0)).unwrap_or(0).min(request.max_bytes));
+    // Cap upfront allocation so an untrusted Content-Length header cannot force a multi-MB spike
+    let initial = usize::try_from(answer.content_length().unwrap_or(0)).unwrap_or(0).min(request.max_bytes).min(256 * 1024);
+    let mut body = Vec::with_capacity(initial);
     while let Some(chunk) = answer.chunk().await.map_err(|err| timed_out(&err))? {
-        if body.len() + chunk.len() > request.max_bytes {
+        if chunk.len() > request.max_bytes - body.len() {
             return Err(Error::new("answer too large"));
         }
         body.extend_from_slice(&chunk);

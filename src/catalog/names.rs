@@ -220,7 +220,7 @@ pub(crate) fn same_brand_normalized(a: &str, b: &str) -> bool {
 
 /// Names that are the same but for the year: how far apart the years the sources give may
 /// be for the two to be one perfume still.
-const SAME_NAME_YEAR_SLACK: i64 = 5;
+const SAME_NAME_YEAR_SLACK: u64 = 5;
 
 /// A perfume as the rules below see it: its name's identity, strictly and with the wearer
 /// set aside, and what else it is told by.
@@ -270,7 +270,7 @@ fn match_told(row: &Told<'_>, entries: &[&Told<'_>]) -> Option<usize> {
         type Same<'s, 't> = (usize, &'s Told<'t>, &'s NameKey);
         // How many years apart the two are, when both have a year
         let gap = |(_, entry, key): &Same<'_, '_>| match (year, entry.year.or(key.year)) {
-            (Some(year), Some(other)) if year != 0 && other != 0 => Some((year - other).abs()),
+            (Some(year), Some(other)) if year != 0 && other != 0 => Some(year.abs_diff(other)),
             _ => None,
         };
         // The only one, or the only one of the very same year
@@ -379,14 +379,13 @@ pub fn counterpart<'a, T: Named>(one: &(impl Named + ?Sized), others: &'a [T]) -
     if namesakes.peek().is_some() {
         return Counterpart { matched: None, unsure: namesakes.any(|entry| stated_alike(&entry.strict)) };
     }
-    let digits = |key: &str| key.bytes().filter(u8::is_ascii_digit).collect::<Vec<u8>>();
     let year = one.year().or(want.year);
     let mut near = others.iter().zip(&entries).filter(|(other, entry)| {
         let key = &entry.strict;
         year.is_some()
             && other.year().or(key.year) == year
             && key.key.len().min(want.key.len()) >= NEAR_NAME_LENGTH
-            && digits(&key.key) == digits(&want.key)
+            && key.key.bytes().filter(u8::is_ascii_digit).eq(want.key.bytes().filter(u8::is_ascii_digit))
             && stated_alike(key)
             && edit_distance(&key.key, &want.key, 1) == 1
     });

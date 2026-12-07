@@ -70,11 +70,10 @@ fn lower(text: &str) -> Cow<'_, str> {
 
 /// `written.toLowerCase() === name`
 fn same_name(written: &str, name: &str) -> bool {
-    if written.is_ascii() {
-        written.len() == name.len() && written.bytes().zip(name.bytes()).all(|(have, want)| have.to_ascii_lowercase() == want)
-    } else {
-        written.to_lowercase() == name
+    if written.len() == name.len() && written.bytes().zip(name.bytes()).all(|(have, want)| have.is_ascii() && have.to_ascii_lowercase() == want) {
+        return true;
     }
+    !written.is_ascii() && written.to_lowercase() == name
 }
 
 const fn is_space(byte: u8) -> bool {
@@ -129,6 +128,14 @@ const XMP_END: &[u8] = b"</xmp";
 /// Not reported: the `<p>` and `<br>` that parser makes up for a stray `</p>` or `</br>`
 /// (they are written nowhere and have no attributes).
 pub fn open_tags<'h>(html: &'h str, mut on_tag: impl FnMut(&OpenTag<'h, '_>)) {
+    open_tags_while(html, |tag| {
+        on_tag(tag);
+        true
+    });
+}
+
+/// Like [`open_tags`], stopping immediately once `on_tag` returns `false`.
+pub fn open_tags_while<'h>(html: &'h str, mut on_tag: impl FnMut(&OpenTag<'h, '_>) -> bool) {
     let bytes = html.as_bytes();
     let len = bytes.len();
     let mut attrs: Vec<RawAttr> = Vec::with_capacity(16);
@@ -170,7 +177,10 @@ pub fn open_tags<'h>(html: &'h str, mut on_tag: impl FnMut(&OpenTag<'h, '_>)) {
                 }
             },
             State::InTagName => {
-                if ends_tag_section(c) {
+                while index < len && !ends_tag_section(bytes[index]) {
+                    index += 1;
+                }
+                if index < len {
                     name = (section, index);
                     attrs.clear();
                     state = State::BeforeAttributeName;
@@ -248,7 +258,9 @@ pub fn open_tags<'h>(html: &'h str, mut on_tag: impl FnMut(&OpenTag<'h, '_>)) {
             }
             State::BeforeAttributeName => match c {
                 b'>' => {
-                    on_tag(&OpenTag { html, name, attrs: &attrs });
+                    if !on_tag(&OpenTag { html, name, attrs: &attrs }) {
+                        return;
+                    }
                     if special {
                         state = State::InSpecialTag;
                         matched = 0;
@@ -265,7 +277,9 @@ pub fn open_tags<'h>(html: &'h str, mut on_tag: impl FnMut(&OpenTag<'h, '_>)) {
             },
             State::InSelfClosingTag => {
                 if c == b'>' {
-                    on_tag(&OpenTag { html, name, attrs: &attrs });
+                    if !on_tag(&OpenTag { html, name, attrs: &attrs }) {
+                        return;
+                    }
                     state = State::Text;
                     special = false;
                 } else if !is_space(c) {
@@ -274,7 +288,10 @@ pub fn open_tags<'h>(html: &'h str, mut on_tag: impl FnMut(&OpenTag<'h, '_>)) {
                 }
             }
             State::InAttributeName => {
-                if c == b'=' || ends_tag_section(c) {
+                while index < len && bytes[index] != b'=' && !ends_tag_section(bytes[index]) {
+                    index += 1;
+                }
+                if index < len {
                     attr_name = (section, index);
                     state = State::AfterAttributeName;
                     continue;
@@ -318,7 +335,10 @@ pub fn open_tags<'h>(html: &'h str, mut on_tag: impl FnMut(&OpenTag<'h, '_>)) {
                 }
             }
             State::InAttributeValueNq => {
-                if is_space(c) || c == b'>' {
+                while index < len && !is_space(bytes[index]) && bytes[index] != b'>' {
+                    index += 1;
+                }
+                if index < len {
                     attrs.push(RawAttr { name: attr_name, value: Some((section, index)) });
                     state = State::BeforeAttributeName;
                     continue;
@@ -421,7 +441,7 @@ fn decode_attribute(raw: &str) -> Cow<'_, str> {
     let mut at = first;
     loop {
         // `at` is at an `&`
-        let (consumed, first_char, second_char) = reference(&bytes[at + 1..]);
+        let (consumed, first_char, second_char) = reference(&raw[at + 1..]);
         if consumed > 0 {
             out.push_str(&raw[copied..at]);
             out.push(first_char);
@@ -444,14 +464,15 @@ fn decode_attribute(raw: &str) -> Cow<'_, str> {
 
 /// The character reference `rest` starts with (after the `&`): how many bytes it takes
 /// (0 when there is none) and the one or two characters it stands for.
-fn reference(rest: &[u8]) -> (usize, char, Option<char>) {
+fn reference(rest: &str) -> (usize, char, Option<char>) {
     const NOTHING: (usize, char, Option<char>) = (0, '\0', None);
-    if rest.first() == Some(&b'#') {
-        let hex = matches!(rest.get(1), Some(b'x' | b'X'));
+    let bytes = rest.as_bytes();
+    if bytes.first() == Some(&b'#') {
+        let hex = matches!(bytes.get(1), Some(b'x' | b'X'));
         let start = if hex { 2 } else { 1 };
         let mut at = start;
         let mut code: u32 = 0;
-        while let Some(digit) = rest.get(at).and_then(|&byte| (byte as char).to_digit(if hex { 16 } else { 10 })) {
+        while let Some(digit) = bytes.get(at).and_then(|&byte| (byte as char).to_digit(if hex { 16 } else { 10 })) {
             // Past the last code point every number is the same wrong one
             code = code.saturating_mul(if hex { 16 } else { 10 }).saturating_add(digit).min(0x11_0000);
             at += 1;
@@ -459,7 +480,7 @@ fn reference(rest: &[u8]) -> (usize, char, Option<char>) {
         if at == start {
             return NOTHING;
         }
-        if rest.get(at) == Some(&b';') {
+        if bytes.get(at) == Some(&b';') {
             at += 1;
         }
         return (at, replaced(code), None);
@@ -467,19 +488,19 @@ fn reference(rest: &[u8]) -> (usize, char, Option<char>) {
     // The longest name that is a reference; every beginning of a name is in the table
     let mut found: Option<(usize, (u32, u32))> = None;
     let mut end = 0;
-    while end < rest.len() && (rest[end].is_ascii_alphanumeric() || rest[end] == b';') {
+    while end < bytes.len() && (bytes[end].is_ascii_alphanumeric() || bytes[end] == b';') {
         end += 1;
-        // Names are ASCII, so every cut is between characters
-        let Some(&value) = std::str::from_utf8(&rest[..end]).ok().and_then(|name| NAMED_ENTITIES.get(name)) else { break };
+        // Every inspected byte is ASCII, so `&rest[..end]` is always a valid UTF-8 slice
+        let Some(&value) = NAMED_ENTITIES.get(&rest[..end]) else { break };
         if value.0 != 0 {
             found = Some((end, value));
         }
-        if rest[end - 1] == b';' {
+        if bytes[end - 1] == b';' {
             break;
         }
     }
     let Some((taken, (first, second))) = found else { return NOTHING };
-    if rest[taken - 1] != b';' && rest.get(taken).is_some_and(|&next| next == b'=' || next.is_ascii_alphanumeric()) {
+    if bytes[taken - 1] != b';' && bytes.get(taken).is_some_and(|&next| next == b'=' || next.is_ascii_alphanumeric()) {
         return NOTHING;
     }
     let (Some(first), second) = (char::from_u32(first), char::from_u32(second).filter(|_| second != 0)) else { return NOTHING };

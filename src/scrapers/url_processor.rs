@@ -69,7 +69,12 @@ fn capitalized(word: &str, out: &mut String) {
     } else {
         out.extend(first.to_uppercase());
     }
-    out.push_str(&chars.as_str().to_lowercase());
+    let rest = chars.as_str();
+    if rest.is_ascii() {
+        out.extend(rest.bytes().map(|b| b.to_ascii_lowercase() as char));
+    } else {
+        out.push_str(&rest.to_lowercase());
+    }
 }
 
 /// Clean and capitalize perfume name.

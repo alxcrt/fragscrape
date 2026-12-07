@@ -80,6 +80,7 @@ impl<'a, T: Serialize + ?Sized> Answer<'a, T> {
     /// The answer, 200.
     pub fn send(self) -> Response {
         let retry_after = self.incomplete.and_then(|incomplete| incomplete.retry_after);
+        let timestamp = clock::now_iso_buf();
         let envelope = Success {
             success: true,
             data: self.data,
@@ -87,7 +88,7 @@ impl<'a, T: Serialize + ?Sized> Answer<'a, T> {
             retry_after,
             missing: self.missing,
             pricing_revision: self.pricing_revision,
-            timestamp: &clock::now_iso(),
+            timestamp: &timestamp,
         };
         let response = Response::json(200, &envelope);
         match retry_after {
@@ -110,7 +111,8 @@ struct Failure<'a> {
 impl Response {
     /// An answer without a body.
     pub fn new(status: StatusCode) -> Self {
-        Self { status, headers: HeaderMap::with_capacity(16), body: Bytes::new() }
+        // Reserve enough for Content-Type + rate-limit headers (7) + security headers (12) without rehashing
+        Self { status, headers: HeaderMap::with_capacity(24), body: Bytes::new() }
     }
 
     /// `status` as a status code; 500 when it is none.
@@ -154,7 +156,8 @@ impl Response {
     /// The API's refusal: `{ success: false, code, error, timestamp }`, the code being the
     /// status's (`sendError(res, error, status)`).
     pub fn failure(error: &str, status: u16) -> Self {
-        Self::json(status, &Failure { success: false, code: error_code(status), error, timestamp: &clock::now_iso() })
+        let timestamp = clock::now_iso_buf();
+        Self::json(status, &Failure { success: false, code: error_code(status), error, timestamp: &timestamp })
     }
 
     /// "Go to `location` instead" (`res.redirect(location)`, 302).

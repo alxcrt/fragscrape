@@ -35,10 +35,9 @@ static ERROR_BODY_PATTERNS: LazyLock<Vec<Regex>> = LazyLock::new(|| {
 /// its title, its heading or its first words, or a page with none of the marks of a
 /// perfume page.
 pub fn detect_error_page(doc: &Document, url: &str) -> Result<()> {
-    let text_candidates =
-        [("title", js::trim(&doc.select_first(selector!("title")).text()).to_owned()), ("h1", js::trim(&doc.select_first(selector!("h1")).text()).to_owned())];
-
-    for (source, text) in &text_candidates {
+    for (source, sel) in [("title", selector!("title")), ("h1", selector!("h1"))] {
+        let raw = doc.select_first(sel).text();
+        let text = js::trim(&raw);
         if ERROR_TITLE_PATTERNS.iter().any(|pattern| pattern.is_match(text)) {
             logger::warn(format!("Error page detected via {source}: \"{text}\" at {url}"));
             return Err(Error::error_page(text));
@@ -58,14 +57,10 @@ pub fn detect_error_page(doc: &Document, url: &str) -> Result<()> {
 
     // The marks of a perfume page: a product, a rating, notes, accords; a perfume nobody
     // rated or described yet has none of those, only its heading
-    let marks = [
-        selector!("[itemtype=\"https://schema.org/Product\"]"),
-        selector!("[itemtype=\"https://schema.org/AggregateRating\"]"),
-        selector!(".notes_list"),
-        selector!(".s-circle-container"),
-        selector!("h1.p_name_h1"),
-    ];
-    if marks.into_iter().all(|mark| doc.select_first(mark).is_empty()) {
+    let marks = selector!(
+        "[itemtype=\"https://schema.org/Product\"], [itemtype=\"https://schema.org/AggregateRating\"], .notes_list, .s-circle-container, h1.p_name_h1"
+    );
+    if doc.select_first(marks).is_empty() {
         logger::warn(format!("No Parfumo content markers found at {url} — likely an error or empty page"));
         return Err(Error::error_page("No Parfumo content markers found (no product, rating, notes, accords, or perfume heading)"));
     }

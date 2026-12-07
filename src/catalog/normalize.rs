@@ -7,88 +7,12 @@
 
 use std::borrow::Cow;
 use std::cell::RefCell;
-use std::collections::HashMap;
-use std::hash::{BuildHasherDefault, Hasher};
 use std::sync::LazyLock;
 
 use regex::Regex;
 use unicode_normalization::UnicodeNormalization;
 
 use crate::js;
-
-/// Words that carry no identity (packaging, filler).
-const STOPWORDS: &[&str] = &[
-    "de",
-    "du",
-    "des",
-    "la",
-    "le",
-    "les",
-    "l",
-    "d",
-    "the",
-    "by",
-    "and",
-    "of",
-    "a",
-    "an",
-    "pour",
-    "for",
-    "et",
-    "en",
-    "spray",
-    "vaporisateur",
-    "vaporizer",
-    "vapo",
-    "natural",
-    "naturel",
-    "ml",
-    "oz",
-    "fl",
-    "tester",
-];
-
-/// Common on labels but also part of real names ("Mon Paris", "Not a Perfume"): low weight, still searched.
-const WEAK_WORDS: &[&str] = &[
-    "paris",
-    "london",
-    "new",
-    "york",
-    "perfume",
-    "perfumes",
-    "fragrance",
-    "fragrances",
-    "parfums",
-    "homme",
-    "femme",
-    "men",
-    "women",
-    "man",
-    "woman",
-    "him",
-    "her",
-];
-
-// Words a product's name carries beside the perfume's own, by what they say. One list for
-// the matcher (which version a label means) and for shop offers (which of them are
-// another product, prices::own_offers).
-
-/// How strong it is: a label prints it, a catalog entry often leaves it out
-const CONCENTRATION: &[&str] = &["eau", "parfum", "toilette", "cologne", "extrait", "edp", "edt", "edc"];
-/// Another perfume of the same line
-const EDITION: &[&str] = &["elixir", "absolu", "concentree", "concentre", "intense"];
-/// The scent as something other than perfume
-const FORM: &[&str] = &["hair", "mist", "brume", "cheveux", "body", "lotion", "oil", "deodorant", "aftershave", "after", "shave"];
-/// How an edition is marketed
-const MARKETING: &[&str] = &["limited", "edition", "collector"];
-/// What only a shop's page says, in the languages of the shops listed: the scent as a toiletry...
-const TOILETRY: &[&str] = &["deo", "deodorant", "lotion", "aftershave", "shower", "gel", "balm", "soap", "cream"];
-/// ...and the perfume sold other than as its retail bottle (a tester, a refill, a set)
-const PACK: &[&str] =
-    &["tester", "refill", "recharge", "recharges", "nachfullung", "nachfuellung", "set", "sets", "gift", "coffret", "reiseset", "geschenkset"];
-
-/// Words of a live search that make an exact-phrase search fail.
-const PACKAGING: &[&str] = &["spray", "vaporisateur", "vaporizer", "vapo", "natural", "naturel", "ml", "oz", "fl", "tester", "edp", "edt", "edc"];
 
 /// What the word lists say of one word: the lists it is in, as bits.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
@@ -111,12 +35,40 @@ impl Word {
     }
 
     /// What the word lists say of `token`.
+    #[inline]
     pub(crate) fn of(token: &str) -> Self {
         // No listed word is longer, and most words of a name are in no list
         if token.len() > 12 {
             return Self(0);
         }
-        WORDS.get(token).copied().unwrap_or_default()
+        let bits = match token {
+            // Stopwords (filler)
+            "de" | "du" | "des" | "la" | "le" | "les" | "l" | "d" | "the" | "by" | "and" | "of" | "a" | "an" | "pour" | "for" | "et" | "en" => Self::STOP,
+            // Stopwords + packaging
+            "spray" | "vaporisateur" | "vaporizer" | "vapo" | "natural" | "naturel" | "ml" | "oz" | "fl" => Self::STOP | Self::PACKAGING,
+            // Stopword + pack + packaging
+            "tester" => Self::STOP | Self::NEVER_THE_BOTTLE | Self::PACKAGING,
+            // Weak words (common on labels, still part of real names)
+            "paris" | "london" | "new" | "york" | "perfume" | "perfumes" | "fragrance" | "fragrances" | "parfums" | "homme" | "femme" | "men" | "women"
+            | "man" | "woman" | "him" | "her" => Self::WEAK,
+            // Concentration (variant)
+            "eau" | "parfum" | "toilette" | "cologne" | "extrait" => Self::VARIANT | Self::CONCENTRATION,
+            // Abbreviated concentration (variant + packaging)
+            "edp" | "edt" | "edc" => Self::VARIANT | Self::CONCENTRATION | Self::PACKAGING,
+            // Editions and non-toiletry forms (variant + perhaps another product)
+            "elixir" | "absolu" | "concentree" | "concentre" | "intense" | "hair" | "mist" | "brume" | "cheveux" | "body" | "oil" | "after" | "shave" => {
+                Self::VARIANT | Self::PERHAPS_ANOTHER
+            }
+            // Forms that are toiletries (variant + never the bottle)
+            "lotion" | "deodorant" | "aftershave" => Self::VARIANT | Self::NEVER_THE_BOTTLE,
+            // Marketing (variant)
+            "limited" | "edition" | "collector" => Self::VARIANT,
+            // Toiletries and packs (never the bottle)
+            "deo" | "shower" | "gel" | "balm" | "soap" | "cream" | "refill" | "recharge" | "recharges" | "nachfullung" | "nachfuellung" | "set" | "sets"
+            | "gift" | "coffret" | "reiseset" | "geschenkset" => Self::NEVER_THE_BOTTLE,
+            _ => 0,
+        };
+        Self(bits)
     }
 
     /// [`token_weight`]
@@ -140,52 +92,6 @@ impl Word {
         self.is(Self::VARIANT) && !self.is(Self::CONCENTRATION)
     }
 }
-
-/// FNV-1a: the listed words are a few letters long, and nobody chooses them to collide.
-struct Fnv(u64);
-
-impl Default for Fnv {
-    fn default() -> Self {
-        Self(0xcbf2_9ce4_8422_2325)
-    }
-}
-
-impl Hasher for Fnv {
-    fn write(&mut self, bytes: &[u8]) {
-        for &byte in bytes {
-            self.0 = (self.0 ^ u64::from(byte)).wrapping_mul(0x0000_0100_0000_01b3);
-        }
-    }
-
-    fn finish(&self) -> u64 {
-        self.0
-    }
-}
-
-static WORDS: LazyLock<HashMap<&'static str, Word, BuildHasherDefault<Fnv>>> = LazyLock::new(|| {
-    let mut words: HashMap<&'static str, Word, BuildHasherDefault<Fnv>> = HashMap::default();
-    let mut list = |listed: &[&'static str], bits: u8| {
-        for word in listed {
-            words.entry(word).or_default().0 |= bits;
-        }
-    };
-    list(STOPWORDS, Word::STOP);
-    list(WEAK_WORDS, Word::WEAK);
-    list(CONCENTRATION, Word::VARIANT | Word::CONCENTRATION);
-    list(EDITION, Word::VARIANT);
-    list(FORM, Word::VARIANT);
-    list(MARKETING, Word::VARIANT);
-    list(TOILETRY, Word::NEVER_THE_BOTTLE);
-    list(PACK, Word::NEVER_THE_BOTTLE);
-    list(PACKAGING, Word::PACKAGING);
-    for word in EDITION.iter().chain(FORM) {
-        let listed = words.entry(word).or_default();
-        if !listed.is(Word::NEVER_THE_BOTTLE) {
-            listed.0 |= Word::PERHAPS_ANOTHER;
-        }
-    }
-    words
-});
 
 /// Whether `\b` counts the byte as part of a word (`\w`): ASCII letters, digits and `_`.
 const fn is_word(byte: u8) -> bool {
@@ -301,20 +207,43 @@ fn size_end(text: &str, start: usize) -> Option<usize> {
     at = spaces(text, at);
     let unit = |at: usize, unit: &[u8]| bytes.get(at..at + unit.len()).is_some_and(|found| found.eq_ignore_ascii_case(unit));
     let ends = |at: usize| !bytes.get(at).copied().is_some_and(is_word);
-    for name in [&b"ml"[..], b"mls", b"oz", b"cl", b"g"] {
-        if unit(at, name) && ends(at + name.len()) {
-            return Some(at + name.len());
+    match bytes.get(at).map(|b| b | 0x20) {
+        Some(b'm') => {
+            if unit(at, b"ml") {
+                if ends(at + 2) {
+                    return Some(at + 2);
+                }
+                if bytes.get(at + 2).is_some_and(|b| (b | 0x20) == b's') && ends(at + 3) {
+                    return Some(at + 3);
+                }
+            }
         }
-    }
-    if unit(at, b"fl") {
-        let mut ounce = at + 2;
-        if bytes.get(ounce) == Some(&b'.') {
-            ounce += 1;
+        Some(b'o') => {
+            if unit(at, b"oz") && ends(at + 2) {
+                return Some(at + 2);
+            }
         }
-        ounce = spaces(text, ounce);
-        if unit(ounce, b"oz") && ends(ounce + 2) {
-            return Some(ounce + 2);
+        Some(b'c') => {
+            if unit(at, b"cl") && ends(at + 2) {
+                return Some(at + 2);
+            }
         }
+        Some(b'g') => {
+            if ends(at + 1) {
+                return Some(at + 1);
+            }
+        }
+        Some(b'f') if unit(at, b"fl") => {
+            let mut ounce = at + 2;
+            if bytes.get(ounce) == Some(&b'.') {
+                ounce += 1;
+            }
+            ounce = spaces(text, ounce);
+            if unit(ounce, b"oz") && ends(ounce + 2) {
+                return Some(ounce + 2);
+            }
+        }
+        _ => {}
     }
     None
 }
@@ -378,6 +307,10 @@ pub(crate) fn normalize_onto(input: &str, out: &mut String) {
         folded.clear();
         fold(&text, folded);
         squash(folded, out);
+        if folded.capacity() > 4096 {
+            folded.clear();
+            folded.shrink_to(4096);
+        }
     });
 }
 
@@ -601,6 +534,19 @@ fn photo_words(text: &str) -> Vec<String> {
             words.push(std::mem::take(&mut word));
         }
     };
+    if text.is_ascii() {
+        for b in text.bytes() {
+            let c = b.to_ascii_lowercase() as char;
+            if c == '&' {
+                keep(' ', &mut words);
+                words.push("and".to_owned());
+            } else {
+                keep(c, &mut words);
+            }
+        }
+        keep(' ', &mut words);
+        return words;
+    }
     for c in text.nfd().filter(|c| !('\u{300}'..='\u{36f}').contains(c)).flat_map(char::to_lowercase) {
         match c {
             'ß' => {

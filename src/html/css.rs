@@ -18,7 +18,7 @@ use std::fmt;
 
 use html5ever::LocalName;
 
-use super::{Document, Kind, NONE};
+use super::{Document, Kind, NONE, attr_bit, class_bit};
 use crate::js;
 
 /// A selector that could not be read, and why.
@@ -66,7 +66,25 @@ enum Combinator {
 #[derive(Debug, Clone, Default)]
 struct Compound {
     tag: Option<LocalName>,
+    /// Required bits in `NodeData::attr_bits` (conservative prefilter)
+    attr_bits: u16,
+    /// Required bits in `NodeData::class_bits` (conservative prefilter)
+    class_bits: u32,
     tests: Vec<Test>,
+}
+
+impl Compound {
+    fn push_test(&mut self, test: Test) {
+        if let Test::Attr(attr) = &test
+            && attr.op != Op::Not
+        {
+            self.attr_bits |= attr_bit(&attr.name);
+            if attr.op == Op::Word && !attr.fold && &*attr.name == "class" && !attr.value.is_empty() && !attr.spaced && attr.value.is_ascii() {
+                self.class_bits |= class_bit(attr.value.as_bytes());
+            }
+        }
+        self.tests.push(test);
+    }
 }
 
 #[derive(Debug, Clone)]
@@ -260,7 +278,7 @@ impl Selector {
 
     /// Compiles `css`.
     pub fn parse(css: &str) -> Result<Self, SelectorError> {
-        let mut parser = Parser { text: css, at: 0 };
+        let mut parser = Parser { text: css, at: 0, depth: 0 };
         let list = parser.list(false)?;
         if parser.at < css.len() {
             return Err(SelectorError(format!("Unmatched selector: {}", &css[parser.at..])));
@@ -271,6 +289,11 @@ impl Selector {
     /// The selector as it was written.
     pub fn as_str(&self) -> &str {
         &self.source
+    }
+
+    /// Whether no alternative in this selector (including nested `:is`/`:not`) uses combinators.
+    pub(super) fn is_simple(&self) -> bool {
+        self.list.iter().all(complex_is_simple)
     }
 
     /// Whether the element `id` matches, the selector read from `scope`.
@@ -315,18 +338,27 @@ fn has_any(list: &[Complex], doc: &Document, id: u32, top: u32) -> bool {
     false
 }
 
-fn any_matches(list: &[Complex], doc: &Document, id: u32, scope: &Scope) -> bool {
-    list.iter().any(|complex| complex_matches(complex, 0, doc, id, scope))
+fn complex_is_simple(complex: &Complex) -> bool {
+    complex.left.is_empty()
+        && complex.lead.is_none()
+        && complex.subject.tests.iter().all(|test| match test {
+            Test::Is(list) | Test::Not(list) => list.iter().all(complex_is_simple),
+            _ => true,
+        })
 }
 
-/// Whether `id` matches the compound `from` places left of the subject, and what stands
-/// further left matches around it.
-fn complex_matches(complex: &Complex, from: usize, doc: &Document, id: u32, scope: &Scope) -> bool {
-    let compound = if from == 0 { &complex.subject } else { &complex.left[from - 1].1 };
-    if !compound_matches(compound, doc, id, scope) {
-        return false;
-    }
-    let Some((combinator, _)) = complex.left.get(from) else {
+fn any_matches(list: &[Complex], doc: &Document, id: u32, scope: &Scope) -> bool {
+    list.iter().any(|complex| complex_matches(complex, doc, id, scope))
+}
+
+fn complex_matches(complex: &Complex, doc: &Document, id: u32, scope: &Scope) -> bool {
+    compound_matches(&complex.subject, doc, id, scope) && complex_matches_left(complex, 0, doc, id, scope)
+}
+
+/// Assuming `id` already matches the compound `from` places left of the subject, check
+/// whether what stands further left matches around it.
+fn complex_matches_left(complex: &Complex, from: usize, doc: &Document, id: u32, scope: &Scope) -> bool {
+    let Some((combinator, next_compound)) = complex.left.get(from) else {
         return match (complex.lead, scope.contexts) {
             // The leftmost part stands in that place to the element `:has` is asked of
             (Some(lead), Some((&[asked], _))) => match lead {
@@ -347,13 +379,25 @@ fn complex_matches(complex: &Complex, from: usize, doc: &Document, id: u32, scop
     match combinator {
         Combinator::Child => {
             let parent = scope.parent(doc, id);
-            parent != NONE && complex_matches(complex, from + 1, doc, parent, scope)
+            parent != NONE && compound_matches(next_compound, doc, parent, scope) && complex_matches_left(complex, from + 1, doc, parent, scope)
         }
         Combinator::Descendant => {
+            // When the remaining chain is monotone up the ancestor axis, failing on the
+            // nearest matching ancestor guarantees every higher ancestor fails too.
+            let monotone = match complex.left.get(from + 1) {
+                Some((Combinator::Descendant, _)) => true,
+                None => matches!(complex.lead, None | Some(Combinator::Descendant)),
+                _ => false,
+            };
             let mut at = scope.parent(doc, id);
             while at != NONE {
-                if complex_matches(complex, from + 1, doc, at, scope) {
-                    return true;
+                if compound_matches(next_compound, doc, at, scope) {
+                    if complex_matches_left(complex, from + 1, doc, at, scope) {
+                        return true;
+                    }
+                    if monotone {
+                        return false;
+                    }
                 }
                 at = scope.parent(doc, at);
             }
@@ -361,13 +405,19 @@ fn complex_matches(complex: &Complex, from: usize, doc: &Document, id: u32, scop
         }
         Combinator::Adjacent => {
             let prev = scope.prev(doc, id);
-            prev != NONE && complex_matches(complex, from + 1, doc, prev, scope)
+            prev != NONE && compound_matches(next_compound, doc, prev, scope) && complex_matches_left(complex, from + 1, doc, prev, scope)
         }
         Combinator::Sibling => {
+            let monotone = matches!(complex.left.get(from + 1), Some((Combinator::Sibling | Combinator::Child | Combinator::Descendant, _)));
             let mut at = scope.prev(doc, id);
             while at != NONE {
-                if complex_matches(complex, from + 1, doc, at, scope) {
-                    return true;
+                if compound_matches(next_compound, doc, at, scope) {
+                    if complex_matches_left(complex, from + 1, doc, at, scope) {
+                        return true;
+                    }
+                    if monotone && at != scope.top {
+                        return false;
+                    }
                 }
                 at = scope.prev(doc, at);
             }
@@ -377,8 +427,12 @@ fn complex_matches(complex: &Complex, from: usize, doc: &Document, id: u32, scop
 }
 
 fn compound_matches(compound: &Compound, doc: &Document, id: u32, scope: &Scope) -> bool {
+    let node = doc.node(id);
+    if (node.attr_bits & compound.attr_bits) != compound.attr_bits || (node.class_bits & compound.class_bits) != compound.class_bits {
+        return false;
+    }
     if let Some(tag) = &compound.tag
-        && doc.node(id).name != *tag
+        && node.name != *tag
     {
         return false;
     }
@@ -399,9 +453,9 @@ fn test_holds(test: &Test, doc: &Document, id: u32, scope: &Scope) -> bool {
         Test::FirstChild => scope.prev(doc, id) == NONE,
         Test::LastChild => scope.next(doc, id) == NONE,
         Test::OnlyChild => scope.prev(doc, id) == NONE && scope.next(doc, id) == NONE,
-        Test::FirstOfType => same_type_before(doc, id, scope) == 0,
-        Test::LastOfType => same_type_after(doc, id, scope) == 0,
-        Test::OnlyOfType => same_type_before(doc, id, scope) == 0 && same_type_after(doc, id, scope) == 0,
+        Test::FirstOfType => !has_same_type(doc, id, scope, false),
+        Test::LastOfType => !has_same_type(doc, id, scope, true),
+        Test::OnlyOfType => !has_same_type(doc, id, scope, false) && !has_same_type(doc, id, scope, true),
         Test::Nth { rule, of_type, from_end } => match rule {
             Nth::Never => false,
             Nth::Always => scope.parent(doc, id) != NONE,
@@ -429,6 +483,18 @@ fn count(doc: &Document, id: u32, scope: &Scope, after: bool, same_type: bool) -
         at = if after { doc.next_element(at) } else { doc.prev_element(at) };
     }
     found
+}
+
+fn has_same_type(doc: &Document, id: u32, scope: &Scope, after: bool) -> bool {
+    let name = &doc.node(id).name;
+    let mut at = if after { scope.next(doc, id) } else { scope.prev(doc, id) };
+    while at != NONE {
+        if doc.node(at).name == *name {
+            return true;
+        }
+        at = if after { doc.next_element(at) } else { doc.prev_element(at) };
+    }
+    false
 }
 
 fn same_type_before(doc: &Document, id: u32, scope: &Scope) -> i64 {
@@ -535,6 +601,19 @@ fn contains_folded(text: &str, word: &str) -> bool {
 
 /// `new RegExp('(?:^|\\s)' + escaped(word) + '(?:$|\\s)', 'i').test(text)`
 fn has_word_folded(text: &str, word: &str) -> bool {
+    if text.is_ascii() && word.is_ascii() {
+        let (t, w) = (text.as_bytes(), word.as_bytes());
+        if t.len() < w.len() {
+            return false;
+        }
+        if !w.is_empty() && !w.iter().any(|&b| ascii_space(b)) {
+            return t.split(|&b| ascii_space(b)).any(|part| part.eq_ignore_ascii_case(w));
+        }
+        return (0..=t.len() - w.len()).any(|start| {
+            let end = start + w.len();
+            t[start..end].eq_ignore_ascii_case(w) && (start == 0 || ascii_space(t[start - 1])) && (end == t.len() || ascii_space(t[end]))
+        });
+    }
     let units: Vec<u16> = text.encode_utf16().collect();
     let folded: Vec<u16> = units.iter().copied().map(canonical).collect();
     let word = canonical_units(word);
@@ -578,7 +657,14 @@ fn attr_holds(attr: &Attr, have: Option<&str>) -> bool {
         return match have {
             _ if value.is_empty() => have.is_some_and(|have| !have.is_empty()),
             None => true,
-            Some(have) if attr.fold => !(js::len(have) == js::len(&value.to_lowercase()) && have.to_lowercase() == value.to_lowercase()),
+            Some(have) if attr.fold => {
+                if have.is_ascii() && value.is_ascii() {
+                    !have.eq_ignore_ascii_case(value)
+                } else {
+                    let lowered = value.to_lowercase();
+                    !(js::len(have) == js::len(&lowered) && have.to_lowercase() == lowered)
+                }
+            }
             Some(have) => have != value,
         };
     }
@@ -629,9 +715,12 @@ fn attr_holds(attr: &Attr, have: Option<&str>) -> bool {
 
 // ---------- reading a selector ----------
 
+const MAX_SELECTOR_DEPTH: usize = 64;
+
 struct Parser<'t> {
     text: &'t str,
     at: usize,
+    depth: usize,
 }
 
 fn error<T>(message: impl Into<String>) -> Result<T, SelectorError> {
@@ -758,14 +847,14 @@ impl Parser<'_> {
             match self.peek() {
                 Some(b'.') => {
                     let value = self.name(1)?;
-                    compound.tests.push(Test::Attr(Attr::new("class", Op::Word, &value, false)));
+                    compound.push_test(Test::Attr(Attr::new("class", Op::Word, &value, false)));
                 }
                 Some(b'#') => {
                     let value = self.name(1)?;
-                    compound.tests.push(Test::Attr(Attr::new("id", Op::Equals, &value, false)));
+                    compound.push_test(Test::Attr(Attr::new("id", Op::Equals, &value, false)));
                 }
-                Some(b'[') => compound.tests.push(Test::Attr(self.attribute()?)),
-                Some(b':') => compound.tests.push(self.pseudo()?),
+                Some(b'[') => compound.push_test(Test::Attr(self.attribute()?)),
+                Some(b':') => compound.push_test(self.pseudo()?),
                 _ => break,
             }
         }
@@ -934,8 +1023,14 @@ impl Parser<'_> {
             if matches!(self.text.as_bytes().get(self.at + 1), Some(b'"' | b'\'')) {
                 return error(format!("Pseudo-selector {name} cannot be quoted"));
             }
+            if self.depth >= MAX_SELECTOR_DEPTH {
+                return error("Selector nesting is too deep");
+            }
             self.at += 1;
-            let list = self.list(name == "has")?;
+            self.depth += 1;
+            let list = self.list(name == "has");
+            self.depth -= 1;
+            let list = list?;
             if self.peek() != Some(b')') {
                 return error(format!("Missing closing parenthesis in :{name} ({})", self.text));
             }

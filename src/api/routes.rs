@@ -502,7 +502,8 @@ pub(crate) fn api(app: &mut App, config: &Config) {
             let Suggestions { ranked, complete } = service::suggest(&q, usize::try_from(limit).unwrap_or(0), brand.as_deref()).await?;
             // Keystrokes are frequent: prepare only the top suggestions' images ahead of time
             prefetch_top(&ranked, 3)?;
-            let found = ranked.iter().map(|found| service::to_item(&found.row, &base.of(&request))).collect::<Result<Vec<Item>>>()?;
+            let base_url = base.of(&request);
+            let found = ranked.iter().map(|found| service::to_item(&found.row, &base_url)).collect::<Result<Vec<Item>>>()?;
             // Not everything could be looked up (a pace limit was reached): an empty list is then
             // not "no such perfume", and the same request is worth sending again shortly
             let incomplete = (!complete).then_some(Incomplete { retry_after: Some(SEARCH_RETRY_SECONDS) });

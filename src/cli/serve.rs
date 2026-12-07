@@ -53,7 +53,7 @@ pub fn log_settings(config: &Config) -> logger::Settings {
         console_level: if production { config.logging.console_level } else { Level::Debug },
         pretty: !production,
         directory: Some(config.logging.directory.clone().into()),
-        file_max_bytes: (config.logging.file_max_size_mb * 1024.0 * 1024.0) as u64,
+        file_max_bytes: ((config.logging.file_max_size_mb * 1024.0 * 1024.0) as u64).max(1024),
         file_max_files: config.logging.file_max_files,
         environment: config.api.environment.as_str().to_owned(),
     }

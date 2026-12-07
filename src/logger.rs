@@ -10,7 +10,9 @@ use std::fs::{self, File, OpenOptions};
 use std::io::{self, IsTerminal, Write};
 use std::path::{Path, PathBuf};
 use std::sync::OnceLock;
-use std::sync::mpsc::{self, Sender};
+use std::sync::mpsc::{self, Sender, SyncSender};
+
+use serde::Serialize;
 
 use crate::clock;
 
@@ -78,8 +80,11 @@ enum Message {
 
 struct Writer {
     level: Level,
-    lines: Sender<Message>,
+    lines: SyncSender<Message>,
 }
+
+/// Maximum queued log messages before dropping new lines instead of growing memory without bound.
+const LOG_QUEUE_CAPACITY: usize = 4096;
 
 static WRITER: OnceLock<Writer> = OnceLock::new();
 
@@ -89,7 +94,7 @@ thread_local! {
 
 /// Start logging as `settings` say. Once per process; a second call changes nothing.
 pub fn init(settings: Settings) {
-    let (lines, incoming) = mpsc::channel::<Message>();
+    let (lines, incoming) = mpsc::sync_channel::<Message>(LOG_QUEUE_CAPACITY);
     let level = settings.level;
     if WRITER.set(Writer { level, lines }).is_err() {
         return;
@@ -181,28 +186,41 @@ fn print(line: &Line, pretty: bool) {
 struct Files {
     combined: Rotating,
     errors: Rotating,
+    buffer: Vec<u8>,
+}
+
+#[derive(Serialize)]
+struct FileLine<'a> {
+    level: &'a str,
+    message: &'a str,
+    service: &'static str,
+    environment: &'a str,
+    timestamp: &'a str,
 }
 
 impl Files {
     fn open(directory: &Path) -> io::Result<Self> {
         fs::create_dir_all(directory)?;
-        Ok(Self { combined: Rotating::open(directory.join("combined.log"))?, errors: Rotating::open(directory.join("error.log"))? })
+        Ok(Self {
+            combined: Rotating::open(directory.join("combined.log"))?,
+            errors: Rotating::open(directory.join("error.log"))?,
+            buffer: Vec::with_capacity(256),
+        })
     }
 
     fn write(&mut self, line: &Line, settings: &Settings) -> io::Result<()> {
         let p = clock::parts(line.at);
-        let mut text = serde_json::json!({
-            "level": line.level.name(),
-            "message": line.message,
-            "service": "fragscrape",
-            "environment": settings.environment,
-            "timestamp": format!("{}.{:03}", clock::sql_datetime(line.at), p.millisecond),
-        })
-        .to_string();
-        text.push('\n');
-        self.combined.write(text.as_bytes(), settings)?;
+        let timestamp = format!("{}.{:03}", clock::sql_datetime(line.at), p.millisecond);
+        self.buffer.clear();
+        let entry =
+            FileLine { level: line.level.name(), message: &line.message, service: "fragscrape", environment: &settings.environment, timestamp: &timestamp };
+        if serde_json::to_writer(&mut self.buffer, &entry).is_err() {
+            return Ok(());
+        }
+        self.buffer.push(b'\n');
+        self.combined.write(&self.buffer, settings)?;
         if line.level == Level::Error {
-            self.errors.write(text.as_bytes(), settings)?;
+            self.errors.write(&self.buffer, settings)?;
         }
         Ok(())
     }
@@ -262,10 +280,13 @@ pub fn console_is_terminal() -> bool {
     io::stderr().is_terminal()
 }
 
-fn log(level: Level, message: &str) {
+fn log(level: Level, message: impl Into<String>) {
+    let mut message = Some(message);
     let captured = CAPTURED.with_borrow_mut(|captured| match captured {
         Some(lines) => {
-            lines.push((level, message.to_owned()));
+            if let Some(msg) = message.take() {
+                lines.push((level, msg.into()));
+            }
             true
         }
         None => false,
@@ -275,8 +296,9 @@ fn log(level: Level, message: &str) {
     }
     if let Some(writer) = WRITER.get()
         && level <= writer.level
+        && let Some(msg) = message.take()
     {
-        drop(writer.lines.send(Message::Line(Line { level, message: message.to_owned(), at: clock::now_ms() })));
+        drop(writer.lines.try_send(Message::Line(Line { level, message: msg.into(), at: clock::now_ms() })));
     }
 }
 
@@ -286,26 +308,26 @@ pub fn enabled(level: Level) -> bool {
     CAPTURED.with_borrow(Option::is_some) || WRITER.get().is_some_and(|writer| level <= writer.level)
 }
 
-pub fn error(message: impl AsRef<str>) {
-    log(Level::Error, message.as_ref());
+pub fn error(message: impl Into<String>) {
+    log(Level::Error, message);
 }
 
-pub fn warn(message: impl AsRef<str>) {
-    log(Level::Warn, message.as_ref());
+pub fn warn(message: impl Into<String>) {
+    log(Level::Warn, message);
 }
 
-pub fn info(message: impl AsRef<str>) {
-    log(Level::Info, message.as_ref());
+pub fn info(message: impl Into<String>) {
+    log(Level::Info, message);
 }
 
-pub fn debug(message: impl AsRef<str>) {
-    log(Level::Debug, message.as_ref());
+pub fn debug(message: impl Into<String>) {
+    log(Level::Debug, message);
 }
 
 /// A debug line whose message is only built when debug lines are kept.
-pub fn debug_with<M: AsRef<str>>(message: impl FnOnce() -> M) {
+pub fn debug_with<M: Into<String>>(message: impl FnOnce() -> M) {
     if enabled(Level::Debug) {
-        log(Level::Debug, message().as_ref());
+        log(Level::Debug, message());
     }
 }
 

@@ -11,7 +11,7 @@ use std::cmp::Ordering;
 use std::collections::HashMap;
 use std::ops::Range;
 
-use crate::catalog::normalize::{Word, normalize_onto, tokenize, tokens_of};
+use crate::catalog::normalize::{Word, normalize_onto, tokens_of};
 use crate::js;
 
 /// How a text is to be read.
@@ -60,7 +60,48 @@ impl<T: Candidate + ?Sized> Candidate for &T {
 /// Words up to this length are measured on the stack.
 const SHORT: usize = 47;
 
-/// The distance of [`edit_distance`], over letters of any kind.
+/// Fast bounded Damerau-Levenshtein (OSA) distance for internal matching where only
+/// `d <= max` matters (returns `> max` otherwise).
+fn distance_bounded<T: PartialEq>(mut a: &[T], mut b: &[T], max: usize) -> usize {
+    if a.len().abs_diff(b.len()) > max {
+        return max + 1;
+    }
+    // Strip common prefix and suffix (exact for OSA Damerau-Levenshtein)
+    let mut prefix = 0;
+    let min_len = a.len().min(b.len());
+    while prefix < min_len && a[prefix] == b[prefix] {
+        prefix += 1;
+    }
+    a = &a[prefix..];
+    b = &b[prefix..];
+    let mut a_end = a.len();
+    let mut b_end = b.len();
+    while a_end > 0 && b_end > 0 && a[a_end - 1] == b[b_end - 1] {
+        a_end -= 1;
+        b_end -= 1;
+    }
+    a = &a[..a_end];
+    b = &b[..b_end];
+    // After stripping common prefix & suffix, distance 0 and 1 are decided in O(1)
+    if a.is_empty() || b.is_empty() {
+        return a.len().max(b.len());
+    }
+    if max == 0 {
+        return 1;
+    }
+    if (a.len() == 1 && b.len() == 1) || (a.len() == 2 && b.len() == 2 && a[0] == b[1] && a[1] == b[0]) {
+        return 1;
+    }
+    if max == 1 {
+        return 2;
+    }
+    if b.len() <= SHORT && max < 254 {
+        return distance_in_u8(a, b, max, &mut [[0u8; SHORT + 1]; 3]);
+    }
+    distance(a, b, max)
+}
+
+/// The exact distance of [`edit_distance`], row-by-row as the TypeScript counts it.
 fn distance<T: PartialEq>(a: &[T], b: &[T], max: usize) -> usize {
     if a.len().abs_diff(b.len()) > max {
         return max + 1;
@@ -68,10 +109,55 @@ fn distance<T: PartialEq>(a: &[T], b: &[T], max: usize) -> usize {
     if b.len() <= SHORT {
         return distance_in(a, b, max, &mut [[0; SHORT + 1]; 3]);
     }
-    let mut rows = vec![0; 3 * (b.len() + 1)];
+    let mut rows = vec![0usize; 3 * (b.len() + 1)];
     let (first, rest) = rows.split_at_mut(b.len() + 1);
     let (second, third) = rest.split_at_mut(b.len() + 1);
     distance_in(a, b, max, &mut [first, second, third])
+}
+
+/// Banded OSA Damerau-Levenshtein in `u8` stack rows for short words and small `max`.
+fn distance_in_u8<T: PartialEq>(a: &[T], b: &[T], max: usize, rows: &mut [[u8; SHORT + 1]; 3]) -> usize {
+    let cap = (max + 1) as u8;
+    let m = b.len();
+    for row in rows.iter_mut() {
+        row[..=m].fill(cap);
+    }
+    let (mut before, mut last, mut current) = (0, 1, 2);
+    for (j, cell) in rows[last][..=m.min(max)].iter_mut().enumerate() {
+        *cell = j as u8;
+    }
+    for i in 1..=a.len() {
+        let j_lo = i.saturating_sub(max).max(1);
+        let j_hi = (i + max).min(m);
+        let mut row_min = cap;
+        if i <= max {
+            rows[current][0] = i as u8;
+            row_min = i as u8;
+        } else {
+            rows[current][0] = cap;
+            if j_lo > 1 {
+                rows[current][j_lo - 1] = cap;
+            }
+        }
+        if j_hi < m {
+            rows[current][j_hi + 1] = cap;
+        }
+        for j in j_lo..=j_hi {
+            let cost = u8::from(a[i - 1] != b[j - 1]);
+            let mut value = (rows[last][j].saturating_add(1)).min(rows[last][j - 1].saturating_add(cost)).min(rows[current][j - 1].saturating_add(1));
+            if i > 1 && j > 1 && a[i - 1] == b[j - 2] && a[i - 2] == b[j - 1] {
+                value = value.min(rows[before][j - 2].saturating_add(1));
+            }
+            let value = value.min(cap);
+            rows[current][j] = value;
+            row_min = row_min.min(value);
+        }
+        if usize::from(row_min) > max {
+            return max + 1;
+        }
+        (before, last, current) = (last, current, before);
+    }
+    usize::from(rows[last][m])
 }
 
 /// [`distance`], in three rows that each hold `b.len() + 1` numbers.
@@ -123,11 +209,11 @@ fn letters(word: &str) -> u64 {
     })
 }
 
-/// Whether two words made of these letters can be within `max` edits of each other. An edit
-/// (a letter put in, left out, replaced, or two swapped) changes which letters a word is made
-/// of by two at the most.
+/// Whether two words made of these letters can be within `max` edits of each other.
+/// Each edit removes at most one distinct letter from `a` and introduces at most one into `b`.
+#[inline]
 const fn can_be_within(a: u64, b: u64, max: u32) -> bool {
-    (a ^ b).count_ones() <= 2 * max
+    (a & !b).count_ones() <= max && (b & !a).count_ones() <= max
 }
 
 /// Similarity of one query token to one candidate token, 0..1. The letters are those of [`letters`].
@@ -139,15 +225,18 @@ fn token_similarity(q: &str, q_letters: u64, c: &str, c_letters: u64, allow_pref
         return 0.95;
     }
     if q.len() >= 4 && c.len() >= 4 {
-        let d = if can_be_within(q_letters, c_letters, 2) { distance(q.as_bytes(), c.as_bytes(), 2) } else { 3 };
-        if d <= 1 {
-            return 0.85;
-        }
-        if d == 2 && q.len().min(c.len()) >= 7 {
-            return 0.75;
+        let max = if q.len().min(c.len()) >= 7 { 2 } else { 1 };
+        if q.len().abs_diff(c.len()) <= max && can_be_within(q_letters, c_letters, max as u32) {
+            let d = distance_bounded(q.as_bytes(), c.as_bytes(), max);
+            if d <= 1 {
+                return 0.85;
+            }
+            if max == 2 && d == 2 {
+                return 0.75;
+            }
         }
         // Typo in the part typed so far, e.g. "avnet" for "aventus"
-        if allow_prefix && c.len() > q.len() && distance(q.as_bytes(), &c.as_bytes()[..q.len()], 1) <= 1 {
+        if allow_prefix && c.len() > q.len() && (q_letters & !c_letters).count_ones() <= 1 && distance_bounded(q.as_bytes(), &c.as_bytes()[..q.len()], 1) <= 1 {
             return 0.8;
         }
     }
@@ -298,6 +387,12 @@ impl Scorer {
     /// - A label that states another version ("Elixir", or "Eau de Parfum" for an entry that is the
     ///   Eau de Toilette) is not a confident match for this one, however well the rest fits.
     pub fn score(&mut self, candidate: &(impl Candidate + ?Sized)) -> Score {
+        self.score_with_floor(candidate, None).unwrap_or(Score { score: 0.0, house_only: false })
+    }
+
+    /// Score a candidate, returning `None` early when `min_score` is `Some(floor)` (`>= 0.25`)
+    /// and no token matches by similarity, merged substring, initials, or misread house.
+    fn score_with_floor(&mut self, candidate: &(impl Candidate + ?Sized), min_score: Option<f64>) -> Option<Score> {
         let Self { mode, query, weighted, letters: q_letters, scratch } = self;
         let Scratch { normal, words, sim, best, used, of_house, house_words, own_joined } = scratch;
         let autocomplete = *mode == MatchMode::Autocomplete;
@@ -312,7 +407,7 @@ impl Scorer {
         let (q, c) = (&query.tokens[..], &words.tokens[..]);
         let (nq, nc) = (q.len(), c.len());
         if nq == 0 || nc == 0 {
-            return Score { score: 0.0, house_only: false };
+            return min_score.is_none_or(|floor| 0.0 >= floor).then_some(Score { score: 0.0, house_only: false });
         }
         let q_word = |i: usize| query.word(&q[i]);
         let c_word = |j: usize| words.word(&c[j]);
@@ -320,22 +415,89 @@ impl Scorer {
 
         // While typing, a word may be the start of the word meant: the last one, and any of three letters or more
         sim.clear();
+        let mut any_sim = false;
         for (i, token) in q.iter().enumerate() {
             let prefix = autocomplete && (i == nq - 1 || token.len() >= 3);
             let text = query.word(token);
-            sim.extend(c.iter().map(|other| token_similarity(text, token.letters, words.word(other), other.letters, prefix)));
+            for other in c {
+                let s = token_similarity(text, token.letters, words.word(other), other.letters, prefix);
+                if s > 0.0 {
+                    any_sim = true;
+                }
+                sim.push(s);
+            }
         }
         let sim = |i: usize, j: usize| sim[i * nc + j];
+        let q_joined = query.text.as_str();
+
+        // Fast-path reject for ranking when no token pair had similarity > 0
+        if !any_sim && min_score.is_some_and(|floor| floor >= 0.25) {
+            let any_c_merged = (0..nc).any(|j| c[j].len() >= 5 && c[j].letters & !*q_letters == 0 && q_joined.contains(c_word(j)));
+            if !any_c_merged {
+                let c_letters = c.iter().fold(0, |all, token| all | token.letters);
+                let any_q_merged = q
+                    .iter()
+                    .enumerate()
+                    .any(|(i, token)| token.word.weight() > 0.0 && token.len() >= 5 && token.letters & !c_letters == 0 && words.text.contains(q_word(i)));
+                if !any_q_merged {
+                    let has_initials = brand.len() >= 3
+                        && (0..nq).any(|i| {
+                            let qw = q_word(i);
+                            qw.len() >= 3
+                                && (brand.clone().map(|j| c_word(j).as_bytes()[0]).eq(qw.bytes())
+                                    || brand.clone().filter(|&j| c_weight(j) > 0.0).map(|j| c_word(j).as_bytes()[0]).eq(qw.bytes()))
+                        });
+                    let has_misread_house = if !autocomplete && !has_initials {
+                        let house_joined = words.joined(brand.clone());
+                        if house_joined.len() >= 5 {
+                            let house_letters = c[brand.clone()].iter().fold(0, |all, token| all | token.letters);
+                            let sizes = [brand.len(), 1];
+                            sizes[..if brand.len() == 1 { 1 } else { 2 }].iter().any(|&size| {
+                                size <= nq
+                                    && (0..=nq - size).any(|i| {
+                                        let read = query.joined(i..i + size);
+                                        let tolerance = if read.len().min(house_joined.len()) >= 7 { 2 } else { 1 };
+                                        if read.len().abs_diff(house_joined.len()) > tolerance {
+                                            return false;
+                                        }
+                                        let read_letters = q[i..i + size].iter().fold(0, |all, token| all | token.letters);
+                                        can_be_within(read_letters, house_letters, tolerance as u32)
+                                            && distance_bounded(read.as_bytes(), house_joined.as_bytes(), tolerance) <= tolerance
+                                    })
+                            })
+                        } else {
+                            false
+                        }
+                    } else {
+                        false
+                    };
+                    if !has_initials && !has_misread_house {
+                        // With zero matches across all channels, max possible score is 0.16 (autocomplete)
+                        // or 0.0704 (match), both strictly below min_score >= 0.25.
+                        return None;
+                    }
+                }
+            }
+        }
+
         // A word of the text that is a word of the candidate is the one similar to it by 1
         of_house.clear();
-        of_house.extend((0..nq).map(|i| brand.clone().any(|j| sim(i, j) == 1.0)));
+        let mut has_house_word = false;
+        if any_sim {
+            for i in 0..nq {
+                let hit = brand.clone().any(|j| sim(i, j) == 1.0);
+                has_house_word |= hit;
+                of_house.push(hit);
+            }
+        } else {
+            of_house.resize(nq, false);
+        }
 
         // How well the text holds each word. Words merged or split by OCR, e.g. "baccaratrouge"
         // or "aven tus", are found in the text's words joined
-        let q_joined = query.text.as_str();
         best.clear();
         best.extend((0..nc).map(|j| {
-            let found = (0..nq).fold(0.0, |found, i| f64::max(found, sim(i, j)));
+            let found = if any_sim { (0..nq).fold(0.0, |found, i| f64::max(found, sim(i, j))) } else { 0.0 };
             let merged = found < 0.85 && c[j].len() >= 5 && c[j].letters & !*q_letters == 0 && q_joined.contains(c_word(j));
             if merged { 0.85 } else { found }
         }));
@@ -355,33 +517,42 @@ impl Scorer {
         let mut as_house = 0..0;
         let mut other_form = 0.0;
         if house_words.iter().any(|&j| best(j) < 0.75) {
-            let initials = |q: &str| {
-                let all = brand.clone().map(|j| c_word(j).as_bytes()[0]);
-                let weighing = brand.clone().filter(|&j| c_weight(j) > 0.0).map(|j| c_word(j).as_bytes()[0]);
-                q.len() >= 3 && (all.eq(q.bytes()) || weighing.eq(q.bytes()))
+            let found_initials = if brand.len() >= 3 {
+                (0..nq).find(|&i| {
+                    let qw = q_word(i);
+                    qw.len() >= 3
+                        && (brand.clone().map(|j| c_word(j).as_bytes()[0]).eq(qw.bytes())
+                            || brand.clone().filter(|&j| c_weight(j) > 0.0).map(|j| c_word(j).as_bytes()[0]).eq(qw.bytes()))
+                })
+            } else {
+                None
             };
-            let house_joined = words.joined(brand.clone());
-            if let Some(at) = (0..nq).find(|&i| initials(q_word(i))) {
+            if let Some(at) = found_initials {
                 other_form = 0.9;
                 as_house = at..at + 1;
-            } else if !autocomplete && house_joined.len() >= 5 {
-                let house_letters = c[brand.clone()].iter().fold(0, |all, token| all | token.letters);
-                let sizes = [brand.len(), 1];
-                for &size in &sizes[..if brand.len() == 1 { 1 } else { 2 }] {
-                    let mut i = 0;
-                    while i + size <= nq && as_house.is_empty() {
-                        let read = query.joined(i..i + size);
-                        // The same allowance as for one word: two wrong letters only from seven letters up
-                        let tolerance = if read.len().min(house_joined.len()) >= 7 { 2 } else { 1 };
-                        let read_letters = q[i..i + size].iter().fold(0, |all, token| all | token.letters);
-                        if can_be_within(read_letters, house_letters, tolerance as u32) {
-                            let d = distance(read.as_bytes(), house_joined.as_bytes(), tolerance);
-                            if d <= tolerance {
-                                other_form = MISREAD_HOUSE[d];
-                                as_house = i..i + size;
+            } else if !autocomplete {
+                let house_joined = words.joined(brand.clone());
+                if house_joined.len() >= 5 {
+                    let house_letters = c[brand.clone()].iter().fold(0, |all, token| all | token.letters);
+                    let sizes = [brand.len(), 1];
+                    for &size in &sizes[..if brand.len() == 1 { 1 } else { 2 }] {
+                        let mut i = 0;
+                        while i + size <= nq && as_house.is_empty() {
+                            let read = query.joined(i..i + size);
+                            // The same allowance as for one word: two wrong letters only from seven letters up
+                            let tolerance = if read.len().min(house_joined.len()) >= 7 { 2 } else { 1 };
+                            if read.len().abs_diff(house_joined.len()) <= tolerance {
+                                let read_letters = q[i..i + size].iter().fold(0, |all, token| all | token.letters);
+                                if can_be_within(read_letters, house_letters, tolerance as u32) {
+                                    let d = distance_bounded(read.as_bytes(), house_joined.as_bytes(), tolerance);
+                                    if d <= tolerance {
+                                        other_form = MISREAD_HOUSE[d];
+                                        as_house = i..i + size;
+                                    }
+                                }
                             }
+                            i += 1;
                         }
-                        i += 1;
                     }
                 }
             }
@@ -403,11 +574,13 @@ impl Scorer {
                 continue;
             }
             let mut s = if as_house.contains(&i) { other_form } else { 0.0 };
-            if let Some(same) = (0..nc).find(|&j| sim(i, j) == 1.0 && !used[j]) {
+            if any_sim && let Some(same) = (0..nc).find(|&j| sim(i, j) == 1.0 && !used[j]) {
                 s = 1.0;
                 used[same] = true;
             } else {
-                s = (0..nc).map(|j| sim(i, j)).filter(|&similar| similar != 1.0).fold(s, f64::max);
+                if any_sim {
+                    s = (0..nc).map(|j| sim(i, j)).filter(|&similar| similar != 1.0).fold(s, f64::max);
+                }
                 if s == 0.0 && token.len() >= 5 && token.letters & !c_letters == 0 && words.text.contains(q_word(i)) {
                     s = 0.85;
                 }
@@ -431,25 +604,40 @@ impl Scorer {
         // The perfume's own words, found in text that is not the house's name. A perfume named after
         // its house ("Divine" by Divine) is the one meant only when the text names nothing else
         let own_word = |j: usize| !brand.clone().any(|house| c_word(house) == c_word(j));
-        let own_text = if of_house.contains(&true) {
-            own_joined.clear();
-            (0..nq).filter(|&i| !of_house[i]).for_each(|i| own_joined.push_str(q_word(i)));
-            own_joined.as_str()
+        let own = if !has_house_word {
+            // When no query token is a house word, `found_alone(j)` is identical to `best(j)`
+            cover(name.clone().filter(|&j| own_word(j)).map(|j| (c_weight(j), best(j))))
         } else {
-            q_joined
-        };
-        let found_alone = |j: usize| {
-            let found = (0..nq).filter(|&i| !of_house[i]).fold(0.0, |found, i| f64::max(found, sim(i, j)));
-            let merged = found < 0.85 && c[j].len() >= 5 && own_text.contains(c_word(j));
-            if merged { 0.85 } else { found }
-        };
-        let own = cover(name.clone().filter(|&j| own_word(j)).map(|j| (c_weight(j), found_alone(j)))).unwrap_or_else(|| {
+            own_joined.clear();
+            let mut own_letters = 0u64;
+            for i in 0..nq {
+                if !of_house[i] {
+                    own_joined.push_str(q_word(i));
+                    own_letters |= q[i].letters;
+                }
+            }
+            let own_text = own_joined.as_str();
+            let found_alone = |j: usize| {
+                let found = (0..nq).filter(|&i| !of_house[i]).fold(0.0, |found, i| f64::max(found, sim(i, j)));
+                let merged = found < 0.85 && c[j].len() >= 5 && c[j].letters & !own_letters == 0 && own_text.contains(c_word(j));
+                if merged { 0.85 } else { found }
+            };
+            cover(name.clone().filter(|&j| own_word(j)).map(|j| (c_weight(j), found_alone(j))))
+        }
+        .unwrap_or_else(|| {
             let whole = cover(name.clone().map(|j| (c_weight(j), best(j))))
                 .unwrap_or_else(|| name.clone().fold(0.0, |sum, j| sum + best(j)) / name.len().max(1) as f64);
             whole * if named > 0 { f64::from(explained) / f64::from(named) } else { 1.0 }
         });
 
-        let popularity = js::min(js::log10(candidate.votes().unwrap_or(0) as f64 + 1.0), 4.0) / 4.0;
+        let votes = candidate.votes().unwrap_or(0);
+        let popularity = if votes == 0 {
+            0.0
+        } else if votes >= 9999 {
+            1.0
+        } else {
+            js::min(js::log10(votes as f64 + 1.0), 4.0) / 4.0
+        };
         let round = |score: f64| js::min(1.0, js::round(score * 1000.0) / 1000.0);
         let house_only = own < 0.25;
 
@@ -460,8 +648,9 @@ impl Scorer {
             let base = 0.9 * query_coverage + 0.1 * candidate_coverage;
             let brand = if house_found && candidate_coverage > 0.5 { 1.0 } else { 0.0 };
             // The typed text is a perfume's whole name: it goes before perfumes that merely start with it
-            let whole_name = if name.len() == nq && name.clone().zip(0..nq).all(|(j, i)| sim(i, j) == 1.0) { 1.0 } else { 0.0 };
-            return Score { score: round(0.78 * base + 0.06 * brand + 0.16 * popularity + 0.08 * whole_name), house_only };
+            let whole_name = if name.len() == nq && name.zip(0..nq).all(|(j, i)| sim(i, j) == 1.0) { 1.0 } else { 0.0 };
+            let score = round(0.78 * base + 0.06 * brand + 0.16 * popularity + 0.08 * whole_name);
+            return min_score.is_none_or(|floor| score >= floor).then_some(Score { score, house_only });
         }
 
         // The words appear in the text together and in this order (small words and typos aside)
@@ -491,7 +680,8 @@ impl Scorer {
         let unexplained = 0.05 * f64::from(named - explained);
         // Popularity is only a tie-breaker here
         let score = round(js::max(0.0, 0.9 * base + 0.08 * brand + 0.02 * popularity - unexplained));
-        Score { score: if other_version { js::min(score, OTHER_VERSION) } else { score }, house_only }
+        let score = if other_version { js::min(score, OTHER_VERSION) } else { score };
+        min_score.is_none_or(|floor| score >= floor).then_some(Score { score, house_only })
     }
 }
 
@@ -529,39 +719,72 @@ pub struct Ranked<T> {
 /// For label text, a house with many perfumes cannot fill the whole list with entries that
 /// only its name supports: after three of them the other candidates get their turn.
 pub fn rank<T: Candidate>(query: &str, rows: impl IntoIterator<Item = T>, mode: MatchMode, limit: usize) -> Vec<Ranked<T>> {
+    if limit == 0 {
+        return Vec::new();
+    }
     let threshold = shown(mode);
     let mut scorer = Scorer::new(query, mode);
-    let mut scored: Vec<Ranked<T>> = rows
+    let mut scored: Vec<(usize, Ranked<T>)> = rows
         .into_iter()
-        .filter_map(|row| {
-            let Score { score, house_only } = scorer.score(&row);
-            (score >= threshold).then_some(Ranked { row, score, house_only })
+        .enumerate()
+        .filter_map(|(idx, row)| {
+            let Score { score, house_only } = scorer.score_with_floor(&row, Some(threshold))?;
+            Some((idx, Ranked { row, score, house_only }))
         })
         .collect();
-    // Equal ones stay in the order they came in
-    scored.sort_by(|a, b| b.score.partial_cmp(&a.score).unwrap_or(Ordering::Equal).then_with(|| b.row.votes().unwrap_or(0).cmp(&a.row.votes().unwrap_or(0))));
+    let cmp = |a: &(usize, Ranked<T>), b: &(usize, Ranked<T>)| {
+        b.1.score
+            .partial_cmp(&a.1.score)
+            .unwrap_or(Ordering::Equal)
+            .then_with(|| b.1.row.votes().unwrap_or(0).cmp(&a.1.row.votes().unwrap_or(0)))
+            .then_with(|| a.0.cmp(&b.0))
+    };
     if mode == MatchMode::Autocomplete {
-        scored.truncate(limit);
-        return scored;
+        if scored.len() > limit {
+            scored.select_nth_unstable_by(limit, cmp);
+            scored.truncate(limit);
+        }
+        scored.sort_unstable_by(cmp);
+        return scored.into_iter().map(|(_, ranked)| ranked).collect();
     }
-    let mut first = Vec::with_capacity(scored.len());
+    // Equal ones stay in the order they came in
+    scored.sort_unstable_by(cmp);
+    let mut first = Vec::with_capacity(scored.len().min(limit));
     let mut later = Vec::new();
     let mut per_house: HashMap<String, usize> = HashMap::new();
-    for ranked in scored {
+    let mut norm_buf = String::new();
+    let mut key_buf = String::new();
+    for (_, ranked) in scored {
         if !ranked.house_only {
             first.push(ranked);
+            if first.len() == limit {
+                return first;
+            }
             continue;
         }
-        let seen = per_house.entry(tokenize(ranked.row.brand()).join(" ")).or_insert(0);
+        norm_buf.clear();
+        normalize_onto(ranked.row.brand(), &mut norm_buf);
+        key_buf.clear();
+        for (i, tok) in tokens_of(&norm_buf).enumerate() {
+            if i > 0 {
+                key_buf.push(' ');
+            }
+            key_buf.push_str(tok);
+        }
+        let seen = if let Some(seen) = per_house.get_mut(key_buf.as_str()) { seen } else { per_house.entry(key_buf.clone()).or_insert(0) };
         if *seen >= HOUSE_ONLY_SHARE {
-            later.push(ranked);
+            if later.len() < limit {
+                later.push(ranked);
+            }
         } else {
             *seen += 1;
             first.push(ranked);
+            if first.len() == limit {
+                return first;
+            }
         }
     }
-    first.append(&mut later);
-    first.truncate(limit);
+    first.extend(later.into_iter().take(limit - first.len()));
     first
 }
 

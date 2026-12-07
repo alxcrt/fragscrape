@@ -83,21 +83,47 @@ pub fn aspect_of(bounds: Option<&ImageBounds>, width: usize, height: usize) -> O
 /// is too short for count as transparent.
 pub fn opaque_bounds(rgba: &[u8], width: usize, height: usize) -> Option<ImageBounds> {
     const SHOWS: u8 = 32;
-    // Across, down: the first and the last that show
-    let mut found: Option<(usize, usize, usize, usize)> = None;
-    if width > 0 {
-        for (y, row) in rgba.chunks(width * 4).take(height).enumerate() {
-            let shows = |pixel: &[u8; 4]| pixel[3] >= SHOWS;
-            let pixels = row.as_chunks::<4>().0;
-            let Some(first) = pixels.iter().position(shows) else { continue };
-            let last = pixels.iter().rposition(shows).unwrap_or(first);
-            found = Some(match found {
-                None => (first, last, y, y),
-                Some((min_x, max_x, min_y, _)) => (min_x.min(first), max_x.max(last), min_y, y),
-            });
+    let row_bytes = width.checked_mul(4)?;
+    if width == 0 || height == 0 {
+        return None;
+    }
+    let shows = |pixel: &[u8; 4]| pixel[3] >= SHOWS;
+    let rows_avail = (rgba.len() / row_bytes).min(height);
+    let has_tail = rows_avail < height && rgba.len() > rows_avail * row_bytes;
+    let row_count = rows_avail + usize::from(has_tail);
+    if row_count == 0 {
+        return None;
+    }
+    let row_pixels = |y: usize| -> &[[u8; 4]] {
+        let start = y * row_bytes;
+        let end = (start + row_bytes).min(rgba.len());
+        rgba[start..end].as_chunks::<4>().0
+    };
+    // Find top & bottom opaque rows first so horizontal scanning skips empty margins
+    let min_y = (0..row_count).find(|&y| row_pixels(y).iter().any(shows))?;
+    let max_y = (min_y..row_count).rev().find(|&y| row_pixels(y).iter().any(shows))?;
+    let mut min_x = width;
+    let mut max_x = 0usize;
+    for y in min_y..=max_y {
+        let pixels = row_pixels(y);
+        if min_x > 0
+            && let Some(first) = pixels[..min_x.min(pixels.len())].iter().position(shows)
+        {
+            min_x = first;
+        }
+        if max_x + 1 < pixels.len()
+            && let Some(offset) = pixels[max_x + 1..].iter().rposition(shows)
+        {
+            max_x = max_x + 1 + offset;
+        }
+        if min_x == 0 && max_x + 1 >= width {
+            break;
         }
     }
-    let (min_x, max_x, min_y, max_y) = found?;
+    // Single-column edge case: if max_x stayed 0, check if pixel 0 wasn't actually opaque (min_x > max_x)
+    if min_x > max_x {
+        max_x = min_x;
+    }
     let r = |v: f64| js::round(v * 10000.0) / 10000.0;
     let (width, height) = (width as f64, height as f64);
     Some(ImageBounds {
@@ -113,19 +139,27 @@ pub fn opaque_bounds(rgba: &[u8], width: usize, height: usize) -> Option<ImageBo
 /// The three are made at the same time, each on its own thread: the largest takes as long
 /// as the other two together. Pure computing; the service calls it through `rt::blocking`.
 pub fn encode(cutout: &Image) -> Result<Sizes<Vec<u8>>> {
-    let stored = |side: u32| -> Result<Vec<u8>> {
-        let side = side as usize;
-        let (width, height) = pixels::fit_inside(cutout.width, cutout.height, side, side, true);
+    let small_dim = pixels::fit_inside(cutout.width, cutout.height, IMAGE_SIZES.small as usize, IMAGE_SIZES.small as usize, true);
+    let large_dim = pixels::fit_inside(cutout.width, cutout.height, IMAGE_SIZES.large as usize, IMAGE_SIZES.large as usize, true);
+    let xl_dim = pixels::fit_inside(cutout.width, cutout.height, IMAGE_SIZES.xl as usize, IMAGE_SIZES.xl as usize, true);
+    let resizes = [small_dim, large_dim, xl_dim].into_iter().filter(|&dim| dim != (cutout.width, cutout.height)).count();
+    // Premultiply translucent RGBA once when 2+ target sizes need resampling
+    let premul = if resizes >= 2 { cutout.premultiply() } else { None };
+    let stored = |(width, height): (usize, usize)| -> Result<Vec<u8>> {
         if (width, height) == (cutout.width, cutout.height) {
             return pixels::encode_webp(cutout, 85, 95, 5);
         }
-        pixels::encode_webp(&cutout.resize(width, height, Kernel::Lanczos3)?, 85, 95, 5)
+        let resized = match &premul {
+            Some(premul) => premul.resize(width, height, Kernel::Lanczos3)?,
+            None => cutout.resize(width, height, Kernel::Lanczos3)?,
+        };
+        pixels::encode_webp(&resized, 85, 95, 5)
     };
     let stored = &stored;
     std::thread::scope(|scope| {
-        let small = scope.spawn(move || stored(IMAGE_SIZES.small));
-        let large = scope.spawn(move || stored(IMAGE_SIZES.large));
-        let xl = stored(IMAGE_SIZES.xl);
+        let small = scope.spawn(move || stored(small_dim));
+        let large = scope.spawn(move || stored(large_dim));
+        let xl = stored(xl_dim);
         let joined =
             |made: std::thread::ScopedJoinHandle<'_, Result<Vec<u8>>>| made.join().unwrap_or_else(|_| Err(Error::new("The cut-out could not be encoded")));
         Ok(Sizes { small: joined(small)?, large: joined(large)?, xl: xl? })

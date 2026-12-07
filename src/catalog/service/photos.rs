@@ -174,7 +174,10 @@ async fn fetch(place: Place, url: String) -> Option<Bytes> {
         return None;
     }
     let body = Bytes::from(res.body);
-    (body.len() <= MAX_PHOTO_BYTES && crate::pixels::metadata(&body).is_ok()).then_some(body)
+    if body.len() > MAX_PHOTO_BYTES {
+        return None;
+    }
+    crate::pixels::metadata(&body).is_ok().then_some(body)
 }
 
 /// The first source's photo of a perfume, when it has one that downloads. The download

@@ -193,6 +193,12 @@ impl App {
         Finish { head, conditions: None, carried: request.take_answer_headers(), running: None }.done(Err(refused(refusal)))
     }
 
+    /// Finish a transport-level failure response with security headers and HEAD handling.
+    pub(crate) fn finish_failure(&self, mut request: Request, error: &str, status: u16) -> Response {
+        let head = *request.method() == Method::HEAD;
+        Finish { head, conditions: None, carried: request.take_answer_headers(), running: None }.done(Ok(Response::failure(error, status)))
+    }
+
     /// Wait until no handler is running: the tasks of clients that went away included.
     pub async fn idle(&self) {
         self.running.idle().await;

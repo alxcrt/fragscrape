@@ -66,18 +66,22 @@ fn is_note_qualifier(word: &str) -> bool {
 
 /// Same ingredient under slightly different spellings ("Ambrette seed absolute", "Ambrette (Musk Mallow)").
 pub fn note_key(note: &str) -> String {
-    // What stands in brackets is a comment (`replace(/\([^)]*\)/g, ' ')`), and so are the trade marks
-    let mut plain = String::with_capacity(note.len());
-    let mut rest = note;
-    while let Some(open) = rest.find('(') {
-        let Some(close) = rest[open..].find(')') else { break };
-        plain.push_str(&rest[..open]);
-        plain.push(' ');
-        rest = &rest[open + close + 1..];
-    }
-    plain.push_str(rest);
-    plain.retain(|c| c != '®' && c != '™');
-    let normalized = normalize_text(&plain);
+    let normalized = if !note.contains(['(', '®', '™']) {
+        normalize_text(note)
+    } else {
+        // What stands in brackets is a comment (`replace(/\([^)]*\)/g, ' ')`), and so are the trade marks
+        let mut plain = String::with_capacity(note.len());
+        let mut rest = note;
+        while let Some(open) = rest.find('(') {
+            let Some(close) = rest[open..].find(')') else { break };
+            plain.push_str(&rest[..open]);
+            plain.push(' ');
+            rest = &rest[open + close + 1..];
+        }
+        plain.push_str(rest);
+        plain.retain(|c| c != '®' && c != '™');
+        normalize_text(&plain)
+    };
     let mut key = String::with_capacity(normalized.len());
     for word in normalized.split(' ').filter(|word| !word.is_empty() && !is_note_qualifier(word)) {
         if !key.is_empty() {
@@ -181,16 +185,20 @@ pub fn merge_accords(first: &[String], second: &[Accord], limit: usize) -> Vec<S
         return first.iter().take(limit).cloned().collect();
     }
     // Of two of the first source's names with one key, the later is the name given
-    let mut keys_a: IndexMap<String, &str> = IndexMap::with_capacity(first.len());
-    for name in first {
-        keys_a.insert(accord_key(name), name);
+    let first_keys: Vec<String> = first.iter().map(|name| accord_key(name)).collect();
+    let mut keys_a: IndexMap<&str, &str> = IndexMap::with_capacity(first.len());
+    for (key, name) in first_keys.iter().zip(first) {
+        keys_a.insert(key.as_str(), name.as_str());
     }
     let second_keys: Vec<String> = second.iter().map(|accord| accord_key(&accord.name)).collect();
     let keys_b: HashSet<&str> = second_keys.iter().map(String::as_str).collect();
-    let both = second_keys.iter().filter_map(|key| keys_a.get(key).copied());
-    let mut only_a = first.iter().filter(|name| !keys_b.contains(accord_key(name).as_str())).map(String::as_str);
-    let mut only_b =
-        second.iter().zip(&second_keys).filter(|(accord, key)| !keys_a.contains_key(*key) && accord.strength >= 25.0).map(|(accord, _)| accord.name.as_str());
+    let both = second_keys.iter().filter_map(|key| keys_a.get(key.as_str()).copied());
+    let mut only_a = first.iter().zip(&first_keys).filter(|(_, key)| !keys_b.contains(key.as_str())).map(|(name, _)| name.as_str());
+    let mut only_b = second
+        .iter()
+        .zip(&second_keys)
+        .filter(|(accord, key)| !keys_a.contains_key(key.as_str()) && accord.strength >= 25.0)
+        .map(|(accord, _)| accord.name.as_str());
     let mut merged: Vec<String> = both.take(limit).map(str::to_owned).collect();
     loop {
         let (a, b) = (only_a.next(), only_b.next());
@@ -215,10 +223,15 @@ pub struct Rated {
 /// One rating out of 10 from both sources, weighted by how many people voted on each
 /// (the second source rates out of 5). Votes are added up.
 pub fn merge_rating(rating: Option<f64>, votes: Option<i64>, second: Option<&SecondDetail>) -> Rated {
+    merge_rating_values(rating, votes, second.and_then(|detail| detail.rating), second.and_then(|detail| detail.votes))
+}
+
+/// [`merge_rating`] directly from the second source's rating and vote count.
+pub(crate) fn merge_rating_values(rating: Option<f64>, votes: Option<i64>, second_rating: Option<f64>, second_votes: Option<i64>) -> Rated {
     let r1 = rating.filter(|rating| *rating > 0.0);
     let v1 = votes.filter(|votes| *votes > 0).unwrap_or(0);
-    let r2 = second.and_then(|detail| detail.rating).filter(|rating| *rating != 0.0 && !rating.is_nan()).map(|rating| rating * 2.0);
-    let v2 = second.and_then(|detail| detail.votes).unwrap_or(0);
+    let r2 = second_rating.filter(|rating| *rating != 0.0 && !rating.is_nan()).map(|rating| rating * 2.0);
+    let v2 = second_votes.unwrap_or(0);
     let (r1, r2) = match (r1, r2) {
         (None, None) => return Rated::default(),
         (r1, Some(r2)) if v2 != 0 => (r1, r2),
