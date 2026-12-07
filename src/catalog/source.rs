@@ -178,11 +178,30 @@ macro_rules! pattern {
     };
 }
 
-pattern!(MEDIA_KEY, r"(?i-u:/perfumes/[0-9a-f]{2}/([0-9a-f]{6})[-_])");
-
 /// Stable identity of a perfume from its image file name, e.g. "66dd48".
 pub fn media_key_from_src(src: Option<&str>) -> Option<String> {
-    Some(MEDIA_KEY.captures(src?)?.get(1)?.as_str().to_ascii_lowercase())
+    let bytes = src?.as_bytes();
+    let needle = b"/perfumes/";
+    let mut pos = 0;
+    while pos + needle.len() + 10 <= bytes.len() {
+        if bytes[pos] == b'/' && bytes[pos..pos + needle.len()].eq_ignore_ascii_case(needle) {
+            let p = pos + needle.len();
+            if bytes[p].is_ascii_hexdigit()
+                && bytes[p + 1].is_ascii_hexdigit()
+                && bytes[p + 2] == b'/'
+                && bytes[p + 3..p + 9].iter().all(u8::is_ascii_hexdigit)
+                && matches!(bytes[p + 9], b'-' | b'_')
+            {
+                let mut key = String::with_capacity(6);
+                for &b in &bytes[p + 3..p + 9] {
+                    key.push(b.to_ascii_lowercase() as char);
+                }
+                return Some(key);
+            }
+        }
+        pos += 1;
+    }
+    None
 }
 
 /// Image path without host or resize query, for the image proxy.
@@ -197,11 +216,31 @@ pub fn image_url(path: &str, width: u32) -> String {
     format!("{MEDIA_HOST}{path}?width={width}&aspect_ratio=1:1")
 }
 
-pattern!(PERFUME_PATH, r"/Perfumes/([^/?#]+/[^/?#]+)");
-
 /// Path after /Perfumes/, e.g. "Creed/aventus".
 pub fn path_from_href(href: Option<&str>) -> Option<&str> {
-    Some(PERFUME_PATH.captures(href?)?.get(1)?.as_str())
+    let href = href?;
+    let prefix = "/Perfumes/";
+    let mut from = 0;
+    while let Some(found) = href[from..].find(prefix) {
+        let start = from + found + prefix.len();
+        let bytes = href.as_bytes();
+        let mut i = start;
+        while i < bytes.len() && !matches!(bytes[i], b'/' | b'?' | b'#') {
+            i += 1;
+        }
+        if i > start && bytes.get(i) == Some(&b'/') {
+            let seg2 = i + 1;
+            let mut j = seg2;
+            while j < bytes.len() && !matches!(bytes[j], b'/' | b'?' | b'#') {
+                j += 1;
+            }
+            if j > seg2 {
+                return Some(&href[start..j]);
+            }
+        }
+        from = from + found + 1;
+    }
+    None
 }
 
 /// The address of a perfume's page.
@@ -215,8 +254,29 @@ fn number(text: &str) -> Option<f64> {
     if text.is_empty() {
         return None;
     }
-    let kept: String = text.chars().filter(|c| c.is_ascii_digit() || *c == '.').collect();
-    Some(js::parse_float(&kept)).filter(|n| n.is_finite())
+    let mut buf = [0u8; 64];
+    let mut len = 0;
+    let mut overflow: Option<String> = None;
+    for b in text.bytes() {
+        if b.is_ascii_digit() || b == b'.' {
+            if let Some(s) = overflow.as_mut() {
+                s.push(b as char);
+            } else if len < buf.len() {
+                buf[len] = b;
+                len += 1;
+            } else {
+                let mut s = String::with_capacity(text.len());
+                s.push_str(std::str::from_utf8(&buf[..len]).unwrap_or_default());
+                s.push(b as char);
+                overflow = Some(s);
+            }
+        }
+    }
+    let kept = match overflow.as_deref() {
+        Some(s) => s,
+        None => std::str::from_utf8(&buf[..len]).unwrap_or_default(),
+    };
+    Some(js::parse_float(kept)).filter(|n| n.is_finite())
 }
 
 /// A year or a count as a listing keeps it: the whole number in what the card says.
@@ -227,9 +287,20 @@ fn whole(number: Option<f64>) -> Option<i64> {
 }
 
 pattern!(TITLED, r"^[{S}]*([^\n\r\u{2028}\u{2029}]+?)[{S}]+»");
-pattern!(MARS, r"fa-mars(?-u:\b)");
-pattern!(VENUS, r"fa-venus(?-u:\b)");
-pattern!(BOTH, r"fa-venus-mars|fa-transgender");
+
+/// Whether `haystack` contains ASCII `needle` followed by an ASCII word boundary (`(?-u:\b)`).
+fn has_word_end(haystack: &str, needle: &str) -> bool {
+    let bytes = haystack.as_bytes();
+    let mut from = 0;
+    while let Some(found) = haystack[from..].find(needle) {
+        let after = from + found + needle.len();
+        if bytes.get(after).is_none_or(|b| !b.is_ascii_alphanumeric() && *b != b'_') {
+            return true;
+        }
+        from = from + found + 1;
+    }
+    false
+}
 
 /// The house of the cards being read, as the address of their pages writes it.
 struct House<'a> {
@@ -289,9 +360,23 @@ pub fn parse_listing(html: &str) -> Result<Vec<ListingItem>> {
         }
         let src = el.find_first(selector!(".image img")).attr("src");
         let icons = el.find(selector!(".name i.fa"));
-        let shown = |icon: &Regex| icons.iter().any(|i| icon.is_match(i.attr("class").unwrap_or_default()));
-        let (male, female) = (shown(&MARS), shown(&VENUS));
-        let gender = if shown(&BOTH) || (male && female) {
+        let mut both = false;
+        let mut male = false;
+        let mut female = false;
+        for i in icons.iter() {
+            let cls = i.attr("class").unwrap_or_default();
+            if cls.contains("fa-venus-mars") || cls.contains("fa-transgender") {
+                both = true;
+                break;
+            }
+            if !male && has_word_end(cls, "fa-mars") {
+                male = true;
+            }
+            if !female && has_word_end(cls, "fa-venus") {
+                female = true;
+            }
+        }
+        let gender = if both || (male && female) {
             Some(Gender::Unisex)
         } else if male {
             Some(Gender::Male)
@@ -322,7 +407,11 @@ pattern!(BRACKETS_AT_END, r"[{S}]*\([^)]*\)[{S}]*$");
 
 /// Parse the "similar perfumes" strip of a detail page (cards have no links, only images).
 pub fn parse_similar(html: &str) -> Vec<ListingItem> {
-    let doc = Document::parse(html);
+    parse_similar_doc(&Document::parse(html))
+}
+
+/// [`parse_similar`] on an already-parsed [`Document`].
+pub fn parse_similar_doc(doc: &Document) -> Vec<ListingItem> {
     let mut items = Vec::new();
     for el in doc.select(selector!(".sim_item")).iter() {
         let img = el.find_first(selector!("img"));
@@ -336,7 +425,7 @@ pub fn parse_similar(html: &str) -> Vec<ListingItem> {
         let label = js::trim(&label);
         let from_alt = BRACKETS_AT_END.replace(&alt[..by], "");
         let name = if label.is_empty() { js::trim(&from_alt) } else { label };
-        let pct = el.find(selector!("[data-percentage]")).attr("data-percentage").and_then(number);
+        let pct = el.find_first(selector!("[data-percentage]")).attr("data-percentage").and_then(number);
         if name.is_empty() || brand.is_empty() {
             continue;
         }
@@ -457,7 +546,11 @@ pattern!(PERFUMER_HEADING, r"^[{S}]*(?i-u:perfumers?)[{S}]*$");
 
 /// Perfumer names and the short description from a detail page.
 pub fn parse_detail_extras(html: &str) -> DetailExtras {
-    let doc = Document::parse(html);
+    parse_detail_extras_doc(&Document::parse(html))
+}
+
+/// [`parse_detail_extras`] on an already-parsed [`Document`].
+pub fn parse_detail_extras_doc(doc: &Document) -> DetailExtras {
     let heading = doc.select(selector!("h2")).iter().find(|h2| PERFUMER_HEADING.is_match(h2.text()));
     let mut names: Vec<&str> = Vec::new();
     if let Some(list) = heading.and_then(|heading| heading.next()) {

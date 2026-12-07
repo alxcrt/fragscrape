@@ -395,13 +395,14 @@ fn system_name(err: &std::io::Error) -> String {
 /// Keep `chunk`, as far as `limit` bytes in all allow. Whether it was more than that.
 fn keep(kept: &mut Vec<u8>, chunk: &[u8], limit: usize) -> bool {
     let room = limit.saturating_sub(kept.len());
-    if chunk.len() > room {
-        kept.extend_from_slice(&chunk[..room]);
-        true
-    } else {
-        kept.extend_from_slice(chunk);
-        false
+    let (take, over) = if chunk.len() > room { (room, true) } else { (chunk.len(), false) };
+    if take > kept.capacity() - kept.len() {
+        let doubled = kept.capacity().saturating_mul(2).max(64 * 1024);
+        let target = doubled.max(kept.len() + take).min(limit);
+        kept.reserve_exact(target - kept.len());
     }
+    kept.extend_from_slice(&chunk[..take]);
+    over
 }
 
 /// Read both of a process's outputs to their ends. Stops early, and says so, when one of
@@ -543,7 +544,13 @@ async fn curl_get(url: &str, request: &PageRequest) -> Result<PageResponse> {
     // After the page, on a line of its own: the mark, the status, the proxy's answer to
     // CONNECT (000 without a proxy, or when none came), a redirect's target
     args.extend(["--write-out".to_owned(), format!("\n{mark} %{{http_code}} %{{http_connect}} %{{redirect_url}}"), url.to_owned()]);
-    let ended = start_curl(CurlStart { command: "curl".to_owned(), args, max_buffer: limit + 4096, timeout_ms: (seconds + 5) * 1000 }).await?;
+    let ended = start_curl(CurlStart {
+        command: "curl".to_owned(),
+        args,
+        max_buffer: limit.saturating_add(4096),
+        timeout_ms: seconds.saturating_add(5).saturating_mul(1000),
+    })
+    .await?;
     read_curl(ended, &mark, limit, request.way().is_some())
 }
 
@@ -609,7 +616,7 @@ async fn kept_open_get(url: &str, request: &PageRequest) -> Result<PageResponse>
         Some(body) => net::Request::post(url, body.as_bytes()),
     }
     .no_redirects()
-    .timeout_ms(seconds * 1000)
+    .timeout_ms(seconds.saturating_mul(1000))
     .max_bytes(request.max_bytes.unwrap_or(MAX_PAGE_BYTES))
     .header("User-Agent", DEFAULT_USER_AGENT);
     match &request.headers {
@@ -625,7 +632,8 @@ async fn kept_open_get(url: &str, request: &PageRequest) -> Result<PageResponse>
         }
     }
     let answer = net::send(ask).await.map_err(request_failed)?;
-    Ok(PageResponse { status: answer.status, body: answer.text(), redirect: answer.header("location").unwrap_or_default().to_owned() })
+    let redirect = answer.header("location").unwrap_or_default().to_owned();
+    Ok(PageResponse { status: answer.status, body: answer.into_text(), redirect })
 }
 
 // ---------- the transport ----------
@@ -678,27 +686,12 @@ pub mod transport {
 
 // ---------- the pace ----------
 
-/// The first 2000 characters of a page, counted as JavaScript counts them (UTF-16 units).
-fn head(body: &str, units: usize) -> &str {
-    if body.len() <= units {
-        return body;
-    }
-    let mut count = 0;
-    for (index, c) in body.char_indices() {
-        count += c.len_utf16();
-        if count > units {
-            return &body[..index];
-        }
-    }
-    body
-}
-
 /// The bot-check page served in place of the content, should it arrive with status 200.
 /// Only its title identifies it: normal pages of these sites carry the same protection
 /// script, so the script says nothing.
 fn is_bot_check(body: &str) -> bool {
     static TITLE: LazyLock<Regex> = LazyLock::new(|| Regex::new(&format!("(?i-u:<title>)[{}]*(?i-u:Just a moment)", js::SPACE)).expect("the pattern is valid"));
-    TITLE.is_match(head(body, 2000))
+    TITLE.is_match(js::prefix(body, 2000))
 }
 
 const MINUTE: i64 = 60 * 1000;
@@ -860,8 +853,9 @@ impl Pace {
     /// Count one request, made now.
     pub fn spend(&self) -> Result<()> {
         let db = raw_db();
-        db.run("INSERT INTO upstream_requests (source, at) VALUES (?, ?)", (&self.name, clock::now_seconds()))?;
-        db.run("DELETE FROM upstream_requests WHERE at < ?", [clock::now_seconds() - 2 * 24 * 60 * 60])?;
+        let now = clock::now_seconds();
+        db.run("INSERT INTO upstream_requests (source, at) VALUES (?, ?)", (&self.name, now))?;
+        db.run("DELETE FROM upstream_requests WHERE at < ?", [now - 2 * 24 * 60 * 60])?;
         Ok(())
     }
 

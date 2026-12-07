@@ -136,7 +136,20 @@ pub struct Years(IndexMap<String, i64>);
 impl Years {
     /// The years in an object's order, whatever order they were found in.
     fn ordered(mut years: IndexMap<String, i64>) -> Self {
-        years.sort_by(|a, _, b, _| js::property_order(a, b));
+        let mut sorted = true;
+        let mut prev: Option<&str> = None;
+        for key in years.keys() {
+            if let Some(p) = prev
+                && js::property_order(p, key) == std::cmp::Ordering::Greater
+            {
+                sorted = false;
+                break;
+            }
+            prev = Some(key.as_str());
+        }
+        if !sorted {
+            years.sort_by(|a, _, b, _| js::property_order(a, b));
+        }
         Self(years)
     }
 
@@ -278,7 +291,7 @@ fn whole(value: &Value) -> Option<i64> {
 /// of perfumes, most first, the same number by name.
 fn counted(result: &Value, name: &str) -> Ranked {
     let mut ranked = Ranked::new();
-    let mut keep = |key: &str, count: &Value| {
+    let keep = |ranked: &mut Ranked, key: &str, count: &Value| {
         let name = js::trim(key);
         if name.is_empty() || js::len(name) > MAX_NAME {
             return;
@@ -289,17 +302,24 @@ fn counted(result: &Value, name: &str) -> Ranked {
     };
     match result.get("facets").and_then(|facets| facets.get(name)) {
         Some(Value::Object(values)) => {
+            ranked.reserve(values.len());
             // In the order JavaScript goes through an object: values equal in number and name keep it
-            let mut values: Vec<(&String, &Value)> = values.iter().collect();
-            values.sort_by(|a, b| js::property_order(a.0, b.0));
-            for (key, count) in values {
-                keep(key, count);
+            if values.keys().any(|k| js::array_index(k).is_some()) {
+                let mut values: Vec<(&String, &Value)> = values.iter().collect();
+                values.sort_by(|a, b| js::property_order(a.0, b.0));
+                for (key, count) in values {
+                    keep(&mut ranked, key, count);
+                }
+            } else {
+                for (key, count) in values {
+                    keep(&mut ranked, key, count);
+                }
             }
         }
         // (A list is an object to JavaScript, its values named by their places)
         Some(Value::Array(values)) => {
             for (at, count) in values.iter().enumerate() {
-                keep(&at.to_string(), count);
+                keep(&mut ranked, &at.to_string(), count);
             }
         }
         _ => {}
@@ -576,10 +596,24 @@ pub fn world() -> Result<Option<World>> {
     }
     let last_year = per_year.get(&(this_year - 1)).copied().filter(|perfumes| *perfumes != 0);
 
-    let s = second.as_ref().map(|second| &second.counts);
-    // (Sums of counts stay counts, however large the counts are)
-    let wearers = s.map_or(0, |s| s.gender.female.saturating_add(s.gender.male).saturating_add(s.gender.unisex));
-    let with_country = s.map_or(0, |s| s.countries.iter().fold(0i64, |sum, (_, perfumes)| sum.saturating_add(*perfumes)));
+    let (gender, notes, perfumers, countries) = match second.map(|second| second.counts) {
+        Some(s) => {
+            // (Sums of counts stay counts, however large the counts are)
+            let wearers = s.gender.female.saturating_add(s.gender.male).saturating_add(s.gender.unisex);
+            let with_country = s.countries.iter().fold(0i64, |sum, (_, perfumes)| sum.saturating_add(*perfumes));
+            let total_perfumes = s.perfumes;
+            let gender = (wearers > 0).then(|| Wearers {
+                female: share(s.gender.female, wearers),
+                male: share(s.gender.male, wearers),
+                unisex: share(s.gender.unisex, wearers),
+            });
+            let notes = s.notes.into_iter().map(|(name, perfumes)| Share { name, share: share(perfumes, total_perfumes) }).collect();
+            let perfumers = s.perfumers.into_iter().map(|(name, perfumes)| Perfumer { name, perfumes }).collect();
+            let countries = s.countries.into_iter().map(|(name, perfumes)| Share { name, share: share(perfumes, with_country) }).collect();
+            (gender, notes, perfumers, countries)
+        }
+        None => (None, Vec::new(), Vec::new(), Vec::new()),
+    };
     Ok(Some(World {
         as_of: clock::day(at.saturating_mul(1000)),
         perfumes,
@@ -590,18 +624,10 @@ pub fn world() -> Result<Option<World>> {
             per_day: js::round(perfumes as f64 / days_in(this_year - 1) as f64 * 10.0) / 10.0,
         }),
         years: per_year.iter().rev().map(|(year, perfumes)| YearCount { year: *year, perfumes: *perfumes }).collect(),
-        gender: s.filter(|_| wearers > 0).map(|s| Wearers {
-            female: share(s.gender.female, wearers),
-            male: share(s.gender.male, wearers),
-            unisex: share(s.gender.unisex, wearers),
-        }),
-        notes: s
-            .map(|s| s.notes.iter().map(|(name, perfumes)| Share { name: name.clone(), share: share(*perfumes, s.perfumes) }).collect())
-            .unwrap_or_default(),
-        perfumers: s.map(|s| s.perfumers.iter().map(|(name, perfumes)| Perfumer { name: name.clone(), perfumes: *perfumes }).collect()).unwrap_or_default(),
-        countries: s
-            .map(|s| s.countries.iter().map(|(name, perfumes)| Share { name: name.clone(), share: share(*perfumes, with_country) }).collect())
-            .unwrap_or_default(),
+        gender,
+        notes,
+        perfumers,
+        countries,
     }))
 }
 
@@ -623,15 +649,12 @@ pub struct Summary {
 
 /// The picture of both sources, and what the catalog itself holds. No request is made.
 pub fn summary() -> Result<Summary> {
-    let count = |sql: &str| raw_db().get(sql, [], |row| row.get::<_, i64>(0)).map(Option::unwrap_or_default);
-    Ok(Summary {
-        world: world()?,
-        catalog: Held {
-            perfumes: count("SELECT COUNT(*) AS n FROM catalog")?,
-            brands: count("SELECT COUNT(DISTINCT brand) AS n FROM catalog")?,
-            images: count("SELECT COUNT(*) AS n FROM image_meta")?,
-        },
-    })
+    let catalog = raw_db()
+        .get("SELECT (SELECT COUNT(*) FROM catalog), (SELECT COUNT(DISTINCT brand) FROM catalog), (SELECT COUNT(*) FROM image_meta)", [], |row| {
+            Ok(Held { perfumes: row.get(0)?, brands: row.get(1)?, images: row.get(2)? })
+        })?
+        .unwrap_or(Held { perfumes: 0, brands: 0, images: 0 });
+    Ok(Summary { world: world()?, catalog })
 }
 
 #[cfg(test)]

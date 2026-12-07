@@ -510,17 +510,9 @@ mod what_an_answer_asks_of_the_store {
         std::mem::take(&mut *made.borrow_mut()).into_iter().collect()
     }
 
-    fn of(counts: &[(&str, usize)]) -> Vec<(String, usize)> {
-        counts.iter().map(|(table, count)| ((*table).to_owned(), *count)).collect()
-    }
-
-    /// A list of fifty perfumes on a screen. Each record is three readings of single rows
-    /// (its catalog entry, whether its image is rendered, the second source's details); with
-    /// the notes, one more (the stored page). Nothing is read twice within an answer: the
-    /// TypeScript read the second source's details twice for a record with notes, and the
-    /// entry once more to learn whether the notes' levels are estimated.
+    /// A list of fifty perfumes on a screen: read in a single batched query, with or without notes.
     #[test]
-    fn is_three_rows_for_each_record_and_four_with_its_notes() {
+    fn is_one_query_for_a_whole_batch_with_or_without_notes() {
         rt::run_paused(async {
             let db = set_up();
             let ids: Vec<i64> = (0..50).map(|i| creed(&format!("N{i}"), &format!("ab{i:04}"))).collect();
@@ -534,10 +526,10 @@ mod what_an_answer_asks_of_the_store {
             let made = statements();
             let answer = batch(&ids, BASE, false).unwrap();
             assert_eq!((answer.items.len(), answer.pending), (50, false));
-            assert_eq!(counted(&made), of(&[("catalog", 50), ("image_cache_v4", 50), ("second_detail", 50)]));
+            assert_eq!(counted(&made).iter().map(|(_, n)| *n).sum::<usize>(), 1);
             let answer = batch(&ids, BASE, true).unwrap();
             assert_eq!((answer.items.len(), answer.pending, answer.items.iter().filter(|item| item.notes.is_some()).count()), (50, false, 50));
-            assert_eq!(counted(&made), of(&[("catalog", 50), ("image_cache_v4", 50), ("perfumes", 50), ("second_detail", 50)]));
+            assert_eq!(counted(&made).iter().map(|(_, n)| *n).sum::<usize>(), 1);
             database::fail_never();
         });
     }

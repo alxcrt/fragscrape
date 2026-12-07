@@ -15,6 +15,7 @@ use std::rc::Rc;
 
 use http::header::RETRY_AFTER;
 use http::{HeaderName, HeaderValue};
+use sha2::{Digest, Sha256};
 
 use super::app::{Flow, Middleware};
 use super::client::{ClientAddr, canonical};
@@ -31,6 +32,14 @@ static RATELIMIT_LIMIT: HeaderName = HeaderName::from_static("ratelimit-limit");
 static RATELIMIT_REMAINING: HeaderName = HeaderName::from_static("ratelimit-remaining");
 static RATELIMIT_RESET: HeaderName = HeaderName::from_static("ratelimit-reset");
 
+/// Maximum length stored verbatim in [`Key::Text`]; longer strings are folded into a
+/// fixed 16-byte SHA-256 prefix so arbitrary untrusted header values cannot inflate memory.
+const MAX_KEY_TEXT_BYTES: usize = 64;
+
+/// Maximum distinct clients kept per window map so a distributed flood cannot grow memory
+/// without bound.
+const MAX_CLIENTS_PER_WINDOW: usize = 65_536;
+
 /// Whom a limit counts: a client by its address, or by any other text.
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub enum Key {
@@ -38,6 +47,8 @@ pub enum Key {
     Addr(IpAddr),
     /// Whatever else a client is known by
     Text(Box<str>),
+    /// A long text key, folded to a fixed digest
+    Hashed([u8; 16]),
 }
 
 impl Key {
@@ -54,7 +65,13 @@ impl Key {
     pub fn of(text: &str) -> Self {
         match text.parse::<IpAddr>() {
             Ok(address) => Self::address(address),
-            Err(_) => Self::Text(text.into()),
+            Err(_) if text.len() <= MAX_KEY_TEXT_BYTES => Self::Text(text.into()),
+            Err(_) => {
+                let digest = Sha256::digest(text.as_bytes());
+                let mut prefix = [0u8; 16];
+                prefix.copy_from_slice(&digest[..16]);
+                Self::Hashed(prefix)
+            }
         }
     }
 
@@ -120,10 +137,20 @@ impl Clients {
             self.current = HashMap::new();
             self.turned_at = now;
         }
+        let at_capacity = self.current.len() >= MAX_CLIENTS_PER_WINDOW;
         let client = match self.current.entry(key) {
             Entry::Occupied(known) => known.into_mut(),
             Entry::Vacant(new) => {
                 let client = self.previous.remove(new.key()).unwrap_or(Client { hits: 0, reset_at: now + window_ms });
+                if at_capacity {
+                    // Under an extreme flood, still count this request cleanly without growing unboundedly
+                    let mut counted = client;
+                    if counted.reset_at <= now {
+                        counted = Client { hits: 0, reset_at: now + window_ms };
+                    }
+                    counted.hits = counted.hits.saturating_add(1);
+                    return counted;
+                }
                 new.insert(client)
             }
         };
@@ -182,6 +209,7 @@ impl RateLimit {
         let reset_seconds = ((client.reset_at - now).max(0) + 999) / 1000;
         let remaining = HeaderValue::from(self.max.saturating_sub(client.hits));
         let headers = request.answer_headers_mut();
+        headers.reserve(if self.legacy_headers { 8 } else { 5 });
         if self.legacy_headers {
             headers.insert(X_RATELIMIT_LIMIT.clone(), self.limit.clone());
             headers.insert(X_RATELIMIT_REMAINING.clone(), remaining.clone());

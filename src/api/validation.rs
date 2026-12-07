@@ -323,13 +323,13 @@ impl Rule for Text {
             return None;
         };
         let mut text = Cow::Borrowed(if self.trim { js::trim(sent) } else { sent });
-        if self.lower {
+        if self.lower && !text.bytes().all(|b| b.is_ascii() && !b.is_ascii_uppercase()) {
             text = Cow::Owned(text.to_lowercase());
         }
         let faults = cx.issues.len();
         if self.min.is_some() || self.max.is_some() {
             // zod counts characters, not the units a JavaScript string is made of
-            let length = text.chars().count();
+            let length = if text.is_ascii() { text.len() } else { text.chars().count() };
             match self.min {
                 Some((min, message)) if length < min => {
                     cx.soft(at, message.map_or_else(|| Cow::Owned(format!("Too small: expected string to have >={min} characters")), Cow::Borrowed))
@@ -696,7 +696,7 @@ impl<A: Rule, B: Rule<Out = A::Out>> Rule for Union<(A, B)> {
     type Out = A::Out;
 
     fn read(&self, input: &Input<'_>, at: At<'_>, cx: &mut Cx) -> Option<A::Out> {
-        let mut found = Vec::with_capacity(2);
+        let mut found = Vec::new();
         let read = shape(&self.0.0, input, cx, &mut found).or_else(|| shape(&self.0.1, input, cx, &mut found));
         if read.is_none() {
             no_shape(found, at, cx);
@@ -709,7 +709,7 @@ impl<A: Rule, B: Rule<Out = A::Out>, C: Rule<Out = A::Out>> Rule for Union<(A, B
     type Out = A::Out;
 
     fn read(&self, input: &Input<'_>, at: At<'_>, cx: &mut Cx) -> Option<A::Out> {
-        let mut found = Vec::with_capacity(3);
+        let mut found = Vec::new();
         let read =
             shape(&self.0.0, input, cx, &mut found).or_else(|| shape(&self.0.1, input, cx, &mut found)).or_else(|| shape(&self.0.2, input, cx, &mut found));
         if read.is_none() {

@@ -122,48 +122,172 @@ const SEAM_SHARE: f64 = 0.25;
 const HAZE: u8 = 250;
 
 /// Box dilation of a mask of zeros and ones with the given radius, in O(n).
-fn dilate(mask: &[u8], width: usize, height: usize, r: usize) -> Vec<u8> {
-    let mut tmp = vec![0u8; mask.len()];
+pub(crate) fn dilate_into(mask: &[u8], width: usize, height: usize, r: usize, tmp: &mut Vec<u8>, out: &mut Vec<u8>) {
+    let n = mask.len();
+    tmp.resize(n, 0);
+    out.resize(n, 0);
+    if width == 0 || height == 0 {
+        return;
+    }
+    let r_w = r.min(width);
     for (from, to) in mask.chunks_exact(width).zip(tmp.chunks_exact_mut(width)) {
-        let mut count: u32 = from[..r.min(width)].iter().map(|&v| u32::from(v)).sum();
-        for x in 0..width {
-            if x + r < width {
+        let mut count: u32 = from[..r_w].iter().map(|&v| u32::from(v)).sum();
+        if width > 2 * r + 1 {
+            for x in 0..=r {
                 count += u32::from(from[x + r]);
+                to[x] = u8::from(count > 0);
             }
-            if x > r {
+            for ((to_x, &add), &sub) in to[r + 1..width - r].iter_mut().zip(&from[2 * r + 1..width]).zip(&from[..width - 2 * r - 1]) {
+                count = count + u32::from(add) - u32::from(sub);
+                *to_x = u8::from(count > 0);
+            }
+            for x in width - r..width {
                 count -= u32::from(from[x - r - 1]);
+                to[x] = u8::from(count > 0);
             }
-            to[x] = u8::from(count > 0);
+        } else {
+            for x in 0..width {
+                if x + r < width {
+                    count += u32::from(from[x + r]);
+                }
+                if x > r {
+                    count -= u32::from(from[x - r - 1]);
+                }
+                to[x] = u8::from(count > 0);
+            }
         }
     }
-    let mut out = vec![0u8; mask.len()];
     // One running count per column, so the rows are still walked in order
     let mut counts = vec![0u32; width];
     for row in tmp.chunks_exact(width).take(r.min(height)) {
-        counts.iter_mut().zip(row).for_each(|(count, &v)| *count += u32::from(v));
+        for (count, &v) in counts.iter_mut().zip(row) {
+            *count += u32::from(v);
+        }
     }
     for y in 0..height {
-        if y + r < height {
-            counts.iter_mut().zip(&tmp[(y + r) * width..]).for_each(|(count, &v)| *count += u32::from(v));
+        let dst = &mut out[y * width..(y + 1) * width];
+        match (y + r < height, y > r) {
+            (true, true) => {
+                let add = &tmp[(y + r) * width..(y + r + 1) * width];
+                let sub = &tmp[(y - r - 1) * width..(y - r) * width];
+                for (((count, to), &a), &s) in counts.iter_mut().zip(dst).zip(add).zip(sub) {
+                    *count = *count + u32::from(a) - u32::from(s);
+                    *to = u8::from(*count > 0);
+                }
+            }
+            (true, false) => {
+                let add = &tmp[(y + r) * width..(y + r + 1) * width];
+                for ((count, to), &a) in counts.iter_mut().zip(dst).zip(add) {
+                    *count += u32::from(a);
+                    *to = u8::from(*count > 0);
+                }
+            }
+            (false, true) => {
+                let sub = &tmp[(y - r - 1) * width..(y - r) * width];
+                for ((count, to), &s) in counts.iter_mut().zip(dst).zip(sub) {
+                    *count -= u32::from(s);
+                    *to = u8::from(*count > 0);
+                }
+            }
+            (false, false) => {
+                for (to, &count) in dst.iter_mut().zip(&counts) {
+                    *to = u8::from(count > 0);
+                }
+            }
         }
-        if y > r {
-            counts.iter_mut().zip(&tmp[(y - r - 1) * width..]).for_each(|(count, &v)| *count -= u32::from(v));
-        }
-        out[y * width..(y + 1) * width].iter_mut().zip(&counts).for_each(|(to, &count)| *to = u8::from(count > 0));
     }
+}
+
+pub(crate) fn dilate(mask: &[u8], width: usize, height: usize, r: usize) -> Vec<u8> {
+    let mut tmp = Vec::new();
+    let mut out = Vec::new();
+    dilate_into(mask, width, height, r, &mut tmp, &mut out);
     out
 }
 
-fn invert(mask: &mut [u8]) {
-    mask.iter_mut().for_each(|v| *v = u8::from(*v == 0));
+/// Box erosion of a binary (0/1) mask with radius `r`, directly without inverting twice.
+fn erode_into(mask: &[u8], width: usize, height: usize, r: usize, tmp: &mut Vec<u8>, out: &mut Vec<u8>) {
+    let n = mask.len();
+    tmp.resize(n, 0);
+    out.resize(n, 0);
+    if width == 0 || height == 0 {
+        return;
+    }
+    let r_w = r.min(width);
+    for (from, to) in mask.chunks_exact(width).zip(tmp.chunks_exact_mut(width)) {
+        let mut zeros: u32 = from[..r_w].iter().map(|&v| u32::from(v == 0)).sum();
+        if width > 2 * r + 1 {
+            for x in 0..=r {
+                zeros += u32::from(from[x + r] == 0);
+                to[x] = u8::from(zeros == 0);
+            }
+            for ((to_x, &add), &sub) in to[r + 1..width - r].iter_mut().zip(&from[2 * r + 1..width]).zip(&from[..width - 2 * r - 1]) {
+                zeros = zeros + u32::from(add == 0) - u32::from(sub == 0);
+                *to_x = u8::from(zeros == 0);
+            }
+            for x in width - r..width {
+                zeros -= u32::from(from[x - r - 1] == 0);
+                to[x] = u8::from(zeros == 0);
+            }
+        } else {
+            for x in 0..width {
+                if x + r < width {
+                    zeros += u32::from(from[x + r] == 0);
+                }
+                if x > r {
+                    zeros -= u32::from(from[x - r - 1] == 0);
+                }
+                to[x] = u8::from(zeros == 0);
+            }
+        }
+    }
+    let mut zeros = vec![0u32; width];
+    for row in tmp.chunks_exact(width).take(r.min(height)) {
+        for (z, &v) in zeros.iter_mut().zip(row) {
+            *z += u32::from(v == 0);
+        }
+    }
+    for y in 0..height {
+        let dst = &mut out[y * width..(y + 1) * width];
+        match (y + r < height, y > r) {
+            (true, true) => {
+                let add = &tmp[(y + r) * width..(y + r + 1) * width];
+                let sub = &tmp[(y - r - 1) * width..(y - r) * width];
+                for (((z, to), &a), &s) in zeros.iter_mut().zip(dst).zip(add).zip(sub) {
+                    *z = *z + u32::from(a == 0) - u32::from(s == 0);
+                    *to = u8::from(*z == 0);
+                }
+            }
+            (true, false) => {
+                let add = &tmp[(y + r) * width..(y + r + 1) * width];
+                for ((z, to), &a) in zeros.iter_mut().zip(dst).zip(add) {
+                    *z += u32::from(a == 0);
+                    *to = u8::from(*z == 0);
+                }
+            }
+            (false, true) => {
+                let sub = &tmp[(y - r - 1) * width..(y - r) * width];
+                for ((z, to), &s) in zeros.iter_mut().zip(dst).zip(sub) {
+                    *z -= u32::from(s == 0);
+                    *to = u8::from(*z == 0);
+                }
+            }
+            (false, false) => {
+                for (to, &z) in dst.iter_mut().zip(&zeros) {
+                    *to = u8::from(z == 0);
+                }
+            }
+        }
+    }
 }
 
 /// A mask grown by `r` and shrunk again: breaks up to about twice `r` wide are closed.
 fn close(mask: &[u8], width: usize, height: usize, r: usize) -> Vec<u8> {
-    let mut grown = dilate(mask, width, height, r);
-    invert(&mut grown);
-    let mut closed = dilate(&grown, width, height, r);
-    invert(&mut closed);
+    let mut tmp = Vec::new();
+    let mut grown = Vec::new();
+    dilate_into(mask, width, height, r, &mut tmp, &mut grown);
+    let mut closed = Vec::new();
+    erode_into(&grown, width, height, r, &mut tmp, &mut closed);
     closed
 }
 
@@ -217,30 +341,58 @@ fn neighbours(p: usize, width: usize, n: usize, mut visit: impl FnMut(usize)) {
     }
 }
 
-/// Flood from the image border over pixels accepted by `open`.
-fn flood_from_border(width: usize, height: usize, open: impl Fn(usize) -> bool, queue: &mut Vec<u32>) -> Vec<u8> {
+/// Scanline flood fill from the image border over pixels accepted by `open`.
+/// Eliminates per-pixel `% width` divisions and shrinks stack working memory.
+fn flood_from_border(width: usize, height: usize, open: impl Fn(usize) -> bool, stack: &mut Vec<(usize, usize)>) -> Vec<u8> {
     let n = width * height;
     let mut seen = vec![0u8; n];
-    queue.clear();
-    let mut push = |p: usize, queue: &mut Vec<u32>| {
+    stack.clear();
+    let seed = |x: usize, y: usize, stack: &mut Vec<(usize, usize)>| {
+        let p = y * width + x;
         if seen[p] == 0 && open(p) {
-            seen[p] = 1;
-            queue.push(p as u32);
+            stack.push((x, y));
         }
     };
     for x in 0..width {
-        push(x, queue);
-        push((height - 1) * width + x, queue);
+        seed(x, 0, stack);
+        if height > 1 {
+            seed(x, height - 1, stack);
+        }
     }
-    for y in 0..height {
-        push(y * width, queue);
-        push(y * width + width - 1, queue);
+    for y in 1..height.saturating_sub(1) {
+        seed(0, y, stack);
+        if width > 1 {
+            seed(width - 1, y, stack);
+        }
     }
-    let mut head = 0;
-    while head < queue.len() {
-        let p = queue[head] as usize;
-        head += 1;
-        neighbours(p, width, n, |q| push(q, queue));
+    while let Some((sx, y)) = stack.pop() {
+        let row = y * width;
+        if seen[row + sx] != 0 || !open(row + sx) {
+            continue;
+        }
+        let mut left = sx;
+        while left > 0 && seen[row + left - 1] == 0 && open(row + left - 1) {
+            left -= 1;
+        }
+        let mut right = sx;
+        while right + 1 < width && seen[row + right + 1] == 0 && open(row + right + 1) {
+            right += 1;
+        }
+        seen[row + left..=row + right].fill(1);
+        for ny in [y.checked_sub(1), (y + 1 < height).then_some(y + 1)].into_iter().flatten() {
+            let nrow = ny * width;
+            let mut in_span = false;
+            for x in left..=right {
+                if seen[nrow + x] == 0 && open(nrow + x) {
+                    if !in_span {
+                        stack.push((x, ny));
+                        in_span = true;
+                    }
+                } else {
+                    in_span = false;
+                }
+            }
+        }
     }
     seen
 }
@@ -255,28 +407,53 @@ struct Regions {
 impl Regions {
     fn of(mask: &[u8], width: usize) -> Self {
         let n = mask.len();
+        let height = n.checked_div(width).unwrap_or(0);
         let mut seen = vec![0u8; n];
         let mut pixels: Vec<u32> = Vec::new();
         let mut each = Vec::new();
-        for s in 0..n {
-            if mask[s] == 0 || seen[s] != 0 {
-                continue;
-            }
-            let start = pixels.len();
-            pixels.push(s as u32);
-            seen[s] = 1;
-            let mut head = start;
-            while head < pixels.len() {
-                let p = pixels[head] as usize;
-                head += 1;
-                neighbours(p, width, n, |q| {
-                    if mask[q] != 0 && seen[q] == 0 {
-                        seen[q] = 1;
-                        pixels.push(q as u32);
+        let mut stack: Vec<(usize, usize)> = Vec::new();
+        for sy in 0..height {
+            let srow = sy * width;
+            for sx in 0..width {
+                if mask[srow + sx] == 0 || seen[srow + sx] != 0 {
+                    continue;
+                }
+                let start = pixels.len();
+                stack.push((sx, sy));
+                while let Some((x0, y)) = stack.pop() {
+                    let row = y * width;
+                    if seen[row + x0] != 0 || mask[row + x0] == 0 {
+                        continue;
                     }
-                });
+                    let mut left = x0;
+                    while left > 0 && seen[row + left - 1] == 0 && mask[row + left - 1] != 0 {
+                        left -= 1;
+                    }
+                    let mut right = x0;
+                    while right + 1 < width && seen[row + right + 1] == 0 && mask[row + right + 1] != 0 {
+                        right += 1;
+                    }
+                    seen[row + left..=row + right].fill(1);
+                    for x in left..=right {
+                        pixels.push((row + x) as u32);
+                    }
+                    for ny in [y.checked_sub(1), (y + 1 < height).then_some(y + 1)].into_iter().flatten() {
+                        let nrow = ny * width;
+                        let mut in_span = false;
+                        for x in left..=right {
+                            if seen[nrow + x] == 0 && mask[nrow + x] != 0 {
+                                if !in_span {
+                                    stack.push((x, ny));
+                                    in_span = true;
+                                }
+                            } else {
+                                in_span = false;
+                            }
+                        }
+                    }
+                }
+                each.push(start..pixels.len());
             }
-            each.push(start..pixels.len());
         }
         Self { pixels, each }
     }
@@ -333,8 +510,16 @@ fn thickness(comp: &[u32], width: usize, height: usize, d: &mut Vec<u16>) -> usi
 #[inline]
 fn is_glass(rgba: &[u8], p: usize) -> bool {
     let (r, g, b) = (rgba[p * 4], rgba[p * 4 + 1], rgba[p * 4 + 2]);
+    let hi = r.max(g).max(b);
+    let lo = r.min(g).min(b);
+    if hi - lo > NEUTRAL || hi < 200 {
+        return false;
+    }
+    if lo >= 201 {
+        return true;
+    }
     // clear glass is light and colourless; gold, ribbons and tinted glass are not
-    f64::from(r) * 0.299 + f64::from(g) * 0.587 + f64::from(b) * 0.114 >= LIGHT && r.max(g).max(b) - r.min(g).min(b) <= NEUTRAL
+    f64::from(r) * 0.299 + f64::from(g) * 0.587 + f64::from(b) * 0.114 >= LIGHT
 }
 
 /// Product pixels next to a region.
@@ -564,13 +749,9 @@ struct Region {
     glass: usize,
     /// Whether the product continues to the left and to the right of every pixel of it
     between: bool,
+    /// Whether the region meets the product along a plain surface
+    plain: bool,
     edge: Edge,
-    /// The same, looking twice as far for an outline: a small photo draws a soft line
-    edge_far: Edge,
-    /// Its edges towards the product, and how many of them the photo shows nothing at
-    seam: Seam,
-    /// The product pixels next to it
-    frame: Frame,
     /// Pixels that are surely not background, and how far from the background's colour: the middle one, and the darkest tenth
     tinted: usize,
     tint_middle: u8,
@@ -578,22 +759,13 @@ struct Region {
 }
 
 /// Whether a light, colourless region inside the product is glass the model left out.
-fn is_missing_glass(r: &Region, lim: &Limits) -> bool {
+/// `frame_fn` is called lazily only after all cheaper geometric/tint checks pass.
+fn is_missing_glass(r: &Region, lim: &Limits, frame_fn: impl FnOnce() -> Frame) -> bool {
     let n = |v: usize| v as f64;
-    // The model gave up in the middle of a plain surface: a good part of where its mask ends
-    // has nothing in the photo to end at. A real gap meets the product at an edge the photo
-    // shows. What closes such a region towards the background is looked for twice as far out
-    let plain = n(r.seam.seams) >= n(r.seam.edges) * SEAM_SHARE;
-    let edge = if plain { &r.edge_far } else { &r.edge };
-    let frame = &r.frame;
+    let plain = r.plain;
+    let edge = &r.edge;
     // It is a part of the product: a good share of its edge is the product
     if n(edge.contact) < n(edge.contact + edge.open) * CONTACT_SHARE {
-        return false;
-    }
-    // What surrounds it must be clear glass: the product next to it, and its own outline
-    // where it faces the background (as wide a band as is looked at on the product's side)
-    let framed = n(frame.light + edge.outlined * lim.around) / n((frame.all + edge.open * lim.around).max(1));
-    if framed < LIGHT_SHARE || n(frame.light) < n(frame.all) * FRAME_MIN {
         return false;
     }
     // Mostly background-coloured: its pixels do not say glass. Either its place does: the
@@ -628,82 +800,102 @@ fn is_missing_glass(r: &Region, lim: &Limits) -> bool {
     if n(r.tinted) >= n(r.size) * EVEN_SHARE && f64::from(r.tint_dark) <= f64::from(r.tint_middle) * EVEN {
         return false;
     }
-    true
+    // What surrounds it must be clear glass: the product next to it, and its own outline
+    // where it faces the background (as wide a band as is looked at on the product's side)
+    let frame = frame_fn();
+    let framed = n(frame.light + edge.outlined * lim.around) / n((frame.all + edge.open * lim.around).max(1));
+    framed >= LIGHT_SHARE && n(frame.light) >= n(frame.all) * FRAME_MIN
 }
 
-/// Glass the model left out, found from the photo (2. and 3. at the top of this file): the
-/// pixels to make opaque, or `None` when there are none.
-///
-/// A region counts when the photo does not connect it to its background: it is not
-/// background-coloured, or it is closed in by the product and by pixels that are not.
-/// So a white base interior, its grey floor and the outline below them are one region,
-/// judged together.
-fn restore_pieces(product: &[u8], width: usize, height: usize, rgba: &[u8], bg: [u8; 3], lim: &Limits, queue: &mut Vec<u32>) -> Option<Vec<u8>> {
+/// Glass the model left out, found from the photo (2. and 3. at the top of this file): writes
+/// restored pixels directly into `filled` and `product`, returning whether any were restored.
+fn restore_pieces(
+    product: &mut [u8],
+    filled: &mut [u8],
+    width: usize,
+    height: usize,
+    rgba: &[u8],
+    bg: [u8; 3],
+    lim: &Limits,
+    stack: &mut Vec<(usize, usize)>,
+) -> bool {
     let n = width * height;
     let tint: Vec<u8> = rgba.as_chunks::<4>().0.iter().map(|p| p[0].abs_diff(bg[0]).max(p[1].abs_diff(bg[1])).max(p[2].abs_diff(bg[2]))).collect();
     // Only a clean background tells glass from background by a few grey levels: with JPEG
     // noise or a gradient in it, nothing here is evidence. Measured on what is surely
     // background (reached from the photo's edge), so a piece at the edge does not count
-    let background = flood_from_border(width, height, |p| product[p] == 0 && tint[p] < TINT, queue);
+    let background = flood_from_border(width, height, |p| product[p] == 0 && tint[p] < TINT, stack);
     let (mut reached, mut noisy) = (0usize, 0usize);
-    for p in 0..n {
-        if background[p] != 0 {
+    for (&b, &t) in background.iter().zip(&tint) {
+        if b != 0 {
             reached += 1;
-            if tint[p] > CLEAN {
+            if t > CLEAN {
                 noisy += 1;
             }
         }
     }
     if (reached as f64) < n as f64 * 0.05 || noisy as f64 > reached as f64 * NOISE_SHARE {
-        return None;
+        return false;
     }
     drop(background);
 
     // What the photo closes off from its background, hairline breaks in an outline sealed
-    let solid: Vec<u8> = (0..n).map(|p| u8::from(product[p] != 0 || tint[p] >= TINT)).collect();
+    let solid: Vec<u8> = product.iter().zip(&tint).map(|(&pr, &t)| u8::from(pr != 0 || t >= TINT)).collect();
     let sealed = close(&solid, width, height, lim.seal);
     drop(solid);
-    let outside = flood_from_border(width, height, |p| sealed[p] == 0, queue);
+    let outside = flood_from_border(width, height, |p| sealed[p] == 0, stack);
     drop(sealed);
 
     // Inside the product: it continues to the left and to the right of the pixel, and above
-    // or below it. A floor shadow or a reflection has the product above it and nowhere else;
-    // a hollow in the product's side (next to a neck, under a cap) has it on one side only,
-    // and what the model leaves out there is a shadow. In the base, three sides of any kind
-    // are enough: a missing corner has the product above and beside it
+    // or below it.
     let (mut row_min, mut row_max) = (vec![width as i32; height], vec![-1i32; height]);
     let (mut col_min, mut col_max) = (vec![height as i32; width], vec![-1i32; width]);
-    for y in 0..height {
-        for x in 0..width {
-            if product[y * width + x] == 0 {
-                continue;
+    for (y, row) in product.chunks_exact(width).enumerate() {
+        let yi = y as i32;
+        let (mut rmin, mut rmax) = (width as i32, -1i32);
+        for (x, &v) in row.iter().enumerate() {
+            if v != 0 {
+                let xi = x as i32;
+                if rmin == width as i32 {
+                    rmin = xi;
+                }
+                rmax = xi;
+                col_min[x] = col_min[x].min(yi);
+                col_max[x] = col_max[x].max(yi);
             }
-            let (xi, yi) = (x as i32, y as i32);
-            row_min[y] = row_min[y].min(xi);
-            row_max[y] = row_max[y].max(xi);
-            col_min[x] = col_min[x].min(yi);
-            col_max[x] = col_max[x].max(yi);
         }
+        row_min[y] = rmin;
+        row_max[y] = rmax;
     }
     // 1: between the product's sides, 2: only by the base's rule
     let mut candidates = vec![0u8; n];
     let mut any = false;
     for y in 0..height {
+        let in_base_row = y as f64 >= lim.base;
+        let rmin = row_min[y];
+        let rmax = row_max[y];
+        if rmin >= rmax && !in_base_row {
+            continue;
+        }
+        let yi = y as i32;
+        let row_start = y * width;
+        let p_row = &product[row_start..row_start + width];
+        let o_row = &outside[row_start..row_start + width];
+        let c_row = &mut candidates[row_start..row_start + width];
         for x in 0..width {
-            let p = y * width + x;
-            if product[p] != 0 || outside[p] != 0 {
+            if p_row[x] != 0 || o_row[x] != 0 {
                 continue;
             }
-            let (xi, yi) = (x as i32, y as i32);
-            let (left, right, up, down) = (xi > row_min[y], xi < row_max[y], yi > col_min[x], yi < col_max[x]);
+            let xi = x as i32;
+            let (left, right, up, down) = (xi > rmin, xi < rmax, yi > col_min[x], yi < col_max[x]);
             let sides = u8::from(left) + u8::from(right) + u8::from(up) + u8::from(down);
             if sides < 3 {
                 continue;
             }
             if left && right {
-                candidates[p] = 1;
-            } else if y as f64 >= lim.base {
-                candidates[p] = 2;
+                c_row[x] = 1;
+            } else if in_base_row {
+                c_row[x] = 2;
             } else {
                 continue;
             }
@@ -711,16 +903,15 @@ fn restore_pieces(product: &[u8], width: usize, height: usize, rgba: &[u8], bg: 
         }
     }
     if !any {
-        return None;
+        return false;
     }
 
-    let mut pieces = vec![0u8; n];
     let mut in_comp = vec![0u8; n];
     let mut found = false;
     let mut distances = Vec::new();
-    let mut tints: Vec<u8> = Vec::new();
     let regions = Regions::of(&candidates, width);
-    for comp in regions.iter() {
+    let mut restored_comps: Vec<usize> = Vec::new();
+    for (comp_idx, comp) in regions.iter().enumerate() {
         // The model's soft edge leaves a thin band of such pixels around every product, and a
         // speck is too small to judge
         if comp.len() < MIN_AREA.max(lim.min_thick * lim.min_thick) {
@@ -731,14 +922,17 @@ fn restore_pieces(product: &[u8], width: usize, height: usize, rgba: &[u8], bg: 
             continue;
         }
         let (mut glass, mut lowest, mut highest, mut between) = (0usize, 0usize, height, true);
-        tints.clear();
+        let mut tint_hist = [0u32; 256];
+        let mut tinted = 0usize;
         for &p in comp {
             let p = p as usize;
             if is_glass(rgba, p) {
                 glass += 1;
             }
-            if tint[p] >= TINT {
-                tints.push(tint[p]);
+            let t = tint[p];
+            if t >= TINT {
+                tint_hist[usize::from(t)] += 1;
+                tinted += 1;
             }
             lowest = lowest.max(p);
             highest = highest.min(p / width);
@@ -746,35 +940,44 @@ fn restore_pieces(product: &[u8], width: usize, height: usize, rgba: &[u8], bg: 
                 between = false;
             }
         }
-        comp.iter().for_each(|&p| in_comp[p as usize] = 1);
-        let edge = edge_of(comp, &in_comp, product, &outside, &tint, width, height, lim.around);
-        let edge_far = edge_of(comp, &in_comp, product, &outside, &tint, width, height, lim.around * 2);
-        let seam = seam_of(comp, &in_comp, product, rgba, width, height, lim.around * 2);
-        comp.iter().for_each(|&p| in_comp[p as usize] = 0);
-        let frame = frame_around(comp, product, rgba, width, height, lim.around);
-        tints.sort_unstable();
-        let region = Region {
-            size: comp.len(),
-            thick,
-            top: highest,
-            bottom: lowest / width,
-            glass,
-            between,
-            edge,
-            edge_far,
-            seam,
-            frame,
-            tinted: tints.len(),
-            tint_middle: tints.get(tints.len() >> 1).copied().unwrap_or(0),
-            tint_dark: tints.get((tints.len() as f64 * 0.9).floor() as usize).copied().unwrap_or(0),
+        let quantile = |target: usize| -> u8 {
+            if tinted == 0 || target >= tinted {
+                return 0;
+            }
+            let mut seen = 0usize;
+            for (v, &c) in tint_hist.iter().enumerate() {
+                seen += c as usize;
+                if seen > target {
+                    return v as u8;
+                }
+            }
+            0
         };
-        if !is_missing_glass(&region, lim) {
+        let tint_middle = quantile(tinted >> 1);
+        let tint_dark = quantile((tinted as f64 * 0.9).floor() as usize);
+        comp.iter().for_each(|&p| in_comp[p as usize] = 1);
+        let seam = seam_of(comp, &in_comp, product, rgba, width, height, lim.around * 2);
+        let plain = seam.seams as f64 >= seam.edges as f64 * SEAM_SHARE;
+        let edge_r = if plain { lim.around * 2 } else { lim.around };
+        let edge = edge_of(comp, &in_comp, product, &outside, &tint, width, height, edge_r);
+        comp.iter().for_each(|&p| in_comp[p as usize] = 0);
+        let region = Region { size: comp.len(), thick, top: highest, bottom: lowest / width, glass, between, plain, edge, tinted, tint_middle, tint_dark };
+        if !is_missing_glass(&region, lim, || frame_around(comp, product, rgba, width, height, lim.around)) {
             continue;
         }
-        comp.iter().for_each(|&p| pieces[p as usize] = 1);
+        restored_comps.push(comp_idx);
         found = true;
     }
-    found.then_some(pieces)
+    if found {
+        for comp_idx in restored_comps {
+            for &p in &regions.pixels[regions.each[comp_idx].clone()] {
+                let p = p as usize;
+                filled[p] = 1;
+                product[p] = 1;
+            }
+        }
+    }
+    found
 }
 
 /// The model's mask with missing clear glass made opaque. `rgba` is the photo at the
@@ -785,8 +988,8 @@ fn restore_pieces(product: &[u8], width: usize, height: usize, rgba: &[u8], bg: 
 /// no pixel is more transparent than it was. Buffers that are not of the size given are
 /// handed back untouched too.
 pub fn seal_glass<'a>(matte: &'a [u8], width: usize, height: usize, rgba: &[u8]) -> Cow<'a, [u8]> {
-    let n = width * height;
-    if n == 0 || matte.len() != n || rgba.len() != n * 4 {
+    let Some(n) = width.checked_mul(height) else { return Cow::Borrowed(matte) };
+    if n == 0 || n > u32::MAX as usize || matte.len() != n || n.checked_mul(4) != Some(rgba.len()) {
         return Cow::Borrowed(matte);
     }
     let bg = border_colour(rgba, width, height);
@@ -800,13 +1003,12 @@ pub fn seal_glass<'a>(matte: &'a [u8], width: usize, height: usize, rgba: &[u8])
     let mut product = vec![0u8; n];
     let (mut min_x, mut min_y, mut max_x, mut max_y) = (width, height, 0usize, 0usize);
     let mut any = false;
-    for y in 0..height {
-        for x in 0..width {
-            let p = y * width + x;
-            if matte[p] < 128 {
+    for (y, (m_row, p_row)) in matte.chunks_exact(width).zip(product.chunks_exact_mut(width)).enumerate() {
+        for (x, (&m, p)) in m_row.iter().zip(p_row).enumerate() {
+            if m < 128 {
                 continue;
             }
-            product[p] = 1;
+            *p = 1;
             any = true;
             min_x = min_x.min(x);
             max_x = max_x.max(x);
@@ -823,7 +1025,7 @@ pub fn seal_glass<'a>(matte: &'a [u8], width: usize, height: usize, rgba: &[u8])
     let min_thick = (js::round(MIN_THICK * size) as usize).max(2);
     let bg_like = |p: usize| rgba[p * 4].abs_diff(bg[0]).max(rgba[p * 4 + 1].abs_diff(bg[1])).max(rgba[p * 4 + 2].abs_diff(bg[2])) <= BG_TOLERANCE;
 
-    let mut queue: Vec<u32> = Vec::with_capacity(n);
+    let mut stack: Vec<(usize, usize)> = Vec::new();
     let mut filled = vec![0u8; n];
     let seal = (js::round(SEAL * size) as usize).max(1);
     let span = (max_y - min_y).max(1);
@@ -831,22 +1033,15 @@ pub fn seal_glass<'a>(matte: &'a [u8], width: usize, height: usize, rgba: &[u8])
 
     // What the photo shows to be glass first: a restored piece can be what closes a hole
     let limits = Limits { min_thick, max_thick, seal, around, base, top: min_y, span };
-    if let Some(pieces) = restore_pieces(&product, width, height, rgba, bg, &limits, &mut queue) {
-        for p in 0..n {
-            if pieces[p] != 0 {
-                filled[p] = 1;
-                product[p] = 1;
-            }
-        }
-    }
+    let mut any_filled = restore_pieces(&mut product, &mut filled, width, height, rgba, bg, &limits, &mut stack);
 
     // Holes: parts the model left out that are surrounded by the product. A small closing
     // first seals hairline breaks in faint glass outlines, so a bite that leaks out through
     // a crack still counts as enclosed.
     let sealed = close(&product, width, height, seal);
-    let outside = flood_from_border(width, height, |p| sealed[p] == 0, &mut queue);
+    let outside = flood_from_border(width, height, |p| sealed[p] == 0, &mut stack);
     drop(sealed);
-    let holes: Vec<u8> = (0..n).map(|p| u8::from(product[p] == 0 && outside[p] == 0)).collect();
+    let holes: Vec<u8> = product.iter().zip(&outside).map(|(&pr, &out)| u8::from(pr == 0 && out == 0)).collect();
 
     let mut distances = Vec::new();
     let regions = Regions::of(&holes, width);
@@ -878,16 +1073,21 @@ pub fn seal_glass<'a>(matte: &'a [u8], width: usize, height: usize, rgba: &[u8])
         }
         if light_share_around(hole, &product, rgba, width, height, around) >= LIGHT_SHARE {
             hole.iter().for_each(|&p| filled[p as usize] = 1);
+            any_filled = true;
         }
     }
     drop(regions);
 
     let mut out = matte.to_vec();
+    if !any_filled {
+        // Still return Cow::Owned for studio photos even when nothing changed (API/test contract)
+        return Cow::Owned(out);
+    }
     // Also make the model's half-transparent rim around a filled part opaque, so no faint
     // ring or seam is left where it was
     let rim = dilate(&filled, width, height, around);
     let mut seen = vec![0u8; n];
-    queue.clear();
+    let mut queue: Vec<u32> = Vec::new();
     for p in 0..n {
         if filled[p] != 0 || (rim[p] != 0 && (matte[p] >= 128 || outside[p] == 0)) {
             out[p] = 255;

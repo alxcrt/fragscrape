@@ -130,13 +130,16 @@ fn to_uint8(value: f64) -> u8 {
 /// mean and divided by its deviation, one plane a channel.
 fn tensor_of(model: &ModelConfig, image: &[u8]) -> Result<Vec<f32>> {
     let raw = pixels::decode_for_resize(image, SIZE, SIZE, Fit::Fill)?.resize(SIZE, SIZE, Kernel::Lanczos3)?.into_rgb();
-    let mut input = vec![0f32; 3 * SIZE * SIZE];
-    for (c, plane) in input.as_chunks_mut::<{ SIZE * SIZE }>().0.iter_mut().enumerate() {
-        // The JavaScript computes in double precision and stores into a Float32Array
-        let normalized: [f32; 256] = std::array::from_fn(|level| ((level as f64 / 255.0 - model.mean[c]) / model.std[c]) as f32);
-        for (value, pixel) in plane.iter_mut().zip(raw.data.as_chunks::<3>().0) {
-            *value = normalized[usize::from(pixel[c])];
-        }
+    let plane_len = SIZE * SIZE;
+    let mut input = vec![0f32; 3 * plane_len];
+    // The JavaScript computes in double precision and stores into a Float32Array
+    let lut: [[f32; 256]; 3] = std::array::from_fn(|c| std::array::from_fn(|level| ((level as f64 / 255.0 - model.mean[c]) / model.std[c]) as f32));
+    let (r_plane, rest) = input.split_at_mut(plane_len);
+    let (g_plane, b_plane) = rest.split_at_mut(plane_len);
+    for (i, pixel) in raw.data.as_chunks::<3>().0.iter().enumerate() {
+        r_plane[i] = lut[0][usize::from(pixel[0])];
+        g_plane[i] = lut[1][usize::from(pixel[1])];
+        b_plane[i] = lut[2][usize::from(pixel[2])];
     }
     Ok(input)
 }
@@ -147,25 +150,42 @@ fn mask_of(model: &ModelConfig, pred: &[f32], width: usize, height: usize) -> Re
         return Err(Error::new(format!("the model answered {} values, not {SIZE} x {SIZE}", pred.len())));
     };
     let (mut min, mut max) = (f64::INFINITY, f64::NEG_INFINITY);
-    let values: Vec<f32> = pred
-        .iter()
-        .map(|&pred| {
-            let v = if model.sigmoid { 1.0 / (1.0 + (-f64::from(pred)).exp()) } else { f64::from(pred) };
+    let mask: Vec<u8> = if model.sigmoid {
+        let values: Vec<f32> = pred
+            .iter()
+            .map(|&p| {
+                let v = 1.0 / (1.0 + (-f64::from(p)).exp());
+                if v < min {
+                    min = v;
+                }
+                if v > max {
+                    max = v;
+                }
+                v as f32
+            })
+            .collect();
+        let range = match max - min {
+            range if range == 0.0 || range.is_nan() => 1.0,
+            range => range,
+        };
+        values.iter().map(|&value| to_uint8(js::round(((f64::from(value) - min) / range) * 255.0))).collect()
+    } else {
+        // Avoid allocating a 4 MB copy of `pred` for models without sigmoid (bria, isnet)
+        for &p in pred {
+            let v = f64::from(p);
             if v < min {
                 min = v;
             }
             if v > max {
                 max = v;
             }
-            v as f32
-        })
-        .collect();
-    // `max - min || 1`
-    let range = match max - min {
-        range if range == 0.0 || range.is_nan() => 1.0,
-        range => range,
+        }
+        let range = match max - min {
+            range if range == 0.0 || range.is_nan() => 1.0,
+            range => range,
+        };
+        pred.iter().map(|&value| to_uint8(js::round(((f64::from(value) - min) / range) * 255.0))).collect()
     };
-    let mask: Vec<u8> = values.iter().map(|&value| to_uint8(js::round(((f64::from(value) - min) / range) * 255.0))).collect();
     Ok(Image::from_raw(SIZE, SIZE, 1, mask)?.resize(width, height, Kernel::Lanczos3)?.data)
 }
 
@@ -173,7 +193,8 @@ fn run(session: &mut Session, model: &ModelConfig, image: &[u8], width: usize, h
     let failed = |err: ort::Error| Error::new(err.to_string());
     let input = Tensor::from_array(([1usize, 3, SIZE, SIZE], tensor_of(model, image)?)).map_err(failed)?;
     let out = session.run(ort::inputs![input]).map_err(failed)?;
-    let (_, pred) = out[0].try_extract_tensor::<f32>().map_err(failed)?;
+    let (_, first) = out.iter().next().ok_or_else(|| Error::new("the model returned no output tensor"))?;
+    let (_, pred) = first.try_extract_tensor::<f32>().map_err(failed)?;
     mask_of(model, pred, width, height)
 }
 

@@ -7,7 +7,7 @@ use std::collections::HashSet;
 use url::Url;
 
 use crate::catalog::markets::{Market, market_currency};
-use crate::catalog::prices::{Offer, Rates, convert};
+use crate::catalog::prices::{Offer, Rates, convert, number_key};
 use crate::catalog::web_discovery::{hostname, registrable};
 use crate::js;
 
@@ -115,15 +115,22 @@ pub fn storefront(url: &str) -> String {
     let Ok(at) = Url::parse(url) else { return String::new() };
     let host = at.host_str().unwrap_or("");
     let host = host.strip_prefix("www.").unwrap_or(host);
-    let first = at.path().split('/').nth(1).unwrap_or("").to_lowercase();
-    let mut parts = first.split(['-', '_']);
-    let (lead, country, more) = (parts.next().unwrap_or(""), parts.next(), parts.next().is_some());
-    let local = !more
-        && match country {
-            None => lead.len() == 2 && (region(lead) || language(lead)),
-            Some(country) => language(lead) && region(country),
-        };
-    if local { format!("{host}/{first}") } else { host.to_owned() }
+    let first_raw = at.path().split('/').nth(1).unwrap_or("");
+    // A storefront prefix is at most 3-letter language + separator + 2-letter region (6 ASCII bytes)
+    if (2..=6).contains(&first_raw.len()) && first_raw.is_ascii() {
+        let first = first_raw.to_ascii_lowercase();
+        let mut parts = first.split(['-', '_']);
+        let (lead, country, more) = (parts.next().unwrap_or(""), parts.next(), parts.next().is_some());
+        let local = !more
+            && match country {
+                None => lead.len() == 2 && (region(lead) || language(lead)),
+                Some(country) => language(lead) && region(country),
+            };
+        if local {
+            return format!("{host}/{first}");
+        }
+    }
+    host.to_owned()
 }
 
 /// The offers that count in a market: those in its currency, or, when there are none, those
@@ -142,13 +149,16 @@ pub fn market_offers<T>(offers: Vec<T>, currency: impl Fn(&T) -> &str, market: M
 /// An offer whose link is no address counts by a host that is none (the TypeScript's
 /// `new URL` threw; no offer made here has such a link).
 pub fn distinct_offers(offers: Vec<Offer>) -> Vec<Offer> {
-    let mut seen = HashSet::new();
+    let mut seen: HashSet<(String, u64, u64, String)> = HashSet::with_capacity(offers.len());
     offers
         .into_iter()
         .filter(|offer| {
             let host = offer.link.as_deref().filter(|link| !link.is_empty()).map(hostname);
-            let shop = host.as_deref().map_or(offer.shop.as_str(), |host| host.strip_prefix("www.").unwrap_or(host));
-            seen.insert(format!("{shop} {} {} {}", js::number_to_string(offer.ml), js::number_to_string(offer.price), offer.currency))
+            let shop = match host.as_deref() {
+                Some(h) => h.strip_prefix("www.").unwrap_or(h).to_owned(),
+                None => offer.shop.clone(),
+            };
+            seen.insert((shop, number_key(offer.ml), number_key(offer.price), offer.currency.clone()))
         })
         .collect()
 }

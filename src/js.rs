@@ -6,6 +6,7 @@
 //! rounded, how a string's length is counted), the helpers here give the JavaScript answer,
 //! so a rule keeps deciding as it did and an answer keeps reading as it did.
 
+use std::borrow::Cow;
 use std::cmp::Ordering;
 
 use serde_json::Value;
@@ -92,7 +93,7 @@ fn bounds(n: isize, start: isize, end: Option<isize>) -> (usize, usize) {
 
 /// The first `count` UTF-16 code units: `s.slice(0, count)`.
 pub fn take(s: &str, count: usize) -> String {
-    slice(s, 0, Some(count as isize))
+    prefix(s, count).to_owned()
 }
 
 /// The first `count` UTF-16 code units, borrowed: `s.slice(0, count)` or
@@ -127,6 +128,9 @@ thread_local! {
 /// `a.localeCompare(b)` as Node answers it in an English locale: the Unicode collation
 /// order (letters before their accented forms, lower case before upper, punctuation first).
 pub fn locale_compare(a: &str, b: &str) -> Ordering {
+    if a == b {
+        return Ordering::Equal;
+    }
     COLLATOR.with(|collator| collator.compare(a, b))
 }
 
@@ -850,11 +854,13 @@ pub fn encode_uri_component(s: &str) -> String {
     percent_encoding::utf8_percent_encode(s, COMPONENT).to_string()
 }
 
-/// `decodeURIComponent(s)`: `None` where JavaScript throws (a broken escape, or bytes that
-/// are no UTF-8).
-pub fn decode_uri_component(s: &str) -> Option<String> {
+/// `decodeURIComponent(s)`, borrowing `s` when it contains no `%` escapes.
+pub fn decode_uri_component_cow(s: &str) -> Option<Cow<'_, str>> {
     let bytes = s.as_bytes();
-    let mut i = 0;
+    let Some(first) = bytes.iter().position(|&b| b == b'%') else {
+        return Some(Cow::Borrowed(s));
+    };
+    let mut i = first;
     while let Some(found) = bytes[i..].iter().position(|&b| b == b'%') {
         let at = i + found;
         let escape = bytes.get(at + 1..at + 3)?;
@@ -863,7 +869,13 @@ pub fn decode_uri_component(s: &str) -> Option<String> {
         }
         i = at + 3;
     }
-    percent_encoding::percent_decode_str(s).decode_utf8().ok().map(|text| text.into_owned())
+    percent_encoding::percent_decode_str(s).decode_utf8().ok()
+}
+
+/// `decodeURIComponent(s)`: `None` where JavaScript throws (a broken escape, or bytes that
+/// are no UTF-8).
+pub fn decode_uri_component(s: &str) -> Option<String> {
+    decode_uri_component_cow(s).map(Cow::into_owned)
 }
 
 #[cfg(test)]

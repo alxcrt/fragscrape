@@ -62,6 +62,16 @@ pub(super) fn render_epoch(rendered_at: Option<&str>) -> Option<i64> {
 /// A stored render time in milliseconds since the epoch
 /// (`Date.parse(renderedAt.replace(' ', 'T') + 'Z')`); `None` for what is no time.
 pub(super) fn rendered_ms(rendered_at: &str) -> Option<i64> {
+    let bytes = rendered_at.as_bytes();
+    if bytes.len() <= 63 {
+        let mut buf = [0u8; 64];
+        buf[..bytes.len()].copy_from_slice(bytes);
+        if let Some(pos) = buf[..bytes.len()].iter().position(|&b| b == b' ') {
+            buf[pos] = b'T';
+        }
+        buf[bytes.len()] = b'Z';
+        return std::str::from_utf8(&buf[..=bytes.len()]).ok().and_then(clock::parse);
+    }
     clock::parse(&format!("{}Z", rendered_at.replacen(' ', "T", 1)))
 }
 
@@ -79,17 +89,31 @@ pub(super) fn earlier_recipe() -> String {
     format!("{}+glass2", model_id())
 }
 
+/// Zero-allocation check whether `model` matches the current [`render_id`] or [`earlier_recipe`].
+fn current_model(model: Option<&str>) -> bool {
+    let Some(model) = model else { return false };
+    let base = model_id();
+    let Some(suffix) = model.strip_prefix(base) else { return false };
+    if mask_needs_refine() { suffix.is_empty() || suffix == "+glass2" } else { matches!(suffix, "+glass3" | "+glass2") }
+}
+
 /// A stored cut-out that should be made again: by a different model or recipe (e.g. the
 /// retired INT8 build), or from the other source's photo now that it was chosen (only a
 /// made choice counts: while it is open, the cut-out stays as it is). Never one that was
 /// put in by hand (pinned.ts): that one stays until it is unpinned. False without a stored
 /// cut-out's record.
 pub(super) fn outdated(id: i64) -> Result<bool> {
-    let Some(meta) = catalog::get_image_meta(id)? else { return Ok(false) };
+    let meta = catalog::get_image_meta(id)?;
+    outdated_meta(id, meta.as_ref())
+}
+
+/// [`outdated`] when the caller already loaded `image_meta`.
+pub(super) fn outdated_meta(id: i64, meta: Option<&catalog::ImageMeta>) -> Result<bool> {
+    let Some(meta) = meta else { return Ok(false) };
     if meta.pinned.as_deref().is_some_and(|pinned| !pinned.is_empty()) {
         return Ok(false);
     }
-    if meta.model.as_deref() != Some(render_id().as_str()) && meta.model.as_deref() != Some(earlier_recipe().as_str()) {
+    if !current_model(meta.model.as_deref()) {
         return Ok(true);
     }
     // Only a made choice counts: while it is open, the cut-out stays as it is

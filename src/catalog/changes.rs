@@ -63,14 +63,24 @@ impl Kinds {
         kinds
     }
 
+    /// The single-bit mask for a known kind name, or `0` for an unknown kind.
+    fn bit(name: &str) -> u8 {
+        match name {
+            "record" => 1 << 0,
+            "picture" => 1 << 1,
+            "details" => 1 << 2,
+            _ => 0,
+        }
+    }
+
     /// With the kind `name`; `false` when it is none this release knows.
     fn add(&mut self, name: &str) -> bool {
-        match KINDS.iter().position(|kind| *kind == name) {
-            Some(at) => {
-                self.0 |= 1 << at;
-                true
-            }
-            None => false,
+        let mask = Self::bit(name);
+        if mask != 0 {
+            self.0 |= mask;
+            true
+        } else {
+            false
         }
     }
 
@@ -292,16 +302,16 @@ pub fn since(since: Option<i64>, limit: usize) -> Result<Changes> {
     let limit = limit.clamp(1, MAX_LIMIT);
     // A perfume has at most one row a kind: this many rows hold more perfumes than `limit`
     let most = i64::try_from(limit * KINDS.len() + 1).unwrap_or(i64::MAX);
-    let rows: Vec<(i64, i64, String)> =
-        raw_db().all("SELECT seq, id, kind FROM changes WHERE seq > ?1 ORDER BY seq LIMIT ?2", (since.max(0), most), |row| {
-            Ok((row.get(0)?, row.get(1)?, row.get(2)?))
-        })?;
+    let rows: Vec<(i64, i64, u8)> = raw_db().all("SELECT seq, id, kind FROM changes WHERE seq > ?1 ORDER BY seq LIMIT ?2", (since.max(0), most), |row| {
+        let bit = row.get_ref(2)?.as_str().map(Kinds::bit).unwrap_or(0);
+        Ok((row.get(0)?, row.get(1)?, bit))
+    })?;
     // Whether there may be rows after these
     let mut more = i64::try_from(rows.len()).is_ok_and(|read| read == most);
     let mut changes: Vec<Change> = Vec::with_capacity(limit.min(rows.len()));
     let mut place: HashMap<i64, usize> = HashMap::with_capacity(limit.min(rows.len()));
     let mut cursor = since.max(0);
-    for (seq, id, kind) in rows {
+    for (seq, id, kind_bit) in rows {
         let at = match place.get(&id) {
             Some(at) => *at,
             None if changes.len() == limit => {
@@ -316,8 +326,9 @@ pub fn since(since: Option<i64>, limit: usize) -> Result<Changes> {
         };
         // A kind of a later release is passed over, and its number with it
         if let Some(change) = changes.get_mut(at)
-            && change.kinds.add(&kind)
+            && kind_bit != 0
         {
+            change.kinds.0 |= kind_bit;
             change.seq = seq;
         }
         cursor = seq;

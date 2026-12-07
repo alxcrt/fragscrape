@@ -35,7 +35,7 @@ use std::ops::{Bound, RangeBounds};
 use html5ever::LocalName;
 
 pub use css::{Selector, SelectorError};
-pub use tags::{OpenTag, open_tags};
+pub use tags::{OpenTag, open_tags, open_tags_while};
 
 /// A [`Selector`] compiled the first time it is used and kept for the life of the
 /// process: `doc.select(selector!(".notes_list"))`.
@@ -93,6 +93,10 @@ enum AttrNs {
 struct NodeData {
     kind: Kind,
     ns: Ns,
+    /// Conservative Bloom filter of attribute names present on this element (uses existing padding)
+    attr_bits: u16,
+    /// Conservative Bloom filter of ASCII class tokens present on this element (uses existing padding)
+    class_bits: u32,
     parent: u32,
     /// The sibling before this node
     prev: u32,
@@ -104,6 +108,28 @@ struct NodeData {
     name: LocalName,
     /// An element's attributes (in `attrs`); a comment's or doctype's words (in `values`)
     range: (u32, u32),
+}
+
+const _: () = assert!(std::mem::size_of::<NodeData>() == 40);
+
+#[inline]
+pub(super) fn attr_bit(name: &str) -> u16 {
+    let mut h: u32 = 2_166_136_261;
+    for &b in name.as_bytes() {
+        h ^= u32::from(b);
+        h = h.wrapping_mul(16_777_619);
+    }
+    1u16 << ((h ^ (h >> 16)) & 15)
+}
+
+#[inline]
+pub(super) fn class_bit(word: &[u8]) -> u32 {
+    let mut h: u32 = 2_166_136_261;
+    for &b in word {
+        h ^= u32::from(b);
+        h = h.wrapping_mul(16_777_619);
+    }
+    1u32 << ((h ^ (h >> 16)) & 31)
 }
 
 #[derive(Debug, Clone)]
@@ -149,12 +175,12 @@ impl Document {
 
     /// `$(selector)`: every element that matches, in document order.
     pub fn select(&self, selector: &Selector) -> Selection<'_> {
-        Selection { doc: self, ids: Ids::from(find(self, &[0], selector, usize::MAX)) }
+        Selection { doc: self, ids: find(self, &[0], selector, usize::MAX) }
     }
 
     /// `$(selector).first()`, without looking further than the first match.
     pub fn select_first(&self, selector: &Selector) -> Selection<'_> {
-        Selection { doc: self, ids: Ids::from(find(self, &[0], selector, 1)) }
+        Selection { doc: self, ids: find(self, &[0], selector, 1) }
     }
 
     /// `$.text()`: all text of the page, scripts and styles included.
@@ -481,12 +507,12 @@ impl<'a> Node<'a> {
 
     /// `$(el).find(selector)`: the elements below this node that match, in document order.
     pub fn find(self, selector: &Selector) -> Selection<'a> {
-        Selection { doc: self.doc, ids: Ids::from(find(self.doc, &[self.id], selector, usize::MAX)) }
+        Selection { doc: self.doc, ids: find(self.doc, &[self.id], selector, usize::MAX) }
     }
 
     /// `$(el).find(selector).first()`, without looking further than the first match.
     pub fn find_first(self, selector: &Selector) -> Selection<'a> {
-        Selection { doc: self.doc, ids: Ids::from(find(self.doc, &[self.id], selector, 1)) }
+        Selection { doc: self.doc, ids: find(self.doc, &[self.id], selector, 1) }
     }
 
     /// `$(el).is(selector)`: whether the node is an element that matches.
@@ -520,6 +546,42 @@ impl Ids {
             Self::One(id) => std::slice::from_ref(id),
             Self::Many(ids) => ids,
         }
+    }
+
+    #[inline]
+    fn len(&self) -> usize {
+        match self {
+            Self::Empty => 0,
+            Self::One(_) => 1,
+            Self::Many(ids) => ids.len(),
+        }
+    }
+
+    #[inline]
+    fn push(&mut self, id: u32) {
+        match self {
+            Self::Empty => *self = Self::One(id),
+            Self::One(first) => *self = Self::Many(vec![*first, id]),
+            Self::Many(ids) => ids.push(id),
+        }
+    }
+
+    fn from_slice(slice: &[u32]) -> Self {
+        match slice {
+            [] => Self::Empty,
+            [id] => Self::One(*id),
+            _ => Self::Many(slice.to_vec()),
+        }
+    }
+}
+
+impl FromIterator<u32> for Ids {
+    fn from_iter<I: IntoIterator<Item = u32>>(iter: I) -> Self {
+        let mut ids = Self::Empty;
+        for id in iter {
+            ids.push(id);
+        }
+        ids
     }
 }
 
@@ -556,15 +618,26 @@ impl<'a> Selection<'a> {
         Self { doc: self.doc, ids: Ids::from(ids) }
     }
 
+    fn of_ids(&self, ids: Ids) -> Self {
+        Self { doc: self.doc, ids }
+    }
+
     /// The nodes of every member, by `each`, one list after the other; without repeats
     /// when there are several members (cheerio's `_removeDuplicates`).
-    fn gather<I: Iterator<Item = Node<'a>>>(&self, each: impl Fn(Node<'a>) -> I) -> Vec<u32> {
-        let mut out: Vec<u32> = Vec::new();
+    fn gather<I: Iterator<Item = Node<'a>>>(&self, each: impl Fn(Node<'a>) -> I) -> Ids {
+        let mut out = Ids::Empty;
         for node in self.iter() {
-            out.extend(each(node).map(|found| found.id));
+            for found in each(node) {
+                out.push(found.id);
+            }
         }
-        if self.len() > 1 && out.len() > 1 {
-            unique(&mut out);
+        if self.len() > 1
+            && let Ids::Many(ids) = &mut out
+        {
+            unique(ids);
+            if ids.len() == 1 {
+                return Ids::One(ids[0]);
+            }
         }
         out
     }
@@ -614,17 +687,17 @@ impl<'a> Selection<'a> {
         let len = self.len();
         let start = match range.start_bound() {
             Bound::Included(&start) => start,
-            Bound::Excluded(&start) => start + 1,
+            Bound::Excluded(&start) => start.saturating_add(1),
             Bound::Unbounded => 0,
         }
         .min(len);
         let end = match range.end_bound() {
-            Bound::Included(&end) => end + 1,
+            Bound::Included(&end) => end.saturating_add(1),
             Bound::Excluded(&end) => end,
             Bound::Unbounded => len,
         }
         .clamp(start, len);
-        self.of(self.ids()[start..end].to_vec())
+        self.of_ids(Ids::from_slice(&self.ids()[start..end]))
     }
 
     /// `.text()`: the text of every member, one after the other (a member inside another
@@ -670,33 +743,35 @@ impl<'a> Selection<'a> {
 
     /// `.find(selector)`: the elements below any member that match, in document order.
     pub fn find(&self, selector: &Selector) -> Self {
-        self.of(find(self.doc, self.ids(), selector, usize::MAX))
+        self.of_ids(find(self.doc, self.ids(), selector, usize::MAX))
     }
 
     /// `.find(selector).first()`, without looking further than the first match.
     pub fn find_first(&self, selector: &Selector) -> Self {
-        self.of(find(self.doc, self.ids(), selector, 1))
+        self.of_ids(find(self.doc, self.ids(), selector, 1))
     }
 
     /// `.children()`: the elements directly inside the members. `.children(selector)` is
     /// `.children().filter(selector)`.
     pub fn children(&self) -> Self {
-        self.of(self.gather(Node::children))
+        self.of_ids(self.gather(Node::children))
     }
 
     /// `.contents()`: the nodes directly inside the members, text and comments too.
     pub fn contents(&self) -> Self {
-        let mut out = Vec::new();
+        let mut out = Ids::Empty;
         for node in self.iter() {
-            out.extend(node.contents().map(|child| child.id));
+            for child in node.contents() {
+                out.push(child.id);
+            }
         }
-        self.of(out)
+        self.of_ids(out)
     }
 
     /// `.parent()`: the element each member is in. `.parent(selector)` is
     /// `.parent().filter(selector)`.
     pub fn parent(&self) -> Self {
-        self.of(self.gather(|node| node.parent().into_iter()))
+        self.of_ids(self.gather(|node| node.parent().into_iter()))
     }
 
     /// `.parents()`: the elements the members are in; for one member the nearest first,
@@ -729,22 +804,22 @@ impl<'a> Selection<'a> {
 
     /// `.next()`: the element after each member under the same parent.
     pub fn next(&self) -> Self {
-        self.of(self.iter().filter_map(|node| node.next()).map(|node| node.id).collect())
+        self.of_ids(self.iter().filter_map(|node| node.next()).map(|node| node.id).collect())
     }
 
     /// `.prev()`: the element before each member under the same parent.
     pub fn prev(&self) -> Self {
-        self.of(self.iter().filter_map(|node| node.prev()).map(|node| node.id).collect())
+        self.of_ids(self.iter().filter_map(|node| node.prev()).map(|node| node.id).collect())
     }
 
     /// `.nextAll()`
     pub fn next_all(&self) -> Self {
-        self.of(self.gather(Node::next_all))
+        self.of_ids(self.gather(Node::next_all))
     }
 
     /// `.prevAll()`
     pub fn prev_all(&self) -> Self {
-        self.of(self.gather(Node::prev_all))
+        self.of_ids(self.gather(Node::prev_all))
     }
 
     /// `.siblings()`: the other elements under each member's parent; in document order,
@@ -763,17 +838,17 @@ impl<'a> Selection<'a> {
 
     /// `.filter(selector)`: the members that are elements and match.
     pub fn filter(&self, selector: &Selector) -> Self {
-        self.of(self.iter().filter(|node| node.is(selector)).map(|node| node.id).collect())
+        self.of_ids(self.iter().filter(|node| node.is(selector)).map(|node| node.id).collect())
     }
 
     /// `.filter((_, el) => ...)`: the members the test keeps.
     pub fn filter_by(&self, mut keep: impl FnMut(Node<'a>) -> bool) -> Self {
-        self.of(self.iter().filter(|node| keep(*node)).map(|node| node.id).collect())
+        self.of_ids(self.iter().filter(|node| keep(*node)).map(|node| node.id).collect())
     }
 
     /// `.not(selector)`: the members that do not match (text and comments stay).
     pub fn not(&self, selector: &Selector) -> Self {
-        self.of(self.iter().filter(|node| !node.is(selector)).map(|node| node.id).collect())
+        self.of_ids(self.iter().filter(|node| !node.is(selector)).map(|node| node.id).collect())
     }
 
     /// `.is(selector)`: whether any member matches.
@@ -783,16 +858,45 @@ impl<'a> Selection<'a> {
 
     /// `.has(selector)`: the members with an element below them that matches.
     pub fn has(&self, selector: &Selector) -> Self {
-        self.of(self.iter().filter(|node| node.has(selector)).map(|node| node.id).collect())
+        self.of_ids(self.iter().filter(|node| node.has(selector)).map(|node| node.id).collect())
     }
 }
 
-impl<'a> IntoIterator for &Selection<'a> {
+/// Zero-allocation iterator over a [`Selection`]'s nodes.
+pub struct Nodes<'a, 's> {
+    doc: &'a Document,
+    ids: std::slice::Iter<'s, u32>,
+}
+
+impl<'a> Iterator for Nodes<'a, '_> {
     type Item = Node<'a>;
-    type IntoIter = std::vec::IntoIter<Node<'a>>;
+
+    #[inline]
+    fn next(&mut self) -> Option<Self::Item> {
+        self.ids.next().map(|&id| Node { doc: self.doc, id })
+    }
+
+    #[inline]
+    fn size_hint(&self) -> (usize, Option<usize>) {
+        self.ids.size_hint()
+    }
+}
+
+impl DoubleEndedIterator for Nodes<'_, '_> {
+    #[inline]
+    fn next_back(&mut self) -> Option<Self::Item> {
+        self.ids.next_back().map(|&id| Node { doc: self.doc, id })
+    }
+}
+
+impl ExactSizeIterator for Nodes<'_, '_> {}
+
+impl<'a, 's> IntoIterator for &'s Selection<'a> {
+    type Item = Node<'a>;
+    type IntoIter = Nodes<'a, 's>;
 
     fn into_iter(self) -> Self::IntoIter {
-        self.iter().collect::<Vec<_>>().into_iter()
+        Nodes { doc: self.doc, ids: self.ids().iter() }
     }
 }
 
@@ -819,9 +923,10 @@ fn unique(ids: &mut Vec<u32>) {
 /// another adds nothing, and when every member is an element inside an element, the
 /// selector is read from the members: its first part has to be a member or below one.
 /// (From the document, or from `<html>`, a selector is read from the top.)
-fn find(doc: &Document, contexts: &[u32], selector: &Selector, limit: usize) -> Vec<u32> {
-    let mut out = Vec::new();
-    let scoped = contexts.iter().all(|&context| doc.is_element(context) && doc.parent_element(context) != NONE);
+fn find(doc: &Document, contexts: &[u32], selector: &Selector, limit: usize) -> Ids {
+    let mut out = Ids::Empty;
+    let simple_single = !doc.fragments && contexts.len() == 1 && selector.is_simple();
+    let scoped = !simple_single && contexts.iter().all(|&context| doc.is_element(context) && doc.parent_element(context) != NONE);
     let sorted = contexts.is_sorted_by(|a, b| a < b);
     let scope = css::Scope { contexts: scoped.then_some((contexts, sorted)), top: NONE };
     // A template has no element children to search from: its contents are a document of

@@ -15,6 +15,8 @@
 //! so an enlarged mask sits half a pixel to the right of and below its photo. Here every
 //! resize keeps the centres of the two pictures on each other.
 
+use std::cell::RefCell;
+
 use fast_image_resize as fir;
 use fir::images::{TypedImage, TypedImageRef};
 use fir::pixels::{U8, U8x3, U8x4, U16x4};
@@ -22,6 +24,72 @@ use fir::{FilterType, ResizeAlg, ResizeOptions, Resizer};
 
 use super::Image;
 use crate::errors::{Error, Result};
+
+thread_local! {
+    /// Reused per-thread resizer so its internal horizontal scratch buffers are not
+    /// allocated and freed on every resize call.
+    static RESIZER: RefCell<Resizer> = RefCell::new(Resizer::new());
+}
+
+const RESIZER_RESET_PIXELS: usize = 2048 * 2048;
+
+fn with_resizer<T>(src_pixels: usize, work: impl FnOnce(&mut Resizer) -> T) -> T {
+    RESIZER.with_borrow_mut(|resizer| {
+        let out = work(resizer);
+        if src_pixels > RESIZER_RESET_PIXELS {
+            resizer.reset_internal_buffers();
+        }
+        out
+    })
+}
+
+/// A premultiplied 16-bit RGBA image, reusable across multiple target sizes (e.g. small + large).
+pub(crate) struct Premultiplied {
+    width: usize,
+    height: usize,
+    pixels: Vec<U16x4>,
+}
+
+impl Premultiplied {
+    /// Resize this premultiplied RGBA image into a straight 8-bit RGBA [`Image`].
+    pub(crate) fn resize(&self, width: usize, height: usize, kernel: Kernel) -> Result<Image> {
+        if width == 0 || height == 0 {
+            return Err(Error::new("A picture cannot be resized to nothing"));
+        }
+        let failed = |err: &dyn std::fmt::Display| Error::new(format!("The picture cannot be resized: {err}"));
+        let dimension = |v: usize| u32::try_from(v).map_err(|err| failed(&err));
+        let (src_w, src_h, dst_w, dst_h) = (dimension(self.width)?, dimension(self.height)?, dimension(width)?, dimension(height)?);
+        let len = width.checked_mul(height).and_then(|n| n.checked_mul(4)).ok_or_else(|| failed(&"size overflows"))?;
+        let mut data = vec![0u8; len];
+        let (across, down) = (kernel.along(width > self.width), kernel.along(height > self.height));
+        let dst = with_resizer(self.width.saturating_mul(self.height), |resizer| -> Result<TypedImage<U16x4>> {
+            let src = TypedImageRef::<U16x4>::new(src_w, src_h, &self.pixels).map_err(|err| failed(&err))?;
+            if width == self.width || across == down {
+                let options = ResizeOptions::new().resize_alg(down.algorithm()).use_alpha(false);
+                let mut dst = TypedImage::<U16x4>::new(dst_w, dst_h);
+                resizer.resize_typed(&src, &mut dst, &options).map_err(|err| failed(&err))?;
+                Ok(dst)
+            } else if height == self.height {
+                let options = ResizeOptions::new().resize_alg(across.algorithm()).use_alpha(false);
+                let mut dst = TypedImage::<U16x4>::new(dst_w, dst_h);
+                resizer.resize_typed(&src, &mut dst, &options).map_err(|err| failed(&err))?;
+                Ok(dst)
+            } else {
+                let opt_x = ResizeOptions::new().resize_alg(across.algorithm()).use_alpha(false);
+                let mut mid = TypedImage::<U16x4>::new(dst_w, src_h);
+                resizer.resize_typed(&src, &mut mid, &opt_x).map_err(|err| failed(&err))?;
+                let opt_y = ResizeOptions::new().resize_alg(down.algorithm()).use_alpha(false);
+                let mut dst = TypedImage::<U16x4>::new(dst_w, dst_h);
+                resizer.resize_typed(&mid, &mut dst, &opt_y).map_err(|err| failed(&err))?;
+                Ok(dst)
+            }
+        })?;
+        for (out, pixel) in data.as_chunks_mut::<4>().0.iter_mut().zip(dst.pixels()) {
+            *out = straight(pixel.0);
+        }
+        Ok(Image { width, height, channels: 4, data })
+    }
+}
 
 /// How pixels are interpolated; the names are sharp's.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
@@ -130,35 +198,47 @@ impl Image {
         Ok(Region { left, top, width, height })
     }
 
+    /// Premultiply a translucent RGBA image once so multiple sizes can resample from it.
+    /// Returns `None` when the picture is opaque or has fewer than 4 channels.
+    pub(crate) fn premultiply(&self) -> Option<Premultiplied> {
+        if self.channels != 4 || self.is_opaque() {
+            return None;
+        }
+        Some(Premultiplied { width: self.width, height: self.height, pixels: self.premultiplied() })
+    }
+
     fn resample(&self, width: usize, height: usize, kernel: Kernel) -> Result<Image> {
         let failed = |err: &dyn std::fmt::Display| Error::new(format!("The picture cannot be resized: {err}"));
         let dimension = |v: usize| u32::try_from(v).map_err(|err| failed(&err));
         let (src_w, src_h, dst_w, dst_h) = (dimension(self.width)?, dimension(self.height)?, dimension(width)?, dimension(height)?);
         let options = ResizeOptions::new().resize_alg(kernel.algorithm()).use_alpha(false);
-        let mut resizer = Resizer::new();
-        let mut data = vec![0u8; width * height * self.channels];
-        macro_rules! plain {
-            ($pixel:ty) => {{
-                let src = TypedImageRef::<$pixel>::from_buffer(src_w, src_h, &self.data).map_err(|err| failed(&err))?;
-                let mut dst = TypedImage::<$pixel>::from_buffer(dst_w, dst_h, &mut data).map_err(|err| failed(&err))?;
-                resizer.resize_typed(&src, &mut dst, &options).map_err(|err| failed(&err))?;
-            }};
-        }
-        match self.channels {
-            1 => plain!(U8),
-            3 => plain!(U8x3),
-            // Nothing transparent, or nothing blended: no colour can leak
-            _ if kernel == Kernel::Nearest || self.is_opaque() => plain!(U8x4),
-            _ => {
-                let src = self.premultiplied();
-                let src = TypedImageRef::<U16x4>::new(src_w, src_h, &src).map_err(|err| failed(&err))?;
-                let mut dst = TypedImage::<U16x4>::new(dst_w, dst_h);
-                resizer.resize_typed(&src, &mut dst, &options).map_err(|err| failed(&err))?;
-                for (out, pixel) in data.as_chunks_mut::<4>().0.iter_mut().zip(dst.pixels()) {
-                    out.copy_from_slice(&straight(pixel.0));
+        let len = width.checked_mul(height).and_then(|n| n.checked_mul(self.channels)).ok_or_else(|| failed(&"size overflows"))?;
+        let mut data = vec![0u8; len];
+        with_resizer(self.width.saturating_mul(self.height), |resizer| -> Result<()> {
+            macro_rules! plain {
+                ($pixel:ty) => {{
+                    let src = TypedImageRef::<$pixel>::from_buffer(src_w, src_h, &self.data).map_err(|err| failed(&err))?;
+                    let mut dst = TypedImage::<$pixel>::from_buffer(dst_w, dst_h, &mut data).map_err(|err| failed(&err))?;
+                    resizer.resize_typed(&src, &mut dst, &options).map_err(|err| failed(&err))?;
+                }};
+            }
+            match self.channels {
+                1 => plain!(U8),
+                3 => plain!(U8x3),
+                // Nothing transparent, or nothing blended: no colour can leak
+                _ if kernel == Kernel::Nearest || self.is_opaque() => plain!(U8x4),
+                _ => {
+                    let src = self.premultiplied();
+                    let src = TypedImageRef::<U16x4>::new(src_w, src_h, &src).map_err(|err| failed(&err))?;
+                    let mut dst = TypedImage::<U16x4>::new(dst_w, dst_h);
+                    resizer.resize_typed(&src, &mut dst, &options).map_err(|err| failed(&err))?;
+                    for (out, pixel) in data.as_chunks_mut::<4>().0.iter_mut().zip(dst.pixels()) {
+                        *out = straight(pixel.0);
+                    }
                 }
             }
-        }
+            Ok(())
+        })?;
         Ok(Image { width, height, channels: self.channels, data })
     }
 
@@ -179,13 +259,19 @@ impl Image {
 
 /// From colour times alpha (both on a scale of 0 to 255 * 255) back to plain RGBA.
 /// A pixel that comes out transparent has no colour, as with libvips.
+#[inline]
 fn straight([r, g, b, a]: [u16; 4]) -> [u8; 4] {
     const FULL: u32 = 255 * 255;
-    let alpha = (u32::from(a).min(FULL) + 127) / 255;
+    let a = u32::from(a);
+    if a == FULL {
+        // Exact fast path for fully opaque pixels (avoids 3 runtime divisions)
+        let c = |v: u16| ((u32::from(v) + 127) / 255).min(255) as u8;
+        return [c(r), c(g), c(b), 255];
+    }
+    let alpha = (a.min(FULL) + 127) / 255;
     if alpha == 0 {
         return [0, 0, 0, 0];
     }
-    let a = u32::from(a);
     let colour = |v: u16| ((u32::from(v) * 255 + a / 2) / a).min(255) as u8;
     [colour(r), colour(g), colour(b), alpha as u8]
 }

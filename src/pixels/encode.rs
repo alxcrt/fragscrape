@@ -110,9 +110,28 @@ pub fn encode_png(image: &Image, compression_level: u8) -> Result<Vec<u8>> {
         let (a, b) = (write_png(image, filtered.0, filtered.1)?, write_png(image, unfiltered.0, unfiltered.1)?);
         return Ok(if b.len() < a.len() { b } else { a });
     };
-    let size = |(deflate, filter)| write_png(&sample, deflate, filter).map(|file| file.len());
+    let size = |(deflate, filter)| png_encoded_len(&sample, deflate, filter);
     let (deflate, filter) = if size(unfiltered)? < size(filtered)? { unfiltered } else { filtered };
     write_png(image, deflate, filter)
+}
+
+/// Sink that counts encoded bytes without allocating an output buffer (used to compare PNG filters).
+struct CountingWriter(usize);
+
+impl std::io::Write for CountingWriter {
+    fn write(&mut self, buf: &[u8]) -> std::io::Result<usize> {
+        self.0 += buf.len();
+        Ok(buf.len())
+    }
+    fn flush(&mut self) -> std::io::Result<()> {
+        Ok(())
+    }
+}
+
+fn png_encoded_len(image: &Image, deflate: png::DeflateCompression, filter: png::Filter) -> Result<usize> {
+    let mut counter = CountingWriter(0);
+    encode_png_into(image, deflate, filter, &mut counter)?;
+    Ok(counter.0)
 }
 
 /// Rows from all over a large picture, in bands of eight: enough to tell which filter suits it.
@@ -131,10 +150,9 @@ fn png_sample(image: &Image) -> Option<Image> {
     Some(Image { width: image.width, height: BAND * BANDS, channels: image.channels, data })
 }
 
-fn write_png(image: &Image, deflate: png::DeflateCompression, filter: png::Filter) -> Result<Vec<u8>> {
+fn encode_png_into(image: &Image, deflate: png::DeflateCompression, filter: png::Filter, out: impl std::io::Write) -> Result<()> {
     let (width, height) = size(image, "PNG")?;
-    let mut out = Vec::with_capacity(image.data.len() / 4 + 1024);
-    let mut encoder = png::Encoder::new(&mut out, width, height);
+    let mut encoder = png::Encoder::new(out, width, height);
     encoder.set_color(match image.channels {
         1 => png::ColorType::Grayscale,
         3 => png::ColorType::Rgb,
@@ -145,7 +163,12 @@ fn write_png(image: &Image, deflate: png::DeflateCompression, filter: png::Filte
     encoder.set_filter(filter);
     let mut writer = encoder.write_header().map_err(|err| failed("PNG", err))?;
     writer.write_image_data(&image.data).map_err(|err| failed("PNG", err))?;
-    writer.finish().map_err(|err| failed("PNG", err))?;
+    writer.finish().map_err(|err| failed("PNG", err))
+}
+
+fn write_png(image: &Image, deflate: png::DeflateCompression, filter: png::Filter) -> Result<Vec<u8>> {
+    let mut out = Vec::with_capacity(image.data.len() / 4 + 1024);
+    encode_png_into(image, deflate, filter, &mut out)?;
     Ok(out)
 }
 
@@ -186,8 +209,8 @@ pub fn encode_jpeg(image: &Image, quality: u8) -> Result<Vec<u8>> {
         Err(_) => return Err(failed("JPEG", "the encoder gave up")),
     };
     // The JFIF segment says nothing a reader needs (no density is set): sharp's files have none
-    if file.get(2..4) == Some(&[0xFF, 0xE0]) {
-        let length = usize::from(u16::from_be_bytes([file[4], file[5]]));
+    if let Some(&[0xFF, 0xE0, hi, lo]) = file.get(2..6) {
+        let length = usize::from(u16::from_be_bytes([hi, lo]));
         file.drain(2..(4 + length).min(file.len()));
     }
     Ok(file)

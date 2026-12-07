@@ -156,19 +156,15 @@ pub fn init_catalog() -> Result<()> {
     // Images from earlier pipelines are rebuilt
     db.exec("DROP TABLE IF EXISTS image_cache; DROP TABLE IF EXISTS image_cache_v2; DROP TABLE IF EXISTS image_cache_v3")?;
     db.exec("CREATE TABLE IF NOT EXISTS migrations (name TEXT PRIMARY KEY, ran_at DATETIME NOT NULL DEFAULT (datetime('now')))")?;
-    db.add_column("image_meta", "model", "TEXT")?;
-    // Similar perfumes for a detail page, as [{ id, similarity }]
-    db.add_column("catalog", "similar", "TEXT")?;
-    // Which photo a cut-out was made from: 'second' for the second source's photo
-    db.add_column("image_meta", "source", "TEXT")?;
-    // Width / height of the bottle's box in pixels: what a trimmed image's proportions are
-    db.add_column("image_meta", "aspect", "REAL")?;
-    // Where a cut-out put in by hand came from (pinned.rs); NULL for the pipeline's own
-    db.add_column("image_meta", "pinned", "TEXT")?;
+    db.add_columns("image_meta", &[("model", "TEXT"), ("source", "TEXT"), ("aspect", "REAL"), ("pinned", "TEXT")])?;
+    db.add_columns("catalog", &[("similar", "TEXT"), ("notes_estimated", "INTEGER"), ("barcode", "TEXT")])?;
     // A listing without a page address or a photo is found again by its name (upsert_item)
-    db.exec("CREATE INDEX IF NOT EXISTS catalog_search_text ON catalog (search_text)")?;
-    // 1 when the first source lists notes without a pyramid and their levels are only estimated
-    db.add_column("catalog", "notes_estimated", "INTEGER")?;
+    db.exec(
+        "CREATE INDEX IF NOT EXISTS catalog_search_text ON catalog (search_text);
+         CREATE INDEX IF NOT EXISTS catalog_awaiting_first ON catalog (id) WHERE path IS NULL AND media_key IS NULL;
+         CREATE INDEX IF NOT EXISTS image_cache_v4_width ON image_cache_v4 (width, id);
+         CREATE INDEX IF NOT EXISTS image_jobs_pending ON image_jobs (priority DESC, added_at DESC) WHERE attempts < 3;",
+    )?;
     // Second source (second.rs): brand listings, links to its pages and its details
     db.exec(
         "
@@ -195,11 +191,7 @@ pub fn init_catalog() -> Result<()> {
     )?;
     // Columns added while this was in development (a database from then keeps the older shape)
     db.add_column("second_brand", "failed", "INTEGER NOT NULL DEFAULT 0")?;
-    db.add_column("second_link", "photo_tried_at", "DATETIME")?;
-    // 1 when the photo choice was made by hand (second::choose_photo_by_hand): kept whatever the rules say
-    db.add_column("second_link", "photo_by_hand", "INTEGER NOT NULL DEFAULT 0")?;
-    // When the second source last served its "image coming soon" graphic as the perfume's photo
-    db.add_column("second_link", "photo_none_at", "DATETIME")?;
+    db.add_columns("second_link", &[("photo_tried_at", "DATETIME"), ("photo_by_hand", "INTEGER NOT NULL DEFAULT 0"), ("photo_none_at", "DATETIME")])?;
     // An entry is found by its page number when the second source's search names it
     db.exec("CREATE INDEX IF NOT EXISTS second_link_sid ON second_link (sid)")?;
     // Entries the first source was searched for and does not have: not asked again on every view
@@ -273,13 +265,12 @@ pub fn init_catalog() -> Result<()> {
         );
         ",
     )?;
-    // The barcode (EAN-13) the first source gives for a perfume: the number on the box of one of its sizes
-    db.add_column("catalog", "barcode", "TEXT")?;
     // Request log and circuit-breaker state per data source (upstream.rs)
     db.exec(
         "
         CREATE TABLE IF NOT EXISTS upstream_requests (source TEXT NOT NULL, at INTEGER NOT NULL);
         CREATE INDEX IF NOT EXISTS upstream_requests_at ON upstream_requests (source, at);
+        CREATE INDEX IF NOT EXISTS upstream_requests_age ON upstream_requests (at);
         CREATE TABLE IF NOT EXISTS upstream_state (key TEXT PRIMARY KEY, value TEXT NOT NULL);
         ",
     )
@@ -291,7 +282,7 @@ pub(crate) const ROW: &str = "id, path, media_key, image, name, brand, variant, 
 pub(crate) const ROW_OF_C: &str = "c.id, c.path, c.media_key, c.image, c.name, c.brand, c.variant, c.year, c.gender, c.rating, c.votes";
 
 /// A whole number of a column; a number that is none (JavaScript stored whatever it was given) is read as the whole number in it.
-fn whole(row: &Row<'_>, column: usize) -> rusqlite::Result<Option<i64>> {
+pub(crate) fn whole(row: &Row<'_>, column: usize) -> rusqlite::Result<Option<i64>> {
     Ok(match row.get_ref(column)? {
         ValueRef::Integer(n) => Some(n),
         ValueRef::Real(x) => Some(x as i64),
@@ -300,7 +291,7 @@ fn whole(row: &Row<'_>, column: usize) -> rusqlite::Result<Option<i64>> {
 }
 
 /// A number of a column.
-fn real(row: &Row<'_>, column: usize) -> rusqlite::Result<Option<f64>> {
+pub(crate) fn real(row: &Row<'_>, column: usize) -> rusqlite::Result<Option<f64>> {
     Ok(match row.get_ref(column)? {
         ValueRef::Integer(n) => Some(n as f64),
         ValueRef::Real(x) => Some(x),
@@ -807,9 +798,11 @@ pub fn final_image_ids(width: u32) -> Result<Vec<i64>> {
 /// Drop an entry's final images, at every width, and what is known of them.
 pub fn delete_final_images(id: i64) -> Result<()> {
     let db = raw_db();
-    db.run("DELETE FROM image_cache_v4 WHERE id = ?", [id])?;
-    db.run("DELETE FROM image_meta WHERE id = ?", [id])?;
-    Ok(())
+    db.transaction(|| {
+        db.run("DELETE FROM image_cache_v4 WHERE id = ?", [id])?;
+        db.run("DELETE FROM image_meta WHERE id = ?", [id])?;
+        Ok(())
+    })
 }
 
 /// The box of the bottle in its cut-out.
@@ -870,6 +863,14 @@ pub struct ImageMeta {
     pub pinned: Option<String>,
 }
 
+/// Parse a stored `image_meta.bounds` JSON column.
+pub(crate) fn parse_image_bounds(bounds: Option<&str>) -> Result<Option<ImageBounds>> {
+    match bounds.filter(|json| !json.is_empty()) {
+        Some(json) => Ok(Some(serde_json::from_str(json).map_err(|err| unreadable("image_meta.bounds", &err))?)),
+        None => Ok(None),
+    }
+}
+
 /// What is known of an entry's cut-out; `None` when it has none.
 pub fn get_image_meta(id: i64) -> Result<Option<ImageMeta>> {
     let stored = raw_db().get("SELECT bounds, rendered_at, model, source, aspect, pinned FROM image_meta WHERE id = ?", [id], |row| {
@@ -877,10 +878,7 @@ pub fn get_image_meta(id: i64) -> Result<Option<ImageMeta>> {
         Ok((bounds, ImageMeta { bounds: None, rendered_at: row.get(1)?, model: row.get(2)?, source: row.get(3)?, aspect: real(row, 4)?, pinned: row.get(5)? }))
     })?;
     let Some((bounds, meta)) = stored else { return Ok(None) };
-    let bounds = match bounds.filter(|json| !json.is_empty()) {
-        Some(json) => Some(serde_json::from_str(&json).map_err(|err| unreadable("image_meta.bounds", &err))?),
-        None => None,
-    };
+    let bounds = parse_image_bounds(bounds.as_deref())?;
     Ok(Some(ImageMeta { bounds, ..meta }))
 }
 
@@ -933,8 +931,8 @@ pub fn enqueue_unrendered(limit: usize, priority: i64) -> Result<usize> {
         "INSERT OR IGNORE INTO image_jobs (id, priority)
          SELECT c.id, ? FROM catalog c
          WHERE c.image IS NOT NULL
-           AND c.id NOT IN (SELECT id FROM image_cache_v4 WHERE width = 240)
-           AND c.id NOT IN (SELECT id FROM image_jobs)
+           AND NOT EXISTS (SELECT 1 FROM image_cache_v4 i WHERE i.id = c.id AND i.width = 240)
+           AND NOT EXISTS (SELECT 1 FROM image_jobs j WHERE j.id = c.id)
          ORDER BY c.votes DESC, c.id LIMIT ?",
         params![priority, i64::try_from(limit).unwrap_or(i64::MAX)],
     )
@@ -968,11 +966,25 @@ pub fn final_image_ids_without_meta(width: u32) -> Result<Vec<i64>> {
 
 /// The entries with these ids, in their order; an id the catalog does not have is left out.
 pub fn get_by_ids(ids: &[i64]) -> Result<Vec<CatalogRow>> {
-    let mut rows = Vec::with_capacity(ids.len());
-    for &id in ids {
-        rows.extend(get_by_id(id)?);
+    match ids {
+        [] => Ok(Vec::new()),
+        &[id] => Ok(get_by_id(id)?.into_iter().collect()),
+        _ => {
+            let mut found = std::collections::HashMap::with_capacity(ids.len());
+            let json = js::json(ids);
+            let fetched = raw_db().all(&format!("SELECT {ROW_OF_C} FROM catalog c WHERE c.id IN (SELECT value FROM json_each(?))"), [json], catalog_row)?;
+            for row in fetched {
+                found.insert(row.id, row);
+            }
+            let mut rows = Vec::with_capacity(ids.len());
+            for &id in ids {
+                if let Some(row) = found.get(&id) {
+                    rows.push(row.clone());
+                }
+            }
+            Ok(rows)
+        }
     }
-    Ok(rows)
 }
 
 /// When the stored final image was rendered (its 240 px row).

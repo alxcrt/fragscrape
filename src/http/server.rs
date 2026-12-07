@@ -34,11 +34,13 @@ use tokio::io::{AsyncRead, AsyncWrite, ReadBuf};
 use tokio::net::{TcpListener, TcpStream};
 use tokio::sync::{Semaphore, watch};
 use tokio::task::JoinHandle;
+use tokio::time::{Instant, Sleep};
 
 use super::app::{App, Gauge};
 use super::body::{BODY_LIMIT, BodyError};
 use super::client::canonical;
 use super::request::Request;
+#[cfg(test)]
 use super::response::Response;
 use crate::{logger, rt};
 
@@ -153,7 +155,7 @@ async fn accept(listener: TcpListener, app: Rc<App>, limits: Limits, mut closed:
 
 /// Serve one connection to its end.
 async fn connection(stream: TcpStream, peer: IpAddr, app: Rc<App>, limits: Limits, mut closed: watch::Receiver<bool>) {
-    let io = TokioIo::new(Guarded { stream, write_ms: limits.write_ms, stalled: None });
+    let io = TokioIo::new(Guarded { stream, write_ms: limits.write_ms, stalled: None, armed: false });
     let received_request = Cell::new(false);
     let service = service_fn(|request| {
         received_request.set(true);
@@ -199,8 +201,8 @@ async fn serve(app: Rc<App>, peer: IpAddr, limits: Limits, request: hyper::Reque
     let (response, close) = match read {
         Ok(raw) => (app.handle(request(raw)).await, false),
         Err(Unread::TooLarge) => (app.refuse(request(Bytes::new()), BodyError::TooLarge), true),
-        Err(Unread::TooSlow) => (Response::failure("The request took too long to arrive", 408), true),
-        Err(Unread::Broken) => (Response::failure("The request's body could not be read", 400), true),
+        Err(Unread::TooSlow) => (app.finish_failure(request(Bytes::new()), "The request took too long to arrive", 408), true),
+        Err(Unread::Broken) => (app.finish_failure(request(Bytes::new()), "The request's body could not be read", 400), true),
     };
     let mut answer = hyper::Response::new(Full::new(response.body));
     *answer.status_mut() = response.status;
@@ -225,19 +227,32 @@ enum Unread {
 struct Guarded {
     stream: TcpStream,
     write_ms: u64,
-    /// Runs out when the write that is waiting has waited too long
-    stalled: Option<Pin<Box<dyn Future<Output = ()>>>>,
+    /// Reusable sleep timer so repeated backpressure does not reallocate on every chunk
+    stalled: Option<Pin<Box<Sleep>>>,
+    armed: bool,
 }
 
 impl Guarded {
     /// What a write gave, with the wait for it timed.
     fn timed<T>(&mut self, cx: &mut Context<'_>, written: Poll<io::Result<T>>) -> Poll<io::Result<T>> {
         if written.is_ready() {
-            self.stalled = None;
+            self.armed = false;
             return written;
         }
-        let write_ms = self.write_ms;
-        let stalled = self.stalled.get_or_insert_with(|| Box::pin(rt::sleep(write_ms)));
+        let deadline = Instant::now() + Duration::from_millis(self.write_ms);
+        let stalled = match self.stalled.as_mut() {
+            Some(sleep) => {
+                if !self.armed {
+                    sleep.as_mut().reset(deadline);
+                    self.armed = true;
+                }
+                sleep
+            }
+            None => {
+                self.armed = true;
+                self.stalled.insert(Box::pin(tokio::time::sleep_until(deadline)))
+            }
+        };
         match stalled.as_mut().poll(cx) {
             Poll::Ready(()) => Poll::Ready(Err(io::ErrorKind::TimedOut.into())),
             Poll::Pending => Poll::Pending,
@@ -267,11 +282,13 @@ impl AsyncWrite for Guarded {
     }
 
     fn poll_flush(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<io::Result<()>> {
-        Pin::new(&mut self.stream).poll_flush(cx)
+        let flushed = Pin::new(&mut self.stream).poll_flush(cx);
+        self.timed(cx, flushed)
     }
 
     fn poll_shutdown(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<io::Result<()>> {
-        Pin::new(&mut self.stream).poll_shutdown(cx)
+        let closed = Pin::new(&mut self.stream).poll_shutdown(cx);
+        self.timed(cx, closed)
     }
 }
 

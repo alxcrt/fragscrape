@@ -49,11 +49,11 @@ const MAX_BRAND_ENTRIES: usize = 5000;
 /// Room for `MAX_BRAND_ENTRIES`.
 const LISTING_MAX_BYTES: usize = 48 * 1024 * 1024;
 /// Perfumes without a counterpart are looked up again after this
-const RECHECK_DAYS: u32 = 14;
+pub(crate) const RECHECK_DAYS: u32 = 14;
 /// A listing that could not be fetched is tried again after this
 const BRAND_RETRY_DAYS: u32 = 1;
 /// After this long a "coming soon" graphic is looked at again: the source may have a photo by then.
-const PHOTO_NONE_DAYS: u32 = 7;
+pub(crate) const PHOTO_NONE_DAYS: u32 = 7;
 const PHOTO_RETRY_DAYS: u32 = 1;
 
 /// One accord of a perfume, and how strong the source says it is (0 to 100).
@@ -212,9 +212,10 @@ struct Front {
 }
 
 impl Front {
-    /// How many of a title's words, from the first, are the house's name: the fewest that
-    /// make the house's key, leaving at least one for the perfume's.
-    fn of(&mut self, house: &str, words: &[&str]) -> Option<usize> {
+    /// Drops the house's name from the front of `before` (the fewest leading words that make
+    /// the house's key, leaving at least one for the perfume's) and writes the remaining
+    /// space-joined words into `out`. Returns `false` if no such prefix matched.
+    fn strip_into(&mut self, house: &str, before: &str, out: &mut String) -> bool {
         if self.house != house {
             house.clone_into(&mut self.house);
             self.brand = brand_key(&house.replace('-', " "));
@@ -222,9 +223,21 @@ impl Front {
         }
         let known = self.words.len();
         // (The same words: fewer of them were not the name the last time either)
-        if known > 0 && words.len() > known && self.words.iter().zip(words).all(|(a, b)| a.as_str() == *b) {
-            return Some(known);
+        if known > 0 {
+            let mut iter = js::words(before);
+            if self.words.iter().all(|w| iter.next() == Some(w.as_str()))
+                && let Some(first_rest) = iter.next()
+            {
+                out.clear();
+                out.push_str(first_rest);
+                for w in iter {
+                    out.push(' ');
+                    out.push_str(w);
+                }
+                return true;
+            }
         }
+        let words: Vec<&str> = js::words(before).collect();
         let mut front = String::new();
         // A name's key has a letter or digit of every word that adds to it, so a front of
         // more words than the key has letters is not the name; a few may add nothing ("&").
@@ -237,10 +250,17 @@ impl Front {
             front.push_str(words[count - 1]);
             if brand_key(&front) == self.brand {
                 self.words = words[..count].iter().map(|word| (*word).to_owned()).collect();
-                return Some(count);
+                out.clear();
+                for (i, w) in words[count..].iter().enumerate() {
+                    if i > 0 {
+                        out.push(' ');
+                    }
+                    out.push_str(w);
+                }
+                return true;
             }
         }
-        None
+        false
     }
 }
 
@@ -285,42 +305,96 @@ pub fn parse_brand_page(html: &str, slug: Option<&str>) -> Vec<Entry> {
     let mut entries: Vec<Entry> = Vec::new();
     let mut seen: HashSet<i64> = HashSet::new();
     let mut front = Front::default();
-    html::open_tags(html, |tag| {
-        if entries.len() == MAX_BRAND_ENTRIES || !tag.is("a") {
-            return;
+    let mut name_buf = String::with_capacity(64);
+    html::open_tags_while(html, |tag| {
+        if entries.len() == MAX_BRAND_ENTRIES {
+            return false;
         }
-        // One link of a brand page, with its address and title as written (entities decoded)
-        let Some(href) = tag.attr("href").filter(|href| href.starts_with("/perfume/")) else { return };
-        let Some(title) = tag.attr("title") else { return };
-        let Some((house, name_in_address, sid)) = perfume_address(&href) else { return };
-        if slug.as_ref().is_some_and(|slug| !house.bytes().map(|b| b.to_ascii_lowercase()).eq(slug.bytes())) || !seen.insert(sid) {
-            return;
+        if !tag.is("a") {
+            return true;
         }
+        // Validate href, brand slug, and duplicate sid before decoding the title attribute
+        let Some(href) = tag.attr("href").filter(|href| href.starts_with("/perfume/")) else { return true };
+        let Some((house, name_in_address, sid)) = perfume_address(&href) else { return true };
+        if slug.as_ref().is_some_and(|slug| !house.bytes().map(|b| b.to_ascii_lowercase()).eq(slug.bytes())) || seen.contains(&sid) {
+            return true;
+        }
+        let Some(title) = tag.attr("title") else { return true };
+        seen.insert(sid);
         let told = title_parts(js::trim(&title));
-        let words: Vec<&str> = told.map(|(before, _, _)| js::words(before).collect()).unwrap_or_default();
         // Drop the brand from the front of the title
-        let name = match front.of(house, &words) {
-            Some(count) => words[count..].join(" "),
-            None => name_in_address.replace('-', " "),
+        let name = if let Some((before, _, _)) = told
+            && front.strip_into(house, before, &mut name_buf)
+        {
+            js::prefix(&name_buf, 200).to_owned()
+        } else {
+            let fallback = name_in_address.replace('-', " ");
+            js::prefix(&fallback, 200).to_owned()
         };
         entries.push(Entry {
             sid,
-            name: js::take(&name, 200),
+            name,
             year: told.and_then(|(_, _, year)| year),
             gender: told.map(|(_, wearer, _)| wearer.to_owned()),
             path: href.into_owned(),
         });
+        entries.len() < MAX_BRAND_ENTRIES
     });
     entries
 }
 
 /// How many days ago a moment was that SQLite wrote ("2026-12-05 22:28:14"); not a number
 /// for what is no such moment.
-fn age_days(at: &str) -> f64 {
-    match clock::parse(&format!("{}Z", at.replacen(' ', "T", 1))) {
+pub(crate) fn age_days(at: &str) -> f64 {
+    let parsed = {
+        let bytes = at.as_bytes();
+        if bytes.len() <= 63 {
+            let mut buf = [0u8; 64];
+            buf[..bytes.len()].copy_from_slice(bytes);
+            if let Some(pos) = buf[..bytes.len()].iter().position(|&b| b == b' ') {
+                buf[pos] = b'T';
+            }
+            buf[bytes.len()] = b'Z';
+            std::str::from_utf8(&buf[..=bytes.len()]).ok().and_then(clock::parse)
+        } else {
+            clock::parse(&format!("{}Z", at.replacen(' ', "T", 1)))
+        }
+    };
+    match parsed {
         Some(then) => (clock::now_ms() - then) as f64 / 86_400_000.0,
         None => f64::NAN,
     }
+}
+
+/// Lightweight status of a stored brand listing without reading `entries` when `failed == 0`.
+struct BrandStanding {
+    entries: Option<String>,
+    failed: bool,
+    fresh: bool,
+}
+
+impl BrandStanding {
+    fn backed_off(&self) -> Result<bool> {
+        if !self.failed || !self.fresh {
+            return Ok(false);
+        }
+        let entries: Vec<Entry> = serde_json::from_str(self.entries.as_deref().unwrap_or_default())?;
+        Ok(entries.is_empty())
+    }
+
+    fn usable(&self) -> Result<bool> {
+        Ok(self.fresh && !self.backed_off()?)
+    }
+}
+
+fn stored_brand_standing(key: &str) -> Result<Option<BrandStanding>> {
+    raw_db().get("SELECT CASE WHEN failed = 1 THEN entries ELSE NULL END, failed, fetched_at FROM second_brand WHERE key = ?", [key], |row| {
+        let entries: Option<String> = row.get(0)?;
+        let failed = row.get::<_, i64>(1)? == 1;
+        let fetched_at: String = row.get(2)?;
+        let fresh = age_days(&fetched_at) < f64::from(if failed { BRAND_RETRY_DAYS } else { BRAND_FRESH_DAYS });
+        Ok(BrandStanding { entries, failed, fresh })
+    })
 }
 
 /// A brand's listing as it is stored. Its entries are read only when they are needed.
@@ -343,16 +417,6 @@ impl StoredBrand {
 
     fn entries(&self) -> Result<Vec<Entry>> {
         Ok(serde_json::from_str(&self.entries)?)
-    }
-
-    /// The last request for it failed and nothing usable is stored: wait before asking again.
-    fn backed_off(&self) -> Result<bool> {
-        Ok(self.failed && self.fresh && self.entries()?.is_empty())
-    }
-
-    /// Whether it serves as it is: no request is needed, and none is being waited out.
-    fn usable(&self) -> Result<bool> {
-        Ok(self.fresh && !self.backed_off()?)
     }
 }
 
@@ -401,10 +465,11 @@ fn listing(brand: &str, urgency: Urgency) -> Result<Listing> {
     }
     let hit = stored_brand(&key)?;
     if let Some(hit) = hit.as_ref().filter(|hit| hit.fresh) {
-        if hit.backed_off()? {
+        let entries = hit.entries()?;
+        if hit.failed && entries.is_empty() {
             return Err(Error::source_busy());
         }
-        return Ok(Listing::Stored(Rc::new(hit.entries()?)));
+        return Ok(Listing::Stored(Rc::new(entries)));
     }
     let under_way = MODULE.with(|module| module.brand_loads.borrow().get(&key).cloned());
     let load = under_way.unwrap_or_else(|| {
@@ -595,7 +660,7 @@ pub fn link_needs_request(row: &CatalogRow) -> Result<bool> {
     if linked(row.id)?.is_known() {
         return Ok(false);
     }
-    Ok(match stored_brand(&brand_key(&row.brand))? {
+    Ok(match stored_brand_standing(&brand_key(&row.brand))? {
         Some(brand) => !brand.usable()?,
         None => true,
     })
@@ -657,18 +722,52 @@ pub fn cutout_url(sid: i64) -> String {
 
 /// An accord's name as the page shows it: every word with a capital.
 fn title_case(text: &str) -> String {
-    let spaced = js::collapse_spaces(text);
-    let mut out = String::with_capacity(spaced.len());
+    let trimmed = js::trim(text);
+    let mut out = String::with_capacity(trimmed.len());
+    let mut pending_space = false;
     let mut starts = true;
-    for c in js::trim(&spaced).chars() {
-        out.push(if starts { c.to_ascii_uppercase() } else { c });
-        starts = js::is_space(c) || c == '-';
+    for c in trimmed.chars() {
+        if js::is_space(c) {
+            pending_space = true;
+        } else {
+            if pending_space {
+                out.push(' ');
+                starts = true;
+                pending_space = false;
+            }
+            out.push(if starts { c.to_ascii_uppercase() } else { c });
+            starts = c == '-';
+        }
     }
     out
 }
 
 fn clean(text: &str) -> String {
-    js::take(js::trim(&js::collapse_spaces(text)), 80)
+    let trimmed = js::trim(text);
+    let mut out = String::with_capacity(trimmed.len().min(80));
+    let mut pending_space = false;
+    let mut units = 0usize;
+    for c in trimmed.chars() {
+        if js::is_space(c) {
+            pending_space = true;
+            continue;
+        }
+        if pending_space {
+            if units + 1 > 80 {
+                break;
+            }
+            out.push(' ');
+            units += 1;
+            pending_space = false;
+        }
+        let w = c.len_utf16();
+        if units + w > 80 {
+            break;
+        }
+        out.push(c);
+        units += w;
+    }
+    out
 }
 
 /// What the address of the page's "search by accords" link names an accord: letters, with
@@ -719,11 +818,27 @@ pub fn parse_detail_page(html: &str) -> SecondDetail {
         out.accords.sort_by(|a, b| b.strength.total_cmp(&a.strength));
         out.accords.truncate(20);
     }
-    let notes = NotePyramid {
-        top: labels(&doc, selector!("pyramid-level-new[notes=\"top\"] .pyramid-note-label")),
-        heart: labels(&doc, selector!("pyramid-level-new[notes=\"middle\"] .pyramid-note-label")),
-        base: labels(&doc, selector!("pyramid-level-new[notes=\"base\"] .pyramid-note-label")),
-    };
+    let mut notes = NotePyramid::default();
+    for level in doc.select(selector!("pyramid-level-new")).iter() {
+        let target = match level.attr("notes") {
+            Some("top") => &mut notes.top,
+            Some("middle") => &mut notes.heart,
+            Some("base") => &mut notes.base,
+            _ => continue,
+        };
+        if target.len() >= 40 {
+            continue;
+        }
+        for label in level.find(selector!(".pyramid-note-label")).iter() {
+            let text = clean(label.text());
+            if !text.is_empty() && !target.contains(&text) {
+                target.push(text);
+                if target.len() == 40 {
+                    break;
+                }
+            }
+        }
+    }
     if notes.top.is_empty() && notes.heart.is_empty() && notes.base.is_empty() {
         let flat = labels(&doc, selector!(".pyramid-note-label"));
         out.flat_notes = (!flat.is_empty()).then_some(flat);
@@ -731,12 +846,15 @@ pub fn parse_detail_page(html: &str) -> SecondDetail {
         out.notes = Some(notes);
     }
     for nose in doc.select(selector!("a[href^=\"/noses/\"][href$=\".html\"]")).iter() {
+        if out.perfumers.len() >= 6 {
+            break;
+        }
         let written = nose.attr("href").unwrap_or_default();
         let written = written.strip_prefix("/noses/").unwrap_or(written);
         let written = written.strip_suffix(".html").unwrap_or(written);
         // (A name that cannot be decoded is kept as written)
         let name = clean(&safe_decode(written).replace('_', " "));
-        if !name.is_empty() && !out.perfumers.contains(&name) && out.perfumers.len() < 6 {
+        if !name.is_empty() && !out.perfumers.contains(&name) {
             out.perfumers.push(name);
         }
     }
@@ -945,6 +1063,32 @@ fn detail_load(row: &CatalogRow, wait_ms: u64) -> Result<DetailFor> {
 /// Stored, readable details only (no request).
 pub fn known_detail(id: i64) -> Result<Option<SecondDetail>> {
     Ok(stored_detail(id)?.map(|stored| stored.detail).filter(|detail| !detail.empty))
+}
+
+/// Only the rating fields of `second_detail.data`, avoiding allocating accords/notes/perfumers
+/// when building list items.
+#[derive(Deserialize)]
+struct SecondRatingOnly {
+    #[serde(default)]
+    rating: Option<f64>,
+    #[serde(default)]
+    votes: Option<i64>,
+    #[serde(default)]
+    empty: bool,
+}
+
+/// Parse only `(rating, votes)` from a stored `second_detail.data` JSON blob (`None` when `empty`).
+pub(crate) fn parse_rating_only(data: &str) -> Result<Option<(Option<f64>, Option<i64>)>> {
+    let parsed: SecondRatingOnly = serde_json::from_str(data)?;
+    Ok((!parsed.empty).then_some((parsed.rating, parsed.votes)))
+}
+
+/// Stored, readable `(rating, votes)` from the second source without deserializing full details.
+pub(crate) fn known_rating(id: i64) -> Result<Option<(Option<f64>, Option<i64>)>> {
+    let Some(data) = raw_db().get("SELECT data FROM second_detail WHERE id = ?", [id], |row| row.get::<_, String>(0))? else {
+        return Ok(None);
+    };
+    parse_rating_only(&data)
 }
 
 // ---------- background enrichment ----------
@@ -1175,7 +1319,7 @@ fn unlinked() -> Result<Unlinked> {
         let standing = match brands.get(brand) {
             Some(standing) => *standing,
             None => {
-                let standing = match stored_brand(&brand_key(brand))? {
+                let standing = match stored_brand_standing(&brand_key(brand))? {
                     Some(stored) if stored.backed_off()? => Standing::BackedOff,
                     Some(stored) if stored.fresh => Standing::Usable,
                     _ => Standing::ToAsk,

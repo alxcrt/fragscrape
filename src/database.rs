@@ -6,7 +6,9 @@
 //! the service, and a write is one sync instead of three), and every statement is compiled
 //! once and kept.
 
+use std::borrow::Cow;
 use std::cell::{Cell, RefCell};
+use std::collections::HashSet;
 use std::path::Path;
 use std::rc::Rc;
 
@@ -112,6 +114,10 @@ impl Db {
             // With the log, a sync per checkpoint keeps the file whole; the last writes
             // before a power cut may be lost, never a part of one
             conn.pragma_update(None, "synchronous", "NORMAL")?;
+            // Larger page cache (32 MB), memory-mapped reads (128 MB) and bounded WAL size (64 MB)
+            conn.pragma_update(None, "cache_size", -32_000)?;
+            conn.pragma_update(None, "mmap_size", 134_217_728_i64)?;
+            conn.pragma_update(None, "journal_size_limit", 67_108_864_i64)?;
         }
         conn.pragma_update(None, "foreign_keys", "ON")?;
         conn.pragma_update(None, "temp_store", "MEMORY")?;
@@ -174,10 +180,14 @@ impl Db {
     /// the panic, and what is stored afterwards is kept.
     pub fn transaction<T>(&self, work: impl FnOnce() -> Result<T>) -> Result<T> {
         let depth = self.depth.get();
-        let (begin, commit, rollback) = if depth == 0 {
-            ("BEGIN IMMEDIATE".to_owned(), "COMMIT".to_owned(), "ROLLBACK".to_owned())
+        let (begin, commit, rollback): (Cow<'static, str>, Cow<'static, str>, Cow<'static, str>) = if depth == 0 {
+            (Cow::Borrowed("BEGIN IMMEDIATE"), Cow::Borrowed("COMMIT"), Cow::Borrowed("ROLLBACK"))
         } else {
-            (format!("SAVEPOINT nested_{depth}"), format!("RELEASE nested_{depth}"), format!("ROLLBACK TO nested_{depth}; RELEASE nested_{depth}"))
+            (
+                Cow::Owned(format!("SAVEPOINT nested_{depth}")),
+                Cow::Owned(format!("RELEASE nested_{depth}")),
+                Cow::Owned(format!("ROLLBACK TO nested_{depth}; RELEASE nested_{depth}")),
+            )
         };
         self.conn.execute_batch(&begin)?;
         self.depth.set(depth + 1);
@@ -200,6 +210,12 @@ impl Db {
         }
     }
 
+    /// Every column name of `table`, read once so migrations do not query `pragma_table_info` per column.
+    pub fn table_columns(&self, table: &str) -> Result<HashSet<String>> {
+        let names = self.all("SELECT name FROM pragma_table_info(?1)", [table], |row| row.get::<_, String>(0))?;
+        Ok(names.into_iter().collect())
+    }
+
     /// Whether `table` has a column of that name.
     pub fn has_column(&self, table: &str, column: &str) -> Result<bool> {
         self.exists("SELECT 1 FROM pragma_table_info(?1) WHERE name = ?2", (table, column))
@@ -212,6 +228,17 @@ impl Db {
             return Ok(());
         }
         self.exec(&format!("ALTER TABLE {table} ADD COLUMN {column} {declaration}"))
+    }
+
+    /// Add several columns to one table, checking `pragma_table_info` only once.
+    pub fn add_columns(&self, table: &str, columns: &[(&str, &str)]) -> Result<()> {
+        let existing = self.table_columns(table)?;
+        for &(column, declaration) in columns {
+            if !existing.contains(column) {
+                self.exec(&format!("ALTER TABLE {table} ADD COLUMN {column} {declaration}"))?;
+            }
+        }
+        Ok(())
     }
 }
 
@@ -266,6 +293,11 @@ pub fn health_check() -> bool {
 
 /// Close this thread's database: the write-ahead log is folded back into the file.
 pub fn close() {
+    CURRENT.with_borrow(|current| {
+        if let Some(db) = current.as_ref() {
+            let _ = db.conn.execute_batch("PRAGMA optimize");
+        }
+    });
     CURRENT.set(None);
 }
 
@@ -307,6 +339,7 @@ fn create_tables(db: &Db) -> Result<()> {
         )",
     )?;
     // Columns added to a table that an older release made
+    let existing = db.table_columns("perfumes")?;
     for (column, declaration) in [
         ("bottle", "REAL"),
         ("longevity_rating_count", "INTEGER"),
@@ -321,15 +354,15 @@ fn create_tables(db: &Db) -> Result<()> {
         ("perfumer", "TEXT"),
         ("production_status", "TEXT"),
     ] {
-        if !db.has_column("perfumes", column)? {
-            db.add_column("perfumes", column, declaration)?;
+        if !existing.contains(column) {
+            db.exec(&format!("ALTER TABLE perfumes ADD COLUMN {column} {declaration}"))?;
             logger::info(format!("Added {column} column to perfumes table"));
         }
     }
     // Tables of releases long gone
     db.exec("DROP TABLE IF EXISTS request_logs; DROP TABLE IF EXISTS subusers")?;
     // The age of a row is its scraped_at
-    if db.has_column("perfumes", "cached_until")? {
+    if existing.contains("cached_until") {
         match db.exec("ALTER TABLE perfumes DROP COLUMN cached_until") {
             Ok(()) => logger::info("Dropped cached_until column from perfumes table"),
             Err(err) => logger::debug(format!("Migration for perfumes.cached_until removal failed: {err}")),
@@ -414,31 +447,73 @@ pub struct StoredPerfume {
     pub age_seconds: f64,
 }
 
+const PERFUME_COLUMNS: &str = "id, brand, name, year, url, image_url, concentration, gender, description, \
+    notes_top, notes_heart, notes_base, accords, rating, total_ratings, longevity, \
+    longevity_rating_count, sillage, sillage_rating_count, bottle, bottle_rating_count, \
+    price_value, price_value_rating_count, review_count, statement_count, photo_count, \
+    rank, rank_category, perfumer, production_status, similar_fragrances, scraped_at";
+
 /// The stored details of the perfume at `url`, however old, with their age in seconds.
 pub fn get_perfume_by_url_any_age(url: &str) -> Result<Option<StoredPerfume>> {
     let db = db();
-    let stored = db.get("SELECT *, (julianday('now') - julianday(scraped_at)) * 86400 AS age_seconds FROM perfumes WHERE url = ?", [url], |row| {
-        Ok((row_to_perfume(row)?, row.get::<_, Option<f64>>("age_seconds")?))
-    })?;
+    let stored = db.get(const_format_perfume_select(), [url], |row| Ok((row_to_perfume(row)?, row.get::<_, Option<f64>>(32)?)))?;
     match stored {
         None => Ok(None),
         Some((perfume, age)) => Ok(Some(StoredPerfume { perfume: perfume?, age_seconds: age.unwrap_or(f64::NAN) })),
     }
 }
 
-/// A list of names as stored; `[]` for a column that was never written.
-fn stored_names(row: &Row<'_>, column: &str) -> rusqlite::Result<Result<Vec<String>>> {
-    let stored: Option<String> = row.get(column)?;
-    Ok(match stored.as_deref().filter(|s| !s.is_empty()) {
-        None => Ok(Vec::new()),
+fn const_format_perfume_select() -> &'static str {
+    static SQL: std::sync::OnceLock<String> = std::sync::OnceLock::new();
+    SQL.get_or_init(|| format!("SELECT {PERFUME_COLUMNS}, (julianday('now') - julianday(scraped_at)) * 86400 FROM perfumes WHERE url = ?"))
+}
+
+/// The age in seconds of a stored perfume row, without loading or parsing its JSON fields.
+pub fn get_perfume_age_by_url(url: &str) -> Result<Option<f64>> {
+    let db = db();
+    let age = db.get("SELECT (julianday('now') - julianday(scraped_at)) * 86400 FROM perfumes WHERE url = ?", [url], |row| row.get::<_, Option<f64>>(0))?;
+    Ok(age.map(|age| age.unwrap_or(f64::NAN)))
+}
+
+/// Only the stored note pyramid of the perfume at `url`, without reading or parsing its other columns.
+pub fn get_perfume_notes_by_url(url: &str) -> Result<Option<NotePyramid>> {
+    let db = db();
+    let stored = db.get("SELECT notes_top, notes_heart, notes_base FROM perfumes WHERE url = ?", [url], |row| {
+        Ok((stored_names_at(row, 0, "notes_top")?, stored_names_at(row, 1, "notes_heart")?, stored_names_at(row, 2, "notes_base")?))
+    })?;
+    match stored {
+        None => Ok(None),
+        Some((top, heart, base)) => Ok(Some(NotePyramid { top: top?, heart: heart?, base: base? })),
+    }
+}
+
+/// Parse one stored list of names (`notes_top`, `notes_heart`, `notes_base`, `accords`).
+pub(crate) fn parse_stored_names(stored: Option<&str>, column: &str) -> Result<Vec<String>> {
+    match stored.filter(|s| !s.is_empty()) {
+        None | Some("[]") => Ok(Vec::new()),
         Some(json) => serde_json::from_str(json).map_err(|err| Error::of(ErrorKind::Database, format!("perfumes.{column} is not a list of names: {err}"))),
-    })
+    }
+}
+
+/// A list of names as stored; `[]` for a column that was never written.
+fn stored_names_at(row: &Row<'_>, index: usize, column: &str) -> rusqlite::Result<Result<Vec<String>>> {
+    let stored: Option<String> = row.get(index)?;
+    Ok(parse_stored_names(stored.as_deref(), column))
 }
 
 /// The perfumes a page called similar: records, or, from early releases, plain names.
 fn stored_similar(json: Option<&str>) -> Result<Vec<SimilarFragrance>> {
     let Some(json) = json.filter(|s| !s.is_empty()) else { return Ok(Vec::new()) };
     let unreadable = |err: serde_json::Error| Error::of(ErrorKind::Database, format!("perfumes.similar_fragrances cannot be read: {err}"));
+    // Fast path for modern records (`[ { ... } ]` or `[]`) without building serde_json::Value DOM
+    let trimmed = json.trim_start();
+    if let Some(rest) = trimmed.strip_prefix('[') {
+        match rest.trim_start().as_bytes().first().copied() {
+            Some(b']') => return Ok(Vec::new()),
+            Some(b'{') => return serde_json::from_str(json).map_err(unreadable),
+            _ => {}
+        }
+    }
     let raw: Vec<serde_json::Value> = serde_json::from_str(json).map_err(unreadable)?;
     if raw.first().is_some_and(serde_json::Value::is_string) {
         return Ok(raw
@@ -450,44 +525,44 @@ fn stored_similar(json: Option<&str>) -> Result<Vec<SimilarFragrance>> {
 }
 
 fn row_to_perfume(row: &Row<'_>) -> rusqlite::Result<Result<Perfume>> {
-    let top = stored_names(row, "notes_top")?;
-    let heart = stored_names(row, "notes_heart")?;
-    let base = stored_names(row, "notes_base")?;
-    let accords = stored_names(row, "accords")?;
-    let similar: Option<String> = row.get("similar_fragrances")?;
-    let scraped_at: String = row.get("scraped_at")?;
-    let text = |column: &str| -> rusqlite::Result<Option<String>> { Ok(row.get::<_, Option<String>>(column)?.filter(|s| !s.is_empty())) };
-    let count = |column: &str| -> rusqlite::Result<Option<i64>> { Ok(count(row.get(column)?)) };
-    let amount = |column: &str| -> rusqlite::Result<Option<f64>> { Ok(amount(row.get(column)?)) };
+    let top = stored_names_at(row, 9, "notes_top")?;
+    let heart = stored_names_at(row, 10, "notes_heart")?;
+    let base = stored_names_at(row, 11, "notes_base")?;
+    let accords = stored_names_at(row, 12, "accords")?;
+    let similar: Option<String> = row.get(30)?;
+    let scraped_at: String = row.get(31)?;
+    let text = |index: usize| -> rusqlite::Result<Option<String>> { Ok(row.get::<_, Option<String>>(index)?.filter(|s| !s.is_empty())) };
+    let count = |index: usize| -> rusqlite::Result<Option<i64>> { Ok(count(row.get(index)?)) };
+    let amount = |index: usize| -> rusqlite::Result<Option<f64>> { Ok(amount(row.get(index)?)) };
     let perfume = Perfume {
-        id: Some(row.get::<_, i64>("id")?.to_string()),
-        brand: row.get("brand")?,
-        name: row.get("name")?,
-        year: count("year")?,
-        url: row.get("url")?,
-        image_url: text("image_url")?,
-        concentration: text("concentration")?,
-        gender: row.get::<_, Option<String>>("gender")?.as_deref().and_then(Gender::named),
-        description: text("description")?,
+        id: Some(row.get::<_, i64>(0)?.to_string()),
+        brand: row.get(1)?,
+        name: row.get(2)?,
+        year: count(3)?,
+        url: row.get(4)?,
+        image_url: text(5)?,
+        concentration: text(6)?,
+        gender: row.get::<_, Option<String>>(7)?.as_deref().and_then(Gender::named),
+        description: text(8)?,
         notes: None,
         accords: None,
-        rating: amount("rating")?,
-        total_ratings: count("total_ratings")?,
-        longevity: amount("longevity")?,
-        longevity_rating_count: count("longevity_rating_count")?,
-        sillage: amount("sillage")?,
-        sillage_rating_count: count("sillage_rating_count")?,
-        bottle_rating: amount("bottle")?,
-        bottle_rating_count: count("bottle_rating_count")?,
-        price_value: amount("price_value")?,
-        price_value_rating_count: count("price_value_rating_count")?,
-        review_count: count("review_count")?,
-        statement_count: count("statement_count")?,
-        photo_count: count("photo_count")?,
-        rank: count("rank")?,
-        rank_category: text("rank_category")?,
-        perfumer: text("perfumer")?,
-        production_status: row.get::<_, Option<String>>("production_status")?.as_deref().and_then(ProductionStatus::named),
+        rating: amount(13)?,
+        total_ratings: count(14)?,
+        longevity: amount(15)?,
+        longevity_rating_count: count(16)?,
+        sillage: amount(17)?,
+        sillage_rating_count: count(18)?,
+        bottle_rating: amount(19)?,
+        bottle_rating_count: count(20)?,
+        price_value: amount(21)?,
+        price_value_rating_count: count(22)?,
+        review_count: count(23)?,
+        statement_count: count(24)?,
+        photo_count: count(25)?,
+        rank: count(26)?,
+        rank_category: text(27)?,
+        perfumer: text(28)?,
+        production_status: row.get::<_, Option<String>>(29)?.as_deref().and_then(ProductionStatus::named),
         similar_fragrances: None,
         // A time that cannot be read is no time: the details then count as old
         scraped_at: clock::parse(&scraped_at).unwrap_or(0),

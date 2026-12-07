@@ -45,11 +45,11 @@
 
 use std::cmp::Ordering;
 use std::collections::{HashMap, HashSet};
+use std::ops::Range;
 use std::sync::LazyLock;
 
 use futures::future::LocalBoxFuture;
 use indexmap::IndexMap;
-use indexmap::map::Entry;
 use regex::Regex;
 use rusqlite::params;
 use serde::ser::SerializeMap;
@@ -58,7 +58,7 @@ use url::{Position, Url};
 
 use crate::catalog::catalog::{raw_db, run_once};
 use crate::catalog::markets::{Market, market_currency};
-use crate::catalog::normalize::{OtherProduct, is_variant_word, other_product, strength, tokenize};
+use crate::catalog::normalize::{OtherProduct, Strength, is_variant_word, normalize_onto, other_product, strength, tokenize, tokens_of};
 use crate::catalog::upstream::{PageResponse, Upstream, UpstreamOptions, Urgency};
 use crate::errors::{Error, Result};
 use crate::html::{Document, selector};
@@ -96,7 +96,7 @@ fn same_number(a: f64, b: f64) -> bool {
 }
 
 /// A number as a key: one key for what [`same_number`] holds to be the same
-fn number_key(x: f64) -> u64 {
+pub(crate) fn number_key(x: f64) -> u64 {
     if x == 0.0 {
         0
     } else if x.is_nan() {
@@ -108,7 +108,7 @@ fn number_key(x: f64) -> u64 {
 
 /// The order of two numbers in a sort by `a - b`: a difference that is zero or no number
 /// decides nothing. A number that is none sorts last, so the order holds whatever comes.
-fn by_number(a: f64, b: f64) -> Ordering {
+pub(crate) fn by_number(a: f64, b: f64) -> Ordering {
     a.partial_cmp(&b).unwrap_or_else(|| a.is_nan().cmp(&b.is_nan()))
 }
 
@@ -537,9 +537,50 @@ fn without_country(name: &str) -> &str {
     }
 }
 
-/// The digits of a text
-fn digits_of(text: &str) -> String {
-    text.chars().filter(char::is_ascii_digit).collect()
+/// Parse integer and fractional price parts (filtering to ASCII digits) using a stack buffer.
+fn parse_price_parts(whole_text: &str, part_text: &str) -> f64 {
+    let mut buf = [0u8; 64];
+    let mut len = 0usize;
+    let mut overflow: Option<String> = None;
+    let mut push = |b: u8| {
+        if let Some(s) = overflow.as_mut() {
+            s.push(b as char);
+        } else if len < buf.len() {
+            buf[len] = b;
+            len += 1;
+        } else {
+            let mut s = String::with_capacity(whole_text.len() + part_text.len() + 2);
+            s.push_str(std::str::from_utf8(&buf[..len]).unwrap_or_default());
+            s.push(b as char);
+            overflow = Some(s);
+        }
+    };
+    let mut has_whole = false;
+    for b in whole_text.bytes() {
+        if b.is_ascii_digit() {
+            has_whole = true;
+            push(b);
+        }
+    }
+    if !has_whole {
+        return f64::NAN;
+    }
+    push(b'.');
+    let mut has_part = false;
+    for b in part_text.bytes() {
+        if b.is_ascii_digit() {
+            has_part = true;
+            push(b);
+        }
+    }
+    if !has_part {
+        push(b'0');
+    }
+    let s = match overflow.as_deref() {
+        Some(s) => s,
+        None => std::str::from_utf8(&buf[..len]).unwrap_or_default(),
+    };
+    js::parse_float(s)
 }
 
 /// The most offers read from one page. The longest lists seen have some hundreds; what is
@@ -563,10 +604,14 @@ pub fn offers_in(page: &Document, market: Market) -> Vec<Offer> {
             break;
         }
         let name = card.find_first(selector!("img.prog_img")).attr("alt").unwrap_or("");
-        let shop = js::take(&js::trim(without_country(name)).to_lowercase(), 60);
-        let whole = digits_of(&card.find_first(selector!(".price-int")).text());
-        let part = digits_of(&card.find_first(selector!(".price-sup")).text());
-        let price = if whole.is_empty() { f64::NAN } else { js::parse_float(&format!("{whole}.{}", if part.is_empty() { "0" } else { &part })) };
+        let trimmed_name = js::trim(without_country(name));
+        let shop = if trimmed_name.is_ascii() {
+            let slice = &trimmed_name[..trimmed_name.len().min(60)];
+            slice.to_ascii_lowercase()
+        } else {
+            js::take(&trimmed_name.to_lowercase(), 60)
+        };
+        let price = parse_price_parts(&card.find_first(selector!(".price-int")).text(), &card.find_first(selector!(".price-sup")).text());
         let ml = size_in_ml(&card.find_first(selector!(".price .label_a")).text());
         let sign = card.find_first(selector!(".price-cur")).text();
         let sign = js::trim(&sign);
@@ -581,32 +626,134 @@ pub fn offers_in(page: &Document, market: Market) -> Vec<Offer> {
     offers
 }
 
-/// What a shop's own page says the offer is: the words of its address, and of its title
-/// when the page itself was read (an offer found by a web search). `None` when there is
-/// neither.
-fn page_words(offer: &Offer) -> Option<Vec<String>> {
+/// Append the normalised tokens of `input` into `arena`, separated by single spaces.
+fn append_tokens(input: &str, norm: &mut String, arena: &mut String, start: usize) {
+    if input.is_empty() {
+        return;
+    }
+    norm.clear();
+    normalize_onto(input, norm);
+    for token in tokens_of(norm) {
+        if arena.len() > start {
+            arena.push(' ');
+        }
+        arena.push_str(token);
+    }
+}
+
+/// Append the normalised tokens of a URL path (with `-`, `_`, `/`, `+`, `.` replaced by spaces) into `arena`.
+fn append_link_path_tokens(link: &str, raw_buf: &mut String, norm: &mut String, arena: &mut String, start: usize) -> bool {
+    let Ok(page) = Url::parse(link) else { return false };
+    let path = page.path();
+    // An address that cannot be decoded is read as it is written
+    let decoded = js::decode_uri_component_cow(path);
+    let page_path = decoded.as_deref().unwrap_or(path);
+    raw_buf.clear();
+    raw_buf.reserve(page_path.len());
+    for c in page_path.chars() {
+        raw_buf.push(if matches!(c, '-' | '_' | '/' | '+' | '.') { ' ' } else { c });
+    }
+    append_tokens(raw_buf, norm, arena, start);
+    true
+}
+
+/// Tokenise a link's URL path once for repeated single-offer checks (`web_products::judge_products`).
+pub(crate) fn link_path_tokens(link: &str) -> Option<String> {
+    if link.is_empty() {
+        return None;
+    }
+    let mut raw_buf = String::new();
+    let mut norm = String::new();
+    let mut out = String::new();
+    append_link_path_tokens(link, &mut raw_buf, &mut norm, &mut out, 0).then_some(out)
+}
+
+/// Write what a shop's own page says the offer is into `arena` as space-separated tokens.
+fn page_words_into(offer: &Offer, raw_buf: &mut String, norm: &mut String, arena: &mut String) -> Option<Range<usize>> {
     let link = offer.link.as_deref().filter(|link| !link.is_empty());
     let title = offer.title.as_deref().filter(|title| !title.is_empty());
-    let mut address = Vec::new();
-    if let Some(link) = link {
-        match Url::parse(link) {
-            Ok(page) => {
-                let path = page.path();
-                // An address that cannot be decoded is read as it is written
-                let page = js::decode_uri_component(path).unwrap_or_else(|| path.to_owned());
-                address = tokenize(&page.replace(['-', '_', '/', '+', '.'], " "));
-            }
-            Err(_) => {
-                title?;
-            }
-        }
-    }
     if link.is_none() && title.is_none() {
         return None;
     }
-    let mut words = tokenize(title.unwrap_or(""));
-    words.append(&mut address);
-    Some(words)
+    let start = arena.len();
+    if let Some(title) = title {
+        append_tokens(title, norm, arena, start);
+    }
+    if let Some(link) = link
+        && !append_link_path_tokens(link, raw_buf, norm, arena, start)
+        && title.is_none()
+    {
+        arena.truncate(start);
+        return None;
+    }
+    Some(start..arena.len())
+}
+
+#[inline]
+fn has_word(words: &str, word: &str) -> bool {
+    !words.is_empty() && words.split(' ').any(|carried| carried == word)
+}
+
+/// Precomputed single-offer bottle check (`own_offers(..., alone = true)`), reused across all
+/// offers of a shop page or snippet list without constructing dummy `Offer`s.
+pub(crate) struct OwnCheck {
+    house: Vec<String>,
+    name: Vec<String>,
+    stated: Option<Strength>,
+    telling: Vec<usize>,
+    needed: Vec<usize>,
+}
+
+impl OwnCheck {
+    pub(crate) fn new(sold: &Sold) -> Self {
+        let version = sold.version.as_deref().unwrap_or("");
+        let house = tokenize(&sold.house);
+        let name = tokenize(&format!("{} {version}", sold.name));
+        let stated = strength(&tokenize(version).join(" "), true);
+        let telling =
+            name.iter().enumerate().filter(|(_, part)| js::len(part) >= 3 && !house.contains(part) && !is_variant_word(part)).map(|(i, _)| i).collect();
+        let needed = name.iter().enumerate().filter(|(_, part)| other_product(part) == Some(OtherProduct::Perhaps)).map(|(i, _)| i).collect();
+        Self { house, name, stated, telling, needed }
+    }
+
+    fn own(&self, word: &str) -> bool {
+        self.house.iter().chain(&self.name).any(|part| part == word || part.strip_suffix('s') == Some(word))
+    }
+
+    /// Whether a single offer with pre-tokenized URL path `link_tokens` (from [`link_path_tokens`])
+    /// and `title` passes `own_offers(..., alone = true)`.
+    pub(crate) fn accepts(&self, link_tokens: Option<&str>, title: &str) -> bool {
+        let title_opt = (!title.is_empty()).then_some(title);
+        if link_tokens.is_none() && title_opt.is_none() {
+            return true;
+        }
+        let mut norm = String::new();
+        let mut words = String::with_capacity(title.len() + link_tokens.map_or(0, str::len) + 1);
+        if let Some(title) = title_opt {
+            append_tokens(title, &mut norm, &mut words, 0);
+        }
+        if let Some(lt) = link_tokens
+            && !lt.is_empty()
+        {
+            if !words.is_empty() {
+                words.push(' ');
+            }
+            words.push_str(lt);
+        }
+        if let (Some(stated), Some(says)) = (self.stated, strength(&words, false))
+            && says != stated
+        {
+            return false;
+        }
+        let naming = self.telling.iter().any(|&idx| has_word(&words, &self.name[idx]));
+        if naming && self.needed.iter().any(|&idx| !has_word(&words, &self.name[idx])) {
+            return false;
+        }
+        if words.is_empty() {
+            return true;
+        }
+        !words.split(' ').any(|word| !self.own(word) && matches!(other_product(word), Some(OtherProduct::Other | OtherProduct::Perhaps)))
+    }
 }
 
 /// A perfume as shops sell it: its house, its name, and its version when the catalog states one ("Eau de Toilette", "Parfum")
@@ -661,24 +808,27 @@ pub fn own_offers(offers: &[Offer], sold: &Sold, alone: bool) -> Vec<Offer> {
     let name = tokenize(&format!("{} {version}", sold.name));
     let own = |word: &str| house.iter().chain(&name).any(|part| part == word || part.strip_suffix('s') == Some(word));
     let stated = strength(&tokenize(version).join(" "), true);
-    let pages: Vec<Option<Vec<String>>> = offers.iter().map(page_words).collect();
+    let mut raw_buf = String::new();
+    let mut norm_buf = String::new();
+    let mut arena = String::with_capacity(offers.len() * 48);
+    let page_ranges: Vec<Option<Range<usize>>> = offers.iter().map(|offer| page_words_into(offer, &mut raw_buf, &mut norm_buf, &mut arena)).collect();
+    let page_str = |range: &Option<Range<usize>>| range.as_ref().map(|r| &arena[r.clone()]);
     // What each page that can be read says of its strength
-    let says: Vec<_> = pages.iter().map(|words| words.as_ref().and_then(|words| strength(&words.join(" "), false))).collect();
-    let read = || pages.iter().flatten();
-    let has = |words: &[String], word: &str| words.iter().any(|carried| carried == word);
+    let says: Vec<_> = page_ranges.iter().map(|r| page_str(r).and_then(|words| strength(words, false))).collect();
     // Every page that says how strong it is says the other strength: what says nothing by an address is not believed
     let other_throughout = stated.is_some() && says.iter().flatten().count() >= 2 && says.iter().flatten().all(|says| Some(*says) != stated);
     // Pages that name the perfume (by a word of its name that is neither the house's nor a
     // word for a version), and the edition words of that name that most of them carry
     let telling: Vec<&String> = name.iter().filter(|part| js::len(part) >= 3 && !house.contains(part) && !is_variant_word(part)).collect();
-    let naming: Vec<bool> = pages.iter().map(|words| words.as_ref().is_some_and(|words| telling.iter().any(|part| has(words, part)))).collect();
+    let naming: Vec<bool> = page_ranges.iter().map(|r| page_str(r).is_some_and(|words| telling.iter().any(|part| has_word(words, part)))).collect();
     let named = naming.iter().filter(|names| **names).count();
     let needed: Vec<&String> = name
         .iter()
         .filter(|part| {
             other_product(part) == Some(OtherProduct::Perhaps)
                 && (alone
-                    || pages.iter().zip(&naming).filter(|(words, names)| **names && words.as_ref().is_some_and(|words| has(words, part))).count() * 2 > named)
+                    || page_ranges.iter().zip(&naming).filter(|(r, names)| **names && page_str(r).is_some_and(|words| has_word(words, part))).count() * 2
+                        > named)
         })
         .collect();
     // Whether a page that can be read does without a word: asked once for each word
@@ -686,28 +836,31 @@ pub fn own_offers(offers: &[Offer], sold: &Sold, alone: bool) -> Vec<Offer> {
     let mut some_page_without = |word: &str| match without.get(word) {
         Some(known) => *known,
         None => {
-            let found = read().any(|page| !has(page, word));
-            // (The key is the word of the first page that carries it: `pages` outlives this)
-            if let Some(kept) = read().flatten().find(|carried| carried.as_str() == word) {
-                without.insert(kept.as_str(), found);
+            let found = page_ranges.iter().filter_map(&page_str).any(|page| !has_word(page, word));
+            // (The key is borrowed from `arena`, which outlives this map)
+            if let Some(kept) = page_ranges.iter().filter_map(&page_str).flat_map(|p| p.split(' ')).find(|carried| *carried == word) {
+                without.insert(kept, found);
             }
             found
         }
     };
-    let mut keep: Vec<bool> = pages
+    let mut keep: Vec<bool> = page_ranges
         .iter()
         .enumerate()
-        .map(|(i, words)| {
-            let Some(words) = words else { return !other_throughout };
+        .map(|(i, range)| {
+            let Some(words) = page_str(range) else { return !other_throughout };
             if let (Some(stated), Some(says)) = (stated, says[i])
                 && says != stated
             {
                 return false;
             }
-            if naming[i] && needed.iter().any(|part| !has(words, part)) {
+            if naming[i] && needed.iter().any(|part| !has_word(words, part)) {
                 return false;
             }
-            !words.iter().any(|word| {
+            if words.is_empty() {
+                return true;
+            }
+            !words.split(' ').any(|word| {
                 if own(word) {
                     return false;
                 }
@@ -723,18 +876,19 @@ pub fn own_offers(offers: &[Offer], sold: &Sold, alone: bool) -> Vec<Offer> {
     // number of the perfume's name, the others are another product (jomashop's "Hersh
     // Lahab" at 56.99 beside "Hersh 2" at 80.74). When the pages cannot tell, all stay and
     // the shop's prices for that size do not count (per_shop).
-    let whole: Vec<String> = tokenize(&sold.name).into_iter().filter(|part| !house.contains(part)).collect();
-    let mut groups: IndexMap<(&str, u64), Vec<usize>> = IndexMap::new();
+    let mut groups: HashMap<(&str, u64), Vec<usize>> = HashMap::with_capacity(offers.len());
     for (i, offer) in offers.iter().enumerate() {
         if keep[i] {
             groups.entry((offer.shop.as_str(), number_key(offer.ml))).or_default().push(i);
         }
     }
+    let mut whole: Option<Vec<String>> = None;
     for members in groups.values() {
-        if members.iter().all(|&i| same_number(offers[i].price, offers[members[0]].price)) {
+        if members.len() < 2 || members.iter().all(|&i| same_number(offers[i].price, offers[members[0]].price)) {
             continue;
         }
-        let names = |i: usize| whole.iter().all(|part| pages[i].as_ref().is_some_and(|words| has(words, part)));
+        let whole = whole.get_or_insert_with(|| tokenize(&sold.name).into_iter().filter(|part| !house.contains(part)).collect());
+        let names = |i: usize| whole.iter().all(|part| page_str(&page_ranges[i]).is_some_and(|words| has_word(words, part)));
         if members.iter().any(|&i| names(i)) {
             for &i in members {
                 keep[i] = names(i);
@@ -838,23 +992,58 @@ fn asks<T: Asking>(offers: &[T]) -> impl Iterator<Item = Ask<'_>> {
 }
 
 /// One unambiguous price per shop and size, smallest size first, cheapest first.
-fn per_shop<'a>(offers: impl Iterator<Item = Ask<'a>>) -> Vec<Ask<'a>> {
-    let mut unique: IndexMap<(u64, &str), Option<Ask<'a>>> = IndexMap::new();
-    for offer in offers {
-        match unique.entry((number_key(offer.ml), offer.shop)) {
-            Entry::Vacant(first) => {
-                first.insert(Some(offer));
-            }
-            Entry::Occupied(mut known) => {
-                if known.get().is_none_or(|first| first.price != offer.price) {
-                    known.insert(None);
+/// When `sort_shop` is false, skips `locale_compare` tiebreaking (callers that only read
+/// `ml` and `price` never observe the shop order).
+fn per_shop<'a>(offers: impl Iterator<Item = Ask<'a>>, sort_shop: bool) -> Vec<Ask<'a>> {
+    per_shop_inner(offers, sort_shop, None)
+}
+
+/// Sort-and-dedup implementation of [`per_shop`] that avoids `HashMap` / `HashSet` hashing
+/// and optionally records distinct shop counts per size (for [`usual_size`]) in the same pass.
+fn per_shop_inner<'a>(offers: impl Iterator<Item = Ask<'a>>, sort_shop: bool, mut counts: Option<&mut Vec<(f64, u32)>>) -> Vec<Ask<'a>> {
+    let mut raw: Vec<Ask<'a>> = offers.collect();
+    if raw.is_empty() {
+        return raw;
+    }
+    raw.sort_unstable_by(|a, b| by_number(a.ml, b.ml).then_with(|| a.shop.cmp(b.shop)));
+    let mut write = 0usize;
+    let mut i = 0usize;
+    while i < raw.len() {
+        let ml = raw[i].ml;
+        let group_start = write;
+        let mut distinct_shops = 0u32;
+        while i < raw.len() && same_number(raw[i].ml, ml) {
+            let shop = raw[i].shop;
+            let price = raw[i].price;
+            let first = raw[i];
+            let mut conflict = false;
+            i += 1;
+            while i < raw.len() && same_number(raw[i].ml, ml) && raw[i].shop == shop {
+                if raw[i].price != price {
+                    conflict = true;
                 }
+                i += 1;
+            }
+            distinct_shops += 1;
+            if !conflict {
+                raw[write] = first;
+                write += 1;
+            }
+        }
+        if let Some(counts) = counts.as_deref_mut() {
+            counts.push((ml, distinct_shops));
+        }
+        let bucket = &mut raw[group_start..write];
+        if bucket.len() > 1 {
+            if sort_shop {
+                bucket.sort_unstable_by(|a, b| by_number(a.price, b.price).then_with(|| js::locale_compare(a.shop, b.shop)));
+            } else {
+                bucket.sort_unstable_by(|a, b| by_number(a.price, b.price));
             }
         }
     }
-    let mut clear: Vec<Ask<'a>> = unique.into_values().flatten().collect();
-    clear.sort_by(|a, b| by_number(a.ml, b.ml).then_with(|| by_number(a.price, b.price)).then_with(|| js::locale_compare(a.shop, b.shop)));
-    clear
+    raw.truncate(write);
+    raw
 }
 
 /// Whether a size's price fits the other sizes. A size priced below what any shop asks for
@@ -873,7 +1062,7 @@ const MAX_CURVE_RATIO: f64 = 5.0;
 
 /// What each size costs, excluding inverted prices and sizes far above the other sizes' price curve.
 pub fn by_size<T: Asking>(offers: &[T]) -> Vec<SizePrice> {
-    sizes_of(&per_shop(asks(offers)))
+    sizes_of(&per_shop(asks(offers), false))
 }
 
 /// [`by_size`] of what [`per_shop`] has put in order: it is not sorted again.
@@ -919,24 +1108,49 @@ const COMMON: f64 = 0.75;
 pub fn usual_size(sizes: &[SizePrice], listing: Option<&[(f64, u32)]>) -> Option<f64> {
     // A shop whose prices for a size conflict still sells that size (shops_listing)
     let shops = |size: &SizePrice| listing.and_then(|listing| listing.iter().find(|(ml, _)| same_number(*ml, size.ml))).map_or(size.shops, |(_, shops)| *shops);
-    let bottles = || sizes.iter().filter(|size| size.ml >= BOTTLE_ML);
-    let most = bottles().map(shops).max().unwrap_or(0);
-    let far = |size: &SizePrice| js::ln(size.ml / 100.0).abs();
-    // The first in order of: nearest 100 ml, listed by more shops, smaller
-    bottles()
-        .filter(|size| f64::from(shops(size)) >= COMMON * f64::from(most))
-        .min_by(|a, b| by_number(far(a), far(b)).then_with(|| shops(b).cmp(&shops(a))).then_with(|| by_number(a.ml, b.ml)))
-        .map(|size| size.ml)
+    let mut most = 0u32;
+    for size in sizes {
+        if size.ml >= BOTTLE_ML {
+            most = most.max(shops(size));
+        }
+    }
+    let cutoff = COMMON * f64::from(most);
+    let mut best: Option<(f64, u32, f64)> = None;
+    for size in sizes {
+        if size.ml < BOTTLE_ML {
+            continue;
+        }
+        let s = shops(size);
+        if f64::from(s) < cutoff {
+            continue;
+        }
+        let far = js::ln(size.ml / 100.0).abs();
+        let better = match best {
+            None => true,
+            Some((bf, bs, bml)) => by_number(far, bf).then_with(|| bs.cmp(&s)).then_with(|| by_number(size.ml, bml)) == Ordering::Less,
+        };
+        if better {
+            best = Some((far, s, size.ml));
+        }
+    }
+    best.map(|(_, _, ml)| ml)
 }
 
 /// How many shops list each size, whether or not their price for it is clear
 fn shops_listing(offers: &[Offer]) -> Vec<(f64, u32)> {
-    // Sizes in the order they first come, each with the shops that list it
-    let mut shops: IndexMap<u64, (f64, HashSet<&str>)> = IndexMap::new();
+    // Sizes in the order they first come, each with the distinct shops that list it
+    let mut seen: HashSet<(u64, &str)> = HashSet::with_capacity(offers.len());
+    let mut counts: Vec<(u64, f64, u32)> = Vec::new();
     for offer in offers {
-        shops.entry(number_key(offer.ml)).or_insert_with(|| (offer.ml, HashSet::new())).1.insert(&offer.shop);
+        let key = number_key(offer.ml);
+        if seen.insert((key, offer.shop.as_str())) {
+            match counts.iter_mut().find(|(k, _, _)| *k == key) {
+                Some((_, _, count)) => *count += 1,
+                None => counts.push((key, offer.ml, 1)),
+            }
+        }
     }
-    shops.into_values().map(|(ml, listing)| (ml, listing.len() as u32)).collect()
+    counts.into_iter().map(|(_, ml, count)| (ml, count)).collect()
 }
 
 /// What `ml` of the perfume costs: the shops' price when they list that size, otherwise
@@ -959,7 +1173,8 @@ fn estimate_from<'a>(sizes: impl Iterator<Item = &'a SizePrice> + Clone, ml: f64
         }
         any = true;
         let power = if js::min(size.ml, ml) < BOTTLE_ML { WITH_SMALL } else { BETWEEN_BOTTLES };
-        let w = f64::from(size.shops) / js::pow(1.0 + js::ln(ml / size.ml).abs(), 2.0);
+        let dist = 1.0 + js::ln(ml / size.ml).abs();
+        let w = f64::from(size.shops) / (dist * dist);
         sum += w * js::ln(size.price * js::pow(ml / size.ml, power));
         weight += w;
     }
@@ -1180,21 +1395,11 @@ pub struct Held {
     pub retry_in: i64,
 }
 
-/// What is stored of a perfume's offers in a market, found one way; `None` when the
-/// market's page was never read or tried.
-pub fn held(id: i64, market: Market, via: Via) -> Result<Option<Held>> {
+fn parse_held(stored: Option<String>, seen_at: Option<i64>, fetched_at: Option<i64>, tried_at: i64, failures: i64, now: i64, via: Via) -> Result<Held> {
     let kept = via.kept();
-    let row = raw_db().get(
-        on_table!(via, "SELECT offers, seen_at, fetched_at, tried_at, failures FROM ", " WHERE id = ? AND market = ?"),
-        params![id, market.as_str()],
-        |row| {
-            Ok((row.get::<_, Option<String>>(0)?, row.get::<_, Option<i64>>(1)?, row.get::<_, Option<i64>>(2)?, row.get::<_, i64>(3)?, row.get::<_, i64>(4)?))
-        },
-    )?;
-    let Some((stored, seen_at, fetched_at, tried_at, failures)) = row else { return Ok(None) };
-    let now = now();
     let retry_in = (via.retry(failures) - (now - tried_at)).max(0);
     let mut offers: Option<Vec<Offer>> = match stored.as_deref() {
+        Some("[]") => Some(Vec::new()),
         Some(stored) if !stored.is_empty() => serde_json::from_str(stored)?,
         _ => None,
     };
@@ -1204,7 +1409,49 @@ pub fn held(id: i64, market: Market, via: Via) -> Result<Option<Held>> {
         offers = offers.map(|offers| offers.into_iter().filter(|offer| offer.verified != Some(false)).collect::<Vec<_>>()).filter(|offers| !offers.is_empty());
     }
     let fresh = !expired && now - fetched_at.unwrap_or(0) < kept.fresh;
-    Ok(Some(Held { offers, at: fetched_at, seen_at, fresh, due: !fresh && retry_in == 0, failures, retry_in }))
+    Ok(Held { offers, at: fetched_at, seen_at, fresh, due: !fresh && retry_in == 0, failures, retry_in })
+}
+
+/// What is stored of a perfume's offers in a market, found one way; `None` when the
+/// market's page was never read or tried.
+pub fn held(id: i64, market: Market, via: Via) -> Result<Option<Held>> {
+    let row = raw_db().get(
+        on_table!(via, "SELECT offers, seen_at, fetched_at, tried_at, failures FROM ", " WHERE id = ? AND market = ?"),
+        params![id, market.as_str()],
+        |row| {
+            Ok((row.get::<_, Option<String>>(0)?, row.get::<_, Option<i64>>(1)?, row.get::<_, Option<i64>>(2)?, row.get::<_, i64>(3)?, row.get::<_, i64>(4)?))
+        },
+    )?;
+    let Some((stored, seen_at, fetched_at, tried_at, failures)) = row else { return Ok(None) };
+    Ok(Some(parse_held(stored, seen_at, fetched_at, tried_at, failures, now(), via)?))
+}
+
+/// Batch [`held`] for many perfume IDs in one market in a single SQLite query.
+pub(crate) fn held_batch(ids: &[i64], market: Market, via: Via) -> Result<HashMap<i64, Held>> {
+    if ids.is_empty() {
+        return Ok(HashMap::new());
+    }
+    let now = now();
+    let ids_json = js::json(ids);
+    let rows = raw_db().all(
+        on_table!(via, "SELECT id, offers, seen_at, fetched_at, tried_at, failures FROM ", " WHERE id IN (SELECT value FROM json_each(?)) AND market = ?"),
+        params![ids_json, market.as_str()],
+        |row| {
+            Ok((
+                row.get::<_, i64>(0)?,
+                row.get::<_, Option<String>>(1)?,
+                row.get::<_, Option<i64>>(2)?,
+                row.get::<_, Option<i64>>(3)?,
+                row.get::<_, i64>(4)?,
+                row.get::<_, i64>(5)?,
+            ))
+        },
+    )?;
+    let mut out = HashMap::with_capacity(rows.len());
+    for (id, stored, seen_at, fetched_at, tried_at, failures) in rows {
+        out.insert(id, parse_held(stored, seen_at, fetched_at, tried_at, failures, now, via)?);
+    }
+    Ok(out)
 }
 
 /// Whether the shops listed the perfume at the last reading: false when the stored offers are the last ones seen before
@@ -1269,9 +1516,9 @@ pub fn store(id: i64, offers: &[Offer], market: Market, via: Via) -> Result<()> 
         if !kept.history {
             return Ok(());
         }
-        let day = clock::day(at * 1000);
+        let day = clock::day(at.saturating_mul(1000));
         let currency = market_currency(market);
-        for size in sizes_of(&per_shop(asks(offers).zip(offers).filter(|(_, offer)| offer.currency == currency).map(|(ask, _)| ask))) {
+        for size in sizes_of(&per_shop(asks(offers).zip(offers).filter(|(_, offer)| offer.currency == currency).map(|(ask, _)| ask), false)) {
             db.run(
                 "INSERT INTO price_history (id, market, day, ml, price, low, high, shops, currency) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
                  ON CONFLICT(id, market, day, ml) DO UPDATE SET price = excluded.price, low = excluded.low, high = excluded.high, shops = excluded.shops",
@@ -1416,12 +1663,37 @@ fn offers_of(stored: Option<&Held>) -> &[Offer] {
 
 /// The currency most of the offers are in.
 pub fn main_currency(offers: &[Offer]) -> Option<&str> {
-    let mut count: IndexMap<&str, u32> = IndexMap::new();
-    for offer in offers {
-        *count.entry(offer.currency.as_str()).or_default() += 1;
+    if offers.is_empty() {
+        return None;
     }
+    let mut small: [(&str, u32); 4] = [("", 0); 4];
+    let mut len = 0usize;
+    let mut overflow: Option<Vec<(&str, u32)>> = None;
+    for offer in offers {
+        let cur = offer.currency.as_str();
+        if let Some(vec) = overflow.as_mut() {
+            match vec.iter_mut().find(|(c, _)| *c == cur) {
+                Some((_, n)) => *n += 1,
+                None => vec.push((cur, 1)),
+            }
+        } else if let Some((_, n)) = small[..len].iter_mut().find(|(c, _)| *c == cur) {
+            *n += 1;
+        } else if len < small.len() {
+            small[len] = (cur, 1);
+            len += 1;
+        } else {
+            let mut vec = Vec::with_capacity(8);
+            vec.extend_from_slice(&small);
+            vec.push((cur, 1));
+            overflow = Some(vec);
+        }
+    }
+    let slice: &[(&str, u32)] = match overflow.as_deref() {
+        Some(v) => v,
+        None => &small[..len],
+    };
     // The first in order of: in most offers, first in the alphabet
-    count.into_iter().min_by(|a, b| b.1.cmp(&a.1).then_with(|| js::locale_compare(a.0, b.0))).map(|(currency, _)| currency)
+    slice.iter().copied().min_by(|a, b| b.1.cmp(&a.1).then_with(|| js::locale_compare(a.0, b.0))).map(|(currency, _)| currency)
 }
 
 /// Whether amounts for this answer have to be converted: then exchange rates are needed.
@@ -1435,8 +1707,14 @@ pub fn needs_rates(stored: Option<&Held>, currency: Option<&str>) -> bool {
 /// bottle). When they do not, the other market is asked.
 pub fn gives_price(stored: Option<&Held>, ml: Option<f64>) -> bool {
     let offers = offers_of(stored);
+    if offers.is_empty() {
+        return false;
+    }
     let sizes = by_size(offers);
-    ml.or_else(|| usual_size(&sizes, Some(&shops_listing(offers)))).is_some_and(|size| estimate(&sizes, size).is_some())
+    match ml {
+        Some(size) if size < BOTTLE_ML || size.is_nan() => !sizes.is_empty(),
+        _ => sizes.iter().any(|size| size.ml >= BOTTLE_ML),
+    }
 }
 
 /// What an answer is asked for: the size and the currency, each or neither.
@@ -1472,13 +1750,22 @@ pub fn answer(id: i64, stored: Option<&Held>, options: AnswerOptions<'_>, table:
         };
     };
     let mut converted = false;
-    let priced = per_shop(offers.iter().filter_map(|offer| {
-        let price = convert(offer.price, &offer.currency, currency, table)?;
-        converted |= offer.currency != currency;
-        Some(Ask { shop: &offer.shop, ml: offer.ml, price })
-    }));
+    let mut dropped = false;
+    let mut listing_counts = Vec::new();
+    let priced = per_shop_inner(
+        offers.iter().filter_map(|offer| {
+            let Some(price) = convert(offer.price, &offer.currency, currency, table) else {
+                dropped = true;
+                return None;
+            };
+            converted |= offer.currency != currency;
+            Some(Ask { shop: &offer.shop, ml: offer.ml, price })
+        }),
+        true,
+        options.ml.is_none().then_some(&mut listing_counts),
+    );
     let sizes = sizes_of(&priced);
-    let ml = options.ml.or_else(|| usual_size(&sizes, Some(&shops_listing(offers))));
+    let ml = options.ml.or_else(|| if dropped { usual_size(&sizes, Some(&shops_listing(offers))) } else { usual_size(&sizes, Some(&listing_counts)) });
     let found = ml.filter(|ml| *ml != 0.0 && !ml.is_nan()).and_then(|ml| estimate(&sizes, ml));
     // The sizes the estimate is made from
     let from = |size: &SizePrice| {
@@ -1500,7 +1787,7 @@ pub fn answer(id: i64, stored: Option<&Held>, options: AnswerOptions<'_>, table:
         market,
         via: market.map(|_| via),
         verified: unverified.then_some(false),
-        as_of: seen.map(|seen| clock::iso(seen * 1000)),
+        as_of: seen.map(|seen| clock::iso(seen.saturating_mul(1000))),
         listed: Some(stored.is_none_or(listed_now)),
         converted: rate_day.as_ref().map(|_| true),
         rate_day,

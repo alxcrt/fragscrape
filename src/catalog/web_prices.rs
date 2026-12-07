@@ -143,8 +143,8 @@ pub fn search(ask: SearchAsk) -> LocalBoxFuture<'static, Result<SearchReading>> 
         };
         selected.sort_by(|a, b| {
             js::locale_compare(&a.shop, &b.shop)
-                .then_with(|| a.ml.partial_cmp(&b.ml).unwrap_or(std::cmp::Ordering::Equal))
-                .then_with(|| a.price.partial_cmp(&b.price).unwrap_or(std::cmp::Ordering::Equal))
+                .then_with(|| crate::catalog::prices::by_number(a.ml, b.ml))
+                .then_with(|| crate::catalog::prices::by_number(a.price, b.price))
                 .then_with(|| js::locale_compare(&a.currency, &b.currency))
                 .then_with(|| js::locale_compare(a.link.as_deref().unwrap_or(""), b.link.as_deref().unwrap_or("")))
         });

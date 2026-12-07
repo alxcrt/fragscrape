@@ -179,7 +179,7 @@ impl Drop for Reading {
 /// Read what a worker says until it says no more, and settle what it leaves behind.
 async fn receive(reading: Reading, mut child: Child, stdout: ChildStdout) {
     let number = reading.0;
-    let mut stdout = BufReader::new(stdout);
+    let mut stdout = BufReader::with_capacity(64 << 10, stdout);
     let goodbye = answers(&mut stdout).await;
     // No request goes to this worker any more
     retire(number);
@@ -187,8 +187,14 @@ async fn receive(reading: Reading, mut child: Child, stdout: ChildStdout) {
         logger::info("Image worker stopped (idle); it starts again with the next job");
         // A request that was on its way when the worker ended is asked of the next one
         ask_again(number);
-        drop(tokio::io::copy(&mut stdout, &mut tokio::io::sink()).await);
-        drop(child.wait().await);
+        let teardown = async {
+            drop(tokio::io::copy(&mut stdout, &mut tokio::io::sink()).await);
+            drop(child.wait().await);
+        };
+        if rt::timeout(5_000, teardown).await.is_none() {
+            drop(child.start_kill());
+            drop(child.wait().await);
+        }
         return;
     }
     // It is gone, or what it says makes no sense any more
@@ -217,14 +223,36 @@ async fn answers(stdout: &mut (impl AsyncRead + Unpin)) -> bool {
     }
     loop {
         let Ok(length) = stdout.read_u32_le().await else { return false };
-        if length as usize > MAX_FRAME {
+        let length = length as usize;
+        if length == 0 || length > MAX_FRAME {
             return false;
         }
-        let mut frame = vec![0; length as usize];
-        if stdout.read_exact(&mut frame).await.is_err() {
-            return false;
-        }
-        match image_worker::reply_of(frame) {
+        let Ok(kind) = stdout.read_u8().await else { return false };
+        let reply = match kind {
+            1 | 2 if length >= 9 => {
+                let Ok(rid) = stdout.read_u64_le().await else { return false };
+                let mut payload = vec![0u8; length - 9];
+                if stdout.read_exact(&mut payload).await.is_err() {
+                    return false;
+                }
+                if kind == 1 {
+                    Some(Reply::Mask { rid, mask: payload })
+                } else {
+                    Some(Reply::NoMask { rid, error: String::from_utf8_lossy(&payload).into_owned() })
+                }
+            }
+            3 if length >= 2 => {
+                let mut rest = vec![0u8; length];
+                rest[0] = kind;
+                if stdout.read_exact(&mut rest[1..]).await.is_err() {
+                    return false;
+                }
+                image_worker::reply_of(rest)
+            }
+            4 if length == 1 => Some(Reply::Bye),
+            _ => None,
+        };
+        match reply {
             Some(Reply::Mask { rid, mask }) => answer(rid, Some(mask)),
             Some(Reply::NoMask { rid, error }) => {
                 if !error.is_empty() {
@@ -349,7 +377,13 @@ pub async fn seal_in_worker(mask: Bytes, width: usize, height: usize, rgba: Byte
     if let Some(stand_in) = STAND_IN.with_borrow(Clone::clone) {
         return stand_in(Ask::Seal { mask, width, height, rgba }).await;
     }
-    let sealed = rt::blocking(move || catch_unwind(AssertUnwindSafe(|| glass_seal::seal_glass(&mask, width, height, &rgba).into_owned()))).await;
+    let sealed = rt::blocking(move || {
+        catch_unwind(AssertUnwindSafe(|| match glass_seal::seal_glass(&mask, width, height, &rgba) {
+            std::borrow::Cow::Owned(repaired) => repaired,
+            std::borrow::Cow::Borrowed(_) => Vec::from(mask),
+        }))
+    })
+    .await;
     match sealed {
         Ok(mask) => Some(mask),
         Err(panic) => {

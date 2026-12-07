@@ -94,9 +94,18 @@ pub fn registrable(host: &str) -> Option<Registrable<'_>> {
 
 /// Whether the list has a rule for every name one label longer than `name` ("*.kawasaki.jp").
 fn under_a_wildcard(name: &str) -> bool {
-    // A label no rule of the list names
-    let longer = format!("zz--zz.{name}");
-    psl::suffix(longer.as_bytes()).is_some_and(|suffix| suffix.as_bytes().len() == longer.len())
+    // A label no rule of the list names (valid_name guarantees name.len() <= 255)
+    const PREFIX: &[u8] = b"zz--zz.";
+    let total = PREFIX.len() + name.len();
+    if total <= 264 {
+        let mut buf = [0u8; 264];
+        buf[..PREFIX.len()].copy_from_slice(PREFIX);
+        buf[PREFIX.len()..total].copy_from_slice(name.as_bytes());
+        psl::suffix(&buf[..total]).is_some_and(|suffix| suffix.as_bytes().len() == total)
+    } else {
+        let longer = format!("zz--zz.{name}");
+        psl::suffix(longer.as_bytes()).is_some_and(|suffix| suffix.as_bytes().len() == longer.len())
+    }
 }
 
 /// Whether `name` is a host name as tldts takes one: at most 255 characters, labels of at

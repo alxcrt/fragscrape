@@ -11,20 +11,24 @@
 use std::cell::RefCell;
 use std::collections::HashMap;
 use std::future::Future;
+use std::sync::LazyLock;
 
 use futures::future::join_all;
 use serde::Serialize;
 
 use super::details::{self, DetailSource, StoredNotes};
-use super::items::{self, Item};
+use super::image_state::ImageStatus;
+use super::items::{self, Item, PrefetchedMeta};
 use super::pages;
-use crate::catalog::catalog::{self, CatalogRow};
+use crate::catalog::catalog::{self, CatalogRow, ImageBounds};
+use crate::catalog::cutout::IMAGE_SIZES;
 use crate::catalog::merge::Notes;
-use crate::catalog::second;
+use crate::catalog::second::{self, SecondDetail};
 use crate::catalog::source;
 use crate::catalog::upstream::Urgency;
 use crate::errors::{ErrorKind, Result};
-use crate::{clock, logger, rt};
+use crate::types::NotePyramid;
+use crate::{clock, config, database, js, logger, rt};
 
 /// A record of a batch answer: with `include=notes`, the perfume's notes, or
 /// `notesPending` while its details are still to be read.
@@ -102,36 +106,289 @@ pub async fn details_idle() {
 ///
 /// Synchronous, as in the TypeScript: the readings ahead it starts are promises of their
 /// own.
+struct BatchRow {
+    row: CatalogRow,
+    has_final: bool,
+    bounds: Option<ImageBounds>,
+    rendered_at: Option<String>,
+    aspect: Option<f64>,
+    has_second_photo: bool,
+    second_link_nowhere: bool,
+    second_data: Option<String>,
+    notes_estimated: bool,
+    first_missing: bool,
+    has_perfume_page: bool,
+    notes_top: Option<String>,
+    notes_heart: Option<String>,
+    notes_base: Option<String>,
+}
+
+fn load_batch_rows(ids: &[i64], with_notes: bool, use_perfume_join: bool) -> Result<HashMap<i64, BatchRow>> {
+    if ids.is_empty() {
+        return Ok(HashMap::new());
+    }
+    let json = js::json(ids);
+    let mut rows = HashMap::with_capacity(ids.len());
+    if with_notes && use_perfume_join {
+        static SQL: LazyLock<String> = LazyLock::new(|| {
+            format!(
+                "SELECT {cols},
+                        EXISTS(SELECT 1 FROM image_cache_v4 ic WHERE ic.id = c.id AND ic.width = {small}),
+                        m.bounds, m.rendered_at, m.aspect,
+                        sl.sid, sl.path, sl.checked_at,
+                        (sl.photo_none_at IS NOT NULL AND sl.photo_none_at >= datetime('now', '-{photo_none} days')),
+                        sd.data,
+                        c.notes_estimated,
+                        (fm.id IS NOT NULL),
+                        (p.id IS NOT NULL), p.notes_top, p.notes_heart, p.notes_base
+                 FROM catalog c
+                 LEFT JOIN image_meta m ON m.id = c.id
+                 LEFT JOIN second_link sl ON sl.id = c.id
+                 LEFT JOIN (SELECT id, data FROM second_detail) sd ON sd.id = c.id
+                 LEFT JOIN first_missing fm ON fm.id = c.id
+                 LEFT JOIN perfumes p ON c.path IS NOT NULL AND c.path != '' AND p.url = (?2 || c.path)
+                 WHERE c.id IN (SELECT value FROM json_each(?1))",
+                cols = catalog::ROW_OF_C,
+                small = IMAGE_SIZES.small,
+                photo_none = second::PHOTO_NONE_DAYS,
+            )
+        });
+        let prefix = format!("{}/Perfumes/", config::get().scraper_base_url);
+        let fetched = catalog::raw_db().all(&SQL, (&json, &prefix), |row| {
+            let catalog_row = catalog::catalog_row(row)?;
+            let has_final = row.get::<_, i64>(11)? != 0;
+            let bounds: Option<String> = row.get(12)?;
+            let rendered_at: Option<String> = row.get(13)?;
+            let aspect = catalog::real(row, 14)?;
+            let sl_sid: Option<i64> = row.get(15)?;
+            let sl_path: Option<String> = row.get(16)?;
+            let sl_checked_at: Option<String> = row.get(17)?;
+            let sl_no_photo: Option<i64> = row.get(18)?;
+            let second_data: Option<String> = row.get(19)?;
+            let notes_estimated = catalog::whole(row, 20)? == Some(1);
+            let first_missing = row.get::<_, i64>(21)? != 0;
+            let has_perfume_page = row.get::<_, i64>(22)? != 0;
+            let notes_top: Option<String> = row.get(23)?;
+            let notes_heart: Option<String> = row.get(24)?;
+            let notes_base: Option<String> = row.get(25)?;
+            Ok((
+                catalog_row,
+                has_final,
+                bounds,
+                rendered_at,
+                aspect,
+                sl_sid,
+                sl_path,
+                sl_checked_at,
+                sl_no_photo,
+                second_data,
+                notes_estimated,
+                first_missing,
+                has_perfume_page,
+                notes_top,
+                notes_heart,
+                notes_base,
+            ))
+        })?;
+        for (
+            row,
+            has_final,
+            bounds,
+            rendered_at,
+            aspect,
+            sl_sid,
+            sl_path,
+            sl_checked_at,
+            sl_no_photo,
+            second_data,
+            notes_estimated,
+            first_missing,
+            has_perfume_page,
+            notes_top,
+            notes_heart,
+            notes_base,
+        ) in fetched
+        {
+            let has_link = sl_sid.is_some_and(|s| s != 0) && sl_path.as_deref().is_some_and(|p| !p.is_empty());
+            let has_second_photo = has_link && sl_no_photo != Some(1);
+            let second_link_nowhere = !has_link && sl_checked_at.as_deref().is_some_and(|at| second::age_days(at) < f64::from(second::RECHECK_DAYS));
+            let parsed_bounds = if has_final { catalog::parse_image_bounds(bounds.as_deref())? } else { None };
+            rows.insert(
+                row.id,
+                BatchRow {
+                    row,
+                    has_final,
+                    bounds: parsed_bounds,
+                    rendered_at: if has_final { rendered_at } else { None },
+                    aspect: if has_final { aspect } else { None },
+                    has_second_photo,
+                    second_link_nowhere,
+                    second_data,
+                    notes_estimated,
+                    first_missing,
+                    has_perfume_page,
+                    notes_top,
+                    notes_heart,
+                    notes_base,
+                },
+            );
+        }
+    } else {
+        static SQL: LazyLock<String> = LazyLock::new(|| {
+            format!(
+                "SELECT {cols},
+                        EXISTS(SELECT 1 FROM image_cache_v4 ic WHERE ic.id = c.id AND ic.width = {small}),
+                        m.bounds, m.rendered_at, m.aspect,
+                        sl.sid, sl.path,
+                        (sl.photo_none_at IS NOT NULL AND sl.photo_none_at >= datetime('now', '-{photo_none} days')),
+                        sd.data
+                 FROM catalog c
+                 LEFT JOIN image_meta m ON m.id = c.id
+                 LEFT JOIN second_link sl ON sl.id = c.id
+                 LEFT JOIN (SELECT id, data FROM second_detail) sd ON sd.id = c.id
+                 WHERE c.id IN (SELECT value FROM json_each(?1))",
+                cols = catalog::ROW_OF_C,
+                small = IMAGE_SIZES.small,
+                photo_none = second::PHOTO_NONE_DAYS,
+            )
+        });
+        let fetched = catalog::raw_db().all(&SQL, [&json], |row| {
+            let catalog_row = catalog::catalog_row(row)?;
+            let has_final = row.get::<_, i64>(11)? != 0;
+            let bounds: Option<String> = row.get(12)?;
+            let rendered_at: Option<String> = row.get(13)?;
+            let aspect = catalog::real(row, 14)?;
+            let sl_sid: Option<i64> = row.get(15)?;
+            let sl_path: Option<String> = row.get(16)?;
+            let sl_no_photo: Option<i64> = row.get(17)?;
+            let second_data: Option<String> = row.get(18)?;
+            Ok((catalog_row, has_final, bounds, rendered_at, aspect, sl_sid, sl_path, sl_no_photo, second_data))
+        })?;
+        for (row, has_final, bounds, rendered_at, aspect, sl_sid, sl_path, sl_no_photo, second_data) in fetched {
+            let has_link = sl_sid.is_some_and(|s| s != 0) && sl_path.as_deref().is_some_and(|p| !p.is_empty());
+            let has_second_photo = has_link && sl_no_photo != Some(1);
+            let parsed_bounds = if has_final { catalog::parse_image_bounds(bounds.as_deref())? } else { None };
+            rows.insert(
+                row.id,
+                BatchRow {
+                    row,
+                    has_final,
+                    bounds: parsed_bounds,
+                    rendered_at: if has_final { rendered_at } else { None },
+                    aspect: if has_final { aspect } else { None },
+                    has_second_photo,
+                    second_link_nowhere: false,
+                    second_data,
+                    notes_estimated: false,
+                    first_missing: false,
+                    has_perfume_page: false,
+                    notes_top: None,
+                    notes_heart: None,
+                    notes_base: None,
+                },
+            );
+        }
+    }
+    Ok(rows)
+}
+
+fn batch_image_status(row: &BatchRow) -> ImageStatus {
+    let has_photo = row.row.image.as_deref().is_some_and(|image| !image.is_empty()) || row.has_second_photo;
+    if !has_photo {
+        ImageStatus::None
+    } else if row.has_final {
+        ImageStatus::Ready
+    } else {
+        ImageStatus::Pending
+    }
+}
+
 pub fn batch(ids: &[i64], base_url: &str, with_notes: bool) -> Result<Batch> {
-    let rows = catalog::get_by_ids(ids)?;
-    let mut items = Vec::with_capacity(rows.len());
+    if !with_notes && ids.is_empty() {
+        return Ok(Batch { items: Vec::new(), pending: false });
+    }
+    let use_perfume_join = with_notes && !details::has_stored_perfume_stand_in();
+    let loaded = load_batch_rows(ids, with_notes, use_perfume_join)?;
+    let mut items = Vec::with_capacity(ids.len());
     if !with_notes {
-        for row in &rows {
-            items.push(BatchItem { item: items::to_item(row, base_url)?, notes: None, notes_pending: None });
+        for &id in ids {
+            let Some(entry) = loaded.get(&id) else { continue };
+            let status = batch_image_status(entry);
+            let second_rating = match entry.second_data.as_deref() {
+                Some(data) => second::parse_rating_only(data)?,
+                None => None,
+            };
+            let item = items::item_from_prefetched(
+                &entry.row,
+                base_url,
+                PrefetchedMeta {
+                    status,
+                    rendered_at: if status == ImageStatus::Ready { entry.rendered_at.clone() } else { None },
+                    bounds: if status == ImageStatus::Ready { entry.bounds } else { None },
+                    aspect: if status == ImageStatus::Ready { entry.aspect } else { None },
+                    second_rating,
+                },
+            )?;
+            items.push(BatchItem { item, notes: None, notes_pending: None });
         }
         return Ok(Batch { items, pending: false });
     }
     let now = clock::now_ms();
     // Each source is asked once per answer whether it can be asked in the background now
-    let (mut first, mut second) = (None, None);
+    let (mut first, mut second_budget) = (None, None);
     let mut can_ask = |from: DetailSource| -> Result<bool> {
         Ok(match from {
             DetailSource::First => match first {
                 Some(can) => can,
                 None => *first.insert(now >= pages::pages_off_until() && source::upstream().budget_left(Urgency::Background)?),
             },
-            DetailSource::Second => match second {
+            DetailSource::Second => match second_budget {
                 Some(can) => can,
-                None => *second.insert(second::upstream().budget_left(Urgency::Background)?),
+                None => *second_budget.insert(second::upstream().budget_left(Urgency::Background)?),
             },
         })
     };
     let mut pending = false;
-    for row in &rows {
-        // The second source's stored details, read once: for the record's rating and for the notes
-        let stored = second::stored_detail(row.id)?;
-        let item = items::record(row, base_url, Some(details::known(stored.as_ref())))?.item;
-        let from = match details::stored_notes(row, stored.as_ref())? {
+    for &id in ids {
+        let Some(entry) = loaded.get(&id) else { continue };
+        let row = &entry.row;
+        let status = batch_image_status(entry);
+        let parsed_detail: Option<SecondDetail> = match entry.second_data.as_deref() {
+            Some(data) => Some(serde_json::from_str(data)?),
+            None => None,
+        };
+        let extra = parsed_detail.as_ref().filter(|detail| !detail.empty);
+        let item = items::item_from_prefetched(
+            row,
+            base_url,
+            PrefetchedMeta {
+                status,
+                rendered_at: if status == ImageStatus::Ready { entry.rendered_at.clone() } else { None },
+                bounds: if status == ImageStatus::Ready { entry.bounds } else { None },
+                aspect: if status == ImageStatus::Ready { entry.aspect } else { None },
+                second_rating: extra.map(|detail| (detail.rating, detail.votes)),
+            },
+        )?;
+        let stored_notes = if use_perfume_join {
+            if entry.has_perfume_page {
+                let first_notes = NotePyramid {
+                    top: database::parse_stored_names(entry.notes_top.as_deref(), "notes_top")?,
+                    heart: database::parse_stored_names(entry.notes_heart.as_deref(), "notes_heart")?,
+                    base: database::parse_stored_names(entry.notes_base.as_deref(), "notes_base")?,
+                };
+                StoredNotes::Known(details::notes_from_prefetched(Some(first_notes), extra, entry.notes_estimated))
+            } else if row.path.as_deref().is_some_and(|path| !path.is_empty()) || !entry.first_missing {
+                StoredNotes::WaitsFor(DetailSource::First)
+            } else if parsed_detail.is_some() || entry.second_link_nowhere {
+                StoredNotes::Known(details::notes_from_prefetched(None, extra, entry.notes_estimated))
+            } else {
+                StoredNotes::WaitsFor(DetailSource::Second)
+            }
+        } else {
+            let stored_detail = parsed_detail.map(|detail| second::StoredDetail { detail, fresh: true });
+            details::stored_notes(row, stored_detail.as_ref())?
+        };
+        let from = match stored_notes {
             StoredNotes::Known(notes) => {
                 items.push(BatchItem { item, notes, notes_pending: None });
                 continue;

@@ -9,6 +9,7 @@
 //! the pattern's order, so that it finds the same amounts at the same places
 //! (tests/golden/web_snippets/).
 
+use std::borrow::Cow;
 use std::collections::{HashMap, HashSet};
 use std::sync::LazyLock;
 
@@ -18,10 +19,10 @@ use url::Url;
 
 use crate::catalog::markets::market_currency;
 use crate::catalog::normalize::{OtherProduct, normalize_text, other_product, tokens_of};
-use crate::catalog::prices::{BOTTLE_ML, MAX_PRICE, Offer, Rates, SIZE_IN_TEXT, convert};
+use crate::catalog::prices::{BOTTLE_ML, MAX_PRICE, Offer, Rates, SIZE_IN_TEXT, convert, link_path_tokens};
 use crate::catalog::web_discovery::{SearchEvidence, address, hostname, path_as_node_writes, registrable};
 use crate::catalog::web_offers::{distinct_offers, house_shop, market_offers, storefront};
-use crate::catalog::web_products::{JudgeAsk, identity};
+use crate::catalog::web_products::{JudgeAsk, PreparedSold};
 use crate::js;
 
 /// How the reading of a page ended, of the pages whose search results may be quoted.
@@ -394,6 +395,42 @@ impl SignsAt {
     }
 }
 
+/// Stack-allocated currency markers attached to an [`Amount`] (at most 3: sign, code_before, code_after).
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+struct Markers {
+    items: [&'static str; 3],
+    len: u8,
+}
+
+impl Markers {
+    #[inline]
+    fn from_parts(sign: &'static str, a: Option<&'static str>, b: Option<&'static str>) -> Self {
+        let mut items = [""; 3];
+        items[0] = sign;
+        let mut len = 1u8;
+        if let Some(m) = a {
+            items[usize::from(len)] = m;
+            len += 1;
+        }
+        if let Some(m) = b {
+            items[usize::from(len)] = m;
+            len += 1;
+        }
+        Self { items, len }
+    }
+
+    #[inline]
+    fn as_slice(&self) -> &[&'static str] {
+        &self.items[..usize::from(self.len)]
+    }
+
+    #[cfg(test)]
+    #[inline]
+    fn iter(&self) -> std::slice::Iter<'_, &'static str> {
+        self.as_slice().iter()
+    }
+}
+
 /// An amount of money found in a text: a figure with the sign of a currency before or
 /// after it, and a currency's code beside that where one stands.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -403,7 +440,12 @@ struct Amount {
     /// Where its figure stands
     figure: (usize, usize),
     /// What says the currency: the sign, then the codes
-    markers: Vec<&'static str>,
+    markers: Markers,
+}
+
+#[inline]
+fn has_digit_within(text: &[u16], start: usize, window: usize) -> bool {
+    text[start..text.len().min(start + window)].iter().any(|&u| digit(u))
 }
 
 /// What the patterns were built from: every sign and code of a currency, by where it may stand.
@@ -540,13 +582,17 @@ impl Money {
                     // Nothing after the sign can fail: the longest sign that stands there is taken
                     if let Some((sign_end, sign)) = self.signs_at(text, sign_start).iter().next() {
                         let (end, code) = self.code_after(text, sign_end);
-                        amount = Some(Amount { start, end, figure: (start, figure_end), markers: std::iter::once(sign).chain(code).collect() });
+                        amount = Some(Amount { start, end, figure: (start, figure_end), markers: Markers::from_parts(sign, code, None) });
                         return true;
                     }
                 }
                 false
             });
             return amount;
+        }
+        // Prefix form: max codeBefore (3) + space (1) + max sign (5) + space (1) = 10 units before first digit
+        if !has_digit_within(text, start, 11) {
+            return None;
         }
         // The sign first, with a code before it or without
         let code = if start > 0 && letter(text[start - 1]) { None } else { self.code_at(text, start) };
@@ -562,7 +608,7 @@ impl Money {
                     });
                     if let Some(figure_end) = figure_end {
                         let (end, code_after) = self.code_after(text, figure_end);
-                        let markers = std::iter::once(sign).chain(code_before).chain(code_after).collect();
+                        let markers = Markers::from_parts(sign, code_before, code_after);
                         return Some(Amount { start, end, figure: (figure_start, figure_end), markers });
                     }
                 }
@@ -593,6 +639,10 @@ impl Money {
     /// bottle's price):
     /// `(?:(?<!\d ?)SIGN ?)?\d[\d., ]*(?: ?SIGN)? ?(?:/|pro|per|je|par|al|por) ?\d*[.,]?\d* ?(?:ml|cl|l|liter|litre|litro|oz|fl\.? ?oz|kg|g)(?![a-z])`.
     fn per_measure_at(&self, text: &[u16], start: usize) -> Option<usize> {
+        // Max sign (5) + optional space (1) before the leading digit
+        if !has_digit_within(text, start, 7) {
+            return None;
+        }
         // Where the number may start: after a sign, with a space or without, or, last, right here
         // (five signs at most stand at one place, each with a space after it or without)
         let mut starts = [start; 11];
@@ -635,6 +685,9 @@ impl Money {
     /// after ("€25.00€25.0030ml": a page's price beside its selected size's):
     /// `(SIGN ?\d{1,5}[.,]\d{2}|\d{1,5}[.,]\d{2} ?SIGN)\1(?=\d+(?:[.,]\d+)? ?(?:ml|cl|oz)(?![a-z]))`.
     fn shown_twice_at(&self, text: &[u16], start: usize) -> Option<usize> {
+        if !has_digit_within(text, start, 7) {
+            return None;
+        }
         let twice = |end: usize| {
             let again = end + (end - start);
             text.get(end..again) == Some(&text[start..end]) && size_follows(text, again)
@@ -656,38 +709,49 @@ impl Money {
     /// A snippet in one line as its prices are read: plain, without its prices per
     /// measure, a price shown twice before its size shown once.
     fn flat(&self, snippet: &str) -> Vec<u16> {
-        let text: Vec<u16> = plain(snippet).encode_utf16().collect();
-        let mut without = Vec::with_capacity(text.len());
-        let mut at = 0;
-        while at < text.len() {
-            match self.per_measure_at(&text, at) {
+        let mut text: Vec<u16> = plain(snippet).encode_utf16().collect();
+        // Pass 1: strip prices per measure in place (writes at most as many units as read)
+        let mut read = 0;
+        let mut write = 0;
+        while read < text.len() {
+            match self.per_measure_at(&text, read) {
                 Some(end) => {
-                    without.push(SPACE);
-                    at = end;
+                    text[write] = SPACE;
+                    write += 1;
+                    read = end;
                 }
                 None => {
-                    without.push(text[at]);
-                    at += 1;
+                    text[write] = text[read];
+                    write += 1;
+                    read += 1;
                 }
             }
         }
-        let text = without;
-        let mut once = Vec::with_capacity(text.len());
-        let mut at = 0;
-        while at < text.len() {
-            match self.shown_twice_at(&text, at) {
+        text.truncate(write);
+        // Pass 2: deduplicate prices shown twice before a size, in place
+        let mut read = 0;
+        let mut write = 0;
+        while read < text.len() {
+            match self.shown_twice_at(&text, read) {
                 Some(end) => {
-                    once.extend_from_slice(&text[at..end]);
-                    once.push(SPACE);
-                    at = end + (end - at);
+                    let span = end - read;
+                    if write != read {
+                        text.copy_within(read..end, write);
+                    }
+                    write += span;
+                    text[write] = SPACE;
+                    write += 1;
+                    read = end + span;
                 }
                 None => {
-                    once.push(text[at]);
-                    at += 1;
+                    text[write] = text[read];
+                    write += 1;
+                    read += 1;
                 }
             }
         }
-        once
+        text.truncate(write);
+        text
     }
 
     /// Whether what stands before a figure says it is not the price asked now:
@@ -777,12 +841,37 @@ fn price_of(figure: &[u16]) -> f64 {
         _ => 0,
     };
     let whole = if cents == 0 { raw } else { &raw[..raw.len() - cents - 1] };
-    let mut number: Vec<u16> = whole.iter().copied().filter(|unit| !(point(*unit) || *unit == SPACE)).collect();
-    if cents > 0 {
-        number.push(u16::from(b'.'));
-        number.extend_from_slice(&raw[raw.len() - cents..]);
+    // Figures contain only ASCII digits, dots, commas, and spaces
+    let mut buf = [0u8; 32];
+    let mut len = 0usize;
+    let mut overflow: Option<Vec<u16>> = None;
+    let mut push_u16 = |u: u16| {
+        if let Some(v) = overflow.as_mut() {
+            v.push(u);
+        } else if u < 128 && len < buf.len() {
+            buf[len] = u as u8;
+            len += 1;
+        } else {
+            let mut v: Vec<u16> = buf[..len].iter().map(|&b| u16::from(b)).collect();
+            v.push(u);
+            overflow = Some(v);
+        }
+    };
+    for &u in whole {
+        if !(point(u) || u == SPACE) {
+            push_u16(u);
+        }
     }
-    js::to_number(&String::from_utf16_lossy(&number))
+    if cents > 0 {
+        push_u16(u16::from(b'.'));
+        for &u in &raw[raw.len() - cents..] {
+            push_u16(u);
+        }
+    }
+    match overflow {
+        Some(v) => js::to_number(&String::from_utf16_lossy(&v)),
+        None => js::to_number(std::str::from_utf8(&buf[..len]).unwrap_or_default()),
+    }
 }
 
 /// Where "per" and the measure that follow a price end:
@@ -981,27 +1070,32 @@ fn unavailable(snippet: &str) -> bool {
 /// formatting, in one line; a heading's start stays as "§".
 fn plain(text: &str) -> String {
     let lower = text.to_lowercase();
-    let bytes = lower.as_bytes();
-    // `~~[^~]*~~`: what is crossed out
-    let mut kept = String::with_capacity(lower.len());
-    let (mut at, mut copied) = (0, 0);
-    while at < bytes.len() {
-        if bytes[at] == b'~' && bytes.get(at + 1) == Some(&b'~') {
-            // What is crossed out runs to the next "~", and two must stand there
-            let close = bytes[at + 2..].iter().position(|byte| *byte == b'~').map(|found| at + 2 + found);
-            if let Some(close) = close
-                && bytes.get(close + 1) == Some(&b'~')
-            {
-                kept.push_str(&lower[copied..at]);
-                kept.push(' ');
-                at = close + 2;
-                copied = at;
-                continue;
+    // `~~[^~]*~~`: what is crossed out (skip copy when no `~~` is present)
+    let kept: Cow<'_, str> = if lower.contains("~~") {
+        let bytes = lower.as_bytes();
+        let mut out = String::with_capacity(lower.len());
+        let (mut at, mut copied) = (0, 0);
+        while at < bytes.len() {
+            if bytes[at] == b'~' && bytes.get(at + 1) == Some(&b'~') {
+                // What is crossed out runs to the next "~", and two must stand there
+                let close = bytes[at + 2..].iter().position(|byte| *byte == b'~').map(|found| at + 2 + found);
+                if let Some(close) = close
+                    && bytes.get(close + 1) == Some(&b'~')
+                {
+                    out.push_str(&lower[copied..at]);
+                    out.push(' ');
+                    at = close + 2;
+                    copied = at;
+                    continue;
+                }
             }
+            at += 1;
         }
-        at += 1;
-    }
-    kept.push_str(&lower[copied..]);
+        out.push_str(&lower[copied..]);
+        Cow::Owned(out)
+    } else {
+        Cow::Borrowed(&lower)
+    };
     // `#+(?= )` is " § ", then `[#*`|]+` and `\s+` are one space each, and none at the ends
     let mut line = String::with_capacity(kept.len());
     fn gap(line: &mut String) {
@@ -1150,7 +1244,8 @@ fn quotes(snippet: &str, url: &str, currency: &str, table: Option<&Rates>) -> Ve
             continue;
         }
         let price = price_of(&flat[found.figure.0..found.figure.1]);
-        let quoted = currency_of(&found.markers, url).filter(|quoted| price > 0.0 && price < MAX_PRICE && convert(price, quoted, currency, table).is_some());
+        let quoted =
+            currency_of(found.markers.as_slice(), url).filter(|quoted| price > 0.0 && price < MAX_PRICE && convert(price, quoted, currency, table).is_some());
         let Some(quoted) = quoted else { return Vec::new() };
         tokens.push(Token { start: found.start, end: found.end, ml: None, price: Some((price, quoted)) });
     }
@@ -1248,6 +1343,7 @@ pub fn snippet_offers(results: &IndexMap<String, Vec<SearchEvidence>>, pages: &[
     }
     let currency = market_currency(ask.market);
     let brands = [ask.sold.house.clone()];
+    let prepared = PreparedSold::new(ask.sold);
     let mut candidates: Vec<Offer> = Vec::new();
     for (url, evidence) in results {
         if !unread.contains(url.as_str()) || address(url).as_deref() != Some(url.as_str()) {
@@ -1257,8 +1353,9 @@ pub fn snippet_offers(results: &IndexMap<String, Vec<SearchEvidence>>, pages: &[
             continue;
         }
         let shop = storefront(url);
+        let link_tokens = link_path_tokens(url);
         for SearchEvidence { title, snippet } in evidence {
-            if identity(std::slice::from_ref(title), &brands, url, ask).is_some() {
+            if prepared.identity(std::slice::from_ref(title), &brands, link_tokens.as_deref(), ask).is_some() {
                 continue;
             }
             for quote in quotes(snippet, url, currency, ask.table) {
@@ -1311,15 +1408,21 @@ pub fn snippet_offers(results: &IndexMap<String, Vec<SearchEvidence>>, pages: &[
         let mut offers: Vec<&Quoted> = shops.values().flatten().copied().collect();
         offers.sort_by(|a, b| a.value.total_cmp(&b.value).then_with(|| js::locale_compare(&a.offer.shop, &b.offer.shop)));
         // The largest group within fifteen percent of its lowest price; the first of the largest
-        let mut agreed: Vec<&Quoted> = Vec::new();
+        let (mut best_start, mut best_len) = (0usize, 0usize);
+        let mut right = 0usize;
         for (i, low) in offers.iter().enumerate() {
-            let group: Vec<&Quoted> = offers[i..].iter().copied().filter(|one| one.value * 100.0 <= low.value * 115.0).collect();
-            if group.len() > agreed.len() {
-                agreed = group;
+            let cap = low.value * 115.0;
+            while right < offers.len() && offers[right].value * 100.0 <= cap {
+                right += 1;
+            }
+            let len = right - i;
+            if len > best_len {
+                best_start = i;
+                best_len = len;
             }
         }
-        if agreed.len() >= 2 {
-            kept.extend(agreed.into_iter().filter(|one| !one.house));
+        if best_len >= 2 {
+            kept.extend(offers[best_start..best_start + best_len].iter().copied().filter(|one| !one.house));
         }
     }
     kept.sort_by(|a, b| {

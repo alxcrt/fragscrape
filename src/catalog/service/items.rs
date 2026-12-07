@@ -8,12 +8,14 @@
 //! records too. Its tests are owner A's (`service.test.ts`, `cleanName` and
 //! `toItem image state`).
 
+use std::fmt::Write as _;
+
 use serde::Serialize;
 
 use super::image_state::{IMAGE_VERSION, ImageStatus, image_status, render_epoch, rendered_ms};
 use crate::catalog::catalog::{self, CatalogRow, ImageBounds};
 use crate::catalog::cutout::ImageSize;
-use crate::catalog::merge::merge_rating;
+use crate::catalog::merge::merge_rating_values;
 use crate::catalog::second::{self, SecondDetail};
 use crate::clock;
 use crate::errors::{Error, Result};
@@ -104,9 +106,7 @@ fn label_of(brand: &str, name: &str, variant: Option<&str>, year: Option<i64>) -
         label.push_str(variant);
     }
     if let Some(year) = year {
-        label.push_str(" (");
-        label.push_str(&year.to_string());
-        label.push(')');
+        let _ = write!(label, " ({year})");
     }
     label
 }
@@ -148,15 +148,9 @@ pub fn clean_name(name: &str, year: Option<i64>) -> CleanName<'_> {
 /// already; without it, and for a ready image, it is read here
 /// (`catalog::get_image_meta`). The TypeScript's default for `status` (`imageStatus(row)`)
 /// is never used: both callers pass it.
-pub(super) fn image_link(row: &CatalogRow, base_url: &str, size: ImageSize, status: ImageStatus, rendered_at: Option<&str>, trim: bool) -> Result<String> {
-    let rendered = match status {
-        ImageStatus::Ready => match rendered_at {
-            Some(at) => render_epoch(Some(at)),
-            None => render_epoch(catalog::get_image_meta(row.id)?.as_ref().map(|meta| meta.rendered_at.as_str())),
-        },
-        ImageStatus::Pending | ImageStatus::None => None,
-    };
-    let mut link = format!("{base_url}/images/{}.webp?", row.id);
+fn format_image_link(id: i64, base_url: &str, size: ImageSize, status: ImageStatus, epoch: Option<i64>, trim: bool) -> String {
+    let mut link = String::with_capacity(base_url.len() + 48);
+    let _ = write!(link, "{base_url}/images/{id}.webp?");
     if trim {
         link.push_str("fit=trim&");
     }
@@ -165,16 +159,25 @@ pub(super) fn image_link(row: &CatalogRow, base_url: &str, size: ImageSize, stat
         link.push_str(size.name());
         link.push('&');
     }
-    link.push_str("v=");
-    link.push_str(&IMAGE_VERSION.to_string());
+    let _ = write!(link, "v={IMAGE_VERSION}");
     if status == ImageStatus::Pending {
         link.push_str("&pending=1");
     }
-    if let Some(t) = rendered.filter(|t| *t != 0) {
-        link.push_str("&t=");
-        link.push_str(&t.to_string());
+    if let Some(t) = epoch.filter(|t| *t != 0) {
+        let _ = write!(link, "&t={t}");
     }
-    Ok(link)
+    link
+}
+
+pub(super) fn image_link(row: &CatalogRow, base_url: &str, size: ImageSize, status: ImageStatus, rendered_at: Option<&str>, trim: bool) -> Result<String> {
+    let rendered = match status {
+        ImageStatus::Ready => match rendered_at {
+            Some(at) => render_epoch(Some(at)),
+            None => render_epoch(catalog::get_image_meta(row.id)?.as_ref().map(|meta| meta.rendered_at.as_str())),
+        },
+        ImageStatus::Pending | ImageStatus::None => None,
+    };
+    Ok(format_image_link(row.id, base_url, size, status, rendered, trim))
 }
 
 /// A catalog entry as lists show it: its name without the year in brackets, the state of
@@ -194,52 +197,49 @@ pub(super) struct Record {
     pub rendered_at: Option<String>,
 }
 
-/// [`to_item`], for a caller that has read the second source's stored details of the
-/// perfume already (`known`: `Some(None)` when it has, and there are none) or needs the
-/// render time afterwards. The record is `to_item`'s, and the store is asked in the same
-/// order, without what the caller brought.
-pub(super) fn record(row: &CatalogRow, base_url: &str, known: Option<Option<&SecondDetail>>) -> Result<Record> {
+/// Pre-fetched per-item image and rating metadata for batch item construction.
+pub(super) struct PrefetchedMeta {
+    pub status: ImageStatus,
+    pub rendered_at: Option<String>,
+    pub bounds: Option<ImageBounds>,
+    pub aspect: Option<f64>,
+    pub second_rating: Option<(Option<f64>, Option<i64>)>,
+}
+
+/// Build an [`Item`] directly from pre-fetched database columns without issuing extra queries.
+pub(super) fn item_from_prefetched(row: &CatalogRow, base_url: &str, pre: PrefetchedMeta) -> Result<Item> {
     let CleanName { name, year } = clean_name(&row.name, row.year);
-    let status = image_status(row)?;
-    let meta = if status == ImageStatus::Ready { catalog::get_image_meta(row.id)? } else { None };
-    let rendered_at = meta.as_ref().map(|meta| meta.rendered_at.as_str());
+    let status = pre.status;
+    let rendered_at = pre.rendered_at.as_deref().filter(|at| !at.is_empty());
+    let rendered_ms_val = match rendered_at {
+        Some(at) => Some(rendered_ms(at).ok_or_else(|| Error::new(format!("Invalid time value: the image of perfume {} was rendered at {at:?}", row.id)))?),
+        None => None,
+    };
+    let epoch = rendered_ms_val.map(|ms| ms.div_euclid(1000));
     let (image, image_trimmed) = if status == ImageStatus::None {
         (None, None)
     } else {
+        let link_epoch = if status == ImageStatus::Ready { epoch } else { None };
         (
-            Some(image_link(row, base_url, ImageSize::Small, status, rendered_at, false)?),
-            Some(image_link(row, base_url, ImageSize::Small, status, rendered_at, true)?),
+            Some(format_image_link(row.id, base_url, ImageSize::Small, status, link_epoch, false)),
+            Some(format_image_link(row.id, base_url, ImageSize::Small, status, link_epoch, true)),
         )
     };
-    let image_updated_at = match rendered_at.filter(|at| !at.is_empty()) {
-        // `new Date(..).toISOString()` throws for what is no time
-        Some(at) => {
-            Some(clock::iso(rendered_ms(at).ok_or_else(|| Error::new(format!("Invalid time value: the image of perfume {} was rendered at {at:?}", row.id)))?))
-        }
-        None => None,
-    };
-    // One rating from both sources, weighted by votes
-    let read;
-    let known = match known {
-        Some(known) => known,
-        None => {
-            read = second::known_detail(row.id)?;
-            read.as_ref()
-        }
-    };
-    let rated = merge_rating(row.rating, row.votes, known);
+    let image_updated_at = rendered_ms_val.map(clock::iso);
+    let (s_rating, s_votes) = pre.second_rating.unwrap_or((None, None));
+    let rated = merge_rating_values(row.rating, row.votes, s_rating, s_votes);
     let variant = row.variant.clone().filter(|variant| !variant.is_empty());
     let year = year.filter(|year| *year != 0);
-    let image_aspect = meta.as_ref().and_then(|meta| meta.aspect).filter(|aspect| *aspect != 0.0 && !aspect.is_nan());
+    let image_aspect = pre.aspect.filter(|aspect| *aspect != 0.0 && !aspect.is_nan());
     let picture = Picture {
         status,
         is_final: status == ImageStatus::Ready,
-        version: render_epoch(rendered_at).filter(|t| *t != 0).unwrap_or(IMAGE_VERSION),
+        version: epoch.filter(|t| *t != 0).unwrap_or(IMAGE_VERSION),
         url: image_trimmed.clone(),
         aspect: image_aspect,
         updated_at: image_updated_at.clone(),
     };
-    let item = Item {
+    Ok(Item {
         id: row.id,
         name: name.to_owned(),
         brand: row.brand.clone(),
@@ -252,13 +252,39 @@ pub(super) fn record(row: &CatalogRow, base_url: &str, known: Option<Option<&Sec
         image,
         image_trimmed,
         image_aspect,
-        image_bounds: meta.as_ref().and_then(|meta| meta.bounds),
+        image_bounds: pre.bounds,
         image_updated_at,
         rating: rated.rating.filter(|rating| *rating != 0.0 && !rating.is_nan()),
         votes: rated.votes.filter(|votes| *votes != 0),
         picture,
+    })
+}
+
+/// [`to_item`], for a caller that has read the second source's stored details of the
+/// perfume already (`known`: `Some(None)` when it has, and there are none) or needs the
+/// render time afterwards. The record is `to_item`'s, and the store is asked in the same
+/// order, without what the caller brought.
+pub(super) fn record(row: &CatalogRow, base_url: &str, known: Option<Option<&SecondDetail>>) -> Result<Record> {
+    let status = image_status(row)?;
+    let meta = if status == ImageStatus::Ready { catalog::get_image_meta(row.id)? } else { None };
+    let rendered_at = meta.as_ref().map(|meta| meta.rendered_at.clone());
+    let second_rating = match known {
+        Some(Some(detail)) => Some((detail.rating, detail.votes)),
+        Some(None) => None,
+        None => second::known_rating(row.id)?,
     };
-    Ok(Record { item, rendered_at: meta.map(|meta| meta.rendered_at) })
+    let item = item_from_prefetched(
+        row,
+        base_url,
+        PrefetchedMeta {
+            status,
+            rendered_at: rendered_at.clone(),
+            bounds: meta.as_ref().and_then(|meta| meta.bounds),
+            aspect: meta.as_ref().and_then(|meta| meta.aspect),
+            second_rating,
+        },
+    )?;
+    Ok(Record { item, rendered_at })
 }
 
 #[cfg(test)]

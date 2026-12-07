@@ -10,7 +10,7 @@ use html5ever::tokenizer::TokenizerOpts;
 use html5ever::tree_builder::{ElementFlags, NodeOrText, QuirksMode, TreeBuilderOpts, TreeSink};
 use html5ever::{Attribute, LocalName, ParseOpts, QualName, local_name, ns};
 
-use super::{AttrData, AttrNs, Document, Kind, NONE, NodeData, Ns};
+use super::{AttrData, AttrNs, Document, Kind, NONE, NodeData, Ns, attr_bit, class_bit};
 
 /// What a node is while the tree is being built.
 enum Content {
@@ -48,19 +48,29 @@ struct Sink {
     nodes: RefCell<Vec<Raw>>,
     /// The deepest any node was put
     deepest: Cell<u32>,
+    /// Running totals used to preallocate `Document` buffers to near-exact capacity
+    attr_count: Cell<usize>,
+    text_bytes: Cell<usize>,
+    value_bytes: Cell<usize>,
 }
 
 impl Sink {
-    fn new() -> Self {
-        let sink = Self { nodes: RefCell::new(Vec::with_capacity(1024)), deepest: Cell::new(0) };
+    fn new(html_len: usize) -> Self {
+        let cap = (html_len / 64).clamp(32, 1 << 20);
+        let sink = Self {
+            nodes: RefCell::new(Vec::with_capacity(cap)),
+            deepest: Cell::new(0),
+            attr_count: Cell::new(0),
+            text_bytes: Cell::new(0),
+            value_bytes: Cell::new(0),
+        };
         sink.create(Content::Document);
         sink
     }
 
     fn create(&self, content: Content) -> u32 {
         let mut nodes = self.nodes.borrow_mut();
-        nodes.push(Raw { content, depth: 0, parent: NONE, prev: NONE, next: NONE, first: NONE, last: NONE });
-        (nodes.len() - 1) as u32
+        push_raw(&mut nodes, content)
     }
 
     /// Note how deep `id` lies, now that it is under `parent`.
@@ -90,7 +100,7 @@ pub(super) const MAX_DEPTH: u32 = 256;
 const PIECE: usize = 8 * 1024;
 
 /// What the parser builds of `html`: all of it, or as far as [`MAX_DEPTH`] lets it be read.
-fn built(mut parser: Parser<Sink>, html: &str) -> Vec<Raw> {
+fn built(mut parser: Parser<Sink>, html: &str) -> (Vec<Raw>, Sizes) {
     let mut rest = html;
     while !rest.is_empty() {
         let mut cut = rest.len().min(PIECE);
@@ -104,7 +114,25 @@ fn built(mut parser: Parser<Sink>, html: &str) -> Vec<Raw> {
         }
         rest = after;
     }
-    parser.finish()
+    let sizes = Sizes {
+        attrs: parser.tokenizer.sink.sink.attr_count.get(),
+        text: parser.tokenizer.sink.sink.text_bytes.get(),
+        values: parser.tokenizer.sink.sink.value_bytes.get(),
+    };
+    (parser.finish(), sizes)
+}
+
+#[derive(Clone, Copy)]
+struct Sizes {
+    attrs: usize,
+    text: usize,
+    values: usize,
+}
+
+#[inline]
+fn push_raw(nodes: &mut Vec<Raw>, content: Content) -> u32 {
+    nodes.push(Raw { content, depth: 0, parent: NONE, prev: NONE, next: NONE, first: NONE, last: NONE });
+    (nodes.len() - 1) as u32
 }
 
 fn detach(nodes: &mut [Raw], id: u32) {
@@ -204,11 +232,14 @@ impl TreeSink for Sink {
     }
 
     fn create_element(&self, name: QualName, attrs: Vec<Attribute>, flags: ElementFlags) -> u32 {
-        let id = self.create(Content::Element { name, attrs, template: NONE, integration_point: flags.mathml_annotation_xml_integration_point });
+        self.attr_count.set(self.attr_count.get() + attrs.len());
+        let val_bytes: usize = attrs.iter().map(|a| a.value.len()).sum();
+        self.value_bytes.set(self.value_bytes.get() + val_bytes);
+        let mut nodes = self.nodes.borrow_mut();
+        let id = push_raw(&mut nodes, Content::Element { name, attrs, template: NONE, integration_point: flags.mathml_annotation_xml_integration_point });
         if flags.template {
             // As cheerio's tree has it: the contents are a node of their own under the template
-            let contents = self.create(Content::Fragment);
-            let mut nodes = self.nodes.borrow_mut();
+            let contents = push_raw(&mut nodes, Content::Fragment);
             append_node(&mut nodes, id, contents);
             if let Content::Element { template, .. } = &mut nodes[id as usize].content {
                 *template = contents;
@@ -218,26 +249,29 @@ impl TreeSink for Sink {
     }
 
     fn create_comment(&self, text: StrTendril) -> u32 {
+        self.value_bytes.set(self.value_bytes.get() + text.len());
         self.create(Content::Comment(text))
     }
 
     fn create_pi(&self, _target: StrTendril, data: StrTendril) -> u32 {
         // HTML has no processing instructions (`<?x?>` is read as a comment before it gets here)
+        self.value_bytes.set(self.value_bytes.get() + data.len());
         self.create(Content::Comment(data))
     }
 
     fn append(&self, parent: &u32, child: NodeOrText<u32>) {
+        let mut nodes = self.nodes.borrow_mut();
         match child {
             NodeOrText::AppendNode(id) => {
-                let mut nodes = self.nodes.borrow_mut();
                 append_node(&mut nodes, *parent, id);
                 self.placed(&mut nodes, *parent, id);
             }
             NodeOrText::AppendText(text) => {
-                let last = self.nodes.borrow()[*parent as usize].last;
-                if !merged(&mut self.nodes.borrow_mut(), last, &text) {
-                    let id = self.create(Content::Text(text));
-                    append_node(&mut self.nodes.borrow_mut(), *parent, id);
+                self.text_bytes.set(self.text_bytes.get() + text.len());
+                let last = nodes[*parent as usize].last;
+                if !merged(&mut nodes, last, &text) {
+                    let id = push_raw(&mut nodes, Content::Text(text));
+                    append_node(&mut nodes, *parent, id);
                 }
             }
         }
@@ -253,8 +287,10 @@ impl TreeSink for Sink {
     }
 
     fn append_doctype_to_document(&self, name: StrTendril, _public_id: StrTendril, _system_id: StrTendril) {
-        let id = self.create(Content::Doctype(name));
-        append_node(&mut self.nodes.borrow_mut(), 0, id);
+        self.value_bytes.set(self.value_bytes.get() + name.len());
+        let mut nodes = self.nodes.borrow_mut();
+        let id = push_raw(&mut nodes, Content::Doctype(name));
+        append_node(&mut nodes, 0, id);
     }
 
     fn get_template_contents(&self, target: &u32) -> u32 {
@@ -271,21 +307,22 @@ impl TreeSink for Sink {
     fn set_quirks_mode(&self, _mode: QuirksMode) {}
 
     fn append_before_sibling(&self, sibling: &u32, new_node: NodeOrText<u32>) {
-        if self.nodes.borrow()[*sibling as usize].parent == NONE {
+        let mut nodes = self.nodes.borrow_mut();
+        if nodes[*sibling as usize].parent == NONE {
             return;
         }
         match new_node {
             NodeOrText::AppendNode(id) => {
-                let mut nodes = self.nodes.borrow_mut();
                 insert_before(&mut nodes, *sibling, id);
                 let parent = nodes[id as usize].parent;
                 self.placed(&mut nodes, parent, id);
             }
             NodeOrText::AppendText(text) => {
-                let prev = self.nodes.borrow()[*sibling as usize].prev;
-                if !merged(&mut self.nodes.borrow_mut(), prev, &text) {
-                    let id = self.create(Content::Text(text));
-                    insert_before(&mut self.nodes.borrow_mut(), *sibling, id);
+                self.text_bytes.set(self.text_bytes.get() + text.len());
+                let prev = nodes[*sibling as usize].prev;
+                if !merged(&mut nodes, prev, &text) {
+                    let id = push_raw(&mut nodes, Content::Text(text));
+                    insert_before(&mut nodes, *sibling, id);
                 }
             }
         }
@@ -295,6 +332,8 @@ impl TreeSink for Sink {
         if let Content::Element { attrs: existing, .. } = &mut self.nodes.borrow_mut()[*target as usize].content {
             for attr in attrs {
                 if !existing.iter().any(|have| have.name == attr.name) {
+                    self.attr_count.set(self.attr_count.get() + 1);
+                    self.value_bytes.set(self.value_bytes.get() + attr.value.len());
                     existing.push(attr);
                 }
             }
@@ -336,15 +375,15 @@ fn options() -> ParseOpts {
 
 /// `cheerio.load(html)`
 pub(super) fn document(html: &str) -> Document {
-    let raw = built(html5ever::parse_document(Sink::new(), options()), html);
-    layout(raw, 0, html.len())
+    let (raw, sizes) = built(html5ever::parse_document(Sink::new(html.len()), options()), html);
+    layout(raw, 0, sizes)
 }
 
 /// `cheerio.load(html, null, false)`: the nodes the text stands for inside a `<template>`,
 /// which takes any content.
 pub(super) fn fragment(html: &str) -> Document {
     let context = QualName::new(None, ns!(html), local_name!("template"));
-    let raw = built(html5ever::parse_fragment(Sink::new(), options(), context, Vec::new(), true), html);
+    let (raw, sizes) = built(html5ever::parse_fragment(Sink::new(html.len()), options(), context, Vec::new(), true), html);
     // The parser hangs what it read under an `html` element of its own making
     let holder = {
         let mut child = raw[0].first;
@@ -353,7 +392,7 @@ pub(super) fn fragment(html: &str) -> Document {
         }
         child
     };
-    layout(raw, if holder == NONE { 0 } else { holder }, html.len())
+    layout(raw, if holder == NONE { 0 } else { holder }, sizes)
 }
 
 /// Whether `name` is a key JavaScript keeps before all others in an object: "0", "7", "42".
@@ -367,15 +406,26 @@ fn is_array_index(name: &str) -> bool {
 
 /// Lay the built tree out in document order, with the children of `holder` as the
 /// document's own.
-fn layout(mut raw: Vec<Raw>, holder: u32, size: usize) -> Document {
+fn layout(mut raw: Vec<Raw>, holder: u32, sizes: Sizes) -> Document {
     let mut doc = Document {
         nodes: Vec::with_capacity(raw.len()),
-        attrs: Vec::new(),
-        text: String::with_capacity(size / 2),
-        values: String::with_capacity(size / 4),
+        attrs: Vec::with_capacity(sizes.attrs),
+        text: String::with_capacity(sizes.text),
+        values: String::with_capacity(sizes.values),
         fragments: false,
     };
-    doc.nodes.push(NodeData { kind: Kind::Document, ns: Ns::Html, parent: NONE, prev: NONE, end: 1, text_at: 0, name: LocalName::default(), range: (0, 0) });
+    doc.nodes.push(NodeData {
+        kind: Kind::Document,
+        ns: Ns::Html,
+        attr_bits: 0,
+        class_bits: 0,
+        parent: NONE,
+        prev: NONE,
+        end: 1,
+        text_at: 0,
+        name: LocalName::default(),
+        range: (0, 0),
+    });
     // The nodes whose children are being laid out, and the last child laid out for each
     let mut open: Vec<u32> = vec![0];
     let mut last_child: Vec<u32> = vec![NONE];
@@ -387,6 +437,8 @@ fn layout(mut raw: Vec<Raw>, holder: u32, size: usize) -> Document {
         let mut node = NodeData {
             kind: Kind::Comment,
             ns: Ns::Html,
+            attr_bits: 0,
+            class_bits: 0,
             parent,
             prev: *prev,
             end: id + 1,
@@ -399,7 +451,10 @@ fn layout(mut raw: Vec<Raw>, holder: u32, size: usize) -> Document {
             Content::Element { name, attrs, .. } => {
                 node.kind = Kind::Element;
                 node.ns = namespace_of(&name);
-                node.range = lay_attrs(&mut doc, attrs);
+                let (range, attr_bits, class_bits) = lay_attrs(&mut doc, attrs);
+                node.range = range;
+                node.attr_bits = attr_bits;
+                node.class_bits = class_bits;
                 node.name = name.local;
             }
             Content::Text(text) => {
@@ -448,8 +503,13 @@ fn layout(mut raw: Vec<Raw>, holder: u32, size: usize) -> Document {
     for closed in open {
         doc.nodes[closed as usize].end = end;
     }
-    doc.text.shrink_to_fit();
-    doc.values.shrink_to_fit();
+    // Only shrink if actual usage is substantially smaller than tracked capacity (e.g. truncated parse)
+    if doc.text.capacity() > doc.text.len() + (doc.text.len() >> 2) + 4096 {
+        doc.text.shrink_to_fit();
+    }
+    if doc.values.capacity() > doc.values.len() + (doc.values.len() >> 2) + 4096 {
+        doc.values.shrink_to_fit();
+    }
     doc
 }
 
@@ -471,13 +531,34 @@ fn stored(values: &mut String, text: &str) -> (u32, u32) {
     (start, values.len() as u32)
 }
 
+#[inline]
+const fn ascii_space(b: u8) -> bool {
+    matches!(b, b'\t' | b'\n' | 0x0B | 0x0C | b'\r' | b' ')
+}
+
+#[inline]
+fn class_bloom(value: &str) -> u32 {
+    if !value.is_ascii() {
+        return u32::MAX;
+    }
+    let mut bits = 0u32;
+    for part in value.as_bytes().split(|&b| ascii_space(b)) {
+        if !part.is_empty() {
+            bits |= class_bit(part);
+        }
+    }
+    bits
+}
+
 /// An element's attributes, in the order cheerio keeps them: as written, a name that
 /// came twice under different prefixes (`xlink:href` and `href` on an SVG element) once,
 /// in its first place with its last value, and names that are whole numbers first.
-fn lay_attrs(doc: &mut Document, attrs: Vec<Attribute>) -> (u32, u32) {
+fn lay_attrs(doc: &mut Document, attrs: Vec<Attribute>) -> ((u32, u32), u16, u32) {
     let start = doc.attrs.len();
     let mut prefixed = false;
     let mut numbered = false;
+    let mut attr_bits = 0u16;
+    let mut class_bits = 0u32;
     for attr in attrs {
         let ns = if attr.name.ns == ns!() {
             AttrNs::None
@@ -489,11 +570,19 @@ fn lay_attrs(doc: &mut Document, attrs: Vec<Attribute>) -> (u32, u32) {
             AttrNs::Xmlns
         };
         let value = stored(&mut doc.values, &attr.value);
+        let is_class = attr.name.local == local_name!("class");
+        attr_bits |= attr_bit(&attr.name.local);
         prefixed |= ns != AttrNs::None;
         if prefixed && let Some(same) = doc.attrs[start..].iter_mut().find(|have| have.name == attr.name.local) {
             same.value = value;
             same.ns = ns;
+            if is_class {
+                class_bits = u32::MAX;
+            }
             continue;
+        }
+        if is_class {
+            class_bits |= class_bloom(&attr.value);
         }
         numbered |= attr.name.local.as_bytes().first().is_some_and(u8::is_ascii_digit);
         doc.attrs.push(AttrData { name: attr.name.local, ns, value });
@@ -503,5 +592,5 @@ fn lay_attrs(doc: &mut Document, attrs: Vec<Attribute>) -> (u32, u32) {
         // Stable: the others keep their order after the numbers
         own.sort_by_key(|attr| if is_array_index(&attr.name) { (0, attr.name.parse::<u64>().unwrap_or(0)) } else { (1, 0) });
     }
-    (start as u32, doc.attrs.len() as u32)
+    ((start as u32, doc.attrs.len() as u32), attr_bits, class_bits)
 }

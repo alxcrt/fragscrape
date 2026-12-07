@@ -123,10 +123,74 @@ pub const fn parts(ms: i64) -> Parts {
     }
 }
 
+/// A formatted ISO-8601 timestamp on the stack for standard 4-digit years (`0..=9999`),
+/// falling back to the heap for out-of-range years.
+pub enum IsoStr {
+    Stack([u8; 24]),
+    Heap(String),
+}
+
+impl IsoStr {
+    pub fn as_str(&self) -> &str {
+        match self {
+            Self::Stack(buf) => std::str::from_utf8(buf).unwrap_or_default(),
+            Self::Heap(s) => s.as_str(),
+        }
+    }
+}
+
+impl std::ops::Deref for IsoStr {
+    type Target = str;
+    fn deref(&self) -> &str {
+        self.as_str()
+    }
+}
+
+#[inline]
+const fn write_2(buf: &mut [u8], at: usize, n: u32) {
+    buf[at] = b'0' + (n / 10) as u8;
+    buf[at + 1] = b'0' + (n % 10) as u8;
+}
+
+#[inline]
+const fn write_4(buf: &mut [u8], at: usize, n: u32) {
+    buf[at] = b'0' + (n / 1000) as u8;
+    buf[at + 1] = b'0' + (n / 100 % 10) as u8;
+    buf[at + 2] = b'0' + (n / 10 % 10) as u8;
+    buf[at + 3] = b'0' + (n % 10) as u8;
+}
+
+/// Format a moment as ISO-8601 without heap allocation for standard 4-digit years.
+pub fn iso_buf(ms: i64) -> IsoStr {
+    let p = parts(ms);
+    if (0..=9999).contains(&p.year) {
+        let mut buf = *b"0000-00-00T00:00:00.000Z";
+        write_4(&mut buf, 0, p.year as u32);
+        write_2(&mut buf, 5, p.month);
+        write_2(&mut buf, 8, p.day);
+        write_2(&mut buf, 11, p.hour);
+        write_2(&mut buf, 14, p.minute);
+        write_2(&mut buf, 17, p.second);
+        buf[20] = b'0' + (p.millisecond / 100) as u8;
+        buf[21] = b'0' + (p.millisecond / 10 % 10) as u8;
+        buf[22] = b'0' + (p.millisecond % 10) as u8;
+        IsoStr::Stack(buf)
+    } else {
+        IsoStr::Heap(format!("{:04}-{:02}-{:02}T{:02}:{:02}:{:02}.{:03}Z", p.year, p.month, p.day, p.hour, p.minute, p.second, p.millisecond))
+    }
+}
+
+/// The present moment as [`iso_buf`] writes it, without heap allocation.
+pub fn now_iso_buf() -> IsoStr {
+    iso_buf(now_ms())
+}
+
 /// `new Date(ms).toISOString()`: "2026-12-05T22:28:14.494Z".
 pub fn iso(ms: i64) -> String {
-    let p = parts(ms);
-    format!("{:04}-{:02}-{:02}T{:02}:{:02}:{:02}.{:03}Z", p.year, p.month, p.day, p.hour, p.minute, p.second, p.millisecond)
+    match iso_buf(ms) {
+        IsoStr::Stack(buf) => String::from_utf8(buf.to_vec()).unwrap_or_default(),
+        IsoStr::Heap(s) => s,
+    }
 }
 
 /// The present moment as [`iso`] writes it: the `timestamp` of every answer.
@@ -137,13 +201,32 @@ pub fn now_iso() -> String {
 /// The day of a moment, UTC: "2026-12-05" (`toISOString().slice(0, 10)`).
 pub fn day(ms: i64) -> String {
     let p = parts(ms);
-    format!("{:04}-{:02}-{:02}", p.year, p.month, p.day)
+    if (0..=9999).contains(&p.year) {
+        let mut buf = *b"0000-00-00";
+        write_4(&mut buf, 0, p.year as u32);
+        write_2(&mut buf, 5, p.month);
+        write_2(&mut buf, 8, p.day);
+        String::from_utf8(buf.to_vec()).unwrap_or_default()
+    } else {
+        format!("{:04}-{:02}-{:02}", p.year, p.month, p.day)
+    }
 }
 
 /// A moment as SQLite's `datetime()` writes it: "2026-12-05 22:28:14".
 pub fn sql_datetime(ms: i64) -> String {
     let p = parts(ms);
-    format!("{:04}-{:02}-{:02} {:02}:{:02}:{:02}", p.year, p.month, p.day, p.hour, p.minute, p.second)
+    if (0..=9999).contains(&p.year) {
+        let mut buf = *b"0000-00-00 00:00:00";
+        write_4(&mut buf, 0, p.year as u32);
+        write_2(&mut buf, 5, p.month);
+        write_2(&mut buf, 8, p.day);
+        write_2(&mut buf, 11, p.hour);
+        write_2(&mut buf, 14, p.minute);
+        write_2(&mut buf, 17, p.second);
+        String::from_utf8(buf.to_vec()).unwrap_or_default()
+    } else {
+        format!("{:04}-{:02}-{:02} {:02}:{:02}:{:02}", p.year, p.month, p.day, p.hour, p.minute, p.second)
+    }
 }
 
 /// Milliseconds since 1970 for calendar parts, UTC (`Date.UTC`). `None` for a date that does
