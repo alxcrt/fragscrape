@@ -153,7 +153,7 @@ fn everything_the_typescript_s_document_says_ours_says_in_its_words_and_its_orde
     assert!(found.lost.is_empty(), "{:#?}", found.lost);
     // Above the routes: the version that adds to theirs, and their words before the guide of this version
     let ((theirs, their_guide), ours) = (theirs(), openapi_spec());
-    assert_eq!((&theirs["info"]["version"], &ours["info"]["version"]), (&json!("2.12.0"), &json!("3.0.1")));
+    assert_eq!((&theirs["info"]["version"], &ours["info"]["version"]), (&json!("2.12.0"), &json!("3.0.2")));
     let above = theirs["info"]["description"].as_str().unwrap().strip_suffix(their_guide.as_str()).expect("their guide ends their description");
     assert_eq!(ours["info"]["description"], json!(format!("{above}{INTEGRATION_GUIDE}")));
     // What is served is this document, written once

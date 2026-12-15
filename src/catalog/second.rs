@@ -29,6 +29,7 @@ use url::form_urlencoded;
 
 use crate::catalog::catalog::{self, CatalogRow, raw_db};
 use crate::catalog::names::brand_key;
+use crate::catalog::names::match_entry_written_otherwise;
 pub use crate::catalog::names::{Entry, match_entry, name_key, same_brand};
 use crate::catalog::upstream::{PageRequest, Upstream, UpstreamOptions, Urgency};
 use crate::errors::{Error, Result};
@@ -646,13 +647,34 @@ fn linking(row: &CatalogRow, urgency: Urgency) -> Linking {
     let row = row.clone();
     Linking::Finding(rt::Promise::new(async move {
         let entries = entries.await?;
-        let entry = match_entry(&row, &entries);
+        let entry = counterpart_of(&row, &entries)?;
         raw_db().run(
             "INSERT OR REPLACE INTO second_link (id, sid, path, photo, checked_at) VALUES (?, ?, ?, NULL, datetime('now'))",
             (row.id, entry.map(|entry| entry.sid), entry.map(|entry| entry.path.as_str())),
         )?;
         Ok(entry.map(|entry| Link { sid: entry.sid, path: entry.path.clone(), photo: None, no_photo: false }))
     }))
+}
+
+/// The entry of its house's listing that is this perfume, if one is.
+///
+/// One that only the second look finds (`names::match_entry_written_otherwise`) is taken
+/// only when nothing else in the catalog could be it: no perfume linked to that page, and
+/// no other perfume of the house with that name.
+fn counterpart_of<'e>(row: &CatalogRow, entries: &'e [Entry]) -> Result<Option<&'e Entry>> {
+    if let Some(entry) = match_entry(row, entries) {
+        return Ok(Some(entry));
+    }
+    let Some(entry) = match_entry_written_otherwise(row, &row.brand, entries) else { return Ok(None) };
+    if by_sid(entry.sid)?.is_some_and(|id| id != row.id) {
+        return Ok(None);
+    }
+    let key = name_key(&entry.name, false).key;
+    let others = raw_db().all("SELECT name, variant FROM catalog WHERE brand = ? AND id <> ?", (&row.brand, row.id), |other| {
+        Ok((other.get::<_, String>(0)?, other.get::<_, Option<String>>(1)?))
+    })?;
+    let namesake = others.iter().any(|(name, variant)| name_key(&format!("{name} {}", variant.as_deref().unwrap_or_default()), false).key == key);
+    Ok((!namesake).then_some(entry))
 }
 
 /// Whether linking this perfume now needs a page request (its brand listing is not stored).
@@ -683,6 +705,13 @@ pub fn choose_photo_by_hand(id: i64, use_second: Option<bool>) -> Result<bool> {
         (use_second.map(i64::from), i64::from(use_second.is_some()), id),
     )?;
     Ok(changed > 0)
+}
+
+/// Forget of every perfume that the source was found to have no counterpart of it, so each is
+/// looked for again (in the listings that are stored, most popular first). Links stay. How
+/// many there were.
+pub fn forget_missing_counterparts() -> Result<usize> {
+    raw_db().run("DELETE FROM second_link WHERE sid IS NULL", [])
 }
 
 /// Make the rules choose again between the photos of every linked perfume they had given the

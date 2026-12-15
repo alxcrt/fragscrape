@@ -86,7 +86,8 @@ async fn fill_from_rankings() -> Result<()> {
 ///
 /// Before that, in this order: the one-time repairs of stored cut-outs
 /// (`upkeep::migrate_int8_renders` when the model is `bria`,
-/// `upkeep::redo_second_photo_choices`), the backfills
+/// `upkeep::redo_second_photo_choices`) and of links never found
+/// (`upkeep::look_again_for_missing_counterparts`), the backfills
 /// (`upkeep::backfill_image_meta`, [`super::upkeep::backfill_image_aspect`]) and,
 /// when the model's mask is used as it is, the cleanup
 /// (`upkeep::purge_uncut_images`), each waited for and its failure only logged;
@@ -99,7 +100,7 @@ async fn fill_from_rankings() -> Result<()> {
 /// `womens`, pages 1 to 5, asked in the background, 8 s apart). When the source cannot be
 /// asked now it stops: the catalog fills up through searches instead.
 ///
-/// A plain `fn`: index calls it without waiting (`void seedCatalog()`), and the two
+/// A plain `fn`: index calls it without waiting (`void seedCatalog()`), and the
 /// one-time repairs are made when it is called, before the world counts and the exchange
 /// rates are started. The future is the rest; index spawns it.
 pub fn seed() -> LocalBoxFuture<'static, Result<()>> {
@@ -107,7 +108,8 @@ pub fn seed() -> LocalBoxFuture<'static, Result<()>> {
         if image_ai::model_id() == "bria" {
             upkeep::migrate_int8_renders()?;
         }
-        upkeep::redo_second_photo_choices()
+        upkeep::redo_second_photo_choices()?;
+        upkeep::look_again_for_missing_counterparts()
     })();
     if let Err(err) = repaired {
         return future::ready(Err(err)).boxed_local();
