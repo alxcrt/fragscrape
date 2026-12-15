@@ -2,7 +2,7 @@
 
 /// Bumped on every API change. 3.0.0 is the first version of this service in Rust: it adds
 /// to 2.12.0, the last of the TypeScript, and takes nothing away (see the changelog below).
-pub const API_VERSION: &str = "3.0.0";
+pub const API_VERSION: &str = "3.0.1";
 
 /// The guide, as Markdown.
 pub const INTEGRATION_GUIDE: &str = r#"
@@ -322,6 +322,7 @@ Changes only **add** fields or endpoints; existing ones keep working, so apps do
 need updating for each release. A breaking change would bump the major version
 (`info.version` here, `apiVersion` in `/health`) and be announced.
 
+- **3.0.1**: `GET /api/perfumes?ids=…&include=notes` gives the notes that `GET /api/perfumes/{id}` gives also while one of the two sources cannot be asked (and reads ahead from the other then); they were `notesPending` until it could.
 - **3.0.0**: additions only: every 2.12 answer is still valid as it is, and nothing was removed or renamed (the major number is raised with the service's new implementation, not for a break). New on every perfume record: `label`, the perfume named in one line, and `picture`, everything about its picture in one object (`status`, `final`, `version`, `url`, `aspect`, `updatedAt`). New beside `data`: `missing` on `GET /api/perfumes?ids=…` and `POST /api/prices` (the ids asked for that the catalog does not hold) and `pricingRevision` on both price answers (the rules the estimates were worked out by). The single price answer says `pending: true` in `data` whenever it is `incomplete`. Every 429 and 503, and every answer with `retryAfter`, has a `Retry-After` header. New endpoint `GET /api/changes`: what to fetch again since a cursor (section 9). A path that exists, asked with a method it does not take, answers 405 with an `Allow` header where it answered 404.
 - **2.12.0**: `GET /api/perfumes?ids=…&include=notes` adds each perfume's notes to the batch answer, the same notes its own answer gives, from what is stored; a perfume whose details are still to be read has `notesPending: true`, and the answer `incomplete` with `retryAfter`. Without `include` the answer is unchanged. Opening a perfume while its details are being read in the background no longer answers 503 when the background's share of requests runs out.
 - **2.11.7**: perfumes of the five largest houses (The Dua Brand, Avon, Zara, Victoria's Secret, Bath & Body Works) are now matched with the second source, which confirms and fills their notes, accords and votes and offers a second photo: each house's listing had been too large to read. A perfume first found by search has its photo chosen (and its cut-out made again, if the other photo wins) as soon as its page is found, not a day later. Answers keep their shape.
@@ -520,7 +521,7 @@ mod tests {
     fn every_line_of_the_typescript_s_guide_is_in_ours_in_its_place() {
         let golden = golden();
         // The version the TypeScript ended with, and the one that adds to it
-        assert_eq!((golden[0]["output"].as_str(), API_VERSION), (Some("2.12.0"), "3.0.0"));
+        assert_eq!((golden[0]["output"].as_str(), API_VERSION), (Some("2.12.0"), "3.0.1"));
         let theirs = golden[1]["output"].as_str().unwrap();
         let added = added();
         assert_eq!(INTEGRATION_GUIDE.split('\n').count(), theirs.split('\n').count() + added.len());
@@ -549,6 +550,7 @@ mod tests {
             "`limit` (1 to 500,",
             "- **`reset: true`**",
             "- **3.0.0**: additions only",
+            "- **3.0.1**: `GET /api/perfumes?ids=…&include=notes`",
             "export async function changedSince(cursor?: number)",
         ] {
             assert!(added.contains(said), "{said}");
