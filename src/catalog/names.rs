@@ -329,6 +329,53 @@ pub fn match_entry<'e>(row: &(impl Named + ?Sized), entries: &'e [Entry]) -> Opt
     match_told(&told(row), &told_entries.iter().collect::<Vec<_>>()).map(|at| &entries[at])
 }
 
+/// The counterpart of a perfume for which [`match_entry`] finds none, where the first source
+/// only writes it differently or leaves something out. Asked after it, never instead of it:
+///
+/// - The house stands in front of the name ("Haramain Amber Oud Gold Edition" of "Al
+///   Haramain"): without those words the same rules find it, if two words or more are left.
+/// - It has a concentration and no year (a card of a "similar" strip), and the source has one
+///   perfume of that name, without a concentration. That is this one only where the source
+///   writes that concentration for no perfume of the house: where it does write it, the
+///   perfume without it may well be another version.
+///
+/// The caller has to see to it that no other perfume of the house could be that entry.
+pub fn match_entry_written_otherwise<'e>(row: &(impl Named + ?Sized), brand: &str, entries: &'e [Entry]) -> Option<&'e Entry> {
+    let bare = without_house(row.name(), brand);
+    let bare = bare.as_deref().map(|name| Called { name, variant: row.variant(), year: row.year(), gender: row.gender() });
+    bare.as_ref()
+        .and_then(|bare| match_entry(bare, entries))
+        .or_else(|| lone_unstated(row, entries))
+        .or_else(|| bare.as_ref().and_then(|bare| lone_unstated(bare, entries)))
+}
+
+/// A name without the words of its house that stand in front of it, when there are some and
+/// two words or more are left ("Haramain Amber Oud"; not "Dior Homme").
+fn without_house(name: &str, brand: &str) -> Option<String> {
+    let (name, brand) = (normalize_text(name), normalize_text(brand));
+    let words: Vec<&str> = name.split(' ').filter(|word| !word.is_empty()).collect();
+    let house = words.iter().take_while(|word| brand_words(&brand).any(|of| of == **word)).count();
+    (house > 0 && words.len() >= house + 2).then(|| words[house..].join(" "))
+}
+
+/// The one entry with the name of a perfume that has a concentration and no year, when
+/// neither it nor any other entry of the house says anything of that concentration.
+fn lone_unstated<'e>(row: &(impl Named + ?Sized), entries: &'e [Entry]) -> Option<&'e Entry> {
+    let row = told(row);
+    let want = &row.strict;
+    if want.key.is_empty() || want.conc.is_empty() || row.year.or(want.year).is_some_and(|year| year != 0) {
+        return None;
+    }
+    let mut lone = None;
+    for entry in entries {
+        let key = name_key(&entry.name, false);
+        if key.conc == want.conc || (key.key == want.key && (!key.conc.is_empty() || lone.replace(entry).is_some())) {
+            return None;
+        }
+    }
+    lone
+}
+
 /// Names one letter apart count as one name only from this length up ("Liu" and "Lui" are two perfumes).
 const NEAR_NAME_LENGTH: usize = 7;
 

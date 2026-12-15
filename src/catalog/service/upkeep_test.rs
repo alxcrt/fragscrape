@@ -574,6 +574,25 @@ mod at_the_start {
     }
 
     #[test]
+    fn perfumes_without_a_counterpart_are_looked_for_again_once() {
+        rt::run(async {
+            let db = set_up();
+            let (linked, nowhere) = (bare("linked"), bare("nowhere"));
+            db.run("INSERT INTO second_link (id, sid, path) VALUES (?, 701, '/perfume/Start/linked-701.html')", [linked]).unwrap();
+            db.run("INSERT INTO second_link (id) VALUES (?)", [nowhere]).unwrap();
+            let kept = || db.all("SELECT id FROM second_link ORDER BY id", [], |row| row.get::<_, i64>(0)).unwrap();
+            look_again_for_missing_counterparts().unwrap();
+            assert_eq!(kept(), [linked]);
+            assert_eq!(logger::captured_at(Level::Info), ["Looking again for 1 perfumes at the second source"]);
+            // Once: what is found since stays for its two weeks
+            db.run("INSERT INTO second_link (id) VALUES (?)", [nowhere]).unwrap();
+            look_again_for_missing_counterparts().unwrap();
+            assert_eq!(kept(), [linked, nowhere]);
+            assert!(logger::captured_at(Level::Info).is_empty());
+        });
+    }
+
+    #[test]
     fn proportions_are_recorded_from_the_large_size_when_there_is_no_small_one_and_an_unreadable_picture_does_not_stop_the_rest() {
         rt::run(async {
             let _db = set_up();

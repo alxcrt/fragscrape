@@ -447,6 +447,14 @@ pub fn upsert_item(listed: &ListingItem) -> Result<i64> {
     if let Some(target) = target {
         // Two rows can describe one perfume (one found by link, one by image); never merge ids
         let media_key = if found_by_media.is_some_and(|id| id != target.id) { None } else { media_key };
+        // That the second source has no counterpart was found by what the entry said then. A card
+        // without a year is often followed by a listing with one: it is looked for again
+        db.run(
+            "DELETE FROM second_link WHERE id = ?1 AND sid IS NULL AND EXISTS (
+               SELECT 1 FROM catalog WHERE id = ?1 AND (name IS NOT ?2 OR brand IS NOT ?3 OR variant IS NOT COALESCE(?4, variant)
+                 OR year IS NOT COALESCE(?5, year) OR gender IS NOT COALESCE(?6, gender)))",
+            params![target.id, listed.name, listed.brand, listed.variant, listed.year, gender],
+        )?;
         db.run(
             "UPDATE catalog SET
                path = COALESCE(?, path), media_key = COALESCE(?, media_key), image = COALESCE(?, image),

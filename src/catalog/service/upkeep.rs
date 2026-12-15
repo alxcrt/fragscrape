@@ -167,6 +167,22 @@ pub(super) fn redo_second_photo_choices() -> Result<()> {
     Ok(())
 }
 
+/// One-time (15 December 2026): a perfume was said to have no counterpart at the second source
+/// for two weeks, also when its entry had gained its year since, or when the first source only
+/// writes it differently (`names::match_entry_written_otherwise`). Those are looked for again.
+/// (`catalog::run_once("2026-12-15-missing-counterparts", ..)`.)
+pub(super) fn look_again_for_missing_counterparts() -> Result<()> {
+    let mut forgotten = 0;
+    catalog::run_once("2026-12-15-missing-counterparts", || {
+        forgotten = second::forget_missing_counterparts()?;
+        Ok(())
+    })?;
+    if forgotten > 0 {
+        logger::info(format!("Looking again for {forgotten} perfumes at the second source"));
+    }
+    Ok(())
+}
+
 /// What the current glass repair makes of a stored cut-out.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 enum Verdict {

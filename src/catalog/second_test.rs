@@ -415,6 +415,80 @@ fn remembers_that_a_perfume_has_no_counterpart() {
     });
 }
 
+/// The listing of a house, stored.
+fn house(db: &Db, key: &str, entries: &[Entry]) {
+    db.run("INSERT OR REPLACE INTO second_brand (key, entries) VALUES (?, ?)", (key, js::json(entries))).unwrap();
+}
+
+/// A perfume as a card of a "similar" strip or a listing gives it.
+fn perfume(path: &str, brand: &str, name: &str, variant: Option<&str>, year: Option<i64>) -> i64 {
+    catalog::upsert_item(&ListingItem { variant: variant.map(str::to_owned), year, ..listed(path, name, brand) }).unwrap()
+}
+
+/// The page a perfume is linked to when it is looked for now.
+async fn found(id: i64) -> Option<i64> {
+    link(&row(id), BACKGROUND).await.unwrap().map(|link| link.sid)
+}
+
+/// 15 December 2026, Lattafa's Angham: no notes although the second source had them.
+#[test]
+fn looks_for_a_perfume_again_once_its_entry_says_more_than_when_it_was_not_found() {
+    let db = set_up();
+    rt::run_paused(async {
+        // The source also has an Eau de Parfum by name, so a card that says no year proves nothing
+        house(&db, "lattafa", &[entry(96768, "Angham", Some(2024)), entry(2, "Yara Eau de Parfum", Some(2023))]);
+        let card = |year| perfume("Lattafa/angham-eau-de-parfum-1", "Lattafa", "Angham", Some("Eau de Parfum"), year);
+        let id = card(None);
+        assert_eq!(found(id).await, None);
+        // The same card again tells nothing new: not looked for anew
+        assert_eq!((card(None), linked(id).unwrap()), (id, Linked::Nowhere));
+        // Its listing has the year
+        assert_eq!((card(Some(2024)), linked(id).unwrap()), (id, Linked::Unknown));
+        assert_eq!(found(id).await, Some(96768));
+        // A link stays, whatever is listed later
+        assert_eq!((card(Some(2023)), link_of(id).sid), (id, 96768));
+    });
+}
+
+#[test]
+fn links_a_concentration_without_a_year_where_the_source_never_writes_that_concentration() {
+    let db = set_up();
+    rt::run_paused(async {
+        let superz =
+            [entry(91334, "Soho", Some(2024)), entry(79427, "Mystery Saffron", Some(2022)), entry(3, "Twin", Some(2020)), entry(4, "Twin", Some(2023))];
+        house(&db, "superz", &superz);
+        let of = |name: &str, variant, year| perfume(&format!("superz/{name}-{variant:?}"), "Superz.", name, Some(variant), year);
+        assert_eq!(found(of("Soho", "Extrait de Parfum", None)).await, Some(91334));
+        // With a year of its own the rules have decided already
+        assert_eq!(found(of("Mystery Saffron", "Extrait de Parfum", Some(2012))).await, None);
+        assert_eq!(found(of("Twin", "Extrait de Parfum", None)).await, None);
+        // Two perfumes of the house have the name: either could be the one the source has
+        let edp = of("Mystery Saffron", "Eau de Parfum", None);
+        assert_eq!(found(edp).await, None);
+        // The source writes the concentration for this house: the perfume without it is another version
+        house(&db, "dior", &[entry(1, "Sauvage", Some(2015)), entry(2, "Homme Eau de Parfum", Some(2020))]);
+        assert_eq!(found(perfume("Dior/sauvage-edp", "Dior", "Sauvage", Some("Eau de Parfum"), None)).await, None);
+    });
+}
+
+#[test]
+fn links_a_perfume_whose_name_begins_with_its_house() {
+    let db = set_up();
+    rt::run_paused(async {
+        let entries = [entry(55791, "Amber Oud Tobacco Edition", Some(2019)), entry(2, "Amber Oud Rouge", Some(2021)), entry(3, "Junoon", Some(2019))];
+        house(&db, "alharamain", &entries);
+        let of = |name: &str, year| perfume(&format!("Al_Haramain/{name}"), "Al Haramain", name, None, year);
+        assert_eq!(found(of("Haramain Amber Oud Tobacco Edition", Some(2019))).await, Some(55791));
+        // Another release, and a name of which a single word is left
+        assert_eq!(found(of("Haramain Amber Oud Rouge", Some(2005))).await, None);
+        assert_eq!(found(of("Haramain Junoon", Some(2019))).await, None);
+        // The perfume that has the name as the source writes it is the one
+        let plain = of("Amber Oud Rouge", Some(2021));
+        assert_eq!(found(plain).await, Some(2));
+        assert_eq!(found(of("Al Haramain Amber Oud Rouge", Some(2021))).await, None);
+    });
+}
+
 // fetching through the budgeted queue
 
 const BRAND_HTML: &str = concat!(
