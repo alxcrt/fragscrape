@@ -338,13 +338,17 @@ mod reading_ahead {
     #[test]
     fn begins_nothing_at_the_first_source_while_its_perfume_pages_rest() {
         rt::run_paused(async {
-            set_up();
+            let db = set_up();
             no_second_details();
             let faked = creed("Faked", "ee72f0");
             // Another perfume's page came twice under a perfume's name: perfume pages are left alone for a while
             serves(|_| page_response(200, creed_page("Foreign", "112233")));
             assert!(detail(faked, BASE).await.unwrap_err().is_source_busy());
             let ids = creeds(FIVE);
+            // (The second source has none of them: nothing is read ahead from it either)
+            for id in &ids {
+                db.run("INSERT OR REPLACE INTO second_link (id, sid, path) VALUES (?, NULL, NULL)", [*id]).unwrap();
+            }
             let asked = serves(page_of(FIVE));
             batch(&ids, BASE, true).unwrap();
             rt::settle().await;
@@ -355,6 +359,76 @@ mod reading_ahead {
             assert_eq!(ahead(), ids[..3]);
             details_idle().await;
             assert_eq!(asked.borrow().len(), 3);
+        });
+    }
+
+    /// What the second source has stored of a perfume.
+    fn second_stored(db: &Db, id: i64, data: &str) {
+        db.run("INSERT OR REPLACE INTO second_detail (id, data) VALUES (?, ?)", (id, data)).unwrap();
+    }
+
+    const BERGAMOT: &str = r#"{"accords":[],"perfumers":[],"notes":{"top":["Bergamot"],"heart":[],"base":["Amber"]}}"#;
+
+    /// A story drew a perfume's notes and the list said they were still to be read, for as
+    /// long as the first source rested.
+    #[test]
+    fn gives_the_second_source_s_notes_while_the_first_rests_as_the_perfume_s_own_answer_does() {
+        rt::run_paused(async {
+            let db = set_up();
+            let ids = creeds(&[("Both", "ee72e1"), ("Nothing", "ee72e2"), ("Noteless", "ee72e3"), ("Unreadable", "ee72e4")]);
+            second_stored(&db, ids[0], BERGAMOT);
+            second_stored(&db, ids[2], r#"{"accords":[],"perfumers":["Olivier Creed"]}"#);
+            second_stored(&db, ids[3], r#"{"accords":[],"perfumers":[],"flatNotes":["Iris"],"empty":true}"#);
+            db.run("INSERT OR REPLACE INTO second_link (id, sid, path) VALUES (?, NULL, NULL)", [ids[1]]).unwrap();
+            let asked = serves(page_of(&[("Both", "ee72e1")]));
+            source::upstream().rest("refusals", 60 * 60 * 1000, 60 * 60 * 1000).unwrap();
+            let answer = batch(&ids, BASE, true).unwrap();
+            // Only the notes there are: a perfume without any is still "not yet", never "none"
+            assert_eq!((answer.pending, waiting(&answer)), (true, vec![false, true, true, true]));
+            let own = detail(ids[0], BASE).await.unwrap();
+            assert!(own.notes.is_some());
+            assert_eq!(answer.items[0].notes, own.notes);
+            assert_eq!((ahead(), failed(), asked.borrow().len()), (vec![], vec![], 0));
+            // All of them answered: the last word for now
+            assert!(!batch(&ids[..1], BASE, true).unwrap().pending);
+            // Once the first source can be asked again its page is read, and counts
+            rt::advance(60 * 60 * 1000).await;
+            let after = batch(&ids[..1], BASE, true).unwrap();
+            assert_eq!((waiting(&after), ahead()), (vec![true], ids[..1].to_vec()));
+            details_idle().await;
+            assert_eq!((waiting(&batch(&ids[..1], BASE, true).unwrap()), asked.borrow().len()), (vec![false], 1));
+        });
+    }
+
+    #[test]
+    fn waits_for_the_first_source_when_it_does_not_rest_but_its_background_share_is_used_up() {
+        rt::run_paused(async {
+            let db = set_up();
+            let ids = creeds(&FIVE[..1]);
+            second_stored(&db, ids[0], BERGAMOT);
+            // Its page is moments away, and counts in the notes
+            spend(&db, "first", 6, 0);
+            assert_eq!((waiting(&batch(&ids, BASE, true).unwrap()), ahead()), (vec![true], vec![]));
+        });
+    }
+
+    #[test]
+    fn reads_ahead_from_the_second_source_while_the_first_rests() {
+        rt::run_paused(async {
+            let sources = sources();
+            let [unread, nowhere] = ["Non Lu", "Nulle Part"].map(unpaged);
+            let read = unpaged("Sans Notes");
+            second_stored(&sources.db, read, r#"{"accords":[],"perfumers":["Olivier Creed"]}"#);
+            sources.db.run("INSERT OR REPLACE INTO second_link (id, sid, path) VALUES (?, NULL, NULL)", [nowhere]).unwrap();
+            source::upstream().rest("refusals", 60 * 60 * 1000, 60 * 60 * 1000).unwrap();
+            // Only the one the second source may still say something of; the others wait for the first
+            assert_eq!(waiting(&batch(&[read, nowhere, unread], BASE, true).unwrap()), [true; 3]);
+            assert_eq!(ahead(), [unread]);
+            details_idle().await;
+            // The second was read (its house's listing has no such perfume), the first was not asked
+            assert_eq!(second::linked(unread).unwrap(), second::Linked::Nowhere);
+            assert_eq!(sources.asked().first, [] as [&str; 0]);
+            assert_eq!((waiting(&batch(&[unread], BASE, true).unwrap()), ahead(), failed()), (vec![true], vec![], vec![]));
         });
     }
 

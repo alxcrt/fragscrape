@@ -104,6 +104,12 @@ pub async fn details_idle() {
 /// the ones after it, and starts no reading a person's request for the same perfume would
 /// join and fail with.
 ///
+/// While the first source rests (after a refusal, or after foreign pages) a perfume's full
+/// answer is what the second source says of it, and so are its notes here; with nothing
+/// stored from the second, that is what is read ahead. Until 3.0.1 they were `notesPending`
+/// for as long as the rest lasted, beside a full answer that had them. The first source's
+/// page, once it is read, is announced by `changes` as any other.
+///
 /// Synchronous, as in the TypeScript: the readings ahead it starts are promises of their
 /// own.
 struct BatchRow {
@@ -348,6 +354,14 @@ pub fn batch(ids: &[i64], base_url: &str, with_notes: bool) -> Result<Batch> {
             },
         })
     };
+    // ...and whether the first rests: then it is asked for nobody, not even someone waiting
+    let mut resting = None;
+    let mut first_rests = || -> Result<bool> {
+        Ok(match resting {
+            Some(rests) => rests,
+            None => *resting.insert(now < pages::pages_off_until() || source::upstream().paused()?),
+        })
+    };
     let mut pending = false;
     for &id in ids {
         let Some(entry) = loaded.get(&id) else { continue };
@@ -385,7 +399,7 @@ pub fn batch(ids: &[i64], base_url: &str, with_notes: bool) -> Result<Batch> {
                 StoredNotes::WaitsFor(DetailSource::Second)
             }
         } else {
-            let stored_detail = parsed_detail.map(|detail| second::StoredDetail { detail, fresh: true });
+            let stored_detail = parsed_detail.clone().map(|detail| second::StoredDetail { detail, fresh: true });
             details::stored_notes(row, stored_detail.as_ref())?
         };
         let from = match stored_notes {
@@ -394,6 +408,17 @@ pub fn batch(ids: &[i64], base_url: &str, with_notes: bool) -> Result<Batch> {
                 continue;
             }
             StoredNotes::WaitsFor(from) => from,
+        };
+        // While the first source rests the second's word is the answer, as in the full answer
+        let from = if from == DetailSource::First && first_rests()? {
+            if let Some(notes) = details::notes_from_prefetched(None, extra, entry.notes_estimated) {
+                items.push(BatchItem { item, notes: Some(notes), notes_pending: None });
+                continue;
+            }
+            // (Read already, or known to have no such perfume: there is only the first to wait for)
+            if parsed_detail.is_some() || second::linked(row.id)? == second::Linked::Nowhere { DetailSource::First } else { DetailSource::Second }
+        } else {
+            from
         };
         items.push(BatchItem { item, notes: None, notes_pending: Some(true) });
         pending = true;

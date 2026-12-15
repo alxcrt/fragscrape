@@ -39,7 +39,7 @@ fn the_page_and_its_script_are_those_swagger_ui_express_made() {
     // TypeScript's script to the byte. Ours is the same script around this version's document
     assert_eq!(script_of(serde_json::from_str(&their_document()).unwrap()), golden("swagger-ui-init.js"));
     assert_eq!(script(), script_of(openapi::openapi_spec()));
-    assert!(script().contains("\"version\": \"3.0.0\"") && script().contains("\"/api/changes\": {"));
+    assert!(script().contains("\"version\": \"3.0.1\"") && script().contains("\"/api/changes\": {"));
 }
 
 #[test]
